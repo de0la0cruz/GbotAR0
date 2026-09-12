@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.successor/1.0",
+  "title": "Annotated successor (Layer B)",
+  "type": "object",
+  "required": ["id", "action", "owner_lane", "message_class", "effect_class"],
+  "properties": {
+    "id": { "type": "string" },
+    "action": { "type": "string" },
+    "owner_lane": { "type": ["string", "null"] },
+    "supporting_lanes": { "type": "array", "items": { "type": "string" } },
+    "message_class": {
+      "enum": [
+        "PLAN", "WORK_ORDER", "WRITE_FORWARD", "AUDIT_REQUEST", "VERIFY_REQUEST",
+        "STATUS_REQUEST", "HANDOFF", "ADMISSION", "PEACH", "BLOCKER",
+        "OWNER_REQUIRED", "INFORMATION_ONLY"
+      ]
+    },
+    "effect_class": { "type": "string" },
+    "requires_owner": { "type": "boolean" },
+    "package_ref": { "type": ["string", "null"] },
+    "package_sha256": { "type": ["string", "null"] },
+    "predicate_id": { "type": "string" },
+    "state": { "type": "string" }
+  }
+}

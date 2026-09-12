@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.sequence.ir-tty/1.0",
+  "title": "Named sequence: stamp → route send --file → tty-inject → land",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "name", "green", "message_id", "chain"],
+  "properties": {
+    "schema": { "const": "gbotar0.sequence/1.0" },
+    "name": { "const": "ir-tty" },
+    "green": { "const": false },
+    "kind": { "const": "tetrad" },
+    "chain": { "const": "stamp → route_send_file → tty_inject → land" },
+    "message_id": { "type": ["string", "null"] },
+    "file": { "type": ["string", "null"] },
+    "lane": { "type": ["string", "null"] },
+    "acted": { "type": "boolean" },
+    "standingSpoolUsed": { "const": false },
+    "next": { "type": "string" },
+    "reason": { "type": "string" },
+    "steps": { "type": "array" },
+    "never": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

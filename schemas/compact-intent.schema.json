@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.compact-intent/1.0",
+  "title": "COMPACT engine must match aide propose. Owner flips kinds.py once.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "green", "engine", "propose"],
+  "properties": {
+    "schema": { "const": "gbotar0.compact-intent/1.0" },
+    "green": { "const": false },
+    "engine": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string" }
+    },
+    "propose": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "gap" },
+        { "const": "complete" },
+        { "const": "attest" }
+      ],
+      "items": false
+    },
+    "ownerFlipped": { "type": "boolean" },
+    "defaultSequence": { "const": "gap" },
+    "neverDefault": { "const": "orient" }
+  }
+}

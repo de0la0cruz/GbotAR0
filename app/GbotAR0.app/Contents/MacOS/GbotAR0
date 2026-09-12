@@ -1,0 +1,15 @@
+#!/bin/bash
+PKG="$(cd "$(dirname "$0")/../../../.." && pwd)"
+# Prefer .command in Terminal if user launches app; fall back to MCP prove + doctor
+LAUNCHER="$PKG/GbotAR0.command"
+if [[ -x "$LAUNCHER" ]]; then
+  exec /bin/bash "$LAUNCHER"
+fi
+export PATH="$PKG/bin:$PATH"
+mkdir -p "$PKG/var/log"
+{
+  "$PKG/bin/gbotar0" wf mcp start
+  "$PKG/bin/gbotar0" wf mcp prove
+  "$PKG/bin/gbotar0" doctor
+} >"$PKG/var/log/app-launch.log" 2>&1
+exit 0

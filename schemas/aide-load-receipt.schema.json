@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.aide-load-receipt/1.0",
+  "title": "Create-once: which Face loaded which aide sha",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "green",
+    "actuator",
+    "createOnce",
+    "face",
+    "aideDigest",
+    "files"
+  ],
+  "properties": {
+    "schema": { "const": "gbotar0.aide-load-receipt/1.0" },
+    "green": { "const": false },
+    "actuator": { "const": false },
+    "createOnce": { "const": true },
+    "face": { "enum": ["Relay", "REGEX", "L1", "Owner"] },
+    "aideDigest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "sha256"],
+        "properties": {
+          "name": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "reused": { "type": "boolean" },
+    "path": { "type": "string" },
+    "loadedAt": { "type": "string" },
+    "slim": { "type": "boolean" },
+    "speakSet": { "type": "string" }
+  }
+}

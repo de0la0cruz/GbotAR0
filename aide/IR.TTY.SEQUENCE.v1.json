@@ -1,0 +1,19 @@
+{
+  "schema": "AGNG_GBOTAR0_AIDE_IR_TTY_SEQUENCE_V1",
+  "green": false,
+  "actuator": false,
+  "name": "ir-tty",
+  "kind": "sequence",
+  "notANinthRoutine": true,
+  "chain": "stamp → route send --file → tty-inject → land",
+  "require": "named IR path or message_id",
+  "standingSpool": "FORBIDDEN",
+  "act": "tty-inject the named id only, then land",
+  "lookWithoutId": "STOP NAME_AN_ID",
+  "never": [
+    "re-type old standing spool",
+    "second live bind",
+    "invent GREEN",
+    "ninth routine"
+  ]
+}

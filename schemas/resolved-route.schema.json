@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.resolved_route/1.0",
+  "title": "Resolved successor route (executable)",
+  "type": "object",
+  "required": ["schema", "successor", "lane", "host", "route_status", "preflight"],
+  "properties": {
+    "schema": { "const": "gbotar0.resolved_route/1.0" },
+    "successor": { "type": "object" },
+    "lane": { "type": "object" },
+    "host": { "enum": ["MINI", "AIR"] },
+    "route_status": {
+      "enum": [
+        "READY_TO_INJECT", "UNROUTED", "OWNER_REQUIRED", "ROUTE_STALE",
+        "BLOCKED_PREDECESSOR", "CUSTODY_CONFLICT", "RECIPIENT_OFFLINE",
+        "DUPLICATE", "CAPABILITY_MISS"
+      ]
+    },
+    "block_reason": { "type": ["string", "null"] },
+    "preflight": { "type": "object" },
+    "envelope": { "type": ["object", "null"] },
+    "lifecycle": { "type": "string" }
+  }
+}

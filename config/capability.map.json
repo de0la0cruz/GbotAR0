@@ -1,0 +1,44 @@
+{
+  "schema": "gbotar0.capability_map/1.0",
+  "host": "MINI",
+  "law": "predicate → required capability → eligible lanes → custody/conflict → selected lane. Defaults are configurable; Owner-only stays OWNER_REQUIRED.",
+  "defaults": {
+    "BUILD": "C0",
+    "SOURCE": "C0",
+    "VERIFY_AND_CLOSE": "C0",
+    "WORK_ORDER": "C0",
+    "INDEPENDENT_VERIFY": "A0",
+    "AUDIT": "A0",
+    "APPROVE_STAMP_LIVE": "A0",
+    "HANDOFF": "A0",
+    "OPS": "G0",
+    "DEPLOY": "G0",
+    "MEASURE_RELAY": "G0",
+    "WRITE_FORWARD_FAN": "G0",
+    "OWNER_ONLY": "OWNER"
+  },
+  "message_class_default_capability": {
+    "PLAN": "WORK_ORDER",
+    "WORK_ORDER": "WORK_ORDER",
+    "WRITE_FORWARD": "WRITE_FORWARD_FAN",
+    "AUDIT_REQUEST": "AUDIT",
+    "VERIFY_REQUEST": "INDEPENDENT_VERIFY",
+    "STATUS_REQUEST": "MEASURE_RELAY",
+    "HANDOFF": "HANDOFF",
+    "ADMISSION": "APPROVE_STAMP_LIVE",
+    "PEACH": "MEASURE_RELAY",
+    "BLOCKER": "MEASURE_RELAY",
+    "OWNER_REQUIRED": "OWNER_ONLY",
+    "INFORMATION_ONLY": "MEASURE_RELAY"
+  },
+  "predicate_overrides": {
+    "S13_GATE_4": {
+      "required_capability": "VERIFY_AND_CLOSE",
+      "owner_lane": "C0",
+      "supporting_lanes": ["A0"],
+      "message_class": "WORK_ORDER",
+      "effect_class": "WRITE_FORWARD",
+      "requires_owner": false
+    }
+  }
+}

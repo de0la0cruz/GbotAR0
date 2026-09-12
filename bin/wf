@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# WRITE_FORWARD kernel — the application on the Mac.
+# Grok Bot is the face. Agentastic is the executor.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export GBOTAR0_HOME="${GBOTAR0_HOME:-$ROOT}"
+exec python3 "$ROOT/lib/wf/cli.py" "$@"

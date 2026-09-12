@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Shadows muscle-memory `dev send` — ALWAYS goes through route send so LAST_SEND refreshes.
+# Usage: gbotar0-dev-send <M-A0|pane> "message…"
+#        gbotar0-dev-send --help
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" || $# -lt 2 ]]; then
+  cat <<EOF
+gbotar0-dev-send — DO NOT use bare \`dev send\`
+
+Hard rule (CHASE_95): always refresh LAST_SEND + DeliveryReceipt.
+This wrapper calls:  gbotar0 route send <target> "…"
+
+Usage:
+  gbotar0-dev-send <M-A0|relative/pane.md> "message text"
+  gbotar0-dev-send M-C0 "ACK — standing by"
+
+Equiv:
+  gbotar0 route send M-C0 "…"
+EOF
+  exit 0
+fi
+TARGET="$1"
+shift
+MSG="$*"
+exec "$ROOT/bin/gbotar0" route send "$TARGET" "$MSG"

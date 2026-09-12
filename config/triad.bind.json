@@ -1,0 +1,53 @@
+{
+  "schema": "app.triad.context.bridge/1.0",
+  "kind": "open-windows-triad",
+  "name": "AGNG-GbotAR0-Capp0",
+  "notAenChildTriad": true,
+  "notCourierHop": true,
+  "vertices": {
+    "agng": {
+      "id": "agng",
+      "title": "AG:NG-2",
+      "root": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2",
+      "write": "host-total",
+      "context": "host-total-all-domains",
+      "role": "agng"
+    },
+    "gbotar0": {
+      "id": "gbotar0",
+      "title": "GbotAR0",
+      "root": "/Users/edgardelacruz/Desktop/GbotAR0",
+      "route_to_agng": "read-only",
+      "write_via_this_bridge": false,
+      "role": "gbotar0"
+    },
+    "capp0": {
+      "id": "capp0",
+      "title": "Capp0",
+      "root": "/Users/edgardelacruz/Desktop/Capp0",
+      "route_to_agng": "read-only",
+      "write_via_this_bridge": false,
+      "role": "capp0"
+    }
+  },
+  "gates": {
+    "capp0_to_agng": "READ_ONLY",
+    "gbotar0_to_agng": "READ_ONLY",
+    "agng_to_host": "UNBOUNDED_WRITE",
+    "unset_role": "READ_ONLY_FAIL_CLOSED"
+  },
+  "canonical_agng": [
+    "agent/SPEC.md",
+    "agent/BOARD.md",
+    "agent/HANDOFF.md",
+    "agent/PATH.LIVE.md",
+    "agent/WAVE.md"
+  ],
+  "doesNotAttest": true,
+  "doesNotStartPath1": true,
+  "doesNotRemint": true,
+  "doesNotStampLive": true,
+  "jumpIsNotAct": true,
+  "mirrorIsNotCanon": true,
+  "courierHopUnchanged": "Owner paste via GbotAR0 docs/identity/CAPPP0_BRIDGE_ROUTE.CANON.v1.md"
+}

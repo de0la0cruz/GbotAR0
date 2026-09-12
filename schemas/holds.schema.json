@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.holds/1.0",
+  "title": "Owner-authored HOLD registry",
+  "type": "object",
+  "required": ["schema", "holds"],
+  "properties": {
+    "schema": { "const": "gbotar0.holds/1.0" },
+    "refreshed": { "type": "string" },
+    "refreshed_note": { "type": "string" },
+    "holds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["binding", "scoped", "lifted", "note"] },
+          "applies_to": { "type": "array", "items": { "type": "string" } },
+          "effective": { "type": "boolean" },
+          "except": { "type": "object" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

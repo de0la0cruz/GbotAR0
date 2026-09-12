@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.instruction_envelope/1.0",
+  "title": "Typed Instruction Envelope",
+  "type": "object",
+  "required": [
+    "MESSAGE_ID", "FROM", "FROM_LANE", "FROM_HOST",
+    "TO", "TO_LANE", "TO_HOST",
+    "MESSAGE_CLASS", "EFFECT_CLASS",
+    "SUBJECT", "PURPOSE", "CURRENT_STATE", "OBJECTIVE",
+    "DONE_WHEN", "RETURN"
+  ],
+  "properties": {
+    "MESSAGE_ID": { "type": "string" },
+    "FROM": { "type": "string" },
+    "FROM_LANE": { "type": "string" },
+    "FROM_HOST": { "enum": ["MINI", "AIR", "OWNER", "TOWER"] },
+    "TO": { "type": "string" },
+    "TO_LANE": { "type": "string" },
+    "TO_HOST": { "enum": ["MINI", "AIR", "OWNER"] },
+    "MESSAGE_CLASS": { "type": "string" },
+    "EFFECT_CLASS": { "type": "string" },
+    "SUBJECT": { "type": "string" },
+    "PURPOSE": { "type": "string" },
+    "CURRENT_STATE": { "type": "string" },
+    "OBJECTIVE": { "type": "string" },
+    "PREDICATES": { "type": "array", "items": { "type": "object" } },
+    "DEPENDENCIES": { "type": "array", "items": { "type": "object" } },
+    "AUTHORIZED_ACTIONS": { "type": "array", "items": { "type": "string" } },
+    "PROHIBITED_ACTIONS": { "type": "array", "items": { "type": "string" } },
+    "DONE_WHEN": { "type": "array", "items": { "type": "string" } },
+    "RETURN": { "type": "string" },
+    "REFERENCE": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "type": ["string", "null"] }
+      }
+    },
+    "ROUTE": { "type": "object" },
+    "SUCCESSOR_ID": { "type": "string" },
+    "LIFECYCLE": {
+      "enum": [
+        "IDENTIFIED", "ROUTED", "READY_TO_INJECT", "INJECTED",
+        "RECEIVED", "ACCEPTED", "EXECUTING",
+        "TERMINAL_PASS", "TERMINAL_FAIL", "BLOCKED"
+      ]
+    }
+  }
+}

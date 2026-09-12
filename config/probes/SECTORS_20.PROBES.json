@@ -1,0 +1,564 @@
+{
+  "schema": "gbotar0.sectors20.probes/1.0",
+  "map": "A",
+  "note": "Map A identities. package_relpath is in the bound worktree. Do not merge Map B folder numbers. ACTIVE-extended: S13A/S16/S17/S25 added so summon roster focus is measurable (not GREEN).",
+  "sectors": [
+    {
+      "id": "S01",
+      "name": "HOST_CONTINUITY",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [],
+      "next_act_owner": "M-A0",
+      "files": [
+        {
+          "name": "topology_hosts",
+          "in": "tower",
+          "rel": "topology/HOSTS.md",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "LOCAL_TRIAD",
+      "lane_10map": null,
+      "package_relpath": "WORKFLOWS/aen-triad-mcp-workflow",
+      "holds": [],
+      "next_act_owner": "M-A0/M-C0/M-G0",
+      "files": [
+        {
+          "name": "triad_cli",
+          "in": "worktree",
+          "rel": "WORKFLOWS/aen-triad-mcp-workflow/src/cli.js",
+          "required": true
+        }
+      ],
+      "special": [
+        "triad_status"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "CHAIN_PATH1",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [
+        "validator-start",
+        "purchase"
+      ],
+      "next_act_owner": "Owner/Capp0",
+      "files": [
+        {
+          "name": "worktree_permit",
+          "in": "worktree",
+          "rel": "config/chain-start-permit.json",
+          "required": true
+        },
+        {
+          "name": "worktree_pubkey",
+          "in": "worktree",
+          "rel": "config/owner-start-authority.pub",
+          "required": true
+        },
+        {
+          "name": "sealed_permit",
+          "in": "sealed",
+          "rel": "config/chain-start-permit.json",
+          "required": true
+        },
+        {
+          "name": "sealed_pubkey",
+          "in": "sealed",
+          "rel": "config/owner-start-authority.pub",
+          "required": true
+        }
+      ],
+      "special": [
+        "provision_scope",
+        "path1_live"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "SUPABASE",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [
+        "Supabase"
+      ],
+      "next_act_owner": "Owner",
+      "files": []
+    },
+    {
+      "id": "S05",
+      "name": "PROVIDER",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [],
+      "next_act_owner": "M-A0",
+      "parked": true,
+      "measure": false,
+      "park_reason": "No package SoT path; empty probe is not a field reading. Omit from default sectors table.",
+      "files": []
+    },
+    {
+      "id": "S06",
+      "name": "ARM_A",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [],
+      "next_act_owner": "M-A0",
+      "parked": true,
+      "measure": false,
+      "park_reason": "No package SoT path; empty probe is not a field reading. Omit from default sectors table.",
+      "files": []
+    },
+    {
+      "id": "S07",
+      "name": "NETLIFY",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [],
+      "next_act_owner": "M-C2",
+      "parked": true,
+      "measure": false,
+      "park_reason": "Netlify HOLD lifted historically for M-C2 wave; still no package probe. Do not emit UNMEASURED. Omit from default table.",
+      "files": []
+    },
+    {
+      "id": "S08",
+      "name": "JOINED",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [],
+      "next_act_owner": "M-A0",
+      "parked": true,
+      "measure": false,
+      "park_reason": "No package SoT path; empty probe is not a field reading. Omit from default sectors table.",
+      "files": []
+    },
+    {
+      "id": "S09",
+      "name": "COSMOS",
+      "lane_10map": null,
+      "package_relpath": null,
+      "holds": [
+        "net broadcast"
+      ],
+      "next_act_owner": "Owner",
+      "files": []
+    },
+    {
+      "id": "S10",
+      "name": "EXEC_TRUTH",
+      "lane_10map": "M-C0",
+      "package_relpath": "WORKFLOWS/aen-executable-truth-addendum-v1.1.0",
+      "holds": [],
+      "next_act_owner": "M-C0",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/aen-executable-truth-addendum-v1.1.0",
+          "required": false,
+          "dir": true
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "MIRROR_FABRIC",
+      "lane_10map": "M-G1",
+      "package_relpath": "WORKFLOWS/agng-sector11-dual-host-mirror-fabric-v1.0.0",
+      "holds": [],
+      "next_act_owner": "M-G1",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector11-dual-host-mirror-fabric-v1.0.0",
+          "required": false,
+          "dir": true
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "REGEX_ASTSP_SSE",
+      "lane_10map": "M-A3",
+      "package_relpath": "WORKFLOWS/agng-sector12-regex-astsp-sse-v1.0.0",
+      "holds": [
+        "generate_post_056"
+      ],
+      "next_act_owner": "M-G0",
+      "files": [
+        {
+          "name": "active_binding",
+          "in": "worktree",
+          "rel": ".sector12/registries/active-binding.json",
+          "required": true
+        },
+        {
+          "name": "canary_receipt",
+          "in": "worktree",
+          "rel": ".context/g0/SECTOR12_REAL_WORLD_ACCEPTANCE_RECEIPT.20260901T150727Z.v1.json",
+          "required": false
+        },
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector12-regex-astsp-sse-v1.0.0",
+          "required": false,
+          "dir": true
+        }
+      ],
+      "special": [
+        "s12_binding",
+        "generate_hold"
+      ]
+    },
+    {
+      "id": "S12A",
+      "name": "REGEX_GENERATIVE_WAVE",
+      "lane_10map": "M-AX",
+      "package_relpath": "WORKFLOWS/Sector 12 A",
+      "holds": [
+        "No S12A remint"
+      ],
+      "next_act_owner": "M-AX",
+      "files": [
+        {
+          "name": "machine_def",
+          "in": "worktree",
+          "rel": ".sector12/machine/SECTOR12A_MACHINE_DEFINITION.v1.json",
+          "required": true,
+          "expect_sha256_prefix": "50cce1f3"
+        }
+      ],
+      "special": [
+        "s12a_hold"
+      ]
+    },
+    {
+      "id": "S12.5",
+      "name": "AIR_AEN_PUBLICATION_RING",
+      "lane_10map": null,
+      "package_relpath": "WORKFLOWS/agng-sector12-5-air-aen-publication-ring-v1.0.0",
+      "holds": [
+        "validator-start"
+      ],
+      "next_act_owner": "Owner",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector12-5-air-aen-publication-ring-v1.0.0",
+          "required": false,
+          "dir": true
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "RLDLOMLAN / G-RAG-OP",
+      "lane_10map": "M-G1",
+      "package_relpath": "WORKFLOWS/agng-sector13-g-rag-op-constitutional-v2.0.0",
+      "holds": [
+        "validator-start",
+        "purchase"
+      ],
+      "next_act_owner": "Owner/Capp0",
+      "files": [
+        {
+          "name": "worktree_pubkey",
+          "in": "worktree",
+          "rel": "config/owner-start-authority.pub",
+          "required": true
+        },
+        {
+          "name": "worktree_permit",
+          "in": "worktree",
+          "rel": "config/chain-start-permit.json",
+          "required": true
+        },
+        {
+          "name": "sealed_pubkey",
+          "in": "sealed",
+          "rel": "config/owner-start-authority.pub",
+          "required": true
+        },
+        {
+          "name": "sealed_permit",
+          "in": "sealed",
+          "rel": "config/chain-start-permit.json",
+          "required": true
+        },
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13-g-rag-op-constitutional-v2.0.0",
+          "required": false,
+          "dir": true
+        },
+        {
+          "name": "provision_absent_receipt",
+          "in": "tower",
+          "rel": "receipts/GBOTAR0_EXISTING_ROOT_PROVISION_ABSENT.20260901T2017ET.v1.md",
+          "required": false
+        }
+      ],
+      "special": [
+        "provision_scope",
+        "s13_live"
+      ],
+      "expansion": "RASe\u00b7LinkML\u00b7Delta\u00b7LlamaIndex\u00b7Ollama\u00b7MLX\u00b7LanceDB\u00b7Apache Spark\u00b7Neo4j",
+      "rase": [
+        "Tier1a_RegularExpressionRegistry",
+        "Tier1b_RegularExchange",
+        "Tier2_AST",
+        "Tier3_embeddings",
+        "SPARK_CANDIDATE_LAYER"
+      ],
+      "canon": "docs/operations/sector-sops/RLDLOMLAN.EXPANSION.CANON.v1.md",
+      "official_stack_name": "CERG-R(ASe)LDLOMLAN",
+      "path1_gates": "S13_LIVE_stamp_only",
+      "ldlomlan_write_forward": true
+    },
+    {
+      "id": "S14",
+      "name": "LOCAL_TEE",
+      "lane_10map": "M-C2",
+      "package_relpath": "WORKFLOWS/agng-sector14-local-tee-v1.0.0",
+      "holds": [],
+      "next_act_owner": "M-C2",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector14-local-tee-v1.0.0",
+          "required": false,
+          "dir": true
+        }
+      ]
+    },
+    {
+      "id": "S14.2",
+      "name": "APORIA",
+      "lane_10map": "M-G4",
+      "package_relpath": "WORKFLOWS/agng-sector14-2-aporia-resolution-charter-v1.0.0",
+      "holds": [],
+      "next_act_owner": "M-G4",
+      "files": [
+        {
+          "name": "package_readme",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector14-2-aporia-resolution-charter-v1.0.0/README.md",
+          "required": true
+        }
+      ],
+      "special": [
+        "s142_adopt"
+      ]
+    },
+    {
+      "id": "S15A",
+      "name": "agent-peer-fabric",
+      "lane_10map": "M-G4",
+      "package_relpath": "WORKFLOWS/agng-sector9-agent-peer-fabric-v1.0.12-live-v110-predecessor-binding-successor",
+      "holds": [],
+      "next_act_owner": "M-G4",
+      "map_b_folder": "sector9",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector9-agent-peer-fabric-v1.0.12-live-v110-predecessor-binding-successor",
+          "required": false,
+          "dir": true
+        }
+      ]
+    },
+    {
+      "id": "S15B",
+      "name": "computer-use-custody",
+      "lane_10map": "M-C1",
+      "package_relpath": "WORKFLOWS/agng-sector10-computer-use-custody-v1.0.6-a0-endpoint-rebind-write-forward-successor",
+      "holds": [],
+      "next_act_owner": "M-C1",
+      "map_b_folder": "sector10",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector10-computer-use-custody-v1.0.6-a0-endpoint-rebind-write-forward-successor",
+          "required": false,
+          "dir": true
+        }
+      ]
+    },
+    {
+      "id": "S13B",
+      "name": "CERG",
+      "lane_10map": "M-C1",
+      "package_relpath": "WORKFLOWS/agng-sector13b-corpus-epistemics-resource-governance-v1.0.0",
+      "holds": [],
+      "next_act_owner": "M-C1",
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13b-corpus-epistemics-resource-governance-v1.0.0",
+          "required": false,
+          "dir": true
+        },
+        {
+          "name": "archive_zip",
+          "in": "absolute",
+          "rel": "/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/AGNG_Sector13B_Corpus_Epistemics_Resource_Governance_v1.0.0.zip",
+          "required": true,
+          "expect_sha256": "fd83c55da9f20a9cc8d81be0df7b7e83c17173e5e082cfaddad23bd6e7193290",
+          "search_scope": [
+            "/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs",
+            "NOT Desktop-only",
+            "NOT Downloads-only",
+            "NOT worktree-only"
+          ]
+        }
+      ],
+      "special": [
+        "s13b_parent",
+        "s13b_ladder"
+      ],
+      "long_name": "Corpus Epistemics & Resource Governance",
+      "modules": [
+        "M01_CORPUS_WITNESS",
+        "M02_CONCEPT_SENSE",
+        "M03_ARGUMENT_DISCOURSE",
+        "M04_CONTEXT_PLANNER",
+        "M05_EPISTEMIC_EVALUATION",
+        "M06_HOST_RESOURCE_GOVERNOR",
+        "M07_DERIVATIVE_LIFECYCLE"
+      ],
+      "canon": "docs/operations/sector-sops/CERG.SEVEN_MODULES.CANON.v1.md",
+      "parent_live_gate": "DECOUPLED",
+      "independent_of_s13_path1": true,
+      "owner_note": "Owner wave 20260903T1258ET: M-C1 owns CERG WRITE_FORWARD. Decoupled from S13 LIVE \u2014 prep/verify ok; do not claim LIVE.",
+      "write_forward": true,
+      "official_stack_name": "CERG-R(ASe)LDLOMLAN",
+      "parallel_with": "LDLOMLAN"
+    },
+    {
+      "id": "S13C",
+      "name": "CERG_CONTROLS_MUTEX_HOST",
+      "lane_10map": "M-C1",
+      "parked": false,
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13c-cerg-controls-mutex-host-v1.0.0",
+          "required": true,
+          "dir": true
+        },
+        {
+          "name": "seated_row",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13c-cerg-controls-mutex-host-v1.0.0/SEATED_AS_ROW_13C.md",
+          "required": false
+        }
+      ],
+      "special": [],
+      "next_act": null
+    },
+    {
+      "id": "S13A",
+      "name": "RLDLOMLAN_GENERATION_ROUTING",
+      "lane_10map": "M-G0",
+      "parked": false,
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13a-rldlomlan-generation-routing-v1.0.0",
+          "required": true,
+          "dir": true
+        },
+        {
+          "name": "bind_host",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13a-rldlomlan-generation-routing-v1.0.0/scripts/bind-host.mjs",
+          "required": true
+        },
+        {
+          "name": "seated_row24",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector13a-rldlomlan-generation-routing-v1.0.0/SEATED_AS_ROW_24.md",
+          "required": false
+        }
+      ],
+      "special": [
+        "s13a_routing"
+      ],
+      "next_act": null
+    },
+    {
+      "id": "S16",
+      "name": "ALL_104_TERMINAL_GREEN",
+      "lane_10map": "M-C0",
+      "parked": false,
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector16-exhaustive-open-edge-closure-v1.0.0",
+          "required": true,
+          "dir": true
+        }
+      ],
+      "special": [],
+      "next_act": null
+    },
+    {
+      "id": "S17",
+      "name": "INFERENCE_CLASS",
+      "lane_10map": "M-A0",
+      "parked": false,
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector17-inference-class-constitutional-v1.0.0",
+          "required": true,
+          "dir": true
+        }
+      ],
+      "special": [],
+      "next_act": null
+    },
+    {
+      "id": "S25",
+      "name": "INCOMING",
+      "lane_10map": "M-A0",
+      "parked": false,
+      "files": [
+        {
+          "name": "package_dir",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector25-incoming-v1.0.0",
+          "required": true,
+          "dir": true
+        },
+        {
+          "name": "seated_row",
+          "in": "worktree",
+          "rel": "WORKFLOWS/agng-sector25-incoming-v1.0.0/SEATED_AS_ROW_25.md",
+          "required": false
+        }
+      ],
+      "special": [],
+      "next_act": null
+    }
+  ],
+  "sector_count": 25
+}

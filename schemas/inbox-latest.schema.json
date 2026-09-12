@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.inbox/1.0",
+  "title": "Lane inbox glance (read-only)",
+  "type": "object",
+  "required": ["schema", "measured_at", "lanes"],
+  "properties": {
+    "schema": { "const": "gbotar0.inbox/1.0" },
+    "measured_at": { "type": "string" },
+    "worktree": { "type": "string" },
+    "inbox_root": { "type": "string" },
+    "present": { "type": "boolean" },
+    "search_scope": { "type": ["array", "null"], "items": { "type": "string" } },
+    "read_only": { "const": true },
+    "notDrainAuthority": { "const": true },
+    "relay_has_no_own_inbox": { "const": true },
+    "ready_lanes": { "type": "array", "items": { "type": "string" } },
+    "inject_ready_lanes": { "type": "array", "items": { "type": "string" } },
+    "ready_total": { "type": "integer" },
+    "owner_inject_ready_total": { "type": "integer" },
+    "morn_ready_total": { "type": "integer" },
+    "incoming_total": { "type": "integer" },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "present"],
+        "properties": {
+          "id": { "type": "string" },
+          "path": { "type": "string" },
+          "present": { "type": "boolean" },
+          "incoming_count": { "type": "integer" },
+          "top_ready_count": { "type": "integer" },
+          "morn_count": { "type": "integer" },
+          "newest_incoming_mtime": { "type": ["string", "null"] },
+          "newest_incoming_name": { "type": ["string", "null"] },
+          "search_scope": { "type": ["array", "null"], "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

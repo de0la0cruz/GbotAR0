@@ -1,0 +1,91 @@
+{
+  "schema": "gbotar0.wave_automation/1.0",
+  "id": "STANDING",
+  "kind": "automation",
+  "law": "Not a DM. One packet. Nine coded TTYs. Concurrent start. Join on ExecutionReceipt. INJECTED ≠ DONE.",
+  "escalate": ["stall", "gate", "green-claim", "auth"],
+  "silent": ["A2", "C3", "G2", "G3"],
+  "never": [
+    "invent GREEN",
+    "LIVE",
+    "remint",
+    "Path-1",
+    "lift HOLD",
+    "compose WORK_ORDER.md",
+    "same-text broadcast"
+  ],
+  "assignments": [
+    {
+      "lane": "C0",
+      "card": "BUILD",
+      "sector": "S16",
+      "depends": [],
+      "unlocks": ["C1", "C2", "A1", "A3"],
+      "do": "C0 BUILD. Start. Unlock C1/C2/A1/A3 with ExecutionReceipt. Do not invent GREEN."
+    },
+    {
+      "lane": "C1",
+      "card": "CU",
+      "sector": "S15B",
+      "depends": ["C0"],
+      "unlocks": ["C0"],
+      "do": "C1 computer-use custody. Prep now. Join on C0 ExecutionReceipt. File yours back to C0."
+    },
+    {
+      "lane": "C2",
+      "card": "TEE",
+      "sector": "S14",
+      "depends": ["C0"],
+      "unlocks": ["C0"],
+      "do": "C2 LOCAL_TEE. Prep now. Join on C0 ExecutionReceipt. File yours back to C0."
+    },
+    {
+      "lane": "A1",
+      "card": "APORIA",
+      "sector": "S10.10",
+      "depends": ["C0"],
+      "unlocks": ["A0"],
+      "do": "A1 APORIA. Prep now. Join on C0 ExecutionReceipt. Unlock A0."
+    },
+    {
+      "lane": "A3",
+      "card": "REGEX",
+      "sector": "S12",
+      "depends": ["C0"],
+      "unlocks": ["A0"],
+      "do": "A3 REGEX_ASTSP_SSE. Prep now. Join on C0 ExecutionReceipt. Unlock A0."
+    },
+    {
+      "lane": "A0",
+      "card": "HANDOFF",
+      "sector": "S17",
+      "depends": ["A1", "A3"],
+      "unlocks": ["G0"],
+      "do": "A0 HANDOFF / independent verify. Prep now. Join on A1+A3 ExecutionReceipts. Unlock G0. No LIVE stamp."
+    },
+    {
+      "lane": "G0",
+      "card": "FAN",
+      "sector": "S13A",
+      "depends": ["A0"],
+      "unlocks": ["G1", "G4"],
+      "do": "G0 FAN / measure-relay. Prep now. Join on A0 ExecutionReceipt. Unlock G1/G4. S13 stays NOT_LIVE."
+    },
+    {
+      "lane": "G1",
+      "card": "MIRROR",
+      "sector": "S13",
+      "depends": ["G0"],
+      "unlocks": ["G0"],
+      "do": "G1 MIRROR_FABRIC. Prep now. Join on G0 ExecutionReceipt. File yours back to G0."
+    },
+    {
+      "lane": "G4",
+      "card": "PEER",
+      "sector": "S15A",
+      "depends": ["G0"],
+      "unlocks": ["G0"],
+      "do": "G4 AGENT_PEER_FABRIC. Prep now. Join on G0 ExecutionReceipt. File yours back to G0."
+    }
+  ]
+}

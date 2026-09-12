@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.lane_registry/1.0",
+  "title": "Mini Lane Registry",
+  "type": "object",
+  "required": ["schema", "host", "lanes"],
+  "properties": {
+    "schema": { "const": "gbotar0.lane_registry/1.0" },
+    "host": { "enum": ["MINI", "AIR"] },
+    "lanes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "lane_id", "role", "agent", "host", "agentastic_pane",
+          "terminal_session_id", "inbox", "injection_route",
+          "capabilities", "custody_scope", "status"
+        ],
+        "properties": {
+          "lane_id": { "type": "string" },
+          "mini_alias": { "type": "string" },
+          "role": { "type": "string" },
+          "agent": { "type": "string" },
+          "host": { "enum": ["MINI", "AIR"] },
+          "agentastic_pane": { "type": "string", "minLength": 8 },
+          "terminal_session_id": { "type": "string" },
+          "inbox": { "type": "string" },
+          "injection_route": { "type": "string" },
+          "capabilities": { "type": "array", "items": { "type": "string" } },
+          "custody_scope": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["ACTIVE", "HOLD", "SILENT", "ABSENT", "STALE"] },
+          "last_verified_at": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

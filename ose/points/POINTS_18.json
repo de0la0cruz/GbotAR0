@@ -1,0 +1,139 @@
+{
+  "schema": "gbotar0.ose.points/1.0",
+  "name": "Owner Sector Expeditor",
+  "count": 18,
+  "ai_rotation": [
+    "Codex",
+    "Grok",
+    "Claude"
+  ],
+  "schedule_note": "Hourly while live until 23:55 ET unless Owner sets another stop",
+  "points": [
+    {
+      "id": 1,
+      "key": "field_calibration",
+      "title": "Whole-field calibration",
+      "cmd": "horizon+planes",
+      "owner_ask": "Any plane-specific override today, or stay whole-field default?"
+    },
+    {
+      "id": 2,
+      "key": "sectors_20",
+      "title": "Twenty-sector scoreboard",
+      "cmd": "measure",
+      "owner_ask": "Any sector status you know changed that the scoreboard misses?"
+    },
+    {
+      "id": 3,
+      "key": "blockers",
+      "title": "Blocker laser (open predicates)",
+      "cmd": "blockers",
+      "owner_ask": "Which remaining S13/S13B predicate do you want closed this hour? Signer files PRESENT is not Gate4 OK."
+    },
+    {
+      "id": 4,
+      "key": "critical_path",
+      "title": "Critical-path honesty (HOLD vs WRITE_FORWARD)",
+      "cmd": "status/critical",
+      "owner_ask": "Any HOLD you want lifted or reaffirmed this hour?"
+    },
+    {
+      "id": 5,
+      "key": "triad",
+      "title": "Triad rouse / attest-GREEN",
+      "cmd": "triad",
+      "owner_ask": "If triad NOT_GREEN, approve rouse injects to M-A0/M-C0/M-G0 without waiting?"
+    },
+    {
+      "id": 6,
+      "key": "owner_stamp",
+      "title": "Owner-approve stamp path",
+      "cmd": "stamp-check",
+      "owner_ask": "Any pending owner-approve ids you want stamped from untagged zsh now?"
+    },
+    {
+      "id": 7,
+      "key": "inject",
+      "title": "Inject discipline",
+      "cmd": "inject-queue",
+      "owner_ask": "Any inject you intended that still sits only in chat (not on disk)?"
+    },
+    {
+      "id": 8,
+      "key": "desktop_cu",
+      "title": "Desktop CU rotation",
+      "cmd": "next-cu",
+      "owner_ask": "Need a desktop CU cycle this hour (Codex/Grok/Claude)?"
+    },
+    {
+      "id": 9,
+      "key": "capp0_ask",
+      "title": "Capp0 ask ready",
+      "cmd": "capp0-ask-ready",
+      "owner_ask": "Paste/run the Capp0 S13 ask now, or defer?"
+    },
+    {
+      "id": 10,
+      "key": "fanin_fanout",
+      "title": "Fan-in / fan-out SOPs",
+      "cmd": "fan-status",
+      "owner_ask": "Force a 10-lane fan-in to M-A0 this hour?"
+    },
+    {
+      "id": 11,
+      "key": "namespace",
+      "title": "Namespace collision guard",
+      "cmd": "namespace-check",
+      "owner_ask": null
+    },
+    {
+      "id": 12,
+      "key": "regex_rails",
+      "title": "REGEX rails (no GENERATE waste)",
+      "cmd": "regex-check",
+      "owner_ask": "Keep GENERATE hold as written in state/HOLDS.md, or change the Owner file?"
+    },
+    {
+      "id": 13,
+      "key": "hosts_bridge",
+      "title": "Host / Mini-Air bridge map",
+      "cmd": "hosts",
+      "owner_ask": "Air hop/replica work this hour, or Mini-only?"
+    },
+    {
+      "id": 14,
+      "key": "search_proof",
+      "title": "Search / proof axioms",
+      "cmd": "axioms-ping",
+      "owner_ask": null
+    },
+    {
+      "id": 15,
+      "key": "plane_constitutions",
+      "title": "Plane constitutions on disk",
+      "cmd": "planes",
+      "owner_ask": null
+    },
+    {
+      "id": 16,
+      "key": "doctor_mirror",
+      "title": "Doctor + mirror keep-fresh",
+      "cmd": "doctor",
+      "owner_ask": null
+    },
+    {
+      "id": 17,
+      "key": "receipts",
+      "title": "Receipts shelf",
+      "cmd": "receipts-index",
+      "owner_ask": null
+    },
+    {
+      "id": 18,
+      "key": "anti_perspectival",
+      "title": "Anti-perspectival rules",
+      "cmd": "anti-check",
+      "owner_ask": "Any intentional perspectival exception (Grok-only chase) this hour?"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GbotAR0 measured sector row",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "lane_10map",
+    "state",
+    "measured_at",
+    "predicates",
+    "source_measure_digest"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "lane_10map": { "type": ["string", "null"] },
+    "package": { "type": ["string", "null"] },
+    "package_relpath": { "type": ["string", "null"] },
+    "state": { "type": "string" },
+    "measured_at": { "type": "string" },
+    "holds": { "type": "array", "items": { "type": "string" } },
+    "next_act": { "type": ["string", "null"] },
+    "next_act_owner": { "type": ["string", "null"] },
+    "source_measure_digest": { "type": "string" },
+    "predicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "measured_at"],
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "string" },
+          "path": { "type": ["string", "null"] },
+          "sha256": { "type": ["string", "null"] },
+          "bytes": { "type": ["integer", "null"] },
+          "measured_at": { "type": "string" },
+          "present": { "type": "boolean" },
+          "search_scope": { "type": "array", "items": { "type": "string" } },
+          "positive_control": { "type": ["object", "null"] }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "predicates": {
+        "contains": {
+          "properties": { "value": { "const": "ABSENT" } }
+        }
+      }
+    }
+  },
+  "then": {
+    "description": "Any ABSENT predicate must carry search_scope (enforced in measure, not only schema)"
+  }
+}
