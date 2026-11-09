@@ -296,11 +296,20 @@ class WFTests(unittest.TestCase):
             conn.close()
         r = self.kernel.drain(do_unpark_live=False)
         self.assertEqual(r.get("action"), "cp_idle", r)
+        self.assertFalse(r.get("escalate"), r)
+        self.assertTrue(r.get("ok"), r)
         conn = self._conn()
         try:
             self.assertEqual(self.db.get_cp(conn), "WO-NEXT")
         finally:
             conn.close()
+
+    def test_drain_empty_kernel_still_escalates(self) -> None:
+        """No CP row is empty-spine, not a done terminal. Speak once."""
+        r = self.kernel.drain(do_unpark_live=False)
+        self.assertEqual(r.get("action"), "cp_idle", r)
+        self.assertTrue(r.get("escalate"), r)
+        self.assertFalse(r.get("ok"), r)
 
     def test_09_capsule_success_writes_next_cp_packet(self) -> None:
         self._seed()

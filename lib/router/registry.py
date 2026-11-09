@@ -68,7 +68,7 @@ def verify_lane(
     *,
     update_registry: bool = False,
 ) -> dict[str, Any]:
-    """Verify expected session alive + identity match. App owns reconciliation."""
+    """Fresh exact identity check. Never auto-rebind or refresh stale claims."""
     reg = registry or load_registry()
     lid = normalize_lane(lane_id)
     lane = get_lane(reg, lid) if lid else None
@@ -86,71 +86,13 @@ def verify_lane(
         result["block_reason"] = "UNROUTED — lane not in Mini registry"
         return result
 
-    live = load_route_live(reg)
-    if not live:
-        result["route_status"] = "ROUTE_STALE"
-        result["block_reason"] = "ROUTE_STALE — route-live-LATEST.json missing"
-        return result
+    from .panes import resolve_vocal
 
-    roles = live.get("roles") or {}
-    role = roles.get(lid)
-    if not role:
-        # try mini alias key
-        for k, v in roles.items():
-            if (v.get("mini") or "").upper() in {lid, lane.get("mini_alias")}:
-                role = v
-                break
-    if not role:
-        result["route_status"] = "RECIPIENT_OFFLINE"
-        result["block_reason"] = f"RECIPIENT_OFFLINE — {lid} absent from route-live"
-        return result
-
-    result["live"] = {
-        "session_name": role.get("session_name"),
-        "terminal_id": role.get("terminal_id"),
-        "agent_cli": role.get("agent_cli"),
-        "present": role.get("present"),
-        "status": role.get("status"),
-        "endpoint_subject": role.get("endpoint_subject"),
-    }
-    present = bool(role.get("present")) and str(role.get("status", "")).upper() in {
-        "LIVE", "ACTIVE", "PRESENT", "OK"
-    }
-    result["alive"] = present
-    expected_pane = (lane.get("agentastic_pane") or "").upper()
-    live_pane = (role.get("terminal_id") or "").upper()
-    # match full UUID or short 8-char prefix used in ROSTER
-    identity = False
-    if expected_pane and live_pane:
-        identity = (
-            expected_pane == live_pane
-            or expected_pane.startswith(live_pane[:8])
-            or live_pane.startswith(expected_pane[:8])
-        )
-    result["identity_match"] = identity
-
-    if present and identity:
-        result["route_status"] = "READY_TO_INJECT"
-        result["block_reason"] = None
-    elif present and not identity:
-        # reconcile: update expected to live if same lane identity by mini alias
-        result["updated_pane"] = role.get("terminal_id")
-        result["route_status"] = "READY_TO_INJECT"
-        result["block_reason"] = None
-        result["note"] = "pane drifted; reconciled from route-live"
-        if update_registry and lid in (reg.get("lanes") or {}):
-            reg["lanes"][lid]["agentastic_pane"] = role.get("terminal_id")
-            reg["lanes"][lid]["terminal_session_id"] = role.get("session_name") or lane.get("terminal_session_id")
-            reg["lanes"][lid]["last_verified_at"] = result["verified_at"]
-            REGISTRY_PATH.write_text(json.dumps(reg, indent=2) + "\n", encoding="utf-8")
-    else:
-        result["route_status"] = "ROUTE_STALE"
-        result["block_reason"] = "ROUTE_STALE — lane not LIVE in route-live"
-
-    if present and lid in (reg.get("lanes") or {}) and update_registry:
-        reg["lanes"][lid]["last_verified_at"] = result["verified_at"]
-        if result.get("updated_pane"):
-            reg["lanes"][lid]["agentastic_pane"] = result["updated_pane"]
-        REGISTRY_PATH.write_text(json.dumps(reg, indent=2) + "\n", encoding="utf-8")
-
+    current = resolve_vocal(lid, registry=reg, probe=True)
+    exact = bool(current.get("ok") and current.get("live_verified"))
+    result.update(alive=exact, identity_match=exact, live=current,
+                  route_status="READY_TO_INJECT" if exact else "ROUTE_STALE",
+                  block_reason=current.get("block_reason"), registry_updated=False)
+    if update_registry:
+        result["note"] = "Verification does not change identity bindings; use an explicitly authorized rebind."
     return result

@@ -29,6 +29,12 @@ SEQUENCES = (
     "slack",
     "gap",
     "complete",
+    "ir-tty",
+    "spine-verify",
+    "lane-close",
+    "write-chase",
+    "front-run",
+    "spine-advance",
 )
 COMPACT = ("gap", "complete", "attest")
 ARROW = "inspect the preceding result, then decide whether to continue or stop"

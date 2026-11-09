@@ -272,9 +272,16 @@ def cmd_send(argv: list[str]) -> int:
     Inbox write is SPOOL_ONLY. --act owns the second hop (tty-inject) and
     refuses sent-to-lane unless cli_confirmed.
     """
+    if "--capsule" in argv:
+        from ir_capsule.transport import route
+        result = route(argv)
+        _print_json(result)
+        return 0 if result.get("ok") else 1
     usage = (
         "usage: router send <PANE|A0|C0|G0|M-A0|...> <text|->\n"
         "   or: router send <TARGET> --file PATH [--act]\n"
+        "   or: router send <LANE> --capsule PATH --expect SHA [--file CONTEXT] [--act]\n"
+        "capsule mode previews by default; --act sends through the existing route.\n"
         "law: inbox write = SPOOL_ONLY. sent-to-inbox ≠ on-TTY — run tty-inject.\n"
         "--act: tty-inject the same card; ok only after cli_confirmed.\n"
         "hard rule: never bare `dev send` — use this or bin/gbotar0-dev-send."

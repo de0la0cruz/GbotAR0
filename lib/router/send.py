@@ -83,6 +83,10 @@ def resolve_pane(target: str) -> dict[str, Any]:
             "pane": vocal.get("pane"),
             "route_live": vocal.get("source"),
         }
+    if vocal.get("lane"):
+        # Do not bypass a failed live check by rereading the same stale cache.
+        return {"role": vocal.get("lane"), "mini": vocal.get("mini"), "pane": None,
+                "block_reason": vocal.get("block_reason"), "route_live": vocal.get("source")}
     role = ROLE_ALIASES.get(t.upper()) or ROLE_ALIASES.get(t)
     live_path = _route_live_path()
     live: dict[str, Any] = {}
@@ -153,23 +157,37 @@ def send_raw(
     record: bool = True,
     message_id: str | None = None,
     to_lane: str | None = None,
+    ir_capsule: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Positional `dev send PANE TEXT`. Refreshes LAST_SEND + DeliveryReceipt on success/fail.
 
     Card identity must survive the land. Do not mint IR.X.*.raw when the lane is known.
     """
-    resolved = resolve_pane(target)
+    from .send_health import preflight
+    resolved = preflight(target, _dev_bin(), primary_required=True) if ir_capsule is not None else preflight(target, _dev_bin())
     pane = resolved.get("pane")
     if not pane:
         return {
             "ok": False,
-            "error": f"cannot resolve pane for target={target!r}",
+            "error": resolved.get("code", "E3_INSTANCE_REBOUND"),
             "resolved": resolved,
         }
-    argv = _send_argv(str(pane), text)
+    if to_lane and ROLE_ALIASES.get(to_lane.upper(), to_lane.upper()) != resolved.get("role"):
+        return {"ok": False, "error": "LANE_SUBJECT_MISMATCH", "resolved": resolved}
+    argv = [resolved["dev"], "--instance", resolved["instance"], "send", str(pane), text]
     if not argv:
         return {"ok": False, "error": "`dev` not on PATH", "resolved": resolved}
 
+    capsule_claim = None
+    if ir_capsule is not None:
+        from ir_capsule.transport import guard, claim
+        try:
+            guard(ir_capsule, text, resolved.get("role"), message_id, home=HOME)
+            from ir_capsule import core
+            core.write_once(core.local_path(HOME, ir_capsule["ttyPath"]), text.encode("utf-8"))
+            capsule_claim = claim(ir_capsule, message_id, home=HOME)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            return {"ok": False, "error": str(exc), "automaticRetry": False, "resolved": resolved}
     proc = subprocess.run(argv, capture_output=True, text=True, check=False)
     at = _now_iso()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -202,7 +220,7 @@ def send_raw(
         "title": text.strip().splitlines()[0][:160] if text.strip() else None,
     }
     try:
-        tty_path = write_outbox_tty(msg_id, text)
+        tty_path = Path(ir_capsule["ttyPath"]) if ir_capsule is not None else write_outbox_tty(msg_id, text)
         delivery["tty_path"] = str(tty_path)
     except ValueError:
         delivery["tty_path"] = None
@@ -224,6 +242,11 @@ def send_raw(
         ),
         "next_verb": "tty-inject" if inbox_ok else "STOP",
     }
+    if ir_capsule is not None:
+        delivery["irCapsule"] = ir_capsule
+        delivery["irSendClaim"] = capsule_claim
+        out["irCapsule"] = ir_capsule
+        out["irSendClaim"] = capsule_claim
     if record:
         payload = record_delivery(delivery)
         out["last_send"] = payload

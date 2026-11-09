@@ -236,7 +236,10 @@ def list_mcp_on_pane(pane: str, *, root: str | None = None) -> list[dict[str, An
         if tid != want:
             continue
         rid = str(env.get("AEN_ROOT_ID") or "").strip().upper() or None
-        if root_u and rid != root_u:
+        cid = str(env.get("AEN_CHILD_ID") or "").strip().upper() or None
+        # Children launch with AEN_CHILD_ID only (see aen-triad-codex-launch.mjs).
+        # Roots use AEN_ROOT_ID. Match either so write-inject can see child MCP.
+        if root_u and rid != root_u and cid != root_u:
             continue
         out.append(
             {
@@ -244,6 +247,7 @@ def list_mcp_on_pane(pane: str, *, root: str | None = None) -> list[dict[str, An
                 "ppid": ppid,
                 "cmd": cmd,
                 "AEN_ROOT_ID": rid,
+                "AEN_CHILD_ID": cid,
                 "AGENTASTIC_TERMINAL_ID": tid,
                 "AEN_ENDPOINT_SUBJECT": env.get("AEN_ENDPOINT_SUBJECT"),
             }
@@ -517,6 +521,21 @@ def _normalize_provider_cmd(raw: str, kind: str) -> dict[str, Any]:
         return {"ok": False, "reason": "grok command not recoverable", "lifecycle": "STOP"}
 
     if kind == "codex":
+        # Preserve -c / config flags that sit between codex and resume (Owner t2067u / t2088u).
+        # e.g. "codex -c check_for_update_on_startup=false resume <uuid>"
+        m_cfg = re.search(
+            r"(?:^|\s)(codex(?:\s+-c\s+\S+)*\s+(?:resume|--resume)\s+"
+            + UUID_RE.pattern
+            + r")",
+            text_norm,
+            re.I,
+        )
+        if m_cfg:
+            cmd = m_cfg.group(1)
+            cmd = re.sub(r"(?i)codex((?:\s+-c\s+\S+)*)\s+--resume\s+", r"codex\1 resume ", cmd)
+            sess = UUID_RE.search(cmd)
+            if sess:
+                return {"ok": True, "command": cmd.strip(), "session": sess.group(0), "normalized": True}
         m = re.search(
             r"(?:^|\s)(codex(?:\s+resume|\s+--resume)\s+" + UUID_RE.pattern + r")",
             text_norm,
@@ -526,10 +545,21 @@ def _normalize_provider_cmd(raw: str, kind: str) -> dict[str, Any]:
             cmd = m.group(1)
             cmd = re.sub(r"(?i)codex\s+--resume\s+", "codex resume ", cmd)
             return {"ok": True, "command": cmd.strip(), "session": UUID_RE.search(cmd).group(0)}
-        # node …/codex resume <uuid>
-        m2 = re.search(r"codex\s+resume\s+(" + UUID_RE.pattern + r")", text_norm, re.I)
+        # node …/codex resume <uuid> (flags may precede resume)
+        m2 = re.search(
+            r"codex(?:\s+-c\s+\S+)*\s+(?:resume|--resume)\s+(" + UUID_RE.pattern + r")",
+            text_norm,
+            re.I,
+        )
         if m2:
-            return {"ok": True, "command": f"codex resume {m2.group(1)}", "session": m2.group(1)}
+            # rebuild with any -c flags found
+            flags = re.findall(r"\s-c\s+(\S+)", text_norm)
+            mid = "".join(f" -c {f}" for f in flags)
+            return {
+                "ok": True,
+                "command": f"codex{mid} resume {m2.group(1)}".strip(),
+                "session": m2.group(1),
+            }
         return {
             "ok": False,
             "reason": "codex session id not recoverable — fail closed",
@@ -713,15 +743,21 @@ def relaunch_via_send(
 
 def attest_ask(lane: str, pane: str, *, workspace: str | None = None, endpoint: str | None = None) -> str:
     """Short ask for two-call aen_attest on that root/endpoint only. Relay does not attest."""
+    from .aen_endpoint import attest_do, derive_endpoint_subject, legal_root
+
+    lid = legal_root(lane) or str(lane or "").strip().upper()
+    ep = derive_endpoint_subject(lid, endpoint=endpoint, workspace=workspace, pane=pane)
+    if ep:
+        return attest_do(lid, endpoint=ep)
     ws = (workspace or "").strip().upper() or None
-    ep = (endpoint or "").strip()
-    if not ep and ws and pane:
-        ep = f"agentastic://{ws}/{pane}/{lane}"
-    if not ep:
-        ep = f"(recover endpoint with pane {pane} root {lane})"
+    raw = (endpoint or "").strip()
+    if not raw and ws and pane:
+        raw = f"agentastic://{ws}/{pane}/{lid}"
+    if not raw:
+        raw = f"(recover endpoint with pane {pane} root {lid})"
     return (
-        f"AEN_ROOT_ID={lane} (legal root; never M-*). "
-        f"Two-call aen_attest this pane only. endpoint={ep}. "
+        f"AEN_ROOT_ID={lid} (legal root; never M-*). "
+        f"Two-call aen_attest this pane only. endpoint={raw}. "
         f"Challenge then echo same endpoint then aen_status. "
         f"Host AEN_ROOT_ID unset. Relay does not attest. Do not wait on Air."
     )
@@ -765,10 +801,13 @@ def plan_lane(
     agent = find_agent_on_pane(pane)
     recovered = recover_relaunch_command(pane, lane=lane, agent=agent, rpc_fn=rpc_fn)
     mcp = mcp_up(pane, lane)
+    from .aen_endpoint import derive_endpoint_subject
+
     ws = recovered.get("workspace") or ((agent or {}).get("env") or {}).get("AGENTASTIC_WORKSPACE_ID")
     endpoint = recovered.get("endpoint") or ((mcp.get("proc") or {}) if mcp else {}).get("AEN_ENDPOINT_SUBJECT")
+    endpoint = derive_endpoint_subject(lane, endpoint=endpoint, workspace=ws, pane=pane) or endpoint
     if not endpoint and ws:
-        endpoint = f"agentastic://{ws}/{pane}/{lane}"
+        endpoint = derive_endpoint_subject(lane, workspace=ws, pane=pane)
     return {
         "ok": bool(recovered.get("ok")) and bool(pane),
         "lane": lane,

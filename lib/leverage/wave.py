@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from mirror import HOME  # type: ignore
+from leverage.mirror import HOME
 
 WAVE_DIR = HOME / "state/wave"
 WAVE_PATH = WAVE_DIR / "CURRENT.json"
@@ -168,7 +168,7 @@ def wave_is_open(w: dict[str, Any] | None = None) -> bool:
 
 def wave_projects_open(w: dict[str, Any] | None = None) -> bool:
     """OPEN and not stale. Stale OPEN must not outrank a Gate4 successor."""
-    from successor import successor_overlays_wave, wave_is_stale  # type: ignore
+    from leverage.successor import successor_overlays_wave, wave_is_stale
 
     w = w if isinstance(w, dict) else load_wave()
     if not wave_is_open(w):
@@ -176,7 +176,7 @@ def wave_projects_open(w: dict[str, Any] | None = None) -> bool:
     if wave_is_stale(w):
         return False
     try:
-        from successor import discover_gate4_successor  # type: ignore
+        from leverage.successor import discover_gate4_successor
 
         succ = discover_gate4_successor(newer_than=str((w or {}).get("opened_at") or "") or None)
         if successor_overlays_wave(w, succ):
@@ -202,7 +202,7 @@ def wave_sector_ids(w: dict[str, Any] | None = None) -> list[str]:
 
 def wave_play_overlay(w: dict[str, Any] | None = None) -> dict[str, Any] | None:
     """PLAY card. Fresh Gate4 successor mutes a stale OPEN wave."""
-    from successor import (  # type: ignore
+    from leverage.successor import (
         discover_gate4_successor,
         successor_overlays_wave,
         successor_play_card,
@@ -215,6 +215,20 @@ def wave_play_overlay(w: dict[str, Any] | None = None) -> dict[str, Any] | None:
         succ = discover_gate4_successor()
     except Exception:
         succ = None
+    try:
+        import sys
+        from pathlib import Path as _P
+
+        _lib = str(_P(__file__).resolve().parents[1])
+        if _lib not in sys.path:
+            sys.path.insert(0, _lib)
+        from spine.cursor import refresh_play_from_cursor  # type: ignore
+
+        cursor_play = refresh_play_from_cursor(successor=succ, wave=w)
+        if cursor_play:
+            return cursor_play
+    except Exception:
+        pass
     if succ and successor_overlays_wave(w, succ):
         return successor_play_card(succ, w)
     if wave_is_stale(w):

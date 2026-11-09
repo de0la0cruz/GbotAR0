@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.watcher-last/1.0",
+  "title": "Watcher LAST receipt",
+  "type": "object",
+  "required": [
+    "schema",
+    "atUtc",
+    "host",
+    "tier",
+    "provider",
+    "digest",
+    "nextExact",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gbotar0.watcher-last/1.0"
+    },
+    "atUtc": {
+      "type": "string"
+    },
+    "host": {
+      "enum": [
+        "box",
+        "mini"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "provider": {
+      "enum": [
+        "Codex",
+        "Grok",
+        "Claude"
+      ]
+    },
+    "digest": {
+      "type": "string"
+    },
+    "nextExact": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "SILENT",
+        "DELTA",
+        "WAKE",
+        "BLOCKED",
+        "DONE"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "wakeFace": {
+      "type": "boolean"
+    },
+    "ownerWord": {
+      "type": "string"
+    }
+  }
+}\n

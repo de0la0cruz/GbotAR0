@@ -277,8 +277,37 @@ class MayAct(unittest.TestCase):
         self.assertEqual(rec["verdict"], "ALLOW")
         self.assertEqual(rec["schema"], "gbotar0.may-act/1.0")
 
-    def test_block_host_flapping(self):
-        with patch("may_act._load_slim", return_value=self._slim(host={"pulse": "FLAPPING", "raw_state": "CU_FLAPPING"})):
+    def test_offline_still_blocks_inject(self):
+        with patch("may_act._load_slim", return_value=self._slim(host={"pulse": "OFFLINE", "raw_state": "DISCONNECTED"})):
+            rec = may_act("inject")
+        self.assertEqual(rec["verdict"], "BLOCK")
+        self.assertIn("OFFLINE", rec["reason"])
+
+    def test_mirror_flap_allows_inject_when_panes_live(self):
+        slim = self._slim(
+            host={"pulse": "FLAPPING", "raw_state": "CU_FLAPPING", "live_panes": 3},
+            inbox_now={"last_send": {"delivery": "OK", "path": "/tmp/x"}},
+        )
+        with patch("may_act._load_slim", return_value=slim):
+            rec = may_act("inject")
+        self.assertEqual(rec["verdict"], "ALLOW")
+
+    def test_mirror_flap_holds_non_inject(self):
+        slim = self._slim(
+            host={"pulse": "FLAPPING", "raw_state": "CU_FLAPPING", "live_panes": 3},
+            inbox_now={"last_send": {"delivery": "OK", "path": "/tmp/x"}},
+        )
+        with patch("may_act._load_slim", return_value=slim):
+            rec = may_act("unpark")
+        self.assertEqual(rec["verdict"], "HOLD")
+        self.assertIn("mirror-flap", rec["reason"])
+
+    def test_flapping_without_liveness_blocks_inject(self):
+        slim = self._slim(
+            host={"pulse": "FLAPPING", "raw_state": "CU_FLAPPING", "live_panes": 0},
+            inbox_now={"last_send": {"delivery": "MISSING", "path": "/tmp/x"}},
+        )
+        with patch("may_act._load_slim", return_value=slim):
             rec = may_act("inject")
         self.assertEqual(rec["verdict"], "BLOCK")
         self.assertIn("FLAPPING", rec["reason"])

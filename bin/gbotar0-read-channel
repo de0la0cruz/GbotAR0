@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Play: read either side of the two-way file channel.
+# Usage: gbotar0 read-channel cursor|grok
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+side="${1:-}"
+case "$side" in
+  cursor|from-cursor|FROM_CURSOR)
+    f="$ROOT/inbox-outbox/FROM_CURSOR.txt" ;;
+  grok|to-cursor|FROM_GROK|FROM_GROK_BOT)
+    f="$ROOT/inbox-outbox/FROM_GROK_BOT.txt" ;;
+  -h|--help|"")
+    echo "gbotar0 read-channel cursor|grok" >&2
+    exit 2 ;;
+  *)
+    echo "read-channel: want cursor|grok, got: $side" >&2
+    exit 2 ;;
+esac
+if [[ ! -f "$f" ]]; then
+  echo "ABSENT $f"
+  exit 1
+fi
+echo "CHANNEL $f"
+cat "$f"

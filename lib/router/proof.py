@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from .delivery import LAST_SEND, RECEIPTS, parse_card_identity
+from .delivery_evidence import effective_delivery, typed_confirmed
 
 DEFAULT_IN_FLIGHT_NOTE = "INJECTED ≠ DONE — execution in flight"
 DEFAULT_CLOSED_NOTE = "INJECTED ≠ DONE closed"
@@ -31,7 +32,7 @@ def load_delivery(message_id: str | None) -> dict[str, Any] | None:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return None
-    return data if isinstance(data, dict) else None
+    return effective_delivery(data) if isinstance(data, dict) else None
 
 
 def landed_instruction(delivery: dict[str, Any] | None) -> str | None:
@@ -67,16 +68,17 @@ def last_send_typed(message_id: str | None) -> bool:
         last = json.loads(LAST_SEND.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return False
-    return isinstance(last, dict) and str(last.get("message_id") or "") == mid and bool(last.get("cli_confirmed"))
+    return isinstance(last, dict) and str(last.get("message_id") or "") == mid and typed_confirmed(last)
 
 
 def delivery_typed(delivery: dict[str, Any] | None, message_id: str | None = None) -> bool:
-    """Work card is on TTY. LAST_SEND confirm beats a rebound-clobbered receipt."""
+    """Only an exact same-card confirmed receipt proves typing, not a loose flag."""
     rec = delivery if isinstance(delivery, dict) else {}
     mid = (message_id or rec.get("message_id") or "").strip() or None
-    if rec.get("cli_confirmed") or rec.get("already_typed") or rec.get("tty_typed"):
-        return True
-    return last_send_typed(mid)
+    if mid and rec.get("message_id") and rec["message_id"] != mid:
+        return False
+    # Do not override explicit uncertain/failed evidence with a mutable pointer.
+    return typed_confirmed(rec)
 
 
 def is_spool_delivery(delivery: dict[str, Any] | None) -> bool:
@@ -87,7 +89,7 @@ def is_spool_delivery(delivery: dict[str, Any] | None) -> bool:
     status = str(delivery.get("delivery") or "")
     if lc in {"BLOCKED", "TERMINAL_FAIL", "FAILED"} or status in {"FAILED", "BLOCKED"}:
         return False
-    if delivery.get("cli_confirmed") or delivery_typed(delivery, delivery.get("message_id") if delivery else None):
+    if delivery_typed(delivery, delivery.get("message_id") if delivery else None):
         return False
     if delivery.get("spool") is True or delivery.get("observed"):
         return True

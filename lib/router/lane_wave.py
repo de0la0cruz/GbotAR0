@@ -188,8 +188,8 @@ def classify_lane(lane: str, assignment: dict[str, Any] | None = None) -> dict[s
     state = "unsent"
     if not delivery.get("found") and not delivery.get("message_id"):
         state = "unsent"
-    elif lc_d in {"BLOCKED", "TERMINAL_FAIL", "FAILED"}:
-        state = "stall"
+    elif not exe and not delivery_typed(full, mid):
+        state = "reconcile"
     elif lc_e == "TERMINAL_FAIL":
         state = "stall"
     elif lc_e == "BLOCKED":
@@ -214,7 +214,7 @@ def classify_lane(lane: str, assignment: dict[str, Any] | None = None) -> dict[s
         state = "spooled"
     elif lc_d in {"READY_TO_INJECT", "PACKAGED"}:
         state = "unsent"
-    escalate = state in {"stall", "gate", "green-claim", "auth", "spooled", "write-due"}
+    escalate = state in {"stall", "gate", "green-claim", "auth", "spooled", "write-due", "reconcile"}
     return {
         "lane": lane,
         "state": state,

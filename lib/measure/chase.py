@@ -11,6 +11,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from router.delivery_evidence import effective_delivery, typed_confirmed
 
 HEADER_RE = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s*$", re.M)
 LANE_RE = re.compile(r"^M-([ACG])(\d+)$", re.I)
@@ -37,8 +38,8 @@ def _owes_er(delivery_status: str, er_lc: str | None) -> tuple[bool, str | None]
     """Who still owes an ExecutionReceipt write — not who is blocked on a parent."""
     if delivery_status == "RECORDED" and er_lc in ("ABSENT", None):
         return True, "ER_ABSENT"
-    if er_lc in _ER_IN_FLIGHT:
-        return True, f"ER_{er_lc}"
+    # RECEIVED closes the acknowledgement write, not the product work.
+    # Execution pending is reported separately, never manufactured ER debt.
     if er_lc in _ER_TERMINAL:
         return False, None
     return False, None
@@ -145,12 +146,10 @@ def _latest_delivery_for_lane(
                     rec["_latest_pointer"] = str(p)
                     rec["inject_sha"] = latest.get("inject_sha") or rec.get("inject_sha")
                     rec["delivery_path"] = str(dpath)
-                    if latest.get("lifecycle"):
-                        rec["lifecycle"] = latest.get("lifecycle")
-                    return rec
+                    return effective_delivery(rec)
                 except Exception:
                     pass
-            return latest
+            return effective_delivery(latest)
 
     if not receipts.is_dir():
         return None
@@ -176,7 +175,7 @@ def _latest_delivery_for_lane(
         if best is None or (at and (best_at is None or at > best_at)):
             best = {**rec, "delivery_path": str(p)}
             best_at = at
-    return best
+    return effective_delivery(best) if best else None
 
 
 def _execution_receipt(
@@ -194,7 +193,7 @@ def _execution_receipt(
         from router.execution import load_execution_receipt  # type: ignore
 
         typed = load_execution_receipt(msg_id)
-        if typed:
+        if typed and typed.get("message_id") == msg_id:
             age = _age_s(typed.get("at"))
             return {
                 "present": True,
@@ -239,7 +238,7 @@ def _execution_receipt(
         if not isinstance(data, dict):
             continue
         # Typed ER file
-        if "lifecycle" in data and data.get("message_id") and "execution" in p.name.lower():
+        if "lifecycle" in data and data.get("message_id") == msg_id and "execution" in p.name.lower():
             age = _age_s(data.get("at"))
             return {
                 "present": True,
@@ -259,6 +258,8 @@ def _execution_receipt(
                     er_data = json.loads(er_path.read_text(encoding="utf-8"))
                 except Exception:
                     er_data = {}
+                if not isinstance(er_data, dict) or er_data.get("message_id") != msg_id:
+                    continue
                 age = _age_s((er_data or {}).get("at") if isinstance(er_data, dict) else None)
                 return {
                     "present": True,
@@ -368,11 +369,12 @@ def _ack_seen(
 
     if typed_seen or typed_ack:
         return {
-            "seen": True if typed_seen or typed_ack else False,
+            "seen": None,
+            "inbox_contains_message": typed_seen,
             "ack": typed_ack,
             "path": str(path),
             "ack_source": "typed",
-            "note": "message_id in pane ⇒ seen; ACK <message_id> ⇒ ack",
+            "note": "inbox contains card, not TTY observation; exact ACK <message_id> is acknowledgement only",
         }
 
     # Heuristic fallback (header ≥ delivery)
@@ -386,12 +388,14 @@ def _ack_seen(
         chunk = text[headers[-1].end() : headers[-1].end() + 600].upper()
         ack = any(tok in chunk for tok in ("ACK", "RECEIVED", "EXECUTIONRECEIPT", "DONE"))
     return {
-        "seen": seen,
-        "ack": ack,
+        "seen": None,
+        "ack": False,
+        "heuristic_seen": seen,
+        "heuristic_ack": ack,
         "path": str(path),
         "last_header_at": last_hdr,
-        "ack_source": "heuristic" if (seen or ack) else None,
-        "note": "inbox header ≥ delivery.at ⇒ seen (heuristic fallback)",
+        "ack_source": None,
+        "note": "inbox timestamp/activity is not exact-card observation or acknowledgement",
     }
 
 
@@ -466,8 +470,10 @@ def chase_wave_lanes(
             delivery_status = "ABSENT"
         elif unrecorded:
             delivery_status = "DELIVERY_UNRECORDED"
-        else:
+        elif typed_confirmed(delivery):
             delivery_status = "RECORDED"
+        else:
+            delivery_status = effective_delivery(delivery)["lifecycle"]
 
         pane_live = mini in live
         inbox_present = False
@@ -516,12 +522,15 @@ def chase_wave_lanes(
                 "delivery_age_s": age,
                 "delivery_path": (delivery or {}).get("delivery_path"),
                 "ack": ack.get("ack"),
-                "seen": ack.get("seen"),
+                "seen": (delivery or {}).get("observed"),
+                "observation_status": (delivery or {}).get("observation_status"),
                 "ack_source": ack.get("ack_source"),
                 "ack_note": ack.get("note"),
                 "execution_receipt": er,
                 "execution_lifecycle": er_lc,
                 "execution_present": bool(er.get("present")),
+                "execution_pending": er_lc in _ER_IN_FLIGHT,
+                "router_backlog": bool(delivery) and not typed_confirmed(delivery),
                 "er_stale": er_stale,
                 "owes_er": owes,
                 "owe_reason": owe_reason,
@@ -550,6 +559,8 @@ def chase_wave_lanes(
         "unrecorded_n": unrecorded_n,
         "who_owes": who_owes,
         "who_owes_n": len(who_owes),
+        "execution_pending_n": sum(x["execution_pending"] for x in lanes_out),
+        "router_backlog_n": sum(x["router_backlog"] for x in lanes_out),
         "er_stale_after_s": er_stale_after_s,
         "law": "STANDING + OPEN; DeliveryReceipt ≠ ExecutionReceipt; INJECTED ≠ DONE",
     }

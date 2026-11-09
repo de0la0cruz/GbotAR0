@@ -15,6 +15,11 @@ slack      measure_tree → cp_status → list_ready
 gap        state_delta → receipt_gap → successor_preview
 complete   lane_receipt → lane_join → cp_status
 ir-tty     stamp → route send --file → tty-inject → land
+spine-verify  pin → land → receipt_gap
+lane-close    land → pin evidence → complete
+write-chase   write_inject → land
+front-run     clock look → named lean watches → exact receipt → one notification
+spine-advance stamp-on-disk → ir-tty → land
 ```
 
 LOOK: `receipt_gap` · `state_delta` · `successor_preview` · `resume_check`  

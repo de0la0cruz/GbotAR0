@@ -192,6 +192,20 @@ FOLLOW: dict[str, dict[str, Any]] = {
         "never": ["second writer", "paste"],
         "default": {"name": "STOP", "reason": "verify gbotar0 version == card.version"},
     },
+    "pin": {
+        "never": ["MATCH as fire", "lane_wave", "invent GREEN"],
+        "default": {"name": "STOP", "reason": "MATCH ≠ act"},
+    },
+    "land": {
+        "never": ["start repair", "invent GREEN", "tight-resend"],
+        "write-due": {"name": "write_inject", "kind": "command", "act": True, "auto": True, "mandated": True},
+        "spooled": {"name": "tty_inject", "kind": "command", "act": True, "auto": True, "mandated": True},
+        "default": {"name": "STOP", "reason": "land closed · RECEIVED ≠ DONE"},
+    },
+    "capp0_send": {
+        "never": ["PASTE_LANDED as SIGNED", "fifth injector", "Owner private key"],
+        "default": {"name": "STOP", "reason": "PASTE_LANDED ≠ SIGNED"},
+    },
     "chase": {
         "never": ["bot-mcp", "lane_wave", "triad_fire on holdout", "G1 auto"],
         "stall": {"name": "STOP", "reason": "stall once"},
@@ -277,6 +291,11 @@ ALIASES = {
     "update apply": "update_apply",
     "update pull": "update_apply",
     "throughput chase": "chase",
+    "pin": "pin",
+    "land": "land",
+    "capp0 send": "capp0_send",
+    "capp0-send": "capp0_send",
+    "capp0_send": "capp0_send",
 }
 
 

@@ -275,20 +275,9 @@ def _mini_link_block() -> dict[str, Any]:
                 out["last_export_at"] = at
             if out["export_missing"] is None and "missing" in data:
                 out["export_missing"] = list(data.get("missing") or [])
-            # One-way Mini→Box export *is* the CopyToBox hop when pull receipt absent.
-            direction = str(data.get("direction") or "")
-            missing = data.get("missing")
-            export_ok = missing == [] or missing is None
-            if (
-                out["copy_to_box_last_ok"] is None
-                and export_ok
-                and ("mini_to_box" in direction or "to_box" in direction or sha)
-            ):
-                out["copy_to_box_last_ok"] = at or True
+            # Export proves local packaging only, never the remote CopyToBox hop.
         elif "PULL_RECEIPT" in name:
             pulled = data.get("pulled_at") or data.get("at") or data.get("ok")
-            if out["copy_to_box_last_ok"] is None:
-                out["copy_to_box_last_ok"] = pulled or True
             if out["pull_receipt_at"] is None and pulled not in (True, False, None):
                 out["pull_receipt_at"] = str(pulled)
                 out["pull_receipt_path"] = str(p)
@@ -304,19 +293,18 @@ def _mini_link_block() -> dict[str, Any]:
                 if k in data:
                     out["connected"] = bool(data[k])
                     break
-        if out["copy_to_box_last_ok"] is None and "EXPORT_RECEIPT" not in name:
-            for k in ("copy_to_box_last_ok", "CopyToBox_last_ok", "last_copy_ok", "last_ok"):
-                if k in data:
-                    out["copy_to_box_last_ok"] = data[k]
-                    break
-            ctb = data.get("CopyToBox") or data.get("copy_to_box")
-            if isinstance(ctb, dict) and out["copy_to_box_last_ok"] is None:
-                out["copy_to_box_last_ok"] = ctb.get("last_ok") or ctb.get("ok") or ctb.get("at")
         if out["last_export_sha"] is None:
             for k in ("last_export_sha", "export_sha", "sha", "last_sha"):
                 if k in data and data[k]:
                     out["last_export_sha"] = str(data[k])
                     break
+    from copy_evidence_v2 import read_copy_evidence
+
+    evidence = read_copy_evidence(HOME)
+    out["copy_evidence"] = evidence
+    out["copy_to_box_last_ok"] = evidence["at"] if evidence["ok"] else None
+    if evidence.get("path"):
+        out["sources"].append(evidence["path"])
     tgz = Path.home() / "Desktop" / "GbotAR0-mirror.tgz"
     shard = Path.home() / "Desktop" / "GbotAR0-shard.tgz"
     if shard.is_file():

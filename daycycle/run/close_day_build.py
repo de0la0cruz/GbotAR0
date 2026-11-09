@@ -503,6 +503,21 @@ _Closed {ts_et}. Next calendar hint: {tomorrow} (informational only)._
         "resume": "RESUME_ANYTIME",
     }
 
+    # Evidence-backed reports only; close never invents usage or an audit.
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
+        from lean.front_run import close_report
+        from tower.storage import read_json, identifier
+        index = home / "state/lean/WATCHES.json"
+        ids = read_json(index).get("chaseIds", []) if index.is_file() else []
+        if not isinstance(ids, list) or len(ids) > 256:
+            raise ValueError("WATCH_INDEX_INVALID")
+        runs = sorted({read_json(home / "state/lean/chases" / f"{identifier(cid)}.json")["runId"] for cid in ids})
+        receipt["efficiency"] = close_report(run_ids=runs, db=home / "state/efficiency/events.sqlite3")
+    except Exception as exc:
+        receipt["efficiency"] = {"ok": False, "reason": type(exc).__name__, "totalTokens": None, "savingsClaimed": False}
+
     fanin_src = None
     for cand in [
         cap_dir / f"FANIN_{date}.md",

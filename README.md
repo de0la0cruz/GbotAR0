@@ -1,45 +1,40 @@
-# GbotAR0 — control tower
+# GbotAR0 — evidence and dispatch tower
 
-Not a second worktree. Bound worktree is in `config/worktree.bind.json`.
-
-**Play first.** `gbotar0 play` names one next move and the bytes that warrant it.
-Measure tells the truth. Mirror is last state (not canon). Jump is go-there, not act.
-Write-forward fans in worktree writes. Watch is not EOD and not LIVE.
-
-## Do now
+Version: 1.20.22-referential-ir. Mini package, not a second AGNG2 worktree.
+Current binding: `config/worktree.bind.json`. Historical state is not live authority.
 
 ```bash
-export PATH="$HOME/Desktop/GbotAR0/bin:$PATH"
-gbotar0 play          # instruct + refer
-gbotar0 windows       # AG:NG-2 · GbotAR0 · Capp0 panes (read-only to AG:NG-2)
-gbotar0 next          # jump card for that spine
-gbotar0 watch status  # start if stopped
+./bin/gbotar0 --help
+./bin/gbotar0 play                    # one next-action card; local observation writes
+./bin/gbotar0 land MESSAGE_ID         # reconcile exact delivery/execution
+./bin/gbotar0 chase                   # observation, not dispatch
+./bin/gbotar0 lean --help             # deterministic exact-receipt monitoring
+./bin/gbotar0 efficiency --help       # cross-participant token/time evidence
+./bin/gbotar0 supervisor status       # local rollout, tasks, observer controls
+./bin/gbotar0 ir --help              # deterministic scoped reference capsules
 ```
 
-When the play owner is Owner/Capp0, verify read-only on Capp0 — do not mutate:
+Use the tower when it helps; use a direct tool when simpler under the same authority.
+Return exact receipts either way. Unchanged polls are quiet. A prepared model prompt
+is not a running watcher. Fresh identity and exact evidence precede dispatch.
 
-```bash
-capp0 next
-capp0 receipt agent/HANDOFF.md
-```
+[Short operating guide](docs/operations/OWNER.MANUAL.md) ·
+[Blueprint](docs/operations/TOWER_RELIABILITY_TOKEN_EFFICIENCY.BLUEPRINT.v1.md) ·
+[Face-loop blueprint + addendum](docs/operations/FACE_RECEIPT_LOOP_AND_ISOLATED_APPLY.BLUEPRINT.v1.md) ·
+[Isolated apply](docs/operations/SAFE_MIRROR_APPLY.v1.md) ·
+[Accounting](docs/operations/EFFICIENCY_ACCOUNTING.v1.md) ·
+[Catalogue](docs/operations/CATALOGUE.md) · [Index](INDEX.md)
 
-## Other commands
+[Supervisor operator guide](docs/operations/SUPERVISOR.OPERATING.v1.md):
+staged proof, create-once disposable work, persistent controls, proposal-only learning.
+No new timer or unattended Grok adapter is enabled. GREEN needs the Owner stamp.
 
-```bash
-gbotar0 measure
-gbotar0 go S13
-gbotar0 tree
-gbotar0 graphify "S13 Gate 4 provision"
-gbotar0 bridges
-gbotar0 doctor
-```
+No automatic authority expansion, root rebinding, model launch or GREEN/LIVE claims.
+Local package update is not a box/Air mirror deployment. Real token savings require
+matched completed runs; they have not been demonstrated by the regression fixtures.
 
-`gbotar0 refresh-now` is retired. Use `measure`.
-
-## Law
-
-- Mixed register: instruct, then refer (`axioms/MIXED_REGISTER.md`).
-- App-triad windows: `gbotar0 windows` (`axioms/TRIAD_CONTEXT_BRIDGE.md`). Route to AG:NG-2 is read-only.
-- Capsules = awareness. EOD fan-in = measure then render. Watch fans in writes under M06/M07.
-- ABSENT requires search scope. Mirror ≠ canon. Jump ≠ act.
-- Tower does not attest, remint, start Path-1, or lift HOLDs.
+[IR blueprint](docs/operations/REFERENTIAL_IR.BLUEPRINT.v1.md) ·
+[IR commands](docs/operations/REFERENTIAL_IR.SOP.v1.md): build reusable task lenses
+on disk, attach exact references to existing routing, preserve supplied context.
+No model calls to compile; capsule sends preview unless explicitly `--act`.
+This local code release does not inherit the prior version's Owner GREEN stamp.

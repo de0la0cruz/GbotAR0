@@ -12,7 +12,7 @@ Mini GREEN is not product GREEN. S13 still NOT_LIVE.
 
 Owner names one routine. Mac runs the commands. Bot speaks only `stall | gate | green-claim | auth | holdout | land-fail | the STOP line`. Routines are names that fire commands; they are not extra commands.
 
-**Kinds:** a **command** is one tool. A **sequence** is a conditional composition (`→` = inspect). A **routine** is one of these eight day-cycle fires. A **coupling** is an ad hoc pair / triad / tetrad / pentad. Do not collapse sequences into routines. Throughput, Grill-Me, and the shard mirror are **not** a ninth routine. Canon for compositions: `SEQUENCES.md` · `gbotar0 operating sequences` · `gbotar0 sequence` · `gbotar0 orient`. Interstitial: `LOOP.md` · `gbotar0 follow` — no command without inspect → continue or STOP. Owner book: `OWNER.MANUAL.md` · `gbotar0 operating manual` (1.20.7-decision-native). Catalogue and tree are separate books. Do not mix.
+**Kinds:** a **command** is one tool. A **sequence** is a conditional composition (`→` = inspect). A **routine** is one of these eight day-cycle fires. A **coupling** is an ad hoc pair / triad / tetrad / pentad. Do not collapse sequences into routines. Throughput, Grill-Me, and the shard mirror are **not** a ninth routine. Canon for compositions: `SEQUENCES.md` · `gbotar0 operating sequences` · `gbotar0 sequence` · `gbotar0 orient`. Interstitial: `LOOP.md` · `gbotar0 follow` — no command without inspect → continue or STOP. Owner book: `OWNER.MANUAL.md` · `gbotar0 operating manual` (1.20.14-drain). Catalogue and tree are separate books. Do not mix.
 
 ---
 

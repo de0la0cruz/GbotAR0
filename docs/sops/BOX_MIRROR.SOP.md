@@ -47,6 +47,16 @@ python3 /tmp/gbotar0-shard/APPLY.py --dest /home/box/GbotAR0 --pack /workspace/m
 
 CopyToBox / machine Shell fail hard when Mini Grok Bot desktop app is offline. That is expected. Do not invent a second writer. Surface `MIRROR_STALE` once. Flap machine (`state/minilink/FLAP.json`): ListMachines green ≠ CopyToBox — states `DISCONNECTED` · `MACHINES_OK` · `CU_FLAPPING` · `COPY_FAIL` · `COPY_OK` · `CU_READY`.
 
+## Day-close (Owner t2040u) — playable
+
+At close of day, pack **all** day's updates (ship shard + day's `daycycle/archive` + handoff + playables/scripts) and CopyToBox:
+
+- Play: `gbotar0 look sequence box-mirror-day` → `--act`
+- SOP: `docs/operations/DAYCLOSE_BOX_MIRROR.SOP.v1.md`
+- Artifacts: `~/Desktop/GbotAR0-dayclose-mirror.tgz` · `state/mirror/DAYCLOSE_MIRROR_RECEIPT.json`
+
+This is the end-of-day hop. Mid-day still uses `update ship` + small shard.
+
 ## Cadence
 Standing Relay routine `gbotar0-mini-mirror-pull` remains **Owner-paused 2026-09-02**. This package does **not** resume it. The new lever is `gbotar0 update ship` (Mini) + box `update apply`. Owner/Relay still run CopyToBox when Mini is up. On material Mini writes (especially `app.json` version bump), ship + CopyToBox + apply in the same Mini-online beat.
 

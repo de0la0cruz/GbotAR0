@@ -1,6 +1,6 @@
 """Advertise only what can run. DEAD is a fact, not a paste ritual.
 
-Help is generated from this matrix. help_verbs ⊆ can_verbs.
+Help documents the interface without live probes. can probes current capability.
 Probe = import + one dry look where cheap. Static lambdas are not enough.
 """
 from __future__ import annotations
@@ -10,6 +10,12 @@ from typing import Any, Callable
 Probe = Callable[[], dict[str, Any]]
 
 FACE_PEERS = (
+    "play",
+    "chase",
+    "lean",
+    "efficiency",
+    "supervisor",
+    "ir",
     "can",
     "land",
     "pin",
@@ -22,6 +28,7 @@ FACE_PEERS = (
     "triad-fire",
     "mcp-pane-reload",
     "look",
+    "p2",
 )
 
 BURIED = (
@@ -29,12 +36,19 @@ BURIED = (
     "measure",
     "route-debt",
     "incoming",
-    "chase",
     "update",
     "sequence",
     "routine",
-    "play",
     "route-send",
+    "ingest-lane-report",
+    "watch-card",
+    "receipt-join",
+    "classify",
+    "wave-track",
+    "stamp-binding",
+    "hold-lift",
+    "capp0-courier",
+    "cursor",
 )
 
 
@@ -219,7 +233,7 @@ def probe_chase() -> dict[str, Any]:
     def _go() -> None:
         import throughput.chase  # noqa: F401
 
-    return _import_ok(_go, "Mac clock. Buried.")
+    return _import_ok(_go, "Observation default; explicit act retains authority gates.")
 
 
 def probe_update() -> dict[str, Any]:
@@ -241,11 +255,57 @@ def probe_routine() -> dict[str, Any]:
 
 
 def probe_play() -> dict[str, Any]:
-    return _ok("one next move + bytes. Buried. jump ≠ act.")
+    return _ok("one next move + bytes; local cards only. jump ≠ act.")
+
+
+def probe_p2() -> dict[str, Any]:
+    def _go() -> None:
+        import sys
+        from pathlib import Path
+
+        lib = Path(__file__).resolve().parents[1]
+        if str(lib) not in sys.path:
+            sys.path.insert(0, str(lib))
+        from p2.play import manifest_ok  # noqa: F401
+
+        if not manifest_ok():
+            raise RuntimeError("P2 blueprint manifest mismatch")
+
+    return _import_ok(_go, "P2 spine look. tunnel, domain, app. Does not pass P2.")
+
+
+def probe_lean() -> dict[str, Any]:
+    return _import_ok(lambda: __import__("lean.chase"), "deterministic receipt watch; provider brief is not launch")
+
+
+def probe_efficiency() -> dict[str, Any]:
+    return _import_ok(lambda: __import__("tower.efficiency"), "local evidence import/report; no workflow effects")
+
+
+def probe_supervisor() -> dict[str, Any]:
+    return _import_ok(lambda: __import__("supervisor.cli"), "supported controls available; host authority and stage proofs required for act")
+
+
+def probe_ir() -> dict[str, Any]:
+    return _import_ok(lambda: __import__("ir_capsule.core"), "deterministic scoped reference capsules; build never sends")
 
 
 def probe_route_send() -> dict[str, Any]:
     return _ok("machinery. Face: tty-inject or write-inject. Not a clipboard dump.")
+
+
+def probe_spine() -> dict[str, Any]:
+    def _go() -> None:
+        import sys
+        from pathlib import Path
+
+        lib = Path(__file__).resolve().parents[1]
+        if str(lib) not in sys.path:
+            sys.path.insert(0, str(lib))
+        from spine.cursor import measure_cursor  # noqa: F401
+        from spine.grammar import classify_utterance  # noqa: F401
+
+    return _import_ok(_go, "spine looks. Cursor + utterance. Not a ninth routine.")
 
 
 VERBS: dict[str, dict[str, Any]] = {
@@ -267,12 +327,26 @@ VERBS: dict[str, dict[str, Any]] = {
     "route-debt": {"kind": "buried", "probe": probe_route_debt, "face": False},
     "debt": {"kind": "buried", "probe": probe_route_debt, "face": False, "alias_of": "route-debt"},
     "incoming": {"kind": "buried", "probe": probe_incoming, "face": False},
-    "chase": {"kind": "buried", "probe": probe_chase, "face": False},
+    "chase": {"kind": "look", "probe": probe_chase, "face": True},
+    "lean": {"kind": "local-state", "probe": probe_lean, "face": True},
+    "efficiency": {"kind": "local-state", "probe": probe_efficiency, "face": True},
+    "supervisor": {"kind": "local-state", "probe": probe_supervisor, "face": True},
+    "ir": {"kind": "local-state", "probe": probe_ir, "face": True},
     "update": {"kind": "buried", "probe": probe_update, "face": False},
     "sequence": {"kind": "buried", "probe": probe_sequence, "face": False},
     "routine": {"kind": "buried", "probe": probe_routine, "face": False},
-    "play": {"kind": "buried", "probe": probe_play, "face": False},
+    "play": {"kind": "look", "probe": probe_play, "face": True},
+    "p2": {"kind": "look", "probe": probe_p2, "face": True},
     "route-send": {"kind": "buried", "probe": probe_route_send, "face": False},
+    "ingest-lane-report": {"kind": "buried", "probe": probe_spine, "face": False},
+    "watch-card": {"kind": "buried", "probe": probe_spine, "face": False},
+    "receipt-join": {"kind": "buried", "probe": probe_spine, "face": False},
+    "classify": {"kind": "buried", "probe": probe_spine, "face": False},
+    "wave-track": {"kind": "buried", "probe": probe_spine, "face": False},
+    "stamp-binding": {"kind": "buried", "probe": probe_spine, "face": False},
+    "hold-lift": {"kind": "buried", "probe": probe_spine, "face": False},
+    "capp0-courier": {"kind": "buried", "probe": probe_spine, "face": False},
+    "cursor": {"kind": "buried", "probe": probe_spine, "face": False},
 }
 
 
@@ -353,12 +427,19 @@ def require_runnable(verb: str) -> dict[str, Any] | None:
 
 
 _HELP_LINE = {
+    "play": "gbotar0 play                    one next-action card; local observation writes",
+    "chase": "gbotar0 chase [--act]           observation default; act retains gates",
+    "lean": "gbotar0 lean --help             deterministic exact-receipt watch",
+    "efficiency": "gbotar0 efficiency --help       cross-participant token/time evidence",
+    "supervisor": "gbotar0 supervisor --help       scoped observer, disposable run, proposed learning",
+    "ir": "gbotar0 ir --help               compile/reuse scoped reference lenses; no model calls",
     "can": "gbotar0 can [VERB]              RUNNABLE | DEAD + one-line reason",
     "land": "gbotar0 land <message_id>       close look. ER present → STOP",
     "pin": "gbotar0 pin <path> --expect SHA MATCH | miss",
     "triad-status": "gbotar0 triad-status            pane bind first. Fail closed before GREEN",
     "receipt-gap": "gbotar0 receipt-gap <message_id>",
     "may-act": "gbotar0 may-act tty-inject --lane G0   ALLOW | HOLD | BLOCK. --list",
+    "p2": "gbotar0 p2                       P2 spine. tunnel | domain | app. no send",
     "tty-inject": "gbotar0 tty-inject <LANE>       type the existing work TTY",
     "write-inject": "gbotar0 write-inject <LANE>     type WRITE_RECEIPT. Lane writes the ER",
     "lane-send": "gbotar0 lane-send <CARD>        spool. Not a type door",
@@ -370,31 +451,22 @@ _HELP_LINE = {
 
 
 def face_help() -> str:
-    rec = matrix()
-    by = {r.get("verb"): r for r in rec.get("rows") or []}
-    lines = ["GbotAR0 — look · type · write · stop.", ""]
-    for verb in FACE_PEERS:
-        row = by.get(verb) or {}
-        line = _HELP_LINE.get(verb) or f"gbotar0 {verb}"
-        if row.get("state") == "DEAD":
-            lines.append(f"  DEAD {line} — {row.get('reason')}")
-        else:
-            lines.append(f"  {line}")
-    lines.append("")
-    dead = rec.get("dead") or []
-    if dead:
-        lines.append("DEAD: " + ", ".join(dead) + " — refuse. Do not invent paste.")
-    else:
-        lines.append("DEAD verbs: none.")
-    lines.append("Default (no args): this face + can dead list.")
+    lines = ["GbotAR0 — one task, exact evidence, one next act.", ""]
+    for verb in ("play", "land", "pin", "chase", "lean", "efficiency", "supervisor", "ir", "can", "may-act", "p2"):
+        lines.append("  " + _HELP_LINE[verb])
+    lines.extend(["Help performs no capability probes. Use can VERB when needed.",
+                  "Legacy routing/couriers: operating catalog. Scope and holds remain binding.",
+                  "Guide: docs/operations/OWNER.MANUAL.md. Direct tools return exact receipts."])
     return "\n".join(lines) + "\n"
 
 
 def buried_list() -> str:
     return (
         "buried (gbotar0 look <cmd>):\n"
-        "  summon · measure · debt · incoming · chase · update\n"
-        "  sequence · routine · play · now · status · tree · go · burnin\n"
+        "  summon · measure · debt · incoming · update\n"
+        "  sequence · routine · now · status · tree · go · burnin\n"
+        "  ingest-lane-report · watch-card · receipt-join · classify · cursor\n"
+        "  wave-track · stamp-binding · hold-lift · capp0-courier · every-end\n"
         "  open-body (pin + commission body; cite hash is not the program)\n"
     )
 

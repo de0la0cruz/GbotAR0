@@ -1,7 +1,7 @@
 # Desktop computer-use session registry
 
 Rotation order: **Codex → Grok → Claude → Codex …**
-Next to run: **Codex** (Claude used 2026-09-01 ~8:02–8:13 PM ET for Capp0 Gate4 path+SHA inject; Codex pane 5F367D37 ABSENT this cycle).
+Next to run: **Grok** (Claude used 2026-09-01 ~8:02–8:13 PM ET for Capp0 Gate4 path+SHA inject; Codex pane 5F367D37 ABSENT this cycle).
 
 ## Codex (desktop CU)
 - Agentastic pane: `5F367D37-3DFF-41A3-B07A-2A6A98CB19C7` (zsh, designated CU-Codex home) — **ABSENT from live terminals 2026-09-01 ~8:00–8:13 PM ET**
@@ -32,3 +32,9 @@ Owner-authorized playable courier (no CU triad required for text delivery):
 `gbotar0 capp0 send --file PATH --act`
 
 Verified: ChatGPT.app Accessibility + `cliclick` send-chevron. See `runbooks/CAPP0_SEND.md`. PASTE_LANDED ≠ SIGNED.
+
+## Codex lean watch (2026-09-12 ~6:24 PM ET)
+- Pane: `6B22ECC0-72C9-42D0-B969-D7C9372E0AAD` (lean P9 chase)
+- Session id: `01a097bb-b673-72e3-affd-672320ab902e`
+- Prompt: `state/lean/watches/WATCH.P9.20260912T221408.Codex.md`
+- Job: disk+pane watch → write `state/lean/pings/PING.P9.20260912T221408.json`

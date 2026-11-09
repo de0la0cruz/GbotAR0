@@ -5,10 +5,13 @@
 # --act   = paste + keystroke-submit until chat bubble lands (not message-bar stall).
 #
 # Lifecycle (peer of Agentastic INJECTED≠DONE):
-#   COMPOSER_STAGED  — text still in message bar → ok=false (incomplete)
-#   PASTE_LANDED     — composer cleared of needle → ok=true (still ≠ SIGNED)
+#   COMPOSER_STAGED      — text still in message bar → ok=false (incomplete)
+#   PASTE_LANDED         — composer cleared of needle (intermediate; not success alone)
+#   FALSE_PASTE_LANDED   — composer clear but bubble NOT evidenced → ok=false (t2084u / b6ff89ad…)
+#   VERIFIED_BUBBLE      — shot/OCR/AX shows needle in chat thread → ok=true (still ≠ SIGNED)
 #
 # RCA t1954u: Run2 claimed PASTE_ATTEMPTED while stalled in bar. Forbidden now.
+# RCA FALSE_PASTE_LANDED: capp0_verify_landed only checked composer empty — insufficient.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
@@ -22,7 +25,8 @@ Peer of:  gbotar0 route send <LANE> --file IR --act
 
 Usage:
   gbotar0 capp0 send --file PATH           # LOOK / dry plan
-  gbotar0 capp0 send --file PATH --act     # paste + fire until bubble lands
+  gbotar0 capp0 send --file PATH --act     # paste + fire + verify bubble
+  gbotar0 capp0 fire --file PATH           # alias → send --act (t2083u)
   gbotar0 capp0 send --help
 
 Flags:
@@ -32,8 +36,9 @@ Flags:
   --shot-only   after prior paste, only capture a shot (debug)
 
 Law:
-  COMPOSER_STAGED ≠ PASTE_LANDED ≠ SIGNED
+  COMPOSER_STAGED ≠ PASTE_LANDED ≠ VERIFIED_BUBBLE ≠ SIGNED
   Refuse success while text remains in the message bar (t1954u).
+  Refuse success on empty composer alone — need capp0 verify (t2084u FALSE_PASTE_LANDED).
   Relay never holds Owner private key.
 USAGE
 }
@@ -77,7 +82,7 @@ plan_json() {
   python3 - <<PY
 import json
 print(json.dumps({
-  "schema": "gbotar0.capp0.send/1.1",
+  "schema": "gbotar0.capp0.send/1.2",
   "look": True,
   "act": False,
   "file": "$FILE",
@@ -88,7 +93,7 @@ print(json.dumps({
   "conversation": "$CAPP0_CONVERSATION",
   "next": "re-run with --act to paste+fire until PASTE_LANDED",
   "peer": "gbotar0 route send <LANE> --file … --act",
-  "law": "COMPOSER_STAGED ≠ PASTE_LANDED ≠ SIGNED",
+  "law": "COMPOSER_STAGED ≠ PASTE_LANDED ≠ VERIFIED_BUBBLE ≠ SIGNED",
   "rca": "t1954u Run2 stalled in message bar — submit keystroke required",
 }, indent=2))
 PY
@@ -123,10 +128,11 @@ sleep 0.3
 LIFECYCLE="COMPOSER_STAGED"
 OK=false
 EXIT=1
+VERIFIED_BUBBLE=false
+VERIFY_RECEIPT=""
 if LIFE_OUT="$(capp0_paste_and_fire "$NEEDLE")"; then
   LIFECYCLE="PASTE_LANDED"
-  OK=true
-  EXIT=0
+  # Composer clear is intermediate only — require positive bubble evidence (t2084u).
 else
   LIFECYCLE="COMPOSER_STAGED"
   OK=false
@@ -137,8 +143,33 @@ fi
 SHOT=""
 if [[ "$NO_SHOT" -eq 0 ]]; then
   SHOT="$CAPP0_SHOT_DIR/$STAMP/after_send.png"
-  capp0_screenshot "$SHOT"
+  if ! capp0_screenshot_window "$SHOT" 2>/dev/null; then
+    capp0_screenshot "$SHOT"
+  fi
   log "shot $SHOT"
+fi
+
+if [[ "$LIFECYCLE" == "PASTE_LANDED" ]]; then
+  if [[ "$NO_SHOT" -eq 1 ]]; then
+    log "NO_SHOT set · cannot verify bubble · FALSE_PASTE_LANDED"
+    LIFECYCLE="FALSE_PASTE_LANDED"
+    OK=false
+    EXIT=1
+    VERIFIED_BUBBLE=false
+  elif "$SCRIPT_DIR/verify.sh" --needle "$NEEDLE" --shot "$SHOT"; then
+    LIFECYCLE="VERIFIED_BUBBLE"
+    OK=true
+    EXIT=0
+    VERIFIED_BUBBLE=true
+    log "bubble verified · needle evidenced in shot/AX/OCR"
+  else
+    LIFECYCLE="FALSE_PASTE_LANDED"
+    OK=false
+    EXIT=1
+    VERIFIED_BUBBLE=false
+    log "FALSE_PASTE_LANDED · composer clear but needle not evidenced in chat (b6ff89ad…/t2084u)"
+  fi
+  VERIFY_RECEIPT="$(ls -1t "$GBOTAR0_HOME/state/capp0"/VERIFY.*.v1.json 2>/dev/null | head -1 || true)"
 fi
 
 RECEIPT_NAME="RELAY_CAPP0_SEND.$STAMP.v1.md"
@@ -147,8 +178,9 @@ RECEIPT_BODY=$(cat <<MD
 
 - status: \`$LIFECYCLE\`
 - ok: \`$OK\`
+- verifiedBubble: \`$VERIFIED_BUBBLE\`
 - measuredAtUtc: \`$(date -u +%Y-%m-%dT%H:%M:%SZ)\`
-- tool: \`gbotar0 capp0 send --act\` (schema 1.1)
+- tool: \`gbotar0 capp0 send --act\` (schema 1.2)
 - conversation: \`$CAPP0_CONVERSATION\`
 - app: \`$CAPP0_APP_NAME\` / \`$CAPP0_BUNDLE_ID\`
 - file: \`$FILE\`
@@ -156,11 +188,13 @@ RECEIPT_BODY=$(cat <<MD
 - clipboardSha256: \`$CLIP_SHA\`
 - needle: \`$NEEDLE\`
 - evidenceShot: \`${SHOT#$GBOTAR0_HOME/}\`
+- verifyReceipt: \`$VERIFY_RECEIPT\`
 
 ## Law
 
-- COMPOSER_STAGED ≠ PASTE_LANDED ≠ SIGNED
+- COMPOSER_STAGED ≠ PASTE_LANDED ≠ VERIFIED_BUBBLE ≠ SIGNED
 - Refuse success while text remains in the message bar (Owner t1954u)
+- Empty composer alone is FALSE_PASTE_LANDED — require \`gbotar0 capp0 verify\` (Owner t2084u / RCA b6ff89ad…)
 - Peer: \`gbotar0 route send\` does not claim DONE without confirmed inject
 
 ## RCA note
@@ -179,25 +213,26 @@ for dest in "$GBOTAR0_HOME/receipts/$RECEIPT_NAME" "$WT/.context/relay/$RECEIPT_
 done
 REC_SHA="$(capp0_sha256_file "$GBOTAR0_HOME/receipts/$RECEIPT_NAME")"
 
-python3 - <<PY
-import json
-print(json.dumps({
-  "schema": "gbotar0.capp0.send/1.1",
-  "look": False,
-  "act": True,
-  "ok": json.loads("$OK"),
-  "lifecycle": "$LIFECYCLE",
-  "file": "$FILE",
-  "fileSha256": "$FILE_SHA",
-  "clipboardSha256": "$CLIP_SHA",
-  "needle": "$NEEDLE",
-  "conversation": "$CAPP0_CONVERSATION",
-  "receipt": "$GBOTAR0_HOME/receipts/$RECEIPT_NAME",
-  "receiptSha256": "$REC_SHA",
-  "shot": "$SHOT" or None,
-  "law": "COMPOSER_STAGED ≠ PASTE_LANDED ≠ SIGNED",
-  "next": "if COMPOSER_STAGED: Owner keystroke or re-run --act; if PASTE_LANDED: await Capp0 work receipt",
-}, indent=2))
+python3 - "$GBOTAR0_HOME" "$OK" "$LIFECYCLE" "$VERIFIED_BUBBLE" "$FILE" "$FILE_SHA" "$CLIP_SHA" "$NEEDLE" "$CAPP0_CONVERSATION" "$GBOTAR0_HOME/receipts/$RECEIPT_NAME" "$REC_SHA" "$SHOT" "$VERIFY_RECEIPT" <<'PY'
+import json, sys
+from pathlib import Path
+(home, ok, life, bubble, file, fsha, csha, needle, conversation, receipt, rsha, shot, verify) = sys.argv[1:]
+sys.path.insert(0, str(Path(home) / "lib"))
+from lean.courier import record_courier
+data = {
+  "schema": "gbotar0.capp0.send/1.3", "look": False, "act": True,
+  "ok": ok == "true", "lifecycle": life, "verifiedBubble": bubble == "true",
+  "file": file, "fileSha256": fsha, "clipboardSha256": csha, "needle": needle,
+  "conversation": conversation, "receipt": receipt, "receiptSha256": rsha,
+  "shot": shot or None, "verifyReceipt": verify or None,
+  "law": "VERIFIED_BUBBLE is transport only, not task execution",
+  "next": "Read the courier receipt; no resend by implication. Await a separate Capp0 work receipt."
+}
+try:
+    data["lean"] = record_courier(data)
+except (OSError, ValueError, TypeError, KeyError) as exc:
+    data["lean"] = {"ok": False, "reason": str(exc), "doNotResend": True}
+print(json.dumps(data, indent=2))
 PY
 log "receipt $RECEIPT_NAME sha=$REC_SHA lifecycle=$LIFECYCLE ok=$OK"
 exit "$EXIT"

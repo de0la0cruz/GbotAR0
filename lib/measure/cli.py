@@ -445,12 +445,14 @@ def cmd_may_act(argv: list[str]) -> int:
     intent_parts: list[str] = []
     lane = _flag_value(argv, "--lane")
     target = _flag_value(argv, "--target")
+    join_path = _flag_value(argv, '--continuation-join')
+    join_sha = _flag_value(argv, '--join-sha')
     skip_next = False
     for i, a in enumerate(argv):
         if skip_next:
             skip_next = False
             continue
-        if a in ("--lane", "--target"):
+        if a in ("--lane", "--target", '--continuation-join', '--join-sha'):
             skip_next = True
             continue
         if a.startswith("-"):
@@ -471,7 +473,17 @@ def cmd_may_act(argv: list[str]) -> int:
         print("ACT:", " ".join(listed["act"]), file=sys.stderr)
         return 2
 
-    rec = may_act(intent, lane=lane, target=target)
+    if join_path or join_sha:
+        if not join_path or not join_sha:
+            print('both --continuation-join and --join-sha required',file=sys.stderr)
+            return 2
+        try:
+            join_ref={'path':join_path,'file_sha256':join_sha,'bytes':Path(join_path).stat().st_size}
+            rec = may_act(intent,lane=lane,target=target,continuation_join=join_ref)
+        except OSError as exc:
+            print(str(exc),file=sys.stderr);return 2
+    else:
+        rec = may_act(intent, lane=lane, target=target)
     try:
         from router.decision import decision, sentence_of
     except Exception:

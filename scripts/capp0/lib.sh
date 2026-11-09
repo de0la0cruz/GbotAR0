@@ -239,3 +239,85 @@ capp0_paste_and_fire() {
   printf '%s\n' "COMPOSER_STAGED"
   return 1
 }
+
+# --- Bubble verify helpers (Owner t2084u / FALSE_PASTE_LANDED) ---
+
+# Collect AX text from the front Capp0 window (chat + chrome). Positive evidence path.
+capp0_ax_chat_haystack() {
+  osascript <<APPLESCRIPT 2>/dev/null || true
+tell application "System Events"
+  tell process "$CAPP0_PROCESS"
+    set frontmost to true
+    set hay to ""
+    try
+      repeat with t in (every text area of window 1)
+        try
+          set hay to hay & (value of t as text) & linefeed
+        end try
+      end repeat
+    end try
+    try
+      repeat with t in (every static text of window 1)
+        try
+          set hay to hay & (value of t as text) & linefeed
+        end try
+      end repeat
+    end try
+    try
+      repeat with g in (every group of window 1)
+        try
+          repeat with t in (every static text of g)
+            try
+              set hay to hay & (value of t as text) & linefeed
+            end try
+          end repeat
+        end try
+        try
+          repeat with t in (every text area of g)
+            try
+              set hay to hay & (value of t as text) & linefeed
+            end try
+          end repeat
+        end try
+      end repeat
+    end try
+    return hay
+  end tell
+end tell
+APPLESCRIPT
+}
+
+# Window screencapture via CGWindowList / screencapture -l when window id known.
+capp0_screenshot_window() {
+  local out="$1"
+  mkdir -p "$(dirname "$out")"
+  local wid
+  wid="$(osascript <<APPLESCRIPT 2>/dev/null || true
+tell application "System Events"
+  tell process "$CAPP0_PROCESS"
+    try
+      return id of window 1 as text
+    end try
+  end tell
+end tell
+APPLESCRIPT
+)"
+  if [[ -n "$wid" && "$wid" =~ ^[0-9]+$ ]]; then
+    screencapture -x -l "$wid" "$out" 2>/dev/null || screencapture -x "$out"
+  else
+    # Fallback: capture front window via -w interactive is bad; use full screen.
+    screencapture -x "$out"
+  fi
+  [[ -f "$out" ]] || return 1
+  printf '%s\n' "$out"
+}
+
+# Positive bubble verify: delegates to verify.sh playable.
+# Exit 0 = VERIFIED_BUBBLE; 1 = FALSE_PASTE_LANDED / unverified.
+capp0_verify_bubble() {
+  local needle="$1"
+  local shot="${2:-}"
+  local args=(--needle "$needle")
+  [[ -n "$shot" ]] && args+=(--shot "$shot")
+  "$CAPP0_SCRIPTS_ROOT/verify.sh" "${args[@]}"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.ir.graph/1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "origin", "specSha256", "plan"],
+  "properties": {
+    "schema": {"const": "gbotar0.ir.graph/1.0"},
+    "specSha256": {"$ref": "ir-spec.schema.json#/$defs/sha"},
+    "plan": {"$ref": "ir-spec.schema.json"},
+    "origin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hostId", "towerRoot", "worktreeRoot", "bindSha256"],
+      "properties": {
+        "hostId": {"type": "string", "minLength": 1},
+        "towerRoot": {"type": "string", "minLength": 1},
+        "worktreeRoot": {"type": "string", "minLength": 1},
+        "bindSha256": {"$ref": "ir-spec.schema.json#/$defs/sha"}
+      }
+    }
+  },
+  "$comment": "Canonical bytes, current origin and deterministic projection are checked by ir_capsule.core, not JSON Schema alone."
+}

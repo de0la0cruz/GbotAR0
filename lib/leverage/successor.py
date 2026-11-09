@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from mirror import HOME, load_worktree_bind  # type: ignore
+from leverage.mirror import HOME, load_worktree_bind
 
 OWNER_S13 = Path(".agng/state/owner/s13")
 STALE_WAVE_DAYS = 3

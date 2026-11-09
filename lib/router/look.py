@@ -45,6 +45,15 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _named_spine_next() -> str:
+    try:
+        from spine.cursor import named_next
+
+        return named_next()
+    except Exception:
+        return "OWNER_DECISION:unnamed"
+
+
 def _read_json(path: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
@@ -326,7 +335,7 @@ def receipt_gap(
     mid = delivery.get("message_id")
     full = load_delivery(str(mid) if mid else None)
     if full:
-        delivery = {**full, **delivery, "argv": delivery.get("argv") or full.get("argv")}
+        delivery = {**delivery, **full, "argv": full.get("argv") or delivery.get("argv")}
     lane = _norm_lane(str(delivery.get("lane") or delivery.get("to_lane") or key or ""))
     if assignment is None and lane:
         assignment = assignment_for(lane)
@@ -366,8 +375,10 @@ def receipt_gap(
 
     if not d["present"]:
         earliest, nxt, reason = "delivery", "lane_send" if ident.get("card") else "stop", "no DeliveryReceipt"
-    elif d["failed"]:
-        earliest, nxt, reason = "delivery", "lane_send" if ident.get("card") else "stop", "delivery failed"
+    elif d["failed"] and not e["present"]:
+        earliest, nxt, reason = "delivery", "stop", "delivery failed or uncertain — reconcile; no automatic resend"
+    elif not d.get("cli_confirmed") and not e["present"]:
+        earliest, nxt, reason = "delivery", "stop", "unconfirmed TTY is STOP, not write-inject; router backlog, not lane ER debt"
     elif not e["present"]:
         earliest, nxt, reason = (
             "execution",
@@ -677,6 +688,7 @@ def successor_preview(
         "silent": list(auto.get("silent") or []),
         "note": "C0→C1→C0 is a return path · not a same-task dependency cycle · Owner marks one child",
         "next": "NO_OWNER_ACTION",
+        "named_next": _named_spine_next(),
         "at": _now_iso(),
     }
 

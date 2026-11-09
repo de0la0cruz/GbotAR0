@@ -13,6 +13,7 @@ from typing import Any
 from .act import record_act
 from .parallel import dispatch_unlocked
 from .predicate import evaluate, may_auto_fire
+from .budget import autonomous_block
 
 HOME = Path(os.environ.get("GBOTAR0_HOME", Path(__file__).resolve().parents[2]))
 STATE = HOME / "state" / "throughput"
@@ -71,8 +72,14 @@ def _speak_stall_once(key: str) -> bool:
     return True
 
 
-def chase_beat(*, act: bool = True) -> dict[str, Any]:
+def chase_beat(*, act: bool = False) -> dict[str, Any]:
     """receipt_gap per in-flight identity. Look. Optional whitelist fire."""
+    if act:
+        denied = autonomous_block(HOME)
+        if denied:
+            return {"ok": False, "schema": "gbotar0.throughput.chase/1.0",
+                    "stop_reason": denied["reason"], "admission": denied,
+                    "fires": [], "next_verb": "STOP", "look": True}
     from router.lane_send import lane_send
     from router.lane_wave import join_wave
     from router.look import receipt_gap
@@ -106,6 +113,10 @@ def chase_beat(*, act: bool = True) -> dict[str, Any]:
         )
 
         if nxt == "tty_inject" and act and delivery.get("present") and not delivery.get("cli_confirmed"):
+            denied = autonomous_block(HOME)
+            if denied:
+                stalls.append({"lane": lid, "speak": "gate", "reason": denied["reason"]})
+                continue
             from router.tty_inject import tty_inject
 
             typed = tty_inject(lid, commit=True, message_id=ident.get("message_id"))
@@ -122,6 +133,10 @@ def chase_beat(*, act: bool = True) -> dict[str, Any]:
             continue
 
         if nxt == "write_inject" and act and delivery.get("cli_confirmed") and not exe.get("present"):
+            denied = autonomous_block(HOME)
+            if denied:
+                stalls.append({"lane": lid, "speak": "gate", "reason": denied["reason"]})
+                continue
             from router.write_inject import write_inject
 
             wrote = write_inject(lid, commit=True, message_id=ident.get("message_id"))
@@ -140,10 +155,9 @@ def chase_beat(*, act: bool = True) -> dict[str, Any]:
         if nxt == "lane_send" and delivery.get("failed") and act and may_auto_fire(gap):
             try:
                 from measure.andon import freeze_auto_move  # type: ignore
-                from .budget import freeze_move
                 from .wip import backpressure
 
-                frozen = freeze_auto_move("lane-send", HOME) or freeze_move(HOME)
+                frozen = freeze_auto_move("lane-send", HOME) or autonomous_block(HOME)
                 bp = backpressure(HOME)
                 if frozen or bp.get("stop_new_lane_send"):
                     stalls.append({
@@ -152,8 +166,10 @@ def chase_beat(*, act: bool = True) -> dict[str, Any]:
                         "reason": (frozen or {}).get("reason") or bp.get("allow") or "ANDON/SLI/WIP freeze",
                     })
                     continue
-            except Exception:
-                pass
+            except Exception as exc:
+                stalls.append({"lane": lid, "speak": "gate",
+                               "reason": "ADMISSION_CHECK_FAILED:" + type(exc).__name__})
+                continue
             pred = evaluate(gap)
             sent = lane_send(str(ident.get("card")), commit=True, lane=ident.get("lane"))
             fires.append({"lane": lid, "send": sent})
@@ -191,8 +207,10 @@ def chase_beat(*, act: bool = True) -> dict[str, Any]:
     if parallel.get("fired"):
         fires.extend(parallel["fired"])
 
+    admission_stopped = any(item.get("speak") == "gate" for item in stalls) or not parallel.get("ok", True)
     out = {
-        "ok": True,
+        "ok": not admission_stopped,
+        "stop_reason": "AUTONOMOUS_ADMISSION_DENIED" if admission_stopped else None,
         "schema": "gbotar0.throughput.chase/1.0",
         "at": _iso(),
         "clock": "mac-launchd",

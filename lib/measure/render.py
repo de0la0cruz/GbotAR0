@@ -112,14 +112,8 @@ def render_map(payload: dict, show_parked: bool = False) -> str:
 
 def _play_md(payload: dict) -> str:
     try:
-        import sys
-        from pathlib import Path as _P
-
-        lev = str(_P(__file__).resolve().parents[1] / "leverage")
-        if lev not in sys.path:
-            sys.path.insert(0, lev)
-        from instruct import play_from_jump, render_play  # type: ignore
-        from jumps import critical_jumps, first_move  # type: ignore
+        from leverage.instruct import play_from_jump, render_play
+        from leverage.jumps import critical_jumps, first_move
 
         nxt = first_move(critical_jumps(payload))
         return render_play(play_from_jump(nxt), heading="DO NOW (mixed register)")
@@ -476,13 +470,7 @@ def render_all(payload: dict | None = None, fanin: dict | None = None, writeforw
         write_sector_card(r)
     # Leverage plane: last-state mirror + jumps (not a second measure).
     try:
-        import sys
-        from pathlib import Path as _P
-
-        lev = str(_P(__file__).resolve().parents[1] / "leverage")
-        if lev not in sys.path:
-            sys.path.insert(0, lev)
-        from cli import refresh as leverage_refresh  # type: ignore
+        from leverage.cli import refresh as leverage_refresh
 
         leverage_refresh(payload)
     except Exception as e:

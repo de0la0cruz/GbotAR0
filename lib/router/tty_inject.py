@@ -8,6 +8,7 @@ Never imports unpark / do_unpark / kernel.inject / send_raw.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -86,7 +87,7 @@ def tail_confirms(
     return len(hits) >= 2 if len(payload) >= 2 else bool(hits)
 
 
-def resolve_socket(*, instance: str | None = None) -> Path | None:
+def resolve_socket(*, instance: str | None = None, strict_instance: bool = False) -> Path | None:
     """Prefer live socket. Empty AGENTASTIC_SOCKET_PATH must not become Path('.')."""
     inst = (instance or "").strip()
     if not inst:
@@ -118,6 +119,8 @@ def resolve_socket(*, instance: str | None = None) -> Path | None:
             hit = _ok(Path(str(data.get("socket") or "")))
             if hit:
                 return hit
+    if strict_instance:
+        return None
     # primary.json pid — current Agentastic process (stale route-live instance is common)
     primary = REGISTRY_DIR / "primary.json"
     if primary.is_file():
@@ -179,6 +182,16 @@ def _tail_text(result: dict[str, Any]) -> str:
     return str((body or {}).get("text") or "")
 
 
+def _rpc_ok(reply: dict[str, Any]) -> bool:
+    """A successful RPC envelope must not hide an application-level failure."""
+    body = reply.get("result")
+    return (
+        reply.get("ok") is True and not reply.get("error")
+        and not (isinstance(body, dict) and
+                 (body.get("ok") is False or body.get("error")))
+    )
+
+
 def _latest(lane: str) -> dict[str, Any]:
     """LOOK the standing land. Do not import lane_send."""
     for key in (lane, f"M-{lane}", (lane or "").upper()):
@@ -195,11 +208,21 @@ def _latest(lane: str) -> dict[str, Any]:
             continue
         mid = data.get("message_id")
         full = load_delivery(str(mid) if mid else None) or {}
-        return {**full, **data, "message_id": mid or full.get("message_id")}
+        return {**data, **full, "message_id": mid or full.get("message_id")}
     return {}
 
 
-def _load_tty(message_id: str, delivery: dict[str, Any]) -> tuple[str, Path | None]:
+def _load_tty(message_id: str, delivery: dict[str, Any], *, strict_named: bool = False) -> tuple[str, Path | None]:
+    if strict_named:
+        from ir_capsule import core
+        # Preserve the older router ID grammar; compiler IDs are stricter.
+        if not re.fullmatch(r"IR\.[A-Za-z0-9_.-]+", message_id):
+            return "", None
+        try:
+            path = core.safe_path(HOME, f"state/router/outbox/{message_id}.tty.txt")
+            return core.read_file(path, 12288).decode("utf-8"), path
+        except (OSError, ValueError, UnicodeError):
+            return "", None
     raw = delivery.get("tty_path")
     paths: list[Path] = []
     if raw:
@@ -245,7 +268,7 @@ def list_spool_lanes(lanes: list[str] | None = None) -> list[str]:
         if not mid:
             continue
         full = load_delivery(str(mid)) or rec
-        if delivery_typed(full, mid) or rec.get("cli_confirmed"):
+        if delivery_typed(full, mid) or full.get("lifecycle") == "EFFECT_UNKNOWN":
             continue
         if is_spool_delivery(full) or full.get("spool") or rec.get("spool"):
             out.append(lid)
@@ -342,6 +365,21 @@ def source_refuses_unpark() -> bool:
     return True
 
 
+def capsule_live_route(lane):
+    """Fresh primary/terminal identity; no cache promotion or root rebinding."""
+    import shutil
+    from .send_health import preflight
+    local = Path.home() / ".local/bin/dev"
+    dev = str(local) if local.is_file() and os.access(local, os.X_OK) else shutil.which("dev")
+    found = preflight(lane, dev, primary_required=True)
+    if not found.get("ok"):
+        raise ValueError("E3_INSTANCE_REBOUND:" + str(found.get("block_reason")))
+    sock = resolve_socket(instance=found["instance"], strict_instance=True)
+    if sock is None:
+        raise ValueError("PRIMARY_SOCKET_UNAVAILABLE")
+    return {"pane": found["pane"], "instance": found["instance"], "socket": str(sock)}
+
+
 def tty_inject(
     lane: str,
     *,
@@ -356,10 +394,11 @@ def tty_inject(
     resolved = resolve_vocal(lane)
     dest = str(resolved.get("lane") or (lane or "").strip().upper())
     pane = str(resolved.get("pane") or "")
-    receipt = _latest(dest or lane)
+    # Explicit identity must never inherit lane.latest's path, pane or metadata.
+    receipt = {} if message_id else _latest(dest or lane)
     mid = (message_id or receipt.get("message_id") or "").strip()
     full = load_delivery(mid) or receipt
-    tty, tty_path = _load_tty(mid, {**full, **receipt})
+    tty, tty_path = _load_tty(mid, {**full, **receipt}, strict_named=bool(message_id))
     needles = needles_for(mid, tty)
     base: dict[str, Any] = {
         "ok": False,
@@ -387,6 +426,34 @@ def tty_inject(
         base["reason"] = f"outbox TTY missing for {mid} — do not mint a new card"
         base["lifecycle"] = "BLOCKED"
         return base
+    # Recovery also reads the immutable capsule send claim: a later delivery
+    # projection must not silently drop the capsule's validation boundary.
+    from ir_capsule.transport import saved_binding
+    try:
+        capsule_binding = full.get("irCapsule") or saved_binding(mid, home=HOME)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        base.update(reason=str(exc), lifecycle="BLOCKED", stop_reason="IR_CAPSULE_INVALID")
+        return base
+    if capsule_binding is not None:
+        from ir_capsule.transport import guard
+        try:
+            guard(capsule_binding, tty, dest, mid, home=HOME)
+            if str(tty_path) != capsule_binding["ttyPath"]:
+                raise ValueError("NAMED_OUTBOX_PATH_MISMATCH")
+            full = {**full, "irCapsule": capsule_binding}
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            base.update(reason=str(exc), lifecycle="BLOCKED", stop_reason="IR_CAPSULE_INVALID")
+            return base
+    live_type_route = None
+    if capsule_binding is not None and (commit or confirm_only):
+        try:
+            live_type_route = capsule_live_route(dest)
+            base.update(pane=live_type_route["pane"], liveRoute=live_type_route)
+            if socket_path is not None and str(socket_path) != live_type_route["socket"]:
+                raise ValueError("PRIMARY_SOCKET_OVERRIDE_REFUSED")
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            base.update(reason=str(exc), lifecycle="BLOCKED", stop_reason="E3_INSTANCE_REBOUND")
+            return base
     if not base["pane"]:
         base["reason"] = resolved.get("block_reason") or "pane not live"
         base["lifecycle"] = "BLOCKED"
@@ -409,7 +476,8 @@ def tty_inject(
         base["lifecycle"] = "READY_TO_INJECT"
         return base
 
-    sock = Path(socket_path) if socket_path else resolve_socket()
+    sock = (Path(live_type_route["socket"]) if live_type_route else
+            Path(socket_path) if socket_path else resolve_socket())
     if not sock or not Path(sock).exists():
         base["reason"] = "Agentastic socket missing — cannot type"
         base["lifecycle"] = "BLOCKED"
@@ -421,7 +489,10 @@ def tty_inject(
 
     pre = call("terminal.tail", {"terminal_id": pane_id, "lines": 80})
     pre_text = _tail_text(pre)
-    if tail_confirms(pre_text, needles, message_id=mid, typed_body=tty):
+    from ir_capsule.transport import exact_tail
+    confirms = (lambda body: exact_tail(body, tty)) if capsule_binding is not None else (
+        lambda body: tail_confirms(body, needles, message_id=mid, typed_body=tty))
+    if not pre.get("error") and confirms(pre_text):
         hits = tail_hits(pre_text, needles)
         rec = _commit_receipt(
             lane=dest,
@@ -435,13 +506,14 @@ def tty_inject(
             already=True,
             send_result={"skipped": True, "reason": "already on TTY"},
             prior=full,
+            tail_text=pre_text,
         )
         rec.update(
             {
                 "ok": True,
                 "already_typed": True,
                 "reason": "already on TTY — did not re-type; wait ExecutionReceipt",
-                "lifecycle": "INJECTED",
+                "lifecycle": "TYPED_ON_TAIL" if capsule_binding is not None else "INJECTED",
                 "pre_tail_hit": hits,
             }
         )
@@ -449,7 +521,7 @@ def tty_inject(
 
     if confirm_only:
         base["reason"] = "confirm-only — payload not on tail; did not send"
-        base["lifecycle"] = "INJECTED"
+        base["lifecycle"] = "EFFECT_UNKNOWN" if full.get("irSendClaim") else "SPOOL_ONLY"
         base["tail_hit"] = tail_hits(pre_text, needles)
         base["pre_error"] = (pre or {}).get("error")
         return base
@@ -459,23 +531,61 @@ def tty_inject(
         base["lifecycle"] = "BLOCKED"
         return base
 
-    focus = call("terminal.focus", {"terminal_id": pane_id})
-    send = call(
-        "agent.send",
-        {
-            "terminal_id": pane_id,
-            "text": tty,
-            "newline": True,
-            "also_inbox": False,
-        },
-    )
-    send_ok = bool(send.get("ok", True)) and not send.get("error")
+    from .delivery_evidence import typed_confirmed
+    if full.get("lifecycle") == "EFFECT_UNKNOWN" or typed_confirmed(full):
+        base.update(reason="PRIOR_EFFECT_REQUIRES_RECONCILIATION_NO_RESEND",
+                    lifecycle="EFFECT_UNKNOWN", stop_reason="PRIOR_EFFECT_UNKNOWN")
+        return base
+
+    if capsule_binding is not None:
+        from ir_capsule.transport import guard, claim_tty, type_admission
+        try:
+            guard(capsule_binding, tty, dest, mid, home=HOME)
+            if capsule_live_route(dest) != live_type_route:
+                raise ValueError("E3_INSTANCE_REBOUND_DURING_TYPE")
+            base["typeAdmission"] = type_admission(capsule_binding, dest, mid)
+            claim_tty(capsule_binding, mid, home=HOME)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            base.update(reason=str(exc), lifecycle="BLOCKED", stop_reason="IR_CAPSULE_INVALID")
+            return base
+    try:
+        focus = call("terminal.focus", {"terminal_id": pane_id})
+    except (OSError, TimeoutError, ValueError) as exc:
+        focus = {"ok": False, "error": {"message": type(exc).__name__}}
+    if not _rpc_ok(focus):
+        # Editor-backed panes can be listed/tailable while terminal.focus rejects
+        # them. Never follow that failure with a blind send (legacy or capsule).
+        base.update(reason="FOCUS_FAILED_NO_SEND_RECONCILE_CLAIM" if capsule_binding is not None
+                    else "FOCUS_FAILED_NO_SEND", lifecycle="BLOCKED",
+                    stop_reason="FOCUS_FAILED", focus_ok=False, focus=focus,
+                    send_ok=False, send_attempted=False)
+        return base
+    if capsule_binding is not None:
+        from ir_capsule.transport import window_admission
+        try:
+            # Focus/health calls can take time: never type using an earlier floor.
+            base["typeAdmission"]["secs_remaining_at_type"] = window_admission(capsule_binding)
+            full = {**full, "irTypeAdmission": base["typeAdmission"], "irLiveRoute": live_type_route}
+        except (ValueError, TypeError) as exc:
+            base.update(reason=str(exc), lifecycle="BLOCKED", stop_reason="ADMISSION_WINDOW_HOLD")
+            return base
+    try:
+        send = call(
+            "agent.send",
+            {"terminal_id": pane_id, "text": tty, "newline": True, "also_inbox": False},
+        )
+    except (OSError, TimeoutError, ValueError) as exc:
+        send = {"ok": False, "error": type(exc).__name__}
+    send_ok = _rpc_ok(send)
     if send_ok:
         wait(0.4)
-    post = call("terminal.tail", {"terminal_id": pane_id, "lines": 120})
+    try:
+        post = call("terminal.tail", {"terminal_id": pane_id, "lines": 120})
+    except (OSError, TimeoutError, ValueError) as exc:
+        post = {"error": type(exc).__name__}
     post_text = _tail_text(post)
     hits = tail_hits(post_text, needles)
-    confirmed = bool(send_ok) and tail_confirms(post_text, needles, message_id=mid, typed_body=tty)
+    confirmed = bool(send_ok) and not post.get("error") and confirms(post_text)
     rec = _commit_receipt(
         lane=dest,
         pane=pane_id,
@@ -489,19 +599,22 @@ def tty_inject(
         send_result=send,
         prior=full,
         focus=focus,
+        tail_text=post_text if confirmed else None,
     )
     rec.update(
         {
             "ok": confirmed,
             "already_typed": False,
-            "focus_ok": bool(focus.get("ok", True)) and not focus.get("error"),
+            "focus_ok": _rpc_ok(focus),
             "send_ok": send_ok,
             "reason": (
                 "typed; ExecutionReceipt missing — do not resend"
                 if confirmed
-                else "TTY not confirmed — stay spool; do not tight-resend"
+                else "TTY outcome unknown — STOP and reconcile; no automatic resend"
             ),
-            "lifecycle": "INJECTED" if send_ok else "TERMINAL_FAIL",
+            "lifecycle": ("TYPED_ON_TAIL" if capsule_binding is not None else "INJECTED") if confirmed else "EFFECT_UNKNOWN",
+            "executionProven": False,
+            "typeAdmission": base.get("typeAdmission"),
         }
     )
     return rec
@@ -521,17 +634,18 @@ def _commit_receipt(
     send_result: dict[str, Any],
     prior: dict[str, Any],
     focus: dict[str, Any] | None = None,
+    tail_text: str | None = None,
 ) -> dict[str, Any]:
     title = (tty.strip().splitlines() or [""])[0][:160]
     delivery = {
         "message_id": message_id,
         "to_lane": lane,
         "pane": pane,
-        "rc": 0 if confirmed or already or send_result.get("ok", True) else 1,
+        "rc": 0 if confirmed or _rpc_ok(send_result) else 1,
         "stdout": json.dumps(send_result, default=str)[-2000:],
         "stderr": "",
         "at": _now_iso(),
-        "lifecycle": "INJECTED",
+        "lifecycle": "INJECTED" if confirmed else "EFFECT_UNKNOWN",
         "note": "INJECTED ≠ DONE · typed ≠ done — TTY type is not ExecutionReceipt",
         "spool": not confirmed,
         "cli_confirmed": confirmed,
@@ -547,8 +661,26 @@ def _commit_receipt(
         "mode": "agentastic",
         "title": title,
         "already_typed": already,
-        "focus": {"ok": bool((focus or {}).get("ok", True))} if focus is not None else None,
+        "focus": focus,
     }
+    if confirmed and tail_text is not None:
+        # The sender, not a caller's observed boolean, measured this exact pane.
+        # Hashes retain evidence identity without persisting sensitive tail text.
+        delivery["tail_observation"] = {
+            "schema": "gbotar0.tty-tail-observation/1.0",
+            "message_id": message_id, "pane": pane, "at": delivery["at"],
+            "method": "EXACT_CAPSULE_TAIL" if prior.get("irCapsule") is not None else "LEGACY_CARD_TAIL_MATCH",
+            "tail_sha256": hashlib.sha256(tail_text.encode("utf-8")).hexdigest(),
+            "typed_body_sha256": hashlib.sha256(tty.encode("utf-8")).hexdigest(),
+        }
+    for key in ("irCapsule", "irSendClaim", "irTypeAdmission", "irLiveRoute"):
+        if key in prior:
+            delivery[key] = prior[key]
+    if prior.get("irCapsule") is not None:
+        send_ok = _rpc_ok(send_result)
+        delivery["irDeliveryState"] = "TYPED_ON_TAIL" if confirmed else "EFFECT_UNKNOWN"
+        delivery["lifecycle"] = delivery["irDeliveryState"]
+        delivery["executionProven"] = False
     payload = record_delivery(delivery)
     return {
         "schema": "gbotar0.tty_inject/1.0",

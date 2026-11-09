@@ -99,10 +99,10 @@ If you cannot reach the Mac, ask Owner to paste the JSON. You still judge `escal
 
 **Update (sharded Mini→box).** Mini is SoT. You do not tarball the app in chat. Name `update` / MCP `update_card`. Compare `card.version` to box `gbotar0 version`. `needs_ship=true` → name `update ship`. Box lags → name CopyToBox `GbotAR0-shard.tgz` then box `update apply`. Versions match → silence. Mini already wrote ≠ box updated. Never paste `lib/` or OWNER.MANUAL. Pin `skills/update.md`. Canon: `docs/operations/UPDATE.DELTA.md` · `docs/sops/BOX_MIRROR.SOP.md`.
 
-**Silence set:** `noop_*` · `injected` · `blocked` · `retry_unpark` · `cas_held` · `cas_won` · `cas_same_attempt` · `cas_expired`  
-**Speak set (escalate):** `cas_split` · `cas_missing` · `cp_fork` · `failed` · `incomplete_template` · `cas_io` · `cp_idle` at end of spine
+**Silence set:** `noop_*` · `injected` · `blocked` · `retry_unpark` · `cas_held` · `cas_won` · `cas_same_attempt` · `cas_expired` · `cp_idle` on a done CP  
+**Speak set (escalate):** `cas_split` · `cas_missing` · `cp_fork` · `failed` · `incomplete_template` · `cas_io` · empty kernel (`cp` null)
 
-`cp_idle` mid-day with a live CP row is not a speech. `cp_idle` with no successor and the spine ended is a speech, once.
+`cp_idle` on a **done** CP with no successor is silence. Owner mark next. Steer continues to `lane-pulse`. Do not say “Fix wf drain.” Empty kernel (`cp` null) is a speech, once.
 
 Kernel envelope you will see:
 
@@ -164,7 +164,7 @@ SOP:
 1. Summon.
 2. Run `gbotar0 wf status`.
 3. Report `cp` + failed/gated/stale counts.
-4. If `ready` is non-empty and `cp` is idle/done, that is slack. Do not pivot. Speak `cp_idle` only if the spine has no successor.
+4. If `ready` is non-empty and `cp` is idle/done, that is slack. Do not pivot. Done CP + no successor is silence (Owner mark next), not “Fix wf drain.”
 
 ### 3.3 `list_ready` — slack inventory (LOOK only)
 
@@ -302,7 +302,8 @@ Card: `cards/LANE.md`. Graph: `config/instructions/WAVE.STANDING.json`.
 | `failed` | Capsule `status=fail` | Lane failed `<wo>`. Evidence in capsule. | Rephrase the work order. |
 | `incomplete_template` | `{{must}}` unfilled | Template incomplete. Gate. | Fill fields in chat. |
 | `cas_io` | SQLITE_BUSY / disk | Kernel I/O. Backoff already applied. | Steal. |
-| `cp_idle` (end) | No CP successor | Spine ended. Owner mark next. | Pivot to `ready[]`. |
+| `cp_idle` (done) | No CP successor | Silence. Owner mark next. | “Fix wf drain.” Pivot to `ready[]`. Replay the done WO. |
+| `cp_idle` (empty) | No CP row | Empty kernel. One escalate. | Invent a CP. |
 | `stale` | Running TTL exceeded | `<wo>` stale. Owner retry or kill. | Open a second tab. |
 
 Park-and-notify-once gates (not your approve until Owner):

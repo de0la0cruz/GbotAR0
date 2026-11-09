@@ -84,7 +84,7 @@ class ReceiptGapTests(unittest.TestCase):
         self.assertEqual(gap["identity"]["card"], "BUILD")
         self.assertEqual(gap["identity"]["wo_id"], "WO-NEXT")
 
-    def test_delivery_failed_names_resend(self) -> None:
+    def test_delivery_failed_requires_reconciliation(self) -> None:
         gap = receipt_gap(
             delivery=_delivery(lifecycle="TERMINAL_FAIL", delivery="FAILED"),
             assignment=_assign(),
@@ -94,7 +94,7 @@ class ReceiptGapTests(unittest.TestCase):
             cp={"cp": "WO-NEXT"},
         )
         self.assertEqual(gap["earliest_gap"], "delivery")
-        self.assertEqual(gap["next"], "lane_send")
+        self.assertEqual(gap["next"], "stop")
 
     def test_delivered_without_execution_does_not_resend(self) -> None:
         gap = receipt_gap(
@@ -105,8 +105,8 @@ class ReceiptGapTests(unittest.TestCase):
             join=_join(),
             cp={"cp": "WO-NEXT"},
         )
-        self.assertEqual(gap["earliest_gap"], "execution")
-        self.assertEqual(gap["next"], "tty_inject")
+        self.assertEqual(gap["earliest_gap"], "delivery")
+        self.assertEqual(gap["next"], "stop")
 
     def test_execution_in_flight_stops(self) -> None:
         gap = receipt_gap(
@@ -137,7 +137,7 @@ class ReceiptGapTests(unittest.TestCase):
 
     def test_typed_delivery_without_execution_write_injects(self) -> None:
         gap = receipt_gap(
-            delivery=_delivery(spool=False, cli_confirmed=True),
+            delivery=_delivery(spool=False, cli_confirmed=True, tty_typed=True, rc=0),
             assignment=_assign(),
             execution=None,
             triad={"green": True},
@@ -161,7 +161,7 @@ class ReceiptGapTests(unittest.TestCase):
             },
         ):
             gap = receipt_gap(
-                delivery=_delivery(spool=False, cli_confirmed=True),
+                delivery=_delivery(spool=False, cli_confirmed=True, tty_typed=True, rc=0),
                 assignment=_assign(),
                 execution=None,
                 triad={"green": True},
@@ -182,9 +182,9 @@ class ReceiptGapTests(unittest.TestCase):
             join=_join(),
             cp={"cp": "WO-NEXT"},
         )
-        self.assertEqual(gap["next"], "tty_inject")
+        self.assertEqual(gap["next"], "stop")
         self.assertTrue(gap["proofs"]["delivery"]["spool"])
-        self.assertIn("spooled", gap["reason"])
+        self.assertIn("router backlog", gap["reason"])
         self.assertNotEqual(gap["next"], "lane_send")
 
     def test_landed_instruction_beats_standing_card(self) -> None:
@@ -413,4 +413,3 @@ class ArchiveWalkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

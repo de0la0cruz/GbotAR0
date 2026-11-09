@@ -63,10 +63,10 @@ class PaneTests(unittest.TestCase):
                 "G0": {"terminal_id": "456D2584-5720-45BD-950D-460C9CDF98C4", "session_name": "M-G0"},
             }
         }
-        a0 = resolve_vocal("M-A0", probe=False, terminals=[], live=live)
+        a0 = resolve_vocal("M-A0", probe=False, terminals=[{"terminal_id": "70970C8D-0CF6-4379-A6EC-33035550C6DA", "title": "M-A0"}], live=live)
         self.assertTrue(a0["ok"])
         self.assertEqual(a0["pane"], "70970C8D-0CF6-4379-A6EC-33035550C6DA")
-        self.assertEqual(a0["source"], "route-live")
+        self.assertEqual(a0["source"], "route-live+dev-terminals")
 
     def test_single_uuid_uri_fail_closed(self):
         live = {
@@ -84,7 +84,8 @@ class PaneTests(unittest.TestCase):
 
     def test_child_from_terminals(self) -> None:
         terminals = [{"terminal_id": "5A86AB5E-7E54-4F2B-AAA2-1D5E124ADE2B", "title": "M-A1"}]
-        a1 = resolve_vocal("A1", probe=False, terminals=terminals, live={"roles": {}})
+        with patch.object(panes, "_load_cache", return_value={}):
+            a1 = resolve_vocal("A1", probe=False, terminals=terminals, registry={"lanes": {}}, live={"roles": {}})
         self.assertTrue(a1["ok"])
         self.assertEqual(a1["source"], "dev-terminals")
 

@@ -53,6 +53,11 @@ cmd_next_cu_quiet() {
 
 cmd_next_cu() { log "next desktop CU CLI: $(cmd_next_cu_quiet)"; }
 
+cmd_lean() {
+  python3 "$GBOTAR0_HOME/lib/lean/cli.py" "$@"
+}
+
+
 
 cmd_capp0() {
   local sub="${1:-}"
@@ -63,17 +68,29 @@ cmd_capp0() {
 gbotar0 capp0 — Codex Desktop (Capp0) courier, peer of route send
 
   gbotar0 capp0 send --file PATH           # LOOK / dry
-  gbotar0 capp0 send --file PATH --act     # paste+send+receipt
+  gbotar0 capp0 send --file PATH --act     # paste+send+verify bubble+receipt
+  gbotar0 capp0 fire --file PATH           # alias → send --act (Owner t2083u)
+  gbotar0 capp0 verify --needle "…" [--shot PATH]  # positive bubble evidence
   gbotar0 capp0 focus                      # activate ChatGPT / Capp0 window
   gbotar0 capp0 ask                        # LOOK: print standing ask packet (legacy)
   gbotar0-capp0-send --file PATH --act     # bin alias
 
-Law: PASTE_LANDED ≠ SIGNED · Relay never holds Owner private key.
+Law: COMPOSER_STAGED ≠ PASTE_LANDED ≠ VERIFIED_BUBBLE ≠ SIGNED
+     Empty composer alone = FALSE_PASTE_LANDED (t2084u / RCA b6ff89ad…)
+     Relay never holds Owner private key.
 SOP: docs/operations/CAPPP0_BRIDGE.SOP.v1.md · runbooks/CAPP0_SEND.md
+     docs/operations/GBOTAR0_FIRST_THEN_SCRIPT.SOP.v1.md
 EOF
       ;;
     send)
       exec "$GBOTAR0_HOME/scripts/capp0/send.sh" "$@"
+      ;;
+    fire)
+      # Owner t2083u — fire alias → send --act
+      exec "$GBOTAR0_HOME/scripts/capp0/send.sh" --act "$@"
+      ;;
+    verify)
+      exec "$GBOTAR0_HOME/scripts/capp0/verify.sh" "$@"
       ;;
     focus)
       exec "$GBOTAR0_HOME/scripts/capp0/focus.sh" "$@"
@@ -83,7 +100,7 @@ EOF
       cmd_capp0_ask
       ;;
     *)
-      die "capp0 subcommands: send|focus|ask|help"
+      die "capp0 subcommands: send|fire|verify|focus|ask|help"
       ;;
   esac
 }
@@ -242,6 +259,10 @@ main() {
         python3 -c "import sys; from pathlib import Path; sys.path.insert(0, str(Path('$ROOT')/'lib')); from router.burnin import burnin_look; import json; rec=burnin_look(); print(json.dumps(rec, indent=2)); print(rec.get('sentence') or '', file=sys.stderr)"
         return $?
       fi
+      if [[ "$buried" == "ingest-lane-report" || "$buried" == "watch-card" || "$buried" == "receipt-join" || "$buried" == "classify" || "$buried" == "wave-track" || "$buried" == "stamp-binding" || "$buried" == "hold-lift" || "$buried" == "capp0-courier" || "$buried" == "every-end" || "$buried" == "cursor" ]]; then
+        python3 "$GBOTAR0_HOME/lib/spine/cli.py" "$buried" "$@"
+        return $?
+      fi
       main "$buried" "$@"
       ;;
     measure)
@@ -286,10 +307,25 @@ main() {
     identity) cmd_identity ;;
     sessions) cmd_sessions ;;
     next-cu) cmd_next_cu ;;
+    lean) cmd_lean "$@" ;;
+    supervisor) python3 "$GBOTAR0_HOME/lib/supervisor/cli.py" "$@" ;;
+    efficiency) python3 "$GBOTAR0_HOME/lib/tower/cli.py" "$@" ;;
     home-path) echo "$GBOTAR0_HOME" ;;
     worktree-path) echo "$WT" ;;
     capp0)
       cmd_capp0 "$@"
+      ;;
+    ping-cursor|ping_cursor)
+      exec "$ROOT/bin/gbotar0-ping-cursor" "$@"
+      ;;
+    ping-from-cursor|ping_from_cursor)
+      exec "$ROOT/bin/gbotar0-ping-from-cursor" "$@"
+      ;;
+    read-channel|channel-read)
+      exec "$ROOT/bin/gbotar0-read-channel" "$@"
+      ;;
+    bridge)
+      exec "$ROOT/bin/gbotar0-bridge" "$@"
       ;;
     capp0-ask)
       # LOOK only. Do not invent pbcopy. Prefer: gbotar0 capp0 ask
@@ -326,8 +362,16 @@ main() {
     may-act|mayact) mp may-act "$@" ;;
     host-pulse|hostpulse) mp host-pulse "$@" ;;
     wave) mp wave "$@" ;;
+    p2)
+      PYTHONPATH="$GBOTAR0_HOME/lib${PYTHONPATH:+:$PYTHONPATH}" python3 -B "$GBOTAR0_HOME/lib/p2/cli.py" "$@"
+      ;;
     play)
-      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried play; return 2; fi
+      for arg in "$@"; do
+        if [[ "$arg" == "--help" || "$arg" == "-h" || "$arg" == "help" ]]; then
+          echo 'gbotar0 play — one next-action card; samples evidence and writes tower-local cards, never dispatches'
+          return 0
+        fi
+      done
       lv play "$@"
       ;;
     next) lv next "$@" ;;
@@ -373,11 +417,14 @@ main() {
       python3 "$GBOTAR0_HOME/lib/loop/cli.py" "$cmd" "$@"
       ;;
     chase|throughput)
-      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried chase; return 2; fi
       python3 "$GBOTAR0_HOME/lib/throughput/cli.py" "$cmd" "$@"
       ;;
     triad-status)
       rt triad-status "$@"
+      ;;
+    ingest-lane-report|watch-card|receipt-join|classify|wave-track|stamp-binding|hold-lift|capp0-courier|every-end|cursor)
+      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried "$cmd"; return 2; fi
+      python3 "$GBOTAR0_HOME/lib/spine/cli.py" "$cmd" "$@"
       ;;
     sequence|seq)
       if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried sequence; return 2; fi
@@ -428,7 +475,20 @@ main() {
     lane-receipt|lanereceipt)
       rt lane-receipt "$@"
       ;;
-    route|router|ir) rt "${1:-registry}" "${@:2}" ;;
+    ir)
+      case "${1:---help}" in
+        build|view|-h|--help)
+          python3 -B "$GBOTAR0_HOME/lib/ir_capsule/cli.py" "$@" ;;
+        verify)
+          if [[ "${2:-}" == "--capsule" ]]; then
+            python3 -B "$GBOTAR0_HOME/lib/ir_capsule/cli.py" "$@"
+          else
+            rt "$@"
+          fi ;;
+        *) rt "${1:-registry}" "${@:2}" ;;
+      esac
+      ;;
+    route|router) rt "${1:-registry}" "${@:2}" ;;
     *) usage; die "unknown command: $cmd" ;;
   esac
 }

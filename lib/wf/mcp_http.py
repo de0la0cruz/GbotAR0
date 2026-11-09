@@ -426,7 +426,14 @@ def main() -> None:
         event_store=EventStore(ttl=3600),
         retry_interval=3000,
     )
-    app = SessionlessGetMcp(inner, token=load_token())
+    relay = SessionlessGetMcp(inner, token=load_token())
+    # Ping bridge on /bridge. Relay tools stay on /mcp. Funnel `/` is not reset.
+    lib = str(LIB)
+    if lib not in sys.path:
+        sys.path.insert(0, lib)
+    from bridge.mount import mount_bridge
+
+    app = mount_bridge(relay, token=load_token())
     uvicorn.run(
         app,
         host=HOST,

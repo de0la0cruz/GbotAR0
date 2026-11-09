@@ -60,3 +60,18 @@ Looks only. Persist what you already have; do not invent GREEN.
 _DRY:_ `DAYCYCLE_DRY=1` writes under `daycycle/archive/_staging/` only. Staging is not a live close.
 
 _Refreshed: 2026-09-09 9:30 PM EDT_
+
+## Playable box mirror (Owner t2040u)
+
+After fat sample / archive (step Owner `close-day`), run the day-close box hop so the box mirror receives **today's** updates:
+
+```bash
+# Mini
+gbotar0 look sequence box-mirror-day          # look
+scripts/daycycle/box-mirror-day-close.sh      # or: gbotar0 look sequence box-mirror-day --act
+# Face CopyToBox Desktop/GbotAR0-dayclose-mirror.tgz → /workspace/mirrors/gbotar0-dayclose-mirror.tgz
+# Box
+scripts/daycycle/box-apply-dayclose-mirror.sh
+```
+
+Canon: `docs/operations/DAYCLOSE_BOX_MIRROR.SOP.v1.md`. `COPYTOBOX≠DONE` until pull receipt.

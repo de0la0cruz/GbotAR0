@@ -106,6 +106,13 @@ def pin(
                 misses.append(f"ONLY {only_names} ≠ [{only_name}]")
 
     match = not misses
+    if match:
+        try:
+            from spine.cursor import advance_after_pin
+
+            advance_after_pin(target)
+        except Exception:
+            pass
     card = decision(
         identity=str(target),
         provenance="sha256" if digest else ("assert" if asserts else "pin"),
