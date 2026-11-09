@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from . import HOME
+from .delivery_evidence import effective_delivery, typed_confirmed
 
 OUTBOX = HOME / "state/router/outbox"
 RECEIPTS = HOME / "state/router/receipts"
@@ -248,6 +249,8 @@ def record_delivery(
 ) -> dict[str, Any]:
     """Write LAST_SEND.json and optional per-target DeliveryReceipt. Returns LAST_SEND payload."""
     delivery_status, ok = _classify_delivery(delivery, force_delivery=force_delivery)
+    # Command success and caller labels cannot prove prompt delivery.
+    delivery = effective_delivery(delivery)
     at = delivery.get("at") or _now_iso()
     msg_id = delivery.get("message_id")
     to_lane = delivery.get("to_lane") or (env or {}).get("TO_LANE")
@@ -285,7 +288,7 @@ def record_delivery(
             or (
                 "INJECTED ≠ DONE · typed ≠ done — TTY type is not ExecutionReceipt"
                 if delivery.get("cli_confirmed")
-                else "sent-to-inbox ≠ on-TTY — run tty-inject"
+                else "unconfirmed TTY is STOP — reconcile router backlog; no ER debt or automatic resend"
             ),
             "spool": bool(delivery.get("spool", True)),
             "cli_confirmed": bool(delivery.get("cli_confirmed", False)),
@@ -293,7 +296,7 @@ def record_delivery(
             "dev_send_law": delivery.get("dev_send_law")
             or "dev send PANE text (positional; no --)",
             "source": delivery.get("source") or "router",
-            "observed": bool(delivery.get("observed")),
+            "observed": delivery.get("observed"),
             "title": delivery.get("title"),
             "path": delivery.get("path"),
         }
@@ -306,6 +309,20 @@ def record_delivery(
             "tty_path",
             "instruction",
             "already_typed",
+            "irCapsule",
+            "irDeliveryState",
+            "irTypeAdmission",
+            "irLiveRoute",
+            "executionProven",
+            "irSendClaim",
+            "tail_observation",
+            "reported_lifecycle",
+            "reported_observed",
+            "observation_status",
+            "delivery_confirmed",
+            "er_write_eligible",
+            "reconciliation_required",
+            "auto_resend_allowed",
         ):
             if key in delivery:
                 receipt[key] = delivery[key]
@@ -353,16 +370,31 @@ def record_delivery(
         "argv": delivery.get("argv"),
         "dev_send_law": "dev send PANE text (positional; no --)",
         "source": delivery.get("source") or "router",
-        "observed": bool(delivery.get("observed")),
+        "observed": delivery.get("observed"),
         "inject_sha": _inject_sha(delivery, rec_path),
         "title": delivery.get("title"),
         "spool": bool(delivery.get("spool", delivery.get("observed", True))),
         "cli_confirmed": bool(delivery.get("cli_confirmed", False)),
+        "tty_typed": delivery.get("tty_typed") is True,
+        "tail_observation": delivery.get("tail_observation"),
+        "observation_status": delivery.get("observation_status"),
     }
     if env:
         payload["subject"] = env.get("SUBJECT")
     if delivery.get("promoted_from"):
         payload["promoted_from"] = delivery["promoted_from"]
+
+    # A named fan owes a distinct ER watch. Never replay delivery if enrollment
+    # fails, and never treat a transport receipt as terminal product evidence.
+    if rec_path and str(msg_id).startswith("IR.") and to_lane and typed_confirmed(delivery):
+        if rec_path.parent == HOME / "state/router/receipts":
+            try:
+                from lean.front_run import enroll_delivery
+                payload["leanWatch"] = enroll_delivery({**delivery, "message_id": msg_id, "to_lane": to_lane}, rec_path)
+            except (OSError, ValueError, TypeError) as exc:
+                payload["leanWatch"] = {"ok": False, "reason": str(exc), "doNotResend": True}
+        else:
+            payload["leanWatch"] = {"ok": False, "reason": "WATCH_SCOPE_UNBOUND", "doNotResend": True}
 
     LAST_SEND.parent.mkdir(parents=True, exist_ok=True)
     LAST_SEND.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

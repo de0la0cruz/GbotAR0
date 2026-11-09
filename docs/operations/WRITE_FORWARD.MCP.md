@@ -46,3 +46,5 @@ gbotar0 wf mcp stop     # daemon; funnel stays until `tailscale funnel reset`
 After reboot: `gbotar0 wf mcp start`. Keep the Mac awake. If it sleeps, the Bot is blind and the writer is asleep.
 
 `cat /Users/edgardelacruz/Desktop/GbotAR0/state/wf/mcp.bearer` — do not commit that file. Do not paste it into chat, maps, or the Bot packet.
+
+The ping bridge is not this socket. Card `cards/BRIDGE.md`. Play `gbotar0 bridge`. Path `/bridge/mcp` on the same bind. Do not add `ping_cursor` to the relay tool list.

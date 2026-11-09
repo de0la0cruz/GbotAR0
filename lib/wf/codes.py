@@ -1,4 +1,8 @@
-"""Kernel return codes. The Bot speaks only when escalate is true."""
+"""Kernel return codes. The Bot speaks only when escalate is true.
+
+`cp_idle` on a done CP with no successor is SILENT (exit 0). Steer continues.
+Empty kernel (no CP id) still sets escalate=True at the drain call site.
+"""
 
 SILENT = frozenset(
     {
@@ -24,7 +28,6 @@ ESCALATE = frozenset(
         "cp_fork",
         "failed",
         "incomplete_template",
-        "cp_idle",
         "cas_io",
         "escalate",
     }

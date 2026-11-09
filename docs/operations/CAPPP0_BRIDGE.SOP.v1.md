@@ -89,7 +89,9 @@ When Owner says **courier to Capp0** (or equivalent), Relay MAY drive Mini Acces
 
 ```bash
 gbotar0 capp0 send --file PATH           # LOOK / dry
-gbotar0 capp0 send --file PATH --act     # paste + send + receipt + shot
+gbotar0 capp0 send --file PATH --act     # paste + send + verify bubble + receipt + shot
+gbotar0 capp0 fire --file PATH           # alias → send --act (Owner t2083u)
+gbotar0 capp0 verify --needle "…" [--shot PATH]
 gbotar0-capp0-send --file PATH --act     # bin alias (peer of gbotar0-dev-send)
 gbotar0 capp0 focus                      # activate ChatGPT.app
 ```
@@ -104,3 +106,19 @@ Law unchanged: **PASTE_LANDED ≠ SIGNED**. Relay never holds Owner private key.
 
 The classic hop *GbotAR0 → Owner (human) → Capp0* remains valid when Owner prefers to paste manually.
 
+
+## FALSE_PASTE_LANDED law (Owner t2084u / RCA b6ff89ad…)
+
+Composer cleared of needle is **not** bubble landed.
+
+| lifecycle | ok | meaning |
+|---|---|---|
+| `COMPOSER_STAGED` | false | paste still in message bar |
+| `PASTE_LANDED` | intermediate | composer clear only — do not claim success |
+| `FALSE_PASTE_LANDED` | false | composer clear, needle **not** evidenced in chat thread |
+| `VERIFIED_BUBBLE` | true | shot/OCR/AX shows needle (or distinctive tokens) in chat — still ≠ SIGNED |
+
+Playable: `gbotar0 capp0 verify --needle "…" [--shot PATH]`.  
+`gbotar0 capp0 send --act` / `gbotar0 capp0 fire` call verify after paste; fail closed on FALSE_PASTE_LANDED.
+
+Peer Face law: `GBOTAR0_FIRST_THEN_SCRIPT.SOP.v1.md` — prefer gbotar0 playables; gap → script into package.

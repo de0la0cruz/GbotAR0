@@ -1,0 +1,25 @@
+#!/usr/bin/expect -f
+set timeout -1
+set real [exec which codex]
+# avoid wrapper recursion
+if {[string match *codex-wrap* $real]} {
+  set real /usr/local/bin/codex
+  if {![file exists $real]} { set real [lindex [exec bash -lc {type -aP codex | head -1}] 0] }
+}
+set sid "01a078f5-27f6-7871-9a90-6cda7905444b"
+cd /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2
+log_user 1
+spawn -noecho $real resume $sid
+expect {
+  -re {Update available} {
+    # try j (down) then enter — common for ink/select
+    send "j"
+    sleep 0.2
+    send "\r"
+    exp_continue
+  }
+  -re {Ask Codex to do anything} {}
+  -re {OpenAI Codex \(v} {}
+  eof { exit 1 }
+}
+interact

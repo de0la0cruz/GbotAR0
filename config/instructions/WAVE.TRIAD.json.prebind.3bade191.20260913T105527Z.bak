@@ -1,0 +1,45 @@
+{
+  "schema": "gbotar0.wave_automation/1.0",
+  "id": "TRIAD",
+  "kind": "automation",
+  "law": "Triad-fire. GbotAR0 rouses. Roots attest. Relay does not attest. Mini-only GREEN. INJECTED ≠ DONE.",
+  "roots": ["A0", "C0", "G0"],
+  "mini": ["M-A0", "M-C0", "M-G0"],
+  "escalate": ["land-fail", "inactive", "holdout"],
+  "never": [
+    "Relay attest",
+    "invent GREEN",
+    "LIVE",
+    "remint",
+    "Path-1",
+    "wait on Air",
+    "same-text broadcast",
+    "re-attest current without --force"
+  ],
+  "assignments": [
+    {
+      "lane": "A0",
+      "card": "ATTEST",
+      "mini": "M-A0",
+      "depends": [],
+      "unlocks": ["TRIAD_GREEN"],
+      "do": "AEN_ROOT_ID=A0 (legal root; M-A0 Mini label). Two-call aen_attest this pane only. endpoint=agentastic://74A5DDEA-D049-4F27-82C8-7FD5E42CC8FD/70970C8D-0CF6-4379-A6EC-33035550C6DA/A0 Aug-22 key sha256 d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5. Challenge then echo same endpoint then aen_status. Host AEN_ROOT_ID unset. AEN refuses M-A0. Do not wait on Air."
+    },
+    {
+      "lane": "C0",
+      "card": "ATTEST",
+      "mini": "M-C0",
+      "depends": [],
+      "unlocks": ["TRIAD_GREEN"],
+      "do": "AEN_ROOT_ID=C0 (legal root; M-C0 Mini label). Two-call aen_attest this pane only. endpoint=agentastic://74A5DDEA-D049-4F27-82C8-7FD5E42CC8FD/6C4A3432-B257-4EF3-AFBC-7F3731AC5AFD/C0 Aug-22 key sha256 d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5. Challenge then echo same endpoint then aen_status. Host AEN_ROOT_ID unset. AEN refuses M-C0. Do not wait on Air."
+    },
+    {
+      "lane": "G0",
+      "card": "ATTEST",
+      "mini": "M-G0",
+      "depends": [],
+      "unlocks": ["TRIAD_GREEN"],
+      "do": "AEN_ROOT_ID=G0 (legal root; M-G0 Mini label). Two-call aen_attest this pane only. endpoint=agentastic://74A5DDEA-D049-4F27-82C8-7FD5E42CC8FD/456D2584-5720-45BD-950D-460C9CDF98C4/G0 Aug-22 key sha256 d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5. Challenge then echo same endpoint then aen_status. Host AEN_ROOT_ID unset. AEN refuses M-G0. Do not wait on Air."
+    }
+  ]
+}

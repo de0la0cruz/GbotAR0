@@ -55,7 +55,7 @@ def _pane_live(lane: str | None) -> bool:
     try:
         from router.panes import resolve_vocal
 
-        rec = resolve_vocal(str(lane), probe=False)
+        rec = resolve_vocal(str(lane), probe=True)
         return bool(rec.get("ok") and rec.get("pane"))
     except Exception:
         return False

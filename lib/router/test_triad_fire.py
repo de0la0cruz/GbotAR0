@@ -9,7 +9,13 @@ HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
 
+from router.aen_endpoint import (  # noqa: E402
+    attest_do,
+    derive_endpoint_subject,
+    legal_root,
+)
 from router.instructions import lookup  # noqa: E402
+from router.mcp_pane_reload import attest_ask  # noqa: E402
 from router.triad_fire import (  # noqa: E402
     IN_FLIGHT_STOP,
     calibrate_triad,
@@ -28,6 +34,45 @@ class AttestCardTests(unittest.TestCase):
         self.assertIsNotNone(card)
         self.assertIsNone(card["lane"])
         self.assertIn("aen_attest", card["do"])
+        self.assertIn("never M-*", card["do"])
+
+    def test_derive_rewrites_mini_tail_to_legal_root(self) -> None:
+        self.assertEqual(legal_root("M-C0"), "C0")
+        self.assertIsNone(legal_root("A-C0"))
+        live = {
+            "workspace_id": "0BF27119-EE7B-46C4-8FDB-4932DF49BFE6",
+            "roles": {
+                "C0": {
+                    "terminal_id": "6C4A3432-B257-4EF3-AFBC-7F3731AC5AFD",
+                    "endpoint_subject": (
+                        "agentastic://0BF27119-EE7B-46C4-8FDB-4932DF49BFE6/"
+                        "6C4A3432-B257-4EF3-AFBC-7F3731AC5AFD/M-C0"
+                    ),
+                }
+            },
+        }
+        ep = derive_endpoint_subject("C0", live=live)
+        self.assertEqual(
+            ep,
+            "agentastic://0BF27119-EE7B-46C4-8FDB-4932DF49BFE6/6C4A3432-B257-4EF3-AFBC-7F3731AC5AFD/C0",
+        )
+        drifted = derive_endpoint_subject(
+            "C0",
+            live={"workspace_id": "DEAD", "roles": {"C0": {"terminal_id": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA"}}},
+        )
+        self.assertEqual(drifted, ep)
+        do = attest_do("C0", endpoint=ep)
+        self.assertIn(ep, do)
+        self.assertNotIn("$AGENTASTIC", do)
+        self.assertIn("d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5", do)
+        ask = attest_ask(
+            "C0",
+            "6C4A3432-B257-4EF3-AFBC-7F3731AC5AFD",
+            workspace="0BF27119-EE7B-46C4-8FDB-4932DF49BFE6",
+            endpoint=live["roles"]["C0"]["endpoint_subject"],
+        )
+        self.assertIn(ep, ask)
+        self.assertNotIn("/M-C0", ask.split("endpoint_subject only:")[-1][:160])
 
 
 class TriadFireTests(unittest.TestCase):
@@ -52,6 +97,30 @@ class TriadFireTests(unittest.TestCase):
         self.assertTrue(all("Relay does not attest" not in b or "Mini-only GREEN" in b for b in bodies))
         self.assertTrue(all("WAVE TRIAD" in b for b in bodies))
         self.assertTrue(all("WAVE.TRIAD.json#TRIAD" in b for b in bodies))
+        self.assertTrue(all("$AGENTASTIC" not in b for b in bodies))
+        self.assertTrue(all("endpoint=DERIVE" not in b for b in bodies))
+        self.assertTrue(
+            any(
+                "agentastic://0BF27119-EE7B-46C4-8FDB-4932DF49BFE6/6C4A3432-B257-4EF3-AFBC-7F3731AC5AFD/C0"
+                in b
+                for b in bodies
+            )
+        )
+        self.assertTrue(
+            any(
+                "agentastic://0BF27119-EE7B-46C4-8FDB-4932DF49BFE6/456D2584-5720-45BD-950D-460C9CDF98C4/G0"
+                in b
+                for b in bodies
+            )
+        )
+        self.assertTrue(
+            any(
+                "agentastic://0BF27119-EE7B-46C4-8FDB-4932DF49BFE6/70970C8D-0CF6-4379-A6EC-33035550C6DA/A0"
+                in b
+                for b in bodies
+            )
+        )
+        self.assertTrue(all("agentastic://0BF27119-EE7B-46C4-8FDB-4932DF49BFE6/" in b and "/M-C0" not in b.split("endpoint_subject only:")[-1][:120] for b in bodies if "endpoint_subject only:" in b))
 
     def test_hourly_skips_when_inactive(self) -> None:
         from router.triad_fire import LAST

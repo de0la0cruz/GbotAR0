@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Two-way Cursor ↔ Grok Bot ping bridge.
+# Usage: gbotar0 bridge doctor|start|reload|status|log|self|ping-cursor|ping-grok
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export GBOTAR0_HOME="$ROOT"
+export PYTHONPATH="$ROOT/lib${PYTHONPATH:+:$PYTHONPATH}"
+exec "$ROOT/lib/wf/.venv/bin/python" -m bridge.ctl "$@"

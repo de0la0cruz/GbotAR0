@@ -8,14 +8,14 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 
-from bridges import graphify_query, inventory  # noqa: E402
-from instruct import play_from_jump, render_play  # noqa: E402
-from wave import seed_wave, wave_play_overlay  # noqa: E402
-from jumps import build_jump, critical_jumps, first_move, load_measure  # noqa: E402
-from mirror import HOME, load_snapshot, snapshot, write_snapshot  # noqa: E402
-from render import render_all, render_bridges, render_jump_card  # noqa: E402
+from leverage.bridges import graphify_query, inventory  # noqa: E402
+from leverage.instruct import play_from_jump, render_play  # noqa: E402
+from leverage.wave import seed_wave, wave_play_overlay  # noqa: E402
+from leverage.jumps import build_jump, critical_jumps, first_move, load_measure  # noqa: E402
+from leverage.mirror import HOME, load_snapshot, snapshot, write_snapshot  # noqa: E402
+from leverage.render import render_all, render_bridges, render_jump_card  # noqa: E402
 
 
 def refresh(measure: dict | None = None) -> dict:

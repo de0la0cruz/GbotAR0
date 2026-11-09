@@ -16,7 +16,20 @@ if str(_LIB) not in sys.path:
 
 from engine import HOME  # noqa: E402
 
-LOOK_INTENTS = {"look", "land", "pin", "can", "open-body"}
+LOOK_INTENTS = {
+    "look",
+    "land",
+    "pin",
+    "can",
+    "open-body",
+    "ingest-lane-report",
+    "watch-card",
+    "receipt-join",
+    "classify",
+    "wave-track",
+    "cursor",
+    "front-run",
+}
 _LANE_TOKEN = re.compile(r"^(?:m-)?([acg]\d)$", re.I)
 CITE_HASH_NOT_OPEN_BODY_INTENTS = {
     "bind-hunt",
@@ -30,6 +43,7 @@ CITE_HASH_NOT_OPEN_BODY_INTENTS = {
     "gragctl_run",
 }
 ACT_INTENTS = {
+    "receipt-reconcile-notice",
     "inject",
     "lane-send",
     "tty-inject",
@@ -43,15 +57,22 @@ ACT_INTENTS = {
     "stamp",
     "path1",
     "remint",
+    "stamp-binding",
+    "hold-lift",
 }
 INJECT_CLASS = {"inject", "lane-send", "tty-inject"}
 WF_CLASS = {"unpark", "wf-inject", "wf-drain"}
-OWNER_HOP = {"stamp", "path1", "remint"}
+OWNER_HOP = {"stamp", "path1", "remint", "stamp-binding", "hold-lift"}
+INJECT_LIVE = INJECT_CLASS | {"write-inject", "receipt-reconcile-notice"}
+MIRROR_FLAP = {"CU_FLAPPING", "MACHINES_OK", "COPY_FAIL"}
 
 
-def _load_slim(lane: str | None = None) -> dict[str, Any]:
+def _load_slim(lane: str | None = None, *, fresh: bool = False) -> dict[str, Any]:
     from surface import SUMMON_SLIM_JSON, build_summon, project_slim, write_summon  # type: ignore
 
+    if fresh:
+        # A saved display can neither authorize nor permanently block a new act.
+        return project_slim(build_summon(), lane=lane)
     if SUMMON_SLIM_JSON.is_file():
         try:
             data = json.loads(SUMMON_SLIM_JSON.read_text(encoding="utf-8"))
@@ -142,12 +163,35 @@ def parse_intent(intent: str, *, lane: str | None = None) -> tuple[str, str | No
     return (intent or "").strip().lower(), lane
 
 
-def may_act(intent: str, *, lane: str | None = None, target: str | None = None) -> dict[str, Any]:
+def _inject_liveness(slim: dict[str, Any]) -> bool:
+    """Panes live + a recent inject path. Aged CopyToBox is not Mini-dead."""
+    host = slim.get("host") or {}
+    n = host.get("live_panes") or 0
+    if isinstance(n, list):
+        n = len(n)
+    try:
+        n = int(n or 0)
+    except (TypeError, ValueError):
+        n = 0
+    last = (slim.get("inbox_now") or {}).get("last_send") if isinstance(slim.get("inbox_now"), dict) else {}
+    last = last if isinstance(last, dict) else {}
+    delivery = str(last.get("delivery") or "")
+    confirmed = bool(last.get("cli_confirmed") or last.get("tty_typed") or delivery in {"OK", "RELAY_PACKET"})
+    return n > 0 and confirmed
+
+
+def may_act(intent: str, *, lane: str | None = None, target: str | None = None,
+            reconciliation: dict[str, str] | None = None,
+            continuation_join: dict[str, Any] | None = None,
+            courier_binding: dict[str, Any] | None = None) -> dict[str, Any]:
     """LOOK card. One verdict. look always ALLOW."""
     raw, lane = parse_intent(intent, lane=lane)
-    slim = _load_slim(lane)
+    slim = _load_slim(lane, fresh=raw in ACT_INTENTS)
     cite = slim.get("cite") or {}
     digest = slim.get("digest") or cite.get("digest")
+    continuation_scope = None
+    courier_scope = None
+    deferred_debt = []
 
     def card(verdict: str, reason: str, *, referent: dict[str, Any] | None = None, do: str | None = None) -> dict[str, Any]:
         rec = {
@@ -170,6 +214,12 @@ def may_act(intent: str, *, lane: str | None = None, target: str | None = None) 
         }
         rec["sentence"] = f"{verdict} · {reason} · next=STOP"
         rec["evidence"] = {"schema": "gbotar0.may-act/1.0"}
+        if continuation_scope is not None:
+            rec['continuation_scope'] = continuation_scope
+            rec['unrelated_receipt_debt_not_waived'] = deferred_debt
+        if courier_scope is not None:
+            rec['courier_scope'] = courier_scope
+            rec['gate4_remains_unsatisfied'] = True
         return rec
 
     if raw in LOOK_INTENTS or raw == "look":
@@ -198,6 +248,33 @@ def may_act(intent: str, *, lane: str | None = None, target: str | None = None) 
         )
         return rec
 
+    if raw == "receipt-reconcile-notice":
+        from router.exact_ir_reconcile import notice_admitted
+        if not notice_admitted(reconciliation, lane, target, home=HOME):
+            return card("BLOCK", "EXACT_OWNER_PINNED_RECONCILIATION_REQUIRED")
+
+    if continuation_join is not None:
+        if raw != 'tty-inject':
+            return card('BLOCK', 'CONTINUATION_SCOPE_IS_TTY_ONLY')
+        try:
+            from router.correction_delivery_dispatch import validate
+            try:
+                continuation_scope = validate(continuation_join,lane,target,home=HOME)
+            except Exception:
+                from router.renewed_remaining_delivery_dispatch import validate as validate_remaining
+                continuation_scope = validate_remaining(continuation_join,lane,target,home=HOME)
+        except Exception as exc:
+            return card('BLOCK', 'CONTINUATION_JOIN_REJECTED:' + str(exc))
+
+    if courier_binding is not None:
+        if raw != 'tty-inject' or continuation_join is not None:
+            return card('BLOCK', 'COURIER_SCOPE_TTY_ONLY_NO_COMBINED_EXCEPTION')
+        try:
+            from measure.situationship_courier_scope import validate
+            courier_scope = validate(courier_binding, lane, target, home=HOME)
+        except (OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
+            return card('BLOCK', 'COURIER_SCOPE_REJECTED:' + str(exc))
+
     try:
         from andon import andon_blocks  # type: ignore
 
@@ -214,18 +291,38 @@ def may_act(intent: str, *, lane: str | None = None, target: str | None = None) 
     if raw in OWNER_HOP:
         return card(
             "BLOCK",
-            "Owner HOLD required for stamp / path1 / remint",
-            do="do not stamp, path1, or remint",
+            "Owner HOLD required for stamp / path1 / remint / stamp-binding / hold-lift",
+            do="do not stamp, path1, remint, or lift without Owner word",
         )
 
     host = slim.get("host") or {}
-    if host.get("pulse") in ("FLAPPING", "OFFLINE"):
+    pulse = host.get("pulse")
+    raw_state = str(host.get("raw_state") or "")
+    if pulse == "OFFLINE":
         return card(
             "BLOCK",
-            f"host {host.get('pulse')} raw={host.get('raw_state')}",
+            f"host OFFLINE raw={raw_state}",
             referent=_referent(str(HOME / "state/minilink/FLAP.json")),
-            do="restore Mini / CopyToBox; do not inject",
+            do="restore Mini / ListMachines; do not inject",
         )
+    if pulse == "FLAPPING":
+        mirror = raw_state in MIRROR_FLAP and _inject_liveness(slim)
+        if mirror and raw in INJECT_LIVE:
+            pass
+        elif mirror:
+            return card(
+                "HOLD",
+                f"mirror-flap {raw_state} — CopyToBox aged; inject-liveness holds",
+                referent=_referent(str(HOME / "state/minilink/FLAP.json")),
+                do="gbotar0 update ship · CopyToBox — do not freeze Mini type",
+            )
+        else:
+            return card(
+                "BLOCK",
+                f"host FLAPPING raw={raw_state}",
+                referent=_referent(str(HOME / "state/minilink/FLAP.json")),
+                do="restore Mini / CopyToBox; do not inject",
+            )
 
     if raw == "write-inject" and _write_tty_unconfirmed():
         last = (slim.get("inbox_now") or {}).get("last_send") or {}
@@ -264,6 +361,12 @@ def may_act(intent: str, *, lane: str | None = None, target: str | None = None) 
         if code == "CAPSULE_EMPTY_EVIDENCE" and raw == "wf-drain":
             return card("BLOCK", f"{code}: {detail}", do="do not close on empty evidence")
         if code in ("WHO_OWES_ER", "ER_STALE") and raw in ("inject", "lane-send", "tty-inject"):
+            if continuation_scope is not None:
+                # A specifically authorized successor is not a resend of the
+                # global wave's debt. The exact join also rejects any same-card
+                # intent/receipt. Keep the debt visible; never mark it paid.
+                deferred_debt.append({'code':code,'detail':detail})
+                continue
             return card(
                 "HOLD",
                 f"{code}: {detail} — do not tight-resend; write-inject is the owed hop",
@@ -276,7 +379,7 @@ def may_act(intent: str, *, lane: str | None = None, target: str | None = None) 
                 do="gbotar0 incoming --archive",
             )
         if code in ("MEASURE_STALE", "TRIAD_CLOCK_SPLIT"):
-            if raw in {"triad-fire", "mcp-pane-reload", "attest", "write-inject", "unpark"} | INJECT_CLASS:
+            if raw in {"triad-fire", "mcp-pane-reload", "attest", "write-inject", "unpark", "receipt-reconcile-notice"} | INJECT_CLASS:
                 return card(
                     "HOLD",
                     f"{code}: {detail}",
@@ -286,6 +389,16 @@ def may_act(intent: str, *, lane: str | None = None, target: str | None = None) 
             if raw in ("triad-fire", "mcp-pane-reload", "attest"):
                 return card("HOLD", f"{code}: {detail}", do="do not invent GREEN")
             if raw in INJECT_CLASS and code == "GATE4_BLOCKED":
+                if courier_scope is not None and detail == 'tool ≠ GREEN':
+                    # Owner authorized these two exact coordination cards only.
+                    # No ER debt, ANDON, runtime or custody predicate is waived.
+                    continue
+                if continuation_scope is not None and detail == 'tool ≠ GREEN':
+                    # This is surface.py's aggregate sector-reality advisory,
+                    # not a named B6 barrier or ANDON. The verified Owner scope
+                    # permits only source-local work while Path-1 stays held.
+                    deferred_debt.append({'code':code,'detail':detail,'satisfied':False})
+                    continue
                 return card("HOLD", f"{code}: {detail}", do="do not invent GREEN")
 
     return card("ALLOW", "no act-blocker", do=raw)

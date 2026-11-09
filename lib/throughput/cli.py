@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -44,29 +45,43 @@ def _print(obj: Any) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if any(x in {"-h", "--help", "help"} for x in args):
+        print("usage: gbotar0 chase [--act | --look] | throughput {chase|last|parallel|predicate [LANE]} [--act]")
+        print("Default: observation. Explicit --act retains existing authority gates. look never dispatches.")
+        return 0
     if args and args[0] in {"throughput", "chase"}:
         cmd = args[0]
         args = args[1:]
     else:
-        cmd = "chase"
+        cmd = "throughput"
+    explicit_act = "--act" in args
+    look = bool(os.environ.get("GBOTAR0_LOOK")) or "--look" in args or "--no-act" in args
+    if explicit_act and look:
+        return _print({"ok": False, "stop_reason": "LOOK_FORBIDS_ACT"})
+    unknown_flags = [x for x in args if x.startswith("-") and x not in {"--act", "--look", "--no-act"}]
+    if unknown_flags:
+        return _print({"ok": False, "stop_reason": "UNKNOWN_OPTION"})
+    args = [x for x in args if x not in {"--act", "--look", "--no-act"}]
     if cmd == "chase" or (not args or args[0] in {"chase", "beat"}):
-        look = "--look" in args or "--no-act" in args
-        return _print(chase_beat(act=not look))
+        if args not in ([], ["chase"], ["beat"]):
+            return _print({"ok": False, "stop_reason": "UNKNOWN_ARGUMENT"})
+        return _print(chase_beat(act=explicit_act))
     sub = args[0] if args else "chase"
+    if len(args) > (2 if sub == "predicate" else 1):
+        return _print({"ok": False, "stop_reason": "UNKNOWN_ARGUMENT"})
     if sub in {"last", "act"}:
         return _print(load_last() or {"ok": True, "note": "no LAST_ACT yet"})
     if sub == "parallel":
+        if not explicit_act:
+            return _print({"ok": True, "look": True, "fired": [], "next_verb": "STOP",
+                           "note": "Parallel dispatch requires explicit --act and existing authority gates."})
         return _print(dispatch_unlocked())
     if sub == "predicate":
         from router.look import receipt_gap
 
         key = args[1] if len(args) > 1 else ""
         return _print(evaluate(receipt_gap(key or None)))
-    if sub in {"-h", "--help"}:
-        print("usage: throughput chase [--look] | last | parallel | predicate [LANE]")
-        print("chase is Mac launchd. Not Bot MCP.")
-        return 0
-    return _print(chase_beat())
+    return _print({"ok": False, "stop_reason": "UNKNOWN_SUBCOMMAND"})
 
 
 if __name__ == "__main__":

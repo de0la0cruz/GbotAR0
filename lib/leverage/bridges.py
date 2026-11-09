@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from mirror import HOME, load_leverage_bind, load_worktree_bind, _stat_file
+from leverage.mirror import HOME, load_leverage_bind, load_worktree_bind, _stat_file
 
 ET = ZoneInfo("America/Detroit")
 

@@ -4,9 +4,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from instruct import play_from_jump, render_play
-from jumps import build_jump, critical_jumps, first_move
-from mirror import HOME
+from leverage.instruct import play_from_jump, render_play
+from leverage.jumps import build_jump, critical_jumps, first_move
+from leverage.mirror import HOME
 
 
 def render_tree(snap: dict) -> str:

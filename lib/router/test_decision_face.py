@@ -44,7 +44,7 @@ class LandLook(unittest.TestCase):
         self.assertEqual(rec["next_verb"], "STOP")
         self.assertEqual(rec["stop_reason"], "NAME_AN_ID")
 
-    def test_prompt_miss_is_tty_inject(self):
+    def test_prompt_miss_is_stop_not_write_or_resend(self):
         with (
             patch("router.land.load_delivery", return_value={"message_id": "IR.C0.1.raw", "to_lane": "C0", "spool": True}),
             patch("router.land.load_execution_receipt", return_value=None),
@@ -53,7 +53,8 @@ class LandLook(unittest.TestCase):
         ):
             rec = land("IR.C0.1.raw")
         self.assertTrue(rec["prompt_miss"])
-        self.assertEqual(rec["next_verb"], "tty-inject")
+        self.assertEqual(rec["next_verb"], "STOP")
+        self.assertEqual(rec["stop_reason"], "UNCONFIRMED_TTY_RECONCILE")
         self.assertFalse(rec["er_present"])
 
     def test_typed_absent_er_is_write_inject(self):
@@ -119,8 +120,8 @@ class LandLook(unittest.TestCase):
         ):
             rec = land("IR.C0.1.raw")
         self.assertEqual(rec["next_verb"], "STOP")
-        self.assertEqual(rec["stop_reason"], "PANE_UNKNOWN")
-        self.assertEqual(rec.get("repair"), "gbotar0 mcp-pane-reload")
+        self.assertEqual(rec["stop_reason"], "UNCONFIRMED_TTY_RECONCILE")
+        self.assertIsNone(rec.get("repair"))
         self.assertIsNone(rec.get("pane"))
 
     def test_write_next_stops_when_mcp_down(self):
@@ -321,7 +322,7 @@ class CapabilityMatrix(unittest.TestCase):
         self.assertNotIn("gbotar0 land", buried)
         face = face_help()
         self.assertIn("gbotar0 land", face)
-        self.assertIn("DEAD verbs: none.", face)
+        self.assertIn("Help performs no capability probes.", face)
 
 
 class DebtSentence(unittest.TestCase):

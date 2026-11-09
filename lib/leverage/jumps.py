@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from mirror import HOME, load_leverage_bind, load_probes, load_worktree_bind
+from leverage.mirror import HOME, load_leverage_bind, load_probes, load_worktree_bind
 
 CRITICAL_DEFAULT = ["S13", "S03", "S02", "S12", "S12A", "S13B", "S14.2"]
 

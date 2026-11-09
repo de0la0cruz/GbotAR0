@@ -179,6 +179,39 @@ Use when a new IR file exists. `--key` is the path or `IR.*` id.
 
 `slack` is retired from the catalog. `list_ready` remains a side look. ready ≠ spine.
 
+### 11. spine-verify — triad — Gate4Pred look
+
+`pin → land → receipt_gap`
+
+Lane claimed DONE. MATCH/miss + land. Do not invent the next end.
+
+### 12. lane-close — triad — thin on complete
+
+`land → pin evidence → complete`
+
+This card STOP. RECEIVED ≠ product DONE. `every-end` coupling may **name** next `ir-tty` when `nextExact` is pinned and a standing Owner word is on disk. It does not fire PASS/GREEN/LIVE/daemon.
+
+### 13. write-chase — couple — Delivery
+
+`write_inject → land`
+
+Only when `land.next_verb` is `write-inject`. Same id. No tight-resend. Mini does not write the ER.
+
+### 14. front-run — tetrad
+
+`clock look → named lean watches → exact receipt → one notification`
+
+`lean front-run` is the primary post-inject tick; the sequence adapter delegates
+to it (--act consumes notification cursors only, default is read-only). It does
+not call land/receipt-gap, probe panes, repair delivery or choose the next slice.
+Clock STOP: `lean front-run --clock-stop`. Independent IDs close independently.
+
+### 15. spine-advance — tetrad — calls ir-tty
+
+`stamp-on-disk → ir-tty → land`
+
+Needs explicit execute/proceed/admit + `--act` + named IR. Not a fifth injector.
+
 Folded skill stubs (not face verbs): act_gate, pulse, follow, grill_me, successor_preview, state_delta, resume_check, routine/morning/attest/wave/steer/join/decide/close, remote, fastmcp, compile_forwarder, measure_tree, approve_gate, cp_status, wf_status, list_ready, update. See `operating` / this file. Kept refuse-skills: `write_inject` · `lane_send` · `sequence` · `receipt_gap` · `wf_calibrate` · `relay`.
 
 ---
@@ -194,6 +227,12 @@ gbotar0 sequence recover
 gbotar0 sequence repair [--act] [--key C0]
 gbotar0 sequence gap
 gbotar0 sequence ir-tty --key IR.A0.…
+gbotar0 look sequence spine-verify --key IR…
+gbotar0 look sequence front-run --key IR…
+gbotar0 look sequence write-chase --key IR…
+gbotar0 look sequence lane-close --key IR…
+gbotar0 look ingest-lane-report
+gbotar0 look watch-card IR…
 gbotar0 land <message_id>
 gbotar0 pin <path> --expect <sha>
 gbotar0 operating sequences
@@ -204,3 +243,47 @@ gbotar0 operating sequences
 Throughput: `repair` / `dispatch` may auto-`--act` when `receipt_gap.next==lane_send` and the whitelist predicate holds (catalog card, live pane, not dirty, not HOLD, not G1, not spool, not typed). `triad_status` / `lane_receipt` stay looks.
 
 Card: `cards/SEQUENCES.md` · Skill: `skills/sequence.md`
+
+
+### box-mirror-day — pentad — day-close box hop (Owner t2040u · hop t2046u)
+
+`close_receipt → update_ship → dayclose_pack → CopyToBox|tailscale-scp → box_apply`
+
+Use at close of day so the box mirror receives **today's** Mini updates.
+
+* Look: `gbotar0 look sequence box-mirror-day`
+* Act (Mini pack): `gbotar0 sequence box-mirror-day --act`
+* Face hop: **prefer** CopyToBox; **fallback** `scripts/hop/dayclose-pull-via-ssh.sh` when CU_FLAPPING
+* Both end at `DAYCLOSE_PULL_RECEIPT` (`via: copytobox|tailscale-scp`) — SCP clears owed hop
+* SOP: `docs/operations/DAYCLOSE_BOX_MIRROR.SOP.v1.md`
+* Never: treat Mini write as box update · invent GREEN · ninth routine
+
+### mini-hop — triad — Tailscale logistics (Owner t2046u)
+
+`tailscale_status → mini_ping → hop_mode`
+
+* Look: `gbotar0 look sequence mini-hop` → JSON `mode=copytobox|tailscale-scp|blocked`
+* `--act`: refresh `state/minilink/HOP.json` only — never invent GREEN
+* Aliases: `tailscale-hop`
+* SOP: `docs/operations/TAILSCALE_BOX_MINI_HOP.SOP.v1.md`
+* Never: second writer · public MCP with `100.x` · treat SSH-up as inject ALLOW
+
+### owner-admit-fan — tetrad — Owner word → stamp → IR → inject (t2046u)
+
+`pin_stamp → mint_or_bind_ir → inject_clean → land`
+
+* Look: `gbotar0 look sequence owner-admit-fan --key IR…`
+* `--act` only when `--key` = named mid **and** stamp sha MATCH (no auto-fire)
+* Encode pitfalls E1–E7 in `OWNER_ADMIT_FAN.SOP.v1.md`
+* Aliases: `s13b-admit` · `admit-fan`
+* LANDED_ON_MINI ≠ DONE · INJECTED ≠ DONE · chase ER
+* Never: standing-spool for new admit · invent GREEN
+
+### ir-clean — tetrad — wrong body bound → successor (t2046u)
+
+`archive_bad → mint_successor → bind_tty_path → inject`
+
+* Look: `gbotar0 look sequence ir-clean --key IR…`
+* Never retype the **same** mid with a different body
+* Prefer direct socket `agent.send` when route/instance TERMINAL_FAIL — `scripts/inject/README.md`
+* Alias: `ir_clean`

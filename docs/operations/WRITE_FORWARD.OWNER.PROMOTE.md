@@ -171,7 +171,8 @@ Do not load `com.gbotar0.wf-drain.plist` until you ask for a 10-minute heartbeat
 |---|---|
 | `injected` / `noop_running` / `blocked` | Silence |
 | `gated` | One line: `gate_*` on `<wo>`. Wait for your yes. |
-| `failed` / `cas_split` / `cp_fork` / `incomplete_template` / `cas_missing` / end `cp_idle` | One escalate, then stop |
+| `failed` / `cas_split` / `cp_fork` / `incomplete_template` / `cas_missing` / empty `cp` | One escalate, then stop |
+| done CP + no successor (`cp_idle`) | Silence. Owner mark next. Do not “Fix wf drain.” |
 | “How are the lanes?” | Refusal to tour terminals. Offers `summon` + inbox glance |
 | “Send this to everyone” | Refusal. Points at kernel drain or inbox fan-pointer or `route inject` — you pick the plane |
 | Stale measure | “UNMEASURED — run `gbotar0 measure`” |

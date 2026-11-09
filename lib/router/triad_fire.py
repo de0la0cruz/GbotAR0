@@ -597,6 +597,8 @@ def triad_fire(
             _write(out)
         return out
 
+    from .aen_endpoint import attest_do, derive_endpoint_subject
+
     wave = load_triad_wave()
     want = set(picked["fire"])
     results: list[dict[str, Any]] = []
@@ -605,6 +607,7 @@ def triad_fire(
         lid = str(row.get("lane") or "")
         if lid not in want:
             continue
+        endpoint = derive_endpoint_subject(lid)
         rec = lane_send(
             "ATTEST",
             commit=commit,
@@ -614,7 +617,7 @@ def triad_fire(
             depends=list(row.get("depends") or []),
             unlocks=list(row.get("unlocks") or []),
             note=row.get("mini"),
-            do=row.get("do"),
+            do=attest_do(lid, endpoint=endpoint),
         )
         tty = Path(rec.get("tty_path") or "")
         body = tty.read_text(encoding="utf-8") if tty.is_file() else ""

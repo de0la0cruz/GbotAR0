@@ -92,7 +92,7 @@ def land(message_id: str | None) -> dict[str, Any]:
         else:
             nxt, stop = "STOP", er_lc
     elif prompt_miss or not typed:
-        nxt, stop = "tty-inject", None
+        nxt, stop = "STOP", "UNCONFIRMED_TTY_RECONCILE"
     elif not er_present or er_lc == "ABSENT":
         nxt, stop = "write-inject", None
     else:
@@ -117,6 +117,14 @@ def land(message_id: str | None) -> dict[str, Any]:
             if nxt == "write-inject" and pane and not mcp_up(pane, str(lane)).get("ok"):
                 nxt, stop = "STOP", "MCP_NOT_UP"
                 repair = "gbotar0 mcp-pane-reload"
+
+    if proven:
+        try:
+            from spine.cursor import advance_after_land
+
+            advance_after_land(ident or mid, exe)
+        except Exception:
+            pass
 
     card = decision(
         identity=ident or mid,

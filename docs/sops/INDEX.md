@@ -22,7 +22,9 @@ Instruct, then refer. Sector-sops in the worktree remain canon where they exist.
 | — | Close-day / resume | daycycle/SOP_CLOSE.md · SOP_RESUME.md · `gbotar0 close-day` · `gbotar0 resume-check` |
 | — | lane_send (IR lever) | WRITE_FORWARD.LANE.SOP.md · cards/LANE.md · `gbotar0 lane-send` |
 | — | THROUGHPUT (Mac clock) | operations/THROUGHPUT.md · `gbotar0 chase` · `wf drain --release-expired` (not on done `WO-S13-RLDLOMLAN`) |
+| — | Spine playables (1.20.14-drain) | operations/SPINE.RESEARCH.INDEX.md · look cursor · look watch-card · look sequence spine-verify |
 | — | BOX MIRROR (Mini→box shards) | BOX_MIRROR.SOP.md · operations/UPDATE.DELTA.md · `gbotar0 update ship` |
+| — | DAYCLOSE BOX MIRROR (playable) | operations/DAYCLOSE_BOX_MIRROR.SOP.v1.md · `gbotar0 look sequence box-mirror-day` · scripts/daycycle/ |
 | — | WRITE_FORWARD watch | WRITE_FORWARD.SOP.md · axioms/WRITE_FORWARD_IS_NOT_EOD.md |
 | S01 | HOST_CONTINUITY | topology/HOSTS.md |
 | S02 | LOCAL_TRIAD | AEN_TRIAD_GREEN.SOP.md · AEN C0/A0/G0 ruling on Mini pane |

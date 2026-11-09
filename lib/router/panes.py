@@ -1,7 +1,7 @@
 """Resolve Agentastic TTY panes for the nine vocal lanes.
 
-Triad (A0/C0/G0) comes from route-live roles.
-Children (A1/A3/C1/C2/G1/G4) come from live terminals, then cache, then registry.
+Recorded identities must be present in a fresh terminal inventory before use.
+Cached lookup is a hint, never live proof. This module never rebinds roots.
 """
 from __future__ import annotations
 
@@ -77,8 +77,9 @@ def probe_terminals(live: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     if inst:
         argv_sets.append([dev, "--instance", inst, "--json", "terminals"])
         argv_sets.append([dev, "--instance", inst, "terminals", "--json"])
-    argv_sets.append([dev, "--json", "terminals"])
-    argv_sets.append([dev, "terminals", "--json"])
+    else:
+        argv_sets.append([dev, "--json", "terminals"])
+        argv_sets.append([dev, "terminals", "--json"])
     for argv in argv_sets:
         try:
             proc = subprocess.run(argv, capture_output=True, text=True, timeout=12, check=False)
@@ -130,7 +131,7 @@ def _normalize_terminal_rows(data: Any) -> list[dict[str, Any]]:
 
 
 def _match_title(title: str, lane: str) -> bool:
-    t = title.strip().upper()
+    t = title.strip().rstrip("'’′").strip().upper()
     want = {lane, f"M-{lane}", f"M{lane}"}
     return t in want or t.endswith(f"-{lane}") or t.endswith(f" {lane}")
 
@@ -173,75 +174,60 @@ def resolve_vocal(
 
     reg = registry or load_registry()
     live = live if live is not None else load_route_live(reg)
+    if not isinstance(reg, dict) or not isinstance(live, dict):
+        out["block_reason"] = "ROUTE_STATE_MALFORMED"
+        return out
     lane_row = get_lane(reg, lid) or {}
     session = lane_row.get("terminal_session_id") or lane_row.get("mini_alias") or f"M-{lid}"
 
-    roles = (live or {}).get("roles") if isinstance((live or {}).get("roles"), dict) else {}
-    role = roles.get(lid) if isinstance(roles.get(lid), dict) else None
-    if role and role.get("terminal_id"):
-        out.update(
-            {
-                "ok": True,
-                "pane": role.get("terminal_id"),
-                "session": role.get("session_name") or session,
-                "source": "route-live",
-            }
-        )
-        return _finish(out)
-
-    pc = (live or {}).get("positiveControl") if isinstance(live, dict) else None
-    if isinstance(pc, dict):
-        pc_role = str(pc.get("role") or "").upper()
-        if normalize_vocal(pc_role) == lid and pc.get("terminal_id"):
-            out.update(
-                {
-                    "ok": True,
-                    "pane": pc.get("terminal_id"),
-                    "session": session,
-                    "source": "route-live.positiveControl",
-                }
-            )
-            return _finish(out)
-
-    rows = terminals
-    if rows is None and probe:
-        rows = probe_terminals(live)
-    for row in rows or []:
-        if _match_title(str(row.get("title") or ""), lid):
-            out.update(
-                {
-                    "ok": True,
-                    "pane": row.get("terminal_id"),
-                    "session": session,
-                    "source": "dev-terminals",
-                }
-            )
-            return _finish(out)
-
-    cache = _load_cache().get("lanes") if isinstance(_load_cache().get("lanes"), dict) else {}
-    cached = cache.get(lid) if isinstance(cache, dict) else None
-    if isinstance(cached, dict) and cached.get("pane"):
-        out.update(
-            {
-                "ok": True,
-                "pane": cached.get("pane"),
-                "session": cached.get("session") or session,
-                "source": "cache",
-            }
-        )
-        return _finish(out)
-
-    pane = lane_row.get("agentastic_pane")
-    short = lane_row.get("pane_short")
-    if pane and "-" in str(pane) and len(str(pane)) >= 30:
-        out.update({"ok": True, "pane": pane, "session": session, "source": "registry"})
-        return _finish(out)
-    if pane and short and str(pane).upper().startswith(str(short).upper()):
-        out.update({"ok": True, "pane": pane, "session": session, "source": "registry"})
-        return _finish(out)
-
-    out["block_reason"] = f"RECIPIENT_OFFLINE — {lid} pane not in route-live/terminals"
-    out["pane_short"] = short
+    roles = (live or {}).get("roles") or {}
+    role = roles.get(lid) if isinstance(roles, dict) else None
+    pc = (live or {}).get("positiveControl") or {}
+    if not isinstance(pc, dict) or (role is not None and not isinstance(role, dict)):
+        out["block_reason"] = "ROUTE_STATE_MALFORMED"
+        return out
+    if not role and normalize_vocal(pc.get("role")) == lid:
+        role = pc
+    cache = _load_cache().get("lanes") or {}
+    cached = (cache.get(lid) or {}) if isinstance(cache, dict) else {}
+    if not isinstance(cached, dict):
+        cached = {}
+    expected = (role or {}).get("terminal_id") or lane_row.get("agentastic_pane") or cached.get("pane")
+    out.update(session=(role or {}).get("session_name") or session,
+               source="route-live" if role else "registry/cache", live_verified=False)
+    if expected:
+        out.update(pane=expected, ok=True)
+        _finish(out)
+        if not out["ok"]:
+            return out
+        out["ok"] = False
+    rows = terminals if terminals is not None else (probe_terminals(live) if probe else None)
+    if rows is None:
+        out["block_reason"] = "LIVE_PROBE_REQUIRED — cached identity is not dispatch proof"
+        return out
+    matches = [r for r in rows if _match_title(str(r.get("title") or ""), lid)]
+    if len(matches) > 1:
+        out["block_reason"] = "AMBIGUOUS_LIVE_IDENTITY"
+        return out
+    if not matches:
+        out["block_reason"] = "RECIPIENT_OFFLINE_OR_PROBE_UNAVAILABLE"
+        return out
+    row = matches[0]
+    observed = str(row.get("terminal_id") or "")
+    out["observed_pane"] = observed
+    if expected and str(out["pane"]).upper() != observed.upper():
+        out["block_reason"] = "ROUTE_IDENTITY_DRIFT — explicit rebind required; no automatic substitution"
+        return out
+    if lid in {"A0", "C0", "G0"} and not expected:
+        out["block_reason"] = "ROOT_BINDING_REQUIRED — title alone is not root authority"
+        return out
+    expected_ws = (role or {}).get("workspace_id") or (live or {}).get("workspace_id")
+    actual_ws = (row.get("raw") or row).get("workspace_id")
+    if expected_ws and str(expected_ws).upper() != str(actual_ws or "").upper():
+        out["block_reason"] = "WORKSPACE_IDENTITY_MISMATCH"
+        return out
+    out.update(ok=True, pane=observed, live_verified=True, verified_at=_now_iso(),
+               source="route-live+dev-terminals" if role else "dev-terminals", block_reason=None)
     return _finish(out)
 
 
@@ -277,7 +263,7 @@ def remember(lane: str, pane: str, session: str | None = None) -> None:
 
 def resolve_all(*, probe: bool = True) -> dict[str, Any]:
     live = load_route_live()
-    terminals = probe_terminals(live) if probe else []
+    terminals = probe_terminals(live) if probe else None
     rows = {lid: resolve_vocal(lid, probe=False, terminals=terminals, live=live) for lid in VOCAL}
     remembered = {lid: r for lid, r in rows.items() if r.get("ok") and r.get("pane")}
     if remembered:

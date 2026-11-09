@@ -2,10 +2,15 @@
 from __future__ import annotations
 
 from typing import Any
+import os
+from pathlib import Path
 
 from .act import record_act
 from .holds import hold_blocks
 from .predicate import evaluate
+from .budget import autonomous_block
+
+HOME = Path(os.environ.get("GBOTAR0_HOME", Path(__file__).resolve().parents[2]))
 
 WIP_CAP = 2
 FIRST_WHITELIST = ("C1", "C2", "A1", "A3")
@@ -13,6 +18,9 @@ FIRST_WHITELIST = ("C1", "C2", "A1", "A3")
 
 def dispatch_unlocked(*, cap: int = WIP_CAP, send=None) -> dict[str, Any]:
     """Auto-dispatch unsent unlocked children as cp=false slack. Max `cap`."""
+    denied = autonomous_block(HOME)
+    if denied:
+        return {"ok": False, "fired": [], "reason": denied["reason"], "admission": denied, "wip": 0}
     from router.instructions import assignment_for
     from router.lane_send import lane_send
     from router.lane_wave import classify_lane, load_automation
@@ -60,6 +68,10 @@ def dispatch_unlocked(*, cap: int = WIP_CAP, send=None) -> dict[str, Any]:
             skipped.append({"lane": lid, "reason": pred.get("reasons")})
             continue
         fn = send or lane_send
+        denied = autonomous_block(HOME)
+        if denied:
+            skipped.append({"lane": lid, "reason": denied["reason"]})
+            break
         rec = fn("MOVE", commit=True, lane=lid)
         fired.append({"lane": lid, "card": "MOVE", "send": rec, "cp": False})
         record_act(
@@ -73,8 +85,10 @@ def dispatch_unlocked(*, cap: int = WIP_CAP, send=None) -> dict[str, Any]:
             extra={"wip": len(fired), "cp": False},
         )
     return {
-        "ok": True,
+        "ok": denied is None,
         "schema": "gbotar0.throughput.parallel/1.0",
+        "admission": denied,
+        "reason": denied["reason"] if denied else None,
         "cp": False,
         "fired": fired,
         "skipped": skipped,

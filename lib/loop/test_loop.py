@@ -70,6 +70,16 @@ class Classify(unittest.TestCase):
         rec = classify("git porcelain", {"dirty": True}, dirty=True)
         self.assertEqual(rec["state"], "dirty")
 
+    def test_drain_done_idle_is_moving(self):
+        rec = classify("wf drain", {"ok": True, "action": "cp_idle", "escalate": False})
+        self.assertEqual(rec["state"], "moving")
+        self.assertTrue(rec["silence"])
+
+    def test_drain_empty_kernel_is_stall(self):
+        rec = classify("wf drain", {"ok": False, "action": "cp_idle", "escalate": True})
+        self.assertEqual(rec["state"], "stall")
+        self.assertFalse(rec["silence"])
+
 
 class After(unittest.TestCase):
     def test_triad_fire_mandates_status(self):
@@ -185,6 +195,23 @@ class After(unittest.TestCase):
         )
         self.assertIsNone(spool_lanes_of({"lane": "C0", "cli_confirmed": True, "lifecycle": "INJECTED"}))
 
+    def test_pin_match_stops(self):
+        card = after("pin", {"match": True, "lifecycle": "MATCH"})
+        self.assertTrue(card["stop"])
+        self.assertEqual(card["next"]["name"], "STOP")
+        self.assertIn("MATCH as fire", card["never"])
+
+    def test_land_write_due_names_write_inject(self):
+        card = after("land", {"next_verb": "write-inject", "identity": "IR.A0.x"})
+        self.assertEqual(card["class"], "write-due")
+        self.assertEqual(card["next"]["name"], "write_inject")
+
+    def test_capp0_send_stops_not_signed(self):
+        card = after("capp0 send", {"lifecycle": "PASTE_LANDED"})
+        self.assertTrue(card["stop"])
+        self.assertIn("SIGNED", card["next"]["reason"])
+        self.assertIn("PASTE_LANDED as SIGNED", card["never"])
+
 
 class RoutineCut(unittest.TestCase):
     def test_morning_triad_fail_skips_wave(self):
@@ -201,6 +228,14 @@ class RoutineCut(unittest.TestCase):
         for cmd in ("caffeinate", "wf mcp start", "wake", "play", "wf drain"):
             rec = inspect_step("morning", cmd, {"ok": True, "code": 0})
             self.assertFalse(rec["stop"], cmd)
+
+    def test_steer_drain_idle_continues_to_pulse(self):
+        rec = inspect_step(
+            "steer",
+            "wf drain",
+            {"ok": True, "action": "cp_idle", "escalate": False, "code": 0},
+        )
+        self.assertFalse(rec["stop"])
 
     def test_morning_triad_skip_still_waves(self):
         rec = inspect_step("morning", "triad-fire", {"skipped": True, "green": True})

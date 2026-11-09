@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -45,7 +46,8 @@ class TriadParse(unittest.TestCase):
         self.assertEqual(state, "TRIAD_GREEN")
         self.assertIsNone(nxt)
 
-    def test_derive_s02_not_green_when_mini_stale(self):
+    @patch("engine._mini_panes_live", return_value=[])
+    def test_derive_s02_not_green_when_mini_stale(self, _probe):
         sec = {"id": "S02", "name": "LOCAL_TRIAD"}
         preds = [
             {"name": "triad_status", "value": "NOT_GREEN"},
@@ -485,8 +487,8 @@ class ChaseAndTriad(unittest.TestCase):
         self.assertEqual(_owes_er("RECORDED", "TERMINAL_FAIL"), (False, None))
         self.assertEqual(_owes_er("RECORDED", "ABSENT"), (True, "ER_ABSENT"))
         self.assertEqual(_owes_er("RECORDED", None), (True, "ER_ABSENT"))
-        self.assertEqual(_owes_er("RECORDED", "RECEIVED"), (True, "ER_RECEIVED"))
-        self.assertEqual(_owes_er("RECORDED", "EXECUTING"), (True, "ER_EXECUTING"))
+        self.assertEqual(_owes_er("RECORDED", "RECEIVED"), (False, None))
+        self.assertEqual(_owes_er("RECORDED", "EXECUTING"), (False, None))
         self.assertEqual(_owes_er("UNRECORDED", None), (False, None))
 
     def test_s13b_ladder_holdout_not_prep_verify(self):
@@ -613,5 +615,3 @@ class DeliveryRecord(unittest.TestCase):
 
 if __name__ == "__main__":
     raise SystemExit(unittest.main())
-
-

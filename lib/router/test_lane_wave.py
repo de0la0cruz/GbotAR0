@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
@@ -34,19 +36,28 @@ class UniqueTtyTests(unittest.TestCase):
             sent.append((pane, text))
             return {"ok": True, "message_id": "NO", "last_send": {"lifecycle": "INJECTED", "delivery": "OK"}}
 
-        rollup = fire_wave(commit=False, send=fake_send)
-        self.assertEqual(rollup["n"], 9)
-        self.assertTrue(rollup["unique_tty"])
-        self.assertEqual(sent, [])
-        bodies = []
-        for rec in rollup["lanes"]:
-            body = Path(rec["tty_path"]).read_text(encoding="utf-8")
-            bodies.append(body)
-            self.assertIn("WAVE STANDING", body)
-            self.assertIn("DEPENDS:", body)
-            self.assertIn("UNLOCKS:", body)
-            self.assertIn("INJECTED ≠ DONE", body)
-            self.assertIn("RECEIVED", body)
+        with tempfile.TemporaryDirectory() as tmp:
+            def prepare(card, **kw):
+                lid = kw["lane"]
+                body = render_tty(lookup(card), lane=lid, pane="fixture", session=f"M-{lid}",
+                                  message_id=f"IR.{lid}.fixture", sha="fixture", depends=kw["depends"], unlocks=kw["unlocks"])
+                path = Path(tmp)/f"{lid}.tty.txt"
+                path.write_text(body)
+                return {"ok": True, "lifecycle": "READY_TO_INJECT", "tty_path": str(path)}
+            with patch("router.lane_wave.lane_send", side_effect=prepare), patch("router.lane_wave.ROLLUP", Path(tmp)/"rollup.json"):
+                rollup = fire_wave(commit=False, send=fake_send)
+            self.assertEqual(rollup["n"], 9)
+            self.assertTrue(rollup["unique_tty"])
+            self.assertEqual(sent, [])
+            bodies = []
+            for rec in rollup["lanes"]:
+                body = Path(rec["tty_path"]).read_text(encoding="utf-8")
+                bodies.append(body)
+                self.assertIn("WAVE STANDING", body)
+                self.assertIn("DEPENDS:", body)
+                self.assertIn("UNLOCKS:", body)
+                self.assertIn("INJECTED ≠ DONE", body)
+                self.assertIn("RECEIVED", body)
         self.assertEqual(len(set(bodies)), 9)
         self.assertTrue(any("UNLOCKS: C1,C2,A1,A3" in b for b in bodies))
         self.assertTrue(any("DEPENDS: A1,A3" in b for b in bodies))
@@ -60,15 +71,13 @@ class UniqueTtyTests(unittest.TestCase):
 
 class ClassifyHonestyTests(unittest.TestCase):
     def test_injected_alone_is_spooled_not_moving(self) -> None:
-        rec = classify_lane(
-            "C0",
-            {"lane": "C0", "card": "BUILD", "depends": [], "unlocks": ["C1"]},
-        )
-        # Live C0 latest is a spool ATTEST. Must not say moving.
-        if rec.get("message_id"):
-            self.assertNotEqual(rec.get("state"), "moving")
-            if rec.get("spool") and rec.get("execution") in {None, "RECEIVED"}:
-                self.assertEqual(rec.get("state"), "spooled")
+        raw = {"message_id": "IR.C0.fixture", "lifecycle": "INJECTED", "spool": True}
+        with patch("router.lane_wave._latest_for", return_value=raw), \
+             patch("router.lane_wave.load_delivery", return_value=raw), \
+             patch("router.lane_wave.load_execution_receipt", return_value=None), \
+             patch("router.lane_wave._addressed_facet", return_value={}):
+            rec = classify_lane("C0", {"lane": "C0", "card": "BUILD", "depends": [], "unlocks": ["C1"]})
+        self.assertEqual(rec["state"], "reconcile")
 
 
 class AutomationMergeTests(unittest.TestCase):

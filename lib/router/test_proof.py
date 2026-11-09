@@ -34,7 +34,7 @@ class SpoolTests(unittest.TestCase):
         self.assertFalse(is_spool_delivery({"lifecycle": "TERMINAL_FAIL", "delivery": "FAILED"}))
 
     def test_cli_confirmed_is_not_spool(self) -> None:
-        self.assertFalse(is_spool_delivery({"lifecycle": "INJECTED", "cli_confirmed": True}))
+        self.assertFalse(is_spool_delivery({"lifecycle": "INJECTED", "cli_confirmed": True, "tty_typed": True, "rc": 0}))
 
 
 class ExecutionTests(unittest.TestCase):

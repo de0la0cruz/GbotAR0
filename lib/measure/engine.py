@@ -175,30 +175,53 @@ def _load_route_live(bind: dict | None = None) -> dict | None:
 
 
 def _mini_panes_live(bind: dict | None = None) -> list[str]:
-    """Mini ids (M-A0/M-C0/M-G0) that are LIVE+present on the *bound* worktree route-live.
+    """Current exact-pane liveness on the bound worktree, not saved LIVE flags.
 
-    Wrong-worktree route-live does not count — that was the afternoon miss.
+    Route metadata selects an instance; it never proves that instance or pane is
+    alive. No title-only/root substitution and no automatic route repair.
     """
     b = bind or load_bind()
     live = _load_route_live(b)
-    if not live:
+    if not isinstance(live, dict):
         return []
-    root = live.get("root") or ""
+    root = live.get("root")
+    instance = str(live.get("instance") or "")
+    workspace = live.get("workspace_id")
+    roles = live.get("roles")
+    if not root or not instance.isdigit() or not workspace or not isinstance(roles, dict):
+        return []
     try:
-        if root and Path(root).resolve() != Path(b["worktree"]).resolve():
+        from router.panes import probe_terminals, resolve_vocal
+
+        wt = Path(b["worktree"]).resolve()
+        if Path(root).resolve() != wt:
             return []
+        # One fresh, explicit-instance inventory shared by all root checks.
+        rows = probe_terminals(live)
+        out: list[str] = []
+        for role_key, mini in _ROLE_TO_MINI.items():
+            role = roles.get(role_key)
+            if not isinstance(role, dict) or not role.get("terminal_id"):
+                continue
+            if role.get("present") is False:
+                continue
+            resolved = resolve_vocal(role_key, live=live, terminals=rows)
+            if not resolved.get("ok") or not resolved.get("live_verified"):
+                continue
+            matches = [r for r in rows if r.get("terminal_id") == resolved.get("pane")]
+            if len(matches) != 1:
+                continue
+            observed = matches[0].get("raw") or matches[0]
+            if observed.get("workspace_id") != workspace:
+                continue
+            observed_wt = observed.get("worktree_path")
+            if not observed_wt or Path(observed_wt).resolve() != wt:
+                continue
+            out.append(mini)
+        return out if _load_route_live(b) == live else []
     except Exception:
+        # Failed/denied/ambiguous probe is not live. Never fall back to booleans.
         return []
-    out: list[str] = []
-    roles = live.get("roles") or {}
-    for role_key, mini in _ROLE_TO_MINI.items():
-        role = roles.get(role_key) or {}
-        if role.get("status") != "LIVE":
-            continue
-        if role.get("present") is False:
-            continue
-        out.append(role.get("mini") or mini)
-    return out
 
 
 def _parse_json_blob(raw: str) -> dict | None:
@@ -783,13 +806,14 @@ def special_preds(sec: dict, bind: dict, measured_at: str) -> list[dict]:
     return out
 
 
-def measure(force: bool = True) -> dict:
+def measure(force: bool = True, *, read_only: bool = False) -> dict:
     bind = load_bind()
     probespec = load_probes()
     from holds import applied_labels, load_holds_registry, write_holds_md
 
     registry = load_holds_registry()
-    write_holds_md(registry)
+    if not read_only:
+        write_holds_md(registry)
     holds = load_holds()
     measured_at = _iso()
     rows = []
@@ -833,14 +857,15 @@ def measure(force: bool = True) -> dict:
             try:
                 from reconcile import persist_reconcile_digest  # type: ignore
 
-                persist_reconcile_digest(
-                    HOME,
-                    "S13B",
-                    prefix=row.get("ladder_prefix") or state,
-                    blocker=row.get("ladder_blocker") or "",
-                    digest=row.get("ladder_digest") or "",
-                    next_act=nxt,
-                )
+                if not read_only:
+                    persist_reconcile_digest(
+                        HOME,
+                        "S13B",
+                        prefix=row.get("ladder_prefix") or state,
+                        blocker=row.get("ladder_blocker") or "",
+                        digest=row.get("ladder_digest") or "",
+                        next_act=nxt,
+                    )
             except Exception:
                 pass
         rows.append(row)
@@ -860,18 +885,12 @@ def measure(force: bool = True) -> dict:
         "notProductGreen": True,
         "rows": rows,
     }
-    digest = _sha256_bytes(json.dumps(payload, sort_keys=True, default=str).encode())
-    payload["digest"] = digest
-    for r in rows:
-        r["source_measure_digest"] = digest
-    payload["digest"] = _sha256_bytes(json.dumps({k: payload[k] for k in payload if k != "digest"}, sort_keys=True, default=str).encode())
-    for r in rows:
-        r["source_measure_digest"] = payload["digest"]
     try:
         from inboxes import measure_inboxes, write_inboxes
 
         inbox = measure_inboxes(bind["worktree"], measured_at)
-        write_inboxes(inbox, HOME)
+        if not read_only:
+            write_inboxes(inbox, HOME)
         payload["inbox"] = {
             "ready_total": inbox.get("ready_total"),
             "owner_inject_ready_total": inbox.get("owner_inject_ready_total"),
@@ -887,7 +906,9 @@ def measure(force: bool = True) -> dict:
         }
     except Exception as e:
         payload["inbox"] = {"error": str(e)}
-    return payload
+    from measure.semantic import finalize_measure
+
+    return finalize_measure(payload)
 
 
 def write_measure(payload: dict) -> Path:

@@ -7,7 +7,7 @@
 - **Ruling:** on the same Agentastic pane, the AEN-legal root is ruling. A current `C0` attest on pane `6C4A3432…` clears Mini seat `M-C0`. Same for A0/M-A0 and G0/M-G0.
 - Bare A0/C0/G0 on a **different** pane (Air / other host) never decide Mini GREEN.
 - Dual binding on one pane is expected: ledger may have both `C0` and `M-C0`. Face reads the ruling root. Do not treat a stale `M-C0` timestamp as “card lying.”
-- Attest ceremony: `AEN_ROOT_ID=C0` (not `M-C0`). Tower fire lands `IR.C0.…` ATTEST. INJECTED ≠ DONE.
+- Attest ceremony: `AEN_ROOT_ID=C0` (not `M-C0`). Tower fire lands `IR.C0.…` ATTEST. Cards carry the current legal-root `endpoint_subject` from `machine/aen-endpoints.json` (workspace `0BF27119…` + live pane + A0|C0|G0). Route-live may still end in `M-*`; AEN refuses that tail. Host `AEN_ROOT_ID` stays unset. Existing Aug-22 key only. INJECTED ≠ DONE.
 - Air roots are hexad bonus; Air down never makes Mini triad NOT_GREEN by itself
 - Status: `env -u AEN_ROOT_ID node WORKFLOWS/aen-triad-mcp-workflow/src/cli.js status`
 - GbotAR0 rouses roots to attest; **does not attest**

@@ -118,6 +118,17 @@ def pack_files(
         shutil.copy2(apply_src, out_dir / "APPLY.py")
     (out_dir / "PULL.sh").write_text(PULL_SH, encoding="utf-8")
     (out_dir / "PULL.sh").chmod(0o755)
+    safe = "lib/update/safe_apply.py" in rels and "scripts/check-tower-hardening.py" in rels
+    if safe:
+        shutil.copy2(root / "lib/update/safe_apply.py", out_dir / "SAFE_APPLY.py")
+        (out_dir / "PULL.sh").write_text('''#!/usr/bin/env bash
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+DEST="${1:?explicit existing Linux box root required}"
+EXPECT="${2:?full MANIFEST.json SHA from the trusted handoff required}"
+shift 2
+exec python3 -I -S "$HERE/SAFE_APPLY.py" --dest "$DEST" --pack-dir "$HERE" --expect-manifest "$EXPECT" "$@"
+''', encoding="utf-8")
     manifest = {
         "schema": "gbotar0.update.shard/1.0",
         "kind": kind,
@@ -132,11 +143,15 @@ def pack_files(
         "oneWay": True,
         "notASecondWriter": True,
     }
+    if safe:
+        manifest["apply"] = "python3 -I -S SAFE_APPLY.py --dest <BOX_ROOT> --pack-dir <PACK_DIR> --expect-manifest <TRUSTED_SHA> [--act]"
+        manifest["guardedApply"] = True
+        manifest["defaultIsPreflight"] = True
     (out_dir / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
-WRAPPER_KEEP = {"APPLY.py", "PULL.sh", "MANIFEST.json", "CARD.json"}
+WRAPPER_KEEP = {"APPLY.py", "SAFE_APPLY.py", "PULL.sh", "MANIFEST.json", "CARD.json"}
 
 
 def _wrapper_member(path: Path) -> bool:

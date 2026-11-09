@@ -41,9 +41,10 @@ Capsule is the signal. The kernel does not read Agentastic terminals.
 ## Bot may
 
 `cp_status` · `approve_gate` · compile_forwarder proposal · escalations
-(`cas_split`, `cas_missing`, `cp_fork`, `failed`, `incomplete_template`, `cp_idle`).
+(`cas_split`, `cas_missing`, `cp_fork`, `failed`, `incomplete_template`).
 
-Speak only when `escalate` is true. Silence on `noop_*`, `injected`, `blocked`, `cp_idle`, `cas_held`.  
+Speak only when `escalate` is true. Silence on `noop_*`, `injected`, `blocked`, `cp_idle`, `cas_held`.
+Done CP + no successor is `cp_idle` silence (exit 0). Steer continues to `lane-pulse`. Owner marks the next WO. Empty kernel (`cp` null) still escalates once.  
 After packet write, Mini may append a WF_PACKET_CITE to the CP lane incoming sink. Cite is glance. Unpark text stays `Execute .wf/WORK_ORDER.md`. stored ≠ injected. incoming ≠ actuator.
 
 Bot must not compose WORK_ORDER.md, loop graph_next, read nine terminals, or sit on the hot path.

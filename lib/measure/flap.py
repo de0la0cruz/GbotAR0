@@ -69,7 +69,7 @@ def classify_flap(
     - MACHINES_OK: live panes (ListMachines / route-live) but no usable copy yet
     - CU_FLAPPING: panes/connected ok, but copy unconfirmed or aged — classic flap
     - COPY_FAIL: export missing required members
-    - COPY_OK: fresh copy_to_box_last_ok (export or pull receipt)
+    - COPY_OK: fresh confirmed copy_to_box_last_ok (not local export time)
     - CU_READY: fresh COPY_OK and live panes (hop usable this beat)
     """
     panes = list(live_panes or [])
@@ -78,13 +78,14 @@ def classify_flap(
     has_export = bool(last_export_sha)
     missing = list(export_missing or [])
     clock = now or datetime.now(timezone.utc)
-    when = _parse_when(last_export_at) or _parse_when(copy_to_box_last_ok)
+    when = _parse_when(copy_to_box_last_ok)
     aged = False
     if when is not None:
         if when.tzinfo is None:
-            when = when.replace(tzinfo=timezone.utc)
-        aged = clock - when > timedelta(minutes=fresh_minutes)
-    copy_fresh = copy_set and not aged
+            when = None
+        else:
+            aged = clock - when > timedelta(minutes=fresh_minutes)
+    copy_fresh = copy_set and when is not None and not aged and when <= clock
 
     reasons: list[str] = []
     if missing:

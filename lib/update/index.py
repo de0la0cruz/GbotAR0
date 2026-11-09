@@ -23,11 +23,13 @@ REFER = (
     "docs/operations",
     "config",
     "lib",
+    "machine",
     "daycycle",
     "aide",
     "schemas",
     "scripts",
     "runbooks",
+    "p2",
 )
 
 SKIP_DIR = {

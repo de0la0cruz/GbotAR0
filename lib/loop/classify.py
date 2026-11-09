@@ -101,6 +101,25 @@ def classify(command: str, result: Any, *, dirty: bool | None = None) -> dict[st
         elif isinstance(roll.get("scan"), dict):
             n = int((roll.get("scan") or {}).get("n_fresh") or 0)
         state, detail = "look-complete", f"incoming ≠ actuator · addressed={n}"
+    elif name in {"pin"}:
+        if roll.get("match") is True or str(roll.get("lifecycle") or "") == "MATCH":
+            state, detail = "look-complete", "MATCH ≠ act"
+        else:
+            state, detail = "look-complete", str(roll.get("stop_reason") or roll.get("sentence") or "miss")
+    elif name in {"land"}:
+        nxt = str(roll.get("next_verb") or "")
+        if nxt == "write-inject":
+            state, detail = "write-due", str(roll.get("identity") or "WRITE due")
+        elif nxt == "tty-inject":
+            state, detail = "spooled", str(roll.get("identity") or "sent-to-inbox ≠ on-TTY")
+        else:
+            state, detail = "look-complete", str(roll.get("stop_reason") or "RECEIVED ≠ DONE")
+    elif name in {"capp0-send", "capp0_send", "capp0 send"}:
+        life = str(roll.get("lifecycle") or roll.get("status") or "")
+        if life == "COMPOSER_STAGED":
+            state, detail = "look-complete", "COMPOSER_STAGED · not SIGNED"
+        else:
+            state, detail = "look-complete", "PASTE_LANDED ≠ SIGNED"
     elif name in {"receipt-gap", "receipt_gap"}:
         proofs = roll.get("proofs") if isinstance(roll.get("proofs"), dict) else {}
         delivery_p = proofs.get("delivery") if isinstance(proofs.get("delivery"), dict) else {}

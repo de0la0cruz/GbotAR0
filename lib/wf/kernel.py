@@ -339,7 +339,15 @@ def write_forward(done_id: str, *, do_unpark_live: bool = True, conn=None) -> di
                 "SELECT id FROM work_orders WHERE cp=1 AND state IN ('parked','ready') ORDER BY id"
             ).fetchall()
             if not marked:
-                return result("cp_idle", code="cp_idle", wo=done_id, escalate=True)
+                # Done CP, empty succs, no parked|ready child: spine ended.
+                # Silence — steer must reach lane-pulse. Owner marks the next WO.
+                return result(
+                    "cp_idle",
+                    code="cp_idle",
+                    wo=done_id,
+                    cp=done_id,
+                    note="spine ended · Owner mark next",
+                )
             nxt = get_wo(conn, marked[0]["id"])
         assert nxt is not None
         ok_w, why = writable(conn, nxt)
@@ -497,7 +505,7 @@ def drain(*, do_unpark_live: bool = True, release_expired: bool = False) -> dict
         ingest_running(conn)
         cp_id = get_cp(conn)
         if not cp_id:
-            out = result("cp_idle", code="cp_idle", escalate=True)
+            out = result("cp_idle", code="cp_idle", escalate=True, note="no CP row")
             if released:
                 out["released_expired"] = released
             return out

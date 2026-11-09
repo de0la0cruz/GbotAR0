@@ -1,0 +1,28 @@
+{
+  "schema": "gbotar0.spine-successors/1.0",
+  "ok": true,
+  "green": false,
+  "strip": ["S12", "S12A", "S12.5", "S13", "S13A", "S13B"],
+  "by_terminal": {
+    "BIND_REMEASURE": "OWNER_DECISION:CLEARED_FENCE",
+    "REMEASURE": "OWNER_DECISION:CLEARED_FENCE",
+    "REMASURE": "OWNER_DECISION:CLEARED_FENCE",
+    "CLEARED_FENCE": "RUNTIME_RESUME",
+    "FENCE_ACK": "RUNTIME_RESUME",
+    "FENCEACK": "RUNTIME_RESUME",
+    "RUNTIME_RESUME": "OWNER_DECISION:validator-start",
+    "DAEMON_RESUME": "OWNER_DECISION:validator-start",
+    "RUNTIME_AND_DAEMON": "OWNER_DECISION:validator-start"
+  },
+  "by_topology": {
+    "Gate4Pred": "OWNER_DECISION:CLEARED_FENCE",
+    "S13Activation": "RUNTIME_RESUME",
+    "S13Runtime": "OWNER_DECISION:validator-start",
+    "SectorMap": "OWNER_DECISION:unnamed"
+  },
+  "never": [
+    "null nextExact",
+    "invent GREEN",
+    "treat empty NO_OWNER_ACTION as a named next"
+  ]
+}
