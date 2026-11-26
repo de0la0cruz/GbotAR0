@@ -1,0 +1,1 @@
+$file:/home/box/GbotAR0/daycycle/daycycle/run/close-day.sh
