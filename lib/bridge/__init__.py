@@ -1,1 +1,1 @@
-$file:/home/box/GbotAR0/lib/bridge/__init__.py
+"""Two-way Cursor ↔ Grok Bot ping bridge. Not the relay look socket."""

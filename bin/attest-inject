@@ -1,1 +1,55 @@
-$file:/home/box/GbotAR0/bin/attest-inject
+#!/usr/bin/env python3
+"""attest-inject [A0 C0 G0 ...] [--act]
+
+Standalone: type the two-call aen_attest ask into each lane's CURRENT pane.
+Default dry-run. --act = type-only agent.send (also_inbox=false) + tail confirm.
+No kill, no restart, no may-act/Gate4/spool/LAST_SEND/measure, no key mint,
+no AEN_ROOT_ID set, root lanes only. INJECTED != DONE; typed != attested.
+"""
+import sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from router.mcp_pane_reload import parse_root_lanes, plan_lane, relaunch_via_send  # noqa: E402
+from router.tty_inject import resolve_socket, rpc, _tail_text  # noqa: E402
+
+def main(argv):
+    act = "--act" in argv
+    lanes = [a for a in argv if not a.startswith("-")] or ["A0", "C0", "G0"]
+    try:
+        lanes = parse_root_lanes(lanes)  # rejects non-root (M-*) lanes
+    except ValueError as e:
+        print(f"BAD_LANES {e}"); return 2
+    sock = resolve_socket()
+    call = (lambda m, p, _s=str(sock): rpc(_s, m, p)) if sock and Path(sock).exists() else None
+    if call is None:
+        print("NO_SOCKET agentastic socket not found"); return 2
+    rc = 0
+    for lane in lanes:
+        try:
+            plan = plan_lane(lane, rpc_fn=call)  # read-only discovery
+        except Exception as e:
+            print(f"{lane} FAILED discover {type(e).__name__}: {e}"); rc = 1; continue
+        pane, text, ep = plan.get("pane"), plan.get("attest_text"), plan.get("endpoint")
+        if not pane or not text:
+            print(f"{lane} NOT_FOUND {plan.get('stop_reason') or plan.get('reason') or 'no pane/attest_text'}"); rc = 1; continue
+        if not act:
+            print(f"{lane} DRY_RUN pane={pane} endpoint={ep}\n    text: {text}"); continue
+        try:
+            send = relaunch_via_send(pane, text, rpc_fn=call)
+        except Exception as e:
+            print(f"{lane} FAILED send {type(e).__name__}: {e}"); rc = 1; continue
+        if not send.get("ok"):
+            print(f"{lane} FAILED send pane={pane} {send.get('send')}"); rc = 1; continue
+        time.sleep(1.0)
+        try:
+            tail = _tail_text(call("terminal.tail", {"terminal_id": pane, "lines": 120}))
+        except Exception as e:
+            tail = ""; print(f"    tail error {type(e).__name__}")
+        needle = text[:60]
+        seen = needle in tail or needle in tail.replace("\n", "")
+        print(f"{lane} TYPED pane={pane} endpoint={ep} tail_confirm={'YES' if seen else 'NO'} (INJECTED != DONE)")
+        if not seen: rc = 1
+    return rc
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

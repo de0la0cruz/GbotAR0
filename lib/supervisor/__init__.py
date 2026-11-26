@@ -1,1 +1,1 @@
-$file:/home/box/GbotAR0/lib/supervisor/__init__.py
+"""Stage 1 safety boundary only; no coordinator, model, service or dispatcher."""

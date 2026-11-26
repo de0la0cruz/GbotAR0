@@ -1,1 +1,3 @@
-$file:/home/box/GbotAR0/lib/ir_capsule/__init__.py
+"""Deterministic reference lenses. Not a scheduler, authorizer, or model client."""
+
+VERSION = "1.0"

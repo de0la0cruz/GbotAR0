@@ -1,1 +1,73 @@
-$file:/home/box/GbotAR0/config/instructions/WAVE.TRIAD.json
+{
+  "schema": "gbotar0.wave_automation/1.0",
+  "id": "TRIAD",
+  "kind": "automation",
+  "law": "Triad-fire. GbotAR0 rouses. Roots attest. Relay does not attest. Mini-only GREEN. INJECTED ≠ DONE.",
+  "roots": [
+    "A0",
+    "C0",
+    "G0"
+  ],
+  "mini": [
+    "M-A0",
+    "M-C0",
+    "M-G0"
+  ],
+  "endpoints": "machine/aen-endpoints.json",
+  "escalate": [
+    "land-fail",
+    "inactive",
+    "holdout"
+  ],
+  "never": [
+    "Relay attest",
+    "invent GREEN",
+    "LIVE",
+    "remint",
+    "Path-1",
+    "wait on Air",
+    "same-text broadcast",
+    "re-attest current without --force",
+    "AEN_ROOT_ID=M-*",
+    "env DERIVE endpoint",
+    "mint a key"
+  ],
+  "assignments": [
+    {
+      "lane": "A0",
+      "card": "ATTEST",
+      "mini": "M-A0",
+      "depends": [],
+      "unlocks": [
+        "TRIAD_GREEN"
+      ],
+      "endpoint_subject": "agentastic://$AGENTASTIC_WORKSPACE_ID/$AGENTASTIC_TERMINAL_ID/A0",
+      "do": "Two-call aen_attest. This pane only. Attest as A0. AEN legal root is A0. M-A0 is the Mini label. AEN refuses M-A0 as a root id. AEN_ROOT_ID stays unset on the host. Endpoint is DERIVED at call time, never pasted: agentastic://$AGENTASTIC_WORKSPACE_ID/$AGENTASTIC_TERMINAL_ID/A0 - read both from this pane's environment. Do not paste a literal workspace id; the aen-triad MCP server accepts only its own configured concrete identity, so a stale literal is refused (fail-closed), not mis-bound. Expected terminal 70970C8D-0CF6-4379-A6EC-33035550C6DA per state/router/LANE_PANES.json; if AGENTASTIC_TERMINAL_ID differs, ESCALATE auth instead of attesting. Existing Aug-22 key only. Do not mint a key. pubkey ~/.aen-mesh/owner/owner-public.pem sha256 d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5. 1. Request the challenge. 2. Echo that exact challenge with this same endpoint_subject. 3. Then aen_status. Do not remint. Do not restart Path-1. Do not treat Air A-A0 as this seat. Mini-only GREEN. Relay does not attest.",
+      "endpoint_subject_note": "DERIVED TEMPLATE, not a literal. Expand from this pane's environment at call time. A pasted literal workspace goes stale silently when the workspace changes; the aen-triad server refuses any subject but its own configured identity."
+    },
+    {
+      "lane": "C0",
+      "card": "ATTEST",
+      "mini": "M-C0",
+      "depends": [],
+      "unlocks": [
+        "TRIAD_GREEN"
+      ],
+      "endpoint_subject": "agentastic://$AGENTASTIC_WORKSPACE_ID/$AGENTASTIC_TERMINAL_ID/C0",
+      "do": "Two-call aen_attest. This pane only. Attest as C0. AEN legal root is C0. M-C0 is the Mini label. AEN refuses M-C0 as a root id. AEN_ROOT_ID stays unset on the host. Endpoint is DERIVED at call time, never pasted: agentastic://$AGENTASTIC_WORKSPACE_ID/$AGENTASTIC_TERMINAL_ID/C0 - read both from this pane's environment. Do not paste a literal workspace id; the aen-triad MCP server accepts only its own configured concrete identity, so a stale literal is refused (fail-closed), not mis-bound. Expected terminal 5EEDAC42-9329-4519-9F89-38E3A21134BD per state/router/LANE_PANES.json; if AGENTASTIC_TERMINAL_ID differs, ESCALATE auth instead of attesting. Existing Aug-22 key only. Do not mint a key. pubkey ~/.aen-mesh/owner/owner-public.pem sha256 d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5. 1. Request the challenge. 2. Echo that exact challenge with this same endpoint_subject. 3. Then aen_status. Do not remint. Do not restart Path-1. Do not treat Air A-C0 as this seat. Mini-only GREEN. Relay does not attest.",
+      "endpoint_subject_note": "DERIVED TEMPLATE, not a literal. Expand from this pane's environment at call time. A pasted literal workspace goes stale silently when the workspace changes; the aen-triad server refuses any subject but its own configured identity."
+    },
+    {
+      "lane": "G0",
+      "card": "ATTEST",
+      "mini": "M-G0",
+      "depends": [],
+      "unlocks": [
+        "TRIAD_GREEN"
+      ],
+      "endpoint_subject": "agentastic://$AGENTASTIC_WORKSPACE_ID/$AGENTASTIC_TERMINAL_ID/G0",
+      "do": "Two-call aen_attest. This pane only. Attest as G0. AEN legal root is G0. M-G0 is the Mini label. AEN refuses M-G0 as a root id. AEN_ROOT_ID stays unset on the host. Endpoint is DERIVED at call time, never pasted: agentastic://$AGENTASTIC_WORKSPACE_ID/$AGENTASTIC_TERMINAL_ID/G0 - read both from this pane's environment. Do not paste a literal workspace id; the aen-triad MCP server accepts only its own configured concrete identity, so a stale literal is refused (fail-closed), not mis-bound. Expected terminal 456D2584-5720-45BD-950D-460C9CDF98C4 per state/router/LANE_PANES.json; if AGENTASTIC_TERMINAL_ID differs, ESCALATE auth instead of attesting. Existing Aug-22 key only. Do not mint a key. pubkey ~/.aen-mesh/owner/owner-public.pem sha256 d57094586d4b0283af0a37b67df671ea0dfc5b03315482f45c2e59ff7e4840b5. 1. Request the challenge. 2. Echo that exact challenge with this same endpoint_subject. 3. Then aen_status. Do not remint. Do not restart Path-1. Do not treat Air A-G0 as this seat. Mini-only GREEN. Relay does not attest.",
+      "endpoint_subject_note": "DERIVED TEMPLATE, not a literal. Expand from this pane's environment at call time. A pasted literal workspace goes stale silently when the workspace changes; the aen-triad server refuses any subject but its own configured identity."
+    }
+  ]
+}

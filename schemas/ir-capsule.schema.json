@@ -1,1 +1,60 @@
-$file:/home/box/GbotAR0/schemas/ir-capsule.schema.json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gbotar0.ir.capsule/1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "rendererVersion", "graph", "lens"],
+  "properties": {
+    "schema": {"const": "gbotar0.ir.capsule/1.0"},
+    "rendererVersion": {"const": "typed-card/1.1"},
+    "graph": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string"}, "sha256": {"$ref": "ir-spec.schema.json#/$defs/sha"}}
+    },
+    "lens": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "snapshotSha256", "objective", "task", "dependencies", "references", "authorityRefs", "laws", "authorityVerified", "completionVerified"],
+      "properties": {
+        "runId": {"$ref": "ir-spec.schema.json#/$defs/id"},
+        "snapshotSha256": {"$ref": "ir-spec.schema.json#/$defs/sha"},
+        "objective": {"$ref": "ir-spec.schema.json#/$defs/text"},
+        "task": {"$ref": "ir-spec.schema.json#/$defs/task"},
+        "dependencies": {
+          "type": "array", "maxItems": 32,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "lane", "dependsOn", "references", "dispatch"],
+            "properties": {
+              "id": {"$ref": "ir-spec.schema.json#/$defs/id"},
+              "lane": {"type": "string"},
+              "dependsOn": {"$ref": "ir-spec.schema.json#/$defs/ids"},
+              "references": {"$ref": "ir-spec.schema.json#/$defs/ids"},
+              "dispatch": {"const": false}
+            }
+          }
+        },
+        "references": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "root", "path", "sha256", "role", "bytes", "evidenceClass"],
+            "properties": {
+              "id": {"$ref": "ir-spec.schema.json#/$defs/id"},
+              "root": {"enum": ["tower", "worktree"]},
+              "path": {"type": "string"},
+              "sha256": {"$ref": "ir-spec.schema.json#/$defs/sha"},
+              "role": {"enum": ["authority", "contract", "evidence", "source", "context", "graph_query"]},
+              "bytes": {"type": "integer", "minimum": 0, "maximum": 33554432},
+              "evidenceClass": {"const": "EXACT_BYTES_ONLY"}
+            }
+          }
+        },
+        "authorityRefs": {"$ref": "ir-spec.schema.json#/$defs/ids", "maxItems": 32},
+        "laws": {"const": ["CAPSULE_NOT_AUTHORITY", "INJECTED_NOT_DONE", "RECEIVED_NOT_DONE", "PASTE_LANDED_NOT_SIGNED", "LIVE_NOT_GREEN", "MATCH_NOT_PRODUCT_PASS", "CUSTODY_BIND_NOT_CONSUMABLE_LEASE"]},
+        "authorityVerified": {"const": false},
+        "completionVerified": {"const": false}
+      }
+    }
+  },
+  "$comment": "The lens must exactly equal the compiler projection from the pinned graph. Static schema conformance is not integrity, currentness or admission."
+}

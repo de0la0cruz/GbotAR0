@@ -1,1 +1,1 @@
-$file:/home/box/GbotAR0/lib/tower/__init__.py
+"""Small deterministic tower primitives; no dispatch or model dependencies."""

@@ -1,1 +1,496 @@
-$file:/home/box/GbotAR0/bin/gbotar0
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck disable=SC1091
+source "$ROOT/lib/common.sh"
+PY="$ROOT/lib/measure/cli.py"
+LEV="$ROOT/lib/leverage/cli.py"
+WF="$ROOT/lib/writeforward/cli.py"
+WFK="$ROOT/lib/wf/cli.py"
+RT="$ROOT/lib/router/cli.py"
+
+usage() {
+  python3 "$RT" face-help
+}
+
+mp() { python3 "$PY" "$@"; }
+lv() { python3 "$LEV" "$@"; }
+wf() { python3 "$WF" "$@"; }
+wfk() { python3 "$WFK" "$@"; }
+rt() { python3 "$RT" "$@"; }
+
+cmd_refresh_now() {
+  die "refresh-now retired. Use: gbotar0 measure"
+}
+
+cmd_sop_list() { ls -1 "$GBOTAR0_HOME/docs/sops"; }
+
+cmd_sop_show() {
+  local q="${1:-}"
+  [[ -n "$q" ]] || die "usage: gbotar0 sop show <name>"
+  local f
+  f="$(ls "$GBOTAR0_HOME/docs/sops" | grep -i "$q" | head -1 || true)"
+  [[ -n "$f" ]] || die "no SOP matching: $q"
+  cat "$GBOTAR0_HOME/docs/sops/$f"
+}
+
+cmd_identity() {
+  for f in GBOTAR0.md CAPPP0.md GBOT_0_1_LAW.md LANES.md; do
+    echo "----- $f -----"
+    cat "$GBOTAR0_HOME/docs/identity/$f"
+    echo
+  done
+}
+
+cmd_sessions() { cat "$GBOTAR0_HOME/sessions/DESKTOP_CU_SESSION_REGISTRY.md"; }
+
+cmd_next_cu_quiet() {
+  local line
+  line="$(grep -i 'Next to run' "$GBOTAR0_HOME/sessions/DESKTOP_CU_SESSION_REGISTRY.md" 2>/dev/null | head -1 || true)"
+  if [[ -z "$line" ]]; then echo "Codex"; return; fi
+  echo "$line" | sed 's/.*Next to run:[[:space:]]*//;s/\*\*//g' | awk '{print $1}'
+}
+
+cmd_next_cu() { log "next desktop CU CLI: $(cmd_next_cu_quiet)"; }
+
+cmd_lean() {
+  python3 "$GBOTAR0_HOME/lib/lean/cli.py" "$@"
+}
+
+
+
+cmd_capp0() {
+  local sub="${1:-}"
+  shift || true
+  case "$sub" in
+    ""|help|-h|--help)
+      cat <<EOF
+gbotar0 capp0 — Codex Desktop (Capp0) courier, peer of route send
+
+  gbotar0 capp0 send --file PATH           # LOOK / dry
+  gbotar0 capp0 send --file PATH --act     # paste+send+verify bubble+receipt
+  gbotar0 capp0 fire --file PATH           # alias → send --act (Owner t2083u)
+  gbotar0 capp0 verify --needle "…" [--shot PATH]  # positive bubble evidence
+  gbotar0 capp0 focus                      # activate ChatGPT / Capp0 window
+  gbotar0 capp0 ask                        # LOOK: print standing ask packet (legacy)
+  gbotar0-capp0-send --file PATH --act     # bin alias
+
+Law: COMPOSER_STAGED ≠ PASTE_LANDED ≠ VERIFIED_BUBBLE ≠ SIGNED
+     Empty composer alone = FALSE_PASTE_LANDED (t2084u / RCA b6ff89ad…)
+     Relay never holds Owner private key.
+SOP: docs/operations/CAPPP0_BRIDGE.SOP.v1.md · runbooks/CAPP0_SEND.md
+     docs/operations/GBOTAR0_FIRST_THEN_SCRIPT.SOP.v1.md
+EOF
+      ;;
+    send)
+      exec "$GBOTAR0_HOME/scripts/capp0/send.sh" "$@"
+      ;;
+    fire)
+      # Owner t2083u — fire alias → send --act
+      exec "$GBOTAR0_HOME/scripts/capp0/send.sh" --act "$@"
+      ;;
+    verify)
+      exec "$GBOTAR0_HOME/scripts/capp0/verify.sh" "$@"
+      ;;
+    focus)
+      exec "$GBOTAR0_HOME/scripts/capp0/focus.sh" "$@"
+      ;;
+    ask)
+      # LOOK only (legacy)
+      cmd_capp0_ask
+      ;;
+    *)
+      die "capp0 subcommands: send|fire|verify|focus|ask|help"
+      ;;
+  esac
+}
+
+cmd_capp0_ask() {
+  local src="$GBOTAR0_HOME/receipts/CAPPP0_S13_CHAIN_START_ASK.20260901T1618ET.v1.md"
+  [[ -f "$src" ]] || src="$WT/.context/relay/CAPPP0_S13_CHAIN_START_ASK.20260901T1618ET.v1.md"
+  [[ -f "$src" ]] || die "Capp0 ask not found"
+  cat "$src"
+  log "capp0-ask is LOOK. Not clipboard. can first if you will act."
+}
+
+cmd_triad() {
+  need_wt
+  ( cd "$WT" && env -u AEN_ROOT_ID node WORKFLOWS/aen-triad-mcp-workflow/src/cli.js status )
+}
+
+cmd_windows() {
+  need_wt
+  TRIAD_ROLE=gbotar0 python3 "$WT/WORKFLOWS/app-triad-context-bridge/src/cli.py" "${1:-windows}" "${@:2}"
+}
+
+cmd_manifest() { head -40 "$GBOTAR0_HOME/MANIFEST.sha256"; }
+cmd_version() { python3 -c "import json;print(json.load(open('$ROOT/app.json'))['version'])"; }
+
+cmd_mirror_export() {
+  if [[ "${1:-}" != "--full" ]]; then
+    python3 "$GBOTAR0_HOME/lib/update/cli.py" update ship
+    return
+  fi
+  local desk dest sha
+  desk="$(dirname "$GBOTAR0_HOME")"
+  dest="$desk/GbotAR0-mirror.tgz"
+  python3 - "$GBOTAR0_HOME" "$dest" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]) / "lib/measure"))
+from mirror_receipt import missing_export_paths, write_export_receipt
+home = Path(sys.argv[1])
+dest = Path(sys.argv[2])
+miss = missing_export_paths(home)
+if miss:
+    raise SystemExit("mirror-export missing required paths: " + ", ".join(miss))
+write_export_receipt(home, dest, None)
+print("export-receipt: wrote (pre-tar)")
+PY
+  (
+    cd "$desk"
+    COPYFILE_DISABLE=1 tar czf "$dest" \
+      --exclude='GbotAR0/var/*.tgz' \
+      --exclude='GbotAR0/._*' \
+      --exclude='GbotAR0/**/._*' \
+      GbotAR0
+  )
+  sha="$(shasum -a 256 "$dest" | awk '{print $1}')"
+  python3 - "$GBOTAR0_HOME" "$dest" "$sha" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]) / "lib/measure"))
+from mirror_receipt import write_export_receipt
+write_export_receipt(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+print("export-receipt: sha pinned")
+PY
+  log "exported $dest"
+  log "sha256 $sha"
+  echo "$sha"
+}
+
+cmd_mirror_pull_receipt() {
+  python3 - "$GBOTAR0_HOME" "${1:-}" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]) / "lib/measure"))
+from mirror_receipt import write_pull_receipt, mirror_stale_report
+sha = sys.argv[2] or None
+rec = write_pull_receipt(Path(sys.argv[1]), sha)
+rep = mirror_stale_report(Path(sys.argv[1]))
+print(f"pull-receipt app={rec.get('app_version')} sha={rec.get('export_sha')}")
+flags = ",".join(rep.get("flags") or []) or "ok"
+print(f"mirror-receipt flags={flags}")
+if rep.get("stale"):
+    print("MIRROR_STALE")
+PY
+}
+
+cmd_mirror_sha() {
+  [[ -f "$GBOTAR0_HOME/MANIFEST.sha256" ]] && shasum -a 256 "$GBOTAR0_HOME/MANIFEST.sha256"
+  local dest
+  dest="$(dirname "$GBOTAR0_HOME")/GbotAR0-mirror.tgz"
+  shard="$(dirname "$GBOTAR0_HOME")/GbotAR0-shard.tgz"
+  [[ -f "$shard" ]] && shasum -a 256 "$shard" || log "no shard pack yet"
+  [[ -f "$dest" ]] && shasum -a 256 "$dest" || log "no full export archive yet"
+}
+
+cmd_hosts() { cat "$GBOTAR0_HOME/topology/HOSTS.md"; }
+cmd_gaps() { cat "$GBOTAR0_HOME/docs/analysis/GAP_ANALYSIS.v1.md"; }
+cmd_roster() { cat "$GBOTAR0_HOME/lanes/ROSTER.md"; }
+cmd_horizon() { cat "$GBOTAR0_HOME/topology/FIELD_HORIZON.md"; }
+cmd_planes() { cat "$GBOTAR0_HOME/planes/TRIAD_PLANES.md"; }
+
+cmd_ose() {
+  "$GBOTAR0_HOME/ose/run/ose-run.sh"
+  echo
+  echo "===== LATEST OSE ====="
+  cat "$GBOTAR0_HOME/ose/state/LATEST.md"
+}
+cmd_ose_status() { cat "$GBOTAR0_HOME/ose/state/LATEST.md"; }
+cmd_ose_asks() {
+  python3 - "$GBOTAR0_HOME/ose/state/LATEST.json" <<'PY'
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1])
+if not p.exists():
+    print("no LATEST.json — run gbotar0 ose first"); raise SystemExit(1)
+d=json.loads(p.read_text())
+asks=d.get("owner_asks") or []
+print("# Owner asks (OSE)")
+if not asks:
+    print("(none hard-gated)")
+for a in asks:
+    print(f"- #{a['id']} {a['title']}: {a['ask']} [{a['detail']}]")
+PY
+}
+
+cmd_capsule() { "$GBOTAR0_HOME/daycycle/run/capsule-write.sh" "$@"; }
+cmd_fanin() { "$GBOTAR0_HOME/daycycle/run/fanin.sh" "$@"; }
+cmd_close_day() { "$GBOTAR0_HOME/daycycle/run/close-day.sh" "$@"; }
+cmd_wake() { "$GBOTAR0_HOME/daycycle/run/wake-check.sh" "$@"; }
+
+main() {
+  if [[ $# -eq 0 ]]; then
+    rt default-face
+    return $?
+  fi
+  local cmd="$1"
+  shift || true
+  case "$cmd" in
+    help|-h|--help) usage ;;
+    can) rt can "$@" ;;
+    land) rt land "$@" ;;
+    pin) rt pin "$@" ;;
+    open-body|open_body|openbody) rt open-body "$@" ;;
+    look)
+      local buried="${1:-}"
+      if [[ -z "$buried" || "$buried" == "--help" || "$buried" == "-h" || "$buried" == "help" ]]; then
+        rt look-list
+        return 0
+      fi
+      shift || true
+      export GBOTAR0_LOOK=1
+      if [[ "$buried" == "debt" || "$buried" == "route-debt" ]]; then
+        rt debt "$@"
+        return $?
+      fi
+      if [[ "$buried" == "burnin" || "$buried" == "burn-in" ]]; then
+        python3 -c "import sys; from pathlib import Path; sys.path.insert(0, str(Path('$ROOT')/'lib')); from router.burnin import burnin_look; import json; rec=burnin_look(); print(json.dumps(rec, indent=2)); print(rec.get('sentence') or '', file=sys.stderr)"
+        return $?
+      fi
+      if [[ "$buried" == "ingest-lane-report" || "$buried" == "watch-card" || "$buried" == "receipt-join" || "$buried" == "classify" || "$buried" == "wave-track" || "$buried" == "stamp-binding" || "$buried" == "hold-lift" || "$buried" == "capp0-courier" || "$buried" == "every-end" || "$buried" == "cursor" ]]; then
+        python3 "$GBOTAR0_HOME/lib/spine/cli.py" "$buried" "$@"
+        return $?
+      fi
+      main "$buried" "$@"
+      ;;
+    measure)
+      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried measure; return 2; fi
+      mp measure "$@"
+      ;;
+    render) mp render "$@" ;;
+    doctor) mp doctor "$@" ;;
+    sectors) mp sectors "$@" ;;
+    now) mp now "$@" ;;
+    blockers) mp blockers "$@" ;;
+    status) mp status "$@" ;;
+    namespace-check) mp namespace-check "$@" ;;
+    stamp-check) mp stamp-check "$@" ;;
+    inject-queue) mp inject-queue "$@" ;;
+    inboxes) mp inboxes "$@" ;;
+    incoming)
+      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried incoming; return 2; fi
+      if [[ "${1:-}" == "--lanes" ]]; then
+        shift || true
+        mp inboxes "$@"
+      else
+        rt incoming "$@"
+      fi
+      ;;
+    tty-inject|ttyinject|tty_inject)
+      rt tty-inject "$@"
+      ;;
+    write-inject|writeinject|write_inject)
+      rt write-inject "$@"
+      ;;
+    receipts-index) mp receipts-index "$@" ;;
+    refresh-now) cmd_refresh_now ;;
+    sop)
+      local sub="${1:-list}"; shift || true
+      case "$sub" in
+        list) cmd_sop_list ;;
+        show) cmd_sop_show "$@" ;;
+        *) die "sop subcommands: list|show" ;;
+      esac
+      ;;
+    identity) cmd_identity ;;
+    sessions) cmd_sessions ;;
+    next-cu) cmd_next_cu ;;
+    lean) cmd_lean "$@" ;;
+    supervisor) python3 "$GBOTAR0_HOME/lib/supervisor/cli.py" "$@" ;;
+    efficiency) python3 "$GBOTAR0_HOME/lib/tower/cli.py" "$@" ;;
+    home-path) echo "$GBOTAR0_HOME" ;;
+    worktree-path) echo "$WT" ;;
+    capp0)
+      cmd_capp0 "$@"
+      ;;
+    ping-cursor|ping_cursor)
+      exec "$ROOT/bin/gbotar0-ping-cursor" "$@"
+      ;;
+    ping-from-cursor|ping_from_cursor)
+      exec "$ROOT/bin/gbotar0-ping-from-cursor" "$@"
+      ;;
+    read-channel|channel-read)
+      exec "$ROOT/bin/gbotar0-read-channel" "$@"
+      ;;
+    bridge)
+      exec "$ROOT/bin/gbotar0-bridge" "$@"
+      ;;
+    capp0-ask)
+      # LOOK only. Do not invent pbcopy. Prefer: gbotar0 capp0 ask
+      cmd_capp0_ask
+      ;;
+    triad) cmd_triad ;;
+    windows|app-triad) cmd_windows "$@" ;;
+    manifest) cmd_manifest ;;
+    version) cmd_version ;;
+    mirror-export) cmd_mirror_export "$@" ;;
+    mirror-sha) cmd_mirror_sha ;;
+    mirror-pull) python3 "$GBOTAR0_HOME/lib/update/cli.py" update pull "$@" ;;
+    mirror-pull-receipt) cmd_mirror_pull_receipt "$@" ;;
+    hosts) cmd_hosts ;;
+    gaps) cmd_gaps ;;
+    roster) cmd_roster ;;
+    horizon) cmd_horizon ;;
+    planes) cmd_planes ;;
+    ose|expeditor) cmd_ose ;;
+    ose-status) cmd_ose_status ;;
+    ose-asks) cmd_ose_asks ;;
+    capsule|unload-hour) cmd_capsule "$@" ;;
+    fanin|update-app) cmd_fanin "$@" ;;
+    close-day|eod|handover) cmd_close_day "$@" ;;
+    wake|wake-check) cmd_wake "$@" ;;
+    tree) lv tree "$@" ;;
+    go) lv go "$@" ;;
+    reconcile) mp reconcile "$@" ;;
+    assets) mp assets "$@" ;;
+    summon)
+      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried summon; return 2; fi
+      mp summon "$@"
+      ;;
+    may-act|mayact) mp may-act "$@" ;;
+    host-pulse|hostpulse) mp host-pulse "$@" ;;
+    wave) mp wave "$@" ;;
+    p2)
+      PYTHONPATH="$GBOTAR0_HOME/lib${PYTHONPATH:+:$PYTHONPATH}" python3 -B "$GBOTAR0_HOME/lib/p2/cli.py" "$@"
+      ;;
+    play)
+      for arg in "$@"; do
+        if [[ "$arg" == "--help" || "$arg" == "-h" || "$arg" == "help" ]]; then
+          echo 'gbotar0 play — one next-action card; samples evidence and writes tower-local cards, never dispatches'
+          return 0
+        fi
+      done
+      lv play "$@"
+      ;;
+    next) lv next "$@" ;;
+    jumps) lv jumps "$@" ;;
+    open) lv open "$@" ;;
+    graphify) lv graphify "$@" ;;
+    bridges) lv bridges "$@" ;;
+    watch|write-forward) wf "${1:-status}" "${@:2}" ;;
+    wf) wfk "$@" ;;
+    relay)
+      cat "$GBOTAR0_HOME/cards/RELAY.md"
+      echo
+      wfk mcp status
+      ;;
+    infra)
+      cat "$GBOTAR0_HOME/docs/infrastructure/INSTRUCTION.md"
+      ;;
+    fastmcp)
+      cat "$GBOTAR0_HOME/cards/FASTMCP.md"
+      ;;
+    remote)
+      cat "$GBOTAR0_HOME/cards/REMOTE.md"
+      ;;
+    operating|ops)
+      case "${1:-}" in
+        catalog|catalogue) cat "$GBOTAR0_HOME/docs/operations/CATALOGUE.md" ;;
+        tree) cat "$GBOTAR0_HOME/docs/operations/OPERATING.TREE.COMMANDS.md" ;;
+        sequences|sequence) cat "$GBOTAR0_HOME/docs/operations/SEQUENCES.md" ;;
+        manual|owner) cat "$GBOTAR0_HOME/docs/operations/OWNER.MANUAL.md" ;;
+        *) cat "$GBOTAR0_HOME/docs/operations/EIGHT.ROUTINES.md" ;;
+      esac
+      ;;
+    update)
+      python3 "$GBOTAR0_HOME/lib/update/cli.py" update "$@"
+      ;;
+    grill-me|grill_me|grill)
+      python3 "$GBOTAR0_HOME/lib/grill/cli.py" grill-me "$@"
+      ;;
+    plan)
+      python3 "$GBOTAR0_HOME/lib/grill/cli.py" plan "$@"
+      ;;
+    follow|after|loop)
+      python3 "$GBOTAR0_HOME/lib/loop/cli.py" "$cmd" "$@"
+      ;;
+    chase|throughput)
+      python3 "$GBOTAR0_HOME/lib/throughput/cli.py" "$cmd" "$@"
+      ;;
+    triad-status)
+      rt triad-status "$@"
+      ;;
+    ingest-lane-report|watch-card|receipt-join|classify|wave-track|stamp-binding|hold-lift|capp0-courier|every-end|cursor)
+      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried "$cmd"; return 2; fi
+      python3 "$GBOTAR0_HOME/lib/spine/cli.py" "$cmd" "$@"
+      ;;
+    sequence|seq)
+      if [[ -z "${GBOTAR0_LOOK:-}" ]]; then rt buried sequence; return 2; fi
+      python3 "$GBOTAR0_HOME/lib/sequences/cli.py" "$@"
+      ;;
+    orient)
+      python3 "$GBOTAR0_HOME/lib/sequences/cli.py" orient "$@"
+      ;;
+    receipt-gap|receipt_gap)
+      rt receipt-gap "$@"
+      ;;
+    state-delta|state_delta)
+      rt state-delta "$@"
+      ;;
+    successor-preview|successor_preview)
+      rt successor-preview "$@"
+      ;;
+    resume-check|resume_check)
+      rt resume-check "$@"
+      ;;
+    routine)
+      python3 "$GBOTAR0_HOME/lib/routines/cli.py" "$@"
+      ;;
+    morning|steer|decide|close|pulse|join|attest)
+      python3 "$GBOTAR0_HOME/lib/routines/cli.py" "$cmd"
+      ;;
+    attest-hour)
+      rt triad-fire --hourly
+      ;;
+    triad-fire)
+      rt triad-fire "$@"
+      ;;
+    mcp-pane-reload|mcppanereload)
+      rt mcp-pane-reload "$@"
+      ;;
+    lane-send|lanesend)
+      rt lane-send "$@"
+      ;;
+    lane-wave|lanewave)
+      rt lane-wave "$@"
+      ;;
+    lane-pulse)
+      rt lane-pulse "$@"
+      ;;
+    lane-join|lanejoin)
+      rt lane-join "$@"
+      ;;
+    lane-receipt|lanereceipt)
+      rt lane-receipt "$@"
+      ;;
+    ir)
+      case "${1:---help}" in
+        build|view|-h|--help)
+          python3 -B "$GBOTAR0_HOME/lib/ir_capsule/cli.py" "$@" ;;
+        verify)
+          if [[ "${2:-}" == "--capsule" ]]; then
+            python3 -B "$GBOTAR0_HOME/lib/ir_capsule/cli.py" "$@"
+          else
+            rt "$@"
+          fi ;;
+        *) rt "${1:-registry}" "${@:2}" ;;
+      esac
+      ;;
+    route|router) rt "${1:-registry}" "${@:2}" ;;
+    *) usage; die "unknown command: $cmd" ;;
+  esac
+}
+
+main "$@"

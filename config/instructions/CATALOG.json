@@ -1,1 +1,89 @@
-$file:/home/box/GbotAR0/config/instructions/CATALOG.json
+{
+  "schema": "gbotar0.instruction_catalog/1.0",
+  "law": "Bot names a card. Mac codes the TTY and lands it. Bot does not compose. INJECTED ≠ DONE.",
+  "vocal": ["A0", "C0", "G0", "A1", "A3", "C1", "C2", "G1", "G4"],
+  "silent": ["A2", "C3", "G2", "G3"],
+  "never": [
+    "invent GREEN",
+    "LIVE",
+    "remint",
+    "Path-1",
+    "lift HOLD",
+    "compose WORK_ORDER.md",
+    "bare dev send"
+  ],
+  "cards": {
+    "MOVE": {
+      "lane": null,
+      "aliases": ["LANE_MOVE", "FIRE"],
+      "capability": null,
+      "do": "Execute the standing instruction for this lane. File ExecutionReceipt. Do not invent GREEN."
+    },
+    "ATTEST": {
+      "lane": null,
+      "aliases": ["TRIAD", "ROUSE", "AEN_ATTEST"],
+      "capability": "ATTEST",
+      "do": "Two-call aen_attest. Request the challenge, echo that exact challenge with the current legal-root endpoint_subject (A0|C0|G0 — never M-*). Then aen_status. Existing Aug-22 key only. Mini triad GREEN only. Relay does not attest."
+    },
+    "A0": {
+      "lane": "A0",
+      "aliases": ["M-A0", "MA0", "HANDOFF"],
+      "capability": "HANDOFF",
+      "do": "A0 HANDOFF standing card. Independent verify / handoff. File ExecutionReceipt."
+    },
+    "C0": {
+      "lane": "C0",
+      "aliases": ["M-C0", "MC0", "BUILD"],
+      "capability": "BUILD",
+      "do": "C0 BUILD standing card. Source / verify-and-close. File ExecutionReceipt."
+    },
+    "G0": {
+      "lane": "G0",
+      "aliases": ["M-G0", "MG0", "FAN"],
+      "capability": "WRITE_FORWARD_FAN",
+      "do": "G0 FAN standing card. Measure-relay / write-forward fan. File ExecutionReceipt."
+    },
+    "A1": {
+      "lane": "A1",
+      "aliases": ["M-A1", "MA1", "APORIA"],
+      "capability": "APORIA",
+      "do": "A1 APORIA standing card. File ExecutionReceipt."
+    },
+    "A3": {
+      "lane": "A3",
+      "aliases": ["M-A3", "MA3", "REGEX"],
+      "capability": "REGEX_ASTSP_SSE",
+      "do": "A3 REGEX_ASTSP_SSE standing card. File ExecutionReceipt."
+    },
+    "C1": {
+      "lane": "C1",
+      "aliases": ["M-C1", "MC1", "CU"],
+      "capability": "COMPUTER_USE_CUSTODY",
+      "do": "C1 computer-use custody standing card. File ExecutionReceipt."
+    },
+    "C2": {
+      "lane": "C2",
+      "aliases": ["M-C2", "MC2", "TEE"],
+      "capability": "LOCAL_TEE",
+      "do": "C2 LOCAL_TEE standing card. File ExecutionReceipt."
+    },
+    "G1": {
+      "lane": "G1",
+      "aliases": ["M-G1", "MG1", "MIRROR"],
+      "capability": "MIRROR_FABRIC",
+      "do": "G1 MIRROR_FABRIC standing card. File ExecutionReceipt."
+    },
+    "G4": {
+      "lane": "G4",
+      "aliases": ["M-G4", "MG4", "PEER"],
+      "capability": "AGENT_PEER_FABRIC",
+      "do": "G4 AGENT_PEER_FABRIC standing card. File ExecutionReceipt."
+    },
+    "WRITE": {
+      "lane": null,
+      "aliases": ["WRITE_RECEIPT", "ER_WRITE", "FILE_RECEIPT"],
+      "capability": "EXECUTION_RECEIPT",
+      "do": "File ExecutionReceipt for the bound message_id. Run the RUN line. Mini does not write this file. Do not invent GREEN."
+    }
+  }
+}
