@@ -1,0 +1,49 @@
+# GbotQ1 · Queue & Tail Board — as of Dec 2, 2026, 9:21 AM ET (America/Detroit)
+
+Sources: GbotAR0 relays through 9:19 AM ET (quoted in `transcripts/`), plus the GbotAR0 9:20 and 9:21 AM ET updates **as summarized in the dump task brief** (not independently verified, not in the transcript).
+
+**Capacity:** 4–6 real concurrent workstreams (45 aspirational pool). Zero deletions until verified. Single writer per path.
+**Google Drive budget:** 70 GB across all four hosts (44 GB Lane A + 26 GB headroom).
+**Mac Mini free disk:** below the 5 GB floor (about 1.8 GiB per the Git-Tree Rule); halt git writes if under 1 GiB.
+
+## Completed (4 per 9:20/9:21 update, plus earlier completions)
+| ID | Item |
+|---|---|
+| GAR-47 | Four-Host Maximization SOP + modular themed sub-apps + Apps Directory Page |
+| GAR-46 | Standing Git-Tree rule appended to SOPs + GbotAR0 git tree init/push |
+| GAR-43 | Priority 3 four-host GbotAR0 replication |
+| GAR-44 | Lane D 4-host disk audit / cleanup sweep (audit) |
+| GAR-40 | (9:17) Publishing split + both Desktop symlinks re-pointed and verified |
+| GAR-42 | (9:17) Recency-weighted chat archive, SHA-256 verified, 31,830 B |
+
+## For Review — awaiting Edgar (3)
+| ID | Item | Gate |
+|---|---|---|
+| GAR-45 | Lane E · Podcast Weekly AI Updates verification (Apple 6841965866, Spotify 2WcO2iGvIJS27vUGMrDZpq, YouTube Ep 1) | Edgar review of per-platform receipts |
+| GAR-37 | Lane A · Gallery 44 GB `aphorisms real extras` Drive upload | Edgar review; then Mini deletion approval (only after Drive verification) |
+| GAR-50 | `edgardelacruz.com` + AGNG site pages update | Edgar review |
+
+## Active (5)
+| ID | Lane / item | Tail |
+|---|---|---|
+| GAR-38 | Lane B · stream `04 Workbench` 36.17 GiB Mini → Studio archive | `gzip -t` / `tar -tzf` integrity + retrieval path → Mini cleanup approval |
+| GAR-39 | Lane C · AGNG2 quarantine of stale `ag-ng-2` folders + full audit log (active `.git` and `SOURCE` untouched) | audit log posted to chat + archive verify → Mini cleanup approval |
+| GAR-49 | `.agng/aen-production-unpark` 4.2 GB zip → Studio → Drive (zero delete) | Drive upload verification before any cleanup gate |
+| GAR-51 | Stage 2 · SOP-GitArchitecture.md + 5-SOP byte-identical sync across Mini, Studio, Air, Box | cross-host byte-identity verification |
+| GAR-48 | GbotAR0-only GitHub PATs (minimum scope), Studio GitHub sign-in check, Mini repo sync (2 remote commits pulled before 62 local changes pushed) | verify clean sync with zero AGNG2 history bleed |
+
+## Ongoing
+- **Item 13:** multi-platform podcast posting (Apple Podcasts Connect, Spotify for Creators, YouTube Podcasts, RSS host), video-only, per SOP-NativeMCP-BrowserFallback. Receipts per platform. Posting needs Edgar's explicit approval.
+- **Per-prompt governance tail:** every prompt or significant action updates the git tree, master task list, SOPs, and modus operandi; commit by explicit path with summary message; push (no force) after verification.
+- **Open 6th slot / work-stealing:** refill from the 12-item Master Task List under SOP-WorkStealing.
+
+## Steal Log
+| # | Time | Task | Source | Destination | Pre-steal check |
+|---|---|---|---|---|---|
+| 1 | 2026-12-02 9:14 AM ET | GitHub Security Rotation Inventory (read-only inventory of 32 leaked tokens and 62 private keys, counts only; plus Studio GitHub sign-in check) | GbotAR0 head-of-tail queue (GAR-48) | Lane B idle capacity (Workbench waiting on SSH at the time) | Passed: disjoint from `04 Workbench`, read-only, no write-lock conflict |
+
+Note: GbotAR0's 9:19 AM mandate later narrowed GAR-48 to **GbotAR0-only** PATs; the 32/62 secrets stay in AGNG2 and are never touched from GbotAR0 (SOP-GitArchitecture). That newer rule supersedes the inventory scope in Steal #1.
+Held sequentially at the time: Mini 2-commit pull / 62-change push, behind the active GbotAR0 git-tree write.
+
+## Timeline of board syncs in this chat
+9:05 init (Lanes A–C) → 9:09 +Lane D, docs pipeline, SSH blocker → 9:11 +Lane E, git-tree tail → 9:13 7 active slots + head-of-tail → 9:14 SOP-WorkStealing + Steal #1 → 9:17 SSH live, GAR-40/42 done, GAR-43/49/50 launched → 9:19 3-stage mandate, SOP-GitArchitecture → 9:20/9:21 (per brief) 4 completed, 3 for review, 5 active.
