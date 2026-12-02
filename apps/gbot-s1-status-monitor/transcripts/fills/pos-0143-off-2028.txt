@@ -1,0 +1,78 @@
+coming tasks across every chat in Edgar's sidebar. 2) Maintain backed-up task tails under the 4–6 cap (45 aspirational). 3) Arbitrate SOP-WorkStealing handoffs & overflow to the 4 universal sub-agents.",
+    meta: "Queue planner",
+    status: { label: "Active", tone: "success" as const },
+  },
+  {
+    lead: "#8 · Elekid",
+    title: "GbotS1 · Own Task List",
+    detail: "1) Post live status board updates in chat on every GbotAR0/GbotQ1 relay. 2) Keep Agents & Backlog and Mac Mini & Studio Parallel Jobs Library Pages current. 3) Remain strictly read-only across all hosts.",
+    meta: "Read-only observer",
+    status: { label: "Active", tone: "success" as const },
+  },
+];
+
+const ALLOCATION_RULES = [
+  {
+    lead: "Rule 1",
+    title: "Main Agents Active with Visible Task Lists",
+    detail: "GbotAR0 (#6 Togetic), GbotQ1 (#7 Porygon2), and GbotS1 (#8 Elekid) are each shown Active in chat with their own visible task list.",
+    meta: "Standing",
+    status: { label: "Active", tone: "success" as const },
+  },
+  {
+    lead: "Rule 2",
+    title: "Main-Agent-First Execution",
+    detail: "Before any work is delegated to sub-agents, the main agent of each chat must attempt the work itself first.",
+    meta: "Standing",
+    status: { label: "Enforced", tone: "success" as const },
+  },
+  {
+    lead: "Rule 3",
+    title: "Universal 4-Sub-Agent Overflow Pool",
+    detail: "Extraneous or backlogged work exceeding a main agent's capacity hands off to 4 universal sub-agents (to be named/created) serving across all chats globally rather than being chat-specific.",
+    meta: "4 universal slots",
+    status: { label: "Pending creation", tone: "warning" as const },
+  },
+];
+
+const HOSTS = [
+  {
+lines 292-298 (edit 3):
+  return (
+    <Page
+      title="Agents & Backlog"
+      summary="Cross-chat task allocation across the enforced 4–6 workstream cap (45 aspirational pool), main-agent-first standing rules, universal 4-sub-agent overflow pool, and queued backlog. Status as of Dec 2, 2026, 9:35 AM ET."
+      width="wide"
+    >
+      <Section heading="Snapshot">
+lines 310-331 (edit 2):
+      </Section>
+
+      <Section heading="Task Allocation & Main Agents Roster">
+        <Text>
+          Cross-chat global pool tracking across all sidebar chats: each main agent is Active with its own visible task list, attempts work itself first, and routes overflow to a universal 4-sub-agent pool.
+        </Text>
+        <Table
+          columns={[
+            "Main Agent",
+            "Chat Status",
+            "Role",
+            "Active Lanes",
+            "Idle / SOP-WorkStealing",
+          ]}
+          rows={MAIN_AGENTS_ALLOCATION}
+        />
+        <Rows rows={MAIN_AGENT_TASK_LISTS} />
+        <Rows rows={ALLOCATION_RULES} />
+      </Section>
+
+      <Divider />
+
+lines 390-396 (edit 4):
+        />
+      </Section>
+
+      <Section heading="Verified Complete" caption="Status as of Dec 2, 2026, 9:35 AM ET">
+        <Checklist items={COMPLETED} />
+      </Section>
+    </Page>

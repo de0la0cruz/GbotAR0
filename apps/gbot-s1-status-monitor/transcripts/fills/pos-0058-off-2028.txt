@@ -1,0 +1,36 @@
+,
+    bucket: "running",
+    statusLabel: "Active (read-only)",
+    tone: "success",
+lines 146-166 (edit 2):
+  return (
+    <Page
+      title="Mac Mini & Studio Parallel Jobs"
+      summary="5-lane SOP-Parallelism & sequential write-forward tracker across Mac Studio, Mac Mini, MacBook Air, and Linux Box as of Dec 2, 2026 at 9:11 AM ET."
+      width="wide"
+    >
+      <Section heading="Overview">
+        <Text>
+          Master sync as of 9:11 AM ET across five lanes (A–E), four hosts, and a 70 GB Google Drive budget (44 GB Lane A + 26 GB headroom). Priority 1 SOP docs are SHA256-verified, Priority 2 chat archive and the new GbotAR0 git-tree/auto-push rule are running now, Lane E podcast verification is active, and Mini-to-Studio SSH key approval remains pending for Lanes A, B, and C streaming and Lane D cleanup writes.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "5", label: "Active Lanes", detail: "Lanes A, B (SSH), C, D, E" },
+            { value: "70 GB", label: "Drive Budget", detail: "44 GB Lane A · 26 GB headroom" },
+            { value: "1.6 GiB", label: "Mac Mini Free", detail: "Below 5 GB floor", tone: "warning" },
+            { value: "816 GiB", label: "Mac Studio Free", detail: "Archive staging target", tone: "success" },
+          ]}
+        />
+      </Section>
+
+      <Section
+lines 192-200 (edit 3):
+      <Section heading="Environment & Constraints">
+        <Properties
+          items={[
+            { label: "Last updated", value: "Dec 2, 2026, 9:11 AM ET (master log, Lane E podcast & git-tree rule synced)" },
+            { label: "Hosts & free disk", value: "Studio M5 Ultra (816 GiB free) · Mini M4 Pro (1.6 GiB free) · Air M1 (29 GiB free) · Box (42 GiB free)" },
+            { label: "Workstream cap", value: "4–6 active workstreams (45 aspirational)" },
+            { label: "Pending approval", value: <Status tone="warning">Mini→Studio SSH key authorization (blocks Lanes A, B, C streaming & Lane D writes)</Status> },
+            { label: "Google Drive budget", value: "70 GB total across 4 hosts (44 GB Lane A + 26 GB remaining headroom)" },
+            { label: "Execution mode", value: <Status tone="accent">SOP-Parallelism (3 disjoint paths) + SOP-Sequentialism (gated write-forward)</Status> },

@@ -1,0 +1,161 @@
+<cursor_untrusted_data_1337 source="ReadTranscript">
+
+Message 31 of agent "GbotS1 · Status Monitor" (71dcacc5-05f0-48b3-87eb-cb76043a8653) (tool), characters 0–6204 of 6204:
+[tool_result CallDynamicTool]
+<cursor_untrusted_data_redacted source="ReadCanvas">
+Canvas "Mac Mini & Studio Parallel Jobs" (https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/27388cdf-4854-4109-ab7a-339e4e7516c6):
+
+import {
+  Page,
+  Section,
+  Text,
+  Metrics,
+  Segmented,
+  Table,
+  Status,
+  Properties,
+  Callout,
+  useState,
+} from "grok/canvas";
+
+type Filter = "all" | "running" | "holding" | "done";
+
+interface JobRow {
+  id: string;
+  name: string;
+  bucket: "running" | "holding" | "done";
+  statusLabel: string;
+  tone: "accent" | "warning" | "success" | "neutral";
+  target: string;
+  scope: string;
+  constraints: string;
+}
+
+const JOBS: JobRow[] = [
+  {
+    id: "1",
+    name: "Step 1 · Publishing Split",
+    bucket: "done",
+    statusLabel: "Verified · Symlink OK needed",
+    tone: "success",
+    target: "Mac Mini / 07 Gallery / Publishing",
+    scope: "publishing: 0.12 GB (runnable) + aphorisms real extras: 43.98 GiB (28,820 media files + manifest)",
+    constraints: "Byte-verified, zero deletions; holding at Gate 1→2 for OK to re-point 2 Desktop symlinks",
+  },
+  {
+    id: "2",
+    name: "Job A · Gallery Extras → Studio → Google Drive",
+    bucket: "running",
+    statusLabel: "Running (disjoint path)",
+    tone: "accent",
+    target: "Mac Studio → Google Drive / 07 Gallery",
+    scope: "44 GB aphorisms real extras (130 MB publishing untouched); checking Drive quota in Studio Chrome first",
+    constraints: "Zero temp files or deletions on Mini; upload via Studio Chrome after quota verified",
+  },
+  {
+    id: "3",
+    name: "Job B · Workbench Zip on Mac Studio",
+    bucket: "holding",
+    statusLabel: "Blocked · Needs SSH key OK",
+    tone: "warning",
+    target: "Mac Studio / Mini-Offload-Archives",
+    scope: "04 Workbench (36.17 GiB, 175,796 files untouched on Mini)",
+    constraints: "Mini reaches Studio port 22, but Studio needs Mini's public SSH key in authorized_keys to stream with zero Mini temp files",
+  },
+  {
+    id: "4",
+    name: "Job C · AGNG2 Quarantine + Audit Log",
+    bucket: "running",
+    statusLabel: "Running (disjoint path)",
+    tone: "accent",
+    target: "Mac Studio / Mini-Offload-Archives + chat log",
+    scope: "Stale ag-ng-2 folders (~25 to 30+ GB) + full audit log",
+    constraints: "Active .git and SOURCE untouched; zero deletions on Mini",
+  },
+  {
+    id: "5",
+    name: "Observer · Live Status Tracker (This Page)",
+    bucket: "running",
+    statusLabel: "Observing (read-only)",
+    tone: "success",
+    target: "Grok Bot Library Page",
+    scope: "Read-only status view edited in place on every handoff",
+    constraints: "Never modifies files; reflects strict write-forward sequence",
+  },
+];
+
+export default function App() {
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const visibleJobs =
+    filter === "all" ? JOBS : JOBS.filter((j: JobRow) => j.bucket === filter);
+
+  return (
+    <Page
+      title="Mac Mini & Studio Parallel Jobs"
+      summary="SOP-Parallelism & sequential write-forward tracker for Mac Mini offload, compression, and reorganization jobs as of Dec 2, 2026 at 9:05 AM ET."
+      width="wide"
+    >
+      <Section heading="Overview">
+        <Text>
+          SOP-Parallelism and SOP-Sequentialism are now saved. With Step 1 (Publishing Split) verified, three disjoint-path jobs (Job A Gallery Extras to Studio/Drive, Job B Workbench Studio Zip, Job C AGNG2 Quarantine) are running in parallel as of 9:05 AM ET, with GbotQ1 Queue Manager tracking each lane's tail and GbotS1 Status Monitor tracking live status.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "3", label: "Executing Now", detail: "Jobs A, B, and C (disjoint)" },
+            { value: "1 / 4", label: "Steps Verified", detail: "Publishing split done (0.12 GB)" },
+            { value: "1.6 GB", label: "Mac Mini Free", detail: "Below 5 GB floor", tone: "warning" },
+            { value: "816 GiB", label: "Mac Studio Free", detail: "Archive staging target", tone: "success" },
+          ]}
+        />
+      </Section>
+
+      <Section
+        heading="Active Jobs"
+        actions={
+          <Segmented<Filter>
+            value={filter}
+            onChange={(v: Filter) => setFilter(v)}
+            options={[
+              { value: "all", label: "All", count: JOBS.length },
+              { value: "running", label: "In progress", count: JOBS.filter((j: JobRow) => j.bucket === "running").length },
+              { value: "holding", label: "Holding", count: JOBS.filter((j: JobRow) => j.bucket === "holding").length },
+            ]}
+          />
+        }
+      >
+        <Table
+          columns={["Job", "Status", "Target", "Scope", "Key Constraints"]}
+          rows={visibleJobs.map((j: JobRow) => [
+            j.name,
+            <Status key={j.id} tone={j.tone}>{j.statusLabel}</Status>,
+            j.target,
+            j.scope,
+            j.constraints,
+          ])}
+        />
+      </Section>
+
+      <Section heading="Environment & Constraints">
+        <Properties
+          items={[
+            { label: "Last updated", value: "Dec 2, 2026, 9:07 AM ET (Job B waiting on Mini→Studio SSH key approval)" },
+            { label: "Execution mode", value: <Status tone="accent">SOP-Parallelism (3 disjoint paths) + SOP-Sequentialism (gated write-forward)</Status> },
+            { label: "Google Drive MCP", value: <Status tone="success">Connected (Google-drive & Google Drive)</Status> },
+            { label: "Google Drive for Desktop (Mini)", value: "Not running since Nov 24; unsafe for 48 GB on Mini — stage via Mac Studio" },
+            { label: "Deletion policy", value: "Zero deletions on Mac Mini until every archive and upload is verified" },
+            { label: "Sequence lock", value: "Job 4 (Publishing split) must complete before Job 1 compresses and uploads 07 Gallery" },
+          ]}
+        />
+        <Callout lead="How this tracker stays current" tone="info">
+          Chat messages cannot be edited in place or pinned, so this Page is the single status card in your Library that I update in place whenever any job progresses, finishes, or hits a blocker.
+        </Callout>
+      </Section>
+    </Page>
+  );
+}
+
+</cursor_untrusted_data_redacted>
+This is the end of the message.
+
+</cursor_untrusted_data_1337>

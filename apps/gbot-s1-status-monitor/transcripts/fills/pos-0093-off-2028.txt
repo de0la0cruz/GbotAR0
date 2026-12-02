@@ -1,0 +1,65 @@
+eared",
+    status: { label: "Next up" },
+  },
+  {
+    id: "git-sync",
+    title: "Mac Mini Git Pull & 62-Change Push",
+    hostLabel: "Mac Mini",
+    group: "waiting",
+    detail: "Pull 2 remote commits before pushing 62 local changes on ~/Desktop/GbotAR0. Held behind initial git-tree commit to prevent lock collisions.",
+    meta: "Sequential lock",
+    status: { label: "Held", tone: "warning" },
+  },
+  {
+    id: "pod-receipts",
+    title: "Podcast Per-Platform Verification Receipts",
+    hostLabel: "Studio · Mini",
+    group: "next",
+    detail: "Collect final live verification receipts across Apple Podcasts, Spotify for Creators, YouTube Podcasts, and remaining platforms.",
+    meta: "Lane E tail",
+    status: { label: "Queued" },
+  },
+  {
+    id: "cleanup-ok",
+    title: "Per-Host Cleanup & Deletion Approvals",
+    hostLabel: "Studio · Mini · Air · Box",
+    group: "waiting",
+    detail: "Review disk-audit results and approve offloads within the 21.8 GB remaining Google Drive headroom (after 44 GB Lane A + 4.2 GB unpark). Zero deletions until verified.",
+    meta: "21.8 GB headroom",
+    status: { label: "Waiting", tone: "warning" },
+  },
+  {
+    id: "governance",
+    title: "Per-Prompt Git-Tree & SOP Governance",
+    hostLabel: "All Hosts",
+    group: "standing",
+    detail: "Every prompt or significant action routes to its modular sub-app, commits and pushes the GbotAR0 git tree, and updates SOPs and master records.",
+    meta: "Standing rule",
+    status: { label: "Standing" },
+  },
+];
+
+const COMPLETED = [
+  {
+lines 251-271 (edit 3):
+  return (
+    <Page
+      title="Agents & Backlog"
+      summary="Active workstreams across four hosts (Lanes A, B, C unblocked via SSH), plus the queued backlog. Status as of Dec 2, 2026, 9:19 AM ET."
+      width="wide"
+    >
+      <Section heading="Snapshot">
+        <Text>
+          All four approved actions are live as of 9:19 AM ET: Mini-to-Studio SSH is verified and streaming Lanes A, B, and C with zero Mini temp files; Step 1 symlinks and Priority 2 are done; Priority 3 replication, the 4.2 GB aen-production-unpark offload, and the edgardelacruz.com update are running.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: String(ACTIVE_AGENTS.length), label: "Active Streams", detail: "Lanes A–E · P3 · unpark · site" },
+            { value: "4", label: "Hosts Online", detail: "Studio · Mini · Air · Box" },
+            { value: String(BACKLOG.length), label: "Backlog Items", detail: "Queued in GbotQ1" },
+            { value: "70 GB", label: "Drive Budget", detail: "48.2 GB allocated · 21.8 GB free" },
+          ]}
+        />
+      </Section>
+
+      <Section

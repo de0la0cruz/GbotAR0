@@ -1,0 +1,253 @@
+tone: "success" },
+  },
+  {
+    id: "stage-2",
+    name: "Stage 2 · 6-SOP Four-Host Sync",
+    hostLabel: "Studio · Mini · Air · Box",
+    hosts: ["studio", "mini", "air", "box"],
+    detail: "Finalizing and byte-verifying all 6 SOPs (Parallelism, Sequentialism, WorkStealing, GitArchitecture, Four-Host-Maximization, NativeMCP-BrowserFallback) across all four hosts.",
+    meta: "6 SOPs · SHA256",
+    status: { label: "Running", tone: "success" },
+  },
+  {
+    id: "git-pat",
+    name: "GbotAR0-Only GitHub PAT & Studio Auth",
+    hostLabel: "Studio · Box",
+    hosts: ["studio", "box"],
+    detail: "Rhizomic git separation: verifying Studio GitHub auth and GbotAR0-only PAT scope. AGNG2 stays a separate repo; its 32 tokens and 62 keys stay strictly quarantined inside AGNG2.",
+    meta: "SOP-GitArchitecture",
+    status: { label: "Running", tone: "success" },
+  },
+];
+
+const COORDINATORS = [
+  {
+    lead: "Box",
+    title: "GbotAR0 · Master Sequencer",
+    detail: "Enforces the 4–6 active cap, SOP-Parallelism, SOP-Sequentialism, SOP-WorkStealing, and zero-deletion gates.",
+    meta: "Coordinator",
+    status: { label: "Active", tone: "success" as const },
+  },
+  {
+    lead: "Box",
+    title: "GbotS1 · Status Monitor",
+    detail: "Read-only live status board and Library Page observer.",
+    meta: "Read-only",
+    status: { label: "Active", tone: "success" as const },
+  },
+  {
+    lead: "Box",
+    title: "GbotQ1 · Queue Manager",
+    detail: "Maintains backed-up task tails and logs work-stealing handoffs.",
+    meta: "Queue ledger",
+    status: { label: "Active", tone: "success" as const },
+  },
+];
+
+const HOSTS = [
+  {
+    lead: "Mac Studio",
+    title: "M5 Ultra · 30 CPU / 64 GPU · 96 GiB RAM",
+    detail: "Canonical GbotAR0 host, archive staging target, heavy jobs, and authenticated browser checks.",
+    meta: "816 GiB free",
+    status: { label: "Healthy", tone: "success" as const },
+  },
+  {
+    lead: "Mac Mini",
+    title: "M4 Pro · 12 CPU / 16 GPU · 24 GiB RAM",
+    detail: "Source offload host, RSS handling, and Desktop mirror. Passwordless SSH to Studio verified over 192.168.1.156.",
+    meta: "1.6 GiB free",
+    status: { label: "Below 5 GB floor", tone: "warning" as const },
+  },
+  {
+    lead: "MacBook Air",
+    title: "M1 · 8 CPU / 8 GPU · 8 GiB RAM",
+    detail: "Light work, backup host, and real-time GbotAR0 mirror target.",
+    meta: "29 GiB free",
+    status: { label: "Healthy", tone: "success" as const },
+  },
+  {
+    lead: "Box",
+    title: "Linux · 8 vCPU · 15 GiB RAM",
+    detail: "Canonical GbotAR0 mirror, lightweight scripting, and agent coordination.",
+    meta: "42 GiB free",
+    status: { label: "Healthy", tone: "success" as const },
+  },
+];
+
+const BACKLOG: BacklogItem[] = [
+  {
+    id: "lane-a-tail",
+    title: "Lane A · Gallery 44 GB Drive Upload & Verification",
+    hostLabel: "Mini → Studio → Drive",
+    group: "next",
+    detail: "Stage 44 GB aphorisms real extras to Studio and upload to Google Drive via Studio Chrome after quota check (publishing 130 MB untouched).",
+    meta: "44 GB · 70 GB budget",
+    status: { label: "Next up" },
+  },
+  {
+    id: "apps-web-tail",
+    title: "Modular Sub-Apps & edgardelacruz.com Update",
+    hostLabel: "Studio · Box",
+    group: "next",
+    detail: "Complete 7 modular sub-apps under GbotAR0/apps/, the Apps Directory Page, and live edgardelacruz.com + AGNG updates.",
+    meta: "7 sub-apps",
+    status: { label: "Queued" },
+  },
+  {
+    id: "pod-receipts",
+    title: "Lane E · Ongoing Multi-Platform Podcast Posting & Receipts",
+    hostLabel: "Studio · Mini · Air · Box",
+    group: "next",
+    detail: "Ongoing distributed podcast posting and verification receipts across Apple Podcasts (6841965866), Spotify (2WcO2iGvIJS27vUGMrDZpq), YouTube Podcasts (Ep 1), and the podcast host (native MCP first; Chrome/Safari fallback).",
+    meta: "Item 13 · Video-only",
+    status: { label: "Queued" },
+  },
+  {
+    id: "cleanup-ok",
+    title: "Lane D · Per-Host Cleanup & Deletion Approvals",
+    hostLabel: "Studio · Mini · Air · Box",
+    group: "waiting",
+    detail: "Review four-host disk-audit results and approve offloads within the 21.8 GB remaining Google Drive headroom. Zero deletions until verified.",
+    meta: "21.8 GB headroom",
+    status: { label: "Waiting", tone: "warning" },
+  },
+  {
+    id: "governance",
+    title: "Per-Prompt Git-Tree & Rhizomic SOP Governance",
+    hostLabel: "All Hosts",
+    group: "standing",
+    detail: "Every prompt or significant action routes to its modular sub-app, commits and pushes GbotAR0 (strictly separate from AGNG2), and updates SOPs and master records.",
+    meta: "Standing rule",
+    status: { label: "Standing" },
+  },
+];
+
+const COMPLETED = [
+  {
+    text: "Step 1 · Publishing Split (130.4 MB runnable + 43.98 GiB extras) & both Desktop symlinks re-pointed and verified",
+    done: true,
+    meta: "Mac Mini",
+  },
+  {
+    text: "Priority 1 · SOP-Parallelism.md (14,285 B) & SOP-Sequentialism.md (15,318 B) SHA256-verified",
+    done: true,
+    meta: "Mini + Box",
+  },
+  {
+    text: "Priority 2 · Standing-instruction chat archive (31,830 B, 501 lines) SHA256-verified",
+    done: true,
+    meta: "Mini + Box",
+  },
+  {
+    text: "Dedicated passwordless Mini→Studio SSH key installed and verified over 192.168.1.156",
+    done: true,
+    meta: "Mini → Studio",
+  },
+];
+
+export default function App() {
+  const [hostFilter, setHostFilter] = useState<HostFilter>("all");
+  const [backlogFilter, setBacklogFilter] = useState<BacklogFilter>("all");
+
+  const visibleAgents =
+    hostFilter === "all"
+      ? ACTIVE_AGENTS
+      : ACTIVE_AGENTS.filter((a: AgentItem) => a.hosts.includes(hostFilter));
+
+  const visibleBacklog =
+    backlogFilter === "all"
+      ? BACKLOG
+      : BACKLOG.filter((b: BacklogItem) => b.group === backlogFilter);
+
+  return (
+    <Page
+      title="Agents & Backlog"
+      summary="Five active Stage 3 lanes across four hosts under Rhizomic Git Architecture, plus the queued backlog. Status as of Dec 2, 2026, 9:20 AM ET."
+      width="wide"
+    >
+      <Section heading="Snapshot">
+        <Text>
+          Stage 1 (12-item Master Task List) is done and SOP-GitArchitecture is saved (GbotAR0 and AGNG2 stay strictly separate GitHub repos; AGNG2's 32 tokens and 62 private keys stay quarantined inside AGNG2). Stage 2 (5-SOP four-host sync) and five Stage 3 lanes are running cleanly within the 4–6 active cap.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "5 / 6", label: "Active Slots", detail: "Stage 3 · 4–6 cap" },
+            { value: "4", label: "Hosts Online", detail: "Studio · Mini · Air · Box" },
+            { value: String(BACKLOG.length), label: "Backlog Items", detail: "Queued in GbotQ1" },
+            { value: "70 GB", label: "Drive Budget", detail: "48.2 GB allocated · 21.8 GB free" },
+          ]}
+        />
+      </Section>
+
+      <Section
+        heading="Active Agents"
+        actions={
+          <Segmented<HostFilter>
+            value={hostFilter}
+            onChange={(v: HostFilter) => setHostFilter(v)}
+            options={[
+              { value: "all", label: "All", count: ACTIVE_AGENTS.length },
+              { value: "studio", label: "Studio" },
+              { value: "mini", label: "Mini" },
+              { value: "air", label: "Air" },
+              { value: "box", label: "Box" },
+            ]}
+          />
+        }
+      >
+        <Rows
+          rows={visibleAgents.map((a: AgentItem) => ({
+            lead: a.hostLabel,
+            title: a.name,
+            detail: a.detail,
+            meta: a.meta,
+            status: a.status,
+          }))}
+        />
+      </Section>
+
+      <Section heading="Coordinators">
+        <Rows rows={COORDINATORS} />
+      </Section>
+
+      <Divider />
+
+      <Section heading="Hosts">
+        <Rows rows={HOSTS} />
+      </Section>
+
+      <Divider />
+
+      <Section
+        heading="Backlog"
+        actions={
+          <Segmented<BacklogFilter>
+            value={backlogFilter}
+            onChange={(v: BacklogFilter) => setBacklogFilter(v)}
+            options={[
+              { value: "all", label: "All", count: BACKLOG.length },
+              { value: "next", label: "Next up", count: BACKLOG.filter((b: BacklogItem) => b.group === "next").length },
+              { value: "waiting", label: "Waiting", count: BACKLOG.filter((b: BacklogItem) => b.group === "waiting").length },
+              { value: "standing", label: "Standing", count: BACKLOG.filter((b: BacklogItem) => b.group === "standing").length },
+            ]}
+          />
+        }
+      >
+        <Rows
+          rows={visibleBacklog.map((b: BacklogItem) => ({
+            lead: b.hostLabel,
+            title: b.title,
+            detail: b.detail,
+            meta: b.meta,
+            status: b.status,
+          }))}
+        />
+      </Section>
+
+      <Section heading="Verified Complete" caption="Status as of Dec 2, 2026, 9:18 AM ET">
+        <Checklist items={COMPLETED} />
+      </Section>
+    </Page>
+  );
+}

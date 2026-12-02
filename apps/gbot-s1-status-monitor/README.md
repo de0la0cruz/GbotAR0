@@ -1,0 +1,6 @@
+# gbot-s1-status-monitor
+Purpose: complete dump of GbotS1 · Status Monitor (agent id `71dcacc5-05f0-48b3-87eb-cb76043a8653`) — verbatim chat transcript, profile & settings, and tracked Library Pages.
+Pages: [Mac Mini & Studio Parallel Jobs](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/27388cdf-4854-4109-ab7a-339e4e7516c6) and [Agents & Backlog](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e) (#1 Dragonair, #2 Riolu, #3 Metang, #4 Munchlax, #5 Zweilous, #6 Togetic, #7 Porygon2, #8 Elekid).
+Lane: observer / coordinator (GbotS1 is strictly read-only). Created 2026-12-02 (GAR-52) at Edgar's request.
+Hosts: canonical Studio + Linux box; mirrors Mini + Air.
+Governance: every prompt updates git tree, master task list, SOPs, modus operandi.

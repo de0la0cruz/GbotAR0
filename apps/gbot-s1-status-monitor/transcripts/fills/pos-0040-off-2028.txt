@@ -1,0 +1,106 @@
+ac Studio → Google Drive / 07 Gallery",
+    scope: "44 GB aphorisms real extras (130 MB publishing untouched); checking Drive quota in Studio Chrome first",
+    constraints: "Zero temp files or deletions on Mini; upload via Studio Chrome after quota verified",
+  },
+  {
+    id: "3",
+    name: "Job B · Workbench Zip on Mac Studio",
+    bucket: "holding",
+    statusLabel: "Blocked · Needs SSH key OK",
+    tone: "warning",
+    target: "Mac Studio / Mini-Offload-Archives",
+    scope: "04 Workbench (36.17 GiB, 175,796 files untouched on Mini)",
+    constraints: "Mini reaches Studio port 22, but Studio needs Mini's public SSH key in authorized_keys to stream with zero Mini temp files",
+  },
+  {
+    id: "4",
+    name: "Job C · AGNG2 Quarantine + Audit Log",
+    bucket: "running",
+    statusLabel: "Running (disjoint path)",
+    tone: "accent",
+    target: "Mac Studio / Mini-Offload-Archives + chat log",
+    scope: "Stale ag-ng-2 folders (~25 to 30+ GB) + full audit log",
+    constraints: "Active .git and SOURCE untouched; zero deletions on Mini",
+  },
+  {
+    id: "5",
+    name: "Observer · Live Status Tracker (This Page)",
+    bucket: "running",
+    statusLabel: "Observing (read-only)",
+    tone: "success",
+    target: "Grok Bot Library Page",
+    scope: "Read-only status view edited in place on every handoff",
+    constraints: "Never modifies files; reflects strict write-forward sequence",
+  },
+];
+
+export default function App() {
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const visibleJobs =
+    filter === "all" ? JOBS : JOBS.filter((j: JobRow) => j.bucket === filter);
+
+  return (
+    <Page
+      title="Mac Mini & Studio Parallel Jobs"
+      summary="SOP-Parallelism & sequential write-forward tracker for Mac Mini offload, compression, and reorganization jobs as of Dec 2, 2026 at 9:07 AM ET."
+      width="wide"
+    >
+      <Section heading="Overview">
+        <Text>
+          Job B (Workbench Studio Zip) is blocked as of 9:07 AM ET waiting on Edgar's approval to add the Mac Mini public SSH key (~/.ssh/id_ed25519.pub) to the Mac Studio authorized_keys for zero-temp streaming over LAN/Tailscale (also affects Jobs A and C). Priority 1 (SOP docs), Job A, and Job C remain in flight, with Priority 2 (standing-instruction chat archive) queued strictly behind Priority 1.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "3", label: "In Flight", detail: "Priority 1, Job A, Job C" },
+            { value: "1", label: "Blocked", detail: "Job B (SSH key approval)", tone: "warning" },
+            { value: "1.6 GiB", label: "Mac Mini Free", detail: "Below 5 GB floor", tone: "warning" },
+            { value: "816 GiB", label: "Mac Studio Free", detail: "Archive staging target", tone: "success" },
+          ]}
+        />
+      </Section>
+
+      <Section
+        heading="Active Jobs"
+        actions={
+          <Segmented<Filter>
+            value={filter}
+            onChange={(v: Filter) => setFilter(v)}
+            options={[
+              { value: "all", label: "All", count: JOBS.length },
+              { value: "running", label: "In progress", count: JOBS.filter((j: JobRow) => j.bucket === "running").length },
+              { value: "holding", label: "Holding", count: JOBS.filter((j: JobRow) => j.bucket === "holding").length },
+            ]}
+          />
+        }
+      >
+        <Table
+          columns={["Job", "Status", "Target", "Scope", "Key Constraints"]}
+          rows={visibleJobs.map((j: JobRow) => [
+            j.name,
+            <Status key={j.id} tone={j.tone}>{j.statusLabel}</Status>,
+            j.target,
+            j.scope,
+            j.constraints,
+          ])}
+        />
+      </Section>
+
+      <Section heading="Environment & Constraints">
+        <Properties
+          items={[
+            { label: "Last updated", value: "Dec 2, 2026, 9:07 AM ET (Job B waiting on Mini→Studio SSH key approval)" },
+            { label: "Execution mode", value: <Status tone="accent">SOP-Parallelism (3 disjoint paths) + SOP-Sequentialism (gated write-forward)</Status> },
+            { label: "Google Drive MCP", value: <Status tone="success">Connected (Google-drive & Google Drive)</Status> },
+            { label: "Google Drive for Desktop (Mini)", value: "Not running since Nov 24; unsafe for 48 GB on Mini — stage via Mac Studio" },
+            { label: "Deletion policy", value: "Zero deletions on Mac Mini until every archive and upload is verified" },
+            { label: "Sequence lock", value: "Job 4 (Publishing split) must complete before Job 1 compresses and uploads 07 Gallery" },
+          ]}
+        />
+        <Callout lead="How this tracker stays current" tone="info">
+          Chat messages cannot be edited in place or pinned, so this Page is the single status card in your Library that I update in place whenever any job progresses, finishes, or hits a blocker.
+        </Callout>
+      </Section>
+    </Page>
+  );
+}
