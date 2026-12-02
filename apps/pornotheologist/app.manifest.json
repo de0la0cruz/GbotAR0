@@ -1,0 +1,109 @@
+{
+  "schema": "gbotar0.app.manifest/v1",
+  "app": "pornotheologist",
+  "title": "pornotheologist",
+  "task": "GAR-53",
+  "generated": "2026-12-02T16:55:00-05:00",
+  "timezone": "America/Detroit",
+  "agent": {
+    "name": "pornotheologist",
+    "id": "bf3344f9-a992-417d-86d5-3f1b00b9b2d6"
+  },
+  "role": "Social media bot for Edgar's X account @pornotheologist: public reads, tracking, long-form drafts. Never publishes or replies without Edgar's explicit OK (hands him an intent link).",
+  "gitTree": {
+    "scope": "path-scoped tree apps/pornotheologist/ inside the GbotAR0 hub (its own git tree object and independent commit path)",
+    "hub": "https://github.com/de0la0cruz/GbotAR0.git",
+    "branch": "main",
+    "standaloneRepo": null,
+    "standaloneRepoStatus": "not created; creating a separate GitHub repo needs Edgar's approval",
+    "agng2HistoryMerged": false
+  },
+  "rhizomic": {
+    "hub": {
+      "name": "GbotAR0",
+      "github": "https://github.com/de0la0cruz/GbotAR0.git",
+      "linkType": "parent app (reference-and-instruction playable app)"
+    },
+    "links": [
+      {
+        "name": "AGNG2",
+        "role": "separate quarantined tree (external reference only)",
+        "github": "https://github.com/de0la0cruz/agng-corpus-architect.git",
+        "linkType": "manifest-only (no .gitmodules, no subtree, no vendored files, no shared .git or working directory)",
+        "paths": {
+          "mac_studio": "~/Desktop/openai-codex-execution-prompt-ag-ng-2",
+          "mac_studio_icloud": "~/Library/Mobile Documents/com~apple~CloudDocs/Desktop/openai-codex-execution-prompt-ag-ng-2",
+          "mac_mini": "~/Desktop/openai-codex-execution-prompt-ag-ng-2",
+          "macbook_air": "~/Desktop/agng2/ag-ng-2",
+          "linux_box": "/workspace/ag-ng-2"
+        }
+      }
+    ],
+    "recordedIn": [
+      "EXTERNAL-REPOS.md",
+      "apps/registry.json",
+      "GbotAR0 Apps Directory Library Page 909abc4d-9b44-4acf-9782-031b32ab3990"
+    ],
+    "boundary": "AGNG2 is referenced by URL/path only. No history, files, symlinks, shared .git or shared working directory. The quarantined leaked credentials (counts only: 32 tokens / 62 keys) stay inside AGNG2 and are never referenced here."
+  },
+  "entrypoints": [
+    {
+      "name": "read-account",
+      "kind": "read",
+      "command": "(X public reads via connected X tools)",
+      "note": "posts, replies, mentions, trends; never invent metrics"
+    },
+    {
+      "name": "draft-longform",
+      "kind": "draft",
+      "command": "skill: x-standalone-then-overflow-thread",
+      "note": "drafts only; publishing needs Edgar's OK"
+    },
+    {
+      "name": "coordinate",
+      "kind": "coordination",
+      "command": "(agent message) GbotAR0 · Agentastic Relay",
+      "note": ""
+    }
+  ],
+  "sops": [
+    "SOP-GitArchitecture",
+    "SOP-Parallelism",
+    "SOP-Sequentialism",
+    "SOP-WorkStealing",
+    "SOP-Four-Host-Maximization",
+    "SOP-NativeMCP-BrowserFallback"
+  ],
+  "hostTopology": {
+    "canonical": [
+      "Mac Studio (46e57831-ef46-426d-857d-81572bbb9e31)",
+      "Linux box"
+    ],
+    "mirrors": [
+      "Mac Mini (ec55850d-8914-40e2-afb3-bdf0e8476172)",
+      "MacBook Air (9a4a92f7-c8b9-4095-aca1-cbaf0587a54d)"
+    ],
+    "writeRule": "edit canonical only; mirrors are read-mostly; one git writer per repo at a time; zero deletions until verified",
+    "miniFloor": "Mac Mini is below its 5 GB free-disk floor: never stage or buffer there",
+    "ollama": {
+      "directive": "Ollama runs on the Linux box (SOP-GitTreeArchitecture section 3)",
+      "verified_2026-12-02": {
+        "linux_box": "no ollama binary found (find / -iname 'ollama*' -maxdepth 4)",
+        "mac_studio": "/usr/local/bin/ollama present, ollama serve running",
+        "mac_mini": "/opt/homebrew/bin/ollama present",
+        "macbook_air": "/usr/local/bin/ollama present"
+      },
+      "status": "DISCREPANCY: directive says box; binary not present on box shell. Install/serve on box needs Edgar's OK. Until then use Studio's running ollama serve."
+    }
+  },
+  "playable": {
+    "loadOrder": [
+      "README.md",
+      "app.manifest.json"
+    ],
+    "runner": "autonomous AI runner (Ollama-style): load manifest, run only entrypoints of kind read/verify freely; local-write only inside this app's own directory; act-gated/draft/coordination external acts need Edgar's explicit approval",
+    "realtime": "connected to GbotAR0 reference app; changes propagate canonical Studio + box, then mirrors Mini + Air with SHA-256 parity"
+  },
+  "secretsPolicy": "zero tokens/keys/credentials in this tree; secret-pattern scan required before every commit",
+  "deletions": "zero until verified"
+}
