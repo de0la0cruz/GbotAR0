@@ -1,0 +1,128 @@
+{
+  "schema": "gbotq1.ollama.hosts/v1",
+  "generated": "2026-12-02T19:27:00-05:00",
+  "timezone": "America/Detroit",
+  "app": "gbotq1-queue-manager",
+  "note": "Endpoints are loopback; Ollama daemons are bound to 127.0.0.1 on every host (not changed). LAN IPs are informational; cross-host LAN access to port 11434 was tested from the Mini and is closed (HTTP 000). No secrets or keys in this file.",
+  "hosts": {
+    "studio": {
+      "display": "Mac Studio (EdgarsMacStudio)",
+      "machine_id": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "role": "canonical; independent apps live here",
+      "endpoint": "http://127.0.0.1:11434",
+      "lan_ip": "192.168.1.156",
+      "ollama_path": "/usr/local/bin/ollama",
+      "ollama_version": "daemon 0.40.13 (client 0.40.19)",
+      "installed_models": [
+        "qwen2.5:1.5b-instruct",
+        "qwen2.5:0.5b",
+        "gemma4:12b",
+        "mistral:latest",
+        "embeddinggemma:latest"
+      ],
+      "qwen_models": [
+        "qwen2.5:1.5b-instruct",
+        "qwen2.5:0.5b"
+      ],
+      "default_model": "qwen2.5:1.5b-instruct",
+      "daemon_running": true,
+      "ping": {
+        "model": "qwen2.5:1.5b-instruct",
+        "ok": true,
+        "reply": "OK",
+        "seconds": 0.08,
+        "at": "2026-12-02T19:25:38-05:00",
+        "via": "ollama/connect_qwen.py --check --all-local",
+        "also": {
+          "qwen2.5:0.5b": {
+            "ok": true,
+            "seconds": 0.34
+          }
+        }
+      },
+      "notes": "No Qwen was installed at audit time. `ollama pull qwen2.5:7b-instruct` was started but the Studio link ran at ~1-1.5 MB/s (~1 h), so it was stopped at ~7% (partial blob left in ~/.ollama for resume; run `ollama pull qwen2.5:7b-instruct` to finish). The official Qwen2.5-1.5B-Instruct q4_k_m GGUF (same SHA-256 6a1a2eb6... as on the box, same model ID 1dd57143294a) was downloaded from huggingface.co and imported as qwen2.5:1.5b-instruct. `qwen2.5:0.5b` appeared on the Studio during the task and was not installed by this task (another agent/process). Ollama daemon is 0.40.13 while the CLI is 0.40.19 (version-mismatch warning only)."
+    },
+    "mini": {
+      "display": "Mac Mini (Edgars-Mac-mini)",
+      "machine_id": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "role": "mirror; holds GbotAR0 git working tree + worktree ~/.gbotar0-worktrees/gbotq1",
+      "endpoint": "http://127.0.0.1:11434",
+      "lan_ip": "192.168.1.77",
+      "ollama_path": "/opt/homebrew/bin/ollama",
+      "ollama_version": "0.33.0",
+      "installed_models": [
+        "qwen2.5:7b-instruct",
+        "embeddinggemma:latest"
+      ],
+      "qwen_models": [
+        "qwen2.5:7b-instruct"
+      ],
+      "default_model": "qwen2.5:7b-instruct",
+      "daemon_running": true,
+      "ping": {
+        "model": "qwen2.5:7b-instruct",
+        "ok": true,
+        "reply": "OK",
+        "seconds": 4.61,
+        "at": "2026-12-02T19:25:40-05:00",
+        "via": "ollama/connect_qwen.py --check"
+      },
+      "notes": "Free disk ~912 MiB (below the 1 GiB SOP halt floor); no model pulls or git writes were done on the Mini."
+    },
+    "air": {
+      "display": "MacBook Air (Edgars-MacBook-Air)",
+      "machine_id": "9a4a92f7-c8b9-4095-aca1-cbaf0587a54d",
+      "role": "mirror; light work, backup",
+      "endpoint": "http://127.0.0.1:11434",
+      "lan_ip": "192.168.1.104",
+      "ollama_path": "/opt/homebrew/bin/ollama",
+      "ollama_version": "0.40.19",
+      "installed_models": [
+        "qwen2.5-coder:7b",
+        "qwen3.5:9b",
+        "gemma4:12b"
+      ],
+      "qwen_models": [
+        "qwen2.5-coder:7b",
+        "qwen3.5:9b"
+      ],
+      "default_model": "qwen2.5-coder:7b",
+      "daemon_running": true,
+      "ping": {
+        "model": "qwen2.5-coder:7b",
+        "ok": true,
+        "reply": "OK",
+        "seconds": 9.5,
+        "at": "2026-12-02T19:25:39-05:00",
+        "via": "ollama/connect_qwen.py --check",
+        "note": "first ping after cold load took 21.2s at 19:11"
+      },
+      "notes": "qwen3.5:9b is installed but could not load while qwen2.5-coder:7b was resident (needs 7.1 GiB, 4.8 GiB available on the 8 GiB Air); use qwen2.5-coder:7b as the Air default."
+    },
+    "box": {
+      "display": "Linux box (cloud, /workspace)",
+      "machine_id": null,
+      "role": "canonical; Ollama host for the GbotAR0 playable app",
+      "endpoint": "http://127.0.0.1:11434",
+      "lan_ip": null,
+      "ollama_path": "/home/box/.local/bin/ollama",
+      "ollama_version": "0.40.19",
+      "installed_models": [
+        "qwen2.5:1.5b-instruct"
+      ],
+      "qwen_models": [
+        "qwen2.5:1.5b-instruct"
+      ],
+      "default_model": "qwen2.5:1.5b-instruct",
+      "daemon_running": true,
+      "ping": {
+        "model": "qwen2.5:1.5b-instruct",
+        "ok": true,
+        "reply": "OK",
+        "seconds": 2.9,
+        "at": "2026-12-02T19:14:24-05:00"
+      },
+      "notes": "No Qwen was installed. `ollama pull` fails in the box sandbox (registry blob host resolves to a non-public address and the client refuses the redirect), so the official Qwen/Qwen2.5-1.5B-Instruct-GGUF q4_k_m file (SHA-256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e) was downloaded from huggingface.co and imported with `ollama create qwen2.5:1.5b-instruct` (ChatML template). The GGUF itself is kept outside the repo (/workspace/gbotq1-work/models). 8 vCPU / 15 GiB RAM, CPU only; the box is on a private network (172.30.0.2), not reachable from the LAN."
+    }
+  }
+}

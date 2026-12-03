@@ -1,0 +1,273 @@
+· Stage 3",
+    status: { label: "Running", tone: "success" },
+  },
+  {
+    id: "stage-2",
+    name: "#4 · Munchlax — Stage 2 · 6-SOP Four-Host Sync",
+    hostLabel: "Studio · Mini · Air · Box",
+    hosts: ["studio", "mini", "air", "box"],
+    detail: "Finalizing and byte-verifying all 6 SOPs (Parallelism, Sequentialism, WorkStealing, GitArchitecture, Four-Host-Maximization, NativeMCP-BrowserFallback) across all four hosts.",
+    meta: "6 SOPs · SHA256",
+    status: { label: "Running", tone: "success" },
+  },
+  {
+    id: "git-pat",
+    name: "#5 · Zweilous — GbotAR0-Only GitHub PAT & Studio Auth",
+    hostLabel: "Studio · Box",
+    hosts: ["studio", "box"],
+    detail: "Rhizomic git separation: verifying Studio GitHub auth and GbotAR0-only PAT scope. AGNG2 stays a separate repo; its 32 tokens and 62 keys stay strictly quarantined inside AGNG2.",
+    meta: "SOP-GitArchitecture",
+    status: { label: "Running", tone: "success" },
+  },
+];
+
+const COORDINATORS = [
+  {
+    lead: "Box",
+    title: "#6 · Togetic — GbotAR0 · Master Sequencer",
+    detail: "Enforces the 4–6 active cap, SOP-Parallelism, SOP-Sequentialism, SOP-WorkStealing, and zero-deletion gates.",
+    meta: "Coordinator",
+    status: { label: "Active", tone: "success" as const },
+  },
+  {
+    lead: "Box",
+    title: "#7 · Porygon2 — GbotS1 · Status Monitor",
+    detail: "Read-only live status board and Library Page observer.",
+    meta: "Read-only",
+    status: { label: "Active", tone: "success" as const },
+  },
+  {
+    lead: "Box",
+    title: "#8 · Elekid — GbotQ1 · Queue Manager",
+    detail: "Maintains backed-up task tails and logs work-stealing handoffs.",
+    meta: "Queue ledger",
+    status: { label: "Active", tone: "success" as const },
+  },
+];
+
+const HOSTS = [
+  {
+    lead: "Mac Studio",
+    title: "M5 Ultra · 30 CPU / 64 GPU · 96 GiB RAM",
+    detail: "Canonical GbotAR0 host, archive staging target, heavy jobs, and authenticated browser checks.",
+    meta: "816 GiB free",
+    status: { label: "Healthy", tone: "success" as const },
+  },
+  {
+    lead: "Mac Mini",
+    title: "M4 Pro · 12 CPU / 16 GPU · 24 GiB RAM",
+    detail: "Source offload host, RSS handling, and Desktop mirror. Passwordless SSH to Studio verified over 192.168.1.156.",
+    meta: "1.6 GiB free",
+    status: { label: "Below 5 GB floor", tone: "warning" as const },
+  },
+  {
+    lead: "MacBook Air",
+    title: "M1 · 8 CPU / 8 GPU · 8 GiB RAM",
+    detail: "Light work, backup host, and real-time GbotAR0 mirror target.",
+    meta: "29 GiB free",
+    status: { label: "Healthy", tone: "success" as const },
+  },
+  {
+    lead: "Box",
+    title: "Linux · 8 vCPU · 15 GiB RAM",
+    detail: "Canonical GbotAR0 mirror, lightweight scripting, and agent coordination.",
+    meta: "42 GiB free",
+    status: { label: "Healthy", tone: "success" as const },
+  },
+];
+
+const BACKLOG: BacklogItem[] = [
+  {
+    id: "lane-a-tail",
+    title: "Lane A · Gallery 44 GB Stream & Drive Quota",
+    hostLabel: "Mini → Studio → Drive",
+    group: "waiting",
+    detail: "Streaming at 0.07–0.17 MB/s over 802.11n Wi-Fi (Thunderbolt/Ethernet cable recommended). Drive quota tab open in Studio Chrome (script access blocked).",
+    meta: "For review · 44 GB",
+    status: { label: "Waiting", tone: "warning" },
+  },
+  {
+    id: "pod-receipts",
+    title: "Lane E · Podcast RSS Video Fix & Ongoing Posting",
+    hostLabel: "Studio · Mini · Air · Box",
+    group: "waiting",
+    detail: "Ep 1 LIVE on Apple, Spotify & YouTube; RSS still encloses MP3 despite live 94.5 MB MP4. Needs OK to update feed.xml + Apple Connect re-login on Studio (Item 13).",
+    meta: "For review · Item 13",
+    status: { label: "Waiting", tone: "warning" },
+  },
+  {
+    id: "site-deploy",
+    title: "edgardelacruz.com DNS & Host Choice",
+    hostLabel: "Box · Web",
+    group: "waiting",
+    detail: "Updated locally (/workspace/edgardelacruz-site-20261202.zip); blocked on NXDOMAIN (Porkbun) and host choice (Cloudflare Pages, Vercel, or Shopify).",
+    meta: "For review",
+    status: { label: "Waiting", tone: "warning" },
+  },
+  {
+    id: "mini-git-cleanup",
+    title: "Mini Git Cleanup & Reconcile",
+    hostLabel: "Mac Mini",
+    group: "waiting",
+    detail: "5.09 GiB leftover .git/objects/pack/tmp_pack_erMuoq pack file + reconciling local main (3 commits behind). Zero deletions until approved.",
+    meta: "For review · 5.09 GiB",
+    status: { label: "Waiting", tone: "warning" },
+  },
+  {
+    id: "cleanup-ok",
+    title: "Lane D · Per-Host Cleanup & Air Local Reclaim",
+    hostLabel: "Studio · Mini · Air · Box",
+    group: "next",
+    detail: "4-host disk audit complete: Air is 93% full with 15–25+ GB local reclaim; 20–22 GB offload fits 26 GB Drive headroom. Zero deletions until verified.",
+    meta: "26 GB headroom",
+    status: { label: "Next up" },
+  },
+  {
+    id: "governance",
+    title: "Per-Prompt Git-Tree & Rhizomic SOP Governance",
+    hostLabel: "All Hosts",
+    group: "standing",
+    detail: "Every prompt or significant action routes to its modular sub-app, commits and pushes GbotAR0 (strictly separate from AGNG2), and updates SOPs and master records.",
+    meta: "Standing rule",
+    status: { label: "Standing" },
+  },
+];
+
+const COMPLETED = [
+  {
+    text: "SOP-Four-Host-Maximization + 7 sub-app READMEs + new GbotAR0 Apps Directory Page",
+    done: true,
+    meta: "All Hosts",
+  },
+  {
+    text: "SOP-Parallelism, SOP-Sequentialism & SOP-WorkStealing pushed to GbotAR0 GitHub (43e28c51)",
+    done: true,
+    meta: "GitHub",
+  },
+  {
+    text: "All 5 canonical GbotAR0 files SHA256-matched across Studio, Mini, Air, and Box",
+    done: true,
+    meta: "4 Hosts",
+  },
+  {
+    text: "Four-host disk audit complete (Air 93% full, 15–25+ GB local reclaim; 20–22 GB fits 26 GB Drive headroom)",
+    done: true,
+    meta: "4 Hosts",
+  },
+  {
+    text: "Step 1 · Publishing Split (130.4 MB runnable + 43.98 GiB extras) & both Desktop symlinks re-pointed and verified",
+    done: true,
+    meta: "Mac Mini",
+  },
+  {
+    text: "Dedicated passwordless Mini→Studio SSH key installed and verified over 192.168.1.156",
+    done: true,
+    meta: "Mini → Studio",
+  },
+];
+
+export default function App() {
+  const [hostFilter, setHostFilter] = useState<HostFilter>("all");
+  const [backlogFilter, setBacklogFilter] = useState<BacklogFilter>("all");
+
+  const visibleAgents =
+    hostFilter === "all"
+      ? ACTIVE_AGENTS
+      : ACTIVE_AGENTS.filter((a: AgentItem) => a.hosts.includes(hostFilter));
+
+  const visibleBacklog =
+    backlogFilter === "all"
+      ? BACKLOG
+      : BACKLOG.filter((b: BacklogItem) => b.group === backlogFilter);
+
+  return (
+    <Page
+      title="Agents & Backlog"
+      summary="Numbered active agents and coordinators across four hosts, plus the latest completed reports and owner-review decisions. Status as of Dec 2, 2026, 9:28 AM ET."
+      width="wide"
+    >
+      <Section heading="Snapshot">
+        <Text>
+          Four major reports just cleared (7 sub-app READMEs + Apps Directory Page, SOPs pushed to GbotAR0 GitHub, 5 canonical files SHA256-matched across all four hosts, and the 4-host disk audit). Four items now await your review while five Stage 3 lanes run cleanly within the 4–6 active cap.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "5 / 6", label: "Active Slots", detail: "Stage 3 · 4–6 cap" },
+            { value: "4", label: "Hosts Online", detail: "Studio · Mini · Air · Box" },
+            { value: String(BACKLOG.length), label: "Backlog Items", detail: "Queued in GbotQ1" },
+            { value: "70 GB", label: "Drive Budget", detail: "48.2 GB allocated · 21.8 GB free" },
+          ]}
+        />
+      </Section>
+
+      <Section
+        heading="Active Agents"
+        actions={
+          <Segmented<HostFilter>
+            value={hostFilter}
+            onChange={(v: HostFilter) => setHostFilter(v)}
+            options={[
+              { value: "all", label: "All", count: ACTIVE_AGENTS.length },
+              { value: "studio", label: "Studio" },
+              { value: "mini", label: "Mini" },
+              { value: "air", label: "Air" },
+              { value: "box", label: "Box" },
+            ]}
+          />
+        }
+      >
+        <Rows
+          rows={visibleAgents.map((a: AgentItem) => ({
+            lead: a.hostLabel,
+            title: a.name,
+            detail: a.detail,
+            meta: a.meta,
+            status: a.status,
+          }))}
+        />
+      </Section>
+
+      <Section heading="Coordinators">
+        <Rows rows={COORDINATORS} />
+      </Section>
+
+      <Divider />
+
+      <Section heading="Hosts">
+        <Rows rows={HOSTS} />
+      </Section>
+
+      <Divider />
+
+      <Section
+        heading="Backlog"
+        actions={
+          <Segmented<BacklogFilter>
+            value={backlogFilter}
+            onChange={(v: BacklogFilter) => setBacklogFilter(v)}
+            options={[
+              { value: "all", label: "All", count: BACKLOG.length },
+              { value: "next", label: "Next up", count: BACKLOG.filter((b: BacklogItem) => b.group === "next").length },
+              { value: "waiting", label: "Waiting", count: BACKLOG.filter((b: BacklogItem) => b.group === "waiting").length },
+              { value: "standing", label: "Standing", count: BACKLOG.filter((b: BacklogItem) => b.group === "standing").length },
+            ]}
+          />
+        }
+      >
+        <Rows
+          rows={visibleBacklog.map((b: BacklogItem) => ({
+            lead: b.hostLabel,
+            title: b.title,
+            detail: b.detail,
+            meta: b.meta,
+            status: b.status,
+          }))}
+        />
+      </Section>
+
+      <Section heading="Verified Complete" caption="Status as of Dec 2, 2026, 9:28 AM ET">
+        <Checklist items={COMPLETED} />
+      </Section>
+    </Page>
+  );
+}

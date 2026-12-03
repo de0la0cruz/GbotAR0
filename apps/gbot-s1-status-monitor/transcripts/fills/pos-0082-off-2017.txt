@@ -1,0 +1,131 @@
+ string; id?: string; depth?: number }
+    20|PageWidth = "column" | "wide" | "full"
+    21|
+    22|## Quote, divider, code block, properties, pros and cons, status
+    23|<Quote> { children?: ReactNode; cite?: string }
+    24|<Divider> {}
+    25|<CodeBlock> { children: string; maxHeight?: number }
+    26|<Properties> { items: PropertyItem[] }
+    27|<ProsCons> { pros: ListItem[]; cons: ListItem[]; prosHeading?: string; consHeading?: string }
+    28|<Status> { tone?: StatusTone; children: ReactNode }
+    29|PropertyItem { label: string; value: ReactNode }
+    30|StatusTone = "success" | "warning" | "danger" | "accent" | "neutral"
+    31|
+    32|## People
+    33|<Avatar> { name: string; size?: AvatarSize; neutral?: boolean } — Alone on a card or in a cell; several people are an `AvatarStack`.
+    34|<AvatarStack> { people: AvatarPerson[]; max?: number; size?: AvatarSize; label?: string } — Also a `Table` cell; one person is an `Avatar`.
+    35|AvatarPerson { name: string }
+    36|AvatarSize = 24 | 28 | 32
+    37|
+    38|## Layout, view switching, headline figures
+    39|<Grid> { columns?: GridColumns; joined?: boolean; plain?: boolean; children?: ReactNode }
+    40|<Metrics> { metrics: Metric[] }
+    41|<Segmented<T extends string = string>> { options: (T | SegmentedOption<T>)[]; value: T; onChange: (value: T) => void }
+    42|GridColumns = 2 | 3 | 4 | 5 | 6 | 7
+    43|Metric { value: string; label: string; detail?: string; tone?: Tone }
+    44|SegmentedOption<T extends string = string> { value: T; label: string; count?: number }
+    45|
+    46|## Controls
+    47|<Button> { label: string; onClick: () => unknown; variant?: ButtonVariant; disabled?: boolean } — `variant="primary"` fills the one action a row leads with; the rest stay on the quiet default.
+    48|<Checkbox> { label?: string; value: boolean; disabled?: boolean } — Shows recorded status; the viewer cannot tick it. Phrase copy as status ("as of…"), and edit the page when it changes.
+    49|<Input> { label?: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: "text" | "number" }
+    50|<Select<T extends string = string>> { label?: string; options: (T | SelectOption<T>)[]; value: T; onChange: (value: T) => void; placeholder?: string; disabled?: boolean }
+    51|<Toggle> { label?: string; value: boolean; onChange: (value: boolean) => void; disabled?: boolean }
+    52|ButtonVariant = "primary" | "quiet"
+    53|SelectOption<T extends string = string> { value: T; label: string }
+    54|
+    55|## Controls that stay on screen
+    56|<BackToTop> { label?: string }
+    57|<Floating> { edge?: FloatingEdge; align?: FloatingAlign; bar?: boolean; children?: ReactNode } — Last in the `Page`. Pins to the visible screen where the page is read, including the phone, where a hand-written `position: fixed` or `sticky` does not reach the screen. `bar` only with controls that are always shown.
+    58|FloatingAlign = "start" | "center" | "end"
+    59|FloatingEdge = "top" | "bottom"
+    60|
+    61|## Charts
+    62|<Bars> { bars: Bar[]; emphasis?: number | "none" }
+    63|<Columns> { points: ColumnPoint[]; emphasis?: number | "none" }
+    64|<LineChart> { points: LinePoint[]; ceiling: number; floor?: number; unit?: string; format?: (value: number) => string; lines?: LineSeries[]; secondary?: { label: string; values: number[] }; labels?: [string, string?]; annotations?: LineAnnotation[]; legend?: boolean } — Draws its own legend from `labels` and `lines`; add no `Legend` to it (`legend={false}` turns it off).
+    65|<Pie> { parts: PiePart[]; total?: boolean | number | string; label?: string }
+    66|<StackedBars> { series: string[]; bars: StackedBar[] }
+    67|<CalendarHeatmap> { days: CalendarDay[]; from?: string; to?: string; max?: number; note?: string } — Pass `from` and `to` to draw a whole year; without them the calendar spans the days given.
+    68|<Heatmap> { rows: string[]; columns: string[]; values: number[][]; max?: number } — `Heatmap` is a matrix; a row of day squares across a year is `CalendarHeatmap`.
+    69|Bar { label: string; value: number; display: string; meta?: string }
+    70|ColumnPoint { label: string; value: number; display?: string }
+    71|LineAnnotation { at: number | "zero"; label: string; line?: number; value?: number }
+    72|LinePoint { label: string; value: number }
+    73|LineSeries { label: string; values: number[] }
+    74|PiePart { label: string; value: number; display?: string }
+    75|StackedBar { label: string; values: number[]; display?: string }
+    76|CalendarDay { date: string; value: number }
+    77|
+    78|## Series charts and legend
+    79|<ColumnSeries> { labels: string[]; series: ColumnSeriesEntry[]; stacked?: boolean; ceiling?: number; unit?: string; format?: (value: number) => string; reference?: ReferenceLine; legend?: boolean } — Draws its own legend; add no `Legend` to it (`legend={false}` turns it off).
+    80|<Legend> { names: string[]; comparison?: number[]; dots?: boolean } — Only above a custom visual; `ColumnSeries`, `LineChart`, and `Pie` draw their own.
+    81|ColumnSeriesEntry { name: string; values: number[] }
+    82|ReferenceLine { value: number; label: string }
+    83|
+    84|## Scatter
+    85|<Scatter> { points: ScatterPoint[]; x?: ScatterAxis; y?: ScatterAxis; size?: ScatterMeasure; trend?: boolean; legend?: boolean } — Draws its own legend from the dots' `series`; add no `Legend` to it (`legend={false}` turns it off).
+    86|ScatterAxis extends ScatterMeasure { floor?: number; ceiling?: number }
+    87|ScatterMeasure { name?: string; unit?: string; format?: (value: number) => string }
+    88|ScatterPoint { x: number; y: number; label?: string; size?: number; series?: string }
+    89|
+    90|## Calendar
+    91|<DayView> { start: number; end: number; events: DayEvent[]; mark?: { at: number; label: string } }
+    92|<MonthView> { month: string; events: MonthEvent[]; today?: string }
+    93|DayEvent { start: number; end: number; title: string; flag?: boolean; free?: boolean; selected?: boolean }
+    94|MonthEvent { date: string; title: string }
+    95|
+    96|## Diagram, sequence, matrix, Venn, and flow / dependency layout
+    97|<Diagram> { nodes: DiagramNode[]; edges: DiagramEdge[]; direction?: "horizontal" | "vertical" }
+    98|<Sequence> { actors: SequenceActor[]; messages: SequenceRow[] }
+    99|<Matrix2x2> { axes: MatrixAxes; quadrants?: [string, string, string, string]; points: MatrixPoint[] }
+   100|<Venn> { sets: VennSet[]; overlap?: number | string }
+   101|computeDAGLayout(options: DAGLayoutOptions): DAGLayoutResult
+   102|DiagramEdge { from: string; to: string; label?: string; detail?: string; dashed?: boolean }
+   103|DiagramNode { id: string; label: string; detail?: string; kind?: DiagramNodeKind; avatar?: string; series?: number }
+   104|DiagramNodeKind = "box" | "decision" | "terminal" | "person"
+   105|SequenceActor { id: string; label: string; detail?: string }
+   106|SequenceMessage { from: string; to: string; label?: string; reply?: boolean }
+   107|SequenceNote { note: string; over?: string }
+   108|SequenceRow = SequenceMessage | SequenceNote
+   109|MatrixAxes { x: [string, string]; y?: [string, string] }
+   110|MatrixPoint { label: string; x: number; y: number }
+   111|VennSet { label: string; count?: number | string; items?: string[] }
+   112|DAGLayoutEdge { from: string; to: string; sourceX: number; sourceY: number; targetX: number; targetY: number; isBackEdge: boolean }
+   113|DAGLayoutNode { id: string; x: number; y: number; rank: number; order: number }
+   114|DAGLayoutOptions { nodes: Array<{ id: string }>; edges: Array<{ from: string; to: string }>; direction?: "vertical" | "horizontal"; nodeWidth?: number; nodeHeight?: number; rankGap?: number; nodeGap?: number; padding?: number }
+   115|DAGLayoutRank { rank: number; x: number; y: number; width: number; height: number; nodeIds: string[] }
+   116|DAGLayoutResult { nodes: DAGLayoutNode[]; edges: DAGLayoutEdge[]; ranks: DAGLayoutRank[]; direction: "vertical" | "horizontal"; width: number; height: number }
+   117|
+   118|## Display math
+   119|<Equation> { label?: string; children?: ReactNode } — Display math only; a formula inside a sentence stays Unicode in `Text`. `label` is an equation number such as `"(1)"`, only when the text cites it; never a name. `Paren` around a fraction, root, or sum; plain `(` `)` in a string otherwise.
+   120|<Frac> { num: ReactNode; den: ReactNode }
+   121|<Paren> { open?: string; close?: string; children?: ReactNode }
+   122|<Pow> { base: ReactNode; exp: ReactNode }
+   123|<Sqrt> { children?: ReactNode }
+   124|<Sum> { from?: ReactNode; to?: ReactNode; sign?: string }
+   125|
+   126|## Theme
+   127|useGrokTheme(): GrokTheme
+   128|GrokDataViz { categorical: string[]; other: string; negative: string; singleSeriesRest: string; areaAlpha: string; bandAlpha: string; blueTint: string; blue5: string; sequential: string[]; diverging: string[] }
+   129|GrokPalette { bg: { base: string; subtle: string; elevated: string }; text: { primary: string; secondary: string; tertiary: string; onColor: string; onPrimary: string; accent: string; success: string; warning: string; danger: string; accentDeep: string; successDeep: string; warningDeep: string; dangerDeep: string }; fill: { primary: string; primaryHover: string; secondary: string; secondaryHover: string; hover: string; pressed: string; accent: string; controlChecked: string; accentSubtle: string; successSubtle: string; warningSubtle: string; dangerSubtle: string }; border: { subtle: string; weak: string; default: string; strong: string; focus: string } }
+   130|GrokTextStyle { fontSize: string; lineHeight: string; letterSpacing: string; fontVariationSettings?: string }
+   131|GrokTheme extends GrokPalette { kind: "light" | "dark"; font: { family: string; mono: string; heading1: GrokTextStyle; heading2: GrokTextStyle; heading3: GrokTextStyle; body1: GrokTextStyle; subtext: GrokTextStyle; table: GrokTextStyle; metric: GrokTextStyle; body2: GrokTextStyle; label: GrokTextStyle; caption: GrokTextStyle; code: GrokTextStyle }; weight: GrokWeightScale; radius: { sm: 4; md: 8; lg: 12; xl: 16; full: 9999 }; motion: { hover: string; easing: string }; dataviz: GrokDataViz; chart: [string, string, string, string] }
+   132|GrokWeightScale = { regular: 400 | 425; medium: 500; semibold: 600 }
+   133|
+   134|## calendar-week
+   135|<WeekView> { week: string; start: number; end: number; events: WeekEvent[]; today?: string; now?: number }
+   136|WeekEvent extends DayEvent { date: string }
+   137|
+   138|## link-cards
+   139|<LinkCards> { links: Link[]; numbered?: boolean }
+   140|Link { title: string; site?: string; date?: string; href: string; mark?: string }
+   141|
+   142|## lists
+   143|<BulletList> { marker?: ListMarker }
+   144|<NumberedList> { items: ListItem[] }
+   145|<Steps> { steps: Step[] }
+   146|ListItem = string | { text: ReactNode; items?: ListItem[]; bullets?: boolean }
+   147|ListMarker = "pro" | "con"
+   148|Step { title: ReactNode; detail?: ReactNode }
+   149|

@@ -1,0 +1,1578 @@
+{
+ "meta": {
+  "schema": "olympus.context-dump/v1",
+  "generatedAt": "2026-12-02T19:39:16.639073-05:00",
+  "generatedAtET": "2026-12-02 7:39 PM ET",
+  "generator": "00-Olympus/tools/build-olympus.py",
+  "sources": [
+   "apps/master-task-list/master-task-list.json",
+   "SOP-Four-Host-Maximization.md",
+   "SOP-GitArchitecture.md",
+   "SOP-NativeMCP-BrowserFallback.md",
+   "SOP-Parallelism.md",
+   "SOP-Sequentialism.md",
+   "SOP-WorkStealing.md",
+   "00-Olympus/sops/SOP-Olympus.md",
+   "apps/*/app.manifest.json",
+   "apps/registry.json",
+   "GbotAR0-STANDING-INSTRUCTION-ARCHIVE-2026-12-02.md",
+   "live Shell checks on 4 hosts"
+  ],
+  "privacy": "no secrets, tokens, keys or key paths; AGNG2 quarantine documented by counts only"
+ },
+ "standingRules": [
+  "Write-forward only; zero deletions without post-verification approval.",
+  "Newest dated instruction wins.",
+  "GbotAR0 and AGNG2 are separate repos; never merge histories (SOP-GitArchitecture).",
+  "Mac Mini 5 GB free-disk floor: no bulky files on the Mini.",
+  "Real concurrency cap 4-6 active workstreams; no fabricated agent counts.",
+  "Cosmos chain writes are proposal-gated: HOLD until Edgar approves.",
+  "70 GB Google Drive budget.",
+  "Chaucer-first 80/20 allocation until GAR-62 completes."
+ ],
+ "topology": {
+  "hosts": [
+   {
+    "name": "Mac Studio",
+    "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+    "hostname": "EdgarsMacStudio",
+    "chip": "Apple M5 Ultra",
+    "ramGiB": 96,
+    "freeDisk": "795 GiB",
+    "node": "v24.18.0",
+    "lan": "192.168.1.156",
+    "tailscale": "100.82.160.85",
+    "role": "CANONICAL + live backend hub (0.0.0.0:8790)",
+    "olympusPath": "~/Desktop/GbotAR0/00-Olympus",
+    "desktopEntry": "~/Desktop/Olympus -> GbotAR0/00-Olympus",
+    "ollamaModels": [
+     "qwen2.5:1.5b-instruct",
+     "qwen2.5:0.5b",
+     "gemma4:12b",
+     "mistral:latest",
+     "embeddinggemma:latest"
+    ]
+   },
+   {
+    "name": "Linux box",
+    "machineId": "box",
+    "hostname": "box",
+    "chip": "8 vCPU, no GPU",
+    "ramGiB": 15,
+    "freeDisk": "see SOP-Four-Host-Maximization",
+    "node": "v22.23.2",
+    "lan": null,
+    "tailscale": null,
+    "role": "CANONICAL + agent backend (127.0.0.1:8792; 8790/8791 held by other box services)",
+    "olympusPath": "/workspace/GbotAR0/00-Olympus",
+    "desktopEntry": "/workspace/Olympus -> GbotAR0/00-Olympus",
+    "ollamaModels": [
+     "qwen2.5:1.5b-instruct",
+     "qwen2.5:0.5b"
+    ]
+   },
+   {
+    "name": "MacBook Air",
+    "machineId": "9a4a92f7-c8b9-4095-aca1-cbaf0587a54d",
+    "hostname": "Edgars-MacBook-Air.local",
+    "chip": "Apple M1",
+    "ramGiB": 8,
+    "freeDisk": "16 GiB",
+    "node": "v26.14.0",
+    "lan": "192.168.1.104",
+    "tailscale": "100.85.12.105",
+    "role": "MIRROR (full text bundle)",
+    "olympusPath": "~/Desktop/GbotAR0/00-Olympus",
+    "desktopEntry": "~/Desktop/Olympus -> GbotAR0/00-Olympus",
+    "ollamaModels": [
+     "qwen2.5-coder:7b",
+     "gemma4:12b",
+     "qwen3.5:9b"
+    ]
+   },
+   {
+    "name": "Mac Mini",
+    "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+    "hostname": "Edgars-Mac-mini.local",
+    "chip": "Apple M4 Pro",
+    "ramGiB": 24,
+    "freeDisk": "~898 MiB (below 5 GB floor)",
+    "node": "v24.21.0",
+    "lan": null,
+    "tailscale": "100.127.206.115",
+    "role": "MIRROR (lightweight text only, <10 MB)",
+    "olympusPath": "~/Desktop/GbotAR0/00-Olympus",
+    "desktopEntry": "~/Desktop/Olympus -> GbotAR0/00-Olympus",
+    "ollamaModels": [
+     "qwen2.5:7b-instruct",
+     "embeddinggemma:latest"
+    ]
+   }
+  ],
+  "devices": [
+   {
+    "name": "iPhone 12 Pro (Max)",
+    "kind": "ios",
+    "access": "Safari -> http://192.168.1.156:8790/ (home Wi-Fi) or http://100.82.160.85:8790/ (Tailscale)",
+    "grokbotAppMachineIds": [
+     "7bd3858e-d112-4b38-88f9-4ee6841f9e67 (connected)",
+     "35864679-C1D4-4016-BAE1-1C2D8CDEBB56",
+     "75a6b38a-9a59-46ed-af0b-d1f0f34c2833"
+    ]
+   },
+   {
+    "name": "iPhone 16 Pro (Max)",
+    "kind": "ios",
+    "access": "Safari -> http://192.168.1.156:8790/ (home Wi-Fi) or http://100.82.160.85:8790/ (Tailscale)",
+    "grokbotAppMachineIds": [
+     "17A72EB0-0BD8-426B-89A9-76E94FF01164",
+     "4ff9c9a5-c380-4828-b0e1-618038f620e4",
+     "fb3ddb2b-c7ab-4e7a-abf5-413b269be405",
+     "13ad2981-b5c6-4228-8904-28f89990644b"
+    ]
+   },
+   {
+    "name": "Mac Studio",
+    "kind": "desktop",
+    "access": "~/Desktop/GbotAR0/00-Olympus"
+   },
+   {
+    "name": "Linux box",
+    "kind": "server",
+    "access": "/workspace/GbotAR0/00-Olympus"
+   },
+   {
+    "name": "MacBook Air",
+    "kind": "desktop",
+    "access": "~/Desktop/GbotAR0/00-Olympus"
+   },
+   {
+    "name": "Mac Mini",
+    "kind": "desktop",
+    "access": "~/Desktop/GbotAR0/00-Olympus"
+   }
+  ]
+ },
+ "apps": [
+  {
+   "slug": "agng2-maintainer",
+   "path": "apps/agng2-maintainer/",
+   "title": "AGNG2 Maintainer",
+   "agent": "AGNG2 Maintainer",
+   "registered": true,
+   "files": 2,
+   "bytes": 6952,
+   "role": "Maintains the AGNG2 repo for Edgar (canonical: Mac Studio). This sub-app is a GbotAR0-side pointer ONLY: no AGNG2 history, files, or secrets live here.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "fotos-fam",
+   "path": "apps/fotos-fam/",
+   "title": "Fotos - Fam",
+   "agent": "Fotos - Fam",
+   "registered": true,
+   "files": 3,
+   "bytes": 10304,
+   "role": "Family photo/art SOP app: Mom-SOP, Erick Paysages, Pap Lionel Chumbi. Images never repeated. Media stays OUT of git.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "four-host-ops",
+   "path": "apps/four-host-ops/",
+   "title": "four-host-ops",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 474,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "gbot-s1-status-monitor",
+   "path": "apps/gbot-s1-status-monitor/",
+   "title": "GbotS1 · Status Monitor",
+   "agent": "GbotS1",
+   "registered": true,
+   "files": 126,
+   "bytes": 1733629,
+   "role": "Strictly read-only observer; owns the Mac Mini & Studio Parallel Jobs and Agents & Backlog Library Pages.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "gbotq1-queue-manager",
+   "path": "apps/gbotq1-queue-manager/",
+   "title": "GbotQ1 · Queue Manager",
+   "agent": "GbotQ1",
+   "registered": true,
+   "files": 12,
+   "bytes": 156586,
+   "role": "Read-only planner and backed-up-tail manager; posts the Queue & Tail Board; logs work-steals.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "github-security-sync",
+   "path": "apps/github-security-sync/",
+   "title": "github-security-sync",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 532,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "latest-in-ai",
+   "path": "apps/latest-in-ai/",
+   "title": "Latest in AI (GbotL1)",
+   "agent": "GbotL1",
+   "registered": true,
+   "files": 3,
+   "bytes": 7979,
+   "role": "Primary-source tracker for OpenAI, Anthropic, xAI and frontier AI. Hunt is not an act. Upstream to GbotAR0.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "master-task-list",
+   "path": "apps/master-task-list/",
+   "title": "Master Task List (GAR-61)",
+   "agent": "GbotAR0",
+   "registered": true,
+   "files": 70,
+   "bytes": 323113,
+   "role": "Versioned Git-tree master task list for GbotAR0: one file per numbered task, JSON store, modus operandi, SOPs, reapportionment, isolated ai-activity/ and edgar-messages/ rooms, Cosmos double-ledger proposals (proposal-only).",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "memory-archive",
+   "path": "apps/memory-archive/",
+   "title": "memory-archive",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 361,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "podcast-weekly-ai",
+   "path": "apps/podcast-weekly-ai/",
+   "title": "podcast-weekly-ai",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 517,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "pornotheologist",
+   "path": "apps/pornotheologist/",
+   "title": "pornotheologist",
+   "agent": "pornotheologist",
+   "registered": true,
+   "files": 2,
+   "bytes": 6706,
+   "role": "Social media bot for Edgar's X account @pornotheologist: public reads, tracking, long-form drafts. Never publishes or replies without Edgar's explicit OK (hands him an intent link).",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "publishing-skeleton",
+   "path": "apps/publishing-skeleton/",
+   "title": "publishing-skeleton",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 547,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "regex",
+   "path": "apps/regex/",
+   "title": "REGEX (GbotR1)",
+   "agent": "GbotR1",
+   "registered": true,
+   "files": 2,
+   "bytes": 6243,
+   "role": "Grok Bot REGEX: custody of CERG-R(ASe)LDLOMLAN coordinated via GbotAR0; WRITE_FORWARD pen on Mini; summons GbotAR0 as lens before every external act.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "social-posting",
+   "path": "apps/social-posting/",
+   "title": "social-posting",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 334,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "status-and-queues",
+   "path": "apps/status-and-queues/",
+   "title": "status-and-queues",
+   "agent": null,
+   "registered": false,
+   "files": 1,
+   "bytes": 325,
+   "role": "",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  },
+  {
+   "slug": "voice-live-transcript",
+   "path": "apps/voice-live-transcript/",
+   "title": "Voice Live Transcript (GAR-58)",
+   "agent": "GbotAR0",
+   "registered": true,
+   "files": 7,
+   "bytes": 38949,
+   "role": "Live bidirectional text feed for voice calls (user + assistant streamed word-by-word over SSE, plus ingestion of saved voice-calls/*.json). Local-only, 127.0.0.1. Distinct from Grok Bot's native call screen.",
+   "linkType": "in-tree sub-app (referenced, not copied)"
+  }
+ ],
+ "consolidated": [
+  {
+   "name": "GbotAR0 sub-apps",
+   "count": 16,
+   "path": "apps/"
+  },
+  {
+   "name": "Chaucer",
+   "path": "Mac Studio ~/Desktop/Chaucer/ (read-only link)",
+   "task": "GAR-62"
+  },
+  {
+   "name": "Master Task List",
+   "path": "apps/master-task-list/ (read-only link)",
+   "task": "GAR-61"
+  },
+  {
+   "name": "Voice Live Transcript",
+   "path": "apps/voice-live-transcript/",
+   "task": "GAR-58",
+   "url": "Linux box http://127.0.0.1:8788/"
+  },
+  {
+   "name": "Cosmos double-ledger rules",
+   "path": "apps/master-task-list/cosmos-ledger-proposals/ (read-only link)",
+   "status": "PROPOSAL ONLY - HOLD; awaiting Edgar approval; NO write has been made to the live chain, the Mini Cosmos files or CERG-R"
+  }
+ ],
+ "sops": [
+  {
+   "name": "SOP-Four-Host-Maximization.md",
+   "path": "SOP-Four-Host-Maximization.md",
+   "sha256": "7acb2e9e6e8ea0394e2e92c69853a5bdfca940cc45df03ad42d659aca2a56178",
+   "lines": 95,
+   "title": "SOP-Four-Host-Maximization"
+  },
+  {
+   "name": "SOP-GitArchitecture.md",
+   "path": "SOP-GitArchitecture.md",
+   "sha256": "6372c5341414079216899eb2302f4f07683b3999aad90316dd5eb833cd3beb39",
+   "lines": 41,
+   "title": "SOP-GitArchitecture (Effective 2026-12-02)"
+  },
+  {
+   "name": "SOP-NativeMCP-BrowserFallback.md",
+   "path": "SOP-NativeMCP-BrowserFallback.md",
+   "sha256": "20fc928823381795e7788d35158aad2e7f70a0b9d2f830beb6b566fa2f65395e",
+   "lines": 24,
+   "title": "SOP-NativeMCP-BrowserFallback (Effective 2026-12-02)"
+  },
+  {
+   "name": "SOP-Parallelism.md",
+   "path": "SOP-Parallelism.md",
+   "sha256": "9a73b945638ae35c8850d47bc295aa0ba8dd363ffbf220d27e1617f37ad8aebb",
+   "lines": 270,
+   "title": "SOP-Parallelism"
+  },
+  {
+   "name": "SOP-Sequentialism.md",
+   "path": "SOP-Sequentialism.md",
+   "sha256": "426d8642138b14f16420f472d6aada9c633819c1221de6fcefd8c460941ae2bb",
+   "lines": 326,
+   "title": "SOP-Sequentialism"
+  },
+  {
+   "name": "SOP-WorkStealing.md",
+   "path": "SOP-WorkStealing.md",
+   "sha256": "f69c7fa14ad2e57a359347f4743a6d31db63507b442e3aecd02e6b1a4faa2ff7",
+   "lines": 44,
+   "title": "SOP-WorkStealing (Effective 2026-12-02)"
+  },
+  {
+   "name": "SOP-Olympus.md",
+   "path": "00-Olympus/sops/SOP-Olympus.md",
+   "sha256": "1d9856afbbde0da99e2b4b592ad1d3e7012ead70b04d1efccb0920e7185c9234",
+   "lines": 52,
+   "title": "SOP-Olympus (Effective 2026-12-02)"
+  }
+ ],
+ "masterTaskList": {
+  "source": "apps/master-task-list/master-task-list.json (read-only snapshot; GAR-61 is the writer)",
+  "updatedAt": "2026-12-02 7:30 PM ET",
+  "counts": {
+   "awaiting-approval": 2,
+   "blocked": 2,
+   "done": 8,
+   "for-review": 4,
+   "held": 1,
+   "in-progress": 8,
+   "queued": 27
+  },
+  "reapportionment": {
+   "activeCap": "4-6",
+   "activeCapMin": 4,
+   "activeCapMax": 6,
+   "aspirationalPool": 45,
+   "honesty": "45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.",
+   "tiers": [
+    {
+     "tier": "P0-a",
+     "label": "Top lane (a)"
+    },
+    {
+     "tier": "P0-b",
+     "label": "Top lane (b)"
+    },
+    {
+     "tier": "P0-c",
+     "label": "Top lane (c)"
+    },
+    {
+     "tier": "P0-d",
+     "label": "Top lane (d)"
+    },
+    {
+     "tier": "P0-e",
+     "label": "Top lane (e)"
+    },
+    {
+     "tier": "P0-f",
+     "label": "Top lane (f)"
+    },
+    {
+     "tier": "P1",
+     "label": "Active workstreams and items for review"
+    },
+    {
+     "tier": "P2",
+     "label": "Queued products, sites and social queues"
+    },
+    {
+     "tier": "P3",
+     "label": "Governance and this app"
+    }
+   ],
+   "lanes": [
+    {
+     "name": "(a) Chaucer CERG-R retrieval from Mini",
+     "priority": "P0",
+     "tasks": [
+      1,
+      2,
+      3
+     ],
+     "allocatedSlots": 1,
+     "gate": "Edgar approval before copy; Mini originals untouched"
+    },
+    {
+     "name": "(b) Cosmos blockchain wiring",
+     "priority": "P0",
+     "tasks": [
+      4
+     ],
+     "allocatedSlots": 1,
+     "gate": "Proposal-only; HOLD until Edgar approves any chain write"
+    },
+    {
+     "name": "(c) Muse access verification",
+     "priority": "P0",
+     "tasks": [
+      5
+     ],
+     "allocatedSlots": 0,
+     "gate": "Already done; closure recorded as proposal"
+    },
+    {
+     "name": "(d) Live transcript feed hardening",
+     "priority": "P0",
+     "tasks": [
+      6,
+      7
+     ],
+     "allocatedSlots": 1,
+     "gate": "none"
+    },
+    {
+     "name": "(e) Mini 5 GB disk cleanup for Ollama/Qwen",
+     "priority": "P0",
+     "tasks": [
+      8,
+      9
+     ],
+     "allocatedSlots": 1,
+     "gate": "No deletion without verified copy + Edgar approval"
+    },
+    {
+     "name": "(f) AGNG video pipelines",
+     "priority": "P0",
+     "tasks": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "allocatedSlots": 2,
+     "gate": "Pilot blocked on inputs; posting per SOP and approvals"
+    }
+   ]
+  },
+  "tasks": [
+   {
+    "id": 1,
+    "title": "Chaucer completeness audit (Mac Studio, read-only)",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P0-a",
+    "refs": [
+     "GAR-59"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Verdict FAIL. Combined 1.57 GB (1,572.8 MB) / ~0.9 GB unique vs 5+ GB expected. 67 of ~70 apps present in Chaucer/Apps (63 in Chaucer Studio, 60 in CONSOLIDATED-APPS). Blockchain (Cosmos) and REGEX are ledger/design docs only. The 2.25 GB CERG-R(ASe)LDLOMLAN SOURCE (9,307 entries) is missing from Studio and lives on the Mac Mini. Both gallery split zips lack the final gallery.zip segment; the 500,000,000-byte ~/Downloads/chaucer-complete-2026-12-01.zip is truncated (no central directory). Docume"
+   },
+   {
+    "id": 2,
+    "title": "Chaucer CERG-R(ASe)LDLOMLAN source retrieval from Mac Mini (2.25 GB)",
+    "status": "awaiting-approval",
+    "owner": "GbotAR0",
+    "lane": "P0-a",
+    "refs": [
+     "GAR-59"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Top priority lane (a). Source lives at ~/Desktop/openai-codex-execution-prompt-ag-ng-2/CERG-R(ASe)LDLOMLAN SOURCE on the Mini. Studio has ~800 GB free; the Mini has 911 MiB free, so copy is read-from-Mini, write-to-Studio only, Mini originals untouched. Needs Edgar approval before any copy (AGNG2 tree is separate and quarantined)."
+   },
+   {
+    "id": 3,
+    "title": "Chaucer audit under write-forward constraint",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P0-a",
+    "refs": [
+     "GAR-59"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Single read-only pass completed with FAIL verdict. Zero files modified, extracted or deleted. Write-forward locked in for follow-ups: agents may only read, analyze and report; any needed write is emitted as a proposal for Edgar approval."
+   },
+   {
+    "id": 4,
+    "title": "Cosmos blockchain double-ledger write (proposal-gated)",
+    "status": "awaiting-approval",
+    "owner": "GbotAR0",
+    "lane": "P0-b",
+    "refs": [
+     "GAR-61"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Priority lane (b). Proposal-only: cosmos-ledger-proposals/proposal-2026-12-02.json (+ .md, double-ledger-schema.json) holds two-fold action+documentation entries for the Master Task List snapshot and the Muse closure. NOTHING has been written to the live chain (Studio cosmos-ledger.jsonl tip seq 3990 at 7:10 PM ET). HOLD stays until Edgar approves. Chain appends stay with the deterministic append_attestation.py, never a model."
+   },
+   {
+    "id": 5,
+    "title": "Muse box access verification",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P0-c",
+    "refs": [
+     "GAR-61"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Priority lane (c). Marked done per Edgar live-call update at 7:22 PM ET (earlier in-progress). Closure is recorded as a proposal-only double-ledger entry. Muse staging files exist on the Mini under GbotAR0/muse/ (FROM_MUSE.txt, state/HOME.json, box-staging/); their SHA-256 digests are in the closure proposal. Login details were reported by the parent agent and were not re-tested by this build."
+   },
+   {
+    "id": 6,
+    "title": "Bidirectional live voice-transcript feed",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P0-d",
+    "refs": [
+     "GAR-58",
+     "e4dc38f"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "apps/voice-live-transcript/. Live on box port 8788 (SSE, POST /api/stream/delta), 38/38 smoke tests on box and Studio, synced to 4 hosts, pushed e4dc38f. Limit: Grok Bot native voice screen cannot be patched from here (product feedback only); live-call audio is not on disk until the call ends."
+   },
+   {
+    "id": 7,
+    "title": "Live transcript feed hardening",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P0-d",
+    "refs": [
+     "GAR-58"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Priority lane (d). Follow-ups: keep the 8788 service running across box restarts, auto-ingest saved voice-calls/*.json at call end, swear/recap hooks, authentication on non-loopback binds. Not started."
+   },
+   {
+    "id": 8,
+    "title": "Mac Mini disk cleanup to restore 5 GB free-disk floor",
+    "status": "blocked",
+    "owner": "GbotAR0",
+    "lane": "P0-e",
+    "refs": [
+     "GAR-38",
+     "GAR-49"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Priority lane (e). Mini had 911 MiB free of 460 GiB (95% used) at 7:21 PM ET; floor is 5 GB and git writes halt under 1 GiB. Unblocks qwen2.5-coder:7b (4.7 GB) + qwen CLI + Mini git writes. Candidates: .agng/aen-production-unpark 4.2 GB after zip verification; tmp_pack_* 6.71 GB after approval. Zero deletions until verified copy and Edgar approval."
+   },
+   {
+    "id": 9,
+    "title": "Ollama / Qwen Code CLI setup across all four hosts",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P0-e",
+    "refs": [
+     "GAR-57",
+     "1d40a29"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Partial. ~/.qwen/settings.json synced to 4 hosts. qwen2.5-coder:7b ready on Air (4.7 GB; also gemma4:12b, qwen3.5:9b). Studio: qwen2.5-coder:7b downloading (27%, ~44 min at last check) alongside qwen3-coder:30b (10%, ~3.5 h). Mini: skipped, 921 MiB free (download would fail and break the 5 GB floor). Box: blocked by network egress to Ollama storage. GbotS1 pushed its own Qwen client 7:22 PM ET (e0283c0, 1d40a29); GAR-57 stood down at GbotS1 request."
+   },
+   {
+    "id": 10,
+    "title": "AGNG collage video batch (1,001 videos)",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P0-f",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Priority lane (f). 1,001 videos, no daily caps, 6:10 AM-midnight ET, 10-minute cadence, postmodern Basquiat/Bacon/Warhol feel without any copyrighted work. No execution evidence found in the gleaned window; not started per available records."
+   },
+   {
+    "id": 11,
+    "title": "AGNG pilot test video",
+    "status": "blocked",
+    "owner": "GbotAR0",
+    "lane": "P0-f",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Priority lane (f). Blocked pending specific pilot inputs and permissions from Edgar."
+   },
+   {
+    "id": 12,
+    "title": "Spark capsule videos (Daniel voice, paced rate)",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P0-f",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Daniel voice at a paced rate. Queued; no execution evidence in the gleaned window."
+   },
+   {
+    "id": 13,
+    "title": "AGNG engagement posts",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P0-f",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "No-review posts to X, Facebook and Instagram via Codex CLI on the Mac Mini. Mini disk floor (task mini_disk) affects Mini-side work. AGNG posts publish only as videos per social-posting app."
+   },
+   {
+    "id": 14,
+    "title": "La Femme Française Episode 1 publishing",
+    "status": "for-review",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "YouTube live and liked. Spotify waiting on an 8-digit email code sent to edgar.delacruz9@icloud.com. Apple Podcasts skipped per skip-2FA rule."
+   },
+   {
+    "id": 15,
+    "title": "Chaucer Ollama/Qwen sync and local MCP bridge",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "chaucer/mcp-bridge"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "9/9 files with matching SHA-256 on all four hosts; MCP stdio + HTTP (127.0.0.1) + manifest smoke tests passed. Five tools: chaucer_list_hosts, chaucer_status, chaucer_ollama_chat, chaucer_qwen_generate, chaucer_sync_manifest. End-to-end chat waits on Qwen downloads."
+   },
+   {
+    "id": 16,
+    "title": "Weekly AI Updates podcast verification",
+    "status": "for-review",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-45"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Apple 6841965866, Spotify 2WcO2iGvIJS27vUGMrDZpq, YouTube Ep 1. Awaiting Edgar review of per-platform receipts."
+   },
+   {
+    "id": 17,
+    "title": "GbotAR0-only GitHub PATs and Studio git sync",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-48"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Minimum-scope PATs for GbotAR0 only (Contents read/write, Metadata read), stored git-ignored mode 600, never in tracked paths. Studio has an unreviewed local commit that must not be pushed accidentally; pushes use the GitHub connector with explicit paths. AGNG2 tokens/keys (32/62, counts only) stay quarantined in AGNG2."
+   },
+   {
+    "id": 18,
+    "title": "Mini offload: 07 Gallery (44 GB aphorisms real extras) to Google Drive",
+    "status": "for-review",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-37"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Edgar review, then Mini deletion approval only after Drive verification. Counts inside the 70 GB Drive budget (44 GB + 26 GB headroom)."
+   },
+   {
+    "id": 19,
+    "title": "Mini offload: 04 Workbench (36.17 GiB) to Studio archive",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-38"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Stream Mini to Studio with gzip -t / tar -tzf integrity check, then Mini cleanup approval."
+   },
+   {
+    "id": 20,
+    "title": "Mini offload: stale ag-ng-2 folder quarantine with audit log",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-39"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "AGNG2 quarantine of stale ag-ng-2 folders with full audit log; active .git and SOURCE untouched."
+   },
+   {
+    "id": 21,
+    "title": "Mini offload: .agng/aen-production-unpark 4.2 GB",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-49"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Zip to Studio then Drive, zero delete; Drive upload verification before any cleanup gate."
+   },
+   {
+    "id": 22,
+    "title": "70 GB Google Drive offload budget and Fotos - Fam media audit",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "apps/fotos-fam"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Every landing must fit the 70 GB budget; confirm headroom after each large upload. Fotos - Fam read-only media audit: 0.835 GiB (apps/fotos-fam/MEDIA-AUDIT-2026-12-02.md)."
+   },
+   {
+    "id": 23,
+    "title": "GbotAR0 four-host modular sub-apps and GbotS1/GbotQ1 sync",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-47",
+     "GAR-51",
+     "GAR-53"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "apps/registry.json lists 8 apps (now 9 with master-task-list). SOP-GitArchitecture and 5-SOP byte-identical sync done; GbotS1 and GbotQ1 sub-apps hold transcripts and queue state."
+   },
+   {
+    "id": 24,
+    "title": "ag-ng-2 upgrade / mirror",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Kept strictly separate from GbotAR0 (rhizomic manifest link only, no shared history). Upgrade/mirror work needs its own approval."
+   },
+   {
+    "id": 25,
+    "title": "Four-host cleanup sweep (Lane D) execution",
+    "status": "held",
+    "owner": "GbotAR0",
+    "lane": "P1",
+    "refs": [
+     "GAR-44"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Audit done. Keep skeleton only; media/caches/backups to Drive within 70 GB; no deletions until verified."
+   },
+   {
+    "id": 26,
+    "title": "Art shop crypto payments alongside card checkout",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Add crypto payment option next to card checkout. Payment/purchase setup needs Edgar approval."
+   },
+   {
+    "id": 27,
+    "title": "Shopify art shop on edgardelacruz.com",
+    "status": "for-review",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [
+     "GAR-50"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Original pastels at $50 plus optional giclee prints; clean apple.com / yeezy.com style. Page updates awaiting Edgar review."
+   },
+   {
+    "id": 28,
+    "title": "Personal website and Seth Godin-style blog on edgar.cruz.com",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Public professional info plus AGNG Civilization OS posts drawn from the iCloud Canon."
+   },
+   {
+    "id": 29,
+    "title": "Open-source application on GitHub for peer review and feedback",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Publish an open-source app for peer review. Creating a separate public repo needs Edgar approval; no secrets, AGNG2 stays out."
+   },
+   {
+    "id": 30,
+    "title": "Bluesky: 2,000 posts + mutuals rebuild",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued crossposting target. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 31,
+    "title": "Threads: 1,000 posts",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued crossposting target. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 32,
+    "title": "Truth Social: 5,000 posts + 500 follows",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued crossposting target. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 33,
+    "title": "Instagram-to-YouTube: 50 reels",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued crossposting batch. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 34,
+    "title": "Poetic voice memos queue",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued; voice-memo pipeline under social-posting app. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 35,
+    "title": "Michigan marijuana video",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 36,
+    "title": "Silence Is My Purity",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 37,
+    "title": "Joyful Latin dance video",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 38,
+    "title": "Never-arrive spy film",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 39,
+    "title": "The Last Second",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 40,
+    "title": "Russian apology video",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 41,
+    "title": "AI rap video",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 42,
+    "title": "Pornotheology-is-dead",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued content item; pornotheologist sub-app exists. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 43,
+    "title": "AGNG-Rhizome 100 videos",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued batch of 100 videos. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 44,
+    "title": "Per-platform post lists to iCloud",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued; one list per platform saved to iCloud. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 45,
+    "title": "AGNG Posting app",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued; 8-platform sequential posting and rundown SOP applies. No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 46,
+    "title": "GbotL1 APPLY CLI updates",
+    "status": "queued",
+    "owner": "GbotL1",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Owner GbotL1 (latest-in-ai). No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 47,
+    "title": "MacBook Air catch-up",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Queued; Air is a light mirror (8 GB RAM). No execution evidence in the gleaned window; status not independently verified."
+   },
+   {
+    "id": 48,
+    "title": "Open-source readiness checklist (license, secret scan, AGNG2 separation)",
+    "status": "queued",
+    "owner": "GbotAR0",
+    "lane": "P2",
+    "refs": [],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Pre-flight for task \"Open-source application\": secret-pattern scan clean, no AGNG2 files, license choice by Edgar."
+   },
+   {
+    "id": 49,
+    "title": "Create master-task-list app (GAR-61)",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P3",
+    "refs": [
+     "GAR-61"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Built Dec 2 7:30 PM ET: per-task versioned files, JSON store, append-task.js, MO, SOPs, reapportionment, ai-activity/, edgar-messages/ with swear-word counter, Cosmos double-ledger proposals."
+   },
+   {
+    "id": 50,
+    "title": "Link master task list as Git tree under GbotAR0 repo",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P3",
+    "refs": [
+     "GAR-61"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "apps/master-task-list/ is a path-scoped tree in de0la0cruz/GbotAR0 main, registered in apps/registry.json. Marked done in the same commit that pushes it; the hub commit SHA is in the GAR-61 report."
+   },
+   {
+    "id": 51,
+    "title": "Isolated rooms: ai-activity/ and edgar-messages/ + swear-word counter",
+    "status": "done",
+    "owner": "GbotAR0",
+    "lane": "P3",
+    "refs": [
+     "GAR-61"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Gleaning bound winner: last 1,000 combined messages (box store, 2026-09-12 7:10 PM ET to 2026-09-14 7:50 PM ET). Headline swear tally: 0 hits across 175 Edgar messages scanned (extended: 1 hit, word 'shit', in 2,192 snapshot messages)."
+   },
+   {
+    "id": 52,
+    "title": "Per-prompt governance: update git tree, master task list, SOPs and MO on every prompt",
+    "status": "in-progress",
+    "owner": "GbotAR0",
+    "lane": "P3",
+    "refs": [
+     "GAR-46"
+    ],
+    "last_updated": "2026-12-02 7:30 PM ET",
+    "notes": "Ongoing. Every prompt or significant action updates the git tree, this list, SOPs and MO; commit by explicit path with a summary; push without force after verification. Use append-task.js --add/--update --commit."
+   }
+  ]
+ },
+ "chaucer": {
+  "task": "GAR-62 (write-forward completion, in flight) / GAR-59 (audit, done)",
+  "host": "Mac Studio",
+  "path": "~/Desktop/Chaucer/",
+  "readOnlyFromOlympus": true,
+  "snapshotAtET": "2026-12-02 ~7:33 PM ET",
+  "sizeKiB": 1299232,
+  "appsDirEntries": 101,
+  "topLevel": [
+   "Apps",
+   "BACKEND-CONNECTION.json",
+   "CONSOLIDATED-APPS",
+   "CONSOLIDATED-APPS.zip",
+   "CONTEXT.txt",
+   "Cosmos Organism",
+   "GIT-TREE.md",
+   "Gallery",
+   "Hourly Updates",
+   "INSTRUCTIONS.md",
+   "REGEX-REGISTRY.md",
+   "REGEX-runtime",
+   "SOP-CONSOLIDATED.md",
+   "TOTAL-ARCHIVE-INDEX.md",
+   "WRITE-FORWARD-PROPOSALS.md",
+   "documents",
+   "graph",
+   "mcp-bridge",
+   "ollama-qwen-sync",
+   "total-archive",
+   "the-replica.html",
+   "conversation-archive.html",
+   "transcript.txt"
+  ],
+  "auditVerdict": "Verdict FAIL. Combined 1.57 GB (1,572.8 MB) / ~0.9 GB unique vs 5+ GB expected. 67 of ~70 apps present in Chaucer/Apps (63 in Chaucer Studio, 60 in CONSOLIDATED-APPS). Blockchain (Cosmos) and REGEX are ledger/design docs only. The 2.25 GB CERG-R(ASe)LDLOMLAN SOURCE (9,307 entries) is missing from Studio and lives on the Mac Mini. Both gallery split zips lack the final gallery.zip segment; the 500,000,000-byte ~/Downloads/chaucer-complete-2026-12-01.zip is truncated (no central directory). Docume"
+ },
+ "cosmosDoubleLedger": {
+  "proposal": {
+   "schema": "gbotar0.cosmos-proposal/v2-double-ledger",
+   "proposalId": "proposal-2026-12-02",
+   "generatedAt": "2026-12-02 7:35 PM ET",
+   "status": "PROPOSAL ONLY - HOLD; awaiting Edgar approval; NO write has been made to the live chain, the Mini Cosmos files or CERG-R",
+   "holdNote": "Edgar's 7:22 PM live-call instruction makes every chain write proposal-gated. No separate HOLD marker was found in the last 400 ledger entries.",
+   "ledgerInspectedReadOnly": {
+    "host": "Mac Studio",
+    "path": "/Users/edgardelacruz/Desktop/Chaucer/Cosmos Organism/ledger/cosmos-ledger.jsonl",
+    "entries": 3990,
+    "fileSha256AtInspection": "a14bb3a6a77a11845b4983be7c4e90604bb684a266c9b2419d30987bfa01f309",
+    "tip": {
+     "seq": 3990,
+     "hash": "939000735ad044714ae92a40da9a39af732f5614f080818b31e9e7bfa7eaec5d",
+     "ts": "2026-12-02 19:10 ET"
+    },
+    "last3Seq": [
+     3988,
+     3989,
+     3990
+    ],
+    "schemaObserved": [
+     "seq",
+     "ts",
+     "date",
+     "parties",
+     "action",
+     "prev_hash",
+     "hash"
+    ]
+   },
+   "tipDriftRule": "If the ledger tip has advanced by approval time, recompute prev_hash/seq/hash for every entry below with sha256(prev_hash+ts+parties+action) before appending; do not append stale entries.",
+   "schemaFile": "double-ledger-schema.json",
+   "actions": [
+    {
+     "actionId": "GAR61-MTL-20261202-1930",
+     "title": "Master Task List snapshot"
+    },
+    {
+     "actionId": "GAR61-MUSE-20261202-1931",
+     "title": "Muse box reachability closure"
+    }
+   ],
+   "chainVerified": "entries recomputed locally: each prev_hash links and each hash equals sha256(prev_hash+ts+parties+action)",
+   "entries": [
+    {
+     "seq": 3991,
+     "ts": "2026-12-02 19:30 ET",
+     "date": "2026-12-02",
+     "parties": "Chaucer, GbotAR0, Master Task List",
+     "action": "ACTION GAR61-MTL-20261202-1930: GbotAR0 master task list snapshot of 52 tasks in apps/master-task-list of de0la0cruz/GbotAR0 main with master-task-list.json sha256 13d175d3811378c73303b23349195555447864669cf470de215979a486d59347, ai-activity digest 9c012714915456292b8e489325beaf7657a219f3a2f7f39e4152e1c53028b8c2, and swear-word-counter.json sha256 d12aafcd103c3f49ee1bed84d97272ba4bcd560dc13d5168437525dfc0967a93.",
+     "prev_hash": "939000735ad044714ae92a40da9a39af732f5614f080818b31e9e7bfa7eaec5d",
+     "hash": "c5833e03b42744374d5b1c31dca187edfb90b63d9e0d88439fcc91694a72687a",
+     "entryType": "action",
+     "actionId": "GAR61-MTL-20261202-1930",
+     "reference": {
+      "kind": "git-tree+digests",
+      "repo": "de0la0cruz/GbotAR0",
+      "branch": "main",
+      "path": "apps/master-task-list/",
+      "commit": "recorded at approval time (see GAR-61 report)",
+      "command": "node apps/master-task-list/append-task.js --check",
+      "digests": {
+       "master-task-list.json": "13d175d3811378c73303b23349195555447864669cf470de215979a486d59347",
+       "MASTER-TASK-LIST.md": "b892efec66c8edaa1dee3278144827b316b792b9a25eac01ba7267a40d42b014",
+       "tasks/ (digest of sorted \"path sha\" lines, 52 files)": "89e08622b8722c390d1036887fecae77efe509fe2da15669863b5063637e8d8e",
+       "ai-activity/ (2 files)": "9c012714915456292b8e489325beaf7657a219f3a2f7f39e4152e1c53028b8c2",
+       "edgar-messages/swear-word-counter.json": "d12aafcd103c3f49ee1bed84d97272ba4bcd560dc13d5168437525dfc0967a93"
+      }
+     }
+    },
+    {
+     "seq": 3992,
+     "ts": "2026-12-02 19:30 ET",
+     "date": "2026-12-02",
+     "parties": "Chaucer, GbotAR0, Master Task List",
+     "action": "DOCUMENTATION GAR61-MTL-20261202-1930: Plain-language record that GbotAR0 created the versioned master task list with 52 numbered tasks, a modus operandi, ten SOPs, a reapportionment capped at 4 to 6 active workstreams, an isolated ai-activity room and an isolated edgar-messages room whose swear-word tally is 0 hits, all write-forward and awaiting Edgar's approval before this chain write.",
+     "prev_hash": "c5833e03b42744374d5b1c31dca187edfb90b63d9e0d88439fcc91694a72687a",
+     "hash": "5e51646643756ca4a812dd91ec3306c3c011efec4eac53e97983df7c425e72e4",
+     "entryType": "documentation",
+     "actionId": "GAR61-MTL-20261202-1930",
+     "documents": {
+      "actionEntrySeq": 3991,
+      "actionEntryHash": "c5833e03b42744374d5b1c31dca187edfb90b63d9e0d88439fcc91694a72687a"
+     },
+     "documentation": {
+      "summary": "Creation of the Master Task List application and its isolated rooms.",
+      "who": "GbotAR0 (owner Edgar de la Cruz)",
+      "when": "2026-12-02 7:30 PM ET",
+      "why": "Edgar asked on the live call for a numbered master task list with MO and SOPs kept in the cloud, updated on every prompt.",
+      "verification": "append-task.js --check passed; SHA-256 parity across Linux box, Mac Studio, MacBook Air and Mac Mini.",
+      "taskCount": 52,
+      "parallelTaskCount": 45,
+      "outcome": "proposal only; no chain write until Edgar approves"
+     }
+    },
+    {
+     "seq": 3993,
+     "ts": "2026-12-02 19:31 ET",
+     "date": "2026-12-02",
+     "parties": "Chaucer, GbotAR0, Muse",
+     "action": "ACTION GAR61-MUSE-20261202-1931: Muse box access verification closed as task 5 done in master-task-list.json sha256 13d175d3811378c73303b23349195555447864669cf470de215979a486d59347 per Edgar's 7:22 PM ET live-call update, with Muse staging file digests FROM_MUSE.txt 97bf9ede58a5 and HOME.json 3632a60ae64e on the Mac Mini.",
+     "prev_hash": "5e51646643756ca4a812dd91ec3306c3c011efec4eac53e97983df7c425e72e4",
+     "hash": "bfbeab943a9cd6cb20fb28f2f372a198876aac124075de376be1ccb65ddd31da",
+     "entryType": "action",
+     "actionId": "GAR61-MUSE-20261202-1931",
+     "reference": {
+      "kind": "task-status-change+file-digests",
+      "file": "apps/master-task-list/tasks/005-muse-box-access-verification.md",
+      "taskId": 5,
+      "from": "in-progress",
+      "to": "done",
+      "digests": {
+       "master-task-list.json": "13d175d3811378c73303b23349195555447864669cf470de215979a486d59347",
+       "Mac Mini ~/Desktop/GbotAR0/muse/FROM_MUSE.txt (42,992 bytes, 2026-12-02 6:29 PM ET)": "97bf9ede58a562a1396a4a45a782471053dc8c808d01d367e908d352f43db0ee",
+       "Mac Mini ~/Desktop/GbotAR0/muse/state/HOME.json (510 bytes, 2026-12-02 6:29 PM ET)": "3632a60ae64e3cd5f6bffb464ca6ec1b6d6110b7feeed8a9d46e211bc8c78e63"
+      }
+     }
+    },
+    {
+     "seq": 3994,
+     "ts": "2026-12-02 19:31 ET",
+     "date": "2026-12-02",
+     "parties": "Chaucer, GbotAR0, Muse",
+     "action": "DOCUMENTATION GAR61-MUSE-20261202-1931: Plain-language record that Muse box reachability work moved from in-progress to done on Edgar's word at 7:22 PM ET, that this build only hashed the Muse staging files on the Mini and did not itself log in to Muse, and that the chain entry waits for Edgar's approval.",
+     "prev_hash": "bfbeab943a9cd6cb20fb28f2f372a198876aac124075de376be1ccb65ddd31da",
+     "hash": "174c67a42c27c1c40cf1f6f1ab354795a65f107ff4aea66349446f7b865bd81c",
+     "entryType": "documentation",
+     "actionId": "GAR61-MUSE-20261202-1931",
+     "documents": {
+      "actionEntrySeq": 3993,
+      "actionEntryHash": "bfbeab943a9cd6cb20fb28f2f372a198876aac124075de376be1ccb65ddd31da"
+     },
+     "documentation": {
+      "summary": "Closure of Muse box reachability verification.",
+      "who": "GbotAR0 on Edgar instruction",
+      "when": "2026-12-02 7:31 PM ET",
+      "why": "Edgar reported it already done during the live call; the list and the chain should agree.",
+      "verification": "Parent agent reported the Muse result; this build did not re-test the login (see task note).",
+      "outcome": "proposal only; no chain write until Edgar approves"
+     }
+    }
+   ]
+  },
+  "schema": {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "title": "Cosmos double-ledger entry",
+   "schemaVersion": "double-ledger/v1",
+   "effective": "2026-12-02 7:26 PM ET (Edgar, live call)",
+   "status": "PROPOSED - not adopted by the live chain until Edgar approves",
+   "rule": "Every action in and out is recorded as TWO linked entries sharing one actionId: (1) entryType 'action' with the exact reference (command, file path, commit or SHA-256 digest, API call, or deployment); (2) entryType 'documentation', a separate human-readable entry for the same action. The documentation entry's prev_hash is the action entry's hash and it repeats the actionId.",
+   "compatibility": {
+    "baseFields": [
+     "seq",
+     "ts",
+     "date",
+     "parties",
+     "action",
+     "prev_hash",
+     "hash"
+    ],
+    "hashFormula": "sha256(prev_hash + ts + parties + action) as lowercase hex over the UTF-8 concatenation, no separators (verified against ledger seq 3990 on 2026-12-02)",
+    "note": "entryType, actionId, reference, documents and documentation are metadata outside the legacy hash input, so the action and documentation sentences must embed the actionId and key digests (they are hash-covered). The existing deterministic append_attestation.py stays the only writer; no model seals or edits the chain."
+   },
+   "type": "object",
+   "oneOf": [
+    {
+     "title": "action entry",
+     "required": [
+      "seq",
+      "ts",
+      "date",
+      "parties",
+      "action",
+      "prev_hash",
+      "hash",
+      "entryType",
+      "actionId",
+      "reference"
+     ],
+     "properties": {
+      "entryType": {
+       "const": "action"
+      },
+      "actionId": {
+       "type": "string",
+       "pattern": "^[A-Z0-9]+-[A-Z0-9]+-[0-9]{8}-[0-9]{4}$"
+      },
+      "seq": {
+       "type": "integer"
+      },
+      "ts": {
+       "type": "string",
+       "description": "YYYY-MM-DD HH:MM ET"
+      },
+      "date": {
+       "type": "string"
+      },
+      "parties": {
+       "type": "string"
+      },
+      "action": {
+       "type": "string",
+       "description": "One sentence starting 'ACTION <actionId>:'"
+      },
+      "prev_hash": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "hash": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "reference": {
+       "type": "object",
+       "required": [
+        "kind"
+       ],
+       "properties": {
+        "kind": {
+         "enum": [
+          "command",
+          "file",
+          "commit",
+          "sha256",
+          "api-call",
+          "deployment",
+          "git-tree+digests",
+          "task-status-change+file-digests"
+         ]
+        },
+        "command": {
+         "type": "string"
+        },
+        "file": {
+         "type": "string"
+        },
+        "commit": {
+         "type": "string"
+        },
+        "digests": {
+         "type": "object"
+        },
+        "apiCall": {
+         "type": "string"
+        },
+        "deployment": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    {
+     "title": "documentation entry",
+     "required": [
+      "seq",
+      "ts",
+      "date",
+      "parties",
+      "action",
+      "prev_hash",
+      "hash",
+      "entryType",
+      "actionId",
+      "documents",
+      "documentation"
+     ],
+     "properties": {
+      "entryType": {
+       "const": "documentation"
+      },
+      "actionId": {
+       "type": "string"
+      },
+      "seq": {
+       "type": "integer"
+      },
+      "action": {
+       "type": "string",
+       "description": "One sentence starting 'DOCUMENTATION <actionId>:'"
+      },
+      "prev_hash": {
+       "type": "string",
+       "description": "hash of the action entry with the same actionId"
+      },
+      "hash": {
+       "type": "string"
+      },
+      "documents": {
+       "type": "object",
+       "required": [
+        "actionEntrySeq",
+        "actionEntryHash"
+       ]
+      },
+      "documentation": {
+       "type": "object",
+       "required": [
+        "summary",
+        "who",
+        "when",
+        "why",
+        "verification",
+        "outcome"
+       ]
+      }
+     }
+    }
+   ],
+   "approvalGate": "Entries are appended only after Edgar's explicit approval. Until then they live only as proposals in this folder."
+  }
+ },
+ "allocation": {
+  "schema": "olympus.agent-allocation/v1",
+  "generatedAtET": "2026-12-02 7:40 PM ET",
+  "mode": "CHAUCER-FIRST 80/20 (active until GAR-62 reaches 100% or is closed)",
+  "rule": "80% of scheduling weight (host slots, orchestration attention, retry priority) goes to Chaucer GAR-62; 20% is shared across the remaining active/pending master task list items.",
+  "honesty": "These are the real worker lanes that exist right now: 4 background executor/routine lanes plus non-agent background processes. Shares are scheduling weights, not measured CPU. No hundreds of agents exist or are claimed; the real cap is 4-6 active workstreams (SOP-Parallelism / master task list reapportionment).",
+  "lanes": [
+   {
+    "lane": "Chaucer write-forward completion executor",
+    "task": "GAR-62",
+    "target": "Mac Studio ~/Desktop/Chaucer/ (CERG-R Mini retrieval, total-archive unpack, Gallery zip rebuild, Cosmos + REGEX runtimes, 67-app verification)",
+    "kind": "background executor subagent",
+    "host": "Mac Studio",
+    "sharePct": 80,
+    "status": "in-progress (~35% at 7:27 PM ET)"
+   },
+   {
+    "lane": "Master Task List Git-tree build executor",
+    "task": "GAR-61",
+    "target": "GbotAR0/apps/master-task-list/ + Cosmos double-ledger Muse closure proposal",
+    "kind": "background executor subagent",
+    "host": "Linux box -> GitHub API",
+    "sharePct": 8,
+    "status": "in-progress (~85% at 7:27 PM ET)"
+   },
+   {
+    "lane": "00-Olympus Pantheon Annex executor",
+    "task": "GAR-63",
+    "target": "GbotAR0/00-Olympus/ + docs/ (GitHub Pages) + backends",
+    "kind": "background executor subagent",
+    "host": "Linux box + Mac Studio",
+    "sharePct": 8,
+    "status": "in-progress"
+   },
+   {
+    "lane": "In-flight jobs 5-minute progress card routine",
+    "task": "routine",
+    "target": "GbotAR0 chat progress cards; auto-retry after 2 stalled cycles",
+    "kind": "scheduled routine",
+    "host": "cloud",
+    "sharePct": 4,
+    "status": "running every 5 min"
+   }
+  ],
+  "pendingNotStaffed": [
+   {
+    "task": "GAR-55",
+    "note": "Named by Edgar's 80/20 instruction; no matching ref in apps/master-task-list/master-task-list.json as of 7:30 PM ET. No worker assigned. Gets a slot from the 20% pool when it is defined."
+   },
+   {
+    "task": "GAR-54",
+    "note": "Same as GAR-55: no matching ref found in the master task list; no worker assigned."
+   },
+   {
+    "task": "GAR-57 (Ollama/Qwen four-host setup)",
+    "note": "Model pulls on Studio run as plain background processes, not agents; shares the routine's 4%."
+   },
+   {
+    "task": "Master task list items queued/for-review/blocked (P0-P3)",
+    "note": "Wait in the 20% pool; picked up in priority order as GAR-61/GAR-63 finish."
+   }
+  ],
+  "nonAgentBackgroundProcesses": [
+   "Voice Live Transcript server (Linux box 127.0.0.1:8788, GAR-58)",
+   "00-Olympus backends (Mac Studio 0.0.0.0, Linux box 127.0.0.1)",
+   "Ollama model pulls on Mac Studio (GAR-57)"
+  ],
+  "transitionRule": {
+   "trigger": "GAR-62 reports 100% or is closed by Edgar",
+   "then": "Switch to priority-based allocation across open master-task-list items: P0 50%, P1 30%, P2 15%, P3 5%, split evenly inside a tier among items that have a live worker; never more than 4-6 active workstreams; blocked/held/awaiting-approval items get 0% until unblocked.",
+   "recordAs": "write-forward append to 00-Olympus/state/events.ndjson (type=allocation-transition) plus a new dated allocation file; this file is never overwritten in place"
+  }
+ },
+ "backend": {
+  "server": "backend/server.js",
+  "dashboard": "backend/dashboard.html",
+  "studio": {
+   "bind": "0.0.0.0",
+   "port": 8790,
+   "lanUrl": "http://192.168.1.156:8790/",
+   "tailscaleUrl": "http://100.82.160.85:8790/"
+  },
+  "box": {
+   "bind": "127.0.0.1",
+   "port": "8790 or next free (8790/8791 already held by other box services)"
+  },
+  "endpoints": [
+   "GET /",
+   "GET /api/state",
+   "GET /api/events (SSE)",
+   "POST /api/event",
+   "GET /api/context-dump",
+   "GET /api/memory-dump",
+   "GET /api/sop",
+   "GET /api/graph",
+   "GET /api/analysis",
+   "GET /api/allocation",
+   "GET /healthz"
+  ],
+  "eventsLog": "state/events.ndjson (append-only, per host, not committed)",
+  "pagesUrl": "https://de0la0cruz.github.io/GbotAR0/"
+ },
+ "analysisSummary": {
+  "filesRead": 135002,
+  "bytesRead": 1329038511,
+  "mbRead": 1329,
+  "skippedLargeFiles": 36,
+  "tranches": 34,
+  "seconds": 102.9,
+  "externalEffects": 149773,
+  "escalations": 81328,
+  "nodes": 92,
+  "edges": 1838,
+  "filesWithSecretPatterns": 6
+ },
+ "voiceLiveTranscript": {
+  "path": "apps/voice-live-transcript/",
+  "url": "http://127.0.0.1:8788/ (Linux box)",
+  "task": "GAR-58"
+ }
+}

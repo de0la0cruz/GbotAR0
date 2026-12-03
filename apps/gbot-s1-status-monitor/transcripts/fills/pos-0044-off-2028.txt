@@ -1,0 +1,129 @@
+
+    target: "Studio Desktop, Air Desktop, Linux Box /workspace",
+    scope: "Check/create GbotAR0 on each host & copy SOP-Parallelism, SOP-Sequentialism, and recency-weighted chat archive .md",
+    constraints: "Mini originals untouched; runs immediately after Priority 1 & Priority 2 verify",
+  },
+  {
+    id: "2",
+    name: "Lane A · Gallery Extras → Studio → Google Drive",
+    bucket: "running",
+    statusLabel: "Running (SSH gate for stream)",
+    tone: "accent",
+    target: "Mac Studio → Google Drive / 07 Gallery",
+    scope: "44 GB aphorisms real extras (130 MB publishing untouched); Studio Chrome quota check + upload within 70 GB Drive budget",
+    constraints: "Zero Mini deletions until verified | Tail: Drive upload verification, re-point Desktop symlinks (Aphorism Reel & grokbot_publish_20261109)",
+  },
+  {
+    id: "3",
+    name: "Lane B · Workbench Zip on Mac Studio",
+    bucket: "holding",
+    statusLabel: "Blocked · Needs SSH key OK",
+    tone: "warning",
+    target: "Mac Studio / Mini-Offload-Archives",
+    scope: "04 Workbench (36.17 GiB, 175,796 files untouched on Mini)",
+    constraints: "Awaiting Mini→Studio SSH key approval | Tail: Studio archive verification, Mini cleanup approval",
+  },
+  {
+    id: "4",
+    name: "Lane C · AGNG2 Quarantine + Audit Log",
+    bucket: "running",
+    statusLabel: "Running (SSH gate for stream)",
+    tone: "accent",
+    target: "Mac Studio / Mini-Offload-Archives + chat log",
+    scope: "Verified stale ag-ng-2 folders (~25 to 30+ GB) + full audit log; active .git & SOURCE untouched",
+    constraints: "Zero Mini deletions | Tail: full audit log review in chat, aen-production-unpark (4.2 GiB) confirmation",
+  },
+  {
+    id: "d",
+    name: "Lane D · 4-Host Cleanup Sweep (Mini, Studio, Air, Box)",
+    bucket: "running",
+    statusLabel: "Auditing (writes held on SSH)",
+    tone: "accent",
+    target: "Mac Mini, Mac Studio, MacBook Air, Linux Box → Drive",
+    scope: "Check every Desktop for GbotAR0 & Aphorism Reel/Publishing; skeleton-only kept; media/caches/backups to Drive within 70 GB budget (26 GB headroom after Lane A)",
+    constraints: "Read-only disk-space audit running; cleanup writes held behind Mini→Studio SSH key approval | Tail: per-host cleanup approvals",
+  },
+  {
+    id: "5",
+    name: "Observers · GbotS1 Status Monitor, GbotQ1 Queue Manager & Page",
+    bucket: "running",
+    statusLabel: "Active (read-only)",
+    tone: "success",
+    target: "GbotS1, GbotQ1, Grok Bot Library Page",
+    scope: "Live status board, backed-up task tails (cap 4–6 active; 45 aspirational), and this Page updated in place",
+    constraints: "Never modifies files; synced with master sequencer write-forward gates",
+  },
+];
+
+export default function App() {
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const visibleJobs =
+    filter === "all" ? JOBS : JOBS.filter((j: JobRow) => j.bucket === filter);
+
+  return (
+    <Page
+      title="Mac Mini & Studio Parallel Jobs"
+      summary="SOP-Parallelism & sequential write-forward tracker for Mac Mini offload, compression, and reorganization jobs as of Dec 2, 2026 at 9:07 AM ET."
+      width="wide"
+    >
+      <Section heading="Overview">
+        <Text>
+          Expanded four-host cleanup scope synced as of 9:09 AM ET under Edgar's 70 GB Google Drive budget (44 GB Lane A + 26 GB headroom for Studio, Air, and Box). Mini-to-Studio SSH key approval is pending to unblock streaming for Lanes A, B, and C and cleanup writes for Lane D; Priority 1 SOP files are writing ahead of the recency-weighted chat archive and four-host GbotAR0 replication.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "4", label: "Active Lanes", detail: "Lanes A, B (SSH), C, D" },
+            { value: "70 GB", label: "Drive Budget", detail: "44 GB Lane A · 26 GB headroom" },
+            { value: "1.6 GiB", label: "Mac Mini Free", detail: "Below 5 GB floor", tone: "warning" },
+            { value: "816 GiB", label: "Mac Studio Free", detail: "Archive staging target", tone: "success" },
+          ]}
+        />
+      </Section>
+
+      <Section
+        heading="Active Jobs"
+        actions={
+          <Segmented<Filter>
+            value={filter}
+            onChange={(v: Filter) => setFilter(v)}
+            options={[
+              { value: "all", label: "All", count: JOBS.length },
+              { value: "running", label: "In progress", count: JOBS.filter((j: JobRow) => j.bucket === "running").length },
+              { value: "holding", label: "Holding", count: JOBS.filter((j: JobRow) => j.bucket === "holding").length },
+            ]}
+          />
+        }
+      >
+        <Table
+          columns={["Job", "Status", "Target", "Scope", "Key Constraints"]}
+          rows={visibleJobs.map((j: JobRow) => [
+            j.name,
+            <Status key={j.id} tone={j.tone}>{j.statusLabel}</Status>,
+            j.target,
+            j.scope,
+            j.constraints,
+          ])}
+        />
+      </Section>
+
+      <Section heading="Environment & Constraints">
+        <Properties
+          items={[
+            { label: "Last updated", value: "Dec 2, 2026, 9:09 AM ET (4-host scope + full lane tails synced)" },
+            { label: "Pending approval", value: <Status tone="warning">Mini→Studio SSH key authorization (blocks Lanes A, B, C streaming & Lane D writes)</Status> },
+            { label: "Google Drive budget", value: "70 GB total across 4 hosts (44 GB Lane A + 26 GB remaining headroom)" },
+            { label: "Execution mode", value: <Status tone="accent">SOP-Parallelism (3 disjoint paths) + SOP-Sequentialism (gated write-forward)</Status> },
+            { label: "Google Drive MCP", value: <Status tone="success">Connected (Google-drive & Google Drive)</Status> },
+            { label: "Google Drive for Desktop (Mini)", value: "Not running since Nov 24; unsafe for 48 GB on Mini — stage via Mac Studio" },
+            { label: "Deletion policy", value: "Zero deletions on Mac Mini until every archive and upload is verified" },
+            { label: "Sequence lock", value: "Job 4 (Publishing split) must complete before Job 1 compresses and uploads 07 Gallery" },
+          ]}
+        />
+        <Callout lead="How this tracker stays current" tone="info">
+          Chat messages cannot be edited in place or pinned, so this Page is the single status card in your Library that I update in place whenever any job progresses, finishes, or hits a blocker.
+        </Callout>
+      </Section>
+    </Page>
+  );
+}

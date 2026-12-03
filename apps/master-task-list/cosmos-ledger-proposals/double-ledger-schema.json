@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cosmos double-ledger entry",
+  "schemaVersion": "double-ledger/v1",
+  "effective": "2026-12-02 7:26 PM ET (Edgar, live call)",
+  "status": "PROPOSED - not adopted by the live chain until Edgar approves",
+  "rule": "Every action in and out is recorded as TWO linked entries sharing one actionId: (1) entryType 'action' with the exact reference (command, file path, commit or SHA-256 digest, API call, or deployment); (2) entryType 'documentation', a separate human-readable entry for the same action. The documentation entry's prev_hash is the action entry's hash and it repeats the actionId.",
+  "compatibility": {
+    "baseFields": [
+      "seq",
+      "ts",
+      "date",
+      "parties",
+      "action",
+      "prev_hash",
+      "hash"
+    ],
+    "hashFormula": "sha256(prev_hash + ts + parties + action) as lowercase hex over the UTF-8 concatenation, no separators (verified against ledger seq 3990 on 2026-12-02)",
+    "note": "entryType, actionId, reference, documents and documentation are metadata outside the legacy hash input, so the action and documentation sentences must embed the actionId and key digests (they are hash-covered). The existing deterministic append_attestation.py stays the only writer; no model seals or edits the chain."
+  },
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "action entry",
+      "required": [
+        "seq",
+        "ts",
+        "date",
+        "parties",
+        "action",
+        "prev_hash",
+        "hash",
+        "entryType",
+        "actionId",
+        "reference"
+      ],
+      "properties": {
+        "entryType": {
+          "const": "action"
+        },
+        "actionId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]+-[A-Z0-9]+-[0-9]{8}-[0-9]{4}$"
+        },
+        "seq": {
+          "type": "integer"
+        },
+        "ts": {
+          "type": "string",
+          "description": "YYYY-MM-DD HH:MM ET"
+        },
+        "date": {
+          "type": "string"
+        },
+        "parties": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "description": "One sentence starting 'ACTION <actionId>:'"
+        },
+        "prev_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "reference": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "command",
+                "file",
+                "commit",
+                "sha256",
+                "api-call",
+                "deployment",
+                "git-tree+digests",
+                "task-status-change+file-digests"
+              ]
+            },
+            "command": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "digests": {
+              "type": "object"
+            },
+            "apiCall": {
+              "type": "string"
+            },
+            "deployment": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "documentation entry",
+      "required": [
+        "seq",
+        "ts",
+        "date",
+        "parties",
+        "action",
+        "prev_hash",
+        "hash",
+        "entryType",
+        "actionId",
+        "documents",
+        "documentation"
+      ],
+      "properties": {
+        "entryType": {
+          "const": "documentation"
+        },
+        "actionId": {
+          "type": "string"
+        },
+        "seq": {
+          "type": "integer"
+        },
+        "action": {
+          "type": "string",
+          "description": "One sentence starting 'DOCUMENTATION <actionId>:'"
+        },
+        "prev_hash": {
+          "type": "string",
+          "description": "hash of the action entry with the same actionId"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "documents": {
+          "type": "object",
+          "required": [
+            "actionEntrySeq",
+            "actionEntryHash"
+          ]
+        },
+        "documentation": {
+          "type": "object",
+          "required": [
+            "summary",
+            "who",
+            "when",
+            "why",
+            "verification",
+            "outcome"
+          ]
+        }
+      }
+    }
+  ],
+  "approvalGate": "Entries are appended only after Edgar's explicit approval. Until then they live only as proposals in this folder."
+}

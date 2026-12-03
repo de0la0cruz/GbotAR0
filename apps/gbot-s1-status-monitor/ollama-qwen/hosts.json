@@ -1,0 +1,37 @@
+{
+  "schema": "gbots1.ollama-qwen.hosts-verified/v1",
+  "app": "gbot-s1-status-monitor",
+  "verifiedAt": "2026-12-02T19:21:00-05:00",
+  "verifiedBy": "GbotS1 · Status Monitor (independent run, per owner)",
+  "note": "Live state snapshot. Endpoints are loopback on each host; LAN IPs are informational. Never expose 11434 publicly. Complements ollama-qwen-config.json (selection policy).",
+  "hosts": {
+    "studio": {
+      "label": "Mac Studio (canonical)", "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "endpoint": "http://127.0.0.1:11434", "lanIp": "192.168.1.156 (en1)", "ollamaVersion": "0.40.13 (daemon)",
+      "qwenModels": ["qwen2.5:0.5b"], "otherModels": ["gemma4:12b", "mistral:latest", "embeddinggemma:latest"],
+      "ping": {"model": "qwen2.5:0.5b", "ok": true, "reply": "pong", "ms": 873},
+      "pending": "Larger Qwen pulls (qwen3-coder:30b, qwen2.5-coder:7b, qwen2.5:7b-instruct) were started by another agent and are still downloading (~3.5 MB/s); not owned by GbotS1.",
+      "modelsDir": "~/Library/Application Support/agng2 Studio/ollama/models (daemon on 127.0.0.1); a second Ollama.app daemon also listens on *:11434 (IPv6)"
+    },
+    "mini": {
+      "label": "Mac Mini (mirror)", "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "endpoint": "http://127.0.0.1:11434", "lanIp": "192.168.1.77 (en1)", "ollamaVersion": "0.33.0",
+      "qwenModels": ["qwen2.5:7b-instruct"], "otherModels": ["embeddinggemma:latest"],
+      "ping": {"model": "qwen2.5:7b-instruct", "ok": true, "reply": "pong", "ms": 290},
+      "constraints": ["~0.9 GiB free disk (95% full): no model pulls", "dirty git worktree: no git pull / no destructive git"]
+    },
+    "air": {
+      "label": "MacBook Air (mirror)", "machineId": "9a4a92f7-c8b9-4095-aca1-cbaf0587a54d",
+      "endpoint": "http://127.0.0.1:11434", "lanIp": "192.168.1.104 (en0)", "ollamaVersion": "0.40.19",
+      "qwenModels": ["qwen2.5-coder:7b", "qwen3.5:9b"], "otherModels": ["gemma4:12b"],
+      "ping": {"model": "qwen2.5-coder:7b", "ok": true, "reply": "pong", "ms": 28803, "note": "cold model load; 8 GiB RAM host"}
+    },
+    "box": {
+      "label": "Linux box / cloud (canonical)", "machineId": null,
+      "endpoint": "http://127.0.0.1:11434", "lanIp": "172.30.0.2 (container net; not on home LAN)", "ollamaVersion": "0.40.19",
+      "qwenModels": ["qwen2.5:0.5b", "qwen2.5:1.5b-instruct"], "otherModels": [],
+      "ping": {"model": "qwen2.5:0.5b", "ok": true, "reply": "pong", "ms": 142},
+      "provisioning": "registry.ollama.ai blob CDN is blocked from the box (pull fails: redirect target not allowed). qwen2.5:0.5b was built from the official Qwen/Qwen2.5-0.5B-Instruct-GGUF q4_k_m file (sha256 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db) fetched from huggingface.co and registered with `ollama create`. qwen2.5:1.5b-instruct was added concurrently by another agent."
+    }
+  }
+}
