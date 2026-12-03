@@ -1,0 +1,59 @@
+{
+  "schema": "gbotar0.ollama-qwen.config/v1",
+  "app": "gbot-s1-status-monitor",
+  "task": "GAR-57",
+  "baseUrl": "http://127.0.0.1:11434/v1",
+  "nativeBaseUrl": "http://127.0.0.1:11434",
+  "apiKeyEnv": "OLLAMA_API_KEY",
+  "apiKeyNote": "Ollama ignores the key; set OLLAMA_API_KEY to any placeholder string. No secret is stored in this tree.",
+  "qwenSettings": "~/.qwen/settings.json (modelProviders.openai[] -> baseUrl http://localhost:11434/v1, envKey OLLAMA_API_KEY)",
+  "selection": {
+    "qwenPreference": ["qwen3-coder:30b", "qwen2.5-coder:7b", "qwen2.5:7b-instruct", "qwen3.5:9b"],
+    "genericFallback": ["gemma4:12b", "mistral:latest"],
+    "excluded": "embedding-only models (e.g. embeddinggemma) are never selected for chat"
+  },
+  "hosts": {
+    "studio": {
+      "label": "Mac Studio (canonical)",
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "role": "canonical",
+      "appPath": "~/Desktop/GbotAR0/apps/gbot-s1-status-monitor/",
+      "preferred": "qwen3-coder:30b",
+      "fallbacks": ["qwen2.5-coder:7b", "qwen2.5:7b-instruct", "gemma4:12b", "mistral:latest"],
+      "chaucerBridge": "~/Desktop/Chaucer/mcp-bridge/server.js"
+    },
+    "air": {
+      "label": "MacBook Air (mirror)",
+      "machineId": "9a4a92f7-c8b9-4095-aca1-cbaf0587a54d",
+      "role": "mirror",
+      "appPath": "~/Desktop/GbotAR0/apps/gbot-s1-status-monitor/",
+      "preferred": "qwen2.5-coder:7b",
+      "fallbacks": ["qwen3.5:9b", "gemma4:12b"],
+      "chaucerBridge": "~/Desktop/Chaucer/mcp-bridge/server.js"
+    },
+    "mini": {
+      "label": "Mac Mini (mirror, low disk: never pull models)",
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "role": "mirror",
+      "appPath": "~/Desktop/GbotAR0/apps/gbot-s1-status-monitor/",
+      "preferred": "qwen2.5:7b-instruct",
+      "fallbacks": [],
+      "chaucerBridge": "~/Desktop/Chaucer/mcp-bridge/server.js",
+      "constraints": ["<1 GB free disk: no model pulls", "dirty git worktree: no git pull / no destructive git"]
+    },
+    "box": {
+      "label": "Linux box (cloud, canonical)",
+      "machineId": null,
+      "role": "canonical",
+      "appPath": "/workspace/GbotAR0/apps/gbot-s1-status-monitor/",
+      "preferred": "qwen2.5-coder:7b",
+      "fallbacks": ["qwen2.5:7b-instruct"],
+      "chaucerBridge": "/workspace/chaucer/mcp-bridge/server.js",
+      "constraints": ["ollama server runs but no models installed", "registry.ollama.ai egress blocked, so no pulls from the box"]
+    }
+  },
+  "remoteOverride": {
+    "env": "OLLAMA_QN_BASE",
+    "note": "Set OLLAMA_QN_BASE=http://<host>:11434 to point the client at another host's Ollama (e.g. over Tailscale). Never expose 11434 publicly."
+  }
+}
