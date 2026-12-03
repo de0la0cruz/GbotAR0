@@ -16,7 +16,7 @@ Created 2026-12-03 16:15 ET by the GbotAR0 relay. Edgar de la Cruz, group room 2
 
 ### AGNG2 — separate corpus/maintainer tree (private boundary)
 - Repo: https://github.com/de0la0cruz/agng-corpus-architect.git (private; referenced, never mirrored)
-- Cosmos: `agng2-ledger-1` — ledger `realtime/ledger/cosmos_chain.jsonl (read-only reference; owned by AGNG2 Maintainer)` — mode LIVE per AGNG2 Maintainer, double-ledger
+- Cosmos: `agng2-ledger-1` — ledger `realtime/ledger/cosmos_chain.jsonl (read-only reference; owned by AGNG2 Maintainer)` — mode VALID (green: false, live: false), double-ledger
 
 ## Edges
 
