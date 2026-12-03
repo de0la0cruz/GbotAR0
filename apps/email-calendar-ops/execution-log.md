@@ -2,6 +2,13 @@
 
 Append-only double ledger. Newest entry at the top. No secrets, phones, private emails, or employer identities.
 
+## 2026-12-03 — live Ollama play runs (probe, gmail, zoom, icloud, calendar)
+
+- **Action.** Ran `./run.exe probe`, `gmail`, `zoom`, `icloud`, `calendar` live against local Ollama (`127.0.0.1:11434`, v0.40.13) at 11:18 AM ET. All five exited 0 in about 12 s total. Probe selected `qwen3-coder:30b` (also present: qwen2.5:7b-instruct, qwen3.5, qwen2.5-coder:7b, qwen2.5:1.5b/0.5b, gemma4:12b, mistral).
+- **Result.** Each play returned a DO NOW / DO NOT / REFER brief. These are advisory only: the plays still have no live Gmail / iCloud / Calendar adapter ("synthetic board"). Live data was read separately, read-only, by the operator.
+- **Bug found.** On first run every play failed with `run-lib.sh: line 168: : command not found` because `NODE_BIN` is empty inside `run_play` (the resolver ran in a subshell). Workaround: `export NODE_BIN=$(command -v node)` before `./run.exe`. Proper fix: call the node resolver in `run_play` before the `$(...)` lookups. Not patched in this run.
+- **Safety.** Nothing sent; no calendar events or reminders created, edited or deleted; no commit or push.
+
 ## 2026-12-03 — run.exe + discernment-update
 
 - **Action.** Added root `run.exe` and nested `master-task-list/run.exe` (POSIX bash, chmod +x, `--list` / `--help` / direct plays via local Ollama Qwen). Added `scripts/discern-update.js` (Discerner `127.0.0.1:8795`, Ollama `127.0.0.1:11434` fallback) and write-forward `discerner/` archive. Documented the standing rule that every new app and nested sub-app must ship `run.exe`.
