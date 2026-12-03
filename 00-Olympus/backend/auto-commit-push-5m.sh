@@ -77,6 +77,8 @@ git add -A -- . >/dev/null 2>&1 || log "WARN git add reported errors (continuing
 BLOCK_RE_PATH='(^|/)(\.env($|\.)|\.credentials/|id_rsa|id_ed25519|.*\.pem$|.*\.p12$|.*\.pfx$|.*\.key$|mcp\.bearer$|.*\.keychain(-db)?$|\.npmrc$|\.netrc$)'
 SECRET_RE='(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xai-[A-Za-z0-9]{20,}|AG_NG_GITHUB_TOKEN[ ]*=[ ]*[^ ]|(api[_-]?key|secret|token|passwd|password|bearer)["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_/+=-]{24,})'
 
+# filter_index <parent>: drops (in the TEMP index only) blocked paths, oversize files and secret-pattern hits. Sets BLOCKED.
+filter_index() {
 BLOCKED=0; BIG=0
 while IFS= read -r -d '' F; do
   [ -z "$F" ] && continue
@@ -89,12 +91,51 @@ while IFS= read -r -d '' F; do
       if [ "$SZ" -gt "$MAX_FILE_BYTES" ]; then REASON="oversize-${SZ}B"; BIG=$((BIG+1)); fi
     fi
   fi
-  if [ -z "$REASON" ] && git diff --cached --text -U0 "$BASE" -- "$F" 2>/dev/null | grep -E '^\+[^+]|^\+$' | grep -Eqi "$SECRET_RE"; then REASON="secret-pattern"; fi
+  if [ -z "$REASON" ] && git diff --cached --text -U0 "$1" -- "$F" 2>/dev/null | grep -E '^\+[^+]|^\+$' | grep -Eqi "$SECRET_RE"; then REASON="secret-pattern"; fi
   if [ -n "$REASON" ]; then
-    git reset -q "$BASE" -- "$F" 2>/dev/null   # restore this path in the TEMP index to the parent's state
+    git reset -q "$1" -- "$F" 2>/dev/null   # restore this path in the TEMP index to the parent's state
     BLOCKED=$((BLOCKED+1)); log "EXCLUDED $F reason=$REASON (file left untouched in working tree)"
   fi
-done < <(git diff --cached --name-only -z "$BASE")
+done < <(git diff --cached --name-only -z "$1")
+}
+
+filter_index "$BASE"
+
+# --- main allowlist push: ADDITIVE commit of allowlisted paths on top of origin/main, plain fast-forward push ---
+# Only paths listed in auto-main-allowlist.txt are considered; nothing else ever reaches main from this script.
+# Zero-deletion rule: temp index starts at origin/main, paths are added with --ignore-removal, and the tick aborts if the
+# result would delete anything relative to origin/main. Same secret/oversize/blocked-path filters as above.
+main_allowlist() {
+ALLOW="$REPO/00-Olympus/backend/auto-main-allowlist.txt"
+if [ "${MAIN_ALLOWLIST_PUSH:-1}" = "1" ] && [ -f "$ALLOW" ] && [ -n "$(git rev-parse -q --verify "refs/remotes/$REMOTE/main")" ]; then
+  MB="$(git rev-parse "refs/remotes/$REMOTE/main")"
+  export GIT_INDEX_FILE="$TMPIDX.main"; rm -f "$GIT_INDEX_FILE"
+  git read-tree "$MB" && {
+    while IFS= read -r P; do case "$P" in ''|\#*) continue;; esac; [ -e "$P" ] && git add --ignore-removal -- "$P" >/dev/null 2>&1; done < "$ALLOW"
+    filter_index "$MB"
+    DELS="$(git diff --cached --diff-filter=D --name-only "$MB" | wc -l | tr -d ' ')"
+    MTREE="$(git write-tree)"
+    if [ "$DELS" != "0" ]; then log "MAIN-ALLOWLIST ABORT: would delete $DELS path(s) vs $REMOTE/main; skipping (zero-deletion rule)"
+    elif [ "$MTREE" = "$(git rev-parse "$MB^{tree}")" ]; then log "main-allowlist: nothing new vs $REMOTE/main ($(echo "$MB" | cut -c1-8))"
+    else
+      MN="$(git diff --cached --name-only "$MB" | wc -l | tr -d ' ')"
+      if [ "$DRY" = 1 ]; then log "DRY main-allowlist would commit $MN file(s) on $(echo "$MB" | cut -c1-8): $(git diff --cached --name-only "$MB" | head -12 | tr '\n' ' ')"
+      else
+        UN="$(env -u GIT_INDEX_FILE git config user.name || true)"; UE="$(env -u GIT_INDEX_FILE git config user.email || true)"
+        [ -z "$UN" ] && UN="Edgar de la Cruz (auto-commit-5m)"; [ -z "$UE" ] && UE="auto-commit@gbotar0.local"
+        MC="$(GIT_AUTHOR_NAME="$UN" GIT_AUTHOR_EMAIL="$UE" GIT_COMMITTER_NAME="$UN" GIT_COMMITTER_EMAIL="$UE" git commit-tree "$MTREE" -p "$MB" -m "auto-sync(main-allowlist,${HOSTTAG}): ${MN} file(s) @ $(et) [GAR-78]
+
+Additive-only commit of allowlisted paths on top of $REMOTE/main ($(echo "$MB" | cut -c1-8)); zero deletions verified; secret scan clean.")"
+        git update-ref "refs/heads/integration/gar78-write-forward" "$MC" 2>/dev/null
+        OUT="$(env -u GIT_INDEX_FILE timeout 180 git push --porcelain "$REMOTE" "$MC:refs/heads/main" 2>&1)"; RC=$?
+        if [ $RC -eq 0 ]; then log "MAIN-ALLOWLIST PUSHED $REMOTE/main $(echo "$MB" | cut -c1-8) -> $(echo "$MC" | cut -c1-12) ($MN file(s), fast-forward, non-force)"
+        else log "MAIN-ALLOWLIST PUSH FAILED rc=$RC (likely remote moved or protected; will retry next tick, never forced): $(echo "$OUT" | tr '\n' ' ' | cut -c1-300)"; fi
+      fi
+    fi
+  }
+  rm -f "$TMPIDX.main" "$TMPIDX.main.lock"; unset GIT_INDEX_FILE
+fi
+}
 
 TREE="$(git write-tree)" || { log "ERROR write-tree failed"; exit 1; }
 BASE_TREE="$(git rev-parse "$BASE^{tree}")"
@@ -126,8 +167,8 @@ unset GIT_INDEX_FILE
 
 # --- push (plain, non-force). Push whenever local branch tip != remote branch tip (also retries earlier failures) ---
 TIP="$(git rev-parse -q --verify "refs/heads/$BRANCH" || true)"
-if [ "$DRY" = 1 ]; then log "DRY skip push (local tip=$(echo "${TIP:-none}" | cut -c1-8) remote tip=$(echo "${REMOTE_SYNC:-none}" | cut -c1-8))"; log "tick end (dry)"; exit 0; fi
-if [ -z "$TIP" ]; then log "nothing to push (sync branch not created yet)"; log "tick end"; exit 0; fi
+if [ "$DRY" = 1 ]; then log "DRY skip push (local tip=$(echo "${TIP:-none}" | cut -c1-8) remote tip=$(echo "${REMOTE_SYNC:-none}" | cut -c1-8))"; main_allowlist; log "tick end (dry)"; exit 0; fi
+if [ -z "$TIP" ]; then log "nothing to push (sync branch not created yet)"; main_allowlist; log "tick end"; exit 0; fi
 if [ "$TIP" = "$REMOTE_SYNC" ]; then
   log "push not needed: $REMOTE/$BRANCH already at $(echo "$TIP" | cut -c1-12)"
 else
@@ -139,6 +180,8 @@ else
     else log "PUSH FAILED rc=$RC: $(echo "$OUT" | tr '\n' ' ' | cut -c1-300)"; fi
   fi
 fi
+
+main_allowlist
 
 # --- optional pure fast-forward of origin/main (default OFF) ---
 if [ "${AUTO_PUSH_MAIN:-0}" = "1" ] && git merge-base --is-ancestor "refs/remotes/$REMOTE/main" "$TIP" 2>/dev/null; then
