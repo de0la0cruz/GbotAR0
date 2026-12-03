@@ -48,6 +48,8 @@ LOG = os.path.join(STATE, "git-mesh-sync.log")
 MESH_BRANCH = "git-mesh"
 FLOOR = 5 * 1024 ** 3
 SECRET_RE = re.compile(r"(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xai-[A-Za-z0-9]{20,}|AG_NG_GITHUB_TOKEN\s*=\s*\S|(api[_-]?key|secret|token|passwd|password|bearer)[\"' ]*[:=][\"' ]*[A-Za-z0-9_/+=-]{24,})", re.I)
+NOTED = {}
+BUNDLES = os.path.expanduser(os.environ.get("GITMESH_BUNDLES", "~/.git-mesh/bundles"))
 BLOCK_PATH_RE = re.compile(r"(^|/)(\.env($|\.)|\.credentials/|id_rsa|id_ed25519|.*\.pem$|.*\.p12$|.*\.key$|\.npmrc$|\.netrc$)", re.I)
 
 def host_id():
@@ -167,8 +169,18 @@ def sync_repo(r, online, settings):
         res["status"] = "excluded-on-host"; return res
     size = int(r.get("size_kb", 0)) * 1024
     lean = HOST in settings.get("lean_hosts", [])
+    bundle = os.path.join(BUNDLES, name + ".bundle")
+    have_bundle = os.path.isfile(bundle) and git(["bundle", "verify", "-q", bundle], GBOTAR0, timeout=120)[0] == 0
     if not os.path.isdir(os.path.join(path, ".git")):
-        if not online:
+        if not online and have_bundle and not os.path.exists(path) and not DRY and free_bytes(path) - 2 * size >= FLOOR:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            rc, _, err = git(["clone", "--quiet", "--branch", branch, bundle, path], os.path.dirname(path), timeout=600)
+            if rc == 0:
+                git(["remote", "set-url", "origin", url], path)
+                git(["fetch", "-q", bundle, "+refs/heads/%s:refs/remotes/origin/%s" % (branch, branch)], path, timeout=300)
+                git(["branch", "-q", "-u", "origin/" + branch], path)
+            log("CLONED-FROM-BUNDLE (GitHub unreachable) %s rc=%s %s" % (name, rc, err[:160]))
+        if not os.path.isdir(os.path.join(path, ".git")) and not online:
             res["status"] = "missing-offline"; return res
         if lean and r.get("size_kb", 0) > settings.get("max_clone_kb", 51200):
             res["status"] = "skipped-lean-host-size"; return res
@@ -192,6 +204,9 @@ def sync_repo(r, online, settings):
             files = [f for f in missing.split("\0") if f]
             if files: git(["checkout", "--"] + files, path)
             log("LINKED existing folder %s -> %s (restored %d missing files, nothing overwritten)" % (path, url, len(files)))
+    if not online and have_bundle:
+        git(["fetch", "-q", bundle, "+refs/heads/%s:refs/remotes/origin/%s" % (branch, branch)], path, timeout=300)
+        res["via"] = "bundle-fallback"
     if online:
         rc, _, err = git(["fetch", "-q", "--no-tags", "origin", "+refs/heads/%s:refs/remotes/origin/%s" % (branch, branch)], path, timeout=180)
         if rc != 0: res["fetch_error"] = err[:160]
@@ -285,6 +300,10 @@ def mesh_publish(manifest, receipt, online):
             _, commit, _ = git(args, GBOTAR0, env=cenv, check=True)
             rc, _, err = git(["push", "--porcelain", "origin", "%s:refs/heads/%s" % (commit, MESH_BRANCH)], GBOTAR0, timeout=120)
             if rc == 0: return True
+            if "could not read Username" in err or "Authentication failed" in err or "403" in err:
+                if not NOTED.get("noauth"): log("mesh publish skipped: no GitHub push credential on this host (receipt kept locally)")
+                NOTED["noauth"] = True
+                return False
             log("mesh publish retry %d: %s" % (attempt + 1, err[:160]))
         finally:
             for f in (idx, idx + ".lock"):
@@ -363,6 +382,20 @@ def cycle():
             except Exception: pass
         try: os.rmdir(lock)
         except Exception: pass
+
+if "--make-bundles" in ARGS:
+    out_dir = ARGS[ARGS.index("--make-bundles") + 1] if len(ARGS) > ARGS.index("--make-bundles") + 1 else BUNDLES
+    os.makedirs(out_dir, exist_ok=True)
+    for r in load_json(MANIFEST, {"repos": []})["repos"]:
+        pth = resolve(r["path"])
+        if r.get("link", True) and r.get("status") != "pending" and os.path.isdir(os.path.join(pth, ".git")):
+            br = r.get("branch", "main")
+            _, o, _ = git(["rev-parse", "-q", "--verify", "refs/remotes/origin/" + br], pth)
+            _, b, _ = git(["rev-parse", "-q", "--verify", "refs/heads/" + br], pth)
+            if o and o == b:
+                rc, _, err = git(["bundle", "create", "-q", os.path.join(out_dir, r["name"] + ".bundle"), br], pth, timeout=600)
+                print(r["name"], "bundle", "ok" if rc == 0 else err[:120])
+    sys.exit(0)
 
 if LOOP:
     while True:
