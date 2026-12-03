@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f1220">
+<title>00-Olympus · GbotAR0 Pantheon Annex</title>
+<style>
+:root{--bg:#0f1220;--card:#181c2f;--ink:#e9ecf5;--dim:#9aa3bf;--acc:#f2c94c;--ok:#4cd295;--bad:#ff6b6b;--line:#2a3050}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 12px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 2px}h1{font-size:20px;margin:0;color:var(--acc)}h2{font-size:15px;margin:0 0 8px;color:var(--acc);letter-spacing:.3px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--dim)}.pill.ok{background:#1d3b30;color:var(--ok)}.pill.bad{background:#3b1d24;color:var(--bad)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc)}
+#events{max-height:340px;overflow:auto;font-size:13px}#events div{padding:5px 0;border-bottom:1px solid var(--line)}.dim{color:var(--dim);font-size:12px}
+form{display:flex;gap:6px;margin-top:8px}input,select,button{font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0c0f1b;color:var(--ink);padding:9px}input{flex:1;min-width:0}button{background:var(--acc);color:#111;font-weight:700;border:0}
+canvas{width:100%;height:340px;background:#0c0f1b;border-radius:10px;touch-action:none}.st-done{color:var(--ok)}.st-blocked,.st-held{color:var(--bad)}.st-in-progress{color:var(--acc)}
+</style></head><body>
+<header><h1>⚡ 00-Olympus · GbotAR0 Pantheon Annex</h1><span id="mode" class="pill">loading…</span><span id="clients" class="pill"></span><span id="clock" class="pill"></span></header>
+<div class="card" id="connector" style="margin-bottom:12px"><h2>Live backend</h2>
+<div class="dim" id="connNote">Same-origin backend is used automatically. On the static page, enter the Studio backend URL (LAN or Tailscale) to stream live.</div>
+<form id="connForm"><input id="backendUrl" placeholder="http://STUDIO-IP:8790" autocapitalize="off" autocorrect="off"><button>Connect</button></form></div>
+<div class="grid">
+<div class="card"><h2>Hosts &amp; devices</h2><table id="hosts"></table></div>
+<div class="card"><h2>Agent allocation (Chaucer-first 80/20)</h2><div id="alloc" class="dim">—</div></div>
+<div class="card"><h2>Live events</h2><div id="events"></div>
+<form id="evForm"><select id="evType"><option>note</option><option>command</option><option>status</option><option>blocker</option></select><input id="evText" placeholder="Quick event / command…"><button>Send</button></form></div>
+<div class="card"><h2>Graphify network</h2><canvas id="graph"></canvas><div class="dim" id="graphNote"></div></div>
+<div class="card"><h2>Analysis (tranched regex)</h2><div id="analysis" class="dim">—</div></div>
+<div class="card"><h2>Pending master task list</h2><table id="tasks"></table></div>
+<div class="card"><h2>Ollama / Qwen (outage play)</h2><div id="ollama" class="dim">—</div></div>
+<div class="card"><h2>SOPs</h2><table id="sops"></table></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let base=null, es=null, graphData=null;
+function setMode(t,cls){$('mode').textContent=t;$('mode').className='pill '+(cls||'');}
+async function j(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json();}
+function renderState(s){
+  const hosts=(s.hosts||[]).map(h=>`<tr><td><b>${esc(h.name)}</b><div class="dim">${esc(h.role||'')}</div></td><td class="dim">${esc(h.olympusPath||'')}<br>${esc(h.lan||'')} ${esc(h.tailscale||'')}</td></tr>`).join('');
+  const devs=(s.devices||[]).filter(d=>d.kind==='ios').map(d=>`<tr><td><b>${esc(d.name)}</b><div class="dim">phone</div></td><td class="dim">${esc(d.access||'')}</td></tr>`).join('');
+  $('hosts').innerHTML=hosts+devs;
+  const t=(s.tasks&&s.tasks.tasks)||[]; const open=t.filter(x=>x.status!=='done');
+  $('tasks').innerHTML='<tr><th>#</th><th>Task</th><th>Status</th></tr>'+open.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.title)}<div class="dim">${esc((x.refs||[]).join(' '))} ${esc(x.lane||'')}</div></td><td class="st-${esc(x.status)}">${esc(x.status)}</td></tr>`).join('')+`<tr><td colspan=3 class="dim">${open.length} open of ${t.length} · source ${esc(s.tasks&&s.tasks.source)}</td></tr>`;
+  $('sops').innerHTML=(s.sops||[]).map(x=>`<tr><td>${esc(x.name)}</td><td class="dim">${esc((x.sha256||'').slice(0,12))}</td></tr>`).join('');
+  if(s.allocation)renderAlloc(s.allocation);
+  const o=s.ollama||{}; $('ollama').innerHTML=(o.reachable?'<span class="pill ok">Ollama reachable</span> ':'<span class="pill bad">Ollama not reachable from this backend</span> ')+esc((o.models||[]).map(m=>m.name||m).join(', '))+'<div class="dim">Offline run: <code>bash playable-ollama-qwen/play-olympus-qwen.sh</code></div>';
+  if(s.connectedClients!=null)$('clients').textContent=s.connectedClients+' live client(s)';
+  $('events').innerHTML=''; (s.recentEvents||[]).forEach(addEvent);
+}
+function renderAlloc(a){
+  $('alloc').innerHTML=`<div class="dim">${esc(a.mode)} · ${esc(a.rule||'')}</div><table>`+(a.lanes||[]).map(l=>`<tr><td>${esc(l.lane)}<div class="dim">${esc(l.target)}</div></td><td style="width:38%"><div class="bar"><i style="width:${l.sharePct}%"></i></div><span class="dim">${l.sharePct}%</span></td></tr>`).join('')+'</table>';
+}
+function renderAnalysis(a){
+  if(!a){return;} const s=a.summary||{};
+  $('analysis').innerHTML=`<table><tr><td>Files read</td><td>${s.filesRead}</td></tr><tr><td>Tranches</td><td>${s.tranches}</td></tr><tr><td>Bytes read</td><td>${s.bytesRead}</td></tr><tr><td>External effects</td><td>${s.externalEffects}</td></tr><tr><td>Escalations / blockers</td><td>${s.escalations}</td></tr><tr><td>Graph</td><td>${s.nodes} nodes · ${s.edges} edges</td></tr></table>`+
+  '<div class="dim" style="margin-top:6px">Tone: '+Object.entries(a.tone||{}).map(([k,v])=>esc(k)+' '+v).join(' · ')+'</div>';
+}
+function addEvent(e){const d=document.createElement('div');d.innerHTML=`<b>${esc(e.type)}</b> ${esc(e.text)}<div class="dim">${esc(e.tsET||e.ts)} · ${esc(e.host)} · ${esc(e.source)} ${esc(e.device)}</div>`;$('events').prepend(d);}
+function connectSSE(){
+  if(es)es.close(); es=new EventSource(base+'/api/events');
+  es.addEventListener('open',()=>setMode('LIVE · '+(base||location.host),'ok'));
+  es.addEventListener('error',()=>setMode('reconnecting…','bad'));
+  es.addEventListener('olympus-event',m=>addEvent(JSON.parse(m.data)));
+  es.addEventListener('presence',m=>{$('clients').textContent=JSON.parse(m.data).clients+' live client(s)';});
+  es.addEventListener('state-tick',m=>{const t=JSON.parse(m.data);$('clock').textContent=t.nowET;});
+}
+async function tryLive(b){
+  try{const s=await j(b+'/api/state');base=b;renderState(s);connectSSE();
+    j(b+'/api/analysis').then(renderAnalysis).catch(()=>{});j(b+'/api/graph').then(g=>{graphData=g;drawGraph();}).catch(()=>{});return true;}
+  catch(e){return false;}
+}
+async function snapshot(){
+  try{const d=await j('olympus-data.json');setMode('SNAPSHOT '+(d.generatedAtET||''),'');renderState(d.state||{});renderAnalysis(d.analysis);graphData=d.graph;drawGraph();}catch(e){setMode('no data','bad');}
+}
+$('connForm').onsubmit=async ev=>{ev.preventDefault();let u=$('backendUrl').value.trim().replace(/\/$/,'');if(!u)return;localStorage.setItem('olympusBackend',u);
+  if(location.protocol==='https:'&&u.startsWith('http:')){$('connNote').innerHTML='This page is HTTPS, so Safari blocks live streaming from an http:// backend (mixed content). <a style="color:var(--acc)" href="'+esc(u)+'/">Open the live dashboard directly →</a>';return;}
+  if(!(await tryLive(u)))$('connNote').textContent='Could not reach '+u+' (are you on the home Wi-Fi or Tailscale?)';};
+$('evForm').onsubmit=async ev=>{ev.preventDefault();const text=$('evText').value.trim();if(!text||base===null)return;
+  const device=/iPhone/.test(navigator.userAgent)?'iPhone':(/Mac/.test(navigator.userAgent)?'Mac':'browser');
+  await fetch(base+'/api/event',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:$('evType').value,text,source:'dashboard',device})});$('evText').value='';};
+function drawGraph(){
+  const c=$('graph'),g=graphData; if(!g||!g.nodes)return; const W=c.clientWidth,H=c.clientHeight,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+  const top=[...g.nodes].sort((a,b)=>(b.weight||0)-(a.weight||0)).slice(0,70), ids=new Set(top.map(n=>n.id));
+  const E=g.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)); const P={}; top.forEach((n,i)=>{const a=i*2.4;P[n.id]={x:W/2+Math.cos(a)*(30+i*2.2),y:H/2+Math.sin(a)*(30+i*2),vx:0,vy:0,n};});
+  for(let it=0;it<220;it++){const L=Object.values(P);for(const a of L)for(const b of L){if(a===b)continue;const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,f=900/d2;a.vx+=dx*f/40;a.vy+=dy*f/40;}
+    for(const e of E){const a=P[e.source],b=P[e.target],dx=b.x-a.x,dy=b.y-a.y;a.vx+=dx*.004;a.vy+=dy*.004;b.vx-=dx*.004;b.vy-=dy*.004;}
+    for(const p of L){p.vx+=(W/2-p.x)*.002;p.vy+=(H/2-p.y)*.002;p.x=Math.max(8,Math.min(W-8,p.x+p.vx));p.y=Math.max(8,Math.min(H-8,p.y+p.vy));p.vx*=.6;p.vy*=.6;}}
+  const col={host:'#4cd295',app:'#f2c94c',task:'#7aa2ff',sop:'#c792ea',effect:'#ff9e64',file:'#5c6380',agent:'#ff6b6b',device:'#4cd295',topic:'#89ddff'};
+  x.strokeStyle='#2a3050';x.lineWidth=.6;E.forEach(e=>{x.beginPath();x.moveTo(P[e.source].x,P[e.source].y);x.lineTo(P[e.target].x,P[e.target].y);x.stroke();});
+  Object.values(P).forEach(p=>{x.fillStyle=col[p.n.type]||'#aaa';x.beginPath();x.arc(p.x,p.y,3+Math.min(7,Math.sqrt(p.n.weight||1)),0,7);x.fill();});
+  x.fillStyle='#e9ecf5';x.font='10px -apple-system,sans-serif';Object.values(P).slice(0,28).forEach(p=>x.fillText(String(p.n.label).slice(0,22),p.x+6,p.y-4));
+  $('graphNote').textContent=`Top ${top.length} of ${g.nodes.length} nodes · ${g.edges.length} edges · colors: host/device green, app gold, task blue, SOP violet, external effect orange, agent red`;
+}
+(async()=>{
+  const saved=localStorage.getItem('olympusBackend'); if(saved)$('backendUrl').value=saved;
+  if(location.protocol.startsWith('http')&&await tryLive(''))return;
+  await snapshot();
+  if(saved&&!(location.protocol==='https:'&&saved.startsWith('http:')))tryLive(saved);
+})();
+setInterval(()=>{if(base===null)return;},60000);
+</script></body></html>
