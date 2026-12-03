@@ -1,6 +1,6 @@
 # Modus Operandi
 
-Standing operating style for Email & Calendar Operations (updated 2026-12-03 10:34 AM ET). Newest dated instruction wins. Source: this repository's MODUS-OPERANDI.md, SOP.md, and GbotAR0 SOP-GitArchitecture / SOP-AppCreationModusOperandi (structure only).
+Standing operating style for Email & Calendar Operations (updated 2026-12-03 12:25 PM ET). Newest dated instruction wins. Source: this repository's MODUS-OPERANDI.md, SOP.md, and GbotAR0 SOP-GitArchitecture / SOP-AppCreationModusOperandi (structure only).
 
 1. **Write-forward only, no undo.** Move forward; never destroy the path behind. Status changes append a history row. _(source: GbotAR0 SOP-AppCreationModusOperandi / this MODUS-OPERANDI.md)_
 2. **Secret-pattern scan before every commit.** scripts/secret-scan.sh must exit 0. Hits halt the commit. No tokens, keys, .env, phones, or personal emails. _(source: GbotAR0 SOP-GitArchitecture)_
@@ -10,5 +10,6 @@ Standing operating style for Email & Calendar Operations (updated 2026-12-03 10:
 6. **Zero fabrication.** Never invent GREEN or LIVE. Report only observed statuses and hashes. _(source: GbotAR0 SOP-AppCreationModusOperandi)_
 7. **run.exe on every app and nested sub-app.** POSIX #!/usr/bin/env bash, chmod +x, --list / --help / direct plays via local Ollama Qwen. Required at every new app and nested sub-app root. _(source: this MODUS-OPERANDI.md §6 / SOP.md §10)_
 8. **Discern then file.** Every chat prompt/response is classified by scripts/discern-update.js (Discerner 127.0.0.1:8795 or Ollama fallback) before write-forward updates. _(source: DISCERNER.md / GbotAR0 SOP-AppCreationModusOperandi §5)_
+9. **Calendar availability and meeting existence (2026-12-03 afternoon).** Bookable window is 8 AM–9 PM ET daily except Tue/Fri 6–7 PM ET; enforce a 15-minute break between meetings; no overlaps; T−5 Apple Reminders. A scheduled interview without a Zoom link or a phone number does not exist — chase until received, then update the calendar invite and resend the link. Newest dated instruction wins over the earlier Tue/Thu hard-block label. _(source: 2026-12-03 afternoon operator instruction)_
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._

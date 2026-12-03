@@ -9,13 +9,14 @@
 | Parallel | true |
 | Priority lane | P0 |
 | Allocated slots | 1 |
-| Last updated | 2026-12-03 9:00 AM ET |
+| Last updated | 2026-12-03 12:25 PM ET |
 | References | SOP.md §1, PLAYBOOK.md ECO-1 |
 
 ## Notes
-Same 4-day unanswered rule on iCloud Mail. Parallel with Gmail because the mailboxes are disjoint; do not paste private bodies into git.
+Same 4-day unanswered rule on iCloud Mail. Parallel with Gmail because the mailboxes are disjoint; do not paste private bodies into git. [2026-12-03 12:25 PM ET] Same expanded split on iCloud Mail: main inbox plus junk and spam, into Interview Requests, Continuation Forms/Quizzes, and Scholarships and Grants. Parallel with Gmail; no private bodies in git.
 
 ## History (append-only)
 - 2026-12-03 9:00 AM ET — in-progress — seeded with public-safe dashboard and SOP
+- 2026-12-03 12:25 PM ET — in-progress — Same expanded split on iCloud Mail: main inbox plus junk and spam, into Interview Requests, Continuation Forms/Quizzes, and Scholarships and Grants. Parallel with Gmail; no private bodies in git.
 
 _Generated from master-task-list.json (write-forward). Back to [index](../MASTER-TASK-LIST.md)._
