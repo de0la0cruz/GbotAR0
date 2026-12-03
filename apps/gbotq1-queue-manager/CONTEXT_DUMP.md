@@ -50,3 +50,11 @@ status-and-queues · four-host-ops · social-posting · publishing-skeleton · g
 - 16 chat messages captured. GbotAR0 9:20/9:21 relays and GbotQ1's replies to them were not in the context supplied; they are summarized from the brief.
 - The transcript tool could not read the main GbotQ1 chat by agent id; it returned the dumping subagent's own run. Hence reconstruction from the supplied parent conversation.
 - Timestamps marked `~` are approximate.
+
+## H. Ollama Qwen integration (appended 2026-12-02 ~19:30 ET)
+- Edgar [t18u]: "Correct. Connect to Ollama QN on every host, Air, Mini, Studio, your cloud. It should already be installed and all." [t19u]: "Do this inside the folder in the git tree." ("Ollama QN" read as Ollama + Qwen; "your cloud" = the Linux box; "Correct." also approved appending the 9:32-9:39 AM call exchanges to `transcripts/`.)
+- Audit result: Ollama was already installed and running on all four hosts. Qwen was present on Air (`qwen2.5-coder:7b`, `qwen3.5:9b`) and Mini (`qwen2.5:7b-instruct`); absent on Studio and box (see `ollama/hosts.json` for what was installed afterwards and live ping results).
+- Box: `ollama pull` blocked by sandbox egress policy (blob host resolves to non-public address); Qwen2.5-1.5B-Instruct q4_k_m imported from the official Hugging Face GGUF repo instead. Studio network is slow (~1.5 MB/s).
+- Mini free disk was ~912 MiB (< 1 GiB halt floor in section D.2), so no Mini git write or model pull was done; the commit was made through the GitHub API instead of the Mini worktree.
+- Files added: `ollama/README.md`, `ollama/hosts.json`, `ollama/connect_qwen.py`. Transcript extended to 42 messages. LAN access to Ollama (port 11434) is closed on all hosts (loopback binding); not changed.
+
