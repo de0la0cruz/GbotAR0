@@ -1,0 +1,74 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "pornotheologist",
+  "repo": "https://github.com/de0la0cruz/pornotheologist",
+  "visibility": "public",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "discerner": "http://127.0.0.1:8795/discern"
+  },
+  "owner_commands": [
+    {
+      "cmd": "PORNO: pulse",
+      "summary": "Read public @pornotheologist posts, replies, mentions, and live X trends (zero invented metrics)."
+    },
+    {
+      "cmd": "PORNO: draft <topic>",
+      "summary": "Draft a standalone X post (or overflow thread via x-standalone-then-overflow-thread) and hand back a ready https://x.com/intent/post link; never publishes without explicit OK."
+    },
+    {
+      "cmd": "PORNO: relay <note>",
+      "summary": "Coordinate account state or draft handoffs with GbotAR0 \u00b7 Agentastic Relay and log the prompt update write-forward."
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 101,
+      "cmd": "porno.account.read",
+      "summary": "Fetch @pornotheologist profile and recent public posts via shared X read tools",
+      "mode": "read"
+    },
+    {
+      "id": 102,
+      "cmd": "porno.mentions.scan",
+      "summary": "Read recent mentions, replies, and conversation threads without inventing metrics",
+      "mode": "read"
+    },
+    {
+      "id": 103,
+      "cmd": "porno.trends.check",
+      "summary": "Pull current X trends and news relevant to active draft topics",
+      "mode": "read"
+    },
+    {
+      "id": 104,
+      "cmd": "porno.draft.longform <topic>",
+      "summary": "Draft standalone post with overflow thread only past character cap (x-standalone-then-overflow-thread)",
+      "mode": "write-forward"
+    },
+    {
+      "id": 105,
+      "cmd": "porno.intent.link <text>",
+      "summary": "Build ready-to-post https://x.com/intent/post link for Edgar's explicit OK",
+      "mode": "gate"
+    },
+    {
+      "id": 106,
+      "cmd": "porno.publish.gate",
+      "summary": "Block any public post, reply, or DM until explicit owner approval; route DMs and bookmarks only through connected X plugin",
+      "mode": "gate"
+    },
+    {
+      "id": 107,
+      "cmd": "porno.secret.scan",
+      "summary": "Verify zero secrets, credentials, or private DMs enter public pornotheologist repo",
+      "mode": "gate"
+    },
+    {
+      "id": 108,
+      "cmd": "porno.relay.ar0 <payload>",
+      "summary": "Send verified read/draft status and playcard sync updates to GbotAR0 \u00b7 Agentastic Relay",
+      "mode": "relay"
+    }
+  ]
+}
