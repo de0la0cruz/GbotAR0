@@ -41,7 +41,7 @@ When work cannot proceed, append to `execution-log.md` and the relevant task his
 ```
 [BLOCK:SECRETS]     scan failed; nothing committed
 [BLOCK:OVERLAP]     engine refused a double-book
-[BLOCK:HARDBLOCK]   Tue/Thu 6–7 PM ET (or other named hard block)
+[BLOCK:HARDBLOCK]   Tue/Fri 6–7 PM ET (or other named hard block)
 [BLOCK:MISSING-LINK] video meeting still has no Zoom link (chase continues until T−60)
 [BLOCK:APPROVAL]    outward send / public change needs Edgar
 [BLOCK:PORTAL]      mailbox is a notification; portal pass required
@@ -72,7 +72,7 @@ Posting, purchases, payments, public-repo policy changes, live chain writes, and
 
 ## 8. Isolation of rooms
 
-Private mail bodies, family names attached to hard blocks, phone numbers, and government IDs are **out of git**. The dashboard's hard block is labeled as a standing personal call at Tue/Thu 6–7 PM ET without naming who is on it.
+Private mail bodies, family names attached to hard blocks, phone numbers, and government IDs are **out of git**. The dashboard's hard block is labeled as a standing personal call at Tue/Fri 6–7 PM ET without naming who is on it.
 
 ## 9. Discernment-update (from GbotAR0 Discerner Protocol)
 
@@ -91,3 +91,11 @@ The classifier does not write app files until `--apply`. Apply never deletes. Se
 ---
 
 *End of modus operandi. Effective 2026-12-03. Siblings: `SOP.md`, `DISCERNER.md`, GbotAR0 `SOP-GitArchitecture.md`, GbotAR0 `SOP-AppCreationModusOperandi.md`.*
+
+## 10. Operating files and standing rules (added 2026-12-03)
+
+- `SOUL.md` is who this agent is; `MEMORY.md` is what it durably knows; `SOP.md` is how it does things; this file is the operating style; `master-task-list/` is the backlog. Read all of them before acting.
+- **Availability** is 8 AM-9 PM ET daily except **Tue/Fri 6-7 PM ET**, with 15-minute buffers, no overlaps, and T-5 reminders. Without a Zoom link or phone number the meeting does not exist.
+- **Never idle:** three or more workers share one backlog and steal from the longest queue (`SOP.md` section 13).
+- **Handoff:** local Ollama via `run.exe` first; Grok Build TUI with the full context package when a task needs the browser, GUI, or host access (`SOP.md` section 14).
+- **Priority:** AI (incl. AI+Health) -> Healthcare/CRO -> Rowan Financial last; Sunderland and Fastweb low.

@@ -13,16 +13,16 @@
     mailLookbackDays: 4,
     calendarHorizonWeeksMin: 3,
     calendarHorizonWeeksMax: 4,
-    workdayStartHour: 9,
-    workdayEndHour: 17,
-    wednesdayStartHour: 11,
+    workdayStartHour: 8,
+    workdayEndHour: 21,
+    wednesdayStartHour: 8,
     latestWorkHour: 21,
     gapMinutes: 15,
     defaultMeetingMinutes: 60,
     reminderLeadMinutes: 5,
     zoomCancelLeadMinutes: 60,
     hardBlocks: [
-      { days: [2, 4], startHour: 18, endHour: 19, label: "Standing personal call (Tue/Thu 6–7 PM ET)" },
+      { days: [2, 5], startHour: 18, endHour: 19, label: "Standing personal call (Tue/Thu 6–7 PM ET)" },
     ],
   });
 
@@ -107,9 +107,6 @@
   function withinWorkHours(start, end) {
     const s = detroitParts(start);
     const e = detroitParts(end);
-    if (s.weekday === 0 || s.weekday === 6) {
-      return { ok: false, reason: "Weekends are not offered for employer slots." };
-    }
     const startHour = s.weekday === 3 ? RULES.wednesdayStartHour : RULES.workdayStartHour;
     const startMin = s.hour * 60 + s.minute;
     const endMin = e.hour * 60 + e.minute + (e.day !== s.day ? 24 * 60 : 0);
@@ -118,12 +115,12 @@
         ok: false,
         reason:
           s.weekday === 3
-            ? "Wednesdays start at 11:00 AM ET."
-            : "Employer slots start at 9:00 AM ET.",
+            ? "Bookable hours start at 8:00 AM ET."
+            : "Bookable hours start at 8:00 AM ET.",
       };
     }
     if (endMin > RULES.workdayEndHour * 60) {
-      return { ok: false, reason: "Employer slots must end by 5:00 PM ET." };
+      return { ok: false, reason: "Bookable hours end at 9:00 PM ET." };
     }
     return { ok: true, reason: null };
   }

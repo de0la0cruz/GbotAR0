@@ -50,7 +50,7 @@ node master-task-list/append-task.js --check
 
 - Write-forward only: append, never rewrite or delete history.
 - Newest dated instruction wins.
-- No overlapping meetings. Hard block: Tue/Thu 6–7 PM ET.
+- No overlapping meetings. Hard block: Tue/Fri 6–7 PM ET.
 - Apple Reminder at **T−5 minutes**. Zoom-link cancel at **T−60 minutes** (phone interviews where the employer calls you are exempt).
 - Local-first: model calls go to a local Ollama daemon by default.
 - No secrets and no personal data ever live in this repo.

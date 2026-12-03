@@ -23,6 +23,9 @@ find_node() {
   fi
 }
 
+# resolve Node once at load time: a call inside $(...) runs in a subshell and cannot set NODE_BIN for the caller
+find_node || true
+
 usage() {
   cat <<EOF
 ${APP_SLUG} play launcher (run.exe)

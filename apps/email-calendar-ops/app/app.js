@@ -423,7 +423,7 @@
     document.getElementById("suggest-slot").onclick = () => {
       const slot = E.nextOpenSlot(state.now, state.data.meetings);
       if (!slot) {
-        state.flash = { kind: "error", text: "No open weekday slot found in the next four weeks." };
+        state.flash = { kind: "error", text: "No open slot found in the next four weeks." };
         render();
         return;
       }

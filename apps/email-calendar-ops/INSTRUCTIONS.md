@@ -16,7 +16,7 @@
 1. `./run.exe --list` to see every play. `./run.exe serve` (or `npm start`) and open `http://127.0.0.1:43173`, **or** open `PLAY.html` in a browser (offline). Nested sub-app: `master-task-list/run.exe --list`.
 2. Work the **Mail triage** tab: last 4 days of Gmail, iCloud Mail, LinkedIn, and job-portal threads. Reply to every unanswered job inquiry and scheduling email.
 3. Check **USPS / bank mail** for Huntington Bank category arrivals via Informed Delivery. Mark arrived only when the physical piece is in hand.
-4. On **Calendar**, schedule across the next 3–4 weeks. The engine refuses overlaps and the Tue/Thu 6–7 PM ET hard block. After every booking, send Edgar the calendar/meeting link.
+4. On **Calendar**, schedule across the next 3–4 weeks. The engine refuses overlaps and the Tue/Fri 6–7 PM ET hard block. After every booking, send Edgar the calendar/meeting link.
 5. On **T−5 reminders**, create an Apple Reminder five minutes before every live meeting.
 6. On **Zoom chaser**, keep chasing missing video links. At one hour before start with no link, delete the meeting and notify Edgar. Phone interviews where the employer calls you are GREEN by arrangement — never deleted for a missing link.
 

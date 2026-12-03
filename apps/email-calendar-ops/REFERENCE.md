@@ -14,7 +14,7 @@ Chaucer / BioLama: each app = instructions + reference + playable entry (`PLAY.h
 - `step-02` Four-day iCloud Mail triage: same rule, second mailbox.
 - `step-03` LinkedIn / job-portal responses: reply in the portal; do not treat a non-repliable notification email as the thread.
 - `step-04` USPS Informed Delivery: track Huntington Bank category arrivals; no account numbers or street images in git.
-- `step-05` Apple Calendar sync: 3–4 week horizon, no overlaps, honor Tue/Thu 6–7 PM ET, send Edgar every calendar/meeting link.
+- `step-05` Apple Calendar sync: 3–4 week horizon, no overlaps, honor Tue/Fri 6–7 PM ET, send Edgar every calendar/meeting link.
 - `step-06` Apple Reminder at T−5 minutes for every live meeting (overrides Chaucer's 1-hour reminder).
 - `step-07` Zoom-link chase: continuous; T−60 delete-and-notify for video; phone-employer-calls exempt (overrides Chaucer's 30-minute / later T−5 ladders).
 - `step-08` Secret scan + master-task-list `--check` before every commit.

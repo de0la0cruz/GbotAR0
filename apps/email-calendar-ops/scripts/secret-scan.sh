@@ -20,6 +20,8 @@ scan_file() {
   local file="$1"
   case "$file" in
     ./scripts/secret-scan.sh) return 0 ;;
+    # PRIVATE_SKIP: git-ignored personal deliverables (see .gitignore); never committed
+    ./private/*|./interview-sweep-*.txt|./quizzes-split-*.txt|./edgar-contacts-and-history.md|./edgar-authoritative-profile.md|./quiz-prep-packet-*|./calendar-outreach-packet-*|./indeed-linkedin-grants-*|./last-three-calls-*|./QUIZ-*-PRIVATE*) return 0 ;;
   esac
 
   local base
