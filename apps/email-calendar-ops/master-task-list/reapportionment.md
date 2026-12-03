@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-03 12:25 PM ET. **Real concurrency cap: 4-6 active workstreams.** Sixteen numbered tasks exist; only 4–6 should be active workstreams at once. Mail triage (1, 2, 7, 10) and quiz/contacts work (11, 12) may run in parallel; calendar writes (4, 5, 6, 13) stay sequential on the shared calendar path. Allocated slots remain 4 of a 4–6 cap; new tasks 10–16 are tracked at 0 slots until a later reapportionment frees capacity.
+Updated 2026-12-03 12:48 PM ET. **Real concurrency cap: 4-6 active workstreams.** Sixteen numbered tasks exist; only 4–6 should be active workstreams at once. Mail triage (1, 2, 7, 10) and quiz/contacts work (11, 12) may run in parallel; calendar writes (4, 5, 6, 13) stay sequential on the shared calendar path. Allocated slots remain 4 of a 4–6 cap; new tasks 10–16 are tracked at 0 slots until a later reapportionment frees capacity.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -25,17 +25,22 @@ Total allocated slots: **4** of 4-6.
 - 11. Split quiz lists AI healthcare other (in-progress, slots 0)
 - 12. Persistent contacts and resume profile (in-progress, slots 0)
 - 13. Pending send-approval calendar items (awaiting-approval, slots 0)
+- 17. Live interview Zoom-or-phone chase board (Job 3) (in-progress, slots 0)
 
 ### P1 — Calendar, reminders, and USPS
 - 3. USPS Huntington Bank mail tracking (queued, slots 1)
 - 4. Apple Calendar sync no overlaps (in-progress, slots 1)
-- 5. Apple Reminders T minus 5 (queued, slots 0)
+- 5. Apple Reminders T minus 5 (in-progress, slots 0)
 - 14. Apple Calendar Reminders OS permissions (blocked, slots 0)
 - 15. Last three voice call transcripts (in-progress, slots 0)
+- 18. Quiz lifecycle tracker and execution context (Job 2) (for-review, slots 0)
 
 ### P2 — Public-repo and SOP maintenance
 - 8. Public repo and SOP maintenance (in-progress, slots 0)
 - 9. run.exe and discernment-update hook (in-progress, slots 0)
-- 16. run-lib.sh empty NODE_BIN in run_play (queued, slots 0)
+- 16. run-lib.sh empty NODE_BIN in run_play (done, slots 0)
+- 19. SOUL.md MEMORY.md and Tue/Fri SOP update (done, slots 0)
+- 20. Never-idle work-stealing SOP and Ollama run.exe plus Grok TUI handoff protocol (done, slots 0)
+- 21. Wire email-calendar-ops into GbotAR0 hub tree (for-review, slots 0)
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._

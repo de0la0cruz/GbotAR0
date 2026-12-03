@@ -9,6 +9,16 @@ Append-only double ledger. Newest entry at the top. No secrets, phones, private 
 - **Bug found.** On first run every play failed with `run-lib.sh: line 168: : command not found` because `NODE_BIN` is empty inside `run_play` (the resolver ran in a subshell). Workaround: `export NODE_BIN=$(command -v node)` before `./run.exe`. Proper fix: call the node resolver in `run_play` before the `$(...)` lookups. Not patched in this run.
 - **Safety.** Nothing sent; no calendar events or reminders created, edited or deleted; no commit or push.
 
+## 2026-12-03 12:25 PM ET — Job 3 live chase board filed
+
+
+- **Action.** Job 3 read Apple Calendar (Dec 3–31) and the last 4 days of Gmail and iCloud Mail (read-only). Built a live Zoom-or-phone chase board and outreach packet. No mail was sent. No calendar or reminder writes were performed (`[BLOCK:APPROVAL]` / OS calendar and reminder permission still required).
+- **Rule update applied.** A scheduled interview is tracked until a video join link or a phone number is on file. When either arrives, the calendar event is to be updated and the invite link resent to Edgar. Video meetings still get a T−60 flag if the join link is missing; they are not auto-deleted when a phone number is already on file.
+- **Board location.** Gitignored `private/live-chase-board-2026-12-03.md` and workspace `/workspace/calendar-outreach-packet-2026-12-03.md`. Public Task 17 added as the durable pointer so items are not lost. Tasks 4, 5, and 6 received history notes (counts only).
+- **Observed counts (no identities).** Today: 3 remaining video meetings with no join link and no usable phone; 1 video meeting with a contact phone but no confirmed join link; 1 Zoom-ID-only hold (no URL or passcode). Later horizon: additional link-pending holds, hard-block overlaps, and one AI-priority meeting that already has a Meet link and dial-in. New portal threads today: 3 (1 AI-adjacent). T−5 reminder gaps remain on several live meetings.
+- **Evidence.** `node master-task-list/append-task.js --check` and `./scripts/secret-scan.sh` run after filing.
+
+
 ## 2026-12-03 — run.exe + discernment-update
 
 - **Action.** Added root `run.exe` and nested `master-task-list/run.exe` (POSIX bash, chmod +x, `--list` / `--help` / direct plays via local Ollama Qwen). Added `scripts/discern-update.js` (Discerner `127.0.0.1:8795`, Ollama `127.0.0.1:11434` fallback) and write-forward `discerner/` archive. Documented the standing rule that every new app and nested sub-app must ship `run.exe`.
@@ -22,3 +32,5 @@ Append-only double ledger. Newest entry at the top. No secrets, phones, private 
 - **Evidence.** `node master-task-list/append-task.js --check` → CHECK OK (8 tasks, 12 generated files in sync). `./scripts/secret-scan.sh` → SECRET-SCAN OK. Engine smoke: T−60 CANCEL, phone-employer-calls GREEN, overlap refused. CLI `--add` / `--update` / `--check` verified on a throwaway copy.
 - **Browser verification (2026-12-03).** Tabs hide correctly; T−60 CANCEL is visible until watch runs; next-open-slot is in the future; weekend / Wednesday-before-11 / 5 PM end / 15-minute gap / Tue-Thu 6–7 PM hard block all refuse; mobile 390px does not overflow.
 - **Not done.** Live Gmail / iCloud / USPS / Apple Calendar adapters (require git-ignored credentials and Edgar's approval). Demo board uses synthetic fixtures only.
+
+- 2026-12-03 12:50 PM ET — t22u: added SOUL.md, MEMORY.md, app.manifest.json; SOP §12-14 (Tue/Fri block, never-idle work-stealing, Ollama + Grok TUI handoff); fixed run-lib.sh NODE_BIN; hub registry.json + EXTERNAL-REPOS.md rows added; ledger merged to 21 tasks (Studio + box). Nothing committed or pushed.

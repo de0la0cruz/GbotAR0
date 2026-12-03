@@ -1,12 +1,18 @@
 # GIT-TREE — Email & Calendar Operations
 
-Standalone public Git tree. Histories are **not** merged with GbotAR0, AGNG2, or Chaucer. Chaucer supplies *structure*; GbotAR0 supplies *modus operandi* and the master-task-list schema. This repo is the source of truth for Email & Calendar Operations.
+Connected Git tree. Inside the **GbotAR0 hub** it is a path-scoped tree at `apps/email-calendar-ops/` (same convention as `apps/regex`, `apps/fotos-fam`, `apps/latest-in-ai`, and the other per-chat trees: one `app.manifest.json`, an entry in `apps/registry.json`, a row in `EXTERNAL-REPOS.md`, no nested `.git`, no `.gitmodules`). Its public mirror is the separate repository `https://github.com/de0la0cruz/email-calendar-ops.git` (`main`, public-safe files only); host copies are file mirrors, not clones. Histories are **not** merged with GbotAR0, AGNG2, or Chaucer. Chaucer supplies *structure*; GbotAR0 supplies *modus operandi* and the master-task-list schema. This repo is the source of truth for Email & Calendar Operations.
 
 ## Layout
 
 ```
 .
 ├── README.md
+├── SOUL.md                          # who the agent is: principles, guardrails
+├── MEMORY.md                        # durable public-safe standing rules and host map
+├── app.manifest.json                # GbotAR0 per-app manifest (git-tree scope, hosts, entrypoints)
+├── QUIZ-LIFECYCLE-TRACKER.md        # quiz/application lifecycle (public-safe view)
+├── QUIZ-EXECUTION-CONTEXT.md        # handoff context for quiz execution
+├── quiz-lifecycle-tracker.json
 ├── INSTRUCTIONS.md
 ├── REFERENCE.md
 ├── PLAYBOOK.md
@@ -14,7 +20,7 @@ Standalone public Git tree. Histories are **not** merged with GbotAR0, AGNG2, or
 ├── TASKS.json
 ├── execution-log.md
 ├── GIT-TREE.md
-├── SOP.md
+├── SOP.md                           # incl. §12 Tue/Fri block, §13 never-idle, §14 Ollama + Grok TUI handoff
 ├── MODUS-OPERANDI.md
 ├── SOP-OllamaDefault.md
 ├── DISCERNER.md
@@ -43,7 +49,7 @@ Standalone public Git tree. Histories are **not** merged with GbotAR0, AGNG2, or
 │   ├── modus-operandi.md
 │   ├── sops.md
 │   ├── reapportionment.md
-│   └── tasks/
+│   └── tasks/                       # one file per task; full numbered list in MASTER-TASK-LIST.md
 │       ├── 001-gmail-triage-last-4-days.md
 │       ├── 002-icloud-mail-triage-last-4-days.md
 │       ├── 003-usps-huntington-bank-mail-tracking.md
@@ -69,7 +75,7 @@ Standalone public Git tree. Histories are **not** merged with GbotAR0, AGNG2, or
 2. Secret-pattern scan (`./scripts/secret-scan.sh`) of the tree must come back clean before every commit. A hit halts the commit.
 3. `master-task-list.json` is the machine source of truth. Markdown under `master-task-list/` is regenerated (`node master-task-list/append-task.js --regen`). Do not hand-edit generated files and then skip `--check`.
 4. `execution-log.md` is append-only (double-ledger with the master task list).
-5. Live credentials, `.env`, and `config.local.json` are git-ignored and must never be added.
+5. Live credentials, `.env`, and `config.local.json` are git-ignored and must never be added. Personal deliverables (contact file, mail sweeps, quiz packets) are git-ignored host-local files (see `.gitignore`); `secret-scan.sh` skips exactly those patterns and `./private/`.
 6. Rhizomic links (read-only pointers, not history merges): public GbotAR0 hub; Chaucer as a local structure model, not a git remote of this tree.
 7. **`run.exe` is required** at the root of every new app and nested sub-app (POSIX `#!/usr/bin/env bash`, `chmod +x`, `--list` / `--help` / direct plays via Ollama).
 8. Chat-driven updates go through `scripts/discern-update.js` first (Discerner `127.0.0.1:8795` or Ollama `127.0.0.1:11434`). Write-forward only.
@@ -83,3 +89,10 @@ When a path cannot be written, append a line to `execution-log.md`:
 ```
 
 Known codes: `SECRETS`, `OVERLAP`, `HARDBLOCK`, `MISSING-LINK`, `APPROVAL`, `PORTAL`, `USPS-IMAGE`, `OLLAMA`.
+
+## Hub wiring (2026-12-03)
+
+- Hub: `https://github.com/de0la0cruz/GbotAR0.git` (`main`). This tree commits by explicit path under the Standing Git-Tree Update Rule; never force-push.
+- Manifest: `app.manifest.json`. Registry: `apps/registry.json` (hub). Link table: `EXTERNAL-REPOS.md` (hub).
+- Files that are git-ignored by this tree's `.gitignore` never stage, including when the hub's auto-sync runs.
+- Hygiene before any commit: `./scripts/secret-scan.sh` -> `SECRET-SCAN OK`; `node master-task-list/append-task.js --check` -> `CHECK OK`; `./run.exe --list` clean.
