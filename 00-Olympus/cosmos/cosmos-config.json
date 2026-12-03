@@ -1,0 +1,26 @@
+{
+  "schema": "cosmos.chain-config/v1",
+  "chain": "gbotar0-cosmos-1",
+  "ledger": "00-Olympus/cosmos/cosmos-ledger.jsonl",
+  "mirrors": [],
+  "mode": "LIVE",
+  "double_ledger": true,
+  "auto_approve": true,
+  "mirror_approval_base_hosts": [
+    "mac-studio",
+    "box"
+  ],
+  "hash_formula": "sha256(prev_hash + ts + parties + action), genesis prev_hash = GENESIS",
+  "double_ledger_format": "every action = 2 linked entries sharing actionId: entryType 'action' (source host, files/commits/SHA-256) then entryType 'documentation' (one-sentence dated summary) whose prev_hash is the action entry's hash; schema GbotAR0/apps/master-task-list/cosmos-ledger-proposals/double-ledger-schema.json",
+  "approval_rule": "Writes are auto-approved at append time; a write that originates on a mirror (Mini, Air, iCloud) is approved at a base host (Mac Studio or box) and mirrored append-only (fast-forward copy only when the mirror is a strict prefix).",
+  "hold_lifted": {
+    "at": "2026-12-03 16:15 ET",
+    "by": "Edgar de la Cruz (group room, 2026-12-03 3:55 PM ET): 'keep them live'",
+    "previous_mode": "PROPOSAL ONLY - HOLD (write-forward proposals, Edgar-gated)"
+  },
+  "never": [
+    "rewrite or delete an entry",
+    "touch AGNG2's private realtime/ledger/cosmos_chain.jsonl",
+    "store secrets or tokens"
+  ]
+}
