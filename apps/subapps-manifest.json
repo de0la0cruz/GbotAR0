@@ -1,0 +1,604 @@
+{
+  "schema": "gbotar0.subapps.manifest/v1",
+  "task": "GAR-79",
+  "title": "GbotAR0 themed sub-app consolidation registry",
+  "generated": "2026-12-03T08:33:00-05:00",
+  "timezone": "America/Detroit",
+  "mode": "write-forward-only",
+  "rigor": "maximum",
+  "status": "plan-only",
+  "authority": {
+    "source": "voice:call-305d435e-fa81-40b3-9f0d-1e532bd41afd",
+    "plan": "apps/SUBAPP-CONSOLIDATION-PLAN.md"
+  },
+  "deletions": "zero — no moves or deletions in this GAR; source folders stay in place; quarantined-in-place is an additive status flag only",
+  "counts": {
+    "chaucerAppsDirectoriesAudited": 70,
+    "chaucerAppFolders": 69,
+    "chaucerAssetsFolder": 1,
+    "chaucerRegistryApps": 63,
+    "gbotar0ExistingAppFolders": 16,
+    "gbotar0RegisteredInRegistryJson": 9,
+    "gbotar0UnregisteredStubs": 7,
+    "gbotar0RhizomicLinks": 1,
+    "existingItemsCounted": 17,
+    "foldersStayingAsOwnSubapp": 8,
+    "foldersGroupedIntoWrappers": 8,
+    "newWrapperSubapps": 3,
+    "themedSubApps": 11,
+    "preservedRhizomicLinks": 1,
+    "resultingApplicationUnits": 12,
+    "olympusAnnexPreserved": 1
+  },
+  "preserve": [
+    "00-Olympus/",
+    "apps/voice-memo-bot-link.json",
+    "apps/INDEX.md",
+    "AGNG2 separation (pointer only; no history merge)"
+  ],
+  "doNotTouch": [
+    "GbotAR0/recovered-ledger/",
+    "GbotAR0/master-task-list/",
+    "GbotAR0/apps/master-task-list/",
+    "GbotAR0/00-Olympus/backend/",
+    "SOP-OllamaDefault.md",
+    "apps/voice-memo-bot-link.json (contents)",
+    "AGNG2 working trees listed in EXTERNAL-REPOS.md"
+  ],
+  "hosts": {
+    "mac_studio": {
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "path": "~/Desktop/GbotAR0/apps/",
+      "role": "canonical"
+    },
+    "linux_box": {
+      "path": "/workspace/GbotAR0/apps/",
+      "role": "canonical-mirror"
+    },
+    "macbook_air": {
+      "machineId": "9a4a92f7-c8b9-4095-aca1-cbaf0587a54d",
+      "path": "~/Desktop/GbotAR0/apps/",
+      "role": "mirror-later"
+    },
+    "mac_mini": {
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "path": "~/Desktop/GbotAR0/apps/",
+      "role": "lean-mirror-later",
+      "constraint": "below 5 GB free-disk floor; no media, no staging"
+    }
+  },
+  "ollamaDefault": {
+    "sop": "SOP-OllamaDefault.md",
+    "sopTask": "GAR-76",
+    "editSopInThisGar": false,
+    "endpoint": "http://127.0.0.1:11434",
+    "doNotUseHostname": "localhost",
+    "rule": "Whenever GbotAR0 or Chaucer are called on — including from this app, the Muse app, Mesh, or any autonomous runner, prompted or unprompted — route execution through host-local Ollama by default.",
+    "models": {
+      "mac_studio": "qwen3-coder:30b",
+      "mac_mini": "qwen2.5:7b-instruct",
+      "macbook_air": "qwen2.5-coder:7b",
+      "linux_box": "qwen2.5:1.5b-instruct"
+    },
+    "launchers": {
+      "gbotar0": "apps/gbot-s1-status-monitor/ollama-qwen/",
+      "chaucer_studio": "~/Desktop/Chaucer/ollama-qwen-sync/",
+      "chaucer_box": "/workspace/chaucer/ollama-qwen-sync/"
+    }
+  },
+  "realtimeBackend": {
+    "canonicalPair": [
+      "mac_studio",
+      "linux_box"
+    ],
+    "claimRule": "SHA-256 read-back must match before a mirror is claimed",
+    "mirrorsLater": [
+      "macbook_air",
+      "mac_mini"
+    ],
+    "olympusEvents": "00-Olympus/backend/ (GAR-78; do not modify in this GAR)",
+    "chaucerRealtime": "~/Desktop/Chaucer/REALTIME/olympus-events.ndjson (counterpart; do not overwrite from GbotAR0 in this GAR)",
+    "fiveMinuteAutoCommit": "not enabled by this plan; reserved for a later GAR, never force-push"
+  },
+  "quarantineRules": {
+    "writeForwardOnly": true,
+    "moves": false,
+    "deletions": false,
+    "forcePush": false,
+    "historyMergeAcrossTrees": false,
+    "quarantinedInPlaceMeaning": "additive status flag only; files remain at their current paths",
+    "deletionRequires": "a separate explicit approval from Edgar after verification; not part of this plan"
+  },
+  "migrationPhases": [
+    {
+      "phase": 0,
+      "gar": "GAR-79",
+      "status": "this-file",
+      "actions": [
+        "Write SUBAPP-CONSOLIDATION-PLAN.md and subapps-manifest.json",
+        "Verify SHA-256 parity between Studio and box",
+        "Do not move, delete, commit, or push"
+      ]
+    },
+    {
+      "phase": 1,
+      "status": "later",
+      "actions": [
+        "Create additive wrapper folders operations-console, four-host-watchtower, posting-command with README, app.manifest.json, and LINKS.md pointing at source folders",
+        "Canonical Studio + box, then mirrors"
+      ]
+    },
+    {
+      "phase": 2,
+      "status": "later",
+      "actions": [
+        "Additively extend apps/registry.json with the three new slugs and theme fields; do not remove existing slugs",
+        "Add a themed sub-apps section to apps/INDEX.md"
+      ]
+    },
+    {
+      "phase": 3,
+      "status": "later",
+      "actions": [
+        "Declare ollamaDefault and realtime hooks in each wrapper manifest",
+        "Do not edit SOP-OllamaDefault.md or 00-Olympus/backend/"
+      ]
+    },
+    {
+      "phase": 4,
+      "status": "later-optional",
+      "actions": [
+        "After Edgar verifies a wrapper, mark absorbed stubs quarantined-in-place in the manifest",
+        "Never auto-delete"
+      ]
+    }
+  ],
+  "subapps": [
+    {
+      "slug": "operations-console",
+      "title": "Operations Console",
+      "status": "planned-wrapper",
+      "canonicalPath": "apps/operations-console/",
+      "existsOnDisk": false,
+      "absorbs": [
+        {
+          "slug": "gbot-s1-status-monitor",
+          "path": "apps/gbot-s1-status-monitor/",
+          "registered": true,
+          "stayInPlace": true
+        },
+        {
+          "slug": "gbotq1-queue-manager",
+          "path": "apps/gbotq1-queue-manager/",
+          "registered": true,
+          "stayInPlace": true
+        },
+        {
+          "slug": "status-and-queues",
+          "path": "apps/status-and-queues/",
+          "registered": false,
+          "stayInPlace": true
+        }
+      ],
+      "chaucerCounterparts": [
+        {
+          "slug": "operations-console",
+          "path": "~/Desktop/Chaucer/Apps/operations-console/"
+        },
+        {
+          "slug": "operations-deck",
+          "path": "~/Desktop/Chaucer/Apps/operations-deck/"
+        },
+        {
+          "slug": "agent-board",
+          "path": "~/Desktop/Chaucer/Apps/agent-board/"
+        },
+        {
+          "slug": "backend-progress",
+          "path": "~/Desktop/Chaucer/Apps/backend-progress/"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/operations-console/",
+        "linux_box": "/workspace/GbotAR0/apps/operations-console/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/operations-console/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/operations-console/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "four-host-watchtower",
+      "title": "Four-Host Watchtower",
+      "status": "planned-wrapper",
+      "canonicalPath": "apps/four-host-watchtower/",
+      "existsOnDisk": false,
+      "absorbs": [
+        {
+          "slug": "four-host-ops",
+          "path": "apps/four-host-ops/",
+          "registered": false,
+          "stayInPlace": true
+        },
+        {
+          "slug": "github-security-sync",
+          "path": "apps/github-security-sync/",
+          "registered": false,
+          "stayInPlace": true
+        }
+      ],
+      "chaucerCounterparts": [
+        {
+          "slug": "hosts-watchtower",
+          "path": "~/Desktop/Chaucer/Apps/hosts-watchtower/"
+        },
+        {
+          "slug": "aikido-security",
+          "path": "~/Desktop/Chaucer/Apps/aikido-security/"
+        },
+        {
+          "slug": "audit-trail",
+          "path": "~/Desktop/Chaucer/Apps/audit-trail/",
+          "role": "partial-evidence"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/four-host-watchtower/",
+        "linux_box": "/workspace/GbotAR0/apps/four-host-watchtower/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/four-host-watchtower/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/four-host-watchtower/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true,
+      "constraints": [
+        "Mac Mini below 5 GB floor: never stage or buffer there"
+      ]
+    },
+    {
+      "slug": "posting-command",
+      "title": "Posting Command",
+      "status": "planned-wrapper",
+      "canonicalPath": "apps/posting-command/",
+      "existsOnDisk": false,
+      "absorbs": [
+        {
+          "slug": "social-posting",
+          "path": "apps/social-posting/",
+          "registered": false,
+          "stayInPlace": true
+        },
+        {
+          "slug": "podcast-weekly-ai",
+          "path": "apps/podcast-weekly-ai/",
+          "registered": false,
+          "stayInPlace": true
+        },
+        {
+          "slug": "publishing-skeleton",
+          "path": "apps/publishing-skeleton/",
+          "registered": false,
+          "stayInPlace": true
+        }
+      ],
+      "rhizomicLinks": [
+        {
+          "slug": "voice-memo-bot",
+          "record": "apps/voice-memo-bot-link.json",
+          "mergeHistories": false
+        }
+      ],
+      "chaucerCounterparts": [
+        {
+          "slug": "posting-command",
+          "path": "~/Desktop/Chaucer/Apps/posting-command/"
+        },
+        {
+          "slug": "podcast-video-posting",
+          "path": "~/Desktop/Chaucer/Apps/podcast-video-posting/"
+        },
+        {
+          "slug": "the-listening-hall",
+          "path": "~/Desktop/Chaucer/Apps/the-listening-hall/"
+        },
+        {
+          "slug": "daily-series-stage",
+          "path": "~/Desktop/Chaucer/Apps/daily-series-stage/"
+        },
+        {
+          "slug": "video-atelier",
+          "path": "~/Desktop/Chaucer/Apps/video-atelier/"
+        },
+        {
+          "slug": "narration-studio",
+          "path": "~/Desktop/Chaucer/Apps/narration-studio/"
+        },
+        {
+          "slug": "mushroom-channel",
+          "path": "~/Desktop/Chaucer/Apps/mushroom-channel/"
+        },
+        {
+          "slug": "les-bonheurs-podcast",
+          "path": "~/Desktop/Chaucer/Apps/les-bonheurs-podcast/"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/posting-command/",
+        "linux_box": "/workspace/GbotAR0/apps/posting-command/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/posting-command/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/posting-command/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true,
+      "constraints": [
+        "publishing media extras stay outside this tree",
+        "Mini mirrors stay lean (no media)"
+      ]
+    },
+    {
+      "slug": "voice-live-transcript",
+      "title": "Voice Live Transcript",
+      "status": "preserved-standalone",
+      "canonicalPath": "apps/voice-live-transcript/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "chaucerCounterparts": [
+        {
+          "slug": "answering-bell",
+          "path": "~/Desktop/Chaucer/Apps/answering-bell/"
+        },
+        {
+          "slug": "REALTIME",
+          "path": "~/Desktop/Chaucer/REALTIME/",
+          "role": "event-stream"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/voice-live-transcript/",
+        "linux_box": "/workspace/GbotAR0/apps/voice-live-transcript/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/voice-live-transcript/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/voice-live-transcript/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "memory-archive",
+      "title": "Memory Archive",
+      "status": "preserved-standalone",
+      "canonicalPath": "apps/memory-archive/",
+      "existsOnDisk": true,
+      "registered": false,
+      "absorbs": [],
+      "doNotAbsorb": [
+        "GbotAR0/recovered-ledger/"
+      ],
+      "chaucerCounterparts": [
+        {
+          "slug": "archive-and-ledger",
+          "path": "~/Desktop/Chaucer/Apps/archive-and-ledger/"
+        },
+        {
+          "slug": "archive-vault",
+          "path": "~/Desktop/Chaucer/Apps/archive-vault/"
+        },
+        {
+          "slug": "conversation-archive",
+          "path": "~/Desktop/Chaucer/Apps/conversation-archive/"
+        },
+        {
+          "slug": "journal",
+          "path": "~/Desktop/Chaucer/Apps/journal/"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/memory-archive/",
+        "linux_box": "/workspace/GbotAR0/apps/memory-archive/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/memory-archive/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/memory-archive/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "latest-in-ai",
+      "title": "Latest in AI",
+      "status": "preserved-standalone",
+      "canonicalPath": "apps/latest-in-ai/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "chaucerCounterparts": [
+        {
+          "slug": "latest-in-ai",
+          "path": "~/Desktop/Chaucer/Apps/latest-in-ai/"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/latest-in-ai/",
+        "linux_box": "/workspace/GbotAR0/apps/latest-in-ai/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/latest-in-ai/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/latest-in-ai/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "regex",
+      "title": "REGEX",
+      "status": "preserved-standalone",
+      "canonicalPath": "apps/regex/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "chaucerCounterparts": [
+        {
+          "slug": "REGEX-runtime",
+          "path": "~/Desktop/Chaucer/REGEX-runtime/"
+        },
+        {
+          "slug": "REGEX-REGISTRY",
+          "path": "~/Desktop/Chaucer/REGEX-REGISTRY.md"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/regex/",
+        "linux_box": "/workspace/GbotAR0/apps/regex/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/regex/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/regex/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "fotos-fam",
+      "title": "Fotos - Fam",
+      "status": "preserved-standalone",
+      "canonicalPath": "apps/fotos-fam/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "chaucerCounterparts": [
+        {
+          "slug": "family-desk",
+          "path": "~/Desktop/Chaucer/Apps/family-desk/",
+          "role": "partial"
+        },
+        {
+          "slug": "sibling-channels",
+          "path": "~/Desktop/Chaucer/Apps/sibling-channels/",
+          "role": "partial"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/fotos-fam/",
+        "linux_box": "/workspace/GbotAR0/apps/fotos-fam/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/fotos-fam/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/fotos-fam/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "pornotheologist",
+      "title": "pornotheologist",
+      "status": "preserved-standalone",
+      "canonicalPath": "apps/pornotheologist/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "chaucerCounterparts": [],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/pornotheologist/",
+        "linux_box": "/workspace/GbotAR0/apps/pornotheologist/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/pornotheologist/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/pornotheologist/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "agng2-maintainer",
+      "title": "AGNG2 Maintainer",
+      "status": "preserved-pointer-only",
+      "canonicalPath": "apps/agng2-maintainer/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "chaucerCounterparts": [],
+      "externalRepo": {
+        "name": "AGNG2",
+        "url": "https://github.com/de0la0cruz/agng-corpus-architect.git",
+        "linkType": "manifest-and-EXTERNAL-REPOS-only",
+        "mergeHistories": false
+      },
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/agng2-maintainer/",
+        "linux_box": "/workspace/GbotAR0/apps/agng2-maintainer/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/agng2-maintainer/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/agng2-maintainer/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    },
+    {
+      "slug": "master-task-list",
+      "title": "Master Task List",
+      "status": "preserved-do-not-touch",
+      "canonicalPath": "apps/master-task-list/",
+      "existsOnDisk": true,
+      "registered": true,
+      "absorbs": [],
+      "doNotTouch": true,
+      "reason": "GAR-77 — this GAR must not modify apps/master-task-list/ or GbotAR0/master-task-list/",
+      "chaucerCounterparts": [
+        {
+          "slug": "master-task-list",
+          "path": "~/Desktop/Chaucer/Apps/master-task-list/"
+        },
+        {
+          "slug": "critical-list",
+          "path": "~/Desktop/Chaucer/Apps/critical-list/"
+        },
+        {
+          "slug": "completed-hall",
+          "path": "~/Desktop/Chaucer/Apps/completed-hall/"
+        }
+      ],
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/apps/master-task-list/",
+        "linux_box": "/workspace/GbotAR0/apps/master-task-list/",
+        "macbook_air": "~/Desktop/GbotAR0/apps/master-task-list/",
+        "mac_mini": "~/Desktop/GbotAR0/apps/master-task-list/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    }
+  ],
+  "rhizomicLinks": [
+    {
+      "slug": "voice-memo-bot",
+      "title": "Voice Memo Bot",
+      "status": "rhizomic-link-only",
+      "record": "apps/voice-memo-bot-link.json",
+      "index": "apps/INDEX.md",
+      "canonicalPath": null,
+      "github": "https://github.com/de0la0cruz/voice-memo-bot",
+      "gitTree": "separate (never merge histories)",
+      "agentId": "8a01d3ab-2b17-4fbc-bd04-e197024fc3b4",
+      "themedHome": "posting-command (link only; not absorbed)",
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/voice-memo-bot",
+        "linux_box": "/workspace/voice-memo-bot",
+        "macbook_air": "~/Desktop/voice-memo-bot",
+        "mac_mini": "~/Desktop/voice-memo-bot"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    }
+  ],
+  "annexes": [
+    {
+      "slug": "00-Olympus",
+      "title": "Olympus",
+      "status": "preserved-annex",
+      "canonicalPath": "00-Olympus/",
+      "notUnderApps": true,
+      "doNotTouch": [
+        "00-Olympus/backend/"
+      ],
+      "chaucerCounterpart": {
+        "slug": "00-Olympian",
+        "path": "~/Desktop/Chaucer/00-Olympian/"
+      },
+      "hostMirrors": {
+        "mac_studio": "~/Desktop/GbotAR0/00-Olympus/",
+        "linux_box": "/workspace/GbotAR0/00-Olympus/",
+        "macbook_air": "~/Desktop/GbotAR0/00-Olympus/",
+        "mac_mini": "~/Desktop/GbotAR0/00-Olympus/"
+      },
+      "ollamaDefault": true,
+      "realtimeHooks": true
+    }
+  ]
+}
