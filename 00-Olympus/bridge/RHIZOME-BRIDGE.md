@@ -37,4 +37,4 @@ entry A (action): source host, files, commits, SHA-256; entry B (documentation):
 - no secrets / PENDING-JOB-QUIZZES* in public repos
 - Mini kept above 5 GiB free
 
-AGNG2 Cosmos reference: `agng2-ledger-1` height 17, tip `457ba02264c1…` (read-only).
+AGNG2 Cosmos reference: `agng2-ledger-1` height 20, tip `65c7c2d440d0…` (read-only).

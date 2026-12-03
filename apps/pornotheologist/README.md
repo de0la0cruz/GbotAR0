@@ -26,3 +26,9 @@ Entrypoints: `read-account` (read); `draft-longform` (draft); `coordinate` (coor
 ## Publishing rule
 
 Reads and drafts only. Any post or reply goes to Edgar as a ready-made intent link; nothing is published without his explicit OK.
+
+## Standalone repo (v1.0.0, 2026-12-03)
+- Repo: [de0la0cruz/pornotheologist](https://github.com/de0la0cruz/pornotheologist) — SOUL, MODUS_OPERANDI, SOP, MEMORY,
+  CONTEXT_DUMP, MASTER_TASK_LIST, `discern.py`, `runner/`, Cosmos double-ledger `pornotheologist-ledger-1`.
+- Pointer files here: `standalone.manifest.json` (ledger tip mirror), `RHIZOME_BRIDGE.json` (GbotAR0 · Chaucer · AGNG2 pointers only).
+- `run.exe` here is the shared GbotAR0 launcher file, byte-identical to the repo's `run.exe`.
