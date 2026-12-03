@@ -226,5 +226,26 @@
       "voice-memo-bot"
     ],
     "cosmos_rule": "Ledgers report VALID (hash-verified); LIVE reserved for verified running end-to-end services."
+  },
+  "claude_backend_bridge": {
+    "app_path": "apps/claude-backend-bridge",
+    "script": "apps/claude-backend-bridge/claude_bridge.py",
+    "hook_binary": "~/.local/bin/claude-backend-hook",
+    "hook_events": [
+      "UserPromptSubmit",
+      "PostToolUse",
+      "Stop"
+    ],
+    "realtime_feed": "00-Olympus/bridge/claude-actions.jsonl",
+    "cosmos_ledger": "apps/claude-backend-bridge/ledger/cosmos_chain.jsonl",
+    "chain_id": "claude-bridge-ledger-1",
+    "pointer_filename": "claude-backend.json",
+    "hosts": [
+      "studio",
+      "mini",
+      "air",
+      "box"
+    ],
+    "updated_at": "2026-12-03"
   }
 }
