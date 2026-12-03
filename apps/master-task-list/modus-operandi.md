@@ -1,0 +1,17 @@
+# Modus Operandi
+
+Standing operating style for GbotAR0 (updated 2026-12-02 7:30 PM ET). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
+
+1. **Write-forward only, no undo.** Move forward; never destroy the path behind. No overwrites of unrelated files; changes append. _(source: archive §0, SOP-Parallelism)_
+2. **Zero deletions until verified and approved.** Nothing is deleted until the forward copy is verified and Edgar explicitly approves cleanup. Originals stay until proof lands. _(source: archive preamble)_
+3. **Four-host topology and maximization.** Studio (heavy, canonical), Mini (source/live, tight disk), Air (light), Linux box (coordination, canonical for cloud). Use all four; no host idles; one writer per path. _(source: SOP-Four-Host-Maximization)_
+4. **Per-prompt governance.** Every prompt or significant action updates the git tree, master task list, SOPs and modus operandi; commit by explicit path; push without force after verification. _(source: QUEUE_STATE.md, SOP-GitArchitecture)_
+5. **Rhizomic separation of GbotAR0 and AGNG2.** Separate repos, histories and working dirs; AGNG2 referenced by URL/path only (EXTERNAL-REPOS.md). AGNG2 quarantined secrets (32 tokens / 62 keys, counts only) never touched from GbotAR0. _(source: SOP-GitArchitecture)_
+6. **Native MCP first, browser fallback.** Route to a host with a native app/MCP; otherwise Chrome/Safari on the signed-in host; otherwise ask Edgar. Never bypass sign-in or copy session tokens. _(source: SOP-NativeMCP-BrowserFallback)_
+7. **Zero fabrication.** Never invent GREEN or LIVE. Report only observed counts, hashes and statuses; say what was not verified. _(source: archive preamble ("proof, not vibes"))_
+8. **Real concurrency cap.** 4-6 active workstreams; 45 is aspirational; 1,000 is not possible. Parallel only on disjoint paths/hosts/read-only work; sequential for shared paths and verification gates. _(source: SOP-Parallelism, SOP-Sequentialism)_
+9. **Approval gates for outward actions.** Posting, purchases, payments, public repos, chain writes and deletions need Edgar explicit approval. Proposals are emitted instead. _(source: SOP-NativeMCP-BrowserFallback, live-call instructions Dec 2)_
+10. **Isolation of rooms.** AI activity (ai-activity/) and Edgar messages (edgar-messages/) are stored separately; no secrets or verbatim private text in the repo. _(source: live-call instruction Dec 2 7:22 PM ET)_
+11. **Double-ledger Cosmos recording.** Every action in and out is two linked entries (action + documentation) sharing one actionId; written only after Edgar approval. _(source: live-call instruction Dec 2 7:26 PM ET)_
+
+_Part of the [Master Task List](MASTER-TASK-LIST.md)._
