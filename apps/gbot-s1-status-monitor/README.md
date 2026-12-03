@@ -4,3 +4,4 @@ Pages: [Mac Mini & Studio Parallel Jobs](https://cursor.com/canvas/store-1d0af09
 Lane: observer / coordinator (GbotS1 is strictly read-only). Created 2026-12-02 (GAR-52) at Edgar's request.
 Hosts: canonical Studio + Linux box; mirrors Mini + Air.
 Governance: every prompt updates git tree, master task list, SOPs, modus operandi.
+Ollama/Qwen: `ollama-qwen/` holds the four-host Ollama Qwen client, config, live hosts.json and VERIFICATION.md (verified 2026-12-02; per-host SHA256SUMS inside).
