@@ -1,0 +1,87 @@
+{
+  "schema": "gbotar0.app.manifest/v1",
+  "app": "master-task-list",
+  "title": "Master Task List (GAR-61)",
+  "task": "GAR-61",
+  "generated": "2026-12-02T19:35:00-05:00",
+  "timezone": "America/Detroit",
+  "agent": {
+    "name": "GbotAR0",
+    "id": "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa"
+  },
+  "role": "Versioned Git-tree master task list for GbotAR0: one file per numbered task, JSON store, modus operandi, SOPs, reapportionment, isolated ai-activity/ and edgar-messages/ rooms, Cosmos double-ledger proposals (proposal-only).",
+  "gitTree": {
+    "scope": "path-scoped tree apps/master-task-list/ inside the GbotAR0 hub",
+    "hub": "https://github.com/de0la0cruz/GbotAR0.git",
+    "branch": "main",
+    "standaloneRepo": null,
+    "standaloneRepoStatus": "not created; a separate repo needs Edgar's approval",
+    "agng2HistoryMerged": false
+  },
+  "rhizomic": {
+    "hub": {
+      "name": "GbotAR0",
+      "github": "https://github.com/de0la0cruz/GbotAR0.git",
+      "linkType": "parent app"
+    },
+    "links": [
+      {
+        "name": "AGNG2",
+        "role": "separate quarantined tree (external reference only)",
+        "github": "https://github.com/de0la0cruz/agng-corpus-architect.git",
+        "linkType": "manifest-only (no submodule, no vendored files, no shared .git)"
+      }
+    ],
+    "recordedIn": [
+      "EXTERNAL-REPOS.md",
+      "apps/registry.json"
+    ],
+    "boundary": "AGNG2 is referenced by URL/path only; its quarantined credentials are never referenced here."
+  },
+  "entrypoints": [
+    {
+      "name": "check",
+      "kind": "verify",
+      "command": "node apps/master-task-list/append-task.js --check",
+      "note": "validates JSON and that generated Markdown is in sync"
+    },
+    {
+      "name": "regen",
+      "kind": "local-write",
+      "command": "node apps/master-task-list/append-task.js --regen",
+      "note": "regenerates Markdown from master-task-list.json"
+    },
+    {
+      "name": "add",
+      "kind": "local-write",
+      "command": "node apps/master-task-list/append-task.js --add --title \"...\" [--commit]",
+      "note": "appends a task; --commit makes a path-scoped local git commit, never pushes"
+    },
+    {
+      "name": "update",
+      "kind": "local-write",
+      "command": "node apps/master-task-list/append-task.js --update <id> --status <s> --note \"...\" [--commit]",
+      "note": "adds a history entry; nothing is deleted"
+    }
+  ],
+  "sops": [
+    "SOP-GitArchitecture",
+    "SOP-Parallelism",
+    "SOP-Sequentialism",
+    "SOP-WorkStealing",
+    "SOP-Four-Host-Maximization",
+    "SOP-NativeMCP-BrowserFallback"
+  ],
+  "hostTopology": {
+    "canonical": [
+      "Mac Studio (46e57831-ef46-426d-857d-81572bbb9e31)",
+      "Linux box"
+    ],
+    "mirrors": [
+      "Mac Mini (ec55850d-8914-40e2-afb3-bdf0e8476172)",
+      "MacBook Air (9a4a92f7-c8b9-4095-aca1-cbaf0587a54d)"
+    ],
+    "writeRule": "edit canonical only; mirrors read-mostly; one git writer per repo; zero deletions until verified; Mini gets tiny text/JSON only (under the 5 GB floor)"
+  },
+  "secrets": "none"
+}
