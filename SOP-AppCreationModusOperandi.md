@@ -230,3 +230,22 @@ The Discerner runs locally, on the host that observed the event, per `SOP-Ollama
 ---
 
 *End of SOP-AppCreationModusOperandi. Effective 2026-12-03. Authority: live voice call `voice:call-305d435e-fa81-40b3-9f0d-1e532bd41afd` (GAR-80), including the Discerner Protocol refinement. Siblings: SOP-GitArchitecture, SOP-OllamaDefault.*
+
+---
+
+## Addendum 2026-12-03 (EMA-3) — Standing rule: every app and nested sub-app ships `run.exe`
+
+**Authority.** Edgar de la Cruz, 2026-12-03 (America/Detroit), via the Email & Calendar Ops request: every application inside GbotAR0 and Chaucer, and every nested sub-app within them, must have a `run.exe` that runs all of that app's play commands through Ollama, now and every time a new app is created. Write-forward only; this addendum is appended and changes nothing above it.
+
+**Rule (binds every new app and every nested sub-app created from this date on):**
+
+1. **`run.exe` Ollama runner.** Each app folder, and each nested sub-app folder, contains an executable `run.exe` (`#!/usr/bin/env bash`, `chmod +x`). It reads that folder's own `PLAYBOOK.md`, `INSTRUCTIONS.md`, `REFERENCE.md`, `TASKS.json` and `README.md`. It supports `./run.exe --list`, `./run.exe --help`, `./run.exe --dry-run <cmd>` and `./run.exe <play-command> [args...]`. A play command calls `${OLLAMA_HOST:-http://127.0.0.1:11434}/api/generate` with the installed Qwen model: `OLLAMA_MODEL` if set, otherwise auto-detected from `/api/tags` (host default first: `qwen3-coder:30b`, `qwen2.5:7b-instruct`, `qwen2.5-coder:7b`, `qwen2.5:1.5b-instruct`, then any `qwen*`), with fallback `qwen2.5:latest` / `qwen3:latest`. The model step is classify/plan-only (SOP-OllamaDefault §5.4/§5.7). Every run is appended write-forward to that folder's `execution-log.md`. The runner never reads `.env`, `.credentials`, or `AG_NG_GITHUB_TOKEN`.
+2. **Never overwrite a custom `run.exe`.** Installers skip any folder that already has one (file or symlink) and report it as skipped.
+3. **Docs and play card kept current.** The app's `INSTRUCTIONS.md`, `REFERENCE.md`, `PLAYBOOK.md` and `PLAY.html` are created or updated in the same act as the app, and list its play commands in a form `run.exe` can parse: backticked `` `NAME: command` `` forms, `N. ns.command — description` lines, `## Play: <name>` headings, or `TASKS.json` entries.
+4. **Discernment-update hook.** Every chat prompt and response is evaluated by the dedicated discernment agent (Discerner Protocol above, with `./run.exe discern "<prompt>"` as the local Ollama classify-only fallback) to decide whether it should update this app, its docs, its play card and its work tree. A "no update" outcome is logged as a decision. A "yes" outcome is filed forward under the guardrails in §5.7.
+5. **Mirroring and Git.** New apps and their `run.exe` files are mirrored write-forward to Studio, Mini (5 GB free-disk floor respected) and Air, and to the box. The hub is `https://github.com/de0la0cruz/GbotAR0`, with a standalone public repo only on Edgar's approval. Secret-scan comes back clean before any commit. No force-push.
+6. **Installer.** Use the same template for every new app: copy the canonical `run.exe` from `GbotAR0/run.exe` into the new app folder and into each nested sub-app folder.
+
+**Applied 2026-12-03 on Mac Studio:** `run.exe` installed in `GbotAR0` (root, `apps/*`, nested sub-apps) and in `Chaucer` (root, `Apps/*`, `CONSOLIDATED-APPS/*`, nested sub-apps). Counts are in the EMA-3 report.
+
+*End of Addendum 2026-12-03 (EMA-3).*
