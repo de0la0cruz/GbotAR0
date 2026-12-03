@@ -1,0 +1,29 @@
+{
+  "schema": "olympus.agent-allocation/v1",
+  "generatedAtET": "2026-12-02 7:40 PM ET",
+  "mode": "CHAUCER-FIRST 80/20 (active until GAR-62 reaches 100% or is closed)",
+  "rule": "80% of scheduling weight (host slots, orchestration attention, retry priority) goes to Chaucer GAR-62; 20% is shared across the remaining active/pending master task list items.",
+  "honesty": "These are the real worker lanes that exist right now: 4 background executor/routine lanes plus non-agent background processes. Shares are scheduling weights, not measured CPU. No hundreds of agents exist or are claimed; the real cap is 4-6 active workstreams (SOP-Parallelism / master task list reapportionment).",
+  "lanes": [
+    { "lane": "Chaucer write-forward completion executor", "task": "GAR-62", "target": "Mac Studio ~/Desktop/Chaucer/ (CERG-R Mini retrieval, total-archive unpack, Gallery zip rebuild, Cosmos + REGEX runtimes, 67-app verification)", "kind": "background executor subagent", "host": "Mac Studio", "sharePct": 80, "status": "in-progress (~35% at 7:27 PM ET)" },
+    { "lane": "Master Task List Git-tree build executor", "task": "GAR-61", "target": "GbotAR0/apps/master-task-list/ + Cosmos double-ledger Muse closure proposal", "kind": "background executor subagent", "host": "Linux box -> GitHub API", "sharePct": 8, "status": "in-progress (~85% at 7:27 PM ET)" },
+    { "lane": "00-Olympus Pantheon Annex executor", "task": "GAR-63", "target": "GbotAR0/00-Olympus/ + docs/ (GitHub Pages) + backends", "kind": "background executor subagent", "host": "Linux box + Mac Studio", "sharePct": 8, "status": "in-progress" },
+    { "lane": "In-flight jobs 5-minute progress card routine", "task": "routine", "target": "GbotAR0 chat progress cards; auto-retry after 2 stalled cycles", "kind": "scheduled routine", "host": "cloud", "sharePct": 4, "status": "running every 5 min" }
+  ],
+  "pendingNotStaffed": [
+    { "task": "GAR-55", "note": "Named by Edgar's 80/20 instruction; no matching ref in apps/master-task-list/master-task-list.json as of 7:30 PM ET. No worker assigned. Gets a slot from the 20% pool when it is defined." },
+    { "task": "GAR-54", "note": "Same as GAR-55: no matching ref found in the master task list; no worker assigned." },
+    { "task": "GAR-57 (Ollama/Qwen four-host setup)", "note": "Model pulls on Studio run as plain background processes, not agents; shares the routine's 4%." },
+    { "task": "Master task list items queued/for-review/blocked (P0-P3)", "note": "Wait in the 20% pool; picked up in priority order as GAR-61/GAR-63 finish." }
+  ],
+  "nonAgentBackgroundProcesses": [
+    "Voice Live Transcript server (Linux box 127.0.0.1:8788, GAR-58)",
+    "00-Olympus backends (Mac Studio 0.0.0.0, Linux box 127.0.0.1)",
+    "Ollama model pulls on Mac Studio (GAR-57)"
+  ],
+  "transitionRule": {
+    "trigger": "GAR-62 reports 100% or is closed by Edgar",
+    "then": "Switch to priority-based allocation across open master-task-list items: P0 50%, P1 30%, P2 15%, P3 5%, split evenly inside a tier among items that have a live worker; never more than 4-6 active workstreams; blocked/held/awaiting-approval items get 0% until unblocked.",
+    "recordAs": "write-forward append to 00-Olympus/state/events.ndjson (type=allocation-transition) plus a new dated allocation file; this file is never overwritten in place"
+  }
+}
