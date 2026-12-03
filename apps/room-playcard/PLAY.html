@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GbotAR0 Multi-Bot Playcard (Ollama)</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;background:#0b0d12;color:#e6edf3}
+    h1,h2{margin:.4rem 0} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin:1rem 0}
+    .card{background:#151a23;border:1px solid #263042;border-radius:10px;padding:1rem}
+    button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:.55rem .9rem;cursor:pointer;font-weight:600}
+    button:hover{background:#1d4ed8} pre{background:#0f131a;border:1px solid #263042;border-radius:8px;padding:.8rem;overflow:auto;white-space:pre-wrap}
+    input{width:100%;padding:.55rem;border-radius:8px;border:1px solid #263042;background:#0f131a;color:#e6edf3;margin:.4rem 0}
+    code{color:#93c5fd}
+  </style>
+</head>
+<body>
+  <h1>GbotAR0 Multi-Bot Playcard</h1>
+  <p>Offline-playable Ollama card (<code>http://127.0.0.1:11434</code> + Discerner <code>http://127.0.0.1:8795</code>). Full 100-command deck in <code>PLAYCARD.md</code>.</p>
+  <div class="grid">
+    <div class="card"><h2>1. PLAY: STATUS</h2><p>Sync board across all bots &amp; hosts.</p><button onclick="ping()">Check Ollama &amp; Discerner</button></div>
+    <div class="card"><h2>2. PLAY: RUN NEXT 3</h2><p>Dispatch next 3 disjoint priority tasks.</p><button onclick="discern('PLAY: RUN NEXT 3')">Send to Discerner</button></div>
+    <div class="card"><h2>3. PLAY: SYNC &amp; VERIFY</h2><p>Auto-commit, SHA-256 parity &amp; secret scan.</p><button onclick="discern('PLAY: SYNC & VERIFY')">Send to Discerner</button></div>
+  </div>
+  <div class="card">
+    <h2>Quick Local Ollama Prompt</h2>
+    <input id="q" placeholder="Ask local Ollama (127.0.0.1:11434)..." />
+    <button onclick="ask()">Run on Ollama</button>
+  </div>
+  <pre id="out">Ready.</pre>
+  <script>
+    const out = document.getElementById('out');
+    async function ping(){
+      const r = [];
+      try{ const a = await fetch('http://127.0.0.1:11434/api/tags'); r.push('Ollama: ' + (a.ok?'UP':'ERR '+a.status)); }catch(e){ r.push('Ollama: unreachable ('+e+')'); }
+      try{ const b = await fetch('http://127.0.0.1:8795/health'); r.push('Discerner: ' + await b.text()); }catch(e){ r.push('Discerner: unreachable ('+e+')'); }
+      out.textContent = r.join('\n');
+    }
+    async function discern(text){
+      try{
+        const r = await fetch('http://127.0.0.1:8795/discern',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+        out.textContent = await r.text();
+      }catch(e){ out.textContent = 'Discerner error: ' + e; }
+    }
+    async function ask(){
+      const prompt = document.getElementById('q').value.trim(); if(!prompt) return;
+      out.textContent = 'Running local Ollama...';
+      try{
+        const tags = await (await fetch('http://127.0.0.1:11434/api/tags')).json();
+        const model = (tags.models && tags.models[0] && tags.models[0].name) || 'qwen2.5:1.5b-instruct';
+        const r = await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,prompt,stream:false})});
+        const j = await r.json();
+        out.textContent = '['+model+']\n' + (j.response || JSON.stringify(j,null,2));
+      }catch(e){ out.textContent = 'Ollama error: ' + e; }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "Fotos - Fam",
+  "repo": "https://github.com/de0la0cruz/fotos-fam",
+  "visibility": "public",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "discerner": "http://127.0.0.1:8795/discern"
+  },
+  "owner_commands": [
+    {
+      "cmd": "PLAY: RUN ART & VERSE",
+      "summary": "Pick an unused public-domain artwork and canonical verse, send 1:1 on approval, verify delivery, and append the hash ledger."
+    },
+    {
+      "cmd": "PLAY: RUN LANDSCAPE & QUOTE",
+      "summary": "Pick an unused landscape still and open-source literary quote, send 1:1 on approval, verify delivery, and append the hash ledger."
+    },
+    {
+      "cmd": "PLAY: CLOSEOUT & SYNC",
+      "summary": "Close only run-opened windows across hosts, confirm version parity, and mirror updated ledgers."
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 1,
+      "cmd": "version-check",
+      "summary": "Verify VERSION.json and pinned close-out script integrity before starting a run.",
+      "mode": "read"
+    },
+    {
+      "id": 2,
+      "cmd": "pick-unused",
+      "summary": "Select an unrepeated media asset and canonical text against the append-only ledger.",
+      "mode": "read"
+    },
+    {
+      "id": 3,
+      "cmd": "approve-send",
+      "summary": "Require explicit owner authorization before any 1:1 send and never resend when uncertain.",
+      "mode": "gate"
+    },
+    {
+      "id": 4,
+      "cmd": "append-ledger",
+      "summary": "Write-forward append verified delivery records and asset hashes after join.",
+      "mode": "write-forward"
+    },
+    {
+      "id": 5,
+      "cmd": "mirror-sync",
+      "summary": "Pack, apply, and verify checksums across all hosts and relay parity status to GbotAR0.",
+      "mode": "relay"
+    }
+  ]
+}
