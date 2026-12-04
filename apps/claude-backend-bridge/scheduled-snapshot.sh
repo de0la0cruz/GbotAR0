@@ -102,8 +102,25 @@ for i in 1 2 3; do
   fi
 done
 [ $PUSHED = 1 ] || log "PUSH-PENDING rebased tip $(git rev-parse --short "$NEWTIP") kept locally"
-# move live checkout to rebased tip; --keep never discards local edits
-if [ "$NEWTIP" != "$(git rev-parse HEAD)" ]; then
-  git reset -q --keep "$NEWTIP" >/dev/null 2>&1 && log "live checkout now at $(git rev-parse --short HEAD)" || log "PENDING live checkout kept at $(git rev-parse --short HEAD): local edits block move to $(git rev-parse --short "$NEWTIP")"
+# keep the rebased tip reachable (no ref = gc risk) and move live checkout to it
+git update-ref refs/gbotar0/snapshot-tip "$NEWTIP" 2>/dev/null
+OLDHEAD="$(git rev-parse HEAD)"
+if [ "$NEWTIP" != "$OLDHEAD" ]; then
+  if git reset -q --keep "$NEWTIP" >/dev/null 2>&1; then
+    log "live checkout now at $(git rev-parse --short HEAD)"
+  else
+    # other lanes have uncommitted edits on paths that changed upstream: move HEAD+index only (mixed),
+    # then refresh working-tree files that were clean at the old HEAD; locally edited files keep their
+    # bytes (they simply show as modified vs the new tip). Nothing is deleted or overwritten.
+    git reset -q --mixed "$NEWTIP" >/dev/null 2>&1 || { log "PENDING live checkout kept at $(git rev-parse --short HEAD)"; exit 0; }
+    KEPT=0
+    for f in $(git diff --name-only "$OLDHEAD" "$NEWTIP" --diff-filter=ACMRT); do
+      OLDB="$(git rev-parse -q --verify "$OLDHEAD:$f" 2>/dev/null || true)"
+      if [ -n "$OLDB" ] && [ -f "$f" ] && [ "$(git hash-object -- "$f")" = "$OLDB" ]; then git checkout -q -- "$f" 2>/dev/null
+      elif [ -z "$OLDB" ] && [ ! -e "$f" ]; then git checkout -q -- "$f" 2>/dev/null
+      else KEPT=$((KEPT+1)); fi
+    done
+    log "live checkout now at $(git rev-parse --short HEAD) (mixed move; $KEPT locally-edited path(s) preserved as-is)"
+  fi
 fi
 exit 0
