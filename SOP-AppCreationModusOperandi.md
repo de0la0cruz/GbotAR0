@@ -278,3 +278,6 @@ Mini adoption here is **guidance/config only**, not verified engine enforcement 
 four-host deployment. See `docs/narration-policy.v1.json` at this tree root. Main agent
 retains browser/publication ownership. No publication ledger, receipt, account-status,
 current pointer, running service, active media or queue is changed by this amendment.
+
+## Addendum 2026-12-04 5:33 PM ET — Podcasts: Apple direct upload, video-first
+Per Edgar (Master Team 1): Apple Podcasts is direct upload only, no RSS; every show stays in sync with its YouTube and Spotify twin under the same name; episodes go up as video, not MP3, wherever the platform takes it; every upload is logged in its tree's status list. Full rule and show map: [SOP-PODCAST-APPLE-DIRECT-VIDEO.md](SOP-PODCAST-APPLE-DIRECT-VIDEO.md). Write-forward.

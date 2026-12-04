@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-04 2:25 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
+Standing procedures referenced by the master task list (updated 2026-12-04 5:36 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
 
 1. **SOP-Parallelism** — `SOP-Parallelism.md (repo root)`
    When work may run concurrently: disjoint target paths, different hosts, read-only vs write-safe. Real cap 4-6 active workstreams.
@@ -26,5 +26,7 @@ Standing procedures referenced by the master task list (updated 2026-12-04 2:25 
    WRITE_FORWARD v1 details in docs/NARRATION_POLICY.v1.md; required voice/model/language/script/audio hash, consent/disclosure and quota metadata; no API, silent fallback or rerender of approved assets.
 12. **SOP-EdgarAIAppsWebsite-ModusOperandi** — `SOP-EdgarAIAppsWebsite-ModusOperandi.md (repo root)`
    Website modus operandi v2: DO topology with group facets, projection-only views, authoritative registry bundle, heartbeat resume stamp, one domain (edgaraiapps.com), one folder, Access next, iCloud account deploy target, tests before deploy.
+13. **SOP-PODCAST-APPLE-DIRECT-VIDEO** — `SOP-PODCAST-APPLE-DIRECT-VIDEO.md (repo root)`
+   Apple direct upload only, video-first, YouTube/Spotify/Apple same-name sync, per-upload logging; show map and open Edgar's Life question.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
