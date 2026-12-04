@@ -11,28 +11,10 @@ Boundary: the 32 leaked tokens and 62 private keys in old `ag-ng-2` snapshots li
 
 Upgrade path (only with Edgar's approval): a clean submodule pointer, `git submodule add <AGNG2 URL> external/agng2`, which records URL + commit SHA only. Not applied.
 
-## Update 2026-12-02 (GAR-53): AGNG2 host paths and per-chat trees
+## Update 2026-12-03 (t22u): email-calendar-ops tree
 
-AGNG2 (`https://github.com/de0la0cruz/agng-corpus-architect.git`) is referenced by path only; observed read-only on 2026-12-02:
+| Tree | Path in GbotAR0 | Manifest | Link to GbotAR0 | Link to AGNG2 | Public mirror |
+|---|---|---|---|---|---|
+| Email & Calendar Operations (EMAIL) | `apps/email-calendar-ops/` | `apps/email-calendar-ops/app.manifest.json` | child app (hub) | manifest-only external reference | `https://github.com/de0la0cruz/email-calendar-ops.git` (`main`, public-safe files only; host copies are file mirrors, not clones) |
 
-| Host | AGNG2 path |
-|---|---|
-| Mac Studio | `~/Desktop/openai-codex-execution-prompt-ag-ng-2` (remote `origin` = agng-corpus-architect) |
-| Mac Studio iCloud | `~/Library/Mobile Documents/com~apple~CloudDocs/Desktop/openai-codex-execution-prompt-ag-ng-2` |
-| Mac Mini | `~/Desktop/openai-codex-execution-prompt-ag-ng-2` |
-| MacBook Air | `~/Desktop/agng2/ag-ng-2` |
-| Linux box | `/workspace/ag-ng-2` |
-
-Per-chat trees (each is a path-scoped tree inside GbotAR0; each manifest names AGNG2 as a manifest-only link; no standalone GitHub repos created):
-
-| Tree | Path in GbotAR0 | Manifest | Link to GbotAR0 | Link to AGNG2 |
-|---|---|---|---|---|
-| GbotQ1 · Queue Manager | `apps/gbotq1-queue-manager/` | `apps/gbotq1-queue-manager/app.manifest.json` | child app (hub) | manifest-only external reference |
-| GbotS1 · Status Monitor | `apps/gbot-s1-status-monitor/` | `apps/gbot-s1-status-monitor/app.manifest.json` | child app (hub) | manifest-only external reference |
-| Fotos - Fam | `apps/fotos-fam/` | `apps/fotos-fam/app.manifest.json` | child app (hub) | manifest-only external reference |
-| Latest in AI (GbotL1) | `apps/latest-in-ai/` | `apps/latest-in-ai/app.manifest.json` | child app (hub) | manifest-only external reference |
-| AGNG2 Maintainer | `apps/agng2-maintainer/` | `apps/agng2-maintainer/app.manifest.json` | child app (hub) | manifest-only external reference |
-| REGEX (GbotR1) | `apps/regex/` | `apps/regex/app.manifest.json` | child app (hub) | manifest-only external reference |
-| pornotheologist | `apps/pornotheologist/` | `apps/pornotheologist/app.manifest.json` | child app (hub) | manifest-only external reference |
-
-Boundary unchanged: no AGNG2 history, files, symlinks, `.gitmodules`, shared `.git` or working directory. Machine-readable list: `apps/registry.json`.
+Same convention as the per-chat trees above: path-scoped tree, no nested `.git`, no `.gitmodules`, no standalone clone inside the hub. Personal deliverables in this app are git-ignored. Boundary unchanged.

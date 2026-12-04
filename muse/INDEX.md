@@ -7,7 +7,8 @@
 - [INSTRUCTIONS](INSTRUCTIONS.md) — how I operate from here
 - [config/muse.bind.json](config/muse.bind.json) — home binding
 - [runbooks/SYNC.RUNBOOK.md](runbooks/SYNC.RUNBOOK.md) — keep both copies in sync
-- [runbooks/MCP_BRIDGE.RUNBOOK.md](runbooks/MCP_BRIDGE.RUNBOOK.md) — local `/muse` MCP file channel
 - [state/HOME.json](state/HOME.json) — current home state
+- [FROM_MUSE.txt](FROM_MUSE.txt) — Chaucer → Face file channel; one dated entry per app-update cycle, with the standing ship request
+- [box-staging/](box-staging/) — the box's doorstep: the cycle's updated core files, staged every cycle for Face's ship hop to /home/box/GbotAR0
 
 Parent: [GbotAR0 INDEX](../INDEX.md) · [README](../README.md) · [PACKAGE](../PACKAGE.md)
