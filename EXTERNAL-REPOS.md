@@ -44,3 +44,9 @@ Boundary unchanged: no AGNG2 history, files, symlinks, `.gitmodules`, shared `.g
 | Email & Calendar Operations (EMAIL) | `apps/email-calendar-ops/` | `apps/email-calendar-ops/app.manifest.json` | child app (hub) | manifest-only external reference | `https://github.com/de0la0cruz/email-calendar-ops.git` (`main`, public-safe files only; host copies are file mirrors, not clones) |
 
 Same convention as the per-chat trees above: path-scoped tree, no nested `.git`, no `.gitmodules`, no standalone clone inside the hub. Personal deliverables in this app are git-ignored. Boundary unchanged.
+
+## Update 2026-12-04: Agents & Backlog (agents-backlog)
+
+| Tree | Public repo | Link to GbotAR0 | Notes |
+|---|---|---|---|
+| Agents & Backlog | `https://github.com/de0la0cruz/agents-backlog.git` (`main`) | hub branch, URL pointer only (also in `00-Olympus/tools/mesh-links.json`) | Ollama-playable roster (11 bots, 44 helper slots), heartbeat and task-assignment app. Own repo, no history merged, no `.gitmodules`. Not GREEN, not LIVE. Roster context: `apps/agent-roster/`. |
