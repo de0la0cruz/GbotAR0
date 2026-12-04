@@ -1,0 +1,393 @@
+{
+  "schema": "fotos-fam.master-critical-tasks/v1",
+  "title": "The Rhizome 24 — master critical task list and agent assignment",
+  "generated_at": "2026-12-03 10:05 PM America/Detroit (EST)",
+  "timezone": "America/Detroit",
+  "author": "Fotos - Fam",
+  "status_words": "Do not write GREEN or LIVE. Use VALID, heartbeat seen, pending, asleep, running, queued, held, blocked-on-Edgar, idle, or unknown.",
+  "commit_policy": "Published in public GbotAR0 at apps/agent-roster/ after GbotAR0 review. Copied from the Fotos - Fam handoff and redacted for public publication. Handoff originals were not edited.",
+  "priority_order": {
+    "1": "Copy every app verbatim into Edgar's AI Applications on every host and iCloud.",
+    "2": "edgaraiapps.com site: merge rhizome list, registry, /topology, heartbeats, domain, Access.",
+    "3": "Getting posting back up.",
+    "4": "Voice-memo catch-up, last."
+  },
+  "counts": {
+    "total": 18,
+    "by_tier": {
+      "1": 4,
+      "2": 7,
+      "3": 5,
+      "4": 2
+    },
+    "by_state": {
+      "running": 4,
+      "queued": 3,
+      "held": 6,
+      "blocked-on-Edgar": 5
+    }
+  },
+  "sources": [
+    "/workspace/GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md (read 2026-12-03 10:05 PM America/Detroit; latest board sections dated 21:27–22:01; sha256 c4dd19367f9c6cd5b2e38f2e616668d5941a4138b041cc9db7ab3410b3110fe0)",
+    "/workspace/GbotAR0/SOP-WorkStealing.md",
+    "/workspace/GbotAR0/apps/master-task-list/MASTER-TASK-LIST.md and master-task-list.json (updatedAt 2026-12-03 9:34 PM ET)",
+    "/workspace/GbotAR0/master-task-list/MASTER-TASK-LIST.md (Chaucer formulation, built 8:44 AM ET; older than tonight's priority order)",
+    "/workspace/edgars-ai-applications/rhizome-sections/ (12 section files; agng2.md duplicates agng2-maintainer.md)",
+    "/workspace/edgars-ai-applications/00-schematics-and-audit/FULL-INVENTORY.md",
+    "/workspace/GbotAR0/apps/master-teams/MASTER-TEAMS-LIST.md and master-teams.json",
+    "Transcripts: Master Team 1 (39a3b79b-476b-4e77-99f0-b203a1c2d02f), Master Team 2 (2ce80e88-d430-44ef-a979-b6a15c67ed13), Master Team 3 (9ecf18f5-958a-400c-89ea-6dd1892d4ad3), 2026-12-03"
+  ],
+  "notes": [
+    "Older master-list items (video catalog GM-059–GM-067, art shop, Cosmos proposal, Chaucer CERG-R retrieval, and similar) remain on those lists and are not restated as critical unless they sit on tonight's four-tier path.",
+    "Worker at edgar-ai-apps.edgaraiapps.workers.dev was reported in QUEUE_STATE (21:29 EST) as already deployed with heartbeats from 4 hosts. That is not a claim that the real domain is pending-complete; domain attach and verify remain blocked on Edgar.",
+    "The claude-backend hook fix landed in GbotAR0 commit c7acaff (21:59 America/Detroit) and is not an open critical task.",
+    "DataAnnotation stays paused until tiers 1 and 2 are done (QUEUE_STATE, 21:50 EST)."
+  ],
+  "tasks": [
+    {
+      "id": "CT-T1-01",
+      "title": "Copy every app verbatim into Edgar's AI Applications on every host and iCloud",
+      "priority_tier": 1,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotQ1 · Queue Manager",
+      "state": "running",
+      "blocked_on": null,
+      "target_paths_or_hosts": [
+        "Edgar's AI Applications on GbotAR0's computer first",
+        "Mac Studio (canonical)",
+        "Mac Mini",
+        "MacBook Air",
+        "iCloud Drive",
+        "/workspace/edgars-ai-applications (box mirror)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Owner Priority Order P1, 2026-12-03 21:50 EST",
+        "Master Team 2 transcript, user then GbotAR0, 9:50–9:51 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T1-02",
+      "title": "Report percent-complete of Edgar's AI Applications on each host",
+      "priority_tier": 1,
+      "primary_agent": "GbotS1 · Status Monitor",
+      "backup_agent": "GbotQ1 · Queue Manager",
+      "state": "queued",
+      "blocked_on": "Board updates from agent reports now; becomes real-time only after heartbeat agents are on the site (GbotS1, Master Team 3, 9:53 PM America/Detroit).",
+      "target_paths_or_hosts": [
+        "GbotS1 Agents & Backlog Page",
+        "Mac Studio, Mac Mini, MacBook Air, box, iCloud"
+      ],
+      "sources": [
+        "Master Team 3 transcript, GbotS1, 9:53 PM America/Detroit",
+        "GbotAR0 tonight-success list, same turn"
+      ]
+    },
+    {
+      "id": "CT-T1-03",
+      "title": "Keep Mini free-disk floor at or above 5 GB while the folder copy and offloads run",
+      "priority_tier": 1,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotQ1 · Queue Manager",
+      "state": "running",
+      "blocked_on": "Deletion after verified offload still needs Edgar's approval (GAR-37 gallery upload is for review; GAR-38/39/49 still in the Dec 2 active list). Do not delete first.",
+      "target_paths_or_hosts": [
+        "Mac Mini (5 GB floor; halt git writes under 1 GiB)",
+        "Mac Studio archive (Workbench and related offloads)",
+        "Google Drive offload budget (70 GB, verification before any cleanup gate)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Active GAR-38, GAR-39, GAR-49 and For Review GAR-37",
+        "apps/master-task-list.json tasks 8, 18–22"
+      ]
+    },
+    {
+      "id": "CT-T1-04",
+      "title": "Switch Fotos - Fam daemons to start-at-login after Full Disk Access is granted by hand",
+      "priority_tier": 1,
+      "primary_agent": "GbotF1 · Fotos - Fam",
+      "backup_agent": "GbotAR0 · Agentastic Relay",
+      "state": "blocked-on-Edgar",
+      "blocked_on": "Edgar must grant Full Disk Access to Python.app once on the Mini, then the Studio, then the Air, and run the launchctl commands already posted in Master Team 3. macOS will not let a script grant this.",
+      "target_paths_or_hosts": [
+        "Mac Mini",
+        "Mac Studio",
+        "MacBook Air",
+        "Fotos - Fam login-item daemon (pointer only; host data path omitted)"
+      ],
+      "sources": [
+        "Master Team 3 transcript, Fotos - Fam commands, 9:53 PM America/Detroit",
+        "GbotAR0 tonight-success list, same turn"
+      ]
+    },
+    {
+      "id": "CT-T2-01",
+      "title": "Merge lane rhizome sections into the ~180-app markdown list (Wave 2, GbotAR0 single writer)",
+      "priority_tier": 2,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotQ1 · Queue Manager",
+      "state": "queued",
+      "blocked_on": "Lane sections are in /workspace/edgars-ai-applications/rhizome-sections/. Edgar reviews the merged .md before Wave 3.",
+      "target_paths_or_hosts": [
+        "/workspace/edgars-ai-applications/rhizome-sections/",
+        "GbotAR0 hub merge path (single writer)",
+        "Mac Studio (canonical merge host per queue)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Edge Control Room Queue revised 21:29 EST, Wave 2",
+        "rhizome-sections/*.md"
+      ]
+    },
+    {
+      "id": "CT-T2-02",
+      "title": "Rerun build-registry.py and publish the registry bundle",
+      "priority_tier": 2,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotS1 · Status Monitor",
+      "state": "queued",
+      "blocked_on": "Depends on CT-T2-01. GbotS1 then diffs /health against the merged list (167 apps reported on /health earlier tonight).",
+      "target_paths_or_hosts": [
+        "Mac Studio build-registry.py → src/registry.json",
+        "public registry bundle (pointer-only for AGNG2; private apps omitted)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Wave 2",
+        "Master Team 3, GbotS1, 9:30 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T2-03",
+      "title": "Finish group facets, Durable Object agents, and /topology",
+      "priority_tier": 2,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotL1 · Latest in AI",
+      "state": "running",
+      "blocked_on": "Private apps must not appear on public /topology, even by name. Agent-board placement (public vs Access) is still blocked on Edgar (CT-T2-06).",
+      "target_paths_or_hosts": [
+        "edgardaiappswebsite worker and Durable Objects",
+        "/topology",
+        "edgar-ai-apps.edgaraiapps.workers.dev (already deployed per QUEUE_STATE 21:29 EST; pending on real domain)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Wave 3 and 21:29 EST note",
+        "SOP-EdgarAIAppsWebsite-ModusOperandi",
+        "Master Team 2 and 3 transcripts, 9:27–9:53 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T2-04",
+      "title": "Four host cards showing heartbeat seen or asleep, plus a status line for every confirmed agent",
+      "priority_tier": 2,
+      "primary_agent": "GbotS1 · Status Monitor",
+      "backup_agent": "GbotAR0 · Agentastic Relay",
+      "state": "running",
+      "blocked_on": "Real-time board waits on site heartbeats and the real domain (CT-T2-05). GbotAR0 commit 70dcd5e records missed heartbeat = asleep. Do not invent a status for an agent that has not reported.",
+      "target_paths_or_hosts": [
+        "launchd heartbeat clients on Studio, Mini, Air",
+        "systemd heartbeat on box",
+        "state/LAST_EDGE.json (local, opt-in; no PII)",
+        "GbotS1 board and site host cards"
+      ],
+      "sources": [
+        "QUEUE_STATE.md P2 and 21:29 EST",
+        "GbotAR0 commit 70dcd5e, 10:03 PM America/Detroit",
+        "Master Team 3, GbotAR0 tonight-success list, 9:53 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T2-05",
+      "title": "Attach edgaraiapps.com and verify the real domain loads",
+      "priority_tier": 2,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotS1 · Status Monitor",
+      "state": "blocked-on-Edgar",
+      "blocked_on": "Edgar must sign in to Cloudflare once in the GbotAR0 1:1 chat, and the domain purchase must clear. A new domain may take minutes to a couple of hours to load everywhere. Do not call the site LIVE.",
+      "target_paths_or_hosts": [
+        "edgaraiapps.com",
+        "Cloudflare account (iCloud Cloudflare, 1:1 sign-in only)",
+        "all four hosts as clients of the domain"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Wave 3 sequential chain",
+        "Master Team 3, GbotAR0, 9:53 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T2-06",
+      "title": "Set up Cloudflare Access as owner-only, then place the agent board",
+      "priority_tier": 2,
+      "primary_agent": "GbotAR0 · Agentastic Relay",
+      "backup_agent": "GbotQ1 · Queue Manager",
+      "state": "blocked-on-Edgar",
+      "blocked_on": "Waits on CT-T2-05. Two unanswered questions: (1) GbotQ1 asked whether Access login should be the owner Apple ID email with a one-time email code; (2) GbotS1 asked whether the agent board is private (Access-only, like the unnamed private seat) or public. Do not publish account addresses.",
+      "target_paths_or_hosts": [
+        "Cloudflare Access on owner pages",
+        "private side of edgaraiapps.com",
+        "GbotS1 agent board placement"
+      ],
+      "sources": [
+        "Master Team 3, GbotQ1 and GbotS1, 9:53–9:54 PM America/Detroit",
+        "QUEUE_STATE.md Private Apps Hold Queue"
+      ]
+    },
+    {
+      "id": "CT-T2-07",
+      "title": "Keep private apps held until Access is verified owner-only; work them only in the private GitHub worktree",
+      "priority_tier": 2,
+      "primary_agent": "GbotQ1 · Queue Manager",
+      "backup_agent": "GbotAR0 · Agentastic Relay",
+      "state": "held",
+      "blocked_on": "Cloudflare Access verified as owner-only (CT-T2-06). Do not add these to the public registry or /topology, even by name, except the already agreed public pointer-safe Fotos - Fam repo.",
+      "target_paths_or_hosts": [
+        "GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md held section",
+        "private GitHub worktree (no public promotion)",
+        "Fotos - Fam public repo (pointer-safe only; family media stays in the private copy)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md Private Apps Hold Queue, 21:53, redacted 22:01, amendment 21:58",
+        "Master Team 3, user then GbotQ1, 9:31–9:54 PM America/Detroit",
+        "GbotAR0 commit 6810cea (redaction of private app name from QUEUE_STATE.md)"
+      ]
+    },
+    {
+      "id": "CT-T3-01",
+      "title": "Resume posting after tiers 1 and 2: Studio Chrome for Voice Memo Bot, Aphorism reels on GbotAR0's computer, Bluesky from last memo",
+      "priority_tier": 3,
+      "primary_agent": "GbotV1 · Voice Memo Bot",
+      "backup_agent": "GbotX1 · pornotheologist",
+      "state": "held",
+      "blocked_on": "Tiers 1 and 2 first. Each post still needs Edgar's explicit OK. Voice Memo Bot already wrote the YouTube manual-upload SOP (repo commit c145392) and marked the Edgar's Life feeds explicit (reported as 0e417a5 in Master Team 2, 9:58 PM America/Detroit).",
+      "target_paths_or_hosts": [
+        "Mac Studio Chrome (Voice Memo Bot posting)",
+        "GbotAR0's computer (Aphorism reels)",
+        "de0la0cruz/voice-memo-bot",
+        "de0la0cruz/edgars-life-feed"
+      ],
+      "sources": [
+        "QUEUE_STATE.md P3, 21:50 EST",
+        "Master Team 2, GbotAR0 and Voice Memo Bot, 9:51–9:58 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T3-02",
+      "title": "Clear French-podcast directory sign-ins and submit the SApp0 feed in order",
+      "priority_tier": 3,
+      "primary_agent": "GbotR1 · REGEX",
+      "backup_agent": "GbotL1 · Latest in AI",
+      "state": "blocked-on-Edgar",
+      "blocked_on": "Sign-ins cannot happen in the group room. Spotify for Creators waits on a verification code, Apple Podcasts Connect waits on Apple Account sign-in, and a YouTube ownership code was sent and has not been entered. Continue only in the REGEX 1:1 chat.",
+      "target_paths_or_hosts": [
+        "Mac Studio (signed-in Chrome, 1:1 only)",
+        "public RSS already at de0la0cruz.github.io apple-feeds sapp0 sequence-fr feed.xml (episode 001 present per REGEX, Master Team 3)",
+        "Spotify for Creators, Apple Podcasts Connect, YouTube channel (1:1 sign-in only)"
+      ],
+      "sources": [
+        "Master Team 3, REGEX, 9:53 PM America/Detroit",
+        "Master Team 1, user on SApp0 96 of 333 and episode 1 not verified"
+      ]
+    },
+    {
+      "id": "CT-T3-03",
+      "title": "Pick and use alternating ElevenLabs French voices for episode 001, in 1:1",
+      "priority_tier": 3,
+      "primary_agent": "GbotR1 · REGEX",
+      "backup_agent": "GbotX1 · pornotheologist",
+      "state": "blocked-on-Edgar",
+      "blocked_on": "ElevenLabs sign-in and voice use stay in the REGEX 1:1 chat. Edgar asked for young, sultry, bubbly, ironic, friendly-but-not-too-friendly voices, alternating so the same voice is not always used. Do not collect credentials in a group room.",
+      "target_paths_or_hosts": [
+        "REGEX 1:1 chat (sign-in and voice pick)",
+        "Mac Studio Chrome with the ElevenLabs Creator session",
+        "SApp0 episode 001 render path (lane-owned files only)"
+      ],
+      "sources": [
+        "Master Team 1, user answers on voices and 1:1 sign-in, 9:44 PM America/Detroit",
+        "QUEUE_STATE.md ElevenLabs Voice Integration Gate, 19:42 EST"
+      ]
+    },
+    {
+      "id": "CT-T3-04",
+      "title": "Revoice GM-066 in ElevenLabs after higher-priority work",
+      "priority_tier": 3,
+      "primary_agent": "GbotX1 · pornotheologist",
+      "backup_agent": "GbotL1 · Latest in AI",
+      "state": "held",
+      "blocked_on": "Edgar said to revoice GM-066 in ElevenLabs but as a lesser priority; do other work first. Publishing still needs Edgar's explicit OK. Do not treat this as a reason to idle if a non-conflicting higher-tier tail item is available.",
+      "target_paths_or_hosts": [
+        "pornotheologist lane files for GM-066",
+        "ElevenLabs Creator via Chrome (after sign-in in 1:1 if needed)"
+      ],
+      "sources": [
+        "Master Team 1, user, 9:44 PM America/Detroit",
+        "apps/master-task-list.json task 42 / GM-066"
+      ]
+    },
+    {
+      "id": "CT-T3-05",
+      "title": "Edgar review of Weekly AI Updates and La Femme Française Episode 1 receipts",
+      "priority_tier": 3,
+      "primary_agent": "GbotL1 · Latest in AI",
+      "backup_agent": "GbotR1 · REGEX",
+      "state": "held",
+      "blocked_on": "Both items are for-review in the queue and master list (GAR-45 / tasks 14 and 16). Publishing or relisting needs Edgar's review of per-platform receipts. Not a send until that OK.",
+      "target_paths_or_hosts": [
+        "Podcast Weekly AI Updates receipts (Apple, Spotify, YouTube Ep 1 identifiers live in the private queue, not repeated here)",
+        "La Femme Française Episode 1 publishing path"
+      ],
+      "sources": [
+        "QUEUE_STATE.md For Review GAR-45",
+        "apps/master-task-list.json tasks 14 and 16"
+      ]
+    },
+    {
+      "id": "CT-T4-01",
+      "title": "Copy Mini video packs for memo 159 and up to the Studio",
+      "priority_tier": 4,
+      "primary_agent": "GbotV1 · Voice Memo Bot",
+      "backup_agent": "GbotAR0 · Agentastic Relay",
+      "state": "held",
+      "blocked_on": "After posting is back up (tier 3). Copy is write-forward onto the Studio; do not shrink the Mini below the 5 GB floor.",
+      "target_paths_or_hosts": [
+        "Mac Mini (source packs, read/copy only)",
+        "Mac Studio (destination)"
+      ],
+      "sources": [
+        "QUEUE_STATE.md P3/P4, 21:50 EST",
+        "Master Team 2, GbotAR0 question and later priority, 9:38–9:51 PM America/Detroit"
+      ]
+    },
+    {
+      "id": "CT-T4-02",
+      "title": "Voice-memo catch-up for memos 141–145 at low priority",
+      "priority_tier": 4,
+      "primary_agent": "GbotV1 · Voice Memo Bot",
+      "backup_agent": "GbotX1 · pornotheologist",
+      "state": "held",
+      "blocked_on": "Last in the priority order. Each post still needs Edgar's explicit OK. Posting is otherwise paused pending earlier blockers.",
+      "target_paths_or_hosts": [
+        "de0la0cruz/voice-memo-bot posted-memo ledger (no-repeat source of truth)",
+        "Mac Studio posting path once CT-T3-01 is open"
+      ],
+      "sources": [
+        "QUEUE_STATE.md P3 note on memos 141–145",
+        "rhizome-sections/voice-memo-bot.md (posting paused; not LIVE)"
+      ]
+    }
+  ],
+  "roster": "The Rhizome 24",
+  "published_at": "2026-12-03 10:12 PM America/Detroit (EST)",
+  "published_by": "GbotAR0 · Agentastic Relay",
+  "source_handoff": {
+    "folder": "/workspace/fotos-fam-handoff/ (unpublished draft; originals not edited)",
+    "author": "Fotos - Fam",
+    "generated_at": "2026-12-03 10:09 PM America/Detroit (EST)",
+    "amended_at": "2026-12-03 10:09 PM America/Detroit (EST)",
+    "sha256": {
+      "agents-status.json": "c249254a50d920c444d7b4f4f6448fb5ce853ead433d3d11739382591ba7c85f",
+      "SOP-AGENT-ASSIGNMENT.md": "a329d47bb075f2f1ceece2bf415bf6e52db38f1a76c7b81ce5955832002f3d5d",
+      "master-critical-tasks.json": "8faca53c8da070dafc410f148ec1ee66539a7f128fd8d3f7218afc665d2abc3e"
+    }
+  },
+  "public_redactions": [
+    "The private seat is unnamed on the public roster (call sign GbotC1 only; every other detail field stays private).",
+    "One Fotos - Fam host data path in master-critical-tasks.json was replaced with a pointer-only note."
+  ]
+}
