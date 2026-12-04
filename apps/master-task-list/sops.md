@@ -24,3 +24,10 @@ Standing procedures referenced by the master task list (updated 2026-12-02 7:30 
    Stream user and assistant deltas live; saved call files ingest at call end; recap posted to chat after the call ends.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
+
+## ElevenLabs Creator Voice Standard (2026-12-03)
+- **Provider & Tier:** ElevenLabs AI (**Creator** subscription), operated through **Chrome**.
+- **Voices:** Female or male voices in **French** or **English**, as specified per video or podcast episode.
+- **Scope:** Applies to all videos and podcasts moving forward across all `GbotAR0` apps, sub-apps, standalone bot repos, and all 4 hosts (Studio, Mini, Air, box).
+- **Canonical SOP:** `SOP-ElevenLabs-Voice-Standard.md` and `00-Olympus/sops/SOP-ElevenLabs-Voice-Standard.md`.
+

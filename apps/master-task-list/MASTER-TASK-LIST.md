@@ -151,3 +151,9 @@ Full text: [modus-operandi.md](modus-operandi.md)
 - **Voice-call live transcript and recap** (apps/voice-live-transcript/README.md) — Stream user and assistant deltas live; saved call files ingest at call end; recap posted to chat after the call ends.
 
 Full text: [sops.md](sops.md)
+
+### MTL-VOICE-01 — ElevenLabs Creator Voice Integration (2026-12-03)
+- **Status:** Active standing standard (effective 2026-12-03)
+- **Directive:** Generate all video and podcast voices moving forward via **ElevenLabs AI (Creator subscription)** through **Chrome**, using **female or male** voices in **French or English** as specified.
+- **Scope:** All apps and sub-apps across Mac Studio, Mac Mini, MacBook Air, and Linux box; tracked in `SOP-ElevenLabs-Voice-Standard.md` and `00-Olympus/bridge/RHIZOME-BRIDGE.json`.
+
