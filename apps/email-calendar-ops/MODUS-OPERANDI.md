@@ -106,6 +106,3 @@ The classifier does not write app files until `--apply`. Apply never deletes. Se
 - Use **female or male** voices, and **French or English**, as specified for the piece.
 - Do not store ElevenLabs credentials, API keys, or session cookies in git. Sign-in and generation happen in Chrome; if a session is needed, hand off per SOP.md section 14.
 - This is a standing rule across all four hosts (Mac Studio, Mac Mini, MacBook Air, Linux box). See SOP.md section 15.
-
-## §12 Live control room (2026-12-03)
-Write locally in this app folder, hand off to the hub (registry entry plus rhizome section `rhizome-sections/email.md`), and let the hub merge, build the registry and deploy. Report "heartbeat seen", never GREEN or LIVE, until the domain and all four heartbeats are verified.

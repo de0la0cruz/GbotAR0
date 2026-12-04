@@ -36,3 +36,11 @@ Per-chat trees (each is a path-scoped tree inside GbotAR0; each manifest names A
 | pornotheologist | `apps/pornotheologist/` | `apps/pornotheologist/app.manifest.json` | child app (hub) | manifest-only external reference |
 
 Boundary unchanged: no AGNG2 history, files, symlinks, `.gitmodules`, shared `.git` or working directory. Machine-readable list: `apps/registry.json`.
+
+## Update 2026-12-03 (t22u): email-calendar-ops tree
+
+| Tree | Path in GbotAR0 | Manifest | Link to GbotAR0 | Link to AGNG2 | Public mirror |
+|---|---|---|---|---|---|
+| Email & Calendar Operations (EMAIL) | `apps/email-calendar-ops/` | `apps/email-calendar-ops/app.manifest.json` | child app (hub) | manifest-only external reference | `https://github.com/de0la0cruz/email-calendar-ops.git` (`main`, public-safe files only; host copies are file mirrors, not clones) |
+
+Same convention as the per-chat trees above: path-scoped tree, no nested `.git`, no `.gitmodules`, no standalone clone inside the hub. Personal deliverables in this app are git-ignored. Boundary unchanged.
