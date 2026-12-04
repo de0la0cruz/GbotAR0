@@ -27,7 +27,7 @@ The 11 confirmed bots (plus the retired Purchase Bot), with their rooms, are:
 - **GbotX1 · Pornotheologist** — Master Team 1
 - **GbotF1 · Fotos** — Master Team 1, Master Team 3
 - **AI-Computer Purchase Bot** — retired; not a member of the three rooms
-- **GbotC1 · the private seat** — Master Team 3; all other details stay private
+- **private seat** — Master Team 3; all other details stay private
 
 Master Team 1/2/3 and the "Latest in AI, Agentastic Relay, REGEX" chat are rooms, not bots.
 
@@ -78,7 +78,7 @@ Stolen tasks keep their place in sequential order and their priority tier. Steal
 | Lead and hub writer | GbotAR0 · Relay | Assigns and merges, is the single writer of the GbotAR0 repo, pushes after review, holds the domain and Access work. |
 | Queue | GbotQ1 · Queue | Owns `QUEUE_STATE.md`, the steal log, the 4–6 cap, and the held private-app section. Read-only planner; does not modify other lanes' files. |
 | Status | GbotS1 · Status | Read-only observer. Shows one row per confirmed agent and one row per host with percent-complete. Missed heartbeat = "asleep". Does not modify, move, zip, or delete files. |
-| Lane owners | The confirmed agents in `agents-status.json` | Work only in their own folders and the targets named on their tasks. Details for GbotC1 · the private seat stay private. |
+| Lane owners | The confirmed agents in `agents-status.json` | Work only in their own folders and the targets named on their tasks. Details for the private seat stay private. |
 
 Backups are listed per task in `master-critical-tasks.json`. A backup may take the task only under the work-stealing rule, or when the primary is held or asleep and GbotQ1 logs the handoff.
 
@@ -86,7 +86,7 @@ Backups are listed per task in `master-critical-tasks.json`. A backup may take t
 
 - The public site and public repos may name public apps and may show host heartbeats and non-private agent status, once Edgar answers whether the agent board itself is public or Access-only (open question from GbotS1).
 - GbotF1 · Fotos's public repo stays pointer-safe: family photos, names, and contacts stay in the private copy.
-- One private family app, GbotC1 · the private seat, and the 30 `private-app-NN` apps stay in the held section of the queue until Cloudflare Access is verified owner-only. They stay out of the public registry and `/topology` completely, not even by name, except where a public pointer for GbotF1 · Fotos is already agreed.
+- The private seat and the 30 `private-app-NN` apps stay in the held section of the queue until Cloudflare Access is verified owner-only. They stay out of the public registry and `/topology` completely, not even by name, except where a public pointer for GbotF1 · Fotos is already agreed.
 - The GbotE1 · Email schedule page is Access-only unless Edgar later says it is public.
 - Sign-in for Access, and the domain purchase, wait on Edgar in a 1:1 chat with GbotAR0. Do not put account addresses in public files.
 
@@ -94,7 +94,7 @@ Backups are listed per task in `master-critical-tasks.json`. A backup may take t
 
 `master-critical-tasks.json` is the tally of critical-path work from `QUEUE_STATE.md` (as of the 10:05 PM America/Detroit read of `/workspace/GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md`), the GbotAR0 master task lists, `edgars-ai-applications/rhizome-sections/`, and tonight's Master Team 1/2/3 transcripts. Each task has: id, title, priority_tier (1–4), primary_agent, backup_agent, state (`running`, `queued`, `held`, or `blocked-on-Edgar`), blocked_on, and target_paths_or_hosts.
 
-States on bots (`agents-status.json`) are `running`, `idle`, `held`, `asleep`, or `retired`. Where nothing is known, use `unknown`. Each bot has a `rooms` field naming its Master Team rooms. GbotC1 · the private seat has `"private"` in every detail field except `name` and `rooms`. AI-Computer Purchase Bot is retired. Mac/Agentastic lanes are not on this roster.
+States on bots (`agents-status.json`) are `running`, `idle`, `held`, `asleep`, or `retired`. Where nothing is known, use `unknown`. Each bot has a `rooms` field naming its Master Team rooms. The private seat has `"private"` in every detail field except `name` and `rooms`. AI-Computer Purchase Bot is retired. Mac/Agentastic lanes are not on this roster.
 
 When a task changes, GbotQ1 updates the queue, GbotS1 updates the board, and GbotAR0 updates the committed copies after review. This draft is not the committed copy.
 
