@@ -1,14 +1,16 @@
 {
   "schema": "fotos-fam.agents-status/v1",
   "generated_at": "2026-12-03 10:09 PM America/Detroit (EST)",
+  "amended_at": "2026-12-04 7:20 AM America/Detroit (EST)",
+  "amendment": "Edgar correction: removed Mac/Agentastic lane seats and placeholder unconfirmed seats from the roster. Roster is only the 12 Grok Bot chat bots in Master Team 1/2/3. AI-Computer Purchase Bot is retired. the private seat details remain private. count_confirmed=12, total_seats_requested=24.",
   "timezone": "America/Detroit",
   "author": "Fotos - Fam",
-  "status_words": "Do not write GREEN or LIVE. Use VALID, heartbeat seen, pending, asleep, running, queued, held, blocked-on-Edgar, idle, unknown, unverified, or \"unconfirmed, ask Edgar\".",
-  "commit_policy": "Published in public GbotAR0 at apps/agent-roster/ after GbotAR0 review. Copied from the Fotos - Fam handoff and redacted for public publication. Handoff originals were not edited.",
-  "count_claimed": 24,
-  "count_confirmed": 22,
+  "status_words": "Do not write GREEN or LIVE. Use VALID, heartbeat seen, pending, asleep, running, queued, held, blocked-on-Edgar, idle, unknown, or retired.",
+  "commit_policy": "Draft only. Written to /workspace/fotos-fam-handoff/. Not committed, not pushed. Prior version saved as agents-status.json.pre-maclane-removal.bak.",
+  "count_confirmed": 12,
+  "total_seats_requested": 24,
+  "open_seats_note": "12 seats open pending Edgar: unseen bots or new bots to create",
   "count_rooms_excluded": 4,
-  "gap_note": "24 total seats. 22 confirmed: the original 12 Grok Bot agents plus 10 Agentastic lane seats (roots C0, G0, A0 and children C1, C2, A1, A2, A3, G1, G4) taken from GbotAR0 lane files. The remaining 2 seats are unconfirmed; ask Edgar. No names were invented for those two.",
   "sources": [
     "/workspace/GbotAR0/apps/master-teams/MASTER-TEAMS-LIST.md",
     "/workspace/GbotAR0/apps/master-teams/master-teams.json",
@@ -17,10 +19,7 @@
     "/workspace/GbotAR0/apps/registry.json",
     "Box git HEADs observed 2026-12-03 10:05 PM America/Detroit",
     "Transcripts of Master Team 1/2/3 from 2026-12-03",
-    "/workspace/GbotAR0/lanes/MINI_REGISTRY.json (host MINI; roots C0/G0/A0 have host MINI; children C1/C2/A1/A3/G1/G4 listed under extended with mini_alias M-* and file-level host MINI; A2 listed only under silent, with no host field)",
-    "/workspace/GbotAR0/docs/identity/LANES.md (Mini vocal roots and children; A2 under Silent / off-registry, no host stated)",
-    "/workspace/GbotAR0/lanes/ROSTER.md and /workspace/GbotAR0/docs/lanes/ROSTER.MiniAir.v1.json (Mini vocal list; A2 in silent)",
-    "Searched for LAST.json under /workspace/GbotAR0: none present in the live tree. /workspace/capp0-cursor-watch/LAST.json records Mini reachability, not a per-lane host assignment, and was not used to set hosts."
+    "Edgar correction 2026-12-04: roster is only the Grok Bot chat bots in the three Master Team rooms; Mac/Agentastic lanes are not bots and are not on the roster."
   ],
   "rooms_not_agents": [
     {
@@ -59,7 +58,40 @@
         "source": "git -C /workspace/GbotAR0 log and rev-parse, 2026-12-03 10:05 PM America/Detroit; Master Team 2 transcript at 10:01 PM America/Detroit stated 06ed58a on box, Mini, Air, and Studio before the two later commits"
       },
       "backup": "GbotQ1 · Queue Manager",
-      "call_sign": "GbotAR0"
+      "rooms": [
+        "Master Team 1",
+        "Master Team 2",
+        "Master Team 3"
+      ]
+    },
+    {
+      "name": "REGEX",
+      "lane": "GbotR1 / CERG-R and SApp0",
+      "current_task": "CT-T3-02 and CT-T3-03, waiting on 1:1 directory and ElevenLabs sign-ins",
+      "state": "held",
+      "last_confirmed": {
+        "commit_or_result": "de0la0cruz/regex-bot at 7975a57 (control-room schematic in SOP/MO/MEMORY/SOUL/MASTER_TASK_LIST). Box main equals origin/main. In Master Team 3 at 9:53 PM, REGEX reported the French RSS feed already holding episode 001 and three directory sign-in blockers.",
+        "source": "git -C /workspace/bot-repos/regex-bot; Master Team 3 transcript, REGEX, 9:53 PM America/Detroit"
+      },
+      "backup": "Latest in AI",
+      "rooms": [
+        "Master Team 1",
+        "Master Team 3"
+      ]
+    },
+    {
+      "name": "Latest in AI",
+      "lane": "primary-source tracker (GbotL1)",
+      "current_task": "Cloudflare Agents SDK and Durable Objects apply briefs for the site; backup on CT-T2-03 and CT-T3-05",
+      "state": "idle",
+      "last_confirmed": {
+        "commit_or_result": "de0la0cruz/latest-in-ai at 5289b37 (Adopt Edge Control Room schematic; ledger height 14). Box main equals origin/main at that commit.",
+        "source": "git -C /workspace/bot-repos/latest-in-ai, 2026-12-03 10:05 PM America/Detroit; Master Team 1, Latest in AI, 9:28 PM America/Detroit"
+      },
+      "backup": "pornotheologist",
+      "rooms": [
+        "Master Team 1"
+      ]
     },
     {
       "name": "GbotQ1 · Queue Manager",
@@ -71,7 +103,10 @@
         "source": "/workspace/GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md; git log 6810cea; git -C /workspace/bot-repos/gbotq1-queue-manager; Master Team 2, GbotAR0, 10:01–10:02 PM America/Detroit (0d7fa71 then 6810cea)"
       },
       "backup": "GbotS1 · Status Monitor",
-      "call_sign": "GbotQ1"
+      "rooms": [
+        "Master Team 2",
+        "Master Team 3"
+      ]
     },
     {
       "name": "GbotS1 · Status Monitor",
@@ -83,10 +118,13 @@
         "source": "git -C /workspace/GbotAR0 log -1 70dcd5e, 10:03 PM America/Detroit commit time; Master Team 3, GbotS1, 9:53 PM America/Detroit"
       },
       "backup": "GbotQ1 · Queue Manager",
-      "call_sign": "GbotS1"
+      "rooms": [
+        "Master Team 2",
+        "Master Team 3"
+      ]
     },
     {
-      "name": "GbotE1 · EMAIL",
+      "name": "EMAIL",
       "lane": "email and calendar",
       "current_task": "EMAIL schedule page held behind Access; email-calendar-ops tree already synced into the hub",
       "state": "held",
@@ -95,22 +133,12 @@
         "source": "git -C /workspace/GbotAR0 log b80630a; Master Team 2, GbotAR0, 10:01–10:03 PM America/Detroit"
       },
       "backup": "GbotAR0 · Agentastic Relay",
-      "call_sign": "GbotE1"
+      "rooms": [
+        "Master Team 2"
+      ]
     },
     {
-      "name": "GbotL1 · Latest in AI",
-      "lane": "primary-source tracker (GbotL1)",
-      "current_task": "Cloudflare Agents SDK and Durable Objects apply briefs for the site; backup on CT-T2-03 and CT-T3-05",
-      "state": "idle",
-      "last_confirmed": {
-        "commit_or_result": "de0la0cruz/latest-in-ai at 5289b37 (Adopt Edge Control Room schematic; ledger height 14). Box main equals origin/main at that commit.",
-        "source": "git -C /workspace/bot-repos/latest-in-ai, 2026-12-03 10:05 PM America/Detroit; Master Team 1, Latest in AI, 9:28 PM America/Detroit"
-      },
-      "backup": "GbotX1 · pornotheologist",
-      "call_sign": "GbotL1"
-    },
-    {
-      "name": "GbotM1 · AGNG2 Maintainer",
+      "name": "AGNG2 Maintainer",
       "lane": "AGNG2 (pointer-only in public files)",
       "current_task": "Keep AGNG2 public entries pointer-only; corpus stays private. Earlier read-only RCA of the claude-backend hook ran in parallel with P1.",
       "state": "idle",
@@ -118,35 +146,14 @@
         "commit_or_result": "de0la0cruz/agng2-maintainer at 774f419 (Edge Control Room rule; heartbeat seen is not GREEN). Box main equals origin/main. Rhizome section says agng2-ledger-1 is VALID and green/live are false.",
         "source": "git -C /workspace/bot-repos/agng2-maintainer; /workspace/edgars-ai-applications/rhizome-sections/agng2-maintainer.md"
       },
-      "backup": "GbotR1 · REGEX",
-      "call_sign": "GbotM1"
+      "backup": "REGEX",
+      "rooms": [
+        "Master Team 1",
+        "Master Team 2"
+      ]
     },
     {
-      "name": "GbotR1 · REGEX",
-      "lane": "GbotR1 / CERG-R and SApp0",
-      "current_task": "CT-T3-02 and CT-T3-03, waiting on 1:1 directory and ElevenLabs sign-ins",
-      "state": "held",
-      "last_confirmed": {
-        "commit_or_result": "de0la0cruz/regex-bot at 7975a57 (control-room schematic in SOP/MO/MEMORY/SOUL/MASTER_TASK_LIST). Box main equals origin/main. In Master Team 3 at 9:53 PM, REGEX reported the French RSS feed already holding episode 001 and three directory sign-in blockers.",
-        "source": "git -C /workspace/bot-repos/regex-bot; Master Team 3 transcript, REGEX, 9:53 PM America/Detroit"
-      },
-      "backup": "GbotL1 · Latest in AI",
-      "call_sign": "GbotR1"
-    },
-    {
-      "name": "GbotX1 · pornotheologist",
-      "lane": "social / X @pornotheologist",
-      "current_task": "CT-T3-04 GM-066 revoice held at lesser priority; do higher-tier work first if a non-conflicting tail item is available",
-      "state": "idle",
-      "last_confirmed": {
-        "commit_or_result": "de0la0cruz/pornotheologist at 5bcdb87 (rhizome control-room structure, tasks RZ-01..05, ledger block height 7). Box main equals origin/main.",
-        "source": "git -C /workspace/bot-repos/pornotheologist, 2026-12-03 10:05 PM America/Detroit; Master Team 1, user direction on GM-066, 9:44 PM America/Detroit"
-      },
-      "backup": "GbotL1 · Latest in AI",
-      "call_sign": "GbotX1"
-    },
-    {
-      "name": "GbotV1 · Voice Memo Bot",
+      "name": "Voice Memo Bot",
       "lane": "voice-memo posting and Edgar's Life feeds",
       "current_task": "CT-T3-01, CT-T4-01, and CT-T4-02 held until tiers 1–2 (then 3) are open",
       "state": "held",
@@ -154,11 +161,27 @@
         "commit_or_result": "de0la0cruz/voice-memo-bot at c145392 (Edgar's Life YouTube manual-upload SOP). Box main equals origin/main. Master Team 2 at 9:58 PM also reported edgars-life-feed commit 0e417a5 marking the audio and video feeds explicit; that hash was not re-verified on this box in this pass.",
         "source": "git -C /workspace/bot-repos/voice-memo-bot, 2026-12-03 10:05 PM America/Detroit; Master Team 2, Voice Memo Bot, 9:58 PM America/Detroit"
       },
-      "backup": "GbotX1 · pornotheologist",
-      "call_sign": "GbotV1"
+      "backup": "pornotheologist",
+      "rooms": [
+        "Master Team 2"
+      ]
     },
     {
-      "name": "GbotF1 · Fotos - Fam",
+      "name": "pornotheologist",
+      "lane": "social / X @pornotheologist",
+      "current_task": "CT-T3-04 GM-066 revoice held at lesser priority; do higher-tier work first if a non-conflicting tail item is available",
+      "state": "idle",
+      "last_confirmed": {
+        "commit_or_result": "de0la0cruz/pornotheologist at 5bcdb87 (rhizome control-room structure, tasks RZ-01..05, ledger block height 7). Box main equals origin/main.",
+        "source": "git -C /workspace/bot-repos/pornotheologist, 2026-12-03 10:05 PM America/Detroit; Master Team 1, user direction on GM-066, 9:44 PM America/Detroit"
+      },
+      "backup": "Latest in AI",
+      "rooms": [
+        "Master Team 1"
+      ]
+    },
+    {
+      "name": "Fotos - Fam",
       "lane": "family photo sends (public repo is pointer-safe)",
       "current_task": "This handoff (SOP-AGENT-ASSIGNMENT, master-critical-tasks.json, agents-status.json) for GbotAR0; CT-T1-04 still blocked on Full Disk Access",
       "state": "running",
@@ -167,201 +190,33 @@
         "source": "git -C /workspace/bot-repos/fotos-fam; Fotos - Fam messages in this chat after the folder move; Master Team 3, 9:53 PM America/Detroit"
       },
       "backup": "GbotAR0 · Agentastic Relay",
-      "call_sign": "GbotF1"
+      "rooms": [
+        "Master Team 1",
+        "Master Team 3"
+      ]
     },
     {
-      "name": "GbotC1 · private seat (unnamed)",
-      "lane": "private",
-      "current_task": "private",
-      "state": "private",
-      "last_confirmed": "private",
-      "backup": "private",
-      "call_sign": "GbotC1"
-    },
-    {
-      "name": "GbotP1 · AI-Computer Purchase Bot (retired)",
-      "lane": "hardware purchase hunt (retired)",
-      "current_task": "unknown",
-      "state": "held",
+      "name": "AI-Computer Purchase Bot",
+      "lane": "hardware purchase hunt",
+      "current_task": "retired",
+      "state": "retired",
       "last_confirmed": {
         "commit_or_result": "Hunt stopped. No dedicated repo found. Box still has /workspace/3090-hunt; no commit hash is claimed.",
         "source": "/workspace/Latest-in-AI/contacts/TEAM.md ('AI-Computer Purchase Bot (hunt stopped)'); /workspace/edgars-ai-applications/00-schematics-and-audit/FULL-INVENTORY.md teammates table"
       },
       "backup": "GbotAR0 · Agentastic Relay",
-      "call_sign": "GbotP1"
+      "rooms": []
     },
     {
-      "name": "C0",
-      "lane": "Agentastic root",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json, lanes.C0.host = MINI, mini_alias M-C0; also docs/identity/LANES.md Mini vocal roots",
-      "mini_alias": "M-C0",
-      "role": "root",
-      "call_sign": "C0"
-    },
-    {
-      "name": "G0",
-      "lane": "Agentastic root",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json, lanes.G0.host = MINI, mini_alias M-G0; also docs/identity/LANES.md Mini vocal roots",
-      "mini_alias": "M-G0",
-      "role": "root",
-      "call_sign": "G0"
-    },
-    {
-      "name": "A0",
-      "lane": "Agentastic root",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json, lanes.A0.host = MINI, mini_alias M-A0; also docs/identity/LANES.md Mini vocal roots",
-      "mini_alias": "M-A0",
-      "role": "root",
-      "call_sign": "A0"
-    },
-    {
-      "name": "C1",
-      "lane": "Agentastic child of C0",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json extended.C1 (no per-entry host field; file-level host is MINI, mini_alias and terminal_session_id are M-C1); docs/identity/LANES.md lists these under Mini vocal children",
-      "mini_alias": "M-C1",
-      "role": "child",
-      "call_sign": "C1"
-    },
-    {
-      "name": "C2",
-      "lane": "Agentastic child of C0",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json extended.C2 (no per-entry host field; file-level host is MINI, mini_alias and terminal_session_id are M-C2); docs/identity/LANES.md lists these under Mini vocal children",
-      "mini_alias": "M-C2",
-      "role": "child",
-      "call_sign": "C2"
-    },
-    {
-      "name": "A1",
-      "lane": "Agentastic child of A0",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json extended.A1 (no per-entry host field; file-level host is MINI, mini_alias and terminal_session_id are M-A1); docs/identity/LANES.md lists these under Mini vocal children",
-      "mini_alias": "M-A1",
-      "role": "child",
-      "call_sign": "A1"
-    },
-    {
-      "name": "A2",
-      "lane": "Agentastic child (silent / off-registry)",
-      "host": "unknown",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "Listed only as silent/off-registry in /workspace/GbotAR0/lanes/MINI_REGISTRY.json, /workspace/GbotAR0/lanes/ROSTER.md, /workspace/GbotAR0/docs/identity/LANES.md ('A2, C3, G2, G3 (and Mini equivalents if present)'), and /workspace/GbotAR0/config/instructions/WAVE.STANDING.json. No host field is stated.",
-      "role": "child",
-      "call_sign": "A2"
-    },
-    {
-      "name": "A3",
-      "lane": "Agentastic child of A0",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json extended.A3 (no per-entry host field; file-level host is MINI, mini_alias and terminal_session_id are M-A3); docs/identity/LANES.md lists these under Mini vocal children",
-      "mini_alias": "M-A3",
-      "role": "child",
-      "call_sign": "A3"
-    },
-    {
-      "name": "G1",
-      "lane": "Agentastic child of G0",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json extended.G1 (no per-entry host field; file-level host is MINI, mini_alias and terminal_session_id are M-G1); docs/identity/LANES.md lists these under Mini vocal children",
-      "mini_alias": "M-G1",
-      "role": "child",
-      "call_sign": "G1"
-    },
-    {
-      "name": "G4",
-      "lane": "Agentastic child of G0",
-      "host": "Mac Mini",
-      "current_task": "unknown",
-      "state": "unverified",
-      "last_confirmed": "unknown",
-      "backup": "unknown",
-      "host_source": "/workspace/GbotAR0/lanes/MINI_REGISTRY.json extended.G4 (no per-entry host field; file-level host is MINI, mini_alias and terminal_session_id are M-G4); docs/identity/LANES.md lists these under Mini vocal children",
-      "mini_alias": "M-G4",
-      "role": "child",
-      "call_sign": "G4"
-    },
-    {
-      "name": "unconfirmed, ask Edgar",
-      "seat": "23",
-      "lane": "unconfirmed, ask Edgar",
-      "host": "unknown",
-      "current_task": "unconfirmed, ask Edgar",
-      "state": "unconfirmed, ask Edgar",
-      "last_confirmed": "unconfirmed, ask Edgar",
-      "backup": "unconfirmed, ask Edgar",
-      "call_sign": "unconfirmed, ask Edgar"
-    },
-    {
-      "name": "unconfirmed, ask Edgar",
-      "seat": "24",
-      "lane": "unconfirmed, ask Edgar",
-      "host": "unknown",
-      "current_task": "unconfirmed, ask Edgar",
-      "state": "unconfirmed, ask Edgar",
-      "last_confirmed": "unconfirmed, ask Edgar",
-      "backup": "unconfirmed, ask Edgar",
-      "call_sign": "unconfirmed, ask Edgar"
+      "name": "the private seat",
+      "lane": "private",
+      "current_task": "private",
+      "state": "private",
+      "last_confirmed": "private",
+      "backup": "private",
+      "rooms": [
+        "Master Team 3"
+      ]
     }
-  ],
-  "amended_at": "2026-12-03 10:09 PM America/Detroit (EST)",
-  "amendment": "Added 10 Agentastic lane seats from lane files (state unverified; no guessed tasks or commits) and 2 unconfirmed seats. count_confirmed=22, total_seats=24.",
-  "total_seats": 24,
-  "count_unconfirmed": 2,
-  "roster": "The Rhizome 24",
-  "published_at": "2026-12-03 10:12 PM America/Detroit (EST)",
-  "published_by": "GbotAR0 · Agentastic Relay",
-  "source_handoff": {
-    "folder": "/workspace/fotos-fam-handoff/ (unpublished draft; originals not edited)",
-    "author": "Fotos - Fam",
-    "generated_at": "2026-12-03 10:09 PM America/Detroit (EST)",
-    "amended_at": "2026-12-03 10:09 PM America/Detroit (EST)",
-    "sha256": {
-      "agents-status.json": "c249254a50d920c444d7b4f4f6448fb5ce853ead433d3d11739382591ba7c85f",
-      "SOP-AGENT-ASSIGNMENT.md": "a329d47bb075f2f1ceece2bf415bf6e52db38f1a76c7b81ce5955832002f3d5d",
-      "master-critical-tasks.json": "8faca53c8da070dafc410f148ec1ee66539a7f128fd8d3f7218afc665d2abc3e"
-    }
-  },
-  "public_redactions": [
-    "The private seat is unnamed on the public roster (call sign GbotC1 only; every other detail field stays private).",
-    "One Fotos - Fam host data path in master-critical-tasks.json was replaced with a pointer-only note."
   ]
 }
