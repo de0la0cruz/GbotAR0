@@ -82,3 +82,67 @@ Vault: no Vault/keychain tool was available to this run; every Vault cell is UNV
 - Calendar Updated and Edgar Notified are N for every row: nothing was scheduled and no link was sent to Edgar until this report.
 - Interview info: none yet. Interviews are tracked in the Job 3 chase board (private/).
 - Nothing was started, submitted, or created.
+
+
+## EMA-4 update 2026-12-04
+As of 2026-12-04 2:45 PM ET (America/Detroit). Public-safe (aliases only). Full step-by-step quiz guide with links, accounts, rules, and message pointers: private `QUIZ-GUIDE-2026-12-04.md` (Studio Desktop and box /workspace, never in git). Nothing was started, opened, taken, submitted, or sent in this run.
+
+### New rows (appended)
+| ID | Item | Link / email location | Account | Taken | Outcome |
+|---|---|---|---|---|---|
+| P1-11 | OpenTrain AI - profile onboarding / AI-training jobs | https://www.opentrain.ai/app/labeler-onboarding ; ACCT-ICLOUD inbox - OpenTrain welcome Dec 4 2026 12:22 PM ET (account created 12:10-12:22 PM ET); job alert Dec 4 1:52 PM ET | Account exists on the iCloud address | Started (account only) | Pending |
+| P1-12 | Turing - Healthcare and Social Assistance Experts (Job 65107) | https://work.turing.com/dashboard/job-application/65107 ; ACCT-ICLOUD inbox - Turing application received Dec 4 2026 12:10 PM ET | Use the iCloud Turing account | n/a (no assessment issued) | Pending / no offer |
+| P2-02 | Medix Staffing - Remote Study Coordinator, Head/Neck & Lung (questionnaire) | Button "Complete your questionnaire here!" in the Medix email (short link; may be expired) ; ACCT-ICLOUD inbox - "Your Medix Application + Next Step!" Dec 1 2026 7:00 AM ET | Open from the iCloud email | Not taken | Pending |
+| P3-02 | Experis - Program Coordinator 2 (one screening question) | Answer buttons in the Experis email (work arrangement question) ; ACCT-ICLOUD inbox - "Application Next Steps: Program Coordinator 2" Dec 2 2026 12:55 PM ET | Open from the iCloud email | Not taken | Pending |
+
+### Status updates to existing rows (append-only; earlier text above is unchanged)
+- **P2-01:** System One emailed "Your Screener is Complete for the Senior Clinical Research Associate Role" on Dec 4 2026 12:03 PM ET (ACCT-ICLOUD). Screener is DONE (one attempt used). Not taken by any agent in this run; Edgar to confirm he completed it. Recruiters now review.
+- **P1-09:** Turing job numbers: Domain Expert: Biology = 119704; AI Benchmark Quality Reviewer = 120772. Still under review, no test email as of Dec 4 2:25 PM ET.
+- **P1-10:** Indeed -> DataAnnotation funnel recount (iCloud Nov 28-Dec 4): 272 emails, 133 unique titles across 14 DataAnnotation tracks. Non-financial: BIO 5, CHEM 8, PHYSICS 6, DS_SA 31, ML_ENG 16, PROG_SA 25, MATH 1, CIVIL_ENG 18, EE_ENG 2, MECH_ENG 2, plus 6 Glassdoor-redirect (120 total). Postponed financial/economics: FIN_SA 56, ECON_SA 73, CNSLT_SA 22, ACC_SA 1 (152 total). Per-track clean links are in the private QUIZ-GUIDE-2026-12-04.md. Do P1-01 first.
+- **P1-03..P1-06:** No new Turing test emails in Gmail since Dec 3 9:16 AM ET. All four remain Not taken.
+- **P4-01:** Sunderland: next start Jan 5 2027; application reminder Dec 3 7:20 AM ET; school confirmed no scholarships for online programmes. Unchanged.
+- **P5-01:** Scholarship deadlines: Palette Poetry Ouroboros Prize Dec 6 ($20 fee, no AI work); Scholarships.com Mahoney Dec 15, ARRL Dec 21; Fastweb/Unigo/Liberty/Applegate Dec 31. Details in the private guide.
+- **closed:** Declined Dec 1-4 (no quiz attached): Arrowhead, Onyx Bio, Rho (2 roles), Worldwide Clinical Trials, Cardinal Health, Mass General Brigham, Fortrea; Compass Therapeutics has no open roles. Financial interviews/quizzes (Rowan, Indeed insurance interviews, DataAnnotation finance tracks) stay postponed to January.
+
+### Rules / next step for new rows
+- **P1-11 OpenTrain AI - profile onboarding / AI-training jobs** - RULES: Unknown whether onboarding includes a test; read the screen first. No AI during any test. NEXT: Edgar confirms who created the account; finish profile only if no assessment appears.
+- **P1-12 Turing - Healthcare and Social Assistance Experts (Job 65107)** - RULES: Under review; no test issued. NEXT: Watch the iCloud inbox for a Turing test email; none yet.
+- **P2-02 Medix Staffing - Remote Study Coordinator, Head/Neck & Lung (questionnaire)** - RULES: Preference/experience questionnaire, not a scored test; link is 3 days old. NEXT: Edgar clicks the button; if expired, reapply on Medix careers site.
+- **P3-02 Experis - Program Coordinator 2 (one screening question)** - RULES: One question; Edgar picks his own answer. NEXT: Edgar answers and submits in the pop-up window.
+
+
+## EMA-4 lanes 2026-12-04
+As of 2026-12-04 2:45 PM ET (America/Detroit). Public-safe (aliases only). Lane folders live on the Studio at ~/Desktop/grok-quiz-2026-12-04/lanes/ (private, not in git). Launched with `open -a Terminal`; Grok TUI pids below.
+
+| Lane | Item | Mode | pid |
+|---|---|---|---|
+| 01 | Turing Project Lead 112467 (P1-03) | PREP-ONLY | 5242 |
+| 02 | Turing Content Analyst 20930 (P1-06) | PREP-ONLY | 5356 |
+| 03 | Turing Healthcare Services Manager 50885 / 65107 (P1-07, P1-12) | PREP-ONLY (status check; no test listed) | 5442 |
+| 04 | Turing Spanish 74567 (P1-04) | PREP-ONLY (live voice) | 5569 |
+| 05 | Turing French 74566 (P1-05) | PREP-ONLY (live voice) | 5683 |
+| 06 | DataAnnotation HCO_SA (P1-01) | PREP-ONLY (AI auto-disqualifies) | 5794 |
+| 07 | DataAnnotation BIO | PREP-ONLY | 5926 |
+| 08 | DataAnnotation CHEM | PREP-ONLY | 6025 |
+| 09 | DataAnnotation PHYSICS | PREP-ONLY | 6109 |
+| 10 | DataAnnotation DS_SA | PREP-ONLY | 6148 |
+| 11 | DataAnnotation ML_ENG | PREP-ONLY | 6196 |
+| 12 | DataAnnotation PROG_SA | PREP-ONLY | 6221 |
+| 13 | DataAnnotation MATH | PREP-ONLY | 6250 |
+| 14 | DataAnnotation CIVIL_ENG | PREP-ONLY | 6357 |
+| 15 | DataAnnotation EE_ENG | PREP-ONLY | 6412 |
+| 16 | DataAnnotation MECH_ENG | PREP-ONLY | 6512 |
+| 17 | Experis Program Coordinator 2 (P3-02) | FILL-ALLOWED, stops before Submit | 6674 |
+
+- P2-02 Medix questionnaire: ALREADY SUBMITTED Dec 4 2026 8:42 AM ET by an earlier session (accepted by the form vendor). A second filled copy is unsubmitted in a Chrome tab; do not submit it (duplicate). No lane created.
+- P2-01 System One screener: Edgar confirmed he finished it himself (Dec 4 2:03 PM ET per his message; email timestamp 12:03 PM ET).
+- Firm line: Turing and DataAnnotation tests forbid AI help and are proctored or auto-disqualify; lanes are prep-only and never start or answer a test. Only the Experis one-question screener is fill-allowed, and it stops before Submit.
+- Existing 8 assessment sessions (launchers/01-08) left running and untouched; status in the EMA-4 report. Turing 65107 and several applications were submitted by those sessions.
+
+## Sweep 2026-12-04 6:40 PM ET
+iCloud Mail was read through 5:50 PM ET. No quiz was opened, started, or submitted. Gmail, LinkedIn, and Indeed were not readable: Chrome stopped on a Google sign-in page, a LinkedIn sign-in page, and an Indeed check page.
+
+- **P1-03, P1-04, P1-05, P1-06, P1-01, P1-10 tracks:** still Not taken. Prep-only. Spanish variety is now confirmed as his own Mexican Spanish. The voice tests stay his.
+- **P2-01:** still complete. **P2-02:** still submitted. Do not send the second Medix tab.
+- **P3-02 Experis:** still Not taken. One screening question. He has not picked the answer. Not submitted.
+- **Interviews:** fixed times already on Apple Calendar were left as they are. No second copy was created. One cancellation email was not used to delete a calendar row. Unscheduled recruiter links were not given a slot. Detail is in `INTERVIEW-QUIZ-SWEEP-2026-12-04.md` and the gitignored chase board.

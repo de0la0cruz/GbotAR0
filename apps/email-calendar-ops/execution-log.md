@@ -2,6 +2,12 @@
 
 Append-only double ledger. Newest entry at the top. No secrets, phones, private emails, or employer identities.
 
+## 2026-12-04 6:40 PM ET — Mail sweep, quiz hold, calendar check
+
+- **Action.** Read iCloud Mail subjects from Nov 30 through 5:50 PM ET. Checked Apple Calendar through Dec 25 and the Jan 13 row. Opened Gmail, LinkedIn messages, and Indeed messages in Chrome. Did not start, answer, or submit any quiz. Did not send mail. Did not delete or duplicate calendar events.
+- **Result.** Fixed-time interviews already have calendar rows, including a T−5 on the Saturday morning video. One updated January invitation is already on the calendar. Gmail, LinkedIn, and Indeed stopped on sign-in or a bot check, so those three were not read. Quiz lanes stay prep-only.
+- **Documentation.** Public list: `INTERVIEW-QUIZ-SWEEP-2026-12-04.md`. Host-local board: `private/live-chase-board-2026-12-04.md`. Tracker append below the EMA-4 lanes section.
+
 ## 2026-12-03 7:42 PM ET — Standing Voice Generation Rule (ElevenLabs Creator via Chrome)
 
 - **Action.** Edgar issued a standing rule for all apps and hosts: all voices for videos and podcasts moving forward use ElevenLabs AI at the Creator tier, generated through Chrome; female or male, French or English as specified. No ElevenLabs credentials enter git.

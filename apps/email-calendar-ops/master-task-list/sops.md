@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-03 7:44 PM ET). Files live in this public repository unless noted.
+Standing procedures referenced by the master task list (updated 2026-12-04 6:30 PM ET). Files live in this public repository unless noted.
 
 1. **Email & Calendar Operations SOP** — `SOP.md (repo root)`
    4-day Gmail/iCloud/portal triage; USPS Huntington tracking; no-overlap Apple Calendar; T−5 reminders; T−60 Zoom auto-cancel with phone-employer-calls exempt.
