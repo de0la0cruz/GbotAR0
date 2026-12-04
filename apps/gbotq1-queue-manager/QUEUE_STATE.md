@@ -60,7 +60,7 @@ Held sequentially at the time: Mini 2-commit pull / 62-change push, behind the a
 - **Next GbotQ1 commands after the rhizome list:** `q1.discern` the list into the slices above → `q1.next` promote slice A/B/C up to the 4–6 cap → hold the deploy chain until the domain is confirmed.
 
 ## Edge Control Room Queue — revised (2026-12-03 21:29 EST, GbotAR0 leading)
-- **Wave 1 (parallel, 6 lanes):** registry-entry.json + rhizome section from AGNG2 Maintainer, Voice Memo Bot, EMAIL, GbotQ1, GbotS1, and the Master Team 1/3 lanes (REGEX, Fotos - Fam, Co-Parenting Aide, Latest in AI, pornotheologist) promoted as slots free. Own folders only.
+- **Wave 1 (parallel, 6 lanes):** registry-entry.json + rhizome section from AGNG2 Maintainer, Voice Memo Bot, EMAIL, GbotQ1, GbotS1, and the Master Team 1/3 lanes (REGEX, Fotos - Fam, Latest in AI, pornotheologist, plus one private app) promoted as slots free. Own folders only.
 - **Wave 2 (single writer, GbotAR0):** merge sections into the 180-app `.md`, rerun `build-registry.py`, push pending commits (REGEX 7975a57, Latest in AI 5289b37, GbotQ1 folder, others).
 - **Gate:** Edgar reviews the `.md`.
 - **Wave 3 (sequential):** group facets + `/topology` → domain route (edgaraiapps.com) → end-to-end verify → Cloudflare Access.
@@ -73,13 +73,11 @@ Held sequentially at the time: Mini 2-commit pull / 62-change push, behind the a
 - **Paused:** DataAnnotation, until P1 and P2 are done.
 - **No scheduling:** Dec 11–13 and Dec 24–27.
 
-## Private Apps Hold Queue (Edgar, 21:53)
-Status: QUEUED, held until Cloudflare Access is in place and verified. Do not forget, do not publish.
-- PRIV-01 Co-Parenting Aide app: owner-only, Access-gated private side of the site.
-- PRIV-02 Fotos - Fam app: Access-gated.
-- PRIV-03 AGNG2: Access-gated.
-- PRIV-04..33 private-app-01..30: Access-gated.
-Rules: pointer-only in the public registry (slug + "private" flag only; no paths, names, case details, or media). Work on them can continue in the git work tree. Promotion gate: Wave 3 Access verified (owner-only policy) -> then private facets go up, one at a time, write-forward.
+## Private Apps Hold Queue (Edgar, 21:53, redacted 22:01)
+Status: QUEUED, held until Cloudflare Access is verified owner-only. Do not forget, do not publish.
+- Private set: held behind Access, including one private app that is Access-only and fully absent from the public registry and /topology. Details live outside this public repo.
+- EMAIL schedule page: held behind Access by default unless Edgar says public.
+Promotion gate: Wave 3 Access verified -> private facets go up one at a time, write-forward.
 
-### Amendment (21:53, per Co-Parenting Aide / Edgar)
-PRIV-01 Co-Parenting Aide is Access-only: completely absent from the public registry and /topology, not even by slug or name. It overrides the "pointer-only" rule above for PRIV-01.
+### Amendment (21:58)
+- Gate before P1 Mac fast-forwards: claude-backend.json hook fix (AGNG2 RCA 21:51). Until fixed, scheduled commit of those files runs from the Studio only (single writer). Fix landed in c7acaff (22:01).
