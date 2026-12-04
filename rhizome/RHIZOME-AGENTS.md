@@ -12,7 +12,7 @@ Teams: **T1** = GbotAR0, GbotX1, GbotM1, GbotR1, GbotL1, GbotF1. **T2** = GbotE1
 
 | # | Agent | Teams | Home host (inferred) | Git tree | Visibility | Sub-agent slots (studio / mini / box / air) |
 |---|---|---|---|---|---|---|
-| 1 | GbotAR0 · Relay | T1 | mini | de0la0cruz/GbotAR0 @ 90c50e8 | public | 3 / 0 / 1 / 0 |
+| 1 | GbotAR0 · Relay | T1 | studio | de0la0cruz/GbotAR0 @ 90c50e8 | public | 3 / 0 / 1 / 0 |
 | 2 | GbotX1 · Pornotheologist | T1 | studio | de0la0cruz/gbotx1-pornotheologist @ 034ebd2 | public | 2 / 1 / 0 / 1 |
 | 3 | GbotM1 · AGNG2 | T1, T2 | studio | de0la0cruz/agng2-maintainer @ e91750f | pointer-only | 2 / 1 / 0 / 1 |
 | 4 | GbotR1 · REGEX | T1, T3 | studio | de0la0cruz/regex-bot @ 7975a57 | public | 2 / 1 / 1 / 0 |
@@ -24,7 +24,7 @@ Teams: **T1** = GbotAR0, GbotX1, GbotM1, GbotR1, GbotL1, GbotF1. **T2** = GbotE1
 | 10 | GbotS1 · Status | T2, T3 | box | de0la0cruz/gbots1-status-monitor @ e3cbeb0 | public | 2 / 0 / 2 / 0 |
 | 11 | one private seat | T3 | studio | private pointer only | private-pointer-only | 4 / 0 / 0 / 0 |
 
-Every public repo above was checked to exist with `gh api` as de0la0cruz (keyring login, `AG_NG_GITHUB_TOKEN` unset) at 12:53 PM ET. Home hosts are inferred from where each tree and app already live; Edgar can correct them.
+Every public repo above was checked to exist with `gh api` as de0la0cruz (keyring login, `AG_NG_GITHUB_TOKEN` unset) at 12:53 PM ET. GbotAR0's home host is the Studio (Edgar, 1:07 PM ET): it is the canonical host and the only scheduled committer. The slot split is unchanged. Other home hosts are still inferred from where each tree and app already live; Edgar can correct them.
 
 Apps found: GbotM1 also has the public apps agng2-worker, agng2-cloud-bridge, agng2-web and agng2-cloud-web. The main AGNG2 repo is a private pointer-only node, so it has no name, path or content here. GbotF1 · Fotos is pointer-only as well. GbotX1 has a second public repo, pornotheologist, beside gbotx1-pornotheologist.
 
