@@ -2,6 +2,12 @@
 
 Append-only double ledger. Newest entry at the top. No secrets, phones, private emails, or employer identities.
 
+## 2026-12-04 6:45 PM ET — 12-hour source and requirement list
+
+- **Action.** Read iCloud bodies and Gmail for the last 12 hours. Rechecked Indeed messages and LinkedIn messages in Chrome. Did not start an AI interview, a timed quiz, or a voice screener. Did not send mail. Did not submit the open pharmacovigilance application. Did not enter a one-time application code.
+- **Result.** In-scope items are either already finished, rejections, login-walled, or waiting on a fact that is not on file. Finance and sales were not answered. Public list: `SOURCE-REQUIREMENT-12H-2026-12-04.md`.
+- **Evidence.** Secret scan is recorded with the commit. Indeed remained on a check page. LinkedIn and the tutor form remained on sign-in.
+
 ## 2026-12-04 6:40 PM ET — Mail sweep, quiz hold, calendar check
 
 - **Action.** Read iCloud Mail subjects from Nov 30 through 5:50 PM ET. Checked Apple Calendar through Dec 25 and the Jan 13 row. Opened Gmail, LinkedIn messages, and Indeed messages in Chrome. Did not start, answer, or submit any quiz. Did not send mail. Did not delete or duplicate calendar events.
