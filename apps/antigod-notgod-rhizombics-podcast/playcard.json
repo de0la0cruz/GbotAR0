@@ -1,0 +1,43 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "AntiGod NotGod Rhizombics",
+  "repo": "https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast (to be created; needs Edgar's OK)",
+  "visibility": "public (when created)",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434"
+  },
+  "owner_commands": [
+    {
+      "cmd": "RHIZ: plan",
+      "summary": "Plan the next sequential tri-platform publish checklist (Spotify + YouTube + Apple direct upload) via local Ollama."
+    },
+    {
+      "cmd": "RHIZ: status",
+      "summary": "Per-platform counts for episodes 100-001, open gates and ledger tip."
+    },
+    {
+      "cmd": "RHIZ: mark <ep> <platform> <status>",
+      "summary": "Record a read-back-verified platform result in state/tri_platform_state.json."
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 201,
+      "cmd": "podcast-plan",
+      "summary": "Ollama-planned next sequential tri-platform checklist (plan only)",
+      "mode": "read"
+    },
+    {
+      "id": 202,
+      "cmd": "podcast-status",
+      "summary": "Platform counts and open gates",
+      "mode": "read"
+    },
+    {
+      "id": 203,
+      "cmd": "apple-direct-next",
+      "summary": "P0: next Apple Podcasts direct-upload episode, no RSS dependency",
+      "mode": "gate"
+    }
+  ]
+}
