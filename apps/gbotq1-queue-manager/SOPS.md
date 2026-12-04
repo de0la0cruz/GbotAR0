@@ -17,3 +17,16 @@ GbotQ1-specific duties: track backed-up tails for every lane; post a Queue & Tai
 ## SOP-ElevenLabsVoice (Standing — Added Dec 3, 2026, 7:42 PM EST)
 - **Rule:** Moving forward, all generated voices for videos and podcasts use **ElevenLabs AI** (**Creator**-level subscription) operated through **signed-in Chrome**, selecting **male or female** voices in **French or English** as specified per piece.
 - **Queue / Routing Integration:** Every queued video or podcast voice-generation task tags `voice_engine=elevenlabs-chrome`, `subscription=creator`, `gender=male|female`, and `lang=fr|en`; serialize Chrome browser voice-generation sessions per host under `SOP-Sequentialism`, while running disjoint hosts (Studio, Mini, Air) in parallel under `SOP-Parallelism`.
+
+## SOP-EdgeControlRoom (Standing — Added Dec 3, 2026, 9:27 PM EST)
+- **Rule:** New modus operandi for the application structure is the Cloudflare edge control room: Workers Free + SQLite Durable Objects + Agents SDK, living inside `Edgar's AI Applications/` on every host (one tree only; zero deletions or restructuring).
+- **Agents:** `HostStatusAgent` (named instances studio / mini / air / box), `AppRegistryAgent` (main + optional group facets: `group/01-core-hubs`, `group/gbotar0-apps`, `group/chaucer-apps`, `group/02-independent-bot-apps`, `group/03-extraneous`), plus the existing third agent.
+- **Single source of truth:** `build-registry.py` walks the real folders on Studio and emits `src/registry.json`; the Worker treats it as authoritative on every deploy and every `/api/registry` call. App pages (`/app/{slug}`) are generated from the registry, never hand-authored.
+- **AGNG2:** name + pointer-only flag; no paths, content, or secrets in the public registry.
+- **Routes:** control room `/`, `/topology` (live hosts → groups → apps graph, pure projection of the existing WebSocket stream), `/group/{slug}`, `/app/{slug}`, `/api/registry`, `/health`.
+- **Security:** public read-only v1; writes require `x-edgar-key`; Cloudflare Access in front of `/` and `/topology` once the domain is attached.
+- **Heartbeats:** every 5 minutes; each host stamps `state/LAST_EDGE.json` after a successful heartbeat so it resumes after sleep without double-claiming jobs; launchd plist on Macs, systemd unit on the box.
+- **Naming:** one public domain (prefer `edgaraiapps.com`, whichever is actually purchased); one project folder (`edgardaiappswebsite/` or a single rename to `edgar-ai-apps/`), never two parallel trees.
+- **Deploy order (strictly sequential):** tooling → domain → deploy → secret → heartbeats → verify. Never claim LIVE until the domain is confirmed and all four host heartbeats are verified.
+- **Excluded for our hosts:** nothing heavy staged on Mac Mini (5 GB free-disk floor); no Cloudflare Pages split until the inline control room actually outgrows the Worker.
+- **Queue rule:** the "100 agents / 1,000 sub-agents" ask is the aspirational pool; GbotQ1 still enforces the real 4–6 concurrent workstream cap, running disjoint host/app-group slices in parallel and the deploy chain sequentially.
