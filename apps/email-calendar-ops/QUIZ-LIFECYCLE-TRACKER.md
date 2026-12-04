@@ -138,3 +138,11 @@ As of 2026-12-04 2:45 PM ET (America/Detroit). Public-safe (aliases only). Lane 
 - P2-01 System One screener: Edgar confirmed he finished it himself (Dec 4 2:03 PM ET per his message; email timestamp 12:03 PM ET).
 - Firm line: Turing and DataAnnotation tests forbid AI help and are proctored or auto-disqualify; lanes are prep-only and never start or answer a test. Only the Experis one-question screener is fill-allowed, and it stops before Submit.
 - Existing 8 assessment sessions (launchers/01-08) left running and untouched; status in the EMA-4 report. Turing 65107 and several applications were submitted by those sessions.
+
+## Sweep 2026-12-04 6:40 PM ET
+iCloud Mail was read through 5:50 PM ET. No quiz was opened, started, or submitted. Gmail, LinkedIn, and Indeed were not readable: Chrome stopped on a Google sign-in page, a LinkedIn sign-in page, and an Indeed check page.
+
+- **P1-03, P1-04, P1-05, P1-06, P1-01, P1-10 tracks:** still Not taken. Prep-only. Spanish variety is now confirmed as his own Mexican Spanish. The voice tests stay his.
+- **P2-01:** still complete. **P2-02:** still submitted. Do not send the second Medix tab.
+- **P3-02 Experis:** still Not taken. One screening question. He has not picked the answer. Not submitted.
+- **Interviews:** fixed times already on Apple Calendar were left as they are. No second copy was created. One cancellation email was not used to delete a calendar row. Unscheduled recruiter links were not given a slot. Detail is in `INTERVIEW-QUIZ-SWEEP-2026-12-04.md` and the gitignored chase board.
