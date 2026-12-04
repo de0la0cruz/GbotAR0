@@ -50,3 +50,18 @@ Held sequentially at the time: Mini 2-commit pull / 62-change push, behind the a
 ## ElevenLabs Voice Integration Gate (2026-12-03 19:42 EST)
 - **Standing Media Voice Rule:** All new video & podcast voiceovers route through **ElevenLabs AI (Creator subscription, signed-in Chrome)** using **male/female** voices in **French or English** as specified.
 - **Scheduling Rule:** One active Chrome voice-render lock per host (`SOP-Sequentialism`); disjoint hosts may render in parallel (`SOP-Parallelism`) within the 4–6 active workstream cap.
+
+## Edge Control Room Queue (2026-12-03 21:27 EST)
+- **Gate 0 (prerequisite):** comprehensive `.md` list of the rhizome structure of all ~180 apps (feeds `build-registry.py`).
+- **Parallel slice A:** `build-registry.py` on Studio → `src/registry.json` (AGNG2 pointer-only).
+- **Parallel slice B:** Durable Object scaffolding (`HostStatusAgent`, `AppRegistryAgent` + group facets) and inline control room + `/topology`.
+- **Parallel slice C:** heartbeat clients (launchd on Studio/Mini/Air, systemd on box) writing `state/LAST_EDGE.json`.
+- **Sequential chain after A–C:** domain purchase (needs Edgar) → deploy → `x-edgar-key` secret → 4 heartbeats → verify → (later) Cloudflare Access.
+- **Next GbotQ1 commands after the rhizome list:** `q1.discern` the list into the slices above → `q1.next` promote slice A/B/C up to the 4–6 cap → hold the deploy chain until the domain is confirmed.
+
+## Edge Control Room Queue — revised (2026-12-03 21:29 EST, GbotAR0 leading)
+- **Wave 1 (parallel, 6 lanes):** registry-entry.json + rhizome section from AGNG2 Maintainer, Voice Memo Bot, EMAIL, GbotQ1, GbotS1, and the Master Team 1/3 lanes (REGEX, Fotos - Fam, Co-Parenting Aide, Latest in AI, pornotheologist) promoted as slots free. Own folders only.
+- **Wave 2 (single writer, GbotAR0):** merge sections into the 180-app `.md`, rerun `build-registry.py`, push pending commits (REGEX 7975a57, Latest in AI 5289b37, GbotQ1 folder, others).
+- **Gate:** Edgar reviews the `.md`.
+- **Wave 3 (sequential):** group facets + `/topology` → domain route (edgaraiapps.com) → end-to-end verify → Cloudflare Access.
+- Worker already deployed at edgar-ai-apps.edgaraiapps.workers.dev with heartbeats from 4 hosts; not LIVE until the domain is attached and verified.

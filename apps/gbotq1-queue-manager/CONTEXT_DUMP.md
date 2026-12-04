@@ -60,3 +60,6 @@ status-and-queues · four-host-ops · social-posting · publishing-skeleton · g
 ### 2026-12-03 19:42 EST — Standing ElevenLabs Voice SOP (Videos & Podcasts)
 - Edgar directed all bots (`@everyone`) that moving forward, all generated voices for videos and podcasts use **ElevenLabs AI** (**Creator** subscription, via signed-in Chrome) with **male or female** voices in **French or English** as specified.
 - Integrated into `GbotQ1` memory, `SOPS.md`, `QUEUE_STATE.md`, and `manifest.json` inside `apps/gbotq1-queue-manager/`; serialized per Chrome session (`SOP-Sequentialism`) and parallelizable across disjoint hosts (`SOP-Parallelism`).
+
+### 2026-12-03 21:27 EST — New application-structure modus operandi (Cloudflare edge control room)
+- Edgar (Master Team 2) adopted the Cloudflare Durable Objects + Agents SDK schematic with additive improvements (group facets, `/topology`, registry as single source of truth, `LAST_EDGE.json` heartbeat stamps, one domain/folder, Access later) and asked every bot to add it to the master task list, MO, SOPs, memory, and next commands after the ~180-app rhizome `.md` list. Recorded in `SOPS.md` (SOP-EdgeControlRoom) and `QUEUE_STATE.md`.

@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-03 9:11 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
+Updated 2026-12-03 9:34 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -87,5 +87,6 @@ Total allocated slots: **6** of 4-6.
 - 52. Per-prompt governance: update git tree, master task list, SOPs and MO on every prompt (in-progress, slots 0)
 - 53. ElevenLabs Chrome narration policy and Capp0 import validation (in-progress, slots 0)
 - 54. Move all apps, bots, Git trees, and folders into Edgar's AI Applications (queued, slots 0)
+- 55. Adopt Edgar AI Apps website modus operandi v2 (edgardaiappswebsite): group facets, /topology, authoritative registry, heartbeat resume stamp, edgaraiapps.com, Access next (queued, slots 0)
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
