@@ -61,3 +61,5 @@ All videos and podcasts moving forward use **ElevenLabs AI** (Creator tier) thro
 - Counts and statuses only come from observation; "Authored is not executed."
 
 *Effective 2026-12-03. Companions: `SOUL.md`, `SOP.md`, `MODUS-OPERANDI.md`.*
+
+- 2026-12-03 9:27 PM ET: Adopted the Cloudflare Durable Objects control-room plan (SOP §16, MO §12). Registry entry is `registry-entry.json`. The rhizome section is `/workspace/edgars-ai-applications/rhizome-sections/email.md`. The hub Worker is on workers.dev and the edgaraiapps.com purchase is still in progress, so the app is not LIVE.

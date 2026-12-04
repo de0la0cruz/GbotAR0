@@ -1,5 +1,8 @@
 # Email & Calendar Operations
 
+> **START HERE — [`ACTION-NEEDED-2026-12-04.md`](ACTION-NEEDED-2026-12-04.md)** (sanitized action list, Fri Dec 4 2026). Full detail with drafts: host-local `private/ACTION-NEEDED-2026-12-04.private.md` (git-ignored).
+
+
 Public-ready operations app for **Edgar de la Cruz**: a four-day Gmail + iCloud Mail triage board, USPS Informed Delivery tracking for Huntington Bank category mail, a non-overlapping Apple Calendar scheduler (3–4 week horizon), a five-minute-before Apple Reminder checklist, and a Zoom-link chaser that auto-cancels video meetings still missing a link one hour before start.
 
 Part of Edgar's open bot family, built on the **Chaucer / BioLama pattern**: every app is instruction-and-reference based and *playable*. Run `./run.exe --list` or open `PLAY.html` and operate the board offline. Demo data is synthetic. No private mail, phones, addresses, recruiter names, or credentials live in this repository.

@@ -1,6 +1,6 @@
 # Modus Operandi
 
-Standing operating style for GbotAR0 (updated 2026-12-03 9:34 PM ET). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
+Standing operating style for GbotAR0 (updated 2026-12-04 2:10 PM ET). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
 
 1. **Write-forward only, no undo.** Move forward; never destroy the path behind. No overwrites of unrelated files; changes append. _(source: archive §0, SOP-Parallelism)_
 2. **Zero deletions until verified and approved.** Nothing is deleted until the forward copy is verified and Edgar explicitly approves cleanup. Originals stay until proof lands. _(source: archive preamble)_

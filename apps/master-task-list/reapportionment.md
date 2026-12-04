@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-03 9:34 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
+Updated 2026-12-04 2:10 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -54,6 +54,7 @@ Total allocated slots: **6** of 4-6.
 - 23. GbotAR0 four-host modular sub-apps and GbotS1/GbotQ1 sync (in-progress, slots 0)
 - 24. ag-ng-2 upgrade / mirror (queued, slots 0)
 - 25. Four-host cleanup sweep (Lane D) execution (held, slots 0)
+- 56. Actionable emails 2026-12-04 (queued, slots 0)
 
 ### P2 — Queued products, sites and social queues
 - 26. Art shop crypto payments alongside card checkout (queued, slots 0)
