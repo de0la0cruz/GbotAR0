@@ -278,3 +278,6 @@ Mini adoption here is **guidance/config only**, not verified engine enforcement 
 four-host deployment. See `docs/narration-policy.v1.json` at this tree root. Main agent
 retains browser/publication ownership. No publication ledger, receipt, account-status,
 current pointer, running service, active media or queue is changed by this amendment.
+
+## Addendum 2026-12-04 6:00 PM ET — One canonical Edgar's AI Applications path per device
+Per Edgar (Master Team 2): every device and iCloud gets exactly one Edgar's AI Applications path, and all counts and copy jobs use only those. Studio, Mini and Air: `~/Desktop/Edgar's AI Applications`. Box: `/workspace/edgars-ai-applications`. iCloud: `~/Library/Mobile Documents/com~apple~CloudDocs/Edgar's AI Applications`. Big folders are copied, then unzipped, then verified file by file; the originals are deleted only on Edgar's explicit word. Full table, counting rule and copy procedure: [SOP-EAA-CANONICAL-PATHS.md](SOP-EAA-CANONICAL-PATHS.md). Write-forward.
