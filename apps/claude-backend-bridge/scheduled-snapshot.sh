@@ -21,6 +21,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PAT
 unset AG_NG_GITHUB_TOKEN GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN
 export GIT_TERMINAL_PROMPT=0 LC_ALL=C GIT_EDITOR=true
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+command -v timeout >/dev/null 2>&1 || timeout() { shift; "$@"; }   # macOS without coreutils
 MSG='chore(claude-backend): scheduled snapshot'
 REPO="${GBOTAR0_REPO:-$HOME/Desktop/GbotAR0}"
 HOSTTAG="$(hostname -s 2>/dev/null || echo host)"
