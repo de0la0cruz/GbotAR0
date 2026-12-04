@@ -278,9 +278,3 @@ Mini adoption here is **guidance/config only**, not verified engine enforcement 
 four-host deployment. See `docs/narration-policy.v1.json` at this tree root. Main agent
 retains browser/publication ownership. No publication ledger, receipt, account-status,
 current pointer, running service, active media or queue is changed by this amendment.
-
-## Canonical locations for Edgar's AI Applications (2026-12-04)
-
-**Authority.** Edgar de la Cruz, Master Team 2 room, 2026-12-04 1:43 PM America/Detroit (ET): put the location of Edgar's AI Applications in the SOP and the modus operandi so agents do not measure or copy into two different places. Write-forward only; this addendum is appended and changes nothing above it.
-
-The canonical name is **Edgar's AI Applications**, pending Edgar's final word on **Edgar's AI Apps**. One exact path per host, plus iCloud, and the shared 53-app measuring rule, live in [`docs/sops/SOP-CANONICAL-APP-LOCATIONS.md`](docs/sops/SOP-CANONICAL-APP-LOCATIONS.md). GbotAR0, GbotE1 and GbotS1 all measure completeness against those same paths and that same manifest. Any later merge is a copy-in with zero deletions. Do not create or rename a top-level **Edgar's AI Apps** folder until Edgar says so.
