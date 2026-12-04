@@ -10,3 +10,8 @@
 
 Install: Mac Studio calls it from the existing `00-Olympus/backend/auto-commit-push-5m.sh` (launchd `com.edgar.gbotar0.autocommit5m` + `run-autocommit-loop.sh`); Mini/Air/box run it on a separate 300 s schedule.
 Known caveat: the file holds host-specific paths, so four hosts committing the same path means last-pusher-wins churn; a per-host filename would avoid it.
+
+## Update 2026-12-03 21:58 ET (lead decision, after AGNG2 root cause)
+- Only the **Mac Studio** runs the scheduled commit (the script exits on other hosts). Box/Mini/Air never commit `claude-backend.json`; before pulling they `git checkout` only those files, then `git merge --ff-only origin/main`.
+- Root cause: the bridge hook rewrote every tracked pointer on every Claude event with host name, absolute host paths and timestamps.
+- Fix (`claude_bridge.py`, pointer schema v2): tracked `claude-backend.json` has FIXED content (relative paths, no host, no timestamp, no last_action) and is rewritten only if the content changes. Live events go to the bridge feed (`00-Olympus/bridge/claude-actions.jsonl`) and the per-host UNTRACKED `state/claude-backend.<host>.json`.

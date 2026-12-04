@@ -24,6 +24,9 @@ DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 command -v timeout >/dev/null 2>&1 || timeout() { shift; "$@"; }   # macOS without coreutils
 MSG='chore(claude-backend): scheduled snapshot'
 REPO="${GBOTAR0_REPO:-$HOME/Desktop/GbotAR0}"
+# Lead decision 2026-12-03 21:58 ET: ONLY the Mac Studio commits claude-backend.json on a schedule
+# (box/Mini/Air must not; set CLAUDE_SNAPSHOT_FORCE=1 to override deliberately).
+case "$(hostname -s 2>/dev/null)" in *[Ss]tudio*) ;; *) [ "${CLAUDE_SNAPSHOT_FORCE:-0}" = 1 ] || exit 0 ;; esac
 HOSTTAG="$(hostname -s 2>/dev/null || echo host)"
 LOG="$REPO/00-Olympus/backend/claude-backend-snapshot.log"
 mkdir -p "$(dirname "$LOG")" 2>/dev/null
