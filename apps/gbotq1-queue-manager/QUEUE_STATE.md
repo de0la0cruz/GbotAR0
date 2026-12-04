@@ -65,3 +65,21 @@ Held sequentially at the time: Mini 2-commit pull / 62-change push, behind the a
 - **Gate:** Edgar reviews the `.md`.
 - **Wave 3 (sequential):** group facets + `/topology` → domain route (edgaraiapps.com) → end-to-end verify → Cloudflare Access.
 - Worker already deployed at edgar-ai-apps.edgaraiapps.workers.dev with heartbeats from 4 hosts; not LIVE until the domain is attached and verified.
+
+## Owner Priority Order (Edgar, 2026-12-03 21:50 EST)
+1. **P1:** Copy every app's files verbatim into `Edgar's AI Applications/` on all hosts and iCloud. Before that, GbotAR0 finishes on my computer, then the three Macs (the `claude-backend.json` files stay in git and are committed on a schedule). The AGNG2 Maintainer's RCA of the bridge-hook rewrite glitch runs in parallel, because it only reads.
+2. **P2:** The website: merge the 180-app `.md` → `build-registry.py` → group facets and `/topology` → edgaraiapps.com → end-to-end check → Access. GbotS1 shows a sleeping host as "asleep".
+3. **P3:** Posting comes back up. Voice Memo Bot gets the Studio Chrome, and the Aphorisms reels run on my computer. The Mini's packs for memo 159 and up are copied to the Studio. Bluesky resumes from its last memo. Memos 141–145 run alongside at low priority.
+- **Paused:** DataAnnotation, until P1 and P2 are done.
+- **No scheduling:** Dec 11–13 and Dec 24–27.
+
+## Private Apps Hold Queue (Edgar, 21:53)
+Status: QUEUED, held until Cloudflare Access is in place and verified. Do not forget, do not publish.
+- PRIV-01 Co-Parenting Aide app: owner-only, Access-gated private side of the site.
+- PRIV-02 Fotos - Fam app: Access-gated.
+- PRIV-03 AGNG2: Access-gated.
+- PRIV-04..33 private-app-01..30: Access-gated.
+Rules: pointer-only in the public registry (slug + "private" flag only; no paths, names, case details, or media). Work on them can continue in the git work tree. Promotion gate: Wave 3 Access verified (owner-only policy) -> then private facets go up, one at a time, write-forward.
+
+### Amendment (21:53, per Co-Parenting Aide / Edgar)
+PRIV-01 Co-Parenting Aide is Access-only: completely absent from the public registry and /topology, not even by slug or name. It overrides the "pointer-only" rule above for PRIV-01.
