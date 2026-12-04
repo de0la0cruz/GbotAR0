@@ -150,3 +150,19 @@ Sibling of GbotAR0 `SOP-WorkStealing`. Purpose: no lane sits idle while another 
 6. **Return path.** The receiver reports results by appending to the task's history and `execution-log.md`; the Ollama lane then regenerates the ledger (`--regen`) and runs `--check` and `secret-scan.sh`.
 
 *Added 2026-12-03.*
+
+## 15. Standing Voice Generation Rule (NEW standing rule, 2026-12-03 7:42 PM ET)
+
+Effective 2026-12-03 7:42 PM ET. Applies to this app and every host copy (Mac Studio, Mac Mini, MacBook Air, Linux box).
+
+From now on, **all voices for videos and podcasts** are generated with **ElevenLabs AI**:
+
+1. **Subscription.** Edgar's ElevenLabs **Creator** tier.
+2. **How.** Generate voices **through Chrome**, using the existing signed-in Creator session. Do not put ElevenLabs API keys, session cookies, or account credentials in this tree.
+3. **Voices.** Female or male, as specified for the piece.
+4. **Languages.** French or English, as specified for the piece.
+5. **Scope.** All videos and podcasts moving forward. When this app, or a Grok TUI / Ollama handoff from this app, needs spoken audio for a video or podcast, use ElevenLabs Creator via Chrome rather than any other TTS path.
+
+If a voice job needs the signed-in Chrome session, hand off per SOP §14 (Grok Build TUI or a 1:1 chat). Never invent a voice or substitute a different provider without Edgar's explicit instruction.
+
+*Added 2026-12-03 7:42 PM ET.*

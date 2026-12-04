@@ -2,6 +2,13 @@
 
 Append-only double ledger. Newest entry at the top. No secrets, phones, private emails, or employer identities.
 
+## 2026-12-03 7:42 PM ET — Standing Voice Generation Rule (ElevenLabs Creator via Chrome)
+
+- **Action.** Edgar issued a standing rule for all apps and hosts: all voices for videos and podcasts moving forward use ElevenLabs AI at the Creator tier, generated through Chrome; female or male, French or English as specified. No ElevenLabs credentials enter git.
+- **Documentation.** Write-forward updates to `SOP.md` §15, `MODUS-OPERANDI.md` §11, `MEMORY.md`, `GIT-TREE.md`, and `master-task-list/` (new task plus MO note and SOP pointer). Mirrored to all four hosts. Nothing committed or pushed.
+- **Evidence.** `./scripts/secret-scan.sh` and `node master-task-list/append-task.js --check` recorded after this filing.
+
+
 ## 2026-12-03 — live Ollama play runs (probe, gmail, zoom, icloud, calendar)
 
 - **Action.** Ran `./run.exe probe`, `gmail`, `zoom`, `icloud`, `calendar` live against local Ollama (`127.0.0.1:11434`, v0.40.13) at 11:18 AM ET. All five exited 0 in about 12 s total. Probe selected `qwen3-coder:30b` (also present: qwen2.5:7b-instruct, qwen3.5, qwen2.5-coder:7b, qwen2.5:1.5b/0.5b, gemma4:12b, mistral).

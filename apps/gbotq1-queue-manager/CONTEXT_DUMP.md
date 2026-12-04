@@ -57,4 +57,6 @@ status-and-queues · four-host-ops · social-posting · publishing-skeleton · g
 - Box: `ollama pull` blocked by sandbox egress policy (blob host resolves to non-public address); Qwen2.5-1.5B-Instruct q4_k_m imported from the official Hugging Face GGUF repo instead. Studio network is slow (~1.5 MB/s).
 - Mini free disk was ~912 MiB (< 1 GiB halt floor in section D.2), so no Mini git write or model pull was done; the commit was made through the GitHub API instead of the Mini worktree.
 - Files added: `ollama/README.md`, `ollama/hosts.json`, `ollama/connect_qwen.py`. Transcript extended to 42 messages. LAN access to Ollama (port 11434) is closed on all hosts (loopback binding); not changed.
-
+### 2026-12-03 19:42 EST — Standing ElevenLabs Voice SOP (Videos & Podcasts)
+- Edgar directed all bots (`@everyone`) that moving forward, all generated voices for videos and podcasts use **ElevenLabs AI** (**Creator** subscription, via signed-in Chrome) with **male or female** voices in **French or English** as specified.
+- Integrated into `GbotQ1` memory, `SOPS.md`, `QUEUE_STATE.md`, and `manifest.json` inside `apps/gbotq1-queue-manager/`; serialized per Chrome session (`SOP-Sequentialism`) and parallelizable across disjoint hosts (`SOP-Parallelism`).

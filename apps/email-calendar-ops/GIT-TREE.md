@@ -20,7 +20,7 @@ Connected Git tree. Inside the **GbotAR0 hub** it is a path-scoped tree at `apps
 ├── TASKS.json
 ├── execution-log.md
 ├── GIT-TREE.md
-├── SOP.md                           # incl. §12 Tue/Fri block, §13 never-idle, §14 Ollama + Grok TUI handoff
+├── SOP.md                           # incl. §12 Tue/Fri block, §13 never-idle, §14 Ollama + Grok TUI handoff, §15 ElevenLabs Creator Chrome voice rule
 ├── MODUS-OPERANDI.md
 ├── SOP-OllamaDefault.md
 ├── DISCERNER.md

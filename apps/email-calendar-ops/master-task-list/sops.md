@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-03 12:48 PM ET). Files live in this public repository unless noted.
+Standing procedures referenced by the master task list (updated 2026-12-03 7:44 PM ET). Files live in this public repository unless noted.
 
 1. **Email & Calendar Operations SOP** — `SOP.md (repo root)`
    4-day Gmail/iCloud/portal triage; USPS Huntington tracking; no-overlap Apple Calendar; T−5 reminders; T−60 Zoom auto-cancel with phone-employer-calls exempt.
@@ -18,5 +18,7 @@ Standing procedures referenced by the master task list (updated 2026-12-03 12:48
    Local Ollama via run.exe first; hand off browser/GUI/host work to Grok Build TUI with the SOUL/MEMORY/SOP/MO/ledger context package.
 8. **SOUL.md and MEMORY.md** — `SOUL.md, MEMORY.md`
    Agent identity/principles and durable public-safe standing rules (availability, priorities, host map, tooling).
+9. **Standing Voice Generation Rule** — `SOP.md section 15`
+   ElevenLabs AI Creator tier via Chrome; female/male voices; French or English as specified; for all videos and podcasts moving forward. No credentials in git. Applies on all four hosts.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._

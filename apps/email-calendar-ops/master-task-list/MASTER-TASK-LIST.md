@@ -1,6 +1,6 @@
 # Email & Calendar Operations — Master Task List
 
-Schema 1.1.0 · updated 2026-12-03 12:48 PM ET · write-forward only (no undo, zero deletions) · Git tree: `master-task-list/` in this public repository.
+Schema 1.1.0 · updated 2026-12-03 7:44 PM ET · write-forward only (no undo, zero deletions) · Git tree: `master-task-list/` in this public repository.
 
 Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → [modus-operandi.md](modus-operandi.md) · **3. SOPs** → [sops.md](sops.md) · **Reapportionment** → [reapportionment.md](reapportionment.md). Root SOP / MO: [SOP.md](../SOP.md), [MODUS-OPERANDI.md](../MODUS-OPERANDI.md).
 
@@ -12,7 +12,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Caveats:** No live Gmail, iCloud Mail, USPS, or Apple Calendar payloads are stored in git. Demo Zoom URLs use example.com. Hard blocks are labeled by time, not by personal names. Pending send-approval calendar items are labeled by time only, not by personal names. Contacts, medical history, quiz contents, and email-split .txt outputs stay host-local and out of git.
 
 ## 1. Numbered Master Task List
-21 tasks · 14 flagged parallel · 3 done.
+22 tasks · 14 flagged parallel · 4 done.
 
 | # | Task | Status | Owner | Dependencies | Parallel | Lane | Slots | Last updated (ET) |
 |---:|---|---|---|---|---|---|---:|---|
@@ -37,6 +37,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 | 19 | [SOUL.md MEMORY.md and Tue/Fri SOP update](tasks/019-soul-md-memory-md-and-tue-fri-sop-update.md) | done | EmailOps | — | no | P2 | 0 | 2026-12-03 12:48 PM ET |
 | 20 | [Never-idle work-stealing SOP and Ollama run.exe plus Grok TUI handoff protocol](tasks/020-never-idle-work-stealing-sop-and-ollama-run-exe-plus-grok-tu.md) | done | EmailOps | — | no | P2 | 0 | 2026-12-03 12:48 PM ET |
 | 21 | [Wire email-calendar-ops into GbotAR0 hub tree](tasks/021-wire-email-calendar-ops-into-gbotar0-hub-tree.md) | for-review | EmailOps | — | no | P2 | 0 | 2026-12-03 12:48 PM ET |
+| 22 | [Integrate ElevenLabs Creator Chrome voice rule across SOP, MO, MEMORY, and all 4 hosts](tasks/022-integrate-elevenlabs-creator-chrome-voice-rule-across-sop-mo.md) | done | EmailOps | — | no | P2 | 0 | 2026-12-03 7:44 PM ET |
 
 ### Verified notes
 - **1. Gmail triage last 4 days** — Sweep Gmail for the last 4 days. Reply to every unanswered job inquiry and scheduling email. Synthetic demo threads ship in PLAY.html; live mail stays behind git-ignored config. [2026-12-03 12:25 PM ET] Expand sweep to main inbox plus junk and spam. Produce a numbered categorized .txt split into Interview Requests, Continuation Forms/Quizzes, and Scholarships and Grants. Cross-check Indeed and LinkedIn links. No private bodies in git.
@@ -60,6 +61,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **19. SOUL.md MEMORY.md and Tue/Fri SOP update** — Added SOUL.md and MEMORY.md; SOP/MODUS-OPERANDI/PLAYBOOK/README/REFERENCE/INSTRUCTIONS/engine now use 8 AM-9 PM ET, Tue/Fri 6-7 PM ET hard block, 15-minute buffers, meeting-existence rule.
 - **20. Never-idle work-stealing SOP and Ollama run.exe plus Grok TUI handoff protocol** — SOP.md sections 13 and 14; Grok Build TUI at ~/.grok/bin/grok on the Studio is the handoff target.
 - **21. Wire email-calendar-ops into GbotAR0 hub tree** — Path-scoped tree convention: app.manifest.json, apps/registry.json entry, EXTERNAL-REPOS.md row. Nothing committed or pushed; commit needs Edgar's approval.
+- **22. Integrate ElevenLabs Creator Chrome voice rule across SOP, MO, MEMORY, and all 4 hosts** — SOP.md §15 Standing Voice Generation Rule; MODUS-OPERANDI.md §11; MEMORY.md standing voice entry; apply on Mac Studio, Mac Mini, MacBook Air, and Linux box. ElevenLabs AI Creator tier via Chrome; female/male; French or English as specified; all videos and podcasts moving forward. No credentials in git.
 
 ## 2. Modus Operandi
 - **Write-forward only, no undo.** Move forward; never destroy the path behind. Status changes append a history row.
@@ -72,6 +74,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Discern then file.** Every chat prompt/response is classified by scripts/discern-update.js (Discerner 127.0.0.1:8795 or Ollama fallback) before write-forward updates.
 - **Calendar availability and meeting existence (2026-12-03 afternoon).** Bookable window is 8 AM–9 PM ET daily except Tue/Fri 6–7 PM ET; enforce a 15-minute break between meetings; no overlaps; T−5 Apple Reminders. A scheduled interview without a Zoom link or a phone number does not exist — chase until received, then update the calendar invite and resend the link. Newest dated instruction wins over the earlier Tue/Thu hard-block label.
 - **Operating files, never-idle, and handoff (2026-12-03).** SOUL.md, MEMORY.md, SOP.md, MODUS-OPERANDI.md and this ledger are read before acting. Three or more workers share one backlog and steal the next unblocked item from the longest queue (SOP section 13). Browser/GUI/host work goes to Grok Build TUI with the full context package; Ollama run.exe is the local lane (SOP section 14).
+- **Standing Voice Generation Rule — ElevenLabs Creator via Chrome (2026-12-03 7:42 PM ET).** All videos and podcasts moving forward use ElevenLabs AI at the Creator tier, generated through Chrome. Voices are female or male, French or English, as specified. Never store ElevenLabs credentials in git. Integrates across all four hosts (Mac Studio, Mac Mini, MacBook Air, Linux box). See SOP.md section 15 and MODUS-OPERANDI.md section 11.
 
 Full text: [modus-operandi.md](modus-operandi.md)
 
@@ -84,5 +87,6 @@ Full text: [modus-operandi.md](modus-operandi.md)
 - **Never-Idle Work-Stealing Backlog** (SOP.md section 13) — 3+ workers, one shared backlog; a finished or idle worker steals the next unblocked item from the longest queue.
 - **Ollama run.exe + Grok TUI Handoff** (SOP.md section 14) — Local Ollama via run.exe first; hand off browser/GUI/host work to Grok Build TUI with the SOUL/MEMORY/SOP/MO/ledger context package.
 - **SOUL.md and MEMORY.md** (SOUL.md, MEMORY.md) — Agent identity/principles and durable public-safe standing rules (availability, priorities, host map, tooling).
+- **Standing Voice Generation Rule** (SOP.md section 15) — ElevenLabs AI Creator tier via Chrome; female/male voices; French or English as specified; for all videos and podcasts moving forward. No credentials in git. Applies on all four hosts.
 
 Full text: [sops.md](sops.md)

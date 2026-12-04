@@ -99,3 +99,10 @@ The classifier does not write app files until `--apply`. Apply never deletes. Se
 - **Never idle:** three or more workers share one backlog and steal from the longest queue (`SOP.md` section 13).
 - **Handoff:** local Ollama via `run.exe` first; Grok Build TUI with the full context package when a task needs the browser, GUI, or host access (`SOP.md` section 14).
 - **Priority:** AI (incl. AI+Health) -> Healthcare/CRO -> Rowan Financial last; Sunderland and Fastweb low.
+
+## 11. Standing Voice Generation Rule — ElevenLabs Creator via Chrome (added 2026-12-03 7:42 PM ET)
+
+- All voices for videos and podcasts moving forward are generated with **ElevenLabs AI** at the **Creator** tier, **through Chrome**.
+- Use **female or male** voices, and **French or English**, as specified for the piece.
+- Do not store ElevenLabs credentials, API keys, or session cookies in git. Sign-in and generation happen in Chrome; if a session is needed, hand off per SOP.md section 14.
+- This is a standing rule across all four hosts (Mac Studio, Mac Mini, MacBook Air, Linux box). See SOP.md section 15.

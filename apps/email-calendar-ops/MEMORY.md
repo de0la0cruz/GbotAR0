@@ -14,6 +14,7 @@ Durable, public-safe operating memory. Newest dated entry wins. Append-only: sup
 | Phone interviews where the employer calls | Exempt from the Zoom chase; a phone number still must be on file |
 | Sends | Draft first; send only on Edgar's explicit approval |
 | Timezone | America/Detroit |
+| Voice generation | **ElevenLabs AI Creator** tier, via Chrome; female/male, French or English as specified; for all videos and podcasts moving forward (added 2026-12-03 7:42 PM ET). Never store ElevenLabs credentials in git. |
 
 ## Priority order
 
@@ -47,6 +48,11 @@ Mirrors are byte-identical copies verified by `SHA256SUMS`. One git writer at a 
 - Hygiene: `./scripts/secret-scan.sh` -> `SECRET-SCAN OK`; `node master-task-list/append-task.js --check` -> `CHECK OK`.
 - Grok Build TUI lives at `~/.grok/bin/grok` on the Studio. Handoff protocol: `SOP.md` section 14.
 - Git: this app is a path-scoped tree inside the GbotAR0 hub (`apps/email-calendar-ops/`); see `GIT-TREE.md` and `app.manifest.json`. A separate public repository `de0la0cruz/email-calendar-ops` is its public mirror. Never force-push.
+
+
+## Standing voice generation (added 2026-12-03 7:42 PM ET)
+
+All videos and podcasts moving forward use **ElevenLabs AI** (Creator tier) through Chrome. Voices are female or male, in French or English, as specified for the piece. Credentials stay out of git. See `SOP.md` section 15 and `MODUS-OPERANDI.md` section 11.
 
 ## Lessons
 

@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-03 12:48 PM ET. **Real concurrency cap: 4-6 active workstreams.** Sixteen numbered tasks exist; only 4–6 should be active workstreams at once. Mail triage (1, 2, 7, 10) and quiz/contacts work (11, 12) may run in parallel; calendar writes (4, 5, 6, 13) stay sequential on the shared calendar path. Allocated slots remain 4 of a 4–6 cap; new tasks 10–16 are tracked at 0 slots until a later reapportionment frees capacity.
+Updated 2026-12-03 7:44 PM ET. **Real concurrency cap: 4-6 active workstreams.** Sixteen numbered tasks exist; only 4–6 should be active workstreams at once. Mail triage (1, 2, 7, 10) and quiz/contacts work (11, 12) may run in parallel; calendar writes (4, 5, 6, 13) stay sequential on the shared calendar path. Allocated slots remain 4 of a 4–6 cap; new tasks 10–16 are tracked at 0 slots until a later reapportionment frees capacity.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -42,5 +42,6 @@ Total allocated slots: **4** of 4-6.
 - 19. SOUL.md MEMORY.md and Tue/Fri SOP update (done, slots 0)
 - 20. Never-idle work-stealing SOP and Ollama run.exe plus Grok TUI handoff protocol (done, slots 0)
 - 21. Wire email-calendar-ops into GbotAR0 hub tree (for-review, slots 0)
+- 22. Integrate ElevenLabs Creator Chrome voice rule across SOP, MO, MEMORY, and all 4 hosts (done, slots 0)
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
