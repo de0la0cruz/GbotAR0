@@ -1,0 +1,50 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "REGEX",
+  "repo": "https://github.com/de0la0cruz/regex-bot",
+  "visibility": "public",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "discerner": "http://127.0.0.1:8795/discern"
+  },
+  "owner_commands": [
+    {
+      "cmd": "PLAY: REGEX STATUS",
+      "summary": "Read-only check of canon, registry/Exchange state, and 333-series progress."
+    },
+    {
+      "cmd": "PLAY: REGEX GENERATE",
+      "summary": "Run cite-safe write-forward generation under the latest verified handoff after GbotAR0 lens check."
+    },
+    {
+      "cmd": "PLAY: REGEX VERIFY",
+      "summary": "Verify SHA256SUMS, local Ollama (127.0.0.1:11434), and Discerner (127.0.0.1:8795/discern)."
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 1,
+      "cmd": "lens-measure",
+      "summary": "Summon GbotAR0 measure and full context before any external act.",
+      "mode": "gate"
+    },
+    {
+      "id": 2,
+      "cmd": "canon-audit",
+      "summary": "Verify canon, registry, and Exchange checksums read-only.",
+      "mode": "read"
+    },
+    {
+      "id": 3,
+      "cmd": "write-forward-gen",
+      "summary": "Append new versioned generation artifacts with SHA-256 sidecars (create-once).",
+      "mode": "write-forward"
+    },
+    {
+      "id": 4,
+      "cmd": "relay-hub",
+      "summary": "Publish lane playcard pointer to the GbotAR0 rhizomic hub.",
+      "mode": "relay"
+    }
+  ]
+}
