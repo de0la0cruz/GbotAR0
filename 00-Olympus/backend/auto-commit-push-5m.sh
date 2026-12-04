@@ -51,6 +51,10 @@ cd "$REPO" 2>/dev/null || { log "ERROR repo not found: $REPO"; exit 1; }
 git rev-parse --git-dir >/dev/null 2>&1 || { log "ERROR not a git repo: $REPO"; exit 1; }
 log "tick start (dry=$DRY) HEAD=$(git rev-parse --short HEAD 2>/dev/null) branch=$(git symbolic-ref --short -q HEAD || echo detached)"
 
+# --- 2026-12-03 (Edgar 21:50 ET): claude-backend.json stays in Git; scheduled snapshot every tick (own lock/log) ---
+SNAP="$REPO/apps/claude-backend-bridge/scheduled-snapshot.sh"
+[ "$DRY" = 1 ] || { [ -x "$SNAP" ] && GBOTAR0_REPO="$REPO" timeout 240 /bin/bash "$SNAP" >/dev/null 2>&1; }
+
 # --- fetch remote-tracking refs only (never touches working tree, main, or HEAD) ---
 FETCH_OUT="$(timeout 90 git fetch --quiet --no-tags "$REMOTE" "+refs/heads/main:refs/remotes/$REMOTE/main" 2>&1)" || log "WARN fetch main failed: $(echo "$FETCH_OUT" | tr '\n' ' ' | cut -c1-200)"
 REMOTE_SYNC="$(timeout 60 git ls-remote "$REMOTE" "refs/heads/$BRANCH" 2>/dev/null | awk '{print $1}')"
