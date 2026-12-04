@@ -17,3 +17,6 @@ Every call to this app's language model — including `./run.exe` plays and `scr
 | Box (Linux) | `qwen2.5:1.5b-instruct` |
 
 `scripts/ollama-qwen-client.js` picks the first installed name from that host's preference list. Override with `GBOTAR0_OLLAMA_MODEL`, `OLLAMA_MODEL`, or `./run.exe --model NAME <play>`.
+
+
+Full run instructions, launcher flags, and the 2026-12-04 Studio ~70B-class test are in `OLLAMA-RUN.md`. Host defaults in the table above stay in force until that test is observed successful.

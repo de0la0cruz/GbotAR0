@@ -23,6 +23,11 @@ Connected Git tree. Inside the **GbotAR0 hub** it is a path-scoped tree at `apps
 ├── SOP.md                           # incl. §12 Tue/Fri block, §13 never-idle, §14 Ollama + Grok TUI handoff, §15 ElevenLabs Creator Chrome voice rule
 ├── MODUS-OPERANDI.md
 ├── SOP-OllamaDefault.md
+├── CRITICAL-TASK-LIST.md        # today's lanes and daily targets (public-safe)
+├── RHIZOME.md                   # GbotAR0 / Q1 / S1 / Applications-folder map
+├── PLAY-CARD.md                 # human-readable play card
+├── OLLAMA-RUN.md                # run.exe + Ollama, including Studio 70B test
+├── PM-PLAYBOOK.md               # YC / OpenAI / Anthropic / Salesforce cadence
 ├── DISCERNER.md
 ├── CONTRIBUTING.md
 ├── LICENSE

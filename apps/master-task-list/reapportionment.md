@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-04 2:10 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
+Updated 2026-12-04 2:25 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -55,6 +55,10 @@ Total allocated slots: **6** of 4-6.
 - 24. ag-ng-2 upgrade / mirror (queued, slots 0)
 - 25. Four-host cleanup sweep (Lane D) execution (held, slots 0)
 - 56. Actionable emails 2026-12-04 (queued, slots 0)
+- 57. Apply lane 01: biotech priority (2 named roles + one careers site) (in-progress, slots 0)
+- 58. Apply lane 02: 28 Tier-A AI-trainer continuations (bio/chem/clinical/data) (in-progress, slots 0)
+- 61. Apply lane 05: finish in-progress applications (in-progress, slots 0)
+- 62. Apply lane 06: annotation-platform account for healthcare-ops project (in-progress, slots 0)
 
 ### P2 — Queued products, sites and social queues
 - 26. Art shop crypto payments alongside card checkout (queued, slots 0)
@@ -80,6 +84,12 @@ Total allocated slots: **6** of 4-6.
 - 46. GbotL1 APPLY CLI updates (queued, slots 0)
 - 47. MacBook Air catch-up (queued, slots 0)
 - 48. Open-source readiness checklist (license, secret scan, AGNG2 separation) (queued, slots 0)
+- 59. Apply lane 03: 50 Tier-B AI-trainer continuations (fit-only) (in-progress, slots 0)
+- 60. Apply lane 04: scholarships with eligibility gate (in-progress, slots 0)
+- 63. Apply lane 07: Indeed non-financial search + apply (up to 100/day) (in-progress, slots 0)
+- 65. Apply lane 09: LinkedIn + Indeed live profile checks (report-only) (in-progress, slots 0)
+- 67. Apply lane 11: quiz tracker non-quiz items (in-progress, slots 0)
+- 68. Apply lane 12: actionable-email follow-ups needing a browser (in-progress, slots 0)
 
 ### P3 — Governance and this app
 - 49. Create master-task-list app (GAR-61) (done, slots 0)
@@ -89,5 +99,7 @@ Total allocated slots: **6** of 4-6.
 - 53. ElevenLabs Chrome narration policy and Capp0 import validation (in-progress, slots 0)
 - 54. Move all apps, bots, Git trees, and folders into Edgar's AI Applications (queued, slots 0)
 - 55. Adopt Edgar AI Apps website modus operandi v2 (edgardaiappswebsite): group facets, /topology, authoritative registry, heartbeat resume stamp, edgaraiapps.com, Access next (queued, slots 0)
+- 64. Apply lane 08: remote acting and voice-acting auditions (free only) (in-progress, slots 0)
+- 66. Apply lane 10: grants for AI/biotech individuals (non-loan, no fees) (in-progress, slots 0)
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._

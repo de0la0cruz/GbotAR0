@@ -63,3 +63,6 @@ All videos and podcasts moving forward use **ElevenLabs AI** (Creator tier) thro
 *Effective 2026-12-03. Companions: `SOUL.md`, `SOP.md`, `MODUS-OPERANDI.md`.*
 
 - 2026-12-03 9:27 PM ET: Adopted the Cloudflare Durable Objects control-room plan (SOP §16, MO §12). Registry entry is `registry-entry.json`. The rhizome section is `/workspace/edgars-ai-applications/rhizome-sections/email.md`. The hub Worker is on workers.dev and the edgaraiapps.com purchase is still in progress, so the app is not LIVE.
+
+
+- 2026-12-04 afternoon ET: December financial-industry scheduling is cancelled; remaining December financial meetings move to January 2027 (Mon Jan 4 or Wed Jan 6, 10 AM or 2 PM ET). Outreach targets: about 100 non-financial Indeed applications/day and 50 LinkedIn messages/day, as drafts unless a standing send permission is granted. Grok TUI on the Studio may run authorized apply and quiz lanes from host-local context files; proctored or AI-disqualifying tests still need a named go-ahead. One Studio Ollama test should use a ~70B-class model (`OLLAMA-RUN.md`); host defaults are unchanged until that test is observed successful. New public docs: `CRITICAL-TASK-LIST.md`, `RHIZOME.md`, `PLAY-CARD.md`, `OLLAMA-RUN.md`, `PM-PLAYBOOK.md`. Blackouts still Dec 11–13 and Dec 24–27. No contact, medical, disability, or family-court data in git.
