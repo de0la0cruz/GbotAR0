@@ -5,6 +5,7 @@ Instruct, then refer. Sector-sops in the worktree remain canon where they exist.
 | Id | Name | GbotAR0 SOP |
 |---|---|---|
 | — | MIXED REGISTER | axioms/MIXED_REGISTER.md · `gbotar0 play` |
+| — | CANONICAL APP LOCATIONS | SOP-CANONICAL-APP-LOCATIONS.md (every agent measures the same paths and the same 53-app manifest) |
 | — | APP TRIAD WINDOWS | axioms/TRIAD_CONTEXT_BRIDGE.md · `gbotar0 windows` |
 | — | LEVERAGE / last-state | LEVERAGE.SOP.md · axioms/MIRROR_IS_NOT_CANON.md |
 | — | WRITE_FORWARD kernel | WRITE_FORWARD.KERNEL.SOP.md · operations/WRITE_FORWARD.KERNEL.md · `gbotar0 wf` |

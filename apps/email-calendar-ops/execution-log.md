@@ -41,3 +41,12 @@ Append-only double ledger. Newest entry at the top. No secrets, phones, private 
 - **Not done.** Live Gmail / iCloud / USPS / Apple Calendar adapters (require git-ignored credentials and Edgar's approval). Demo board uses synthetic fixtures only.
 
 - 2026-12-03 12:50 PM ET — t22u: added SOUL.md, MEMORY.md, app.manifest.json; SOP §12-14 (Tue/Fri block, never-idle work-stealing, Ollama + Grok TUI handoff); fixed run-lib.sh NODE_BIN; hub registry.json + EXTERNAL-REPOS.md rows added; ledger merged to 21 tasks (Studio + box). Nothing committed or pushed.
+
+## 2026-12-04 ~2:20 PM ET — action sweep (read-only)
+- Swept Gmail (inbox/Spam/Sent) and iCloud Mail (all folders) for Dec 1–4. Nothing sent, no calendar writes, no assessments started.
+- Wrote sanitized `ACTION-NEEDED-2026-12-04.md`; full detail and drafts kept host-local in git-ignored `private/`.
+
+
+## 2026-12-04 afternoon ET — operating docs bundle and PM playbook
+- **Action.** Added public-safe `CRITICAL-TASK-LIST.md` (today's TUI apply and quiz lanes, LinkedIn 50/day and Indeed 100/day targets, Ollama 70B test, calendar work, December financial cancel / January restart), `RHIZOME.md`, `PLAY-CARD.md`, `OLLAMA-RUN.md`, and `PM-PLAYBOOK.md` (YC weekly goals, Salesforce V2MOM, OpenAI weekly / two-week / eight-week views, Anthropic monthly plans; sources linked). Dated write-forward notes on SOP, MEMORY, SOUL, MODUS-OPERANDI, PLAYBOOK, README, GIT-TREE, and INSTRUCTIONS. No mail sent, no calendar writes, no assessments started in this change.
+- **Evidence.** `./scripts/secret-scan.sh` and `node master-task-list/append-task.js --check` run after filing (recorded with the commit).

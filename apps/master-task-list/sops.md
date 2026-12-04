@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-03 9:34 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
+Standing procedures referenced by the master task list (updated 2026-12-04 2:25 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
 
 1. **SOP-Parallelism** — `SOP-Parallelism.md (repo root)`
    When work may run concurrently: disjoint target paths, different hosts, read-only vs write-safe. Real cap 4-6 active workstreams.

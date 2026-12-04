@@ -41,3 +41,12 @@ committing on a schedule, each host kept replacing the others' version, which ca
   Edgar's explicit yes; the alternative is a per-host ledger file name.
 - Copies of this SOP into each app and sub-app folder are HELD until the file copy into Edgar's AI Applications finishes
   on each host (queue order: copy and sweep first, then the SOP copy).
+
+## Update 2026-12-04 12:55 PM ET (Edgar: "just fix it")
+- The open item above is closed: `00-Olympus/bridge/claude-actions.jsonl` and `apps/claude-backend-bridge/ledger/cosmos_chain.jsonl`
+  are no longer tracked (`git rm --cached`; every host keeps its own copy on disk) and are listed in `.gitignore`, together with `*.local.*.json`.
+  Reason: the Studio's side-branch auto-sync was committing them every few minutes with host names, absolute paths and times.
+- Scheduled commit jobs `com.edgar.gitmesh.sync` and `com.edgar.autocommit.all` are booted out and disabled on the Mac Mini and
+  MacBook Air (plists kept, backups `*.plist.disabled-20261204` beside them). Only the Studio's scheduled commit runs.
+  Re-enable (Edgar's call only): `launchctl enable gui/$(id -u)/<label> && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/<label>.plist`.
+- Before a host fast-forwards past this change it runs `git rm --cached` on the same two paths, so the merge never removes its local copy.

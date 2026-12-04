@@ -1,6 +1,6 @@
 # Email & Calendar Operations — Master Task List
 
-Schema 1.1.0 · updated 2026-12-03 7:44 PM ET · write-forward only (no undo, zero deletions) · Git tree: `master-task-list/` in this public repository.
+Schema 1.1.0 · updated 2026-12-03 9:31 PM ET · write-forward only (no undo, zero deletions) · Git tree: `master-task-list/` in this public repository.
 
 Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → [modus-operandi.md](modus-operandi.md) · **3. SOPs** → [sops.md](sops.md) · **Reapportionment** → [reapportionment.md](reapportionment.md). Root SOP / MO: [SOP.md](../SOP.md), [MODUS-OPERANDI.md](../MODUS-OPERANDI.md).
 
@@ -12,7 +12,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Caveats:** No live Gmail, iCloud Mail, USPS, or Apple Calendar payloads are stored in git. Demo Zoom URLs use example.com. Hard blocks are labeled by time, not by personal names. Pending send-approval calendar items are labeled by time only, not by personal names. Contacts, medical history, quiz contents, and email-split .txt outputs stay host-local and out of git.
 
 ## 1. Numbered Master Task List
-22 tasks · 14 flagged parallel · 4 done.
+24 tasks · 14 flagged parallel · 4 done.
 
 | # | Task | Status | Owner | Dependencies | Parallel | Lane | Slots | Last updated (ET) |
 |---:|---|---|---|---|---|---|---:|---|
@@ -38,6 +38,8 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 | 20 | [Never-idle work-stealing SOP and Ollama run.exe plus Grok TUI handoff protocol](tasks/020-never-idle-work-stealing-sop-and-ollama-run-exe-plus-grok-tu.md) | done | EmailOps | — | no | P2 | 0 | 2026-12-03 12:48 PM ET |
 | 21 | [Wire email-calendar-ops into GbotAR0 hub tree](tasks/021-wire-email-calendar-ops-into-gbotar0-hub-tree.md) | for-review | EmailOps | — | no | P2 | 0 | 2026-12-03 12:48 PM ET |
 | 22 | [Integrate ElevenLabs Creator Chrome voice rule across SOP, MO, MEMORY, and all 4 hosts](tasks/022-integrate-elevenlabs-creator-chrome-voice-rule-across-sop-mo.md) | done | EmailOps | — | no | P2 | 0 | 2026-12-03 7:44 PM ET |
+| 23 | [Adopt Cloudflare control-room MO for email-calendar-ops (SOP 16, MO 12, registry-entry.json, rhizome section email.md)](tasks/023-adopt-cloudflare-control-room-mo-for-email-calendar-ops-sop-.md) | queued | EmailOps | — | no | P3 | 0 | 2026-12-03 9:31 PM ET |
+| 24 | [Emit 5-minute heartbeat from email-calendar-ops once the hub Worker key and edgaraiapps.com route are confirmed (blocked on hub)](tasks/024-emit-5-minute-heartbeat-from-email-calendar-ops-once-the-hub.md) | queued | EmailOps | — | no | P3 | 0 | 2026-12-03 9:31 PM ET |
 
 ### Verified notes
 - **1. Gmail triage last 4 days** — Sweep Gmail for the last 4 days. Reply to every unanswered job inquiry and scheduling email. Synthetic demo threads ship in PLAY.html; live mail stays behind git-ignored config. [2026-12-03 12:25 PM ET] Expand sweep to main inbox plus junk and spam. Produce a numbered categorized .txt split into Interview Requests, Continuation Forms/Quizzes, and Scholarships and Grants. Cross-check Indeed and LinkedIn links. No private bodies in git.
@@ -62,6 +64,8 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **20. Never-idle work-stealing SOP and Ollama run.exe plus Grok TUI handoff protocol** — SOP.md sections 13 and 14; Grok Build TUI at ~/.grok/bin/grok on the Studio is the handoff target.
 - **21. Wire email-calendar-ops into GbotAR0 hub tree** — Path-scoped tree convention: app.manifest.json, apps/registry.json entry, EXTERNAL-REPOS.md row. Nothing committed or pushed; commit needs Edgar's approval.
 - **22. Integrate ElevenLabs Creator Chrome voice rule across SOP, MO, MEMORY, and all 4 hosts** — SOP.md §15 Standing Voice Generation Rule; MODUS-OPERANDI.md §11; MEMORY.md standing voice entry; apply on Mac Studio, Mac Mini, MacBook Air, and Linux box. ElevenLabs AI Creator tier via Chrome; female/male; French or English as specified; all videos and podcasts moving forward. No credentials in git.
+- **23. Adopt Cloudflare control-room MO for email-calendar-ops (SOP 16, MO 12, registry-entry.json, rhizome section email.md)** — 
+- **24. Emit 5-minute heartbeat from email-calendar-ops once the hub Worker key and edgaraiapps.com route are confirmed (blocked on hub)** — 
 
 ## 2. Modus Operandi
 - **Write-forward only, no undo.** Move forward; never destroy the path behind. Status changes append a history row.
