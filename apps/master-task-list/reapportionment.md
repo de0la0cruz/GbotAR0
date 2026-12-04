@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-03 7:41 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
+Updated 2026-12-04T00:59:21.472Z. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |

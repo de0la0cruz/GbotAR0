@@ -97,3 +97,18 @@ Chrome generation and remote host/cloud adoption are distinct facts. Record each
 separately. A copied playbook is guidance adoption, not enforcement in every renderer.
 Keep gaps for unattached hosts and legacy engines until their owners integrate and
 verify them. Do not scan credentials or change connection settings to claim coverage.
+
+
+## WRITE_FORWARD — Creator account evidence, 2026-12-04 ~00:55 UTC
+
+Creator plan is now **VERIFIED_UI**, based on Edgar's direct observation reported
+in this chat of the existing ElevenLabs Chrome `/app/home` profile menu:
+**My Workspace; total 131,000 credits; remaining 121,721 credits**. This supersedes
+the earlier user-reported plan status above. [Dated evidence](narration-account-observation.20261204T0055Z.json) records
+the attribution; this sidecar did not inspect or control the browser. No email,
+OAuth URL/token or credential is retained. The credit count is a snapshot only:
+**refresh the balance before every future generation**, never reuse it as a live
+entitlement. No generation, credit use, upgrade, API call or voice cloning occurred
+in the reported sign-in. Existing approved cuts, Chrome ownership and all production
+guards remain unchanged. Blank per-production specifications still require a fresh
+observation and actual generated audio; this evidence does not complete them.
