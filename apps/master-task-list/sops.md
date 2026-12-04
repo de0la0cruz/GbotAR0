@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-03 9:34 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
+Standing procedures referenced by the master task list (updated 2026-12-04 2:10 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
 
 1. **SOP-Parallelism** — `SOP-Parallelism.md (repo root)`
    When work may run concurrently: disjoint target paths, different hosts, read-only vs write-safe. Real cap 4-6 active workstreams.
@@ -28,6 +28,3 @@ Standing procedures referenced by the master task list (updated 2026-12-03 9:34 
    Website modus operandi v2: DO topology with group facets, projection-only views, authoritative registry bundle, heartbeat resume stamp, one domain (edgaraiapps.com), one folder, Access next, iCloud account deploy target, tests before deploy.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
-13. **Canonical locations for Edgar's AI Applications** — `docs/sops/SOP-CANONICAL-APP-LOCATIONS.md`
-   One exact path per host plus iCloud. Every agent (GbotAR0, GbotE1, GbotS1) measures the same paths and the same 53-app manifest. The name Edgar's AI Apps is pending Edgar's word; any merge is a copy-in with zero deletions.
-
