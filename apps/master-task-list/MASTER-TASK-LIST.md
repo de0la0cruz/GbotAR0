@@ -1,6 +1,6 @@
 # GbotAR0 Master Task List
 
-Schema 1.1.0 · updated 2026-12-02 7:30 PM ET · write-forward only (no undo, zero deletions) · Git tree: `apps/master-task-list/` in `de0la0cruz/GbotAR0` `main`.
+Schema 1.1.0 · updated 2026-12-03 7:41 PM ET · write-forward only (no undo, zero deletions) · Git tree: `apps/master-task-list/` in `de0la0cruz/GbotAR0` `main`.
 
 Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → [modus-operandi.md](modus-operandi.md) · **3. SOPs** → [sops.md](sops.md) · **Reapportionment** → [reapportionment.md](reapportionment.md) · Isolated rooms: [ai-activity/](ai-activity/ai-activity-summary.md), [edgar-messages/](edgar-messages/README.md), [swear-word counter](edgar-messages/SWEAR-WORD-COUNTER.md) · Cosmos: [proposals](cosmos-ledger-proposals/proposal-2026-12-02.md) (proposal-only).
 
@@ -12,7 +12,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Caveats:** The box chat store and audit log end on 2026-09-14, so the Dec 2 window is covered from git commits, file mtimes, saved transcripts (GbotQ1 dump, standing archive, voice-call file) and in-session records, not from the store. Live-call audio is not on disk until the call ends. Muse box was not scanned by this build; Muse staging files on the Mini were hashed only.
 
 ## 1. Numbered Master Task List
-52 tasks · 45 flagged parallel · 8 done.
+53 tasks · 46 flagged parallel · 8 done.
 
 | # | Task | Status | Owner | Dependencies | Parallel | Lane | Slots | Last updated (ET) |
 |---:|---|---|---|---|---|---|---:|---|
@@ -68,6 +68,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 | 50 | [Link master task list as Git tree under GbotAR0 repo](tasks/050-link-master-task-list-as-git-tree-under-gbotar0-repo.md) | done | GbotAR0 | 49 | yes | P3 | 0 | 2026-12-02 7:30 PM ET |
 | 51 | [Isolated rooms: ai-activity/ and edgar-messages/ + swear-word counter](tasks/051-isolated-rooms-ai-activity-and-edgar-messages-swear-word-cou.md) | done | GbotAR0 | 49 | yes | P3 | 0 | 2026-12-02 7:30 PM ET |
 | 52 | [Per-prompt governance: update git tree, master task list, SOPs and MO on every prompt](tasks/052-per-prompt-governance-update-git-tree-master-task-list-sops-.md) | in-progress | GbotAR0 | 50 | no | P3 | 0 | 2026-12-02 7:30 PM ET |
+| 53 | [ElevenLabs Chrome narration policy and Capp0 import validation](tasks/053-elevenlabs-chrome-narration-policy-and-capp0-import-validati.md) | in-progress | Capp0 policy sidecar | — | yes | P3 | 0 | 2026-12-03 7:41 PM ET |
 
 ### Verified notes
 - **1. Chaucer completeness audit (Mac Studio, read-only)** — Verdict FAIL. Combined 1.57 GB (1,572.8 MB) / ~0.9 GB unique vs 5+ GB expected. 67 of ~70 apps present in Chaucer/Apps (63 in Chaucer Studio, 60 in CONSOLIDATED-APPS). Blockchain (Cosmos) and REGEX are ledger/design docs only. The 2.25 GB CERG-R(ASe)LDLOMLAN SOURCE (9,307 entries) is missing from Studio and lives on the Mac Mini. Both gallery split zips lack the final gallery.zip segment; the 500,000,000-byte ~/Downloads/chaucer-complete-2026-12-01.zip is truncated (no central directory). Documents and total-archive split zips pass CRC. Swarm of 50/1,000 agents was never needed or spawned.
@@ -122,6 +123,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **50. Link master task list as Git tree under GbotAR0 repo** — apps/master-task-list/ is a path-scoped tree in de0la0cruz/GbotAR0 main, registered in apps/registry.json. Marked done in the same commit that pushes it; the hub commit SHA is in the GAR-61 report.
 - **51. Isolated rooms: ai-activity/ and edgar-messages/ + swear-word counter** — Gleaning bound winner: last 1,000 combined messages (box store, 2026-09-12 7:10 PM ET to 2026-09-14 7:50 PM ET). Headline swear tally: 0 hits across 175 Edgar messages scanned (extended: 1 hit, word 'shit', in 2,192 snapshot messages).
 - **52. Per-prompt governance: update git tree, master task list, SOPs and MO on every prompt** — Ongoing. Every prompt or significant action updates the git tree, this list, SOPs and MO; commit by explicit path with a summary; push without force after verification. Use append-task.js --add/--update --commit.
+- **53. ElevenLabs Chrome narration policy and Capp0 import validation** — Mini Capp0 policy/config, Chrome specification UI and metadata/hash validation implemented and fixture-tested. Mini hub/Chaucer/four bot trees receive guidance only. Existing approved French Anna + Richie cuts preserved. Creator tier user-reported; quota unknown. Browser generation, safe planned app relaunch, remote host rollout and remaining renderer enforcement belong to integration; no publication, browser action, provider call or service restart by sidecar.
 
 ## 2. Modus Operandi
 - **Write-forward only, no undo.** Move forward; never destroy the path behind. No overwrites of unrelated files; changes append.
@@ -135,6 +137,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Approval gates for outward actions.** Posting, purchases, payments, public repos, chain writes and deletions need Edgar explicit approval. Proposals are emitted instead.
 - **Isolation of rooms.** AI activity (ai-activity/) and Edgar messages (edgar-messages/) are stored separately; no secrets or verbatim private text in the repo.
 - **Double-ledger Cosmos recording.** Every action in and out is two linked entries (action + documentation) sharing one actionId; written only after Edgar approval.
+- **ElevenLabs Chrome narration v1.** All new video/podcast narration uses natural synthetic ElevenLabs voices through Chrome; French/English as requested, both female and male for duets. Creator tier user-reported pending UI verification; quota unknown. No local/unapproved substitution or API engine. Preserve approved cuts (French Anna + Richie), browser ownership and existing publication evidence. Record production metadata and distinguish specification from generation; local guidance does not prove remote adoption.
 
 Full text: [modus-operandi.md](modus-operandi.md)
 
@@ -149,6 +152,7 @@ Full text: [modus-operandi.md](modus-operandi.md)
 - **5 GB Mac Mini free-disk floor** (SOP-GitArchitecture.md + archive §0) — Keep at least 5 GB free on the Mini; halt git writes under 1 GiB; tiny text/JSON only on the Mini until cleaned.
 - **8-platform sequential social posting and rundown** (apps/social-posting/README.md) — Post across platforms sequentially with a receipt per platform; AGNG posts publish only as videos; posting needs explicit approval.
 - **Voice-call live transcript and recap** (apps/voice-live-transcript/README.md) — Stream user and assistant deltas live; saved call files ingest at call end; recap posted to chat after the call ends.
+- **ElevenLabs Chrome narration v1** (SOP-ElevenLabs-Voice-Standard.md (repo root)) — WRITE_FORWARD v1 details in docs/NARRATION_POLICY.v1.md; required voice/model/language/script/audio hash, consent/disclosure and quota metadata; no API, silent fallback or rerender of approved assets.
 
 Full text: [sops.md](sops.md)
 

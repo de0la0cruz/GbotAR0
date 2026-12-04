@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-02 7:30 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
+Standing procedures referenced by the master task list (updated 2026-12-03 7:41 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
 
 1. **SOP-Parallelism** — `SOP-Parallelism.md (repo root)`
    When work may run concurrently: disjoint target paths, different hosts, read-only vs write-safe. Real cap 4-6 active workstreams.
@@ -22,6 +22,8 @@ Standing procedures referenced by the master task list (updated 2026-12-02 7:30 
    Post across platforms sequentially with a receipt per platform; AGNG posts publish only as videos; posting needs explicit approval.
 10. **Voice-call live transcript and recap** — `apps/voice-live-transcript/README.md`
    Stream user and assistant deltas live; saved call files ingest at call end; recap posted to chat after the call ends.
+11. **ElevenLabs Chrome narration v1** — `SOP-ElevenLabs-Voice-Standard.md (repo root)`
+   WRITE_FORWARD v1 details in docs/NARRATION_POLICY.v1.md; required voice/model/language/script/audio hash, consent/disclosure and quota metadata; no API, silent fallback or rerender of approved assets.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
 
