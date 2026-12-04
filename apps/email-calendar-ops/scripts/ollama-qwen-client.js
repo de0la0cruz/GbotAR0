@@ -136,7 +136,7 @@ async function chat(model, prompt, maxTokens) {
 async function generatePing(model) {
   const body = { model, prompt: 'ping', stream: false, keep_alive: '30m' };
   const envCtx = parseInt(process.env.OLLAMA_NUM_CTX || '', 10);
-  const ctx = envCtx > 0 ? envCtx : (/70b|72b/i.test(model) ? 4096 : 0);
+  const ctx = envCtx > 0 ? envCtx : (/70b|72b/i.test(model) ? 32768 : 0);
   if (ctx > 0) body.options = { num_ctx: ctx, num_predict: 32 };
   const timeoutMs = parseInt(process.env.OLLAMA_TIMEOUT_MS || '300000', 10);
   const r = await request('POST', BASE + '/api/generate', body, timeoutMs);
