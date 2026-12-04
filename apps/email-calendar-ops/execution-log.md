@@ -41,3 +41,7 @@ Append-only double ledger. Newest entry at the top. No secrets, phones, private 
 - **Not done.** Live Gmail / iCloud / USPS / Apple Calendar adapters (require git-ignored credentials and Edgar's approval). Demo board uses synthetic fixtures only.
 
 - 2026-12-03 12:50 PM ET — t22u: added SOUL.md, MEMORY.md, app.manifest.json; SOP §12-14 (Tue/Fri block, never-idle work-stealing, Ollama + Grok TUI handoff); fixed run-lib.sh NODE_BIN; hub registry.json + EXTERNAL-REPOS.md rows added; ledger merged to 21 tasks (Studio + box). Nothing committed or pushed.
+
+## 2026-12-04 ~2:20 PM ET — action sweep (read-only)
+- Swept Gmail (inbox/Spam/Sent) and iCloud Mail (all folders) for Dec 1–4. Nothing sent, no calendar writes, no assessments started.
+- Wrote sanitized `ACTION-NEEDED-2026-12-04.md`; full detail and drafts kept host-local in git-ignored `private/`.
