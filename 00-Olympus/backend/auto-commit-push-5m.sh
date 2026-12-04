@@ -27,7 +27,7 @@ REPO="${GBOTAR0_REPO:-$HOME/Desktop/GbotAR0}"
 BRANCH="${SYNC_BRANCH:-auto-sync/studio-main}"
 REMOTE="${SYNC_REMOTE:-origin}"
 MAX_FILE_BYTES="${MAX_FILE_BYTES:-10485760}"   # files > 10 MB are left out of the commit (logged)
-LOG="$REPO/00-Olympus/backend/auto-commit-5m.log"
+LOG="${AUTOCOMMIT_LOG:-$REPO/00-Olympus/backend/auto-commit-5m.log}"
 HOSTTAG="$(hostname -s 2>/dev/null || echo host)"
 mkdir -p "$(dirname "$LOG")" 2>/dev/null
 
