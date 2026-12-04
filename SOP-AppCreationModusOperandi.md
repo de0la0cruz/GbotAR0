@@ -279,5 +279,5 @@ four-host deployment. See `docs/narration-policy.v1.json` at this tree root. Mai
 retains browser/publication ownership. No publication ledger, receipt, account-status,
 current pointer, running service, active media or queue is changed by this amendment.
 
-## Addendum 2026-12-04 5:33 PM ET — Podcasts: Apple direct upload, video-first
-Per Edgar (Master Team 1): Apple Podcasts is direct upload only, no RSS; every show stays in sync with its YouTube and Spotify twin under the same name; episodes go up as video, not MP3, wherever the platform takes it; every upload is logged in its tree's status list. Full rule and show map: [SOP-PODCAST-APPLE-DIRECT-VIDEO.md](SOP-PODCAST-APPLE-DIRECT-VIDEO.md). Write-forward.
+## Addendum 2026-12-04 6:00 PM ET — One canonical Edgar's AI Applications path per device
+Per Edgar (Master Team 2): every device and iCloud gets exactly one Edgar's AI Applications path, and all counts and copy jobs use only those. Studio, Mini and Air: `~/Desktop/Edgar's AI Applications`. Box: `/workspace/edgars-ai-applications`. iCloud: `~/Library/Mobile Documents/com~apple~CloudDocs/Edgar's AI Applications`. Big folders are copied, then unzipped, then verified file by file; the originals are deleted only on Edgar's explicit word. Full table, counting rule and copy procedure: [SOP-EAA-CANONICAL-PATHS.md](SOP-EAA-CANONICAL-PATHS.md). Write-forward.
