@@ -192,40 +192,68 @@ def discover_app_dirs(roots: dict) -> list:
     return targets
 
 
-def write_app_pointers(host: str, roots: dict, last_event: dict = None) -> int:
-    g = roots["gbotar0"]
-    feed_path = str(g / "00-Olympus" / "bridge" / "claude-actions.jsonl")
-    bridge_path = str(g / "00-Olympus" / "bridge" / "RHIZOME-BRIDGE.json")
-    ledger_path = str(g / "apps" / "claude-backend-bridge" / "ledger" / "cosmos_chain.jsonl")
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def _rel(target: Path, start: Path) -> str:
+    return os.path.relpath(str(target), str(start)).replace(os.sep, "/")
 
+
+def host_state_path(roots: dict, host: str) -> Path:
+    """Per-host, UNTRACKED live state (root .gitignore ignores state/)."""
+    return roots["gbotar0"] / "state" / f"claude-backend.{host}.json"
+
+
+def write_host_state(host: str, roots: dict, last_event: dict) -> None:
+    sp = host_state_path(roots, host)
+    try:
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        # keep the per-host state untracked even if the root .gitignore is edited/truncated
+        exc = roots["gbotar0"] / ".git" / "info" / "exclude"
+        if exc.parent.is_dir():
+            cur = exc.read_text(encoding="utf-8") if exc.exists() else ""
+            if "state/claude-backend.*.json" not in cur:
+                with exc.open("a", encoding="utf-8") as ef:
+                    ef.write(("" if cur.endswith("\n") or not cur else "\n") + "state/claude-backend.*.json\n")
+        payload = {
+            "schema": "gbotar0.claude-backend-host-state/v1",
+            "host": host,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "last_action": last_event,
+            "feed": "00-Olympus/bridge/claude-actions.jsonl",
+        }
+        sp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    except Exception:
+        pass
+
+
+def write_app_pointers(host: str, roots: dict, last_event: dict = None) -> int:
+    """Tracked pointer files carry FIXED content (relative paths, no host name, no timestamp);
+    live events go to the bridge feed and the per-host untracked state file. A pointer is
+    rewritten only when its content actually changes."""
+    g = roots["gbotar0"]
     count = 0
     for name, path in discover_app_dirs(roots):
         ptr_file = path / "claude-backend.json"
-        existing = {}
-        if ptr_file.exists():
-            try:
-                existing = json.loads(ptr_file.read_text(encoding="utf-8"))
-            except Exception:
-                existing = {}
         payload = {
-            "schema": "gbotar0.claude-backend-pointer/v1",
+            "schema": "gbotar0.claude-backend-pointer/v2",
             "app": name,
-            "host": host,
             "enabled": True,
-            "bridge_app": str(g / "apps" / "claude-backend-bridge"),
-            "rhizome_bridge": bridge_path,
-            "realtime_feed": feed_path,
-            "cosmos_ledger": ledger_path,
+            "bridge_app": _rel(g / "apps" / "claude-backend-bridge", path),
+            "rhizome_bridge": _rel(g / "00-Olympus" / "bridge" / "RHIZOME-BRIDGE.json", path),
+            "realtime_feed": _rel(g / "00-Olympus" / "bridge" / "claude-actions.jsonl", path),
+            "cosmos_ledger": _rel(g / "apps" / "claude-backend-bridge" / "ledger" / "cosmos_chain.jsonl", path),
+            "host_state_template": _rel(g / "state", path) + "/claude-backend.{host}.json",
             "chain_id": CHAIN_ID,
-            "updated_at": now,
-            "last_action": last_event if last_event is not None else existing.get("last_action"),
         }
+        text = json.dumps(payload, indent=2) + "\n"
         try:
-            ptr_file.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+            if ptr_file.exists() and ptr_file.read_text(encoding="utf-8") == text:
+                count += 1
+                continue
+            ptr_file.write_text(text, encoding="utf-8")
             count += 1
         except Exception:
             pass
+    if last_event is not None:
+        write_host_state(host, roots, last_event)
     return count
 
 
