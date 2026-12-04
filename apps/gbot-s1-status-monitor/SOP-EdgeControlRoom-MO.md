@@ -27,3 +27,8 @@ Strictly read-only observer of the control room. GbotS1 reports the control room
 - `221 s1.edge.topology` — read `/topology` and report missing or stale groups/apps.
 - `222 s1.edge.registry.diff` — compare `src/registry.json` app count against the comprehensive rhizome `.md` list of all ~180 apps and report drift.
 - `223 s1.edge.heartbeat.stale` — list hosts whose last heartbeat / `LAST_EDGE.json` is older than 10 minutes.
+
+## Addendum 2026-12-03 9:50 PM ET — missed heartbeat = ASLEEP (Edgar, Master Team 2)
+- When a host misses its 5-minute heartbeat because the Mac is asleep or off, show that host and its agents as **ASLEEP**, not "stale", not GREEN.
+- An ASLEEP host is not LIVE; the LIVE gate (domain confirmed AND 4/4 heartbeats green) still requires every host awake and green.
+- `s1.edge.heartbeat.stale` (command 223) reports such hosts with state `asleep`.
