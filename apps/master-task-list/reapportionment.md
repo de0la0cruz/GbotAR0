@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-04 5:34 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
+Updated 2026-12-04 5:36 PM ET. **Real concurrency cap (SOP-Parallelism): 4-6 active workstreams across the four hosts.** 45 agents is an aspirational pool only; 1,000 parallel agents is not possible. No hundreds or thousands of running processes exist or are claimed. Realistic ceiling across all four hosts is about 15-20 lightweight parallel jobs, but only 4-6 active workstreams at once.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -93,6 +93,7 @@ Total allocated slots: **6** of 4-6.
 - 69. Apply podcast rule across every show (Apple direct video upload, YouTube/Spotify/Apple sync) (queued, slots 0)
 - 71. Create the 'What Is Atheology: 333 Rhizomes' Apple show (French), direct video upload (queued, slots 0)
 - 72. Les Plis Vaginaux de la Relativite: keep YouTube, Spotify and Apple in sync (in-progress, slots 0)
+- 73. chaucer-podcast-video-posting: replace old RSS setup with Apple direct video upload rule (queued, slots 0)
 
 ### P3 — Governance and this app
 - 49. Create master-task-list app (GAR-61) (done, slots 0)
@@ -104,6 +105,6 @@ Total allocated slots: **6** of 4-6.
 - 55. Adopt Edgar AI Apps website modus operandi v2 (edgardaiappswebsite): group facets, /topology, authoritative registry, heartbeat resume stamp, edgaraiapps.com, Access next (queued, slots 0)
 - 64. Apply lane 08: remote acting and voice-acting auditions (free only) (in-progress, slots 0)
 - 66. Apply lane 10: grants for AI/biotech individuals (non-loan, no fees) (in-progress, slots 0)
-- 70. Audit apps, series and video sets that have video but no podcast; list candidates (queued, slots 0)
+- 70. Audit apps, series and video sets that have video but no podcast; list candidates (for-review, slots 0)
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
