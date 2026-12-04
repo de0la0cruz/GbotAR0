@@ -1,0 +1,132 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "GbotS1 \u00b7 Status Monitor (#8 Elekid)",
+  "repo": "https://github.com/de0la0cruz/GbotAR0.git",
+  "visibility": "public",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "discerner": "http://127.0.0.1:8795/discern"
+  },
+  "owner_commands": [
+    {
+      "cmd": "s1: board",
+      "summary": "Live status board across all 4 hosts, active lanes, and owner-review blockers"
+    },
+    {
+      "cmd": "s1: sync",
+      "summary": "Refresh both Library Pages (Agents & Backlog and Mac Mini & Studio Parallel Jobs)"
+    },
+    {
+      "cmd": "s1: verify",
+      "summary": "Check 4-host Ollama Qwen health and SHA256SUMS parity across Studio, Mini, Air, and box"
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 37,
+      "cmd": "s1.board.render",
+      "summary": "Render concise live status board across all lanes",
+      "mode": "read"
+    },
+    {
+      "id": 38,
+      "cmd": "s1.page.sync",
+      "summary": "Update both Library Pages (Mac Mini & Studio Parallel Jobs and Agents & Backlog)",
+      "mode": "write-forward"
+    },
+    {
+      "id": 39,
+      "cmd": "s1.lane.state <lane>",
+      "summary": "Read current gate/state for one lane",
+      "mode": "read"
+    },
+    {
+      "id": 40,
+      "cmd": "s1.host.parity",
+      "summary": "Display Studio/box/Mini/Air SHA-256 parity matrix",
+      "mode": "read"
+    },
+    {
+      "id": 41,
+      "cmd": "s1.disk.watch",
+      "summary": "Show free disk on Mini, Studio, Air, box",
+      "mode": "read"
+    },
+    {
+      "id": 42,
+      "cmd": "s1.rsync.progress",
+      "summary": "Report CERG-R pull bytes, percent, and ETA",
+      "mode": "read"
+    },
+    {
+      "id": 43,
+      "cmd": "s1.hook.health",
+      "summary": "Check 5-min auto-commit & Discerner daemon status",
+      "mode": "read"
+    },
+    {
+      "id": 44,
+      "cmd": "s1.repo.visibility",
+      "summary": "Report PUBLIC vs held-PRIVATE repo audit table",
+      "mode": "read"
+    },
+    {
+      "id": 45,
+      "cmd": "s1.tailscale.matrix",
+      "summary": "Show live Tailscale & iCloud propagation status",
+      "mode": "read"
+    },
+    {
+      "id": 46,
+      "cmd": "s1.blockers.list",
+      "summary": "List all user-action gates (e.g., Full Disk Access, 2FA)",
+      "mode": "gate"
+    },
+    {
+      "id": 47,
+      "cmd": "s1.completed.count",
+      "summary": "Show master task list done/open counts & %",
+      "mode": "read"
+    },
+    {
+      "id": 48,
+      "cmd": "s1.diff.since <ts>",
+      "summary": "Summarize verified state changes since timestamp",
+      "mode": "read"
+    },
+    {
+      "id": 49,
+      "cmd": "s1.alert.stall <lane>",
+      "summary": "Surface stalled lane to GbotAR0 & GbotQ1",
+      "mode": "relay"
+    },
+    {
+      "id": 50,
+      "cmd": "s1.digest.3h",
+      "summary": "Emit 3-hour consolidated summary",
+      "mode": "read"
+    },
+    {
+      "id": 51,
+      "cmd": "s1.audit.readonly",
+      "summary": "Verify zero writes/deletes performed by observer",
+      "mode": "gate"
+    },
+    {
+      "id": 52,
+      "cmd": "s1.snapshot.export",
+      "summary": "Export read-only JSON status snapshot for Olympus",
+      "mode": "write-forward"
+    }
+  ],
+  "voiceSop": {
+    "id": "SOP-ElevenLabs-Voice",
+    "path": "apps/gbot-s1-status-monitor/SOP-ElevenLabs-Voice.md",
+    "provider": "ElevenLabs AI",
+    "tier": "Creator",
+    "route": "Chrome",
+    "voices": "female or male, as specified",
+    "languages": "French or English, as specified",
+    "scope": "all videos and podcasts moving forward"
+  }
+}

@@ -5,3 +5,4 @@ Lane: observer / coordinator (GbotS1 is strictly read-only). Created 2026-12-02 
 Hosts: canonical Studio + Linux box; mirrors Mini + Air.
 Governance: every prompt updates git tree, master task list, SOPs, modus operandi.
 Ollama/Qwen: `ollama-qwen/` holds the four-host Ollama Qwen client, config, live hosts.json and VERIFICATION.md (verified 2026-12-02; per-host SHA256SUMS inside).
+Voice SOP: [`SOP-ElevenLabs-Voice.md`](SOP-ElevenLabs-Voice.md) — standing rule (2026-12-03): all videos and podcasts use ElevenLabs AI (Creator subscription via Chrome) with female or male voices in French or English as specified. Zero credentials in this tree.
