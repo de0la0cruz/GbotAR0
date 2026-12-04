@@ -1,6 +1,6 @@
 # GbotAR0 Master Task List
 
-Schema 1.1.0 · updated 2026-12-03 9:11 PM ET · write-forward only (no undo, zero deletions) · Git tree: `apps/master-task-list/` in `de0la0cruz/GbotAR0` `main`.
+Schema 1.1.0 · updated 2026-12-03 9:34 PM ET · write-forward only (no undo, zero deletions) · Git tree: `apps/master-task-list/` in `de0la0cruz/GbotAR0` `main`.
 
 Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → [modus-operandi.md](modus-operandi.md) · **3. SOPs** → [sops.md](sops.md) · **Reapportionment** → [reapportionment.md](reapportionment.md) · Isolated rooms: [ai-activity/](ai-activity/ai-activity-summary.md), [edgar-messages/](edgar-messages/README.md), [swear-word counter](edgar-messages/SWEAR-WORD-COUNTER.md) · Cosmos: [proposals](cosmos-ledger-proposals/proposal-2026-12-02.md) (proposal-only).
 
@@ -12,7 +12,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Caveats:** The box chat store and audit log end on 2026-09-14, so the Dec 2 window is covered from git commits, file mtimes, saved transcripts (GbotQ1 dump, standing archive, voice-call file) and in-session records, not from the store. Live-call audio is not on disk until the call ends. Muse box was not scanned by this build; Muse staging files on the Mini were hashed only.
 
 ## 1. Numbered Master Task List
-54 tasks · 46 flagged parallel · 8 done.
+55 tasks · 46 flagged parallel · 8 done.
 
 | # | Task | Status | Owner | Dependencies | Parallel | Lane | Slots | Last updated (ET) |
 |---:|---|---|---|---|---|---|---:|---|
@@ -70,6 +70,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 | 52 | [Per-prompt governance: update git tree, master task list, SOPs and MO on every prompt](tasks/052-per-prompt-governance-update-git-tree-master-task-list-sops-.md) | in-progress | GbotAR0 | 50 | no | P3 | 0 | 2026-12-02 7:30 PM ET |
 | 53 | [ElevenLabs Chrome narration policy and Capp0 import validation](tasks/053-elevenlabs-chrome-narration-policy-and-capp0-import-validati.md) | in-progress | Capp0 policy sidecar | — | yes | P3 | 0 | 2026-12-04T00:59:21.472Z |
 | 54 | [Move all apps, bots, Git trees, and folders into Edgar's AI Applications](tasks/054-move-all-apps-bots-git-trees-and-folders-into-edgar-s-ai-app.md) | queued | GbotAR0 | — | no | P3 | 0 | 2026-12-03 9:11 PM ET |
+| 55 | [Adopt Edgar AI Apps website modus operandi v2 (edgardaiappswebsite): group facets, /topology, authoritative registry, heartbeat resume stamp, edgaraiapps.com, Access next](tasks/055-adopt-edgar-ai-apps-website-modus-operandi-v2-edgardaiappswe.md) | queued | GbotAR0 | — | no | P3 | 0 | 2026-12-03 9:34 PM ET |
 
 ### Verified notes
 - **1. Chaucer completeness audit (Mac Studio, read-only)** — Verdict FAIL. Combined 1.57 GB (1,572.8 MB) / ~0.9 GB unique vs 5+ GB expected. 67 of ~70 apps present in Chaucer/Apps (63 in Chaucer Studio, 60 in CONSOLIDATED-APPS). Blockchain (Cosmos) and REGEX are ledger/design docs only. The 2.25 GB CERG-R(ASe)LDLOMLAN SOURCE (9,307 entries) is missing from Studio and lives on the Mac Mini. Both gallery split zips lack the final gallery.zip segment; the 500,000,000-byte ~/Downloads/chaucer-complete-2026-12-01.zip is truncated (no central directory). Documents and total-archive split zips pass CRC. Swarm of 50/1,000 agents was never needed or spawned.
@@ -126,6 +127,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **52. Per-prompt governance: update git tree, master task list, SOPs and MO on every prompt** — Ongoing. Every prompt or significant action updates the git tree, this list, SOPs and MO; commit by explicit path with a summary; push without force after verification. Use append-task.js --add/--update --commit.
 - **53. ElevenLabs Chrome narration policy and Capp0 import validation** — Mini Capp0 policy/config, Chrome specification UI and metadata/hash validation implemented and fixture-tested. Mini hub/Chaucer/four bot trees receive guidance only. Existing approved French Anna + Richie cuts preserved. Creator tier user-reported; quota unknown. Browser generation, safe planned app relaunch, remote host rollout and remaining renderer enforcement belong to integration; no publication, browser action, provider call or service restart by sidecar. [2026-12-04T00:59:21.472Z] Creator plan VERIFIED_UI from owner direct Chrome observation at approximately 2026-12-04T00:55Z; 131000 total / 121721 remaining credits are a refresh-before-each-generation snapshot. Existing-account evidence adopted locally, with no browser use or generation by sidecar. Studio bound SSH timed out; Air LAN host key not known, Tailscale existing authentication rejected; no admitted Mini-to-box shell was identified. Remote byte adoption remains blocked. AGNG2 receives isolated operations SOP/MO supplements; untracked existing SOP/MO, navigation pointer and publishing retained.
 - **54. Move all apps, bots, Git trees, and folders into Edgar's AI Applications** — Requested by Edgar 2026-12-03 9:10 PM ET (t3868u). Consolidate everything into ~/Desktop/Edgar's AI Applications (canonical on Studio + box, mirrored to Mini, Air, iCloud). Write-forward, zero deletions; keep the 173 pointer links valid; not started yet.
+- **55. Adopt Edgar AI Apps website modus operandi v2 (edgardaiappswebsite): group facets, /topology, authoritative registry, heartbeat resume stamp, edgaraiapps.com, Access next** — Edgar t3882u approved SITE-SCHEMATIC v2 (additive, zero deletions). Built + tested locally 28/28 on box and Studio (edgardaiappswebsite 4be1ad8). SOP: SOP-EdgarAIAppsWebsite-ModusOperandi.md (repo root). Remaining: verify iCloud Cloudflare account 08b8873b6ed5b7cd18453ed2d2abb796, buy edgaraiapps.com there (owner), wrangler login as edgar.delacruz9@icloud.com or API token, uncomment route, ./run.exe --deploy, repoint heartbeats, Cloudflare Access on / and /topology.
 
 ## 2. Modus Operandi
 - **Write-forward only, no undo.** Move forward; never destroy the path behind. No overwrites of unrelated files; changes append.
@@ -141,6 +143,7 @@ Sections: **1. Numbered Master Task List** (below) · **2. Modus Operandi** → 
 - **Double-ledger Cosmos recording.** Every action in and out is two linked entries (action + documentation) sharing one actionId; written only after Edgar approval.
 - **ElevenLabs Chrome narration v1.** All new video/podcast narration uses natural synthetic ElevenLabs voices through Chrome; French/English as requested, both female and male for duets. Creator tier user-reported pending UI verification; quota unknown. No local/unapproved substitution or API engine. Preserve approved cuts (French Anna + Richie), browser ownership and existing publication evidence. Record production metadata and distinguish specification from generation; local guidance does not prove remote adoption.
 - **ElevenLabs Creator evidence update.** Creator is VERIFIED_UI based on owner direct UI observation, not sidecar browser inspection. Approximately 2026-12-04T00:55Z: total 131000, remaining 121721 credits; snapshot requires refresh before each generation. No new terms/signup, generation, credit use, upgrade, API or clone in the reported sign-in. Remote host adoption stays unverified until trusted transport and exact bytes verify.
+- **Edgar AI Apps website v2 (rhizomic control room).** Cloudflare Workers Free + Agents SDK; HostStatusAgent x4, AppRegistryAgent main + 5 group facets, JobQueueAgent one-pen; /topology (/rhizome) and /group/{facet} are projections with no new storage; build-registry.py → registry.json authoritative on every deploy and every /api/registry call (AGNG2 name + pointer flag only); heartbeat stamps state/LAST_EDGE.json for resume-after-sleep without double-claiming (launchd Macs, systemd/nohup box); domain locked to edgaraiapps.com, single folder edgardaiappswebsite/; Cloudflare Access on / and /topology after the domain; UI inline in the Worker for v1. Deploy target is the iCloud Cloudflare account 08b8873b6ed5b7cd18453ed2d2abb796.
 
 Full text: [modus-operandi.md](modus-operandi.md)
 
@@ -156,5 +159,6 @@ Full text: [modus-operandi.md](modus-operandi.md)
 - **8-platform sequential social posting and rundown** (apps/social-posting/README.md) — Post across platforms sequentially with a receipt per platform; AGNG posts publish only as videos; posting needs explicit approval.
 - **Voice-call live transcript and recap** (apps/voice-live-transcript/README.md) — Stream user and assistant deltas live; saved call files ingest at call end; recap posted to chat after the call ends.
 - **ElevenLabs Chrome narration v1** (SOP-ElevenLabs-Voice-Standard.md (repo root)) — WRITE_FORWARD v1 details in docs/NARRATION_POLICY.v1.md; required voice/model/language/script/audio hash, consent/disclosure and quota metadata; no API, silent fallback or rerender of approved assets.
+- **SOP-EdgarAIAppsWebsite-ModusOperandi** (SOP-EdgarAIAppsWebsite-ModusOperandi.md (repo root)) — Website modus operandi v2: DO topology with group facets, projection-only views, authoritative registry bundle, heartbeat resume stamp, one domain (edgaraiapps.com), one folder, Access next, iCloud account deploy target, tests before deploy.
 
 Full text: [sops.md](sops.md)

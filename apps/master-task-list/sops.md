@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-03 9:11 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
+Standing procedures referenced by the master task list (updated 2026-12-03 9:34 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
 
 1. **SOP-Parallelism** — `SOP-Parallelism.md (repo root)`
    When work may run concurrently: disjoint target paths, different hosts, read-only vs write-safe. Real cap 4-6 active workstreams.
@@ -24,5 +24,7 @@ Standing procedures referenced by the master task list (updated 2026-12-03 9:11 
    Stream user and assistant deltas live; saved call files ingest at call end; recap posted to chat after the call ends.
 11. **ElevenLabs Chrome narration v1** — `SOP-ElevenLabs-Voice-Standard.md (repo root)`
    WRITE_FORWARD v1 details in docs/NARRATION_POLICY.v1.md; required voice/model/language/script/audio hash, consent/disclosure and quota metadata; no API, silent fallback or rerender of approved assets.
+12. **SOP-EdgarAIAppsWebsite-ModusOperandi** — `SOP-EdgarAIAppsWebsite-ModusOperandi.md (repo root)`
+   Website modus operandi v2: DO topology with group facets, projection-only views, authoritative registry bundle, heartbeat resume stamp, one domain (edgaraiapps.com), one folder, Access next, iCloud account deploy target, tests before deploy.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
