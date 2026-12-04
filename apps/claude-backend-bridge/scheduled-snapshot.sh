@@ -75,8 +75,8 @@ git worktree add -q --detach "$WT" HEAD >/dev/null 2>&1 || { log "ERROR worktree
 
 rebase_onto_origin() {
   git -C "$WT" rebase -q origin/main >/dev/null 2>&1 && return 0
-  local n=0
-  while [ -d "$(git -C "$WT" rev-parse --git-path rebase-merge)" ] || [ -d "$(git -C "$WT" rev-parse --git-path rebase-apply)" ]; do
+  local n=0 RD; RD="$(git -C "$WT" rev-parse --absolute-git-dir)"
+  while [ -d "$RD/rebase-merge" ] || [ -d "$RD/rebase-apply" ]; do
     n=$((n+1)); [ $n -gt 80 ] && break
     local C; C="$(git -C "$WT" diff --name-only --diff-filter=U)"
     if [ -z "$C" ]; then git -C "$WT" rebase --continue >/dev/null 2>&1 || git -C "$WT" rebase --skip >/dev/null 2>&1 || break; continue; fi
@@ -86,7 +86,7 @@ rebase_onto_origin() {
     for f in $C; do git -C "$WT" checkout --theirs -- "$f" >/dev/null 2>&1; git -C "$WT" add -- "$f"; done
     git -C "$WT" rebase --continue >/dev/null 2>&1 || git -C "$WT" rebase --skip >/dev/null 2>&1 || true
   done
-  [ -z "$(git -C "$WT" symbolic-ref -q HEAD)" ] && ! [ -d "$(git -C "$WT" rev-parse --git-path rebase-merge)" ]
+  ! [ -d "$RD/rebase-merge" ] && ! [ -d "$RD/rebase-apply" ]
 }
 rebase_onto_origin || { log "ERROR rebase failed - live checkout untouched"; exit 1; }
 NEWTIP="$(git -C "$WT" rev-parse HEAD)"
