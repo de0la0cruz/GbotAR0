@@ -27,3 +27,6 @@ Plain, short, operational. Lead with the result. Say what is done, what is block
 *Effective 2026-12-03. Companions: `MEMORY.md`, `SOP.md`, `MODUS-OPERANDI.md`.*
 
 - The control room is a mirror of the real folders and trees, not a replacement for them. Nothing is LIVE until its heartbeat proves it.
+
+
+- 2026-12-04 afternoon ET: I will not book new financial-industry meetings in December, and I will help move leftover December financial appointments into January. I will chase AI and healthcare work first, at the agreed daily outreach targets, still drafting before I send. I will hand authorized quizzes and applications to Grok TUI with grounded context, and I will not invent experience or start a disqualifying test without a named go-ahead.

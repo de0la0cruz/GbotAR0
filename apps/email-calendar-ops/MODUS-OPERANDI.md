@@ -109,3 +109,11 @@ The classifier does not write app files until `--apply`. Apply never deletes. Se
 
 ## §12 Live control room (2026-12-03)
 Write locally in this app folder, hand off to the hub (registry entry plus rhizome section `rhizome-sections/email.md`), and let the hub merge, build the registry and deploy. Report "heartbeat seen", never GREEN or LIVE, until the domain and all four heartbeats are verified.
+
+
+## 13. Operating docs and December cadence (added 2026-12-04 afternoon ET)
+
+- Read before acting, in this order: `SOUL.md`, `MEMORY.md`, `SOP.md`, this file, `PLAY-CARD.md`, `CRITICAL-TASK-LIST.md`, `RHIZOME.md`, `PLAYBOOK.md`, `PM-PLAYBOOK.md`, `OLLAMA-RUN.md`, then the ledger.
+- Project-management cadence (weekly metrics, V2MOM, two-week / eight-week views, Friday review) is in `PM-PLAYBOOK.md`.
+- Host and fleet connections (GbotAR0, GbotQ1, GbotS1, Applications folders) are in `RHIZOME.md`.
+- December 2026 financial scheduling is cancelled; January 2027 is the restart. Daily outreach and TUI / Ollama lanes are on `CRITICAL-TASK-LIST.md`.
