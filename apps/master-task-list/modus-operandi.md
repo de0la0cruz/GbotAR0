@@ -1,6 +1,6 @@
 # Modus Operandi
 
-Standing operating style for GbotAR0 (updated 2026-12-03 7:41 PM ET). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
+Standing operating style for GbotAR0 (updated 2026-12-04T00:59:21.472Z). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
 
 1. **Write-forward only, no undo.** Move forward; never destroy the path behind. No overwrites of unrelated files; changes append. _(source: archive §0, SOP-Parallelism)_
 2. **Zero deletions until verified and approved.** Nothing is deleted until the forward copy is verified and Edgar explicitly approves cleanup. Originals stay until proof lands. _(source: archive preamble)_
@@ -14,6 +14,7 @@ Standing operating style for GbotAR0 (updated 2026-12-03 7:41 PM ET). Newest dat
 10. **Isolation of rooms.** AI activity (ai-activity/) and Edgar messages (edgar-messages/) are stored separately; no secrets or verbatim private text in the repo. _(source: live-call instruction Dec 2 7:22 PM ET)_
 11. **Double-ledger Cosmos recording.** Every action in and out is two linked entries (action + documentation) sharing one actionId; written only after Edgar approval. _(source: live-call instruction Dec 2 7:26 PM ET)_
 12. **ElevenLabs Chrome narration v1.** All new video/podcast narration uses natural synthetic ElevenLabs voices through Chrome; French/English as requested, both female and male for duets. Creator tier user-reported pending UI verification; quota unknown. No local/unapproved substitution or API engine. Preserve approved cuts (French Anna + Richie), browser ownership and existing publication evidence. Record production metadata and distinguish specification from generation; local guidance does not prove remote adoption. _(source: Owner 2026-12-03; docs/NARRATION_POLICY.v1.md)_
+13. **ElevenLabs Creator evidence update.** Creator is VERIFIED_UI based on owner direct UI observation, not sidecar browser inspection. Approximately 2026-12-04T00:55Z: total 131000, remaining 121721 credits; snapshot requires refresh before each generation. No new terms/signup, generation, credit use, upgrade, API or clone in the reported sign-in. Remote host adoption stays unverified until trusted transport and exact bytes verify. _(source: Owner direct UI report; docs/narration-account-observation.20261204T0055Z.json)_
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
 

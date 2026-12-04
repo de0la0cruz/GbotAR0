@@ -1,0 +1,7 @@
+#!/bin/sh
+# GbotAR0 rhizome launcher for master-team-2: delegates to the standalone tree, else runs the local copy.
+for d in "$HOME/Desktop/bot-repos/master-team-2" "/workspace/bot-repos/master-team-2"; do
+  [ -x "$d/run.exe" ] && exec "$d/run.exe" "$@"
+done
+DIR="$(cd "$(dirname "$0")" && pwd)"
+echo "master-team-2 standalone tree not cloned on this host; clone https://github.com/de0la0cruz/master-team-2 into ~/Desktop/bot-repos/master-team-2"; cat "$DIR/team-manifest.json"

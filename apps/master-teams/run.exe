@@ -1,0 +1,7 @@
+#!/bin/sh
+# GbotAR0 rhizome launcher for master-teams: delegates to the standalone tree, else runs the local copy.
+for d in "$HOME/Desktop/bot-repos/master-teams" "/workspace/bot-repos/master-teams"; do
+  [ -x "$d/run.exe" ] && exec "$d/run.exe" "$@"
+done
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$DIR/scripts/master_teams_app.py" "$@"
