@@ -1,6 +1,6 @@
 # SOPs
 
-Standing procedures referenced by the master task list (updated 2026-12-04T00:59:21.472Z). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
+Standing procedures referenced by the master task list (updated 2026-12-03 9:11 PM ET). Files marked "repo root" live at the root of `de0la0cruz/GbotAR0`; this app summarizes and links them and does not copy them.
 
 1. **SOP-Parallelism** — `SOP-Parallelism.md (repo root)`
    When work may run concurrently: disjoint target paths, different hosts, read-only vs write-safe. Real cap 4-6 active workstreams.
@@ -26,10 +26,3 @@ Standing procedures referenced by the master task list (updated 2026-12-04T00:59
    WRITE_FORWARD v1 details in docs/NARRATION_POLICY.v1.md; required voice/model/language/script/audio hash, consent/disclosure and quota metadata; no API, silent fallback or rerender of approved assets.
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
-
-## ElevenLabs Creator Voice Standard (2026-12-03)
-- **Provider & Tier:** ElevenLabs AI (**Creator** subscription), operated through **Chrome**.
-- **Voices:** Female or male voices in **French** or **English**, as specified per video or podcast episode.
-- **Scope:** Applies to all videos and podcasts moving forward across all `GbotAR0` apps, sub-apps, standalone bot repos, and all 4 hosts (Studio, Mini, Air, box).
-- **Canonical SOP:** `SOP-ElevenLabs-Voice-Standard.md` and `00-Olympus/sops/SOP-ElevenLabs-Voice-Standard.md`.
-

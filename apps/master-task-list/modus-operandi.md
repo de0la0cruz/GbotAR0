@@ -1,6 +1,6 @@
 # Modus Operandi
 
-Standing operating style for GbotAR0 (updated 2026-12-04T00:59:21.472Z). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
+Standing operating style for GbotAR0 (updated 2026-12-03 9:11 PM ET). Newest dated instruction wins. Source: standing-instruction archive, SOP files, live-call instructions of Dec 2, 2026.
 
 1. **Write-forward only, no undo.** Move forward; never destroy the path behind. No overwrites of unrelated files; changes append. _(source: archive §0, SOP-Parallelism)_
 2. **Zero deletions until verified and approved.** Nothing is deleted until the forward copy is verified and Edgar explicitly approves cleanup. Originals stay until proof lands. _(source: archive preamble)_
@@ -17,10 +17,3 @@ Standing operating style for GbotAR0 (updated 2026-12-04T00:59:21.472Z). Newest 
 13. **ElevenLabs Creator evidence update.** Creator is VERIFIED_UI based on owner direct UI observation, not sidecar browser inspection. Approximately 2026-12-04T00:55Z: total 131000, remaining 121721 credits; snapshot requires refresh before each generation. No new terms/signup, generation, credit use, upgrade, API or clone in the reported sign-in. Remote host adoption stays unverified until trusted transport and exact bytes verify. _(source: Owner direct UI report; docs/narration-account-observation.20261204T0055Z.json)_
 
 _Part of the [Master Task List](MASTER-TASK-LIST.md)._
-
-## ElevenLabs Creator Voice Standard (2026-12-03)
-- **Provider & Tier:** ElevenLabs AI (**Creator** subscription), operated through **Chrome**.
-- **Voices:** Female or male voices in **French** or **English**, as specified per video or podcast episode.
-- **Scope:** Applies to all videos and podcasts moving forward across all `GbotAR0` apps, sub-apps, standalone bot repos, and all 4 hosts (Studio, Mini, Air, box).
-- **Canonical SOP:** `SOP-ElevenLabs-Voice-Standard.md` and `00-Olympus/sops/SOP-ElevenLabs-Voice-Standard.md`.
-
