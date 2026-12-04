@@ -14,3 +14,6 @@ Full authoritative text lives in the GbotAR0 hub root (not copied here, to avoid
 | Related | `SOP-Four-Host-Maximization.md` | Four-host usage rules and modular sub-app layout. |
 
 GbotQ1-specific duties: track backed-up tails for every lane; post a Queue & Tail Board when GbotAR0 reports a change; run the steal scan when a slot frees; keep "git commit and push for this prompt" as a standing tail behind every lane that changes files under GbotAR0.
+## SOP-ElevenLabsVoice (Standing — Added Dec 3, 2026, 7:42 PM EST)
+- **Rule:** Moving forward, all generated voices for videos and podcasts use **ElevenLabs AI** (**Creator**-level subscription) operated through **signed-in Chrome**, selecting **male or female** voices in **French or English** as specified per piece.
+- **Queue / Routing Integration:** Every queued video or podcast voice-generation task tags `voice_engine=elevenlabs-chrome`, `subscription=creator`, `gender=male|female`, and `lang=fr|en`; serialize Chrome browser voice-generation sessions per host under `SOP-Sequentialism`, while running disjoint hosts (Studio, Mini, Air) in parallel under `SOP-Parallelism`.

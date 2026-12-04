@@ -47,3 +47,6 @@ Held sequentially at the time: Mini 2-commit pull / 62-change push, behind the a
 
 ## Timeline of board syncs in this chat
 9:05 init (Lanes A–C) → 9:09 +Lane D, docs pipeline, SSH blocker → 9:11 +Lane E, git-tree tail → 9:13 7 active slots + head-of-tail → 9:14 SOP-WorkStealing + Steal #1 → 9:17 SSH live, GAR-40/42 done, GAR-43/49/50 launched → 9:19 3-stage mandate, SOP-GitArchitecture → 9:20/9:21 (per brief) 4 completed, 3 for review, 5 active.
+## ElevenLabs Voice Integration Gate (2026-12-03 19:42 EST)
+- **Standing Media Voice Rule:** All new video & podcast voiceovers route through **ElevenLabs AI (Creator subscription, signed-in Chrome)** using **male/female** voices in **French or English** as specified.
+- **Scheduling Rule:** One active Chrome voice-render lock per host (`SOP-Sequentialism`); disjoint hosts may render in parallel (`SOP-Parallelism`) within the 4–6 active workstream cap.
