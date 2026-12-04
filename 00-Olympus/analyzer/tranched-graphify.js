@@ -50,7 +50,7 @@ const ENT = [
   ['agent', 'GbotAR0', /\bGbotAR0\b/g], ['agent', 'GbotS1', /\bGbotS1\b/g], ['agent', 'GbotQ1', /\bGbotQ1\b/g], ['agent', 'GbotL1', /\bGbotL1\b/g], ['agent', 'GbotR1', /\bGbotR1\b/g],
   ['agent', 'AGNG2 Maintainer', /\bAGNG2\b/g], ['agent', 'Muse AI', /\bMuse\b/g], ['agent', 'Sapp0', /\bSapp0\b/gi], ['agent', 'Capp0', /\bCapp0\b/gi],
   ['app', 'Chaucer', /\bChaucer\b/g], ['app', 'Cosmos ledger', /\bCosmos\b/g], ['app', 'REGEX', /\bREGEX\b/g], ['app', 'Master Task List', /master[- ]task[- ]list/gi],
-  ['app', 'Voice Live Transcript', /voice[- ]live[- ]transcript/gi], ['app', 'Co-Parenting Aide', /co-?parenting aide/gi], ['app', 'Fotos - Fam', /fotos[- ]fam/gi],
+  ['app', 'Voice Live Transcript', /voice[- ]live[- ]transcript/gi], ['app', 'One private app', /one private app/gi], ['app', 'Fotos - Fam', /fotos[- ]fam/gi],
   ['app', 'Latest in AI', /latest[- ]in[- ]ai/gi], ['app', 'pornotheologist', /pornotheolog\w*/gi], ['app', 'CERG-R', /\bCERG-R\b/g], ['app', 'Gallery', /\b07 Gallery\b|\bGallery\b/g],
   ['app', 'Ollama/Qwen', /\bollama\b|\bqwen[\w.:-]*/gi], ['app', 'Google Drive', /google drive/gi], ['app', 'GitHub', /\bgithub\b/gi], ['app', 'X (Twitter)', /\bX posts?\b|\bx\.com\b/g]
 ];
