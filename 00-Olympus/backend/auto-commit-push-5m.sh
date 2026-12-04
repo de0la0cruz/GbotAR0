@@ -77,6 +77,11 @@ log "parent=$(echo "$BASE" | cut -c1-8) ($BASESRC)"
 export GIT_INDEX_FILE="$TMPIDX"
 git read-tree "$BASE" || { log "ERROR read-tree failed"; exit 1; }
 git add -A -- . >/dev/null 2>&1 || log "WARN git add reported errors (continuing with what staged)"
+# Host-neutral rule (SOP-HOST-NEUTRAL-TRACKED-FILES.md, Edgar 2026-12-04 12:48 PM ET): per-host live files are never
+# snapshotted; keep them at the parent's state in the TEMP index (no churn, nothing deleted).
+for HN_LOCAL in ${HOST_LOCAL_ONLY:-00-Olympus/bridge/claude-actions.jsonl apps/claude-backend-bridge/ledger/cosmos_chain.jsonl}; do
+  git reset -q "$BASE" -- "$HN_LOCAL" >/dev/null 2>&1 || true
+done
 
 BLOCK_RE_PATH='(^|/)(\.env($|\.)|\.credentials/|id_rsa|id_ed25519|.*\.pem$|.*\.p12$|.*\.pfx$|.*\.key$|mcp\.bearer$|.*\.keychain(-db)?$|\.npmrc$|\.netrc$)'
 SECRET_RE='(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xai-[A-Za-z0-9]{20,}|AG_NG_GITHUB_TOKEN[ ]*=[ ]*[^ ]|(api[_-]?key|secret|token|passwd|password|bearer)["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_/+=-]{24,})'
