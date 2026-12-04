@@ -249,3 +249,10 @@ The Discerner runs locally, on the host that observed the event, per `SOP-Ollama
 **Applied 2026-12-03 on Mac Studio:** `run.exe` installed in `GbotAR0` (root, `apps/*`, nested sub-apps) and in `Chaucer` (root, `Apps/*`, `CONSOLIDATED-APPS/*`, nested sub-apps). Counts are in the EMA-3 report.
 
 *End of Addendum 2026-12-03 (EMA-3).*
+
+## ElevenLabs Creator Voice Standard (2026-12-03)
+- **Provider & Tier:** ElevenLabs AI (**Creator** subscription), operated through **Chrome**.
+- **Voices:** Female or male voices in **French** or **English**, as specified per video or podcast episode.
+- **Scope:** Applies to all videos and podcasts moving forward across all `GbotAR0` apps, sub-apps, standalone bot repos, and all 4 hosts (Studio, Mini, Air, box).
+- **Canonical SOP:** `SOP-ElevenLabs-Voice-Standard.md` and `00-Olympus/sops/SOP-ElevenLabs-Voice-Standard.md`.
+
