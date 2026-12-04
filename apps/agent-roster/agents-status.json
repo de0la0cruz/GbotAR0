@@ -1,15 +1,16 @@
 {
   "schema": "fotos-fam.agents-status/v1",
   "generated_at": "2026-12-03 10:09 PM America/Detroit (EST)",
-  "amended_at": "2026-12-04 7:20 AM America/Detroit (EST)",
-  "amendment": "Edgar correction: removed Mac/Agentastic lane seats and placeholder unconfirmed seats from the roster. Roster is only the 12 Grok Bot chat bots in Master Team 1/2/3. AI-Computer Purchase Bot is retired. the private seat details remain private. count_confirmed=12, total_seats_requested=24.",
+  "amended_at": "2026-12-04 7:29 AM America/Detroit (EST)",
+  "amendment": "Edgar approved short display names. Roster is the 11 Grok Bot chat bots holding 18 seats across Master Teams 1-3. AI-Computer Purchase Bot remains retired with no team. GbotC1 · the private seat details remain private. Further seats stay open until Edgar defines them.",
   "timezone": "America/Detroit",
   "author": "Fotos - Fam",
   "status_words": "Do not write GREEN or LIVE. Use VALID, heartbeat seen, pending, asleep, running, queued, held, blocked-on-Edgar, idle, unknown, or retired.",
-  "commit_policy": "Draft only. Written to /workspace/fotos-fam-handoff/. Not committed, not pushed. Prior version saved as agents-status.json.pre-maclane-removal.bak.",
-  "count_confirmed": 12,
-  "total_seats_requested": 24,
-  "open_seats_note": "12 seats open pending Edgar: unseen bots or new bots to create",
+  "commit_policy": "Published write-forward in apps/agent-roster/. No deletions.",
+  "count_confirmed": 11,
+  "count_retired": 1,
+  "seats_filled": 18,
+  "open_seats_note": "Further seats stay open until Edgar defines them.",
   "count_rooms_excluded": 4,
   "sources": [
     "/workspace/GbotAR0/apps/master-teams/MASTER-TEAMS-LIST.md",
@@ -19,7 +20,8 @@
     "/workspace/GbotAR0/apps/registry.json",
     "Box git HEADs observed 2026-12-03 10:05 PM America/Detroit",
     "Transcripts of Master Team 1/2/3 from 2026-12-03",
-    "Edgar correction 2026-12-04: roster is only the Grok Bot chat bots in the three Master Team rooms; Mac/Agentastic lanes are not bots and are not on the roster."
+    "Edgar correction 2026-12-04: roster is only the Grok Bot chat bots in the three Master Team rooms; Mac/Agentastic lanes are not bots and are not on the roster.",
+    "Edgar 2026-12-04: apply short display names; roster = 11 Grok Bot chat bots holding 18 seats in Master Teams 1-3; further seats open until Edgar defines them."
   ],
   "rooms_not_agents": [
     {
@@ -49,7 +51,7 @@
   ],
   "agents": [
     {
-      "name": "GbotAR0 · Agentastic Relay",
+      "name": "GbotAR0 · Relay",
       "lane": "executive hub (the only 0)",
       "current_task": "CT-T1-01 copy into Edgar's AI Applications, then the edgaraiapps.com chain; reviewing this handoff",
       "state": "running",
@@ -57,7 +59,7 @@
         "commit_or_result": "GbotAR0 main at 70dcd5e (docs: missed heartbeat = ASLEEP policy). Box HEAD equals origin/main. Earlier four-host statement at 06ed58a is superseded by later commits 6810cea and 70dcd5e. Hook fix c7acaff is in history.",
         "source": "git -C /workspace/GbotAR0 log and rev-parse, 2026-12-03 10:05 PM America/Detroit; Master Team 2 transcript at 10:01 PM America/Detroit stated 06ed58a on box, Mini, Air, and Studio before the two later commits"
       },
-      "backup": "GbotQ1 · Queue Manager",
+      "backup": "GbotQ1 · Queue",
       "rooms": [
         "Master Team 1",
         "Master Team 2",
@@ -65,7 +67,7 @@
       ]
     },
     {
-      "name": "REGEX",
+      "name": "GbotR1 · REGEX",
       "lane": "GbotR1 / CERG-R and SApp0",
       "current_task": "CT-T3-02 and CT-T3-03, waiting on 1:1 directory and ElevenLabs sign-ins",
       "state": "held",
@@ -73,14 +75,14 @@
         "commit_or_result": "de0la0cruz/regex-bot at 7975a57 (control-room schematic in SOP/MO/MEMORY/SOUL/MASTER_TASK_LIST). Box main equals origin/main. In Master Team 3 at 9:53 PM, REGEX reported the French RSS feed already holding episode 001 and three directory sign-in blockers.",
         "source": "git -C /workspace/bot-repos/regex-bot; Master Team 3 transcript, REGEX, 9:53 PM America/Detroit"
       },
-      "backup": "Latest in AI",
+      "backup": "GbotL1 · Latest",
       "rooms": [
         "Master Team 1",
         "Master Team 3"
       ]
     },
     {
-      "name": "Latest in AI",
+      "name": "GbotL1 · Latest",
       "lane": "primary-source tracker (GbotL1)",
       "current_task": "Cloudflare Agents SDK and Durable Objects apply briefs for the site; backup on CT-T2-03 and CT-T3-05",
       "state": "idle",
@@ -88,13 +90,13 @@
         "commit_or_result": "de0la0cruz/latest-in-ai at 5289b37 (Adopt Edge Control Room schematic; ledger height 14). Box main equals origin/main at that commit.",
         "source": "git -C /workspace/bot-repos/latest-in-ai, 2026-12-03 10:05 PM America/Detroit; Master Team 1, Latest in AI, 9:28 PM America/Detroit"
       },
-      "backup": "pornotheologist",
+      "backup": "GbotX1 · Pornotheologist",
       "rooms": [
         "Master Team 1"
       ]
     },
     {
-      "name": "GbotQ1 · Queue Manager",
+      "name": "GbotQ1 · Queue",
       "lane": "queue (read-only planner)",
       "current_task": "CT-T2-07 held private apps in QUEUE_STATE.md; steal log and 4–6 cap",
       "state": "running",
@@ -102,14 +104,14 @@
         "commit_or_result": "QUEUE_STATE.md present in GbotAR0 at sha256 c4dd19367f9c6cd5b2e38f2e616668d5941a4138b041cc9db7ab3410b3110fe0, including the 22:01 redaction. That redaction is GbotAR0 commit 6810cea. Standalone de0la0cruz/gbotq1-queue-manager HEAD on the box is still d06fa61 (older than the hub file).",
         "source": "/workspace/GbotAR0/apps/gbotq1-queue-manager/QUEUE_STATE.md; git log 6810cea; git -C /workspace/bot-repos/gbotq1-queue-manager; Master Team 2, GbotAR0, 10:01–10:02 PM America/Detroit (0d7fa71 then 6810cea)"
       },
-      "backup": "GbotS1 · Status Monitor",
+      "backup": "GbotS1 · Status",
       "rooms": [
         "Master Team 2",
         "Master Team 3"
       ]
     },
     {
-      "name": "GbotS1 · Status Monitor",
+      "name": "GbotS1 · Status",
       "lane": "status (read-only observer)",
       "current_task": "CT-T1-02 and CT-T2-04: host percent-complete and agent rows; asked whether the board is Access-only or public",
       "state": "running",
@@ -117,14 +119,14 @@
         "commit_or_result": "ASLEEP policy for a missed heartbeat written in GbotAR0 commit 70dcd5e. Standalone de0la0cruz/gbots1-status-monitor HEAD on the box is e3cbeb0.",
         "source": "git -C /workspace/GbotAR0 log -1 70dcd5e, 10:03 PM America/Detroit commit time; Master Team 3, GbotS1, 9:53 PM America/Detroit"
       },
-      "backup": "GbotQ1 · Queue Manager",
+      "backup": "GbotQ1 · Queue",
       "rooms": [
         "Master Team 2",
         "Master Team 3"
       ]
     },
     {
-      "name": "EMAIL",
+      "name": "GbotE1 · Email",
       "lane": "email and calendar",
       "current_task": "EMAIL schedule page held behind Access; email-calendar-ops tree already synced into the hub",
       "state": "held",
@@ -132,13 +134,13 @@
         "commit_or_result": "Hub commit b80630a (rebase of 736f200): email-calendar-ops control-room plan, registry-entry, tasks 23–24. GbotAR0 reported that this tree reached Mini, Air, and Studio with the 06ed58a sync. Standalone de0la0cruz/email-calendar-ops HEAD on the box is still 2174e9c.",
         "source": "git -C /workspace/GbotAR0 log b80630a; Master Team 2, GbotAR0, 10:01–10:03 PM America/Detroit"
       },
-      "backup": "GbotAR0 · Agentastic Relay",
+      "backup": "GbotAR0 · Relay",
       "rooms": [
         "Master Team 2"
       ]
     },
     {
-      "name": "AGNG2 Maintainer",
+      "name": "GbotM1 · AGNG2",
       "lane": "AGNG2 (pointer-only in public files)",
       "current_task": "Keep AGNG2 public entries pointer-only; corpus stays private. Earlier read-only RCA of the claude-backend hook ran in parallel with P1.",
       "state": "idle",
@@ -146,14 +148,14 @@
         "commit_or_result": "de0la0cruz/agng2-maintainer at 774f419 (Edge Control Room rule; heartbeat seen is not GREEN). Box main equals origin/main. Rhizome section says agng2-ledger-1 is VALID and green/live are false.",
         "source": "git -C /workspace/bot-repos/agng2-maintainer; /workspace/edgars-ai-applications/rhizome-sections/agng2-maintainer.md"
       },
-      "backup": "REGEX",
+      "backup": "GbotR1 · REGEX",
       "rooms": [
         "Master Team 1",
         "Master Team 2"
       ]
     },
     {
-      "name": "Voice Memo Bot",
+      "name": "GbotV1 · Voice",
       "lane": "voice-memo posting and Edgar's Life feeds",
       "current_task": "CT-T3-01, CT-T4-01, and CT-T4-02 held until tiers 1–2 (then 3) are open",
       "state": "held",
@@ -161,13 +163,13 @@
         "commit_or_result": "de0la0cruz/voice-memo-bot at c145392 (Edgar's Life YouTube manual-upload SOP). Box main equals origin/main. Master Team 2 at 9:58 PM also reported edgars-life-feed commit 0e417a5 marking the audio and video feeds explicit; that hash was not re-verified on this box in this pass.",
         "source": "git -C /workspace/bot-repos/voice-memo-bot, 2026-12-03 10:05 PM America/Detroit; Master Team 2, Voice Memo Bot, 9:58 PM America/Detroit"
       },
-      "backup": "pornotheologist",
+      "backup": "GbotX1 · Pornotheologist",
       "rooms": [
         "Master Team 2"
       ]
     },
     {
-      "name": "pornotheologist",
+      "name": "GbotX1 · Pornotheologist",
       "lane": "social / X @pornotheologist",
       "current_task": "CT-T3-04 GM-066 revoice held at lesser priority; do higher-tier work first if a non-conflicting tail item is available",
       "state": "idle",
@@ -175,13 +177,13 @@
         "commit_or_result": "de0la0cruz/pornotheologist at 5bcdb87 (rhizome control-room structure, tasks RZ-01..05, ledger block height 7). Box main equals origin/main.",
         "source": "git -C /workspace/bot-repos/pornotheologist, 2026-12-03 10:05 PM America/Detroit; Master Team 1, user direction on GM-066, 9:44 PM America/Detroit"
       },
-      "backup": "Latest in AI",
+      "backup": "GbotL1 · Latest",
       "rooms": [
         "Master Team 1"
       ]
     },
     {
-      "name": "Fotos - Fam",
+      "name": "GbotF1 · Fotos",
       "lane": "family photo sends (public repo is pointer-safe)",
       "current_task": "This handoff (SOP-AGENT-ASSIGNMENT, master-critical-tasks.json, agents-status.json) for GbotAR0; CT-T1-04 still blocked on Full Disk Access",
       "state": "running",
@@ -189,7 +191,7 @@
         "commit_or_result": "de0la0cruz/fotos-fam at 804568f (public-registry pointer-only rule and local LAST_EDGE readiness). Box main equals origin/main. After that commit, the Fotos - Fam folder was reported moved into Edgar's AI Applications on the Studio, Mini, Air, this computer, and iCloud, with links left at the old paths, the 7:30 AM America/Detroit daily send time saved, and Full Disk Access commands posted in Master Team 3. No later commit hash for the move or the send-time change was found on the box repo.",
         "source": "git -C /workspace/bot-repos/fotos-fam; Fotos - Fam messages in this chat after the folder move; Master Team 3, 9:53 PM America/Detroit"
       },
-      "backup": "GbotAR0 · Agentastic Relay",
+      "backup": "GbotAR0 · Relay",
       "rooms": [
         "Master Team 1",
         "Master Team 3"
@@ -204,11 +206,11 @@
         "commit_or_result": "Hunt stopped. No dedicated repo found. Box still has /workspace/3090-hunt; no commit hash is claimed.",
         "source": "/workspace/Latest-in-AI/contacts/TEAM.md ('AI-Computer Purchase Bot (hunt stopped)'); /workspace/edgars-ai-applications/00-schematics-and-audit/FULL-INVENTORY.md teammates table"
       },
-      "backup": "GbotAR0 · Agentastic Relay",
+      "backup": "GbotAR0 · Relay",
       "rooms": []
     },
     {
-      "name": "the private seat",
+      "name": "GbotC1 · the private seat",
       "lane": "private",
       "current_task": "private",
       "state": "private",
