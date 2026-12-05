@@ -124,3 +124,36 @@ That is the 128K-context / 60 s timeout issue described in section 4.
 - `qwen3:30b-a3b` is now the Studio default (scripts/ollama-qwen-config.json: studio preferred + top of qwenPreference). `./run.exe ping` with no `--model` selects it; the 70B stays selectable with `--model llama3.3:70b-32k`.
 - scripts/ollama-qwen-client.js: 70b/72b/30b-a3b pings use num_ctx 32768 and a 300 s timeout; qwen3 pings send think:false (the 0.40.13 daemon ignores it, so the reply text is the start of the reasoning — still ok:true).
 - Both together: ~74.7 GB (52.9 + 21.8), under 80 GB, but the LaunchAgent daemon runs OLLAMA_MAX_LOADED_MODELS=1, so loading one evicts the other. Not changed.
+
+## Update 2026-12-04 7:18 PM ET — approved Ollama.app leftover cleanup (no deletion)
+
+Edgar approved at 7:17 PM ET (card t29s10) deleting only two leftovers in `~/.ollama/models`: the stalled partial `sha256-2bada8a7…-partial` (~4.68 GB) and Ollama.app's duplicate `qwen2.5:1.5b-instruct` (~1.0 GB). No settings, plists, or ports were changed. The main store `~/Library/Application Support/agng2 Studio/ollama/models` was not touched.
+
+### Before (7:17:52 PM ET)
+
+- `du -sh ~/.ollama/models`: **4.4G** (already below the expected ~5.7G)
+- Free disk (`/System/Volumes/Data`): 372 Gi available, 1.4 Ti used of 1.8 Ti (80%)
+- Main service `127.0.0.1:11434` (LaunchAgent, **0.40.13**): **14 models**, including `qwen2.5:1.5b-instruct` (1.1 GB, id `1dd57143294a`) and `qwen2.5:7b-instruct` (4.7 GB, id `845dbda0ea48`). Full list unchanged from the 6:35 PM report plus `qwen3:30b-a3b`.
+
+### Safety checks
+
+- No `ollama pull` process was running.
+- `[::1]:11434` is Ollama.app **0.40.19** (IPv6 `*:11434`, PID 13322), not the LaunchAgent (IPv4 `127.0.0.1:11434`, PID 2604, 0.40.13). Confirmed before any API call.
+- No `*partial*` files remain under `~/.ollama`. `lsof` found no writers.
+- The former partial blob is now a **complete** file: `~/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730`, size 4,683,073,952 bytes, mtime **2026-12-04 18:10:57 ET**. A 15-second recheck left mtime and size unchanged.
+- Ollama.app's tags at 7:17 PM: only `qwen2.5:7b-instruct` (4.68 GB, digest prefix `845dbda0ea48`). The approved `qwen2.5:1.5b-instruct` copy is already gone from this tree. The 7b-instruct manifest was written at 18:10:59 ET, i.e. the stalled 7B-shaped download finished and was registered as a model after the 5:32 PM partial report.
+
+### Action taken
+
+**None.** Both approved targets no longer exist as specified:
+
+1. The stalled `-partial` finished at 6:10 PM ET and is now Ollama.app's complete duplicate of `qwen2.5:7b-instruct` (the KEEP 7B Qwen used by the AGNG2 daily play). Deleting that would be a different action than the one approved.
+2. Ollama.app's `qwen2.5:1.5b-instruct` is already absent from `~/.ollama/models` (no manifest, no tag on `[::1]:11434`).
+
+### After (7:18 PM ET)
+
+- `du -sh ~/.ollama/models`: still **4.4G**
+- Free disk: still 372 Gi available (unchanged)
+- Main service list: still **14 models**, still includes `qwen2.5:1.5b-instruct` and `qwen2.5:7b-instruct`. GB freed from this approved cleanup: **0**.
+- Remaining 4.4G in `~/.ollama/models` is Ollama.app's completed duplicate of `qwen2.5:7b-instruct`. The LaunchAgent still has its own copy in the studio models dir. This duplicate is a new delete-candidate for Edgar; it was not removed.
+
