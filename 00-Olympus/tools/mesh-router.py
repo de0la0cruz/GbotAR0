@@ -141,7 +141,31 @@ def blob(repo, rev, path):
     return out if rc == 0 else ""
 
 
+def in_scope(name):
+    sc = (CFG.get("route_scope") or {}).get("repos")
+    return True if sc is None else name in sc
+
+
+def may_receive(name):
+    nc = CFG.get("node_classes", {}).get(node_class(name), {})
+    return nc.get("may_receive_routed_content", True) is not False and in_scope(name)
+
+
 def discern(repo_name, path, msg, status, all_repos, ref_blob=""):
+    """Scope gate (route_scope + node_classes) around discern_rules: out-of-scope sources route nowhere,
+    content only goes to in-scope targets that may receive it, and the hub never logs pointers to itself."""
+    rid, act, tg, why = discern_rules(repo_name, path, msg, status, all_repos, ref_blob)
+    if act in ("carriers", "named"):
+        if not in_scope(repo_name): return rid, "local", [], why + " | source outside route_scope: kept local"
+        dropped = [t for t in tg if not may_receive(t)]
+        tg = [t for t in tg if may_receive(t)]
+        if dropped: SKIPPED.setdefault(path, []).extend("%s(out-of-scope)" % t for t in dropped)
+    elif act == "pointer":
+        if repo_name == CFG.get("hub_repo", "GbotAR0") or not in_scope(repo_name): return rid, "local", [], why + " | hub self-pointer or out-of-scope spoke: not logged"
+    return rid, act, tg, why
+
+
+def discern_rules(repo_name, path, msg, status, all_repos, ref_blob=""):
     """Return (rule_id, action, targets, why) for one changed path. Pure: reads git objects only."""
     if status.startswith("D"):
         return "R-del", "local", [], "deletion: never propagated (zero-deletion rule)"
