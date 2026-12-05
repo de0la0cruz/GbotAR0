@@ -268,6 +268,35 @@ def chains_from_registry(reg):
                                         prefix=os.path.join(d, name), ledger_abs=led))
     return out
 
+
+SCAN = os.environ.get('COSMOS_RT_SCAN', os.path.join(HOME, 'Desktop', 'bot-repos', '.tools', 'scan.py'))
+
+def commit_push_ledger(ch, now, host):
+    """Bot repos only: commit ONLY the ledger file and fast-forward push main (no force, nothing else staged).
+    Skips (and logs) when the ledger fails the repo secret/PII scan, when the repo is behind/diverged, or on any error."""
+    root, rel = ch['root'], ch['ledger']
+    try:
+        if not os.path.isfile(SCAN): return 'SKIP-NO-SCANNER'
+        import tempfile, shutil
+        with tempfile.TemporaryDirectory() as td:
+            shutil.copy(os.path.join(root, rel), os.path.join(td, 'ledger.jsonl'))
+            if subprocess.run([sys.executable, SCAN, td], capture_output=True, text=True, timeout=60).returncode != 0: return 'SKIP-SCAN-HIT'
+        env = dict(os.environ, GIT_TERMINAL_PROMPT='0', LC_ALL='C')
+        for k in ('AG_NG_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN'): env.pop(k, None)
+        g = lambda *a: subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, timeout=120, env=env)
+        if g('fetch', '-q', 'origin', 'main').returncode != 0: return 'SKIP-FETCH-FAILED'
+        behind = int(g('rev-list', '--count', 'HEAD..origin/main').stdout.strip() or 0)
+        ahead = int(g('rev-list', '--count', 'origin/main..HEAD').stdout.strip() or 0)
+        if behind > 0 and ahead > 0: return 'SKIP-DIVERGED'
+        g('add', rel)
+        c = g('commit', '-q', '-m', 'cosmos: real-time ledger entry (cosmos_rt, %s) [Edgar 2026-12-04 8:19 PM ET]' % now.strftime('%Y-%m-%d %H:%M ET'), '--', rel)
+        if behind > 0 and c.returncode == 0: return 'COMMITTED-BEHIND-NOT-PUSHED'
+        if g('rev-list', '--count', 'origin/main..HEAD').stdout.strip() in ('', '0'): return 'NOTHING-TO-PUSH'
+        p = g('push', '-q', 'origin', 'HEAD:main')
+        return 'PUSHED %s' % g('rev-parse', '--short', 'HEAD').stdout.strip() if p.returncode == 0 else 'PUSH-FAILED'
+    except Exception as ex:
+        return 'ERROR %s' % str(ex)[:80]
+
 def attest(ch, state, now, host, dry, results):
     cid = ch['id']
     led = ch.get('ledger_abs') or os.path.join(ch['root'], ch['ledger'])
@@ -302,6 +331,8 @@ def attest(ch, state, now, host, dry, results):
         st.update(sig=sig, t=time.time(), act=act_id)
     elif status == 'APPENDED': pass
     if status.startswith('REFUSED'): log('%s %s %s' % (cid, status, json.dumps(info)))
+    if status == 'APPENDED' and ch.get('push') and not dry:
+        results[cid]['push'] = commit_push_ledger(ch, now, host); log('%s push: %s' % (cid, results[cid]['push']))
 
 def cmd_run(a):
     reg = jload(a.registry or os.path.join(STATE_DIR, 'registry.json'), None)
