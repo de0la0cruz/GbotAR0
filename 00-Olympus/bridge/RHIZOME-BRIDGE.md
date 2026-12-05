@@ -38,3 +38,7 @@ entry A (action): source host, files, commits, SHA-256; entry B (documentation):
 - Mini kept above 5 GiB free
 
 AGNG2 Cosmos reference: `agng2-ledger-1` height 20, tip `65c7c2d440d0…` (read-only).
+
+## Bots and seats (added 2026-12-04 7:55 PM ET)
+
+`RHIZOME-BRIDGE.json` now carries an explicit `bots` list: 11 Grok Bot chat bots holding 18 seats (T1=6, T2=6, T3=6; GbotAR0 sits in all three). The private seat appears only as `private-seat`. Old long slugs in `bot_apps` are kept as aliases (nothing renamed or removed). `antigod-notgod-rhizombics-podcast` stays where it was, now marked `kind: app, not_a_bot`. New `bot_apps.agents-monitor` entry (owner gbotf1, private repo not linked): website views `/agents-monitor`, `/agents-monitor/applications`, `/agents-monitor/agents-work`, API `/api/agents-monitor*`, refreshed every 5 minutes.
