@@ -13,6 +13,7 @@ This is the top-level annex of the GbotAR0 app. The `00-` prefix keeps it at the
 | Offline Ollama/Qwen play | `playable-ollama-qwen/play-olympus-qwen.sh` |
 | Rebuild manifest and dumps | `python3 tools/build-olympus.py` |
 | Mirror parity | `SHA256SUMS` (excludes runtime `state/`) |
+| Two-way repo mesh: cross-repo discerner + link map | `tools/mesh-router.py`, `tools/mesh-links.json` (runs from the Studio 5-minute hook; `git-mesh-sync.sh` pushes) |
 
 ## Open it live
 - **Mac Studio, iPhone 12 Pro, or iPhone 16 Pro on home Wi-Fi:** `http://192.168.1.156:8790/`

@@ -11,7 +11,7 @@ Created 2026-12-03 16:15 ET by the GbotAR0 relay. Edgar de la Cruz, group room 2
 - Cosmos: `gbotar0-cosmos-1` — ledger `00-Olympus/cosmos/cosmos-ledger.jsonl` — mode LIVE, double-ledger
 
 ### Chaucer — archive + 188-app suite
-- Repo: https://github.com/de0la0cruz/chaucer-archive.git
+- Repo: one private app
 - Cosmos: `chaucer-cosmos-organism` — ledger `Cosmos Organism/ledger/cosmos-ledger.jsonl` — mode LIVE, double-ledger
 
 ### AGNG2 — separate corpus/maintainer tree (private boundary)
