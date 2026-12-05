@@ -45,9 +45,9 @@ gbotar0 route inject S13_GATE_4 --commit # Agentastic inject → INJECTED only
 Read-only: `capp0 route resolve S13_GATE_4`. Capp0 does not inject, attest, or stamp LIVE.
 SOP: Capp0 `sops/INSTRUCTION_ROUTER.md`.
 
-## CPA
+## Private app
 
-Co-Parenting Aide is not a control tower. Agentastic inject does not apply. CPA may emit typed `NEXT_ACTION` cards only (`schemas/next-action.schema.json`, `cpa next-action`).
+The private app is not a control tower. Agentastic inject does not apply. It may emit typed `NEXT_ACTION` cards only (`schemas/next-action.schema.json`).
 
 ## AG:NG-2 (canonical worktree)
 

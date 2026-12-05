@@ -10,7 +10,7 @@ Sub-app of the GbotAR0 hub (`apps/antigod-notgod-rhizombics-podcast/`). Created 
 | Ledger | `antigod-notgod-rhizombics-podcast-ledger-1` (`ledger/cosmos_chain.jsonl`; `python3 ledger/chain_cli.py verify` → `VALID`) |
 | Tooling policy | Local Ollama, Grok TUI and Cursor as much as possible; paid/cloud only with Edgar's approval. |
 | Open work | P0 Apple direct-upload channel; locate/remake 41 missing MP4s (075–056, 046–026); <= $10/mo multilingual (incl. French) voice upgrade. |
-| Rhizomic links | `RHIZOME_BRIDGE.json`: GbotAR0, chaucer-archive, agng2-maintainer (public pointer only), latest-in-ai. Pointers only; no merged history. |
+| Rhizomic links | `RHIZOME_BRIDGE.json`: GbotAR0, one private app, agng2-maintainer (public pointer only), latest-in-ai. Pointers only; no merged history. |
 | Host paths | box `/workspace/bot-repos/antigod-notgod-rhizombics-podcast`; Studio, Mini, Air `~/Desktop/bot-repos/antigod-notgod-rhizombics-podcast` |
 
 Pointer files here: `standalone.manifest.json`, `RHIZOME_BRIDGE.json`, `playcard.json`. `run.exe` is the shared GbotAR0 launcher file, byte-identical to the repo's `run.exe`.

@@ -1,5 +1,10 @@
 # Email & Calendar Operations — Instructions
 
+> **START HERE — [`ACTION-NEEDED-2026-12-04.md`](ACTION-NEEDED-2026-12-04.md)** (sanitized action list, Fri Dec 4 2026). Full detail with drafts: host-local `private/ACTION-NEEDED-2026-12-04.private.md` (git-ignored).
+
+
+> **Operating board:** [`CRITICAL-TASK-LIST.md`](CRITICAL-TASK-LIST.md) · play card: [`PLAY-CARD.md`](PLAY-CARD.md) · Ollama: [`OLLAMA-RUN.md`](OLLAMA-RUN.md) · connections: [`RHIZOME.md`](RHIZOME.md) · PM cadence: [`PM-PLAYBOOK.md`](PM-PLAYBOOK.md).
+>
 > **THEME:** Nothing unanswered in four days; nothing double-booked; nothing without a reminder; no video meeting without a Zoom link at T−60.
 > **MOTIF:** Newest dated rule wins. Chaucer's older 1-hour reminder, 30-minute Zoom delete, and temporary double-book rules are superseded here.
 

@@ -1,0 +1,26 @@
+{
+ "schema": "rhizome/heartbeat-schema@1",
+ "applies_to": "agents and spawned sub-agents",
+ "line_format": "one JSON object per line (JSONL), append-only, written by rhizome/beat.py",
+ "fields": {
+  "parent_id": "agent id of the spawner; null for an agent's own beat",
+  "child_id": "agent id (agent beat) or <agent>--<host>--<n> with n 1..4 (sub-agent beat); n above 4 is accepted and flagged overLimit",
+  "host": "box | studio | mini | air (exactly four hosts)",
+  "task": "short public-safe task title (up to 120 characters); always empty for the private seat",
+  "started_at": "ISO-8601 UTC, when this job began",
+  "last_beat": "ISO-8601 UTC, time of this beat",
+  "state": "RUNNING | ASLEEP | DONE | DOWN"
+ },
+ "state_rules": {
+  "RUNNING": "a beat arrived within 10 minutes and reported no error",
+  "ASLEEP": "no beat for over 10 minutes: Mac asleep or off. Never GREEN. Counts against LIVE.",
+  "DONE": "the job finished and said so (beats@2: the beat carries `ended`)",
+  "DOWN": "the beat reported an error, or no beat for over 6 hours"
+ },
+ "thresholds_sec": {"asleep_after": 600, "down_after": 21600},
+ "same_rules_as": "edgardaiappswebsite commit b703dbe (/monitor); /topology host tones use a 15 minute warn window",
+ "caps": {"per_agent_total": 4, "per_agent_per_host": 4, "total_slots": 44, "host_budget": {"studio": 26, "box": 8, "mini": 6, "air": 4}},
+ "private_seat": "helpers publish host, state and heartbeat only; task, error and version are stripped at ingest; Cloudflare Access in front; no name, repo or path",
+ "worker_endpoint": "POST /agents/app-heartbeat-agent/<child_id>/beat, beats@2 body {kind:\"subagent\", parent, host, task, started, ended}; read via GET /api/heartbeats (owner sign-in). v1 beats are still accepted. A beat with `ended` frees the slot; a 5th active helper is accepted and stored with overLimit:true, never rejected.",
+ "never": ["GREEN", "LIVE"]
+}

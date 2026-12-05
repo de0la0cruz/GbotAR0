@@ -23,3 +23,15 @@ Priority: P0 mail + Zoom + hard blocks, then P1 calendar/reminders/USPS, then P2
 - **Meeting existence:** no Zoom link or phone number = no meeting. Chase at T-60, then update the invite and resend the link to Edgar.
 - **Never-idle:** a worker that finishes steals the next unblocked item from the longest queue (`SOP.md` section 13).
 - **Handoff:** browser/GUI/host work goes to Grok Build TUI with the context package (`SOP.md` section 14).
+
+
+## Update 2026-12-04 afternoon ET
+
+| Card | Trigger | Play |
+|---|---|---|
+| ECO-12 Critical board | Start of shift, Friday review, or a standing-rule change | Read and refresh `CRITICAL-TASK-LIST.md`. File observed counts only. Follow `PM-PLAYBOOK.md` for the weekly metrics and V2MOM. |
+| ECO-13 December financial pause | Any financial-industry meeting or quiz in December 2026 | Do not book new December financial slots. Draft a January 2027 move (Mon Jan 4 or Wed Jan 6, 10 AM or 2 PM ET) and send only on approval. Non-financial stays. |
+| ECO-14 Grok TUI apply / quiz | Authorized applications, scholarships, or quizzes | Hand off on the Studio with the SOP §14 package plus `CRITICAL-TASK-LIST.md`. Ground answers in host-local context. Skip missing experience, fees, and AI-written-work bans. Do not start proctored or AI-disqualifying tests without a named go-ahead. |
+| ECO-15 Outreach cadence | Indeed / LinkedIn prospecting | About 100 non-financial Indeed applications/day and 50 personalized LinkedIn messages/day. Drafts for approval (or a standing permission for a named batch). Not spam. |
+| ECO-16 Ollama 70B test | Studio inference test | Follow `OLLAMA-RUN.md`. Record the observed model and result. Do not change the host default until success is observed. |
+| ECO-17 Rhizome sync | After a commit, or when a host copy may have drifted | Mirror per `RHIZOME.md` and the canonical Applications SOP. Mini stays above the 5 GB floor. One git writer; no force-push. |
