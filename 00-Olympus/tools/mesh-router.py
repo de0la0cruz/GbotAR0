@@ -255,8 +255,11 @@ def apply_item(item, sha, all_repos):
         dst = all_repos[t]["abspath"]
         if not os.path.isdir(os.path.join(dst, ".git")): results.append((t, "missing-on-host")); continue
         _, head, _ = git(["rev-parse", "HEAD"], dst); _, orig, _ = git(["rev-parse", "-q", "--verify", "refs/remotes/origin/main"], dst)
+        # The hub on the single-writer host may receive local commits even when
+        # main is deliberately unpushed or behind origin. Other targets still stop.
         if orig and head != orig and git(["merge-base", "--is-ancestor", orig, head], dst)[0] != 0:
-            results.append((t, "CONFLICT behind/diverged from origin: stopped")); continue
+            if not (t == CFG.get("hub_repo", "GbotAR0") and HOST == CFG.get("single_writer_host", "studio")):
+                results.append((t, "CONFLICT behind/diverged from origin: stopped")); continue
         cur = blob(dst, "HEAD", path)
         fp = os.path.join(dst, path)
         wb = git(["hash-object", "--", path], dst)[1] if os.path.isfile(fp) else ""
