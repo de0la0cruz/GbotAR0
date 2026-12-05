@@ -1,0 +1,64 @@
+{
+  "schema": "gbotar0.app.manifest/v1",
+  "app": "email-calendar-ops",
+  "title": "Email & Calendar Operations (EMAIL)",
+  "task": "t22u",
+  "generated": "2026-12-03T13:00:00-05:00",
+  "timezone": "America/Detroit",
+  "agent": {
+    "name": "EMAIL",
+    "id": null
+  },
+  "role": "Email & Calendar Operations: classify mail, keep the calendar honest (8 AM-9 PM ET, Tue/Fri 6-7 PM ET hard block, 15-minute buffers, no overlaps, T-5 reminders, T-60 join-path chase), track quizzes and applications, draft before send.",
+  "gitTree": {
+    "scope": "path-scoped tree apps/email-calendar-ops/ inside the GbotAR0 hub (own git tree object and independent commit path; same convention as apps/regex, apps/fotos-fam, apps/latest-in-ai and the other per-chat trees)",
+    "hub": "https://github.com/de0la0cruz/GbotAR0.git",
+    "branch": "main",
+    "standaloneRepo": "https://github.com/de0la0cruz/email-calendar-ops.git",
+    "standaloneRepoStatus": "pre-existing public mirror (main, public-safe files only); host copies are file mirrors, not clones; no nested .git and no .gitmodules in the hub (per SOP-GitArchitecture); converting to a submodule needs Edgar's approval",
+    "agng2HistoryMerged": false
+  },
+  "rhizomic": {
+    "hub": {
+      "name": "GbotAR0",
+      "github": "https://github.com/de0la0cruz/GbotAR0.git",
+      "linkType": "parent app (reference-and-instruction playable app)"
+    },
+    "links": [
+      {
+        "name": "AGNG2",
+        "role": "separate quarantined tree (external reference only)",
+        "github": "https://github.com/de0la0cruz/agng-corpus-architect.git",
+        "linkType": "manifest-only (no .gitmodules, no subtree, no vendored files, no shared .git or working directory)",
+        "paths": {
+          "mac_studio": "~/Desktop/openai-codex-execution-prompt-ag-ng-2",
+          "mac_mini": "~/Desktop/openai-codex-execution-prompt-ag-ng-2",
+          "macbook_air": "~/Desktop/agng2/ag-ng-2",
+          "linux_box": "/workspace/ag-ng-2"
+        }
+      }
+    ],
+    "recordedIn": ["EXTERNAL-REPOS.md", "apps/registry.json"],
+    "boundary": "AGNG2 is referenced by URL/path only. No history, files, symlinks, shared .git or shared working directory. Quarantined credentials stay inside AGNG2 and are never referenced here."
+  },
+  "entrypoints": [
+    { "name": "list-plays", "kind": "read", "command": "./run.exe --list", "note": "lists plays; local Ollama default" },
+    { "name": "list-nested-plays", "kind": "read", "command": "./master-task-list/run.exe --list", "note": "master-task-list sub-app" },
+    { "name": "verify-ledger", "kind": "verify", "command": "node master-task-list/append-task.js --check", "note": "expects CHECK OK" },
+    { "name": "secret-scan", "kind": "verify", "command": "./scripts/secret-scan.sh", "note": "expects SECRET-SCAN OK" },
+    { "name": "grok-tui-handoff", "kind": "coordination", "command": "~/.grok/bin/grok --cwd <app dir> \"<prompt>\"", "note": "SOP.md section 14; Edgar approval needed for any external act" }
+  ],
+  "operatingFiles": ["SOUL.md", "MEMORY.md", "SOP.md", "MODUS-OPERANDI.md", "PLAYBOOK.md", "master-task-list/MASTER-TASK-LIST.md", "GIT-TREE.md"],
+  "sops": ["SOP-GitArchitecture", "SOP-Parallelism", "SOP-Sequentialism", "SOP-WorkStealing", "SOP-Four-Host-Maximization", "SOP-OllamaDefault"],
+  "hostTopology": {
+    "canonical": ["Mac Studio", "Linux box"],
+    "mirrors": ["Mac Mini", "MacBook Air"],
+    "writeRule": "edit canonical only; mirrors are read-mostly; one git writer per repo at a time; zero deletions"
+  },
+  "playable": {
+    "loadOrder": ["SOUL.md", "MEMORY.md", "SOP.md", "MODUS-OPERANDI.md", "app.manifest.json"],
+    "runner": "./run.exe (POSIX bash) via local Ollama at 127.0.0.1:11434; act-gated external acts need Edgar's explicit approval"
+  },
+  "secretsPolicy": "zero tokens/keys/credentials/personal contact data in git-tracked files; personal deliverables are git-ignored; secret scan required before every commit",
+  "deletions": "zero until verified"
+}
