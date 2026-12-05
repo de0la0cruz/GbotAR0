@@ -1,6 +1,6 @@
 # Modus Operandi
 
-Standing operating style for Email & Calendar Operations (updated 2026-12-03 9:31 PM ET). Newest dated instruction wins. Source: this repository's MODUS-OPERANDI.md, SOP.md, and GbotAR0 SOP-GitArchitecture / SOP-AppCreationModusOperandi (structure only).
+Standing operating style for Email & Calendar Operations (updated 2026-12-04 6:32 PM ET). Newest dated instruction wins. Source: this repository's MODUS-OPERANDI.md, SOP.md, and GbotAR0 SOP-GitArchitecture / SOP-AppCreationModusOperandi (structure only).
 
 1. **Write-forward only, no undo.** Move forward; never destroy the path behind. Status changes append a history row. _(source: GbotAR0 SOP-AppCreationModusOperandi / this MODUS-OPERANDI.md)_
 2. **Secret-pattern scan before every commit.** scripts/secret-scan.sh must exit 0. Hits halt the commit. No tokens, keys, .env, phones, or personal emails. _(source: GbotAR0 SOP-GitArchitecture)_

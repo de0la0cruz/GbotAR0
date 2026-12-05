@@ -1,6 +1,6 @@
 # Reapportionment / Priority Allocation
 
-Updated 2026-12-03 9:31 PM ET. **Real concurrency cap: 4-6 active workstreams.** Sixteen numbered tasks exist; only 4–6 should be active workstreams at once. Mail triage (1, 2, 7, 10) and quiz/contacts work (11, 12) may run in parallel; calendar writes (4, 5, 6, 13) stay sequential on the shared calendar path. Allocated slots remain 4 of a 4–6 cap; new tasks 10–16 are tracked at 0 slots until a later reapportionment frees capacity.
+Updated 2026-12-04 6:32 PM ET. **Real concurrency cap: 4-6 active workstreams.** Sixteen numbered tasks exist; only 4–6 should be active workstreams at once. Mail triage (1, 2, 7, 10) and quiz/contacts work (11, 12) may run in parallel; calendar writes (4, 5, 6, 13) stay sequential on the shared calendar path. Allocated slots remain 4 of a 4–6 cap; new tasks 10–16 are tracked at 0 slots until a later reapportionment frees capacity.
 
 ## Priority lanes
 | Lane | Priority | Tasks | Allocated slots | Gate |
@@ -26,6 +26,8 @@ Total allocated slots: **4** of 4-6.
 - 12. Persistent contacts and resume profile (in-progress, slots 0)
 - 13. Pending send-approval calendar items (awaiting-approval, slots 0)
 - 17. Live interview Zoom-or-phone chase board (Job 3) (in-progress, slots 0)
+- 23. Sweep quizzes and interviews 2026-12-04 (for-review, slots 1)
+- 24. 12-hour source and requirement list 2026-12-04 (for-review, slots 0)
 
 ### P1 — Calendar, reminders, and USPS
 - 3. USPS Huntington Bank mail tracking (queued, slots 1)

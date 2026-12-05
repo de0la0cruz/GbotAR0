@@ -1,0 +1,32 @@
+#!/bin/bash
+# GAR-87 multi-faceted launcher entry (macOS .app executable, .command, and Linux .sh share this logic).
+# No args  -> start the local web UI in the background (if not already up) and open it in the browser.
+# With args -> run launcher.py in the foreground: --test | --cli | --headless | --run-all [--limit N] | --list
+# All inference: local Ollama http://127.0.0.1:11434 (SOP-OllamaDefault). Write-forward only.
+NAME="GbotAR0"; SB="run-gbotar0"; PORT_DEFAULT="8798"; PORT_ENV="GBOTAR0_LAUNCHER_PORT"
+SELF="$0"; while [ -L "$SELF" ]; do SELF="$(readlink "$SELF")"; done
+HERE="$(cd "$(dirname "$SELF")" && pwd)"
+if [ -f "$HERE/../Resources/launcher.py" ]; then RES="$(cd "$HERE/../Resources" && pwd)"; ROOT="$(cd "$HERE/../../.." && pwd)"
+else RES="$HERE/$NAME.app/Contents/Resources"; ROOT="$HERE"; fi
+PY=""; for p in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3 "$(command -v python3)"; do
+  [ -n "$p" ] && [ -x "$p" ] && "$p" -c 'import sys; sys.exit(0 if sys.version_info>=(3,7) else 1)' 2>/dev/null && PY="$p" && break; done
+[ -z "$PY" ] && { echo "$NAME: python3 (>=3.7) not found"; exit 1; }
+PORT="${!PORT_ENV:-$PORT_DEFAULT}"
+if [ "$(uname)" = "Darwin" ]; then LOGDIR="$HOME/Library/Logs"; OPEN=open; else LOGDIR="${XDG_STATE_HOME:-$HOME/.local/state}"; OPEN=xdg-open; fi
+mkdir -p "$LOGDIR"; LOG="$LOGDIR/$NAME-launcher.log"
+# macOS privacy (TCC): an app launched from Finder may be refused Desktop/iCloud access. If the folder is not
+# readable from here, hand off to Terminal (which already has access) via the sibling .command - no prompts, no loops.
+if [ "$(uname)" = "Darwin" ] && [ $# -eq 0 ] && [ -z "$GAR87_IN_TERMINAL" ] && ! ls "$ROOT" >/dev/null 2>&1; then
+  echo "[$(date)] $NAME: folder not readable from app context; handing off to Terminal" >>"$LOG"
+  open -a Terminal "$ROOT/$SB.command"; exit 0; fi
+export GAR87_IN_TERMINAL=1
+if [ $# -gt 0 ]; then exec "$PY" "$RES/launcher.py" --root "$ROOT" "$@"; fi
+health() { curl -s -m 2 "http://127.0.0.1:$PORT/api/health" 2>/dev/null | grep -q "\"app\": \"$NAME\""; }
+if ! health; then
+  nohup "$PY" "$RES/launcher.py" --root "$ROOT" --port "$PORT" --no-browser >>"$LOG" 2>&1 &
+  for i in $(seq 1 40); do health && break; sleep 0.25; done
+fi
+URL="http://127.0.0.1:$PORT/"
+health || URL="$(grep -o 'http://127.0.0.1:[0-9]*/' "$LOG" | tail -1)"
+echo "$NAME is running at $URL (log: $LOG)"
+"$OPEN" "$URL" >/dev/null 2>&1 || true

@@ -1,0 +1,122 @@
+{
+  "schema": "gbotar0.playcard/v1",
+  "bot": "GbotQ1 \u00b7 Queue Manager",
+  "repo": "https://github.com/de0la0cruz/gbotq1-queue-manager",
+  "visibility": "public",
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "discerner": "http://127.0.0.1:8795/discern"
+  },
+  "owner_commands": [
+    {
+      "cmd": "GbotQ1: status",
+      "summary": "Show live active slots (4-6 cap), blocked gates, and head-of-tail queue."
+    },
+    {
+      "cmd": "GbotQ1: next",
+      "summary": "Advance or work-steal the next non-conflicting tail task under SOP-Parallelism, SOP-Sequentialism, and SOP-WorkStealing."
+    },
+    {
+      "cmd": "GbotQ1: add <task>",
+      "summary": "Queue a new task with host/path conflict checks and route it to the right lane."
+    }
+  ],
+  "bot_commands": [
+    {
+      "id": 21,
+      "cmd": "q1.queue.list",
+      "summary": "List active lanes (cap 4-6) and queued tail (aspirational pool 45).",
+      "mode": "read"
+    },
+    {
+      "id": 22,
+      "cmd": "q1.queue.next3",
+      "summary": "Select next 3 disjoint-path tasks for parallel run.",
+      "mode": "read"
+    },
+    {
+      "id": 23,
+      "cmd": "q1.gate.check <taskA> <taskB>",
+      "summary": "Verify disjoint paths/hosts (SOP-Parallelism).",
+      "mode": "gate"
+    },
+    {
+      "id": 24,
+      "cmd": "q1.seq.lock <path>",
+      "summary": "Enforce write-forward single-writer lock (SOP-Sequentialism).",
+      "mode": "gate"
+    },
+    {
+      "id": 25,
+      "cmd": "q1.seq.release <path>",
+      "summary": "Release lock only after verification gate passes.",
+      "mode": "gate"
+    },
+    {
+      "id": 26,
+      "cmd": "q1.steal.propose <src> <dst> <task>",
+      "summary": "Propose non-conflicting work steal honoring main-agent-first and 4 universal sub-agents overflow.",
+      "mode": "relay"
+    },
+    {
+      "id": 27,
+      "cmd": "q1.steal.log <entry>",
+      "summary": "Log work steal with task name, source agent, and destination agent.",
+      "mode": "write-forward"
+    },
+    {
+      "id": 28,
+      "cmd": "q1.dep.graph",
+      "summary": "Print upstream/downstream verification dependencies.",
+      "mode": "read"
+    },
+    {
+      "id": 29,
+      "cmd": "q1.cap.audit",
+      "summary": "Confirm concurrent active lanes <= 6 globally with main-agent-first before universal sub-agent overflow.",
+      "mode": "gate"
+    },
+    {
+      "id": 30,
+      "cmd": "q1.priority.rank",
+      "summary": "Re-score open items by urgency and unblock value.",
+      "mode": "read"
+    },
+    {
+      "id": 31,
+      "cmd": "q1.stall.detect",
+      "summary": "Flag any lane with no progress past threshold.",
+      "mode": "read"
+    },
+    {
+      "id": 32,
+      "cmd": "q1.retry.plan <task>",
+      "summary": "Queue clean write-forward retry without force-push.",
+      "mode": "write-forward"
+    },
+    {
+      "id": 33,
+      "cmd": "q1.disk.gate <host>",
+      "summary": "Enforce Mac Mini disk floors: < 5 GiB blocks heavy staging; < 1 GiB halts git writes in favor of GitHub API fallback.",
+      "mode": "gate"
+    },
+    {
+      "id": 34,
+      "cmd": "q1.batch.open <id>",
+      "summary": "Open a 3-by-3 execution batch.",
+      "mode": "write-forward"
+    },
+    {
+      "id": 35,
+      "cmd": "q1.batch.close <id>",
+      "summary": "Close batch after all 3 lanes verify.",
+      "mode": "gate"
+    },
+    {
+      "id": 36,
+      "cmd": "q1.handoff.ar0",
+      "summary": "Hand ready batch to GbotAR0 for dispatch.",
+      "mode": "relay"
+    }
+  ]
+}

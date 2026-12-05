@@ -171,7 +171,7 @@ def sync_repo(r, online, settings):
     lean = HOST in settings.get("lean_hosts", [])
     bundle = os.path.join(BUNDLES, name + ".bundle")
     have_bundle = os.path.isfile(bundle) and git(["bundle", "verify", "-q", bundle], GBOTAR0, timeout=120)[0] == 0
-    if not os.path.isdir(os.path.join(path, ".git")):
+    if not os.path.exists(os.path.join(path, ".git")):
         if not online and have_bundle and not os.path.exists(path) and not DRY and free_bytes(path) - 2 * size >= FLOOR:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             rc, _, err = git(["clone", "--quiet", "--branch", branch, bundle, path], os.path.dirname(path), timeout=600)
@@ -180,7 +180,7 @@ def sync_repo(r, online, settings):
                 git(["fetch", "-q", bundle, "+refs/heads/%s:refs/remotes/origin/%s" % (branch, branch)], path, timeout=300)
                 git(["branch", "-q", "-u", "origin/" + branch], path)
             log("CLONED-FROM-BUNDLE (GitHub unreachable) %s rc=%s %s" % (name, rc, err[:160]))
-        if not os.path.isdir(os.path.join(path, ".git")) and not online:
+        if not os.path.exists(os.path.join(path, ".git")) and not online:
             res["status"] = "missing-offline"; return res
         if lean and r.get("size_kb", 0) > settings.get("max_clone_kb", 51200):
             res["status"] = "skipped-lean-host-size"; return res
@@ -388,7 +388,7 @@ if "--make-bundles" in ARGS:
     os.makedirs(out_dir, exist_ok=True)
     for r in load_json(MANIFEST, {"repos": []})["repos"]:
         pth = resolve(r["path"])
-        if r.get("link", True) and r.get("status") != "pending" and os.path.isdir(os.path.join(pth, ".git")):
+        if r.get("link", True) and r.get("status") != "pending" and os.path.exists(os.path.join(pth, ".git")):
             br = r.get("branch", "main")
             _, o, _ = git(["rev-parse", "-q", "--verify", "refs/remotes/origin/" + br], pth)
             _, b, _ = git(["rev-parse", "-q", "--verify", "refs/heads/" + br], pth)
