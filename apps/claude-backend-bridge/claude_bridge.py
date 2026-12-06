@@ -290,19 +290,22 @@ def write_app_pointers(host: str, roots: dict, last_event: dict = None) -> int:
     """Tracked pointer files carry FIXED content (relative paths, no host name, no timestamp);
     live events go to the bridge feed and the per-host untracked state file. A pointer is
     rewritten only when its content actually changes."""
-    g = roots["gbotar0"]
+    g = roots["gbotar0"].resolve()
     count = 0
     for name, path in discover_app_dirs(roots):
         ptr_file = path / "claude-backend.json"
+        # relative paths are computed from the folder the pointer really lives in: an app linked into
+        # bot-repos/ by a symlink keeps its pointer in the link's target, elsewhere on the Desktop
+        base = path.resolve()
         payload = {
             "schema": "gbotar0.claude-backend-pointer/v2",
             "app": name,
             "enabled": True,
-            "bridge_app": _rel(g / "apps" / "claude-backend-bridge", path),
-            "rhizome_bridge": _rel(g / "00-Olympus" / "bridge" / "RHIZOME-BRIDGE.json", path),
-            "realtime_feed": _rel(g / "00-Olympus" / "bridge" / "claude-actions.jsonl", path),
-            "cosmos_ledger": _rel(g / "apps" / "claude-backend-bridge" / "ledger" / "cosmos_chain.jsonl", path),
-            "host_state_template": _rel(g / "state", path) + "/claude-backend.{host}.json",
+            "bridge_app": _rel(g / "apps" / "claude-backend-bridge", base),
+            "rhizome_bridge": _rel(g / "00-Olympus" / "bridge" / "RHIZOME-BRIDGE.json", base),
+            "realtime_feed": _rel(g / "00-Olympus" / "bridge" / "claude-actions.jsonl", base),
+            "cosmos_ledger": _rel(g / "apps" / "claude-backend-bridge" / "ledger" / "cosmos_chain.jsonl", base),
+            "host_state_template": _rel(g / "state", base) + "/claude-backend.{host}.json",
             "chain_id": CHAIN_ID,
         }
         text = json.dumps(payload, indent=2) + "\n"
