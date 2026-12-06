@@ -24,9 +24,10 @@ SECRET_RE = re.compile(
     r"(sk-[A-Za-z0-9_\-]{12,}|gh[opusr]_[A-Za-z0-9]{12,}|github_pat_[A-Za-z0-9_]{12,}|xox[baprs]-[A-Za-z0-9\-]{10,}"
     r"|Bearer\s+[A-Za-z0-9\.\-_~+/=]{12,}|Basic\s+[A-Za-z0-9+/=]{12,}|AKIA[0-9A-Z]{16}|[sr]k_(?:live|test)_\w{12,}"
     r"|AIza[\w\-]{30,}|hf_\w{20,}|glpat-[\w\-]{20,}|npm_\w{20,}|eyJ[\w\-]{8,}\.[\w\-]{8,}\.[\w\-]{8,}"
-    r"|://[^/\s:@]+:[^@\s]+@|(?:pass(?:word)?|passwd|secret|token|api[_\-]?key|x-api-key)\s*[=:]\s*\S+)",
+    r"|://[^/\s:@]+:[^@\s]+@|\w*(?:pass|secret|token|key|pat|auth|cred)\w*\s*[=:]\s*\S+)",
     re.IGNORECASE,
 )
+URL_QUERY_RE = re.compile(r"(https?://[^\s?#]+)[?#]\S*", re.IGNORECASE)
 
 
 def detect_host() -> str:
@@ -77,7 +78,7 @@ def get_roots(host: str) -> dict:
 def sanitize(text: str, max_len: int = 240) -> str:
     if not text:
         return ""
-    cleaned = SECRET_RE.sub("[REDACTED]", str(text))
+    cleaned = SECRET_RE.sub("[REDACTED]", URL_QUERY_RE.sub(r"\1", str(text)))
     cleaned = " ".join(cleaned.split())
     if len(cleaned) > max_len:
         cleaned = cleaned[: max_len - 3] + "..."
@@ -136,7 +137,11 @@ def tool_detail(evt: dict) -> str:
     pick = None
     if name == "Bash":
         words = str(ti.get("command") or "").split()
-        pick = ti.get("description") or (("bash: " + os.path.basename(words[0])) if words else "bash")
+        while words and (re.match(r"[A-Za-z_]\w*=", words[0]) or words[0] in ("env", "sudo", "nohup", "time", "command", "exec")):
+            words.pop(0)  # inline VAR=value assignments carry values, never a program name
+        prog = os.path.basename(words[0]) if words else ""
+        prog = prog if re.fullmatch(r"[\w.+][\w.+\-]{0,39}", prog) else ""
+        pick = ti.get("description") or ("bash: " + prog if prog else "bash")
     elif name in ("Read", "Write", "Edit", "NotebookEdit"):
         pick = name.lower() + " " + _home_rel(ti.get("file_path") or ti.get("notebook_path"))
     elif name in ("Agent", "Task", "Monitor"):
@@ -148,7 +153,8 @@ def tool_detail(evt: dict) -> str:
     elif name == "WebFetch":
         try:
             u = urllib.parse.urlsplit(str(ti.get("url") or ""))
-            pick = f"fetch {u.scheme}://{u.hostname or ''}{u.path}"
+            path = "/".join("[redacted]" if len(sg) >= 20 else sg for sg in u.path.split("/"))
+            pick = f"fetch {u.scheme}://{u.hostname or ''}{path}"
         except Exception:
             pick = "fetch (unparsable url)"
     elif name == "WebSearch":
@@ -168,22 +174,27 @@ def tool_detail(evt: dict) -> str:
 LOCK_WAIT_S = 3.0
 
 
+def _flock_wait(f, seconds: float = LOCK_WAIT_S) -> None:
+    """Exclusive flock, polled for at most `seconds`, then TimeoutError. Released when f is closed."""
+    import fcntl
+    deadline = time.monotonic() + seconds
+    while True:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except (BlockingIOError, PermissionError):
+            if time.monotonic() > deadline:
+                raise TimeoutError("lock busy: " + str(getattr(f, "name", "?")))
+            time.sleep(0.02)
+
+
 def append_double_ledger(ledger_path: Path, action_obj: dict, summary_text: str):
     """Append one action+summary pair under an exclusive lock held from reading the tip to the write, so hooks fired
     at the same moment cannot fork the chain. Waits at most LOCK_WAIT_S for the lock, then raises TimeoutError (the
     hook skips the event rather than stall Claude Code). The lock is released when the file is closed."""
-    import fcntl
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     with ledger_path.open("a", encoding="utf-8") as lockf:
-        deadline = time.monotonic() + LOCK_WAIT_S
-        while True:
-            try:
-                fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except (BlockingIOError, PermissionError):
-                if time.monotonic() > deadline:
-                    raise TimeoutError("ledger lock busy")
-                time.sleep(0.02)
+        _flock_wait(lockf)
         return _append_pair_locked(ledger_path, lockf, action_obj, summary_text)
 
 
@@ -229,27 +240,34 @@ def _append_pair_locked(ledger_path: Path, out, action_obj: dict, summary_text: 
     return b1, b2
 
 
-# The only forks allowed: 6 written by concurrent hooks before the append lock existed (2026-12-04/05). Frozen; any
-# other fork is INVALID.
-PRE_LOCK_FORKS = frozenset({
-    "a925d0a289690ba20af6a92d50231e7b8efa789dba4666f7ed330938a46cf3a5",
-    "0f5beffbb9dc993d506256e7d52e2fc32305f9079f91c3fa939b5b043b091137",
-    "d1f24b462bbee6fdbfc4dcd78ef9054853646385cc5b7a235df91fc3e489be33",
-    "49e6bf3237c11c1d64bd7cf06738c7c077bc7d73486d4db9bf0cc3209436735a",
-    "82fc357dc3c0b0d8b3d5cdc6bf29b0e54a1e0c9355c123fc40840842435db9d6",
-    "e815d3748d10699b1c7a05f1aed9d17a14748f0e78307dad8c82f2b30119b85e",
-})
+# Forks written by concurrent hooks before the append lock existed, frozen per ledger and keyed by the hash of the
+# ledger's first block (each host's ledger has its own). An audited ledger must show exactly its frozen set: a new
+# fork, or a missing frozen one (lines removed), is INVALID. A ledger with forks but no audited set reads
+# UNAUDITED-FORKS until its owner reviews it and adds its set here.
+PRE_LOCK_FORKS = {
+    # studio, audited 2026-12-05: 6 forks, 2026-12-04T12:40:47Z .. 2026-12-05T11:59:06Z
+    "592afc22240eaad7d4d512246d66d79e95d56a3327f67adf43b7bee784ef61bb": frozenset({
+        "a925d0a289690ba20af6a92d50231e7b8efa789dba4666f7ed330938a46cf3a5",
+        "0f5beffbb9dc993d506256e7d52e2fc32305f9079f91c3fa939b5b043b091137",
+        "d1f24b462bbee6fdbfc4dcd78ef9054853646385cc5b7a235df91fc3e489be33",
+        "49e6bf3237c11c1d64bd7cf06738c7c077bc7d73486d4db9bf0cc3209436735a",
+        "82fc357dc3c0b0d8b3d5cdc6bf29b0e54a1e0c9355c123fc40840842435db9d6",
+        "e815d3748d10699b1c7a05f1aed9d17a14748f0e78307dad8c82f2b30119b85e",
+    }),
+}
 
 
 def verify_ledger(ledger_path: Path) -> dict:
     """VALID = one unbroken chain. VALID-FORKED = every hash reproduces, every block's height is its parent's height + 1,
-    and the only forks are the frozen PRE_LOCK_FORKS (nothing was rewritten). INVALID = a hash that does not reproduce,
-    a duplicate or orphan block, a height that does not follow its parent, any new fork, or an unparsable line."""
+    and the forks are exactly this ledger's frozen PRE_LOCK_FORKS. UNAUDITED-FORKS = hashes and heights check out, but
+    this ledger has forks and no audited set yet. INVALID = a hash that does not reproduce, a duplicate or orphan block,
+    a height that does not follow its parent, a new fork or a missing frozen one, or a line that is not a JSON object."""
     if not ledger_path.exists():
         return {"status": "EMPTY", "height": -1, "blocks": 0, "tip": GENESIS_PREV}
     prev, tip, tip_height, count = GENESIS_PREV, GENESIS_PREV, -1, 0
     heights = {GENESIS_PREV: -1}
     forks = []
+    allowed = None  # set from the first block
     with ledger_path.open("r", encoding="utf-8", errors="replace") as f:
         for line in f:
             s = line.strip()
@@ -260,7 +278,11 @@ def verify_ledger(ledger_path: Path) -> dict:
                 b = json.loads(s)
             except ValueError:
                 return {"status": "INVALID", "reason": f"unparsable line {count}"}
+            if not isinstance(b, dict):
+                return {"status": "INVALID", "reason": f"line {count} is not a JSON object"}
             h, ph = b.get("hash"), b.get("prev_hash")
+            if count == 1:
+                allowed = PRE_LOCK_FORKS.get(h)
             if h != canonical_hash(b):
                 return {"status": "INVALID", "reason": f"hash mismatch at line {count}"}
             if h in heights:
@@ -270,14 +292,20 @@ def verify_ledger(ledger_path: Path) -> dict:
             if b.get("height") != heights[ph] + 1:
                 return {"status": "INVALID", "reason": f"height does not follow its parent at line {count}"}
             if ph != prev:
-                if h not in PRE_LOCK_FORKS:
+                if allowed is not None and h not in allowed:
                     return {"status": "INVALID", "reason": f"new fork at line {count}"}
-                forks.append({"line": count, "timestamp": b.get("timestamp")})
+                forks.append({"line": count, "timestamp": b.get("timestamp"), "hash": h})
             heights[h] = b["height"]
             prev, tip, tip_height = h, h, b["height"]
-    out = {"status": "VALID" if not forks else "VALID-FORKED", "height": tip_height, "blocks": count, "tip": tip}
+    seen = {f["hash"] for f in forks}
+    if allowed is not None and seen != allowed:
+        return {"status": "INVALID", "reason": f"{len(allowed - seen)} frozen pre-lock fork(s) missing: lines were removed"}
+    status = "VALID" if not forks else ("VALID-FORKED" if allowed is not None else "UNAUDITED-FORKS")
+    out = {"status": status, "height": tip_height, "blocks": count, "tip": tip}
     if forks:
-        out.update({"forks": len(forks), "last_fork": forks[-1]})
+        out.update({"forks": len(forks), "last_fork": {k: forks[-1][k] for k in ("line", "timestamp")}})
+    if status == "UNAUDITED-FORKS":
+        out["fork_hashes"] = [f["hash"] for f in forks]
     return out
 
 
@@ -531,26 +559,31 @@ def cmd_log(argv: list):
                   "task": task, "task_status": status, "summary": summary}
     with (g / "00-Olympus" / "bridge" / "claude-actions.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(feed_entry, sort_keys=True) + "\n")
-    import fcntl
     tp = tasks_state_path(roots, host)
     tp.parent.mkdir(parents=True, exist_ok=True)
+    registry = "updated"
     lk = open(str(tp) + ".lock", "a")  # serializes read-modify-write of the registry; released on close
-    fcntl.flock(lk, fcntl.LOCK_EX)
     try:
-        st = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else {}
-    except ValueError:
-        os.replace(tp, tp.with_name(f"{tp.name}.corrupt-{int(time.time())}"))  # kept for inspection, never wiped
-        st = {}
-    tasks = st.get("tasks", {})
-    t = tasks.get(task, {"first_seen": ts, "events": []})
-    t.update({"status": status, "updated_at": ts, "last_summary": text, "session_id": action_obj["session_id"]})
-    t["events"] = (t.get("events", []) + [{"at": ts, "status": status, "summary": text, "actionId": b1["actionId"]}])[-25:]
-    tasks[task] = t
-    _atomic_write(tp, json.dumps({"schema": "gbotar0.claude-tasks/v1", "host": host, "updated_at": ts,
-                                  "tasks": tasks}, indent=2) + "\n")
-    lk.close()
+        _flock_wait(lk)
+        try:
+            st = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else {}
+        except ValueError:
+            os.replace(tp, tp.with_name(f"{tp.name}.corrupt-{int(time.time())}"))  # kept for inspection, never wiped
+            st = {}
+        tasks = st.get("tasks", {})
+        t = tasks.get(task, {"first_seen": ts, "events": []})
+        t.update({"status": status, "updated_at": ts, "last_summary": text, "session_id": action_obj["session_id"]})
+        t["events"] = (t.get("events", []) + [{"at": ts, "status": status, "summary": text, "actionId": b1["actionId"]}])[-25:]
+        tasks[task] = t
+        _atomic_write(tp, json.dumps({"schema": "gbotar0.claude-tasks/v1", "host": host, "updated_at": ts,
+                                      "tasks": tasks}, indent=2) + "\n")
+    except TimeoutError:
+        registry = "skipped: registry lock busy (the ledger and feed entries were written)"
+        sys.stderr.write(registry + "\n")
+    finally:
+        lk.close()
     write_app_pointers(host, roots, last_event=feed_entry)
-    print(json.dumps({"ok": True, "actionId": b1["actionId"], "task": task, "status": status}))
+    print(json.dumps({"ok": True, "actionId": b1["actionId"], "task": task, "status": status, "registry": registry}))
 
 
 def cmd_install_hooks():
@@ -565,6 +598,7 @@ def cmd_install_hooks():
     hook_bin.write_text(
         f"""#!/usr/bin/env bash
 # Claude backend bridge hook. Never blocks Claude Code: output is discarded, errors go to a log, exit is always 0.
+mkdir -p "$HOME/.cache" 2>/dev/null
 python3 "{bridge_script}" hook >/dev/null 2>>"$HOME/.cache/claude-backend-hook.err"
 exit 0
 """,

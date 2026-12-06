@@ -2,7 +2,8 @@
 
 Reviewer: L1 (read-only review agent). Report written by the L0 coordinator from L1's hand-back, because L1's own
 write was blocked. Reviewed: `apps/claude-backend-bridge/claude_bridge.py` at commit 5f90690c (branch
-`claude/cosmos-task-events`). Fixes are in f9fa4675 on the same branch.
+`claude/cosmos-task-events`). Fixes are in f9fa4675 (round 1) and 2a7eccc0 (round 2, after L1's re-verification) on
+the same branch.
 
 ## Verdict
 
@@ -34,6 +35,23 @@ f9fa4675, which is deployed live on Studio. L1's re-verification of f9fa4675 is 
 - Task registry: 8 processes x 10 `log` calls lose no update (exact counts per task); a corrupt registry is preserved.
 - Live ledger, checked read-only with the strict verifier: VALID-FORKED with exactly 6 forks.
 
-## L1 re-verification of f9fa4675
+## L1 re-verification of f9fa4675, and round 2
 
-Pending at the time of writing; recorded on Cosmos (`lane/L1-bridge-review`) when it arrives.
+L1 re-checked f9fa4675 read-only. **PASS:** F2, F4, F5, N1, N2, N3. **Working on Studio but with gaps:** F1, F3, F6.
+L1 found no way for a new fork to pass verify, and no hook path that can print or block for more than about 3 s.
+All gaps are fixed in round 2:
+
+| Gap | Severity | Round-2 fix |
+|---|---|---|
+| F1(a): a Bash command with no description that starts with an inline `NAME=value` assignment kept the value as its "program name" | Should fix | Leading assignments and wrapper words (`env`, `sudo`, `nohup`, `time`, `command`, `exec`) are skipped, and a program name must look like one, else plain `bash` |
+| F1(b): a URL path segment can itself be a secret (webhook and bot-token URLs) | Should fix | Path segments of 20 or more characters become `[redacted]` |
+| F1(c): a URL inside a description kept its query string; the key=value rule was narrow | Nit | URL query strings are dropped from every field; any `NAME=value` whose name contains pass, secret, token, key, pat, auth or cred is redacted |
+| F2: the registry lock waited forever | Nit | 3 s bound; when busy, the ledger and feed entries are still written and the registry update is skipped |
+| F3(a): the frozen fork set was Studio's only, so other hosts' ledgers would read INVALID after pulling | Should fix | Frozen sets are keyed by each ledger's first-block hash. A ledger with forks and no audited set reads `UNAUDITED-FORKS` and lists them (task CB-08) |
+| F3 nits: a JSON line that is not an object crashed verify; removing a dead pre-lock pair still passed | Nit | A non-object line is INVALID; an audited ledger must show exactly its frozen set, so a removed pair reads INVALID |
+| F6(a): with no `~/.cache`, the wrapper's stderr redirect failed and every hook silently did nothing | Should fix | The wrapper creates `~/.cache` first (live and in the `install-hooks` template) |
+
+Round-2 tests: the original 46 checks (one corrected, since L1 found its expected count was wrong) plus 24 new ones,
+70 of 70 passing. They include L1's reproduction cases, removing a dead pre-lock pair from a copy of the live ledger,
+synthetic audited and unaudited ledgers, and the wrapper run with no `~/.cache`. Live verify after the round-2 deploy:
+VALID-FORKED, 6 forks.
