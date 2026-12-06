@@ -29,6 +29,11 @@ and `iCloud Drive/Chaucer/REALTIME/olympus-events.ndjson` (iCloud then carries i
   Each tick leaves out any file whose new lines match the secret patterns or, since 2026-12-06, add an email address
   (noreply, `git@` remotes and example/test/local domains are allowed) or a US-style phone number; it logs the file
   name and reason (`pii-email`, `pii-phone`) to `auto-commit-5m.log`, never the value.
+  Since 2026-12-06 a tick that finds the shared lock held (the Chaucer/Capp0 runs of `com.edgar.autocommit.all` use the
+  same script and lock) waits up to 240 s (`LOCK_WAIT_SECS`) instead of skipping. The main allowlist pushes only files
+  this host changed since its last sync (merge-base of HEAD and origin/main) and never a file main changed after that,
+  so a host whose working tree lags main can no longer revert newer main content (logged as `stale-host guard`).
+  A host still running an older copy of this script can revert main until it syncs once; check `auto-sync/*-main` ages.
 
 ## Emitter usage (any host with bash+curl+perl)
 ```
