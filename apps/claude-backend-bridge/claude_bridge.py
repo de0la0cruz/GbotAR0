@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 GbotAR0 Claude Backend Bridge
-Ties Claude Code CLI hooks (UserPromptSubmit, PostToolUse, Stop) into every app
+Ties Claude Code CLI hooks (8 lifecycle events) into every app
 and sub-app in real time across Mac Studio, Mac Mini, MacBook Air, and Box.
 Write-forward only, zero deletions, stdlib-only.
 """
@@ -21,7 +21,10 @@ CHAIN_ID = "claude-bridge-ledger-1"
 GENESIS_PREV = "0" * 64
 HOOK_CMD = str(Path.home() / ".local" / "bin" / "claude-backend-hook")
 SECRET_RE = re.compile(
-    r"(sk-[A-Za-z0-9_\-]{12,}|ghp_[A-Za-z0-9]{12,}|github_pat_[A-Za-z0-9_]{12,}|xox[baprs]-[A-Za-z0-9\-]{10,}|Bearer\s+[A-Za-z0-9\.\-_]{12,})",
+    r"(sk-[A-Za-z0-9_\-]{12,}|gh[opusr]_[A-Za-z0-9]{12,}|github_pat_[A-Za-z0-9_]{12,}|xox[baprs]-[A-Za-z0-9\-]{10,}"
+    r"|Bearer\s+[A-Za-z0-9\.\-_~+/=]{12,}|Basic\s+[A-Za-z0-9+/=]{12,}|AKIA[0-9A-Z]{16}|[sr]k_(?:live|test)_\w{12,}"
+    r"|AIza[\w\-]{30,}|hf_\w{20,}|glpat-[\w\-]{20,}|npm_\w{20,}|eyJ[\w\-]{8,}\.[\w\-]{8,}\.[\w\-]{8,}"
+    r"|://[^/\s:@]+:[^@\s]+@|(?:pass(?:word)?|passwd|secret|token|api[_\-]?key|x-api-key)\s*[=:]\s*\S+)",
     re.IGNORECASE,
 )
 
@@ -116,47 +119,72 @@ def read_chain_tip(ledger_path: Path):
 
 HOOK_EVENTS = ("UserPromptSubmit", "PostToolUse", "Stop", "SubagentStop", "Notification",
                "SessionStart", "SessionEnd", "PreCompact")
-QUIET_EVENTS = ("UserPromptSubmit", "SessionStart")  # their stdout would be added to Claude's context
+
+
+def _home_rel(p) -> str:
+    s = str(p or "")
+    h = str(Path.home())
+    return "~" + s[len(h):] if s.startswith(h) else s
 
 
 def tool_detail(evt: dict) -> str:
-    """One short, sanitized line saying WHAT a tool call did (descriptions and paths, never file contents)."""
+    """One short, sanitized line saying WHAT a tool call did: descriptions, home-relative paths, scheme://host/path of
+    URLs, and argument NAMES. Never command text, file contents, search strings or query strings."""
+    import urllib.parse
     ti = evt.get("tool_input") if isinstance(evt.get("tool_input"), dict) else {}
     name = str(evt.get("tool_name") or "")
     pick = None
     if name == "Bash":
-        pick = ti.get("description") or ti.get("command")
+        words = str(ti.get("command") or "").split()
+        pick = ti.get("description") or (("bash: " + os.path.basename(words[0])) if words else "bash")
     elif name in ("Read", "Write", "Edit", "NotebookEdit"):
-        pick = ti.get("file_path") or ti.get("notebook_path")
+        pick = name.lower() + " " + _home_rel(ti.get("file_path") or ti.get("notebook_path"))
     elif name in ("Agent", "Task", "Monitor"):
         pick = ti.get("description")
     elif name == "Skill":
         pick = ti.get("skill")
     elif name in ("Grep", "Glob"):
-        pick = ti.get("pattern")
-    elif name in ("WebFetch", "WebSearch"):
-        pick = ti.get("url") or ti.get("query")
+        pick = f"{name.lower()} pattern ({len(str(ti.get('pattern') or ''))} chars)"
+    elif name == "WebFetch":
+        try:
+            u = urllib.parse.urlsplit(str(ti.get("url") or ""))
+            pick = f"fetch {u.scheme}://{u.hostname or ''}{u.path}"
+        except Exception:
+            pick = "fetch (unparsable url)"
+    elif name == "WebSearch":
+        pick = f"web search ({len(str(ti.get('query') or ''))} chars)"
     elif name.startswith("mcp__"):
         pick = name.split("__")[-1] + "(" + ",".join(sorted(ti)[:6]) + ")"
+    elif ti:
+        pick = name + "(" + ",".join(sorted(ti)[:6]) + ")"
     if not pick:
-        for k in ("source", "trigger", "reason", "agent_type"):
+        for k in ("source", "trigger", "reason", "agent_type", "notification_type"):
             if evt.get(k):
                 pick = f"{k}={evt.get(k)}"
                 break
     return sanitize(pick or "", 160)
 
 
+LOCK_WAIT_S = 3.0
+
+
 def append_double_ledger(ledger_path: Path, action_obj: dict, summary_text: str):
-    """Append one action+summary pair. Holds an exclusive lock on the ledger from reading the tip to the write, so
-    hooks fired at the same moment (parallel tool calls, several sessions) cannot fork the chain."""
+    """Append one action+summary pair under an exclusive lock held from reading the tip to the write, so hooks fired
+    at the same moment cannot fork the chain. Waits at most LOCK_WAIT_S for the lock, then raises TimeoutError (the
+    hook skips the event rather than stall Claude Code). The lock is released when the file is closed."""
     import fcntl
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     with ledger_path.open("a", encoding="utf-8") as lockf:
-        fcntl.flock(lockf, fcntl.LOCK_EX)
-        try:
-            return _append_pair_locked(ledger_path, lockf, action_obj, summary_text)
-        finally:
-            fcntl.flock(lockf, fcntl.LOCK_UN)
+        deadline = time.monotonic() + LOCK_WAIT_S
+        while True:
+            try:
+                fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except (BlockingIOError, PermissionError):
+                if time.monotonic() > deadline:
+                    raise TimeoutError("ledger lock busy")
+                time.sleep(0.02)
+        return _append_pair_locked(ledger_path, lockf, action_obj, summary_text)
 
 
 def _append_pair_locked(ledger_path: Path, out, action_obj: dict, summary_text: str):
@@ -190,39 +218,64 @@ def _append_pair_locked(ledger_path: Path, out, action_obj: dict, summary_text: 
     }
     b2["hash"] = canonical_hash(b2)
 
-    out.write(json.dumps(b1, sort_keys=True) + "\n" + json.dumps(b2, sort_keys=True) + "\n")
+    with ledger_path.open("rb") as r:  # never glue a pair onto a last line that lost its newline
+        r.seek(0, os.SEEK_END)
+        need_nl = False
+        if r.tell() > 0:
+            r.seek(-1, os.SEEK_END)
+            need_nl = r.read(1) != b"\n"
+    out.write(("\n" if need_nl else "") + json.dumps(b1, sort_keys=True) + "\n" + json.dumps(b2, sort_keys=True) + "\n")
     out.flush()
     return b1, b2
 
 
+# The only forks allowed: 6 written by concurrent hooks before the append lock existed (2026-12-04/05). Frozen; any
+# other fork is INVALID.
+PRE_LOCK_FORKS = frozenset({
+    "a925d0a289690ba20af6a92d50231e7b8efa789dba4666f7ed330938a46cf3a5",
+    "0f5beffbb9dc993d506256e7d52e2fc32305f9079f91c3fa939b5b043b091137",
+    "d1f24b462bbee6fdbfc4dcd78ef9054853646385cc5b7a235df91fc3e489be33",
+    "49e6bf3237c11c1d64bd7cf06738c7c077bc7d73486d4db9bf0cc3209436735a",
+    "82fc357dc3c0b0d8b3d5cdc6bf29b0e54a1e0c9355c123fc40840842435db9d6",
+    "e815d3748d10699b1c7a05f1aed9d17a14748f0e78307dad8c82f2b30119b85e",
+})
+
+
 def verify_ledger(ledger_path: Path) -> dict:
+    """VALID = one unbroken chain. VALID-FORKED = every hash reproduces, every block's height is its parent's height + 1,
+    and the only forks are the frozen PRE_LOCK_FORKS (nothing was rewritten). INVALID = a hash that does not reproduce,
+    a duplicate or orphan block, a height that does not follow its parent, any new fork, or an unparsable line."""
     if not ledger_path.exists():
         return {"status": "EMPTY", "height": -1, "blocks": 0, "tip": GENESIS_PREV}
-    """VALID = one unbroken chain. VALID-FORKED = every hash reproduces and every block links to an earlier block, but
-    concurrent writers (before the append lock existed) forked it at the listed lines; nothing was rewritten.
-    INVALID = a hash does not reproduce or a block links to nothing earlier."""
-    prev = GENESIS_PREV
-    tip = GENESIS_PREV
-    count = 0
-    seen = {GENESIS_PREV}
+    prev, tip, tip_height, count = GENESIS_PREV, GENESIS_PREV, -1, 0
+    heights = {GENESIS_PREV: -1}
     forks = []
-    with ledger_path.open("r", encoding="utf-8") as f:
+    with ledger_path.open("r", encoding="utf-8", errors="replace") as f:
         for line in f:
             s = line.strip()
             if not s:
                 continue
-            b = json.loads(s)
-            if b.get("hash") != canonical_hash(b):
-                return {"status": "INVALID", "reason": f"hash mismatch at line {count + 1}"}
-            if b.get("prev_hash") != prev:
-                if b.get("prev_hash") not in seen:
-                    return {"status": "INVALID", "reason": f"prev_hash links to no earlier block at line {count + 1}"}
-                forks.append({"line": count + 1, "timestamp": b.get("timestamp")})
-            prev = b["hash"]
-            seen.add(prev)
-            tip = prev
             count += 1
-    out = {"status": "VALID" if not forks else "VALID-FORKED", "height": count - 1, "blocks": count, "tip": tip}
+            try:
+                b = json.loads(s)
+            except ValueError:
+                return {"status": "INVALID", "reason": f"unparsable line {count}"}
+            h, ph = b.get("hash"), b.get("prev_hash")
+            if h != canonical_hash(b):
+                return {"status": "INVALID", "reason": f"hash mismatch at line {count}"}
+            if h in heights:
+                return {"status": "INVALID", "reason": f"duplicate block at line {count}"}
+            if ph not in heights:
+                return {"status": "INVALID", "reason": f"prev_hash links to no earlier block at line {count}"}
+            if b.get("height") != heights[ph] + 1:
+                return {"status": "INVALID", "reason": f"height does not follow its parent at line {count}"}
+            if ph != prev:
+                if h not in PRE_LOCK_FORKS:
+                    return {"status": "INVALID", "reason": f"new fork at line {count}"}
+                forks.append({"line": count, "timestamp": b.get("timestamp")})
+            heights[h] = b["height"]
+            prev, tip, tip_height = h, h, b["height"]
+    out = {"status": "VALID" if not forks else "VALID-FORKED", "height": tip_height, "blocks": count, "tip": tip}
     if forks:
         out.update({"forks": len(forks), "last_fork": forks[-1]})
     return out
@@ -258,6 +311,13 @@ def _rel(target: Path, start: Path) -> str:
     return os.path.relpath(str(target), str(start)).replace(os.sep, "/")
 
 
+def _atomic_write(path: Path, text: str) -> None:
+    """Write via a temp file + rename, so a concurrent reader never sees a torn file."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def host_state_path(roots: dict, host: str) -> Path:
     """Per-host, UNTRACKED live state (root .gitignore ignores state/)."""
     return roots["gbotar0"] / "state" / f"claude-backend.{host}.json"
@@ -281,7 +341,7 @@ def write_host_state(host: str, roots: dict, last_event: dict) -> None:
             "last_action": last_event,
             "feed": "00-Olympus/bridge/claude-actions.jsonl",
         }
-        sp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        _atomic_write(sp, json.dumps(payload, indent=2) + "\n")
     except Exception:
         pass
 
@@ -290,19 +350,22 @@ def write_app_pointers(host: str, roots: dict, last_event: dict = None) -> int:
     """Tracked pointer files carry FIXED content (relative paths, no host name, no timestamp);
     live events go to the bridge feed and the per-host untracked state file. A pointer is
     rewritten only when its content actually changes."""
-    g = roots["gbotar0"]
+    g = roots["gbotar0"].resolve()
     count = 0
     for name, path in discover_app_dirs(roots):
         ptr_file = path / "claude-backend.json"
+        # relative paths are computed from the folder the pointer really lives in: an app linked into
+        # bot-repos/ by a symlink keeps its pointer in the link's target, elsewhere on the Desktop
+        base = path.resolve()
         payload = {
             "schema": "gbotar0.claude-backend-pointer/v2",
             "app": name,
             "enabled": True,
-            "bridge_app": _rel(g / "apps" / "claude-backend-bridge", path),
-            "rhizome_bridge": _rel(g / "00-Olympus" / "bridge" / "RHIZOME-BRIDGE.json", path),
-            "realtime_feed": _rel(g / "00-Olympus" / "bridge" / "claude-actions.jsonl", path),
-            "cosmos_ledger": _rel(g / "apps" / "claude-backend-bridge" / "ledger" / "cosmos_chain.jsonl", path),
-            "host_state_template": _rel(g / "state", path) + "/claude-backend.{host}.json",
+            "bridge_app": _rel(g / "apps" / "claude-backend-bridge", base),
+            "rhizome_bridge": _rel(g / "00-Olympus" / "bridge" / "RHIZOME-BRIDGE.json", base),
+            "realtime_feed": _rel(g / "00-Olympus" / "bridge" / "claude-actions.jsonl", base),
+            "cosmos_ledger": _rel(g / "apps" / "claude-backend-bridge" / "ledger" / "cosmos_chain.jsonl", base),
+            "host_state_template": _rel(g / "state", base) + "/claude-backend.{host}.json",
             "chain_id": CHAIN_ID,
         }
         text = json.dumps(payload, indent=2) + "\n"
@@ -342,6 +405,15 @@ def maybe_trigger_studio_sync(host: str, roots: dict):
 
 
 def cmd_hook():
+    """Never raises: a busy lock, an unreadable tip or any other error skips this one event (logged to stderr,
+    which the wrapper sends to ~/.cache/claude-backend-hook.err) instead of disturbing Claude Code."""
+    try:
+        _hook_impl()
+    except Exception as e:
+        sys.stderr.write(f"{datetime.now(timezone.utc).isoformat()} claude_bridge hook skipped: {type(e).__name__}: {e}\n")
+
+
+def _hook_impl():
     host = detect_host()
     roots = get_roots(host)
     g = roots["gbotar0"]
@@ -360,7 +432,8 @@ def cmd_hook():
     tool_name = sanitize(evt.get("tool_name") or "", 64)
     session_id = sanitize(evt.get("session_id") or "", 64)
     cwd = sanitize(evt.get("cwd") or os.getcwd(), 180)
-    prompt_snip = sanitize(evt.get("prompt") or evt.get("message") or "", 160)
+    prompt_snip = sanitize(evt.get("prompt") or "", 160)
+    note_snip = sanitize(evt.get("message") or "", 160)
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today = ts[:10]
 
@@ -379,6 +452,8 @@ def cmd_hook():
         detail = f"tool={tool_name}" + (f": {what[:120]}" if what else "")
     elif prompt_snip:
         detail = f"prompt='{prompt_snip[:80]}'"
+    elif note_snip:
+        detail = f"message='{note_snip[:80]}'"
     else:
         detail = what or f"cwd={cwd}"
     summary = f"On {today}, Claude Code on {host} triggered {hook_name} ({detail}) and propagated the event across all wired apps."
@@ -404,8 +479,7 @@ def cmd_hook():
 
     write_app_pointers(host, roots, last_event=feed_entry)
     maybe_trigger_studio_sync(host, roots)
-    if hook_name not in QUIET_EVENTS:
-        print(json.dumps({"ok": True, "actionId": b1["actionId"], "host": host}))
+    # nothing is printed in hook mode: Claude Code reads hook stdout as control output / context
 
 
 def tasks_state_path(roots: dict, host: str) -> Path:
@@ -457,19 +531,24 @@ def cmd_log(argv: list):
                   "task": task, "task_status": status, "summary": summary}
     with (g / "00-Olympus" / "bridge" / "claude-actions.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(feed_entry, sort_keys=True) + "\n")
+    import fcntl
     tp = tasks_state_path(roots, host)
+    tp.parent.mkdir(parents=True, exist_ok=True)
+    lk = open(str(tp) + ".lock", "a")  # serializes read-modify-write of the registry; released on close
+    fcntl.flock(lk, fcntl.LOCK_EX)
     try:
         st = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else {}
-    except Exception:
+    except ValueError:
+        os.replace(tp, tp.with_name(f"{tp.name}.corrupt-{int(time.time())}"))  # kept for inspection, never wiped
         st = {}
     tasks = st.get("tasks", {})
     t = tasks.get(task, {"first_seen": ts, "events": []})
     t.update({"status": status, "updated_at": ts, "last_summary": text, "session_id": action_obj["session_id"]})
     t["events"] = (t.get("events", []) + [{"at": ts, "status": status, "summary": text, "actionId": b1["actionId"]}])[-25:]
     tasks[task] = t
-    tp.parent.mkdir(parents=True, exist_ok=True)
-    tp.write_text(json.dumps({"schema": "gbotar0.claude-tasks/v1", "host": host, "updated_at": ts,
-                              "tasks": tasks}, indent=2) + "\n", encoding="utf-8")
+    _atomic_write(tp, json.dumps({"schema": "gbotar0.claude-tasks/v1", "host": host, "updated_at": ts,
+                                  "tasks": tasks}, indent=2) + "\n")
+    lk.close()
     write_app_pointers(host, roots, last_event=feed_entry)
     print(json.dumps({"ok": True, "actionId": b1["actionId"], "task": task, "status": status}))
 
@@ -485,8 +564,9 @@ def cmd_install_hooks():
     hook_bin = bin_dir / "claude-backend-hook"
     hook_bin.write_text(
         f"""#!/usr/bin/env bash
-set -uo pipefail
-exec python3 "{bridge_script}" hook || true
+# Claude backend bridge hook. Never blocks Claude Code: output is discarded, errors go to a log, exit is always 0.
+python3 "{bridge_script}" hook >/dev/null 2>>"$HOME/.cache/claude-backend-hook.err"
+exit 0
 """,
         encoding="utf-8",
     )
@@ -535,7 +615,7 @@ exec python3 "{bridge_script}" hook || true
 - Hub & Bridge manifest: `{roots['gbotar0'] / '00-Olympus' / 'bridge' / 'RHIZOME-BRIDGE.json'}`
 - Shared real-time Claude action feed: `{roots['gbotar0'] / '00-Olympus' / 'bridge' / 'claude-actions.jsonl'}`
 - Claude bridge double-ledger (`{CHAIN_ID}`): `{roots['gbotar0'] / 'apps' / 'claude-backend-bridge' / 'ledger' / 'cosmos_chain.jsonl'}`
-- Lifecycle hooks (`UserPromptSubmit`, `PostToolUse`, `Stop`) automatically log every Claude action write-forward and refresh `claude-backend.json` across `GbotAR0`, `GbotAR0/apps/*`, `Chaucer`, `bot-repos/*`, and `Fotos - Fam`.
+- Lifecycle hooks (`UserPromptSubmit`, `PostToolUse`, `Stop`, `SubagentStop`, `Notification`, `SessionStart`, `SessionEnd`, `PreCompact`) automatically log every Claude action write-forward and refresh `claude-backend.json` across `GbotAR0`, `GbotAR0/apps/*`, `Chaucer`, `bot-repos/*`, and `Fotos - Fam`.
 - Guardrails: write-forward only, zero deletions, never touch `AG_NG_GITHUB_TOKEN` or merge private `AGNG2` history into public repos.
 {end_marker}"""
 
@@ -577,12 +657,13 @@ def cmd_verify():
     v = verify_ledger(ledger_path)
     settings_file = Path.home() / ".claude" / "settings.json"
     hooks_ok = False
+    missing = list(HOOK_EVENTS)
     if settings_file.exists():
         try:
             s = json.loads(settings_file.read_text(encoding="utf-8"))
             h = s.get("hooks", {})
-            hooks_ok = all(ev in h for ev in ("UserPromptSubmit", "PostToolUse", "Stop"))
             missing = [ev for ev in HOOK_EVENTS if ev not in h]
+            hooks_ok = not missing
         except Exception:
             hooks_ok = False
     targets = discover_app_dirs(roots)
@@ -598,7 +679,7 @@ def cmd_verify():
                 "host": host,
                 "hook_bin_exists": Path(HOOK_CMD).exists(),
                 "settings_hooks_ok": hooks_ok,
-                "hook_events_missing": locals().get("missing", list(HOOK_EVENTS)),
+                "hook_events_missing": missing,
                 "wired_apps": wired,
                 "total_discovered_apps": len(targets),
                 "tasks_tracked": {k: t.get("status") for k, t in tasks.items()},
