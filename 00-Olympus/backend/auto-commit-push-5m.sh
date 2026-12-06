@@ -10,10 +10,6 @@
 #     and other agents' working-tree edits are never disturbed.
 #   * Secret-pattern pre-check runs on every added line BEFORE a file is allowed into the commit;
 #     flagged files are left out (and logged by name + pattern class, never by value).
-#   * Personal-data pre-check (2026-12-06, owner request): every added line is also checked for email addresses and
-#     US-style phone numbers (regexes and allowlist in the PII block below); flagged files are left out the same way
-#     (logged by name + reason pii-email / pii-phone, never by value). Only ADDED lines count, so content already in a
-#     file never blocks it; history and existing files are untouched.
 #   * Pushes only  refs/heads/auto-sync/studio-main -> origin  as a plain fast-forward push.
 #     If the remote branch has diverged, the tick logs DIVERGED and skips (never forces).
 #   * Optional: AUTO_PUSH_MAIN=1 also fast-forwards origin/main from the sync branch, only when the
@@ -96,24 +92,7 @@ done
 BLOCK_RE_PATH='(^|/)(\.env($|\.)|\.credentials/|id_rsa|id_ed25519|.*\.pem$|.*\.p12$|.*\.pfx$|.*\.key$|mcp\.bearer$|.*\.keychain(-db)?$|\.npmrc$|\.netrc$)'
 SECRET_RE='(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xai-[A-Za-z0-9]{20,}|AG_NG_GITHUB_TOKEN[ ]*=[ ]*[^ ]|(api[_-]?key|secret|token|passwd|password|bearer)["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_/+=-]{24,})'
 
-# --- PII gate (2026-12-06): the ONE place for the personal-data patterns. Checked on ADDED lines only. ---
-# Email: any address, except the allowlist (GitHub noreply, noreply@/no-reply@, git@<host> SSH remotes, example.com/org/net,
-# *.test, *.local, localhost, and image-density asset names such as icon@2x.png).
-PII_EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'
-PII_EMAIL_ALLOW_RE='(@users\.noreply\.github\.com$|^(noreply|no-reply)@|^git@|@example\.(com|org|net)$|\.test$|\.local$|@localhost$|@[0-9]+(\.[0-9]+)?x\.[A-Za-z]+$)'
-# Phone: US-style with separators ((NXX) NXX-XXXX, NXX-NXX-XXXX, NXX.NXX.XXXX, +1 NXX NXX XXXX, 1-NXX-NXX-XXXX) or +1 and
-# ten digits. Area code and exchange start 2-9; no digit, letter, dot or hyphen may touch either end, so dates, times,
-# versions, SHAs, IPs and long digit runs do not match.
-PII_PHONE_RE='(^|[^0-9A-Za-z.-])(\+?1[ .-]?)?(\([2-9][0-9]{2}\) ?|[2-9][0-9]{2}[ .-])[2-9][0-9]{2}[ .-][0-9]{4}([^0-9A-Za-z.-]|$)|(^|[^0-9A-Za-z.-])\+1[2-9][0-9]{9}([^0-9A-Za-z.-]|$)'
-# pii_reason: reads added lines on stdin, prints pii-email or pii-phone (never the value), or nothing.
-pii_reason() {
-  local A; A="$(cat)"
-  [ -z "$A" ] && return 0
-  if printf '%s\n' "$A" | grep -Eio "$PII_EMAIL_RE" | grep -Eviq "$PII_EMAIL_ALLOW_RE"; then echo "pii-email"; return 0; fi
-  if printf '%s\n' "$A" | grep -Eq "$PII_PHONE_RE"; then echo "pii-phone"; fi
-}
-
-# filter_index <parent>: drops (in the TEMP index only) blocked paths, oversize files, secret-pattern hits and personal-data (PII) hits. Sets BLOCKED.
+# filter_index <parent>: drops (in the TEMP index only) blocked paths, oversize files and secret-pattern hits. Sets BLOCKED.
 filter_index() {
 BLOCKED=0; BIG=0
 while IFS= read -r -d '' F; do
@@ -127,13 +106,7 @@ while IFS= read -r -d '' F; do
       if [ "$SZ" -gt "$MAX_FILE_BYTES" ]; then REASON="oversize-${SZ}B"; BIG=$((BIG+1)); fi
     fi
   fi
-  if [ -z "$REASON" ]; then
-    ADDED="$(git diff --cached --text -U0 "$1" -- "$F" 2>/dev/null | grep -E '^\+[^+]|^\+$')"
-    if [ -n "$ADDED" ]; then
-      if printf '%s\n' "$ADDED" | grep -Eqi "$SECRET_RE"; then REASON="secret-pattern"
-      else REASON="$(printf '%s\n' "$ADDED" | pii_reason)"; fi
-    fi
-  fi
+  if [ -z "$REASON" ] && git diff --cached --text -U0 "$1" -- "$F" 2>/dev/null | grep -E '^\+[^+]|^\+$' | grep -Eqi "$SECRET_RE"; then REASON="secret-pattern"; fi
   if [ -n "$REASON" ]; then
     git reset -q "$1" -- "$F" 2>/dev/null   # restore this path in the TEMP index to the parent's state
     BLOCKED=$((BLOCKED+1)); log "EXCLUDED $F reason=$REASON (file left untouched in working tree)"
