@@ -5,7 +5,7 @@
     {
       "id": "CB-01",
       "priority": "P0",
-      "title": "Keep Claude Code lifecycle hooks wired on Studio, Mini, Air, and Box",
+      "title": "Keep Claude Code lifecycle hooks wired on Studio, Mini, Air, and Box (8 events: UserPromptSubmit, PostToolUse, Stop, SubagentStop, Notification, SessionStart, SessionEnd, PreCompact)",
       "status": "active"
     },
     {
@@ -17,8 +17,38 @@
     {
       "id": "CB-03",
       "priority": "P1",
-      "title": "Verify double-ledger cosmos_chain.jsonl integrity (VALID) after writes",
+      "title": "Verify double-ledger cosmos_chain.jsonl integrity after writes (VALID, or VALID-FORKED for forks written before the append lock)",
       "status": "active"
+    },
+    {
+      "id": "CB-04",
+      "priority": "P0",
+      "title": "Record every running task's milestones on Cosmos with `claude_bridge.py log` (TaskEvent pair + feed + state/claude-tasks.{host}.json)",
+      "status": "active"
+    },
+    {
+      "id": "CB-05",
+      "priority": "P0",
+      "title": "Serialize ledger appends with an exclusive lock so parallel hooks cannot fork the chain",
+      "status": "done"
+    },
+    {
+      "id": "CB-06",
+      "priority": "P1",
+      "title": "Say what each action did: sanitized tool_detail on every hook entry (descriptions and paths, never contents)",
+      "status": "done"
+    },
+    {
+      "id": "CB-07",
+      "priority": "P0",
+      "title": "Harden after review: tool_detail never stores command text, search strings or URL queries; wider token redaction; 3 s lock timeout; no append after a torn line; strict verify (only the 6 pre-lock forks allowed); locked, atomic task registry; hook prints nothing and always exits 0",
+      "status": "done"
+    },
+    {
+      "id": "CB-08",
+      "priority": "P1",
+      "title": "Audit the Mini, Air and Box ledgers: run verify on each host, review any forks it lists as UNAUDITED-FORKS, and add each ledger's frozen PRE_LOCK_FORKS set (keyed by its first block)",
+      "status": "pending"
     }
   ]
 }
