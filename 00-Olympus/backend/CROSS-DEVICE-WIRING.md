@@ -26,6 +26,9 @@ and `iCloud Drive/Chaucer/REALTIME/olympus-events.ndjson` (iCloud then carries i
 - `inbox-watcher.js` (nohup): polls iCloud `Chaucer/REALTIME/inbox-*/` every 2 s, POSTs each new file to the hub, never moves/deletes
   files, local sha256 ledger `00-Olympus/state/inbox-watcher-ledger.ndjson`.
 - `run-autocommit-loop.sh` (nohup): runs `auto-commit-push-5m.sh` every 300 s from a TCC-privileged process until FDA is granted.
+  Each tick leaves out any file whose new lines match the secret patterns or, since 2026-12-06, add an email address
+  (noreply, `git@` remotes and example/test/local domains are allowed) or a US-style phone number; it logs the file
+  name and reason (`pii-email`, `pii-phone`) to `auto-commit-5m.log`, never the value.
 
 ## Emitter usage (any host with bash+curl+perl)
 ```
