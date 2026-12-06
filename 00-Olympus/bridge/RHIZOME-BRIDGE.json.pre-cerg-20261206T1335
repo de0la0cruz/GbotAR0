@@ -1,0 +1,421 @@
+{
+  "schema": "gbotar0.rhizome-bridge/v1",
+  "name": "Rhizomic Bridge — GbotAR0 x Chaucer x AGNG2",
+  "created": "2026-12-03 16:15 ET",
+  "authority": "Edgar de la Cruz, group room 2026-12-03 3:55 PM ET: link Chaucer GitHub tree on all hosts and bridge GbotAR0, Chaucer and AGNG2 into one bridged app with double-ledger Cosmos chains.",
+  "sop": "SOP-GitArchitecture.md (GbotAR0 root): separate repos, zero merged histories, links by manifest only, AGNG2 never vendored, AG_NG_GITHUB_TOKEN never touched.",
+  "hub": "GbotAR0",
+  "nodes": {
+    "GbotAR0": {
+      "role": "hub / relay",
+      "repo": "https://github.com/de0la0cruz/GbotAR0.git",
+      "branch": "main",
+      "visibility": "public",
+      "paths": {
+        "studio": "~/Desktop/GbotAR0",
+        "mini": "~/Desktop/GbotAR0",
+        "air": "~/Desktop/GbotAR0",
+        "box": "/workspace/GbotAR0",
+        "icloud": "iCloud Drive/GbotAR0 (folder mirror)"
+      },
+      "cosmos": {
+        "chain_id": "gbotar0-cosmos-1",
+        "ledger": "00-Olympus/cosmos/cosmos-ledger.jsonl",
+        "config": "00-Olympus/cosmos/cosmos-config.json",
+        "mode": "LIVE",
+        "double_ledger": true
+      },
+      "git_mesh": "branch git-mesh (manifest.json + parity/<host>.json), 60 s loop 00-Olympus/tools/git-mesh-sync.sh"
+    },
+    "Chaucer": {
+      "role": "archive + 188-app suite",
+      "repo": "one private app",
+      "branch": "main",
+      "visibility": "public",
+      "paths": {
+        "studio": "~/Desktop/Chaucer",
+        "mini": "~/Desktop/Chaucer",
+        "air": "~/Desktop/Chaucer",
+        "box": "/workspace/chaucer (alias /workspace/Chaucer)",
+        "icloud": "iCloud Drive/Chaucer (folder mirror, no .git)"
+      },
+      "cosmos": {
+        "chain_id": "chaucer-cosmos-organism",
+        "ledger": "Cosmos Organism/ledger/cosmos-ledger.jsonl",
+        "working_mirror": "Apps/cosmos-underground-ledger.jsonl",
+        "config": "Cosmos Organism/cosmos-config.json",
+        "mode": "LIVE",
+        "double_ledger": true,
+        "public_push_note": "the ledger is tracked by the tree but its newer entries are NOT pushed to the public repo by this bridge (private names); it mirrors host-to-host only."
+      },
+      "gitignore": "Gallery/, images, audio/video, *.pdf, *.zip, *.db, secrets and volatile Cosmos mirrors stay out of the tree"
+    },
+    "AGNG2": {
+      "role": "separate corpus/maintainer tree (private boundary)",
+      "repo": "https://github.com/de0la0cruz/agng-corpus-architect.git (private; referenced, never mirrored)",
+      "pointer_in_hub": "GbotAR0/apps/agng2-maintainer (clean pointer only)",
+      "paths": {
+        "studio": "~/Desktop/openai-codex-execution-prompt-ag-ng-2 (canonical)",
+        "note": "AGNG2 Maintainer owns its 4-host mirrors; this bridge reads nothing beyond the ledger tip"
+      },
+      "cosmos": {
+        "chain_id": "agng2-ledger-1",
+        "height": 23,
+        "tip_hash_prefix": "65c7c2d440d0",
+        "verified": "VALID (read-only check of AGNG2 Maintainer's report and Studio ledger tail, 2026-12-03 ~16:05 ET)",
+        "ledger": "realtime/ledger/cosmos_chain.jsonl (read-only reference; owned by AGNG2 Maintainer)",
+        "mode": "VALID",
+        "double_ledger": true,
+        "green": false,
+        "live": false,
+        "tip": "9aca5d719ff7"
+      },
+      "boundary": "no AGNG2 files, history, keys or tokens are copied; AG_NG_GITHUB_TOKEN never read"
+    },
+    "edgardaiappswebsite": {
+      "role": "owner control room website (Cloudflare Workers + Agents SDK)",
+      "repo": "https://github.com/de0la0cruz/edgardaiappswebsite.git",
+      "branch": "main",
+      "visibility": "public",
+      "live_url": "https://edgar-ai-apps.edgaraiapps.workers.dev",
+      "paths": {
+        "studio": "~/Desktop/Edgar's AI Applications/edgardaiappswebsite",
+        "mini": "~/Desktop/Edgar's AI Applications/edgardaiappswebsite",
+        "air": "~/Desktop/Edgar's AI Applications/edgardaiappswebsite",
+        "box": "/workspace/edgars-ai-applications/edgardaiappswebsite",
+        "icloud": "iCloud Drive/Edgar's AI Applications/edgardaiappswebsite"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "GbotAR0",
+      "to": "Chaucer",
+      "type": "git-mesh registry link (manifest rev 2, link=true)",
+      "how": "00-Olympus/state/git-mesh-manifest.json + branch git-mesh"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "AGNG2",
+      "type": "external reference (EXTERNAL-REPOS.md + apps/agng2-maintainer pointer)",
+      "how": "manifest only, never submodule/subtree"
+    },
+    {
+      "from": "Chaucer",
+      "to": "AGNG2",
+      "type": "Cosmos cross-reference (tip hash only)",
+      "how": "BRIDGE.json"
+    },
+    {
+      "from": "chaucer-cosmos-organism",
+      "to": "gbotar0-cosmos-1",
+      "type": "cross-chain anchor",
+      "how": "each reconciliation pair carries the same actionId on both chains"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "master-teams",
+      "type": "manifest link (apps/master-teams)",
+      "how": "bridge-link.json + hub-index.json"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "master-team-1",
+      "type": "manifest link (apps/master-teams)",
+      "how": "bridge-link.json + hub-index.json"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "master-team-2",
+      "type": "manifest link (apps/master-teams)",
+      "how": "bridge-link.json + hub-index.json"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "master-team-3",
+      "type": "manifest link (apps/master-teams)",
+      "how": "bridge-link.json + hub-index.json"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "edgardaiappswebsite",
+      "type": "rhizomic pointer (separate tree)",
+      "how": "apps/edgardaiappswebsite-link.json; website heartbeats from all 4 hosts; registry from Edgar's AI Applications/00-schematics-and-audit/APPS-REGISTRY.json"
+    }
+  ],
+  "double_ledger": {
+    "rule": "entry A (action): source host, files, commits, SHA-256; entry B (documentation): one-sentence dated summary; same actionId; B.prev_hash = A.hash",
+    "auto_approve": true,
+    "mirror_approval_base_hosts": [
+      "mac-studio",
+      "box"
+    ]
+  },
+  "targets": [
+    "mac-studio",
+    "mac-mini",
+    "macbook-air",
+    "box",
+    "icloud"
+  ],
+  "guardrails": [
+    "zero deletions (except Edgar-approved Mini GbotAR0/Library cache, moved to Trash)",
+    "zero force-push",
+    "no merged histories",
+    "no secrets / PENDING-JOB-QUIZZES* in public repos",
+    "Mini kept above 5 GiB free"
+  ],
+  "bot_apps": {
+    "agng2-maintainer": {
+      "repo": "https://github.com/de0la0cruz/agng2-maintainer",
+      "head": "bdd4011",
+      "run_exe": true,
+      "cosmos_blocks": 2,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "email-calendar-ops": {
+      "repo": "https://github.com/de0la0cruz/email-calendar-ops",
+      "head": "2174e9c",
+      "run_exe": true,
+      "cosmos_blocks": 2,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "fotos-fam": {
+      "repo": "https://github.com/de0la0cruz/fotos-fam",
+      "head": "53afd91",
+      "run_exe": true,
+      "cosmos_blocks": 2,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)",
+      "private_mirror_app": {
+        "version": "v2.2.2-20261203",
+        "tool": "Fotos - Fam/bin/mirror-bundle.py",
+        "cosmos_chain": "fotosfam-ledger-1",
+        "cosmos_height": 288,
+        "cosmos_mode": "VALID",
+        "boundary": "private local 4-host only; zero PII in public repo"
+      }
+    },
+    "gbotq1-queue-manager": {
+      "repo": "https://github.com/de0la0cruz/gbotq1-queue-manager",
+      "head": "d06fa61",
+      "run_exe": true,
+      "cosmos_blocks": 2,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "gbots1-status-monitor": {
+      "repo": "https://github.com/de0la0cruz/gbots1-status-monitor",
+      "head": "e3cbeb0",
+      "run_exe": true,
+      "cosmos_blocks": 2,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "latest-in-ai": {
+      "repo": "https://github.com/de0la0cruz/latest-in-ai",
+      "head": "fe0d5d7",
+      "run_exe": true,
+      "cosmos_blocks": 13,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "pornotheologist": {
+      "repo": "https://github.com/de0la0cruz/pornotheologist",
+      "head": "9cac7e2",
+      "run_exe": true,
+      "cosmos_blocks": 6,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "regex-bot": {
+      "repo": "https://github.com/de0la0cruz/regex-bot",
+      "head": "afe5d75",
+      "run_exe": true,
+      "cosmos_blocks": 1,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "voice-memo-bot": {
+      "repo": "https://github.com/de0la0cruz/voice-memo-bot",
+      "head": "c3d7814",
+      "run_exe": true,
+      "cosmos_blocks": 2,
+      "cosmos_mode": "VALID",
+      "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+    },
+    "antigod-notgod-rhizombics-podcast": {
+      "repo": "https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast.git",
+      "branch": "main",
+      "visibility": "public",
+      "head": "580a33f",
+      "hub_pointer": "GbotAR0/apps/antigod-notgod-rhizombics-podcast",
+      "chain_id": "antigod-notgod-rhizombics-podcast-ledger-1",
+      "ledger_mode": "VALID",
+      "ledger_height": 2,
+      "run_exe": true,
+      "updated_at": "2026-12-03"
+    },
+    "ollama-local-models": {
+      "repo": "https://github.com/de0la0cruz/ollama-local-models",
+      "visibility": "private",
+      "path": "~/Desktop/Ollama local models (linked as bot-repos/ollama-local-models)",
+      "run_exe": true,
+      "default_model": "llama3.3:70b-32k",
+      "cosmos_chain": "ollama-local-models-ledger-1",
+      "cosmos_parent": "edgars-ai-applications-ledger-1",
+      "added": "2026-12-05"
+    },
+    "excuse-my-recursion": {
+      "repo": "https://github.com/de0la0cruz/EXCUSE-MY-RECURSION",
+      "pages": "https://de0la0cruz.github.io/EXCUSE-MY-RECURSION/",
+      "visibility": "public",
+      "path": "~/Desktop/EXCUSE MY RECURSION (linked as bot-repos/excuse-my-recursion)",
+      "run_exe": true,
+      "default_model": "llama3.3:70b-32k",
+      "cosmos_chain": "excuse-my-recursion-ledger-1",
+      "cosmos_parent": "edgars-ai-applications-ledger-1",
+      "added": "2026-12-05"
+    },
+    "rhizome-agents": {
+      "repo": "https://github.com/de0la0cruz/rhizome-agents",
+      "visibility": "private",
+      "path": "~/Desktop/Rhizome Agents (linked as bot-repos/rhizome-agents)",
+      "run_exe": true,
+      "default_model": "llama3.3:70b-32k",
+      "cosmos_chain": "rhizome-agents-ledger-1",
+      "cosmos_parent": "edgars-ai-applications-ledger-1",
+      "role": "parallel sub-agent fleet coordinator",
+      "added": "2026-12-05"
+    }
+  },
+  "mirror_sync_manifest": {
+    "updated_at": "2026-12-03T16:34:00-05:00",
+    "hosts": [
+      "Mac Studio",
+      "Mac Mini",
+      "MacBook Air",
+      "Linux Box"
+    ],
+    "includes": [
+      "GbotAR0",
+      "Chaucer",
+      "AGNG2 (private local-4-host)",
+      "Fotos - Fam v2.2.2-20261203 (private local-4-host)",
+      "agng2-maintainer",
+      "email-calendar-ops",
+      "fotos-fam",
+      "gbotq1-queue-manager",
+      "gbots1-status-monitor",
+      "latest-in-ai",
+      "pornotheologist",
+      "regex-bot",
+      "voice-memo-bot"
+    ],
+    "cosmos_rule": "Ledgers report VALID (hash-verified); LIVE reserved for verified running end-to-end services."
+  },
+  "claude_backend_bridge": {
+    "app_path": "apps/claude-backend-bridge",
+    "script": "apps/claude-backend-bridge/claude_bridge.py",
+    "hook_binary": "~/.local/bin/claude-backend-hook",
+    "hook_events": [
+      "UserPromptSubmit",
+      "PostToolUse",
+      "Stop"
+    ],
+    "realtime_feed": "00-Olympus/bridge/claude-actions.jsonl",
+    "cosmos_ledger": "apps/claude-backend-bridge/ledger/cosmos_chain.jsonl",
+    "chain_id": "claude-bridge-ledger-1",
+    "pointer_filename": "claude-backend.json",
+    "hosts": [
+      "studio",
+      "mini",
+      "air",
+      "box"
+    ],
+    "updated_at": "2026-12-03"
+  },
+  "voice_standard": {
+    "effective_date": "2026-12-03",
+    "provider": "ElevenLabs AI",
+    "tier": "Creator",
+    "route": "Chrome (signed-in web studio)",
+    "genders": [
+      "female",
+      "male"
+    ],
+    "languages": [
+      "French",
+      "English"
+    ],
+    "selection_rule": "As specified per video or podcast episode",
+    "scope": "All videos and podcasts across all apps, sub-apps, and all 4 hosts",
+    "sop_path": "SOP-ElevenLabs-Voice-Standard.md"
+  },
+  "updated_at": "2026-12-04T01:00:39Z",
+  "context_memory_bridge": {
+    "repo": "https://github.com/de0la0cruz/context-memory-bridge",
+    "raw_index": "https://raw.githubusercontent.com/de0la0cruz/context-memory-bridge/main/dumps/INDEX.json",
+    "head": "fd42cc1",
+    "ledger": "context-memory-bridge-ledger-1",
+    "ledger_height": 1,
+    "ledger_tip": "b10dc6e8e76b"
+  },
+  "master_teams": {
+    "hub": {
+      "repo": "https://github.com/de0la0cruz/master-teams",
+      "head": "f6f1ffb",
+      "ledger": {
+        "chain_id": "master-teams-ledger-1",
+        "status": "VALID",
+        "height": 1,
+        "tip": "5bbb34ff3054"
+      },
+      "gbotar0_path": "apps/master-teams/",
+      "hub_ids": "115-118"
+    },
+    "teams": {
+      "master-team-1": {
+        "repo": "https://github.com/de0la0cruz/master-team-1",
+        "head": "b9830db",
+        "ledger": {
+          "chain_id": "master-team-1-ledger-1",
+          "status": "VALID",
+          "height": 1,
+          "tip": "2c6fd81898e2"
+        },
+        "gbotar0_path": "apps/master-teams/master-team-1/",
+        "room_id": "39a3b79b-476b-4e77-99f0-b203a1c2d02f",
+        "hub_ids": "119-121"
+      },
+      "master-team-2": {
+        "repo": "https://github.com/de0la0cruz/master-team-2",
+        "head": "e17cb95",
+        "ledger": {
+          "chain_id": "master-team-2-ledger-1",
+          "status": "VALID",
+          "height": 1,
+          "tip": "7ad29ba47c22"
+        },
+        "gbotar0_path": "apps/master-teams/master-team-2/",
+        "room_id": "2ce80e88-d430-44ef-a979-b6a15c67ed13",
+        "hub_ids": "122-124"
+      },
+      "master-team-3": {
+        "repo": "https://github.com/de0la0cruz/master-team-3",
+        "head": "5dfb6dd",
+        "ledger": {
+          "chain_id": "master-team-3-ledger-1",
+          "status": "VALID",
+          "height": 1,
+          "tip": "01d0c190ae76"
+        },
+        "gbotar0_path": "apps/master-teams/master-team-3/",
+        "room_id": "9ecf18f5-958a-400c-89ea-6dd1892d4ad3",
+        "hub_ids": "125-127"
+      }
+    }
+  }
+}
