@@ -12,3 +12,8 @@
 **Cosmos:** desktop-dedup-2026-12-05 (Cosmos task), lane/T1-dedup-integrity: done
 
 Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and the Standing Git-Tree Update Rule. Every step is also on Cosmos (`claude-bridge-ledger-1`, task registry `state/claude-tasks.studio.json`, untracked). Write-forward only, zero deletions, no force-push.
+
+## Update 2 (2026-12-05 22:02 America/Detroit)
+
+- Resumed at the last seam again: the bridge review is closed after two fix rounds, the overnight duplicate-cleanup chain is hardened (T2), and uploads are serialized.
+- This round adds item 7 (a companion piece to item 6, written by Claude and also run on the local 70B model) and lanes L6 (source topology) and L7 (environment sweep).
