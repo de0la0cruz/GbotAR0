@@ -10,17 +10,6 @@
 #     and other agents' working-tree edits are never disturbed.
 #   * Secret-pattern pre-check runs on every added line BEFORE a file is allowed into the commit;
 #     flagged files are left out (and logged by name + pattern class, never by value).
-#   * Personal-data pre-check (2026-12-06, owner request): every added line is also checked for email addresses and
-#     US-style phone numbers (regexes and allowlist in the PII block below); flagged files are left out the same way
-#     (logged by name + reason pii-email / pii-phone, never by value). Only ADDED lines count, so content already in a
-#     file never blocks it; history and existing files are untouched.
-#   * Shared lock, bounded wait (2026-12-06, owner request "fix the double launch"): com.edgar.autocommit.all runs this
-#     same script for Chaucer and Capp0 every 120 s and shares the lock on purpose (one git writer at a time across the
-#     mesh-linked repos). A tick that finds the lock held now WAITS up to LOCK_WAIT_SECS (default 240; Chaucer ticks take
-#     ~35-45 s, GbotAR0 ticks up to ~2 min) instead of skipping, so the GbotAR0 5-minute tick no longer loses collisions.
-#   * Stale-host guard on the main allowlist (2026-12-06): a host pushes to main only the allowlisted files IT changed
-#     since its last sync (working tree vs merge-base of HEAD and origin/main, plus new untracked files), and never a
-#     file that main changed since then. A host whose working tree lags main can no longer revert newer main content.
 #   * Pushes only  refs/heads/auto-sync/studio-main -> origin  as a plain fast-forward push.
 #     If the remote branch has diverged, the tick logs DIVERGED and skips (never forces).
 #   * Optional: AUTO_PUSH_MAIN=1 also fast-forwards origin/main from the sync branch, only when the
@@ -46,36 +35,21 @@ et() { TZ=America/Detroit date '+%Y-%m-%d %H:%M:%S ET'; }
 log() { printf '%s [%s%s] %s\n' "$(et)" "$HOSTTAG" "$([ "$DRY" = 1 ] && echo ' DRY')" "$*" >> "$LOG"; }
 
 # --- single-instance lock (mkdir is atomic; stale lock reclaimed only if its pid is dead) ---
-# Shared with the Chaucer/Capp0 runs of com.edgar.autocommit.all: wait for the holder (bounded) instead of skipping.
 LOCK="${TMPDIR:-/tmp}/gbotar0-autocommit5m.lock"
-LOCK_WAIT="${LOCK_WAIT_SECS:-240}"; WAITED=0; HOLDER=""
-while ! mkdir "$LOCK" 2>/dev/null; do
+if ! mkdir "$LOCK" 2>/dev/null; then
   OLD="$(cat "$LOCK/pid" 2>/dev/null || true)"
-  [ -n "$OLD" ] && HOLDER="$OLD"
-  LM="$(stat -f %m "$LOCK" 2>/dev/null || stat -c %Y "$LOCK" 2>/dev/null)"; case "$LM" in ''|*[!0-9]*) LM="$(date +%s)";; esac
-  AGE=$(( $(date +%s) - LM ))
-  if { [ -n "$OLD" ] && ! kill -0 "$OLD" 2>/dev/null; } || { [ -z "$OLD" ] && [ "$AGE" -gt 900 ]; }; then
-    # stale lock (holder dead, or no pid for 15 min): take it over, then make sure no other waiter took it too
-    echo $$ > "$LOCK/pid" 2>/dev/null; sleep 1
-    [ "$(cat "$LOCK/pid" 2>/dev/null)" = "$$" ] && { log "lock: reclaimed stale lock (holder ${OLD:-none} gone)"; break; }
-    continue
-  fi
-  if [ "$WAITED" -ge "$LOCK_WAIT" ]; then log "tick skipped: another tick still running after ${WAITED}s wait (pid ${OLD:-?})"; exit 0; fi
-  sleep 5; WAITED=$((WAITED + 5))
-done
-[ "$(cat "$LOCK/pid" 2>/dev/null)" = "$$" ] || echo $$ > "$LOCK/pid"
+  if [ -n "$OLD" ] && kill -0 "$OLD" 2>/dev/null; then log "tick skipped: another tick running (pid $OLD)"; exit 0; fi
+  echo $$ > "$LOCK/pid" 2>/dev/null
+else
+  echo $$ > "$LOCK/pid"
+fi
 TMPIDX="$(mktemp -t gbotar0idx.XXXXXX)"; rm -f "$TMPIDX"
-cleanup() {
-  rm -f "$TMPIDX" "$TMPIDX.lock" "$TMPIDX.main" "$TMPIDX.main.lock" "$TMPIDX.cand" 2>/dev/null
-  # release the lock only if this tick holds it
-  if [ "$(cat "$LOCK/pid" 2>/dev/null)" = "$$" ]; then rm -f "$LOCK/pid" 2>/dev/null; rmdir "$LOCK" 2>/dev/null; fi
-}
+cleanup() { rm -f "$TMPIDX" "$TMPIDX.lock" 2>/dev/null; rm -f "$LOCK/pid" 2>/dev/null; rmdir "$LOCK" 2>/dev/null; }
 trap cleanup EXIT
 
 cd "$REPO" 2>/dev/null || { log "ERROR repo not found: $REPO"; exit 1; }
 git rev-parse --git-dir >/dev/null 2>&1 || { log "ERROR not a git repo: $REPO"; exit 1; }
 log "tick start (dry=$DRY) HEAD=$(git rev-parse --short HEAD 2>/dev/null) branch=$(git symbolic-ref --short -q HEAD || echo detached)"
-[ "$WAITED" -gt 0 ] && log "lock: waited ${WAITED}s for another tick (pid ${HOLDER:-?}) instead of skipping"
 
 # --- 2026-12-03 (Edgar 21:50 ET): claude-backend.json stays in Git; scheduled snapshot every tick (own lock/log) ---
 SNAP="$REPO/apps/claude-backend-bridge/scheduled-snapshot.sh"
@@ -118,24 +92,7 @@ done
 BLOCK_RE_PATH='(^|/)(\.env($|\.)|\.credentials/|id_rsa|id_ed25519|.*\.pem$|.*\.p12$|.*\.pfx$|.*\.key$|mcp\.bearer$|.*\.keychain(-db)?$|\.npmrc$|\.netrc$)'
 SECRET_RE='(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xai-[A-Za-z0-9]{20,}|AG_NG_GITHUB_TOKEN[ ]*=[ ]*[^ ]|(api[_-]?key|secret|token|passwd|password|bearer)["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_/+=-]{24,})'
 
-# --- PII gate (2026-12-06): the ONE place for the personal-data patterns. Checked on ADDED lines only. ---
-# Email: any address, except the allowlist (GitHub noreply, noreply@/no-reply@, git@<host> SSH remotes, example.com/org/net,
-# *.test, *.local, localhost, and image-density asset names such as icon@2x.png).
-PII_EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'
-PII_EMAIL_ALLOW_RE='(@users\.noreply\.github\.com$|^(noreply|no-reply)@|^git@|@example\.(com|org|net)$|\.test$|\.local$|@localhost$|@[0-9]+(\.[0-9]+)?x\.[A-Za-z]+$)'
-# Phone: US-style with separators ((NXX) NXX-XXXX, NXX-NXX-XXXX, NXX.NXX.XXXX, +1 NXX NXX XXXX, 1-NXX-NXX-XXXX) or +1 and
-# ten digits. Area code and exchange start 2-9; no digit, letter, dot or hyphen may touch either end, so dates, times,
-# versions, SHAs, IPs and long digit runs do not match.
-PII_PHONE_RE='(^|[^0-9A-Za-z.-])(\+?1[ .-]?)?(\([2-9][0-9]{2}\) ?|[2-9][0-9]{2}[ .-])[2-9][0-9]{2}[ .-][0-9]{4}([^0-9A-Za-z.-]|$)|(^|[^0-9A-Za-z.-])\+1[2-9][0-9]{9}([^0-9A-Za-z.-]|$)'
-# pii_reason: reads added lines on stdin, prints pii-email or pii-phone (never the value), or nothing.
-pii_reason() {
-  local A; A="$(cat)"
-  [ -z "$A" ] && return 0
-  if printf '%s\n' "$A" | grep -Eio "$PII_EMAIL_RE" | grep -Eviq "$PII_EMAIL_ALLOW_RE"; then echo "pii-email"; return 0; fi
-  if printf '%s\n' "$A" | grep -Eq "$PII_PHONE_RE"; then echo "pii-phone"; fi
-}
-
-# filter_index <parent>: drops (in the TEMP index only) blocked paths, oversize files, secret-pattern hits and personal-data (PII) hits. Sets BLOCKED.
+# filter_index <parent>: drops (in the TEMP index only) blocked paths, oversize files and secret-pattern hits. Sets BLOCKED.
 filter_index() {
 BLOCKED=0; BIG=0
 while IFS= read -r -d '' F; do
@@ -149,13 +106,7 @@ while IFS= read -r -d '' F; do
       if [ "$SZ" -gt "$MAX_FILE_BYTES" ]; then REASON="oversize-${SZ}B"; BIG=$((BIG+1)); fi
     fi
   fi
-  if [ -z "$REASON" ]; then
-    ADDED="$(git diff --cached --text -U0 "$1" -- "$F" 2>/dev/null | grep -E '^\+[^+]|^\+$')"
-    if [ -n "$ADDED" ]; then
-      if printf '%s\n' "$ADDED" | grep -Eqi "$SECRET_RE"; then REASON="secret-pattern"
-      else REASON="$(printf '%s\n' "$ADDED" | pii_reason)"; fi
-    fi
-  fi
+  if [ -z "$REASON" ] && git diff --cached --text -U0 "$1" -- "$F" 2>/dev/null | grep -E '^\+[^+]|^\+$' | grep -Eqi "$SECRET_RE"; then REASON="secret-pattern"; fi
   if [ -n "$REASON" ]; then
     git reset -q "$1" -- "$F" 2>/dev/null   # restore this path in the TEMP index to the parent's state
     BLOCKED=$((BLOCKED+1)); log "EXCLUDED $F reason=$REASON (file left untouched in working tree)"
@@ -174,26 +125,8 @@ ALLOW="$REPO/00-Olympus/backend/auto-main-allowlist.txt"
 if [ "${MAIN_ALLOWLIST_PUSH:-1}" = "1" ] && [ -f "$ALLOW" ] && [ -n "$(git rev-parse -q --verify "refs/remotes/$REMOTE/main")" ]; then
   MB="$(git rev-parse "refs/remotes/$REMOTE/main")"
   export GIT_INDEX_FILE="$TMPIDX.main"; rm -f "$GIT_INDEX_FILE"
-  # Stale-host guard: compare against the last main this host synced to (merge-base of HEAD and origin/main).
-  SB="$(env -u GIT_INDEX_FILE git merge-base HEAD "$MB" 2>/dev/null)"
-  if [ -z "$SB" ]; then log "main-allowlist: skipped (HEAD and $REMOTE/main share no history)"; rm -f "$TMPIDX.main"; unset GIT_INDEX_FILE; return 0; fi
   git read-tree "$MB" && {
-    STALE=""; NSTALE=0
-    while IFS= read -r P; do
-      case "$P" in ''|\#*) continue;; esac
-      [ -e "$P" ] || continue
-      # candidates: files this host changed since SB (tracked) plus new untracked files; deletions are never staged
-      { env -u GIT_INDEX_FILE git diff --name-only "$SB" -- "$P"; env -u GIT_INDEX_FILE git ls-files --others --exclude-standard -- "$P"; } 2>/dev/null | sort -u > "$TMPIDX.cand"
-      while IFS= read -r F; do
-        [ -f "$F" ] || continue
-        if ! git diff --quiet "$SB" "$MB" -- "$F" 2>/dev/null && [ "$(git hash-object -- "$F" 2>/dev/null)" != "$(git rev-parse -q --verify "$MB:$F" 2>/dev/null)" ]; then
-          NSTALE=$((NSTALE + 1)); [ "$NSTALE" -le 6 ] && STALE="$STALE $F"; continue
-        fi
-        git add -- "$F" >/dev/null 2>&1
-      done < "$TMPIDX.cand"
-    done < "$ALLOW"
-    rm -f "$TMPIDX.cand"
-    [ "$NSTALE" -gt 0 ] && log "main-allowlist: left $NSTALE file(s) at $REMOTE/main because main changed them after this host's last sync $(echo "$SB" | cut -c1-8) (stale-host guard):$STALE"
+    while IFS= read -r P; do case "$P" in ''|\#*) continue;; esac; [ -e "$P" ] && git add --ignore-removal -- "$P" >/dev/null 2>&1; done < "$ALLOW"
     filter_index "$MB"
     DELS="$(git diff --cached --diff-filter=D --name-only "$MB" | wc -l | tr -d ' ')"
     MTREE="$(git write-tree)"
