@@ -11,3 +11,8 @@
 **Cosmos:** lane/* (Cosmos tasks)
 
 Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and the Standing Git-Tree Update Rule. Every step is also on Cosmos (`claude-bridge-ledger-1`, task registry `state/claude-tasks.studio.json`, untracked). Write-forward only, zero deletions, no force-push.
+
+## Update 2 (2026-12-05 22:02 America/Detroit)
+
+- Round 2 lanes: L1 re-verification (closed, every gap fixed), T2 dry run (done, fixes installed), and L6 (topology of the owner's source and its model links, for item 7) plus L7 (environment drift sweep), both read-only and running.
+- Active lanes stay within the SOP-Parallelism cap of 4-6, and each lane's result is acted on by the coordinator.
