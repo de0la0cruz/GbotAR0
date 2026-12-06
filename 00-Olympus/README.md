@@ -31,7 +31,8 @@ sh playable-ollama-qwen/play-olympus-qwen.sh             # run Olympus on local 
 
 ## Rules
 These rules come from SOP-GitArchitecture and SOP-Olympus:
-- No secrets ever. A secret scan runs before every commit.
+- No secrets ever. A secret scan runs before every commit. The 5-minute auto-sync loop also leaves out files whose new
+  lines add an email address or phone number (personal-data gate, 2026-12-06).
 - AGNG2 is linked by manifest only and is never merged.
 - `apps/master-task-list/` (GAR-61) and Studio `~/Desktop/Chaucer/` (GAR-62) are **read only** from here.
 - The Mac Mini gets text only, under 10 MB.
