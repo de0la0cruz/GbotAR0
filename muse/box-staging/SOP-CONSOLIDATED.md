@@ -746,3 +746,8 @@ AMENDMENT — SPOKEN-WORDS DOCUMENTATION (Edgar, Dec 2, 2026, ~3:00 PM ET, voice
 
 ## Hourly integration — Wed Dec 2, 2026, 8:30 PM ET (sop-master-txt-hourly)
 - No new SOP, rule, or direct Edgar order this hour. Standing rules applied as written: refill does not stand down while the master list is incomplete; reported vs confirmed application counts held apart (514 reported / 512 confirmed); Studio state reported only from verified optics — main channel offline, 4 Cosmos files owed, not claimed delivered.
+
+## Ollama Backend — Binary Parallelism (Edgar, Dec 7, 2026, ~3:41–3:43 PM ET, voice call)
+- Chaucer (VM) is the router: all prompts originate here; each task is delegated to a host's Ollama by that host's capacity; the host executes; results route back here. Studio = heavy lane (llama3.3:70b installed on Edgar's order, Dec 7), VM = always-on light lane (3B models; 6 GB RAM cannot carry a 70B), mini/Air = auxiliary when reachable.
+- Two independent team working models (Chaucer side, Studio side), mutually cognizant through the shared Chaucer tree + CONTEXT.txt, working in parallel: no approval gates between the sides, no audit checkpoints in the work path; work is claimed by lane in the tree; a silent lane's work falls forward to the next sufficient live lane.
+- Full SOP: ~/workspace/Chaucer/Apps/ollama-backend/SOP-BINARY-PARALLELISM.md — routing config: ~/workspace/Chaucer/Apps/ollama-backend/hosts.json — dispatch helper: ~/workspace/Chaucer/Apps/ollama-backend/dispatch.py. Setup evidence: ~/workspace/ollama-backend-setup-report-2026-12-07.md.
