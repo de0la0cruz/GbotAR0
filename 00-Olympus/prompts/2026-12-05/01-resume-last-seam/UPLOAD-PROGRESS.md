@@ -1,8 +1,17 @@
 # Item 01: Google Drive upload progress
 
-**Status (2026-12-07 11:20 EST): running. 39 of 45 quarantine parts verified on Drive** (Drive MD5 and size match the local zip, every entry CRC-checked). 6 parts left, 60.0 GB before zipping.
+**Status (2026-12-07 12:53 EST): running. 39 of 45 quarantine parts verified on Drive** (Drive MD5 and size match the local zip, every entry CRC-checked). 6 parts left, 60.0 GB before zipping.
 
-Since 2026-12-06 09:30 the uploads run on the owner's own Google OAuth client instead of rclone's shared one, which Google had been throttling (403 rateLimitExceeded). A watcher starts a new pass whenever none is running; this file is refreshed every 3 newly verified parts. Counts only: no file names or personal data.
+How it runs:
+- Since 2026-12-06 09:30 uploads use the owner's own Google OAuth client. Google had been throttling rclone's shared client (403 rateLimitExceeded).
+- Several rclone streams run in parallel.
+- A one-owner claim per part means no part is uploaded twice, and every zip lands in the one Drive folder.
+- A second engine, Google Drive for desktop, is built but paused. On 2026-12-07 it cancelled both parts it was given, and rclone took them back.
+- The watcher, the dashboard and the semantic step run as login agents, so they resume after a reboot.
+
+Still to come: the semantic part, text near-duplicates that two local models both judge duplicates. It waits until the shared Ollama is free.
+
+This file is refreshed every 3 newly verified parts. It holds counts only, no file names or personal data.
 
 | Time | Verified | Parts left | Uploaded (zip) | Left (before zip) |
 |---|---|---|---|---|
