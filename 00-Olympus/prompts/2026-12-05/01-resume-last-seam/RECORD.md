@@ -21,8 +21,8 @@ Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and 
 ## Update 3 (2026-12-07 13:00 America/Detroit)
 
 - **Uploads:** 39 of 45 parts verified on Drive. The other 6 parts (60.0 GB before zipping) are uploading over several parallel rclone streams on the owner's own OAuth client. Live counts are in `UPLOAD-PROGRESS.md`.
-- **Correction to "Done" above:** semantic judging did not resume by itself. It stopped at 201 of 1,876 pairs on 2026-12-05 and no resume process was running afterwards.
-  - It is now a login agent. The agent waits until the shared single-model Ollama server is free (another workflow holds it today), then judges the remaining 1,675 pairs and runs the finalize step.
+- **Correction to "Done" above:** semantic judging did not resume by itself. It stopped on 2026-12-05 with 213 of 1,876 pairs judged (the log's last progress line reads 201), and no resume process was running afterwards.
+  - It is now a login agent. The agent waits until the shared single-model Ollama server is free (another workflow holds it today), then judges the remaining 1,663 pairs and runs the finalize step.
 - **Parallel engine:**
   - A second uploader, Google Drive for desktop, works from the largest part down while rclone works from the smallest up.
   - A one-owner claim per part prevents double uploads. An organize step checks that every zip sits in the one Drive folder and deletes nothing.
