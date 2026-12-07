@@ -17,3 +17,31 @@ Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and 
 
 - Resumed at the last seam again: the bridge review is closed after two fix rounds, the overnight duplicate-cleanup chain is hardened (T2), and uploads are serialized.
 - This round adds item 7 (a companion piece to item 6, written by Claude and also run on the local 70B model) and lanes L6 (source topology) and L7 (environment sweep).
+
+## Update 3 (2026-12-07 13:00 America/Detroit)
+
+- **Uploads:** 39 of 45 parts verified on Drive. The other 6 parts (60.0 GB before zipping) are uploading over several parallel rclone streams on the owner's own OAuth client. Live counts are in `UPLOAD-PROGRESS.md`.
+- **Correction to "Done" above:** semantic judging did not resume by itself. It stopped at 201 of 1,876 pairs on 2026-12-05 and no resume process was running afterwards.
+  - It is now a login agent. The agent waits until the shared single-model Ollama server is free (another workflow holds it today), then judges the remaining 1,675 pairs and runs the finalize step.
+- **Parallel engine:**
+  - A second uploader, Google Drive for desktop, works from the largest part down while rclone works from the smallest up.
+  - A one-owner claim per part prevents double uploads. An organize step checks that every zip sits in the one Drive folder and deletes nothing.
+  - The Drive app cancelled both parts it was given, so that engine is paused and rclone took those parts back.
+- **Reliability:** a reboot on 2026-12-07 stopped every job. The watcher, the dashboard and the semantic step now run as login agents and resume where they stopped.
+- **Docs:**
+  - a local runbook (agents, stop/resume, audit, restore, Drive token);
+  - a status section in the quarantine README;
+  - an "Upload status" section in each of the 38 mirror pointer notes, regenerated at every milestone.
+
+**Critical path:**
+
+1. The 6 remaining parts verify.
+2. Final Drive audit: every zip's MD5 and size, one folder, no duplicates.
+3. Semantic judging, once Ollama is free.
+4. Finalize: quarantine and upload the semantic part, then the final report.
+
+**Owner decisions open:**
+
+- Keep the Drive-app engine paused?
+- Delete about 19 GB of zips the Drive app kept after cancelling?
+- Renew the Drive token, which expires around 2026-12-13.
