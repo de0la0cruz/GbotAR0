@@ -351,3 +351,6 @@ Chat read to this hour (main chat + Muse AI Setup + Instagram side chats). New s
 
 ## Hourly integration — Wed Dec 2, 2026, 8:30 PM ET (sop-master-txt-hourly)
 - Hour in brief: no new direct Edgar order; Star One 512 confirmed / 1,000,000; Refill 2015 + 2025 waves Δ0; Cosmos seq 4063, ledger 1,897,436 B, mirrors mini/Air OK, Studio owed; Virtuity 9 PM RED (DELETE 8:55 PM); Kelly Ocampo 8:30 PM Zoom invite tonight, Edgar handling himself; Muse Home Link unpaired, blocked on Wi-Fi password.
+
+## Hourly integration — Mon Dec 7, 2026, 5:30 PM ET (sop-master-txt-hourly)
+- Hour in brief: no new direct Edgar order; master list updated at ~5:00 PM for the token-refresh window (685 verified, Star One stopped); Home Link Visibility Chaucer app complete (commit f403ae9), Link still on AT&T awaiting Starlink move — Starlink is the permanent network; Landsheft v. Apple deadline Dec 21, 2026 flagged, no filing yet, serial not captured; Cosmos seq 6378, chain verified, mirrors OK; progress routine 5:18 PM — Ollama 80%, daily deliveries 43%, calendar queue 33%.
