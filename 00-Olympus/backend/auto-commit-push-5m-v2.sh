@@ -26,12 +26,12 @@
 #   * Optional: AUTO_PUSH_MAIN=1 also fast-forwards origin/main from the sync branch, only when the
 #     branch tip descends from origin/main (pure fast-forward). Default OFF.
 #
-#   * WHY A SECOND FILE (2026-12-06): this is auto-commit-push-5m.sh plus the PII gate, the lock wait and the stale-host
-#     guard. It lives at a new path because a host still running the old copy (the MacBook Air: its working tree does
-#     not fast-forward) pushes its old copy of every allowlisted file it HAS over main, which reverted the old path
-#     twice on 2026-12-06 (4f4fee3c, d5b17331). The old script never touches a file the host does not have, so this
-#     path stays. On the Studio, com.edgar.gbotar0.autocommit5m and ~/.edgar-mirror/autocommit-all.sh run THIS file;
-#     the old path is kept unchanged for hosts not yet repointed. Repoint a host only after its working tree has synced.
+#   * TWO PATHS, SAME CODE (2026-12-06/07): this file and auto-commit-push-5m.sh are kept identical; edit both together.
+#     The fix went first to this new path because the MacBook Air, whose working tree could not fast-forward (its own
+#     untracked apps/gbot-s1-status-monitor/ollama-qwen/GAR-71-wiring.json blocked git-mesh), pushed its old copy of every
+#     allowlisted file over main and reverted the old path twice on 2026-12-06 (4f4fee3c, d5b17331). The Air caught up on
+#     2026-12-07, so the old path carries the fixed code again and every host gets it whichever path it runs. On the
+#     Studio, com.edgar.gbotar0.autocommit5m and ~/.edgar-mirror/autocommit-all.sh run this path.
 # Usage: auto-commit-push-5m-v2.sh [--dry-run]     (or DRY_RUN=1)
 # Log:   00-Olympus/backend/auto-commit-5m.log   (append-only, one line per event, ET timestamps)
 set -u
