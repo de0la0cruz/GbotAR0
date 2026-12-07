@@ -18,3 +18,15 @@ This index records external app trees linked to the GbotAR0 hub by URL and host 
   - Mac Mini (lean mirror): `~/Desktop/voice-memo-bot`
 
 Linked 2026-12-03T08:04:00-05:00 (America/Detroit).
+
+## Pornotheology Threads
+
+- **Name:** Pornotheology Threads
+- **Slug:** `pornotheology-threads`
+- **GitHub (private, separate tree):** https://github.com/de0la0cruz/pornotheology-threads
+- **Link manifest:** `apps/pornotheology-threads-link.json`
+- **Parent lane:** `pornotheologist`
+- **Mode:** write-forward-only
+- **Hosts:** Mac Studio (primary), Mac mini, MacBook Air: `~/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/pornotheology-threads`
+
+Linked 2026-12-06T11:35:00-05:00 (America/Detroit).
