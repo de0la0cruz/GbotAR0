@@ -52,6 +52,11 @@
     {"id": "chaucer-tree", "type": "contains", "from": "Chaucer", "to": "sub-app paths (Apps/, CONSOLIDATED-APPS/)"}
   ],
   "blocked_edges": ["private|local-only -> any public repo", "public -> private working tree (pointer-in is a host-local file only)"],
+  "route_scope": {
+    "repos": ["GbotAR0", "agng2-worker", "agng2-cloud-bridge", "agng2-web", "agng2-cloud-web"],
+    "approved": "Edgar 2026-12-04 2:20 PM ET: copy SOPs, licenses and tagged notes both ways between the four AGNG2 repos and GbotAR0",
+    "note": "Content routes (R4 carriers, R5 named) only run when source AND target are in this list. Pointer records (R2) from in-scope spokes go to the hub log; the hub never logs pointers to itself. Widen only on Edgar's word."
+  },
   "rules": [
     {"id": "R0-private", "action": "hold",
      "path_re": "(^|/)(private/|\\.env($|\\.)|\\.credentials/|secrets?/|id_rsa|id_ed25519|[^/]*\\.(pem|p12|pfx|key)$|\\.npmrc$|\\.netrc$|claude-backend\\.json$|CLAUDE\\.md$|\\.claude/|state/)",
