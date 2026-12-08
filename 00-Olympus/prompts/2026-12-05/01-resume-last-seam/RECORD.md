@@ -45,3 +45,37 @@ Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and 
 - Keep the Drive-app engine paused?
 - Delete about 19 GB of zips the Drive app kept after cancelling?
 - Renew the Drive token, which expires around 2026-12-13.
+
+## Update 4 (2026-12-07 20:45 America/Detroit)
+
+**Safety audit before any removal.**
+- Every quarantined copy and every kept original was re-hashed with SHA-256: 258,467 files, 439,477 distinct paths.
+- The originals of 12,034 files had been moved to iCloud Drive earlier on 2026-12-07 by a storage offload, which left pointer files behind. The audit follows those pointers.
+- Result:
+  - 257,436 files (73.26 GB) have an identical surviving copy outside the quarantine.
+  - 1,031 small files (0.5 MB) could not be confirmed, because their iCloud originals are cloud-only and the disk is too full to download them for hashing. They are locked in the quarantine (immutable flag) and are never removed.
+
+**Removal gate.**
+- A local quarantined copy is removed only when all three hold:
+  1. its part is verified on Drive;
+  2. the audit cleared the file;
+  3. its surviving copy, re-hashed at the moment of removal, still matches.
+- First run: 27,925 files of the 39 verified parts removed, 0 held back.
+
+**Upload fixes.**
+- **Network drop:** a two-minute DNS outage at 13:35 killed every stream, because rclone treats "no such host" as fatal.
+- **One part never finished:** 285 of its files carry 1969 timestamps, which the zip writer rejected, so the part failed on every pass. Zip dates are now clamped to 1980 (contents unchanged), and a failing part no longer aborts the whole pass.
+- **Slow uploads:** the uploader ran at macOS background priority, which throttled its network use to about 0.5 MB/s of about 2.3 MB/s available. The agents use standard priority from their next start.
+- **Two parts sent as ready-made zips:** the Drive app had built and CRC-checked these zips before cancelling. They are now uploading at normal priority, which saves re-zipping 19 GB.
+
+**Text near-duplicates.** The owner chose to share the Ollama server with the other workflow now. Judging resumed at 213 of 1,876 pairs.
+
+**Held mirror group: 43,000 files (79.3 GB) inside git working trees.**
+- 25,831 files (76.9 GB) are ignored or untracked in their repos, so they could move without any repo showing a deletion.
+- 665 lost their kept copy in the same iCloud move.
+- The owner's decision is pending.
+
+**Critical path:**
+1. Three streaming parts, two zip uploads and one re-run part verify.
+2. Final Drive audit.
+3. Text judging and finalize.
