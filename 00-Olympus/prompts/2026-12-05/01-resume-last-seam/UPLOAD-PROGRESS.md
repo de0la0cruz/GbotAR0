@@ -1,6 +1,6 @@
 # Item 01: Google Drive upload progress
 
-**Status (2026-12-07 12:53 EST): running. 39 of 45 quarantine parts verified on Drive** (Drive MD5 and size match the local zip, every entry CRC-checked). 6 parts left, 60.0 GB before zipping.
+**Status (2026-12-08 07:01 EST): complete, every part verified. 47 of 47 quarantine parts verified on Drive** (Drive MD5 and size match the local zip, every entry CRC-checked). 0 parts left, 0.0 GB before zipping.
 
 How it runs:
 - Since 2026-12-06 09:30 uploads use the owner's own Google OAuth client. Google had been throttling rclone's shared client (403 rateLimitExceeded).
@@ -18,5 +18,6 @@ This file is refreshed every 3 newly verified parts. It holds counts only, no fi
 | 2026-12-06 09:51 EST | 33 of 45 | 12 | 2.7 GB | 70.3 GB |
 | 2026-12-06 10:12 EST | 36 of 45 | 9 | 4.8 GB | 68.1 GB |
 | 2026-12-07 11:20 EST | 39 of 45 | 6 | 11.9 GB | 60.0 GB |
+| 2026-12-08 07:01 EST | 47 of 47 | 0 | 71.0 GB | 0.0 GB |
 
 **Cosmos:** task `desktop-dedup-2026-12-05` (a TaskEvent per milestone on `claude-bridge-ledger-1`).
