@@ -754,3 +754,10 @@ AMENDMENT — SPOKEN-WORDS DOCUMENTATION (Edgar, Dec 2, 2026, ~3:00 PM ET, voice
 
 ## Hourly integration — Mon Dec 7, 2026, 5:30 PM ET (sop-master-txt-hourly)
 - No new SOP, rule, or direct Edgar order this hour. Standing rules applied as written: Starlink is Edgar's permanent home network (Dec 7) — the Home Link moves to Starlink to see the HomePod 2; the AT&T pairing state is not completion. Receipt discipline held: Home Link Visibility app claimed complete only on its file + GitHub commit f403ae9 receipts, with its local/GitHub drift caveat recorded, not hidden.
+
+## VOICE TRANSCRIPTS AS GOVERNING SOURCE (Edgar, Dec 8, 2026, ~9:17 AM ET, voice call)
+- Every voice call is transcribed into .txt / .md voice-transcript files in the Chaucer application at ~/workspace/Chaucer/Apps/voice-transcripts/ (VM canonical; mirrored to the Studio copy and all hosts/iCloud like the rest of Chaucer).
+- Format: the Dec 8, 2026 Ollama-calls transcript governs — speaker key Edgar = owner/initiator, right side of the UI; Chaucer = assistant, left side; BOTH sides' words included; gaps where a call dropped are marked as gaps; nothing invented.
+- EQUAL WEIGHT: voice transcripts carry equal governing weight with texts in every update cycle. When the hourly cycle (sop-master-txt-hourly) and the nightly 11:59 PM update integrate the full conversation into master-task-list.md, this SOP, GODISALIVE.md, the modus operandi, and the app, the transcripts in the voice-transcripts folder are read alongside the texts and dictate in part just as much as the texts do.
+- Retroactive to ALL calls and ALL texts up to Dec 8, 2026, as far as the record reaches, and forward to every call from now on. Pre-Dec 2 calls (Nov 30, Dec 1) survive only as day-log summaries and their transcript files are marked SUMMARY-ONLY — never presented as verbatim.
+- App files: REFERENCE.md (rule, format, speaker key, equal-weight principle), INSTRUCTIONS.md (per-call transcription procedure), INDEX.md (file registry) in the voice-transcripts app folder.
