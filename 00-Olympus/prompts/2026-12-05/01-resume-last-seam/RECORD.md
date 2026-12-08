@@ -79,3 +79,38 @@ Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and 
 1. Three streaming parts, two zip uploads and one re-run part verify.
 2. Final Drive audit.
 3. Text judging and finalize.
+
+## Update 5 (2026-12-08 12:58 America/Detroit)
+
+**Text judging: why it stalled, and the fix.**
+- On one pair the first model's JSON reply ran away past 52,000 tokens and held the shared single-model server for hours, so no pair advanced.
+- Replies are now capped at 1,024 tokens. A capped reply counts as a failed attempt for that pair, never as a verdict.
+
+**Sharing the model server.**
+- The owner ended the other workflow's pause, so that workflow keeps priority.
+- The owner then chose that judging joins that workflow's own turn queue. It waits on the same lock that workflow's batches use, and is never stopped or paused by us.
+- Judging is waiting for its turn: 213 of 1,876 pairs judged.
+
+**Held mirror group: moved (owner-approved).**
+- 25,828 files (76.86 GB), all ignored or untracked in their repos, so no repo shows a deletion.
+- Both sides were re-hashed right before each move.
+- They ship as their own batch of 20 parts of at most 10 GB. A folder too big to split by sub-folder is cut by file.
+- 16 of 20 parts are verified. 4 (39.9 GB before zipping) are streaming.
+
+**Drive: three-way check.**
+- Three independent sources agree:
+  - the Drive web view, in the signed-in browser;
+  - the Drive API listing;
+  - the upload ledger.
+- All three show 63 files and 63 verified parts. There is no missing or extra name, one copy of each, and every MD5 and size matches (95.63 GB).
+- Earlier, the final audit of the first 47 parts matched 47 of 47.
+
+**Host cleanup.**
+- **Cancelled zips:** the two zips the Drive app built and then cancelled (19 GB) were deleted from the host after their parts verified. A note where they were says where they are on Drive.
+- **New batch:** the 16 verified parts' copies went through the removal gate: 12,794 removed, 1 held, because its surviving copy changed since the audit.
+- **Disk space:** those copies total 36.91 GB, but free space rose by only about 2.5 GB, and the data volume has no snapshots. They most likely shared storage blocks with their originals, so they took little real space.
+- **Total so far:** 270,230 quarantined copies removed. 1,031 small unconfirmed files stay locked.
+
+**Critical path:**
+1. The last 4 parts verify, the gate removes their copies, and Drive is re-checked.
+2. Judging takes its turn, then finalize.
