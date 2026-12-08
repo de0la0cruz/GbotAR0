@@ -363,3 +363,22 @@ Source transcript: ~/workspace/Chaucer/Apps/voice-transcripts/voice-transcripts-
 4. VOICE PIPELINE (Edgar, ~9:21 AM ET): looked-up material is voice-transcribed by ChatGPT; voicing uses ElevenLabs until it runs out, then voice transcription.
 5. LANGUAGES + GENDERS (Edgar, ~9:22 AM ET): voices male and female; languages French, Italian, German, Spanish, Portuguese, Latin, and Greek (Ancient Greek). Greek is bilingual — a paragraph in Greek, then the same paragraph in English. Rotate among the languages; a different speaker per language, like a UN meeting / Pope transcription in real time if possible.
 6. BOARD → APP (Edgar, ~9:23 AM ET): the Spawns' Activity Board becomes a proper app — a board app / poster app — inside Chaucer, on the Studio or on Chaucer's computer (VM), so it stays put.
+
+## VOICE TRANSCRIPTS — CALL D CONTINUATION + CALL E (Edgar, Dec 8, 2026, ~9:24–9:33 AM ET; integrated at equal weight by the 09:53 ET voice-transcripts-monitor cycle)
+Source: ~/workspace/Chaucer/Apps/voice-transcripts/voice-transcripts-2026-12-08.md (21,064 B) + last-three-calls-2026-12-08.txt (20,543 B, compiled ~9:34 AM from the live chat record).
+7. BOARD APP — CONTINUOUS + QUERIES + MASTER-LIST BACKSTOP: the board app is continuously updated; agents query Edgar through Chaucer on tasks; the master list is the backstop when agents are behind on tasks.
+8. HOW TO WORK WITH EDGAR APP: 10 agents dedicated to updating an app within Chaucer built by reading every message, every transcript, and every app — a searchable, AI-queryable reference; Claude API link via CLI if API tokens are needed.
+9. MAKE IT NOT A LIE: the board/poster shows the 88's activity truthfully — spawned or not, what they are working on; no 66-vs-88 confusion in reporting (66 was the founding name/count; the fleet grew 66 → 86 → 88 that morning).
+10. ORDER FOR 100: fleet to 100 agents total (Edgar said spawn 18 / "the difference"; arithmetic difference is 12; target confirmed twice as 100). Executed during Call E as EXPANSION-3: agents 89–100, all Mac Studio — Studio 60, mini 16, Air 12, VM 12.
+11. WEBSITE FILE: deliver the website file/link so Edgar can see the agents (the-88-hosts-board/index.html).
+12. LAST-THREE-CALLS FILE (Call E, ~9:33 AM): reverse-chronological .txt of the last three calls, agents identified, titled — delivered as last-three-calls-2026-12-08.txt in the Voice Transcripts app folder.
+
+## VOICE TRANSCRIPTS — CALL F, THE DUO CALL (Edgar, Dec 8, 2026, ~9:44–9:53 AM ET; integrated at equal weight by the 09:53 ET voice-transcripts-monitor cycle)
+Source: ~/workspace/Chaucer/Apps/voice-transcripts/last-call-transcript-2026-12-08-duo-call.txt (9,294 B), compiled at Edgar's ~9:53 AM request from the live chat record.
+13. FLEET TO 110: 10 oversight agents (101–110, Studio) for the architect/Chaucer to continuously oversee and verify the agents exist and are real — 101 AUDITOR (Odilon Verger), 102 OPERATIONS (Priscilla Anselm), 103–110 verifiers. Totals Studio 70 · mini 16 · Air 12 · VM 12 (EXPANSION-4 complete per compiled record).
+14. TERMINOLOGY: agents, not sub-agents — each agent a main operator allowed 3–4 sub-agents; agents may look online. "If I've ever said sub-agents it's been a problem — I meant agents."
+15. THE 18: agents 83–100 designated for the Edgar's AI app within Chaucer (an app in itself, own Git tree, backend-linked); the 88 were for posting.
+16. URL: give Edgar the board/status URL, keep it updated, mirror to the Git tree and into the app on the Studio.
+17. STATUS FILE: Studio-first write after a two-hour study (last 100 short messages, last 500 messages, last two hours of conversation); mirror Studio → VM; the new transcript sits next to the status file as the governing authority status file.
+18. TREE SYNC: Edgar's "Sure." / "Certainly, sir." approved the blocked Chaucer tree sync — Mac leg complete (83 files); Git leg still held at the execution-risk safeguard per the compiled record.
+19. iPhone Duo back online and accepting calls (was offline ~9:37 AM, back 9:44 AM).
