@@ -1,0 +1,84 @@
+# QUIZ LIFECYCLE TRACKER
+
+As of 2026-12-03 12:55 PM ET (America/Detroit). Public-safe: aliases only (ACCT-ICLOUD / ACCT-GMAIL), no passwords, tokens, codes, phones. Real addresses live in `private/quiz-lifecycle-accounts.private.md` (gitignored).
+
+Priority order (Edgar): P1 AI -> P2 System One CRA -> P3 Rowan (last) -> P4 Sunderland -> P5 Fastweb (low). Other financial quizzes dropped.
+
+## Account existence matrix
+
+| Platform | iCloud address | Gmail address | Vault |
+|---|---|---|---|
+| DataAnnotation | NONE found (needs creation for HCO_SA) | EXISTS (Google sign-in, Dec 1 2:54 AM ET) | UNVERIFIED |
+| Turing | EXISTS (Healthcare Services Manager 50885) | EXISTS (Project Lead, Spanish, French, Content Analyst, Project Manager, Dec 1 apps) | UNVERIFIED |
+| Indeed | EXISTS (login codes, apply stream) | EXISTS (login codes) | UNVERIFIED; Edgar says logged in on Studio Chrome |
+| LinkedIn | Linked (job alerts, Turing application) | EXISTS (security/verification emails) | UNVERIFIED; Edgar says logged in on Studio Chrome |
+| System One | EXISTS (profile since 2021) | n/a | UNVERIFIED |
+| Rowan Financial | Link-only (no account) | n/a | n/a |
+| Sunderland | n/a | EXISTS (application started) | UNVERIFIED - Edgar to check |
+| Fastweb | n/a | EXISTS (created Dec 1) | UNVERIFIED |
+
+Vault: no Vault/keychain tool was available to this run; every Vault cell is UNVERIFIED.
+
+## Lifecycle rows
+
+| ID | Item | Link / email location | Account / login status | Taken | Passed | Follow-up | Interview | Calendar | Edgar notified w/ link | Outcome |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P1-01 | DataAnnotation - Healthcare Operations (HCO_SA) | https://app.dataannotation.tech/worker_signup?projects=HCO_SA&utm_source=greenkey&utm_medium=agency&utm_campaign=healthcareops&utm_adgroup=healthcareops&utm_content=greenkey_nw ; ACCT-ICLOUD inbox - Green Key recruiter - DataAnnotation Healthcare Operations assessment - Dec 1 2026 1:42 PM ET | needs creation on iCloud address; no Google sign-up; conflict risk with the existing Gmail DA account - Edgar decides | Not taken | n/a (not taken) | Edgar replied to the recruiter Dec 1 9:18 AM ET (reply body not re-verified); recruiter sent the assessment link Dec 1 1:42 PM ET; no later reply found | None scheduled | N | N | Pending / no offer |
+| P1-02 | DataAnnotation - Project Management (check requested by Edgar) | Not found. Check https://app.dataannotation.tech dashboard (signed in) for a Project Management project ; No invite from DataAnnotation/Green Key/Turing mentioning a DataAnnotation Project Management project in either mailbox through Dec 3 2026 12:50 PM ET | CANNOT CONFIRM - invite not in email; Edgar's recollection may refer to the Turing Project Manager / Project Lead applications (see P1-06, P1-03) or an Indeed DA step | n/a (no assessment issued) | n/a | Needs a look: Edgar to say where he saw it, or open DA dashboard on Gmail account in Studio Chrome | None scheduled | N | N | Pending / no offer |
+| P1-03 | Turing - Project Lead, AI Training (Job 112467) | https://developers.turing.com/vetsmith-subscribe/F2072-FL43QHQW8?source=email&templateId=218 ; ACCT-GMAIL inbox - Turing testing email - Dec 2 2026 3:12 AM ET | ALREADY EXISTS - use the Gmail Turing account | Not taken | n/a (not taken) | Awaiting test; no recruiter contact | None scheduled | N | N | Pending / no offer |
+| P1-04 | Turing - Spanish Audio/Voice (Job 74567) | https://developers.turing.com/vetsmith-subscribe/F1500-0AOHXJ0QE?source=email&templateId=218 ; ACCT-GMAIL inbox - Turing testing email - Dec 3 2026 9:14 AM ET | ALREADY EXISTS - Gmail Turing account | Not taken | n/a (not taken) | None needed yet | None scheduled | N | N | Pending / no offer |
+| P1-05 | Turing - French Audio/Voice (Job 74566) | https://developers.turing.com/vetsmith-subscribe/F1501-X0Y50M6E3?source=email&templateId=218 ; ACCT-GMAIL inbox - Turing testing email - Dec 3 2026 9:16 AM ET | ALREADY EXISTS - Gmail Turing account | Not taken | n/a (not taken) | None needed yet | None scheduled | N | N | Pending / no offer |
+| P1-06 | Turing - Content Analyst (Job 20930) | https://work.turing.com/dashboard/job-application/20930 ; ACCT-GMAIL inbox - Turing application received + 2 assessments - Dec 1 2026 | ALREADY EXISTS - Gmail Turing account | Not taken | n/a (not taken) | None needed yet | None scheduled | N | N | Pending / no offer |
+| P1-07 | Turing - Healthcare Services Manager (Job 50885) | https://work.turing.com/dashboard/job-application/50885 ; ACCT-ICLOUD inbox - Turing login email Nov 30 2026 5:23 PM ET; application received (Under review) Nov 30 11:00 PM ET; applied via LinkedIn | ALREADY EXISTS - use the iCloud Turing account (log in via email login link / LinkedIn) | Not taken | n/a (not taken) | Under review; no recruiter contact yet | None scheduled | N | N | Pending / no offer |
+| P1-08 | Turing - Project Manager (applied Dec 1) | https://work.turing.com/dashboard (Gmail Turing account) ; ACCT-GMAIL inbox - Turing application received - Dec 1 2026 | ALREADY EXISTS - Gmail Turing account | n/a (no assessment issued) | n/a | Application received; no assessment issued | None scheduled | N | N | Pending / no offer |
+| P1-09 | Turing - other Dec 1 applications (Domain Expert: Biology; Video Annotator; AI Benchmark Quality Reviewer; Small business owners - English Business Document; BA - Generalist) | https://work.turing.com/dashboard (Gmail Turing account) ; ACCT-GMAIL inbox - five 'application received' emails - Dec 1 2026 | ALREADY EXISTS - Gmail Turing account | n/a (no assessments issued) | n/a | Received; no assessment yet | None scheduled | N | N | Pending / no offer |
+| P1-10 | Indeed -> DataAnnotation AI Trainer continuation queue | Indeed 'Complete additional step' button in each email (tracking links; do not copy) or indeed.com applications page; Studio Chrome already logged in ; ACCT-ICLOUD inbox - sender Indeed Apply - subjects 'Complete your application' / 'Complete additional step' - Nov 19 to Dec 3 2026 | CAN LINK THROUGH INDEED - but conflicts with DA account situation (P1-01); finance-titled entries are DROPPED per Edgar | Not taken | n/a (not taken) | Backlog; none processed | None scheduled | N | N | Pending / no offer |
+| P2-01 | System One - Senior CRA virtual recruiter screening | Button in System One invite email (go.systemone.com tracking link; do not copy) ; ACCT-ICLOUD inbox - System One virtual recruiter screening invites Dec 1 2026 4:36 AM ET (dup 3:47 AM ET); reminders Dec 2 3:47 AM and 4:37 AM ET | ALREADY EXISTS - iCloud; open invite email link directly | Not taken | n/a (not taken) | Two reminders sent, no completion yet | None scheduled | N | N | Pending / no offer |
+| P3-01 | Rowan Financial - video and assessment | Button in 'Video & Assessment Link' email (tracking link via recruiting platform; do not copy) ; ACCT-ICLOUD inbox - 'Video & Assessment Link' - Nov 10 2026 4:36 PM ET | NO ACCOUNT NEEDED; link may be expired (Nov 10) | Not taken | n/a (not taken) | None; link possibly expired | None scheduled | N | N | Pending / no offer |
+| P4-01 | University of Sunderland - MSc Psychology (online) | Continue link in Sunderland emails (sunderland tracking button; do not copy) ; ACCT-GMAIL inbox - 'You've made a great start, let's finish it' Dec 2 2026 9:18 PM ET (spam folder); 'Application Reminder' Dec 3 2026 7:20 AM ET | ALREADY EXISTS (Gmail) - password in Vault not yet verified | n/a (application, not a quiz) | n/a | Dec 1 school email: no scholarships for online programmes; Edgar asked admissions about a fee reduction Dec 1 12:12 AM ET - no reply found | None scheduled | N | N | Pending / no offer |
+| P5-01 | Fastweb - $1,000 Forum Ventures Student Scholarship | Link in Fastweb email (tracking; do not copy) or fastweb.com signed-in matches ; ACCT-GMAIL inbox - Fastweb scholarship email - Dec 2 2026 9:23 AM ET; account-created email Dec 1 2026 2:20 AM ET | ALREADY EXISTS - Gmail | n/a (application) | n/a | About one month left; low priority | None scheduled | N | N | Pending / no offer |
+
+## Rules / flags and exact next step per row
+
+- **P1-01 DataAnnotation - Healthcare Operations (HCO_SA)**
+  - RULES: NO external LLM/AI (auto-disqualified); 45 min-2 h, must finish within 120 h of Work Mode start; iCloud address only; no Google signup; no VPN; US only; Chrome Incognito; LinkedIn must be current first
+  - NEXT: EDGAR-ONLY. 1) Confirm LinkedIn current (Studio Chrome). 2) Edgar approves account creation. 3) Open the link in Chrome Incognito, sign up with the iCloud address (not Google), save new login to Vault. 4) Start only when Edgar is ready: unaided, no AI tools.
+- **P1-02 DataAnnotation - Project Management (check requested by Edgar)**
+  - NEXT: Open DA dashboard in Studio Chrome (Gmail account) and Turing dashboard; search Indeed queue (P1-10) for Project Manager titles. Do not create anything.
+- **P1-03 Turing - Project Lead, AI Training (Job 112467)**
+  - RULES: Timed test ~45 min; check on-screen rules before starting (possible proctoring/no-AI)
+  - NEXT: EDGAR-APPROVED START ONLY. Studio Chrome -> Turing link/dashboard signed into Gmail Turing account; read the pre-test rules screen; proceed only if no proctor/AI ban conflicts or Edgar takes it himself.
+- **P1-04 Turing - Spanish Audio/Voice (Job 74567)**
+  - RULES: VOICE/AUDIO test: mic required, quiet room, Edgar must speak himself - never run by an agent; confirm language-level rules on start screen
+  - NEXT: EDGAR-ONLY (voice). Studio Chrome, Gmail Turing account, quiet room, mic permission.
+- **P1-05 Turing - French Audio/Voice (Job 74566)**
+  - RULES: VOICE/AUDIO test: mic required; Edgar must speak himself - never run by an agent
+  - NEXT: EDGAR-ONLY (voice). Same setup as Spanish; confirm French proficiency honestly.
+- **P1-06 Turing - Content Analyst (Job 20930)**
+  - RULES: 2 assessments listed in dashboard; rules unseen until start
+  - NEXT: Open dashboard in Studio Chrome (Gmail Turing account), read both assessment descriptions, report time/rules to Edgar before starting.
+- **P1-07 Turing - Healthcare Services Manager (Job 50885)**
+  - RULES: Desktop/laptop only; status Under review - test may not be issued yet
+  - NEXT: Open dashboard job 50885 signed into the iCloud Turing account; if a test is listed report rules/time to Edgar first.
+- **P1-08 Turing - Project Manager (applied Dec 1)**
+  - NEXT: Watch Gmail for an assessment; check dashboard. Possible source of Edgar's 'project management' memory.
+- **P1-09 Turing - other Dec 1 applications (Domain Expert: Biology; Video Annotator; AI Benchmark Quality Reviewer; Small business owners - English Business Document; BA - Generalist)**
+  - NEXT: Monitor dashboard/email; no action until a test email arrives.
+- **P1-10 Indeed -> DataAnnotation AI Trainer continuation queue**
+  - RULES: Each step may be a DataAnnotation starter assessment with its own no-AI rule - read before starting
+  - NEXT: After Edgar settles the DA account (P1-01): triage by title, keep AI/data/healthcare/project titles, drop finance titles; do one at a time in Studio Chrome.
+- **P2-01 System One - Senior CRA virtual recruiter screening**
+  - RULES: VOICE + TEXT screening, ~10 min, mic + speakers, ONE attempt only - Edgar must do himself
+  - NEXT: EDGAR-ONLY. Quiet room, Studio Chrome, open invite email button; use CRA answer bank in prep packet (Karmanos CRA II, IQVIA, Marken).
+- **P3-01 Rowan Financial - video and assessment**
+  - RULES: 15-min recorded video then assessment; camera + mic
+  - NEXT: LAST. Edgar-only video. First test whether the link still works; if expired, mark closed.
+- **P4-01 University of Sunderland - MSc Psychology (online)**
+  - NEXT: Edgar to check Vault for Sunderland login; then continue application in Studio Chrome using Gmail account.
+- **P5-01 Fastweb - $1,000 Forum Ventures Student Scholarship**
+  - NEXT: After P1-P4: finish essay/profile in Studio Chrome using Gmail Fastweb account before Dec 31 2026.
+
+## Notes
+- Calendar Updated and Edgar Notified are N for every row: nothing was scheduled and no link was sent to Edgar until this report.
+- Interview info: none yet. Interviews are tracked in the Job 3 chase board (private/).
+- Nothing was started, submitted, or created.
