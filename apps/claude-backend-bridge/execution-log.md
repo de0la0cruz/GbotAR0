@@ -24,3 +24,12 @@
 >    - Task CB-08 is pending for the Mini, Air, and Box ledgers.
 > 
 > This summary reflects the current state, open tasks, and gates as defined in the app documentation.
+
+### 2026-12-09T17:45:00-05:00 — remote MCP for Claude (resumes Grok runs of 2026-12-08)
+- host: mini | agent: Claude Code (Opus 5.5) | status: OK
+- Recovered the four Grok runs (b13c7efb, b849a414, 698955d4, cf74ad2a). Only 698955d4 changed anything: the `run.exe status` play above, commit fbe98929.
+- Added `relay` (lib/wf/mcp_http.py, FastMCP) to Claude Code user scope as HTTP `http://127.0.0.1:8787/mcp` (loopback, no hairpin).
+  Auth through headersHelper `~/.local/bin/gbotar0-relay-headers`, which reads `state/wf/mcp.bearer` at connect time. The bearer is not stored in Claude config.
+- Verified: `claude mcp list` shows relay connected; initialize + tools/list (20 tools) + `cp_status` returned 200 on loopback.
+- Phone: Claude Code Remote Control (`claude remote-control` in GbotAR0 on the mini → Claude iOS app, Code tab). No new public exposure; Funnel left unchanged.
+- Not done: terminal takeover over MCP (relay is look-only by design); `/muse/mcp` still 404.
