@@ -114,3 +114,38 @@ Recorded by the coordinator (Claude Code, Mac Studio) under SOP-Parallelism and 
 **Critical path:**
 1. The last 4 parts verify, the gate removes their copies, and Drive is re-checked.
 2. Judging takes its turn, then finalize.
+
+## Update 6 (2026-12-09 17:42 America/Detroit): uploads complete
+
+**Drive.**
+- All 68 parts are verified.
+  - The last 4 parts of the new batch verified on 2026-12-08 between 15:13 and 20:00.
+  - One extra part holds a single file: the gate kept it, so it was zipped again on its own.
+- The final checks agree:
+  - the organize check found 68 of 68 parts in the folder, 0 duplicates and 0 stray copies;
+  - the Drive API listing matches the ledger for 68 of 68 parts by MD5 and size;
+  - the folder also holds the 4 restore-kit files (README, manifest, restore script, restored list), each byte-identical to its local copy.
+- The folder holds 130.72 GB.
+
+**Host.**
+- The last parts' copies went through the gate: 13,033 removed. In all, 283,263 quarantined copies have been removed.
+- 1,032 files (4 MB) stay in the quarantine: 1,031 locked unconfirmed files and 1 whose original changed.
+- **Correction to Update 5:** the small rise in free space was APFS freeing deleted files' space late, not clones. Free space is now 62 GB, up from 11 GB, after the removals and a reboot.
+
+**Text near-duplicates: done.**
+- qwen judged all 1,876 pairs. llama gave 1,104 second opinions.
+- Finalize moved 0 files: no pair met every rule (both models agree, confidence at least 0.8, nothing sensitive, at least 98% of the text in the kept file).
+- 2,128 items are listed for a human look; 1,306 of them are image near-duplicates, which are never moved automatically.
+
+**Model-server wedge (found by a peer session, fixed in this lane).**
+- What happened:
+  - The judge ran the 70B at a 12,288-token context.
+  - Right after its turn, the other workflow asked for the same weights at 32,768.
+  - Ollama's runner swap timed out six times and held both of that workflow's batches for about 22 hours, until a restart.
+- The fix:
+  - The judge now uses the other workflow's own 70B tag with no context override, so the host has one context size for the 70B.
+  - The judge also unloads any other model before handing the turn back.
+
+**Remaining (owner):**
+- The Drive upload token expires around 2026-12-13. Renew it only if Drive work continues.
+- Review list and locked files: owner's call.
