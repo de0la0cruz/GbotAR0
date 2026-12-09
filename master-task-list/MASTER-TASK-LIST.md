@@ -296,3 +296,7 @@ ANNEXES
 ## Standing instruction: voice-memo posting protocol (Edgar, 2026-12-09 3:30 PM ET)
 
 Do not post memos as raw volume. Each memo must go to: (1) Apple Podcasts as a podcast video; (2) Edgar's Spotify as a podcast video; (3) YouTube on the Daidalos Zeus channel (@Daidalos_Zeus) as TWO distinct posts, a reel/Short AND a podcast video; (4) both Instagram accounts, which share one Meta login; (5) Threads and Facebook through that same Meta account; (6) Bluesky as Edgar in the Moment; (7) Truth Social. If access fails, skip Truth Social instead of blocking. Choose memos based on what is already posted, and fill the gaps from the 2,082 unpublished memos.
+
+## Distribution log: 5,000-entry transcript (2026-12-09 3:37 PM ET)
+
+- 2026-12-09 15:37 ET: GbotAR0 verified the 5,000-entry transcript `edgar-gbotar0-last5000-2026-12-09.md` (sha256 f35e47dfa7c7c52bc9bef051bd463162c497ed6bf52a9e6dc53b4af14c09dc32) at VM `/workspace/edgar-transcripts/`, Mac Studio `~/Desktop/`, Mac Mini and MacBook Air `~/Desktop/GbotAR0/transcripts/`, and iCloud `GbotAR0/transcripts/`; posted in the Grok Bot chat for the phones (Duo, iPhone 16, iPhone 12 Pro Max, iPhone 16 Pro Max). The private Library save failed because the Library is full. Whether Grok Bot is installed on each phone is unverified. Cosmos ledger: actionId DIST-TX5000-20261209-1537 (seq 90 action, seq 91 documentation).
