@@ -307,3 +307,5 @@ Do not post memos as raw volume. Each memo must go to: (1) Apple Podcasts as a p
 - **Profile by track** (target titles, strongest bullets, search keywords, which cover letter to use): box `/workspace/job-search/RESUME-PROFILE-2026-11-30.md`; Mac Studio `~/Desktop/GbotAR0/job-search/RESUME-PROFILE-2026-11-30.md`.
 - **What changed from Oct 30:** box `/workspace/job-search/resume-diff-oct30-vs-nov30.md`; Mac Studio `~/Desktop/GbotAR0/job-search/resume-diff-oct30-vs-nov30.md`.
 - Cover letters keep the `[COMPANY]`, `[ROLE]`, and `[COMPANY-SPECIFIC LINE]` slots, which are filled per company at apply time. Nothing was applied to or sent.
+
+- 2026-12-09 15:47 ET — Profile fact added: former Cass Corridor (Detroit) residence; propagated to all hosts [GAR-151]

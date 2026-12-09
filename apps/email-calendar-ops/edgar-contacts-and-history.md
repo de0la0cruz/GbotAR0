@@ -8,6 +8,7 @@
 ## 1. Edgar — identity & reachability
 - **Name:** Edgar Delacruz (Edgar de la Cruz)
 - **Location:** Novi, MI 48374
+- Before Novi, Edgar lived in Detroit's Cass Corridor / downtown area (stated on the 2026-12-09 call as 'Cass Corridor / downtown Birmingham area of Detroit'). These Detroit roots inform his flâneur / Walter Benjamin Arcades Project work.
 - **Phones:** 248-880-4976 · 248-921-7410 (text also accepted)
 - **Email:** edgar.delacruz9@icloud.com · de0la0cruz@gmail.com
 - **LinkedIn:** https://linkedin.com/in/edgar-delacruz-frias
