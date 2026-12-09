@@ -291,3 +291,8 @@ ANNEXES
 - Statuses for GAR-66/67/68 come from Edgar's steering plus the on-disk seal receipt and Chaucer folders; GAR-67 "69/69" was not re-counted (Studio Apps has 70 subfolders).
 - GAR-78 was still writing while this list was built; its status is in-progress, not verified done.
 - Mini read-only; Air not touched; iPhones not reachable for file reads.
+
+
+## Standing instruction: voice-memo posting protocol (Edgar, 2026-12-09 3:30 PM ET)
+
+Do not post memos as raw volume. Each memo must go to: (1) Apple Podcasts as a podcast video; (2) Edgar's Spotify as a podcast video; (3) YouTube on the Daidalos Zeus channel (@Daidalos_Zeus) as TWO distinct posts, a reel/Short AND a podcast video; (4) both Instagram accounts, which share one Meta login; (5) Threads and Facebook through that same Meta account; (6) Bluesky as Edgar in the Moment; (7) Truth Social. If access fails, skip Truth Social instead of blocking. Choose memos based on what is already posted, and fill the gaps from the 2,082 unpublished memos.
