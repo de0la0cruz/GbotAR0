@@ -117,3 +117,7 @@ Write locally in this app folder, hand off to the hub (registry entry plus rhizo
 - Project-management cadence (weekly metrics, V2MOM, two-week / eight-week views, Friday review) is in `PM-PLAYBOOK.md`.
 - Host and fleet connections (GbotAR0, GbotQ1, GbotS1, Applications folders) are in `RHIZOME.md`.
 - December 2026 financial scheduling is cancelled; January 2027 is the restart. Daily outreach and TUI / Ollama lanes are on `CRITICAL-TASK-LIST.md`.
+- December 2026 financial scheduling is cancelled; January 2027 is the restart. Daily outreach and TUI / Ollama lanes are on `CRITICAL-TASK-LIST.md`.
+
+## Tailscale network rule (standing, 2026-12-09)
+All cross-host work (Mac Studio, MacBook Air, Mac Mini, Linux box) uses the existing Tailscale identity already signed in on the Mac Studio (DELACRUZ tailnet). Never create new Tailscale accounts, auth keys or logins. Shells on the Studio inherit the existing tailscale0/utun interface; invoke the Studio's tailscale CLI (/Applications/Tailscale.app/Contents/MacOS/Tailscale) for status and peer addressing. If Tailscale is down or signed out, report it to Edgar instead of re-authenticating.

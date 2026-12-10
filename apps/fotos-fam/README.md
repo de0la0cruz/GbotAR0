@@ -26,3 +26,7 @@ Entrypoints: `status` (read); `ready` (read); `selftest` (verify); `play` (act-g
 ## Media
 
 No media is committed. App tree lives at the `appPaths` in the manifest; size audit in `MEDIA-AUDIT-2026-12-02.md`. Move/zip to Google Drive is gated behind GAR-37 (Gallery upload) and quota verification.
+No media is committed. App tree lives at the `appPaths` in the manifest; size audit in `MEDIA-AUDIT-2026-12-02.md`. Move/zip to Google Drive is gated behind GAR-37 (Gallery upload) and quota verification.
+
+## Tailscale network rule (standing, 2026-12-09)
+All cross-host work (Mac Studio, MacBook Air, Mac Mini, Linux box) uses the existing Tailscale identity already signed in on the Mac Studio (DELACRUZ tailnet). Never create new Tailscale accounts, auth keys or logins. Shells on the Studio inherit the existing tailscale0/utun interface; invoke the Studio's tailscale CLI (/Applications/Tailscale.app/Contents/MacOS/Tailscale) for status and peer addressing. If Tailscale is down or signed out, report it to Edgar instead of re-authenticating.
