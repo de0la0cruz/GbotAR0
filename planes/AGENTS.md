@@ -225,3 +225,7 @@ are `PROPOSED_NOT_CANONICAL_NOT_APPROVED` until the exact constitutional
 activation record closes. Only MINI/G0, holding a current approved lease, may
 write Neo4j, Delta, or LanceDB through `gragctl`; no direct framework console,
 Air replica, cloud fallback, public-chain payload, or adapter bypass is valid.
+
+## Tailscale network rule (standing, 2026-12-09) — all 12 Grok Bot agents
+Applies to GbotAR0, GbotR1, GbotM1, GbotS1, GbotL1, GbotV1, GbotX1, GbotE1, GbotF1, GbotC1, GbotQ1 and AI-Computer Purchase Bot (this file is the canonical context for AI-Computer Purchase Bot, which has no SOP file of its own).
+All cross-host work (Mac Studio, MacBook Air, Mac Mini, Linux box) uses the existing Tailscale identity already signed in on the Mac Studio (DELACRUZ tailnet). Never create new Tailscale accounts, auth keys or logins. Shells on the Studio inherit the existing tailscale0/utun interface; invoke the Studio's tailscale CLI (/Applications/Tailscale.app/Contents/MacOS/Tailscale) for status and peer addressing. If Tailscale is down or signed out, report it to Edgar instead of re-authenticating.

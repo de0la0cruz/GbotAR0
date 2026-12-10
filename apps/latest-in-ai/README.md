@@ -58,3 +58,6 @@ Mini adoption here is **guidance/config only**, not verified engine enforcement 
 four-host deployment. See `docs/narration-policy.v1.json` at this tree root. Main agent
 retains browser/publication ownership. No publication ledger, receipt, account-status,
 current pointer, running service, active media or queue is changed by this amendment.
+
+## Tailscale network rule (standing, 2026-12-09)
+All cross-host work (Mac Studio, MacBook Air, Mac Mini, Linux box) uses the existing Tailscale identity already signed in on the Mac Studio (DELACRUZ tailnet). Never create new Tailscale accounts, auth keys or logins. Shells on the Studio inherit the existing tailscale0/utun interface; invoke the Studio's tailscale CLI (/Applications/Tailscale.app/Contents/MacOS/Tailscale) for status and peer addressing. If Tailscale is down or signed out, report it to Edgar instead of re-authenticating.

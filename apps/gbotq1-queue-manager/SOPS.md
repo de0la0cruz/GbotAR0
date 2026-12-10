@@ -30,3 +30,6 @@ GbotQ1-specific duties: track backed-up tails for every lane; post a Queue & Tai
 - **Deploy order (strictly sequential):** tooling → domain → deploy → secret → heartbeats → verify. Never claim LIVE until the domain is confirmed and all four host heartbeats are verified.
 - **Excluded for our hosts:** nothing heavy staged on Mac Mini (5 GB free-disk floor); no Cloudflare Pages split until the inline control room actually outgrows the Worker.
 - **Queue rule:** the "100 agents / 1,000 sub-agents" ask is the aspirational pool; GbotQ1 still enforces the real 4–6 concurrent workstream cap, running disjoint host/app-group slices in parallel and the deploy chain sequentially.
+
+## Tailscale network rule (standing, 2026-12-09)
+All cross-host work (Mac Studio, MacBook Air, Mac Mini, Linux box) uses the existing Tailscale identity already signed in on the Mac Studio (DELACRUZ tailnet). Never create new Tailscale accounts, auth keys or logins. Shells on the Studio inherit the existing tailscale0/utun interface; invoke the Studio's tailscale CLI (/Applications/Tailscale.app/Contents/MacOS/Tailscale) for status and peer addressing. If Tailscale is down or signed out, report it to Edgar instead of re-authenticating.
