@@ -134,14 +134,16 @@ async function chat(model, prompt, maxTokens) {
 }
 
 async function generatePing(model) {
-  const r = await request('POST', BASE + '/api/generate', {
-    model,
-    prompt: 'ping',
-    stream: false
-  }, 60000);
+  const body = { model, prompt: 'ping', stream: false, keep_alive: '30m' };
+  const envCtx = parseInt(process.env.OLLAMA_NUM_CTX || '', 10);
+  const ctx = envCtx > 0 ? envCtx : (/70b|72b|30b-a3b/i.test(model) ? 32768 : 0);
+  if (ctx > 0) body.options = { num_ctx: ctx, num_predict: 32 };
+  if (/^qwen3:/i.test(model)) body.think = false; // short ping: skip qwen3 thinking
+  const timeoutMs = parseInt(process.env.OLLAMA_TIMEOUT_MS || '300000', 10);
+  const r = await request('POST', BASE + '/api/generate', body, timeoutMs);
   if (!r.ok) return { ok: false, model, error: r.error || ('HTTP ' + r.status) };
   const text = ((r.json && r.json.response) || r.text || '').trim();
-  return { ok: true, model, reply: text.slice(0, 200) };
+  return { ok: true, model, reply: text.slice(0, 200), num_ctx: ctx || undefined };
 }
 
 function arg(name) {

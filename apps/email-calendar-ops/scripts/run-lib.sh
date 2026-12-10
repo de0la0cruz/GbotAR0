@@ -104,10 +104,18 @@ run_local() {
   case "$local_kind" in
     none) return 0 ;;
     probe)
-      "$NODE_BIN" "$CLIENT" --probe
+      if [[ -n "${PLAY_MODEL:-}" ]]; then
+        "$NODE_BIN" "$CLIENT" --probe --model "$PLAY_MODEL"
+      else
+        "$NODE_BIN" "$CLIENT" --probe
+      fi
       ;;
     ping)
-      "$NODE_BIN" "$CLIENT" --ping
+      if [[ -n "${PLAY_MODEL:-}" ]]; then
+        "$NODE_BIN" "$CLIENT" --ping --model "$PLAY_MODEL"
+      else
+        "$NODE_BIN" "$CLIENT" --ping
+      fi
       ;;
     serve)
       exec "$NODE_BIN" "$REPO_ROOT/app/serve.js"
