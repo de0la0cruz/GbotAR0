@@ -118,3 +118,10 @@ No hard deadlines found in any email. Ranked by: employer actively chasing (remi
 - Gmail connector only sees de0la0cruz@gmail.com. Gmail search window: 45-60 days.
 - No open Chrome/Safari tab on Studio matched Turing/Indeed/DataAnnotation/SystemOne/Medix at scan time. Chaucer applications/ folder has no assessment lists (only a kbr-change-control-specialist route + run.exe).
 - Teammate EMAIL transcript not consulted (direct cache read made it redundant).
+
+## Job-search update: current resume is the Nov 30, 2026 pack (added 2026-12-09 3:45 PM ET)
+
+- **Current resume:** Edgar's "Cover Letters & Resumes — One Per Industry", updated Nov 30, 2026, 20 pages. It has nine tailored cover letter + one-page resume pairs: AI; Biotech / Clinical Research; Home-Health Clinical Trials; B2B Software Sales; Marketing; Graphic Design & AI Art; Teaching & Art Teaching; Mental Health & Coaching; Cancer Care. It supersedes the Oct 30 resume (`01M6717Y243KMCS3490F4961TQ.pdf`).
+- **Profile by track** (target titles, strongest bullets, search keywords, which cover letter to use): box `/workspace/job-search/RESUME-PROFILE-2026-11-30.md`; Mac Studio `~/Desktop/GbotAR0/job-search/RESUME-PROFILE-2026-11-30.md`.
+- **What changed from Oct 30:** box `/workspace/job-search/resume-diff-oct30-vs-nov30.md`; Mac Studio `~/Desktop/GbotAR0/job-search/resume-diff-oct30-vs-nov30.md`.
+- Cover letters keep the `[COMPANY]`, `[ROLE]`, and `[COMPANY-SPECIFIC LINE]` slots, which are filled per company at apply time. Nothing was applied to or sent.

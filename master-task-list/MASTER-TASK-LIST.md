@@ -300,3 +300,12 @@ Do not post memos as raw volume. Each memo must go to: (1) Apple Podcasts as a p
 ## Distribution log: 5,000-entry transcript (2026-12-09 3:37 PM ET)
 
 - 2026-12-09 15:37 ET: GbotAR0 verified the 5,000-entry transcript `edgar-gbotar0-last5000-2026-12-09.md` (sha256 f35e47dfa7c7c52bc9bef051bd463162c497ed6bf52a9e6dc53b4af14c09dc32) at VM `/workspace/edgar-transcripts/`, Mac Studio `~/Desktop/`, Mac Mini and MacBook Air `~/Desktop/GbotAR0/transcripts/`, and iCloud `GbotAR0/transcripts/`; posted in the Grok Bot chat for the phones (Duo, iPhone 16, iPhone 12 Pro Max, iPhone 16 Pro Max). The private Library save failed because the Library is full. Whether Grok Bot is installed on each phone is unverified. Cosmos ledger: actionId DIST-TX5000-20261209-1537 (seq 90 action, seq 91 documentation).
+
+## Job-search update: current resume is the Nov 30, 2026 pack (added 2026-12-09 3:45 PM ET)
+
+- **Current resume:** Edgar's "Cover Letters & Resumes — One Per Industry", updated Nov 30, 2026, 20 pages. It has nine tailored cover letter + one-page resume pairs: AI; Biotech / Clinical Research; Home-Health Clinical Trials; B2B Software Sales; Marketing; Graphic Design & AI Art; Teaching & Art Teaching; Mental Health & Coaching; Cancer Care. It supersedes the Oct 30 resume (`01M6717Y243KMCS3490F4961TQ.pdf`).
+- **Profile by track** (target titles, strongest bullets, search keywords, which cover letter to use): box `/workspace/job-search/RESUME-PROFILE-2026-11-30.md`; Mac Studio `~/Desktop/GbotAR0/job-search/RESUME-PROFILE-2026-11-30.md`.
+- **What changed from Oct 30:** box `/workspace/job-search/resume-diff-oct30-vs-nov30.md`; Mac Studio `~/Desktop/GbotAR0/job-search/resume-diff-oct30-vs-nov30.md`.
+- Cover letters keep the `[COMPANY]`, `[ROLE]`, and `[COMPANY-SPECIFIC LINE]` slots, which are filled per company at apply time. Nothing was applied to or sent.
+
+- 2026-12-09 15:47 ET — Profile fact added: former Cass Corridor (Detroit) residence; propagated to all hosts [GAR-151]
