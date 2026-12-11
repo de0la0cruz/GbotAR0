@@ -75,3 +75,7 @@ entitlement. No generation, credit use, upgrade, API call or voice cloning occur
 in the reported sign-in. Existing approved cuts, Chrome ownership and all production
 guards remain unchanged. Blank per-production specifications still require a fresh
 observation and actual generated audio; this evidence does not complete them.
+
+## Secret scan review (2026-12-10)
+
+A pre-push secret scan on 2026-12-10 flagged Turing login links in `master-task-list/PENDING-JOB-QUIZZES-2026-12-03.*` and a GitHub-style token in `00-Olympus/discerner/inbox/gar82-test-1.json`. Edgar de la Cruz reviewed these findings and accepted them, choosing to push the full history as-is to this public repo.
