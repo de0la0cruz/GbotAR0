@@ -157,9 +157,16 @@ async function main() {
 
   console.log('# watcher ingests saved voice-calls/*.json');
   // file present at startup is ingested by the initial scan; a file dropped later is ingested + broadcast live
-  fs.writeFileSync(path.join(watchDir, 'call-saved-2.json'), JSON.stringify({ callId: 'call-saved-2', turns: [{ id: 'turn-c', speaker: 'user', text: 'late saved line', atMs: 1790706979000 }] }));
+  const latePath = path.join(watchDir, 'call-saved-2.json');
+  const lateSaved = { callId: 'call-saved-2', turns: [{ speaker: 'user', text: 'late saved line', atMs: 1790706979000 }] };
+  fs.writeFileSync(latePath, JSON.stringify(lateSaved));
   await s.waitFor((f) => f.event === 'utterance' && f.data.callId === 'call-saved-2' && f.data.text === 'late saved line', 5000);
   ok(true, 'later-dropped voice-call file broadcast over SSE');
+  lateSaved.turns.push({ speaker: 'assistant', text: 'appended saved line', atMs: 1790706980000 });
+  fs.writeFileSync(latePath, JSON.stringify(lateSaved));
+  await s.waitFor((f) => f.event === 'utterance' && f.data.callId === 'call-saved-2' && f.data.text === 'appended saved line', 5000);
+  const lateCall = JSON.parse((await req('GET', '/api/calls/call-saved-2')).body);
+  ok(lateCall.transcript.length === 2 && lateCall.transcript.every((t, i) => t.id === 'file-' + i), 'updated saved file adds each ID-less turn once');
   c = JSON.parse((await req('GET', '/api/calls/call-saved-1')).body);
   ok(c.transcript.length === 2 && c.transcript[0].role === 'user' && c.transcript[1].text === 'saved assistant line', 'saved call ingested (speaker->role)');
   ok(require('crypto').createHash('sha256').update(fs.readFileSync(savedPath)).digest('hex') === savedHash, 'source voice-call file unmodified');

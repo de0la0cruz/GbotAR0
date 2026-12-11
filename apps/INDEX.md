@@ -30,3 +30,9 @@ Linked 2026-12-03T08:04:00-05:00 (America/Detroit).
 - **Hosts:** Mac Studio (primary), Mac mini, MacBook Air: `~/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/pornotheology-threads`
 
 Linked 2026-12-06T11:35:00-05:00 (America/Detroit).
+
+## Themed sub-apps on Studio
+
+- [Operations Console](./operations-console/index.html)
+- [Four-Host Watchtower](./four-host-watchtower/index.html)
+- [Posting Command](./posting-command/index.html)

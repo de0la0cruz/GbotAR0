@@ -208,11 +208,15 @@ function ingestVoiceCallFile(file) {
   if (!d || !Array.isArray(d.turns)) return 0;
   const callId = (typeof d.callId === 'string' && ID_RE.test(d.callId)) ? d.callId : path.basename(file, '.json').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 128);
   let n = 0;
+  // Assign IDs from the saved sequence, including turns a previous scan ingested.
+  const savedIds = new Set();
   for (const t of d.turns) {
     if (!t || typeof t.text !== 'string' || !t.text.trim()) continue;
     const role = (t.speaker || t.role) === 'assistant' ? 'assistant' : (t.speaker || t.role) === 'user' ? 'user' : null;
     if (!role) continue;
-    const streamId = (typeof t.id === 'string' && ID_RE.test(t.id)) ? t.id : 'file-' + n;
+    const streamId = (typeof t.id === 'string' && ID_RE.test(t.id)) ? t.id : 'file-' + savedIds.size;
+    if (savedIds.has(streamId)) continue;
+    savedIds.add(streamId);
     const p = { type: 'utterance', callId, streamId, role, text: t.text, timestamp: iso(t.atMs), source: 'watch' };
     const r = applyUtterance(p);
     if (r.ignored) continue;
