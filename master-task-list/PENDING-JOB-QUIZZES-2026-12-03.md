@@ -43,7 +43,7 @@ No hard deadlines found in any email. Ranked by: employer actively chasing (remi
 - **Source / received:** Gmail (de0la0cruz@gmail.com) - Turing acct uid 8499203 / 2026-12-02 03:12 ET ([TURING Testing] email); application 2026-12-01 02:21 ET
 - **Deadline (ET):** None stated (~45 min). Login token in links valid to 2026-12-30 23:17 ET.
 - **Link:** https://developers.turing.com/vetsmith-subscribe/F2072-FL43QHQW8?source=email&templateId=218
-- **Alt link:** https://work.turing.com/login?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjg0OTkyMDMsImlhdCI6MTc5NjA5ODY3OCwiZXhwIjoxNzk4NjkwNjc4fQ.mD4i1_qtM8CzHE76dkoavrm-3KMYcmXr9pANqQphvZ4&redirect=/dashboard/job-application/112467
+- **Alt link:** [REDACTED-2026-12-10]
 - **Login:** Google SSO at work.turing.com (same Gmail), or the one-click token link.
 - **Note:** Timed skills testing; Edgar should take personally.
 - **Mail refs:** Gmail 1a235d01e14b5a13 (testing), 1a2307b2a745042e (application)
@@ -53,7 +53,7 @@ No hard deadlines found in any email. Ranked by: employer actively chasing (remi
 - **Platform:** Turing assessments
 - **Source / received:** Gmail (de0la0cruz@gmail.com) - Turing acct uid 8499203 / 2026-12-01 02:14 ET
 - **Deadline (ET):** None stated. Login token valid to 2026-12-30 23:17 ET.
-- **Link:** https://work.turing.com/login?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjg0OTkyMDMsImlhdCI6MTc5NjA5ODY3OCwiZXhwIjoxNzk4NjkwNjc4fQ.mD4i1_qtM8CzHE76dkoavrm-3KMYcmXr9pANqQphvZ4&redirect=/dashboard/job-application/20930
+- **Link:** [REDACTED-2026-12-10]
 - **Alt link:** https://work.turing.com/dashboard/job-application/20930
 - **Login:** Google SSO at work.turing.com, or one-click token link.
 - **Mail refs:** Gmail 1a23074d142d43d3
@@ -64,7 +64,7 @@ No hard deadlines found in any email. Ranked by: employer actively chasing (remi
 - **Source / received:** Gmail (de0la0cruz@gmail.com) - Turing acct uid 8499203 / 2026-12-03 09:16 ET ([TURING Testing]); application 2026-12-01 04:28 ET
 - **Deadline (ET):** None stated (~45 min). Token valid to 2026-12-30 23:17 ET.
 - **Link:** https://developers.turing.com/vetsmith-subscribe/F1501-X0Y50M6E3?source=email&templateId=218
-- **Alt link:** https://work.turing.com/login?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjg0OTkyMDMsImlhdCI6MTc5NjA5ODY3OCwiZXhwIjoxNzk4NjkwNjc4fQ.mD4i1_qtM8CzHE76dkoavrm-3KMYcmXr9pANqQphvZ4&redirect=/dashboard/job-application/74566
+- **Alt link:** [REDACTED-2026-12-10]
 - **Login:** Google SSO at work.turing.com, or token link.
 - **Note:** Audio - needs mic; Edgar must do language tasks himself.
 - **Mail refs:** Gmail 1a23c43aabd4543d (testing), 1a230ef41b03f5ef (application)
@@ -75,7 +75,7 @@ No hard deadlines found in any email. Ranked by: employer actively chasing (remi
 - **Source / received:** Gmail (de0la0cruz@gmail.com) - Turing acct uid 8499203 / 2026-12-03 09:14 ET ([TURING Testing]); application 2026-12-01 04:21 ET
 - **Deadline (ET):** None stated (~45 min). Token valid to 2026-12-30 23:17 ET.
 - **Link:** https://developers.turing.com/vetsmith-subscribe/F1500-0AOHXJ0QE?source=email&templateId=218
-- **Alt link:** https://work.turing.com/login?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjg0OTkyMDMsImlhdCI6MTc5NjA5ODY3OCwiZXhwIjoxNzk4NjkwNjc4fQ.mD4i1_qtM8CzHE76dkoavrm-3KMYcmXr9pANqQphvZ4&redirect=/dashboard/job-application/74567
+- **Alt link:** [REDACTED-2026-12-10]
 - **Login:** Google SSO at work.turing.com, or token link.
 - **Note:** Audio - needs mic.
 - **Mail refs:** Gmail 1a23c418951989ba (testing), 1a230e87fad4f548 (application)
@@ -85,7 +85,7 @@ No hard deadlines found in any email. Ranked by: employer actively chasing (remi
 - **Platform:** Turing assessment (desktop)
 - **Source / received:** iCloud (edgar.delacruz9@icloud.com) - Turing acct uid 8498159 (separate from the Gmail Turing acct 8499203) / 2026-11-30 17:23 ET (login link); application ack 2026-11-30 23:00 ET
 - **Deadline (ET):** None stated. Token valid to 2026-12-30 17:23 ET.
-- **Link:** https://work.turing.com/login?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjg0OTgxNTksImlhdCI6MTc5NjA3NzM5OCwiZXhwIjoxNzk4NjY5Mzk4fQ.ozmjmOylS7bOmqHe1HHExz2CGX3l2CSs8QeCLJdh0Xs&redirect=/dashboard/job-application/50885
+- **Link:** [REDACTED-2026-12-10]
 - **Login:** Token link signs in as the iCloud-email Turing account; must be opened on desktop/laptop.
 - **Note:** Consider merging to one Turing account (Google SSO) to avoid duplicate profiles.
 - **Mail refs:** iCloud Mail rowids 27044, 27043 (welcome), 27150
