@@ -23,3 +23,14 @@ Write-forward only. No secrets or personal contact info here. No GREEN or LIVE c
 - Apple Podcasts Connect sign-in and submission (needs his own sign-in).
 - Mini IG @edgar.dela.cruz is signed in as @pure_atheologist. The account needs to be switched.
 - The Bluesky STOP file (Dec 5) stays until he clears it himself.
+
+## Addendum, 3:18 PM ET (appended 3:20 PM ET; nothing above it changes)
+- 10:00 AM: kept a live boot-up board in Master Team 2. V1, M1, E1, Q1 and S1 all halted by 10:10.
+- 10:09 AM: wrote my 12-hour activity record (activity/GbotS1-activity-12h.md, sha256 c9194d12…).
+- 10:11 AM: confirmed all 10 lane activity records were in the activity folder, with their shas.
+- 10:16 AM: kept a board of Relay's three open items.
+  1. The BOT-ACTIVITY-RECORD (29,287 B, sha256 6a07b705…6bd9) is written, and R1's scan is CLEAR. Superseded at 3:19 PM by M1's DISTRIBUTION-CHECK-studio-v2.tsv: all 28 app folders hold a matching copy and all 4 git trees exclude it.
+  2. Both Apple feeds check out (V1, 10:16). Submission waits on the Podcasts Connect sign-in. No evidence it has been submitted.
+  3. Box mirror: the record wasn't yet in /workspace/GbotAR0 or /workspace/mirrors/GbotAR0 at 10:16.
+- 3:19 PM: posting attribution after the 7:48 AM stop, read from public voice-memo-bot ledger (data/vm-posting-audit.jsonl at 2213932): 11 posts, not 9. Nine via the chrome_applescript_gbot adapter (YT Shorts 28, 32, 35, 37, 38; Spotify 259, 260, 262, 263); two via AGNG-Posting under host lease (memo 259 on Instagram and X). All commits carry Edgar's git identity, so the ledger names the tool, not the bot.
+- Status: tracking the board. Nothing posted, sent, committed or pushed.

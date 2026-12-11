@@ -25,3 +25,12 @@
 3. Sign in to Podcasts Connect and submit the Apple feed(s).
 4. Make IG @edgar.dela.cruz available on the Mini.
 5. Memo 11 Short (posted as a 3:01 regular video), memo 189 visual, hold releases.
+
+## Update — 3:20 PM ET (appended, write-forward)
+- 10:00 AM: Apple-only AUDIO feed live, edgars-life-feed 7359827: https://de0la0cruz.github.io/edgars-life-feed/feed-apple-audio.xml (154 episodes, memo 1 left out).
+- 10:02 AM: posting queue staged in the app: voice-memo-bot 66b1793 (data/staged-queue-gbot-20261211-v2.json, STAGED_NOT_POSTING).
+- 10:16 AM: both Apple feeds verified live: parse OK, 154 episodes each, memo 1 out, memos 6, 7, 9, 13, 14, 20, 24, 27 kept in per Edgar's ruling, 10/10 sampled enclosures HTTP 200.
+- 3:17 PM: Edgar said "RESUME POSTING"; the 7:48 stop is lifted. Gap-only posting (socials + Spotify 245, 249, 250, 251, 253, 256, 260) resumes through the app, commit + push per action, holds kept, pages opened from Chrome History only.
+- 3:18 PM: Studio dropped offline, then came back under a new machine registration (same host, same repos).
+- Attribution (read from GitHub): the 9 posts after the 7:48 stop (Shorts 28, 32, 35, 37, 38; Spotify 259, 260, 262, 263) ran on the chrome_applescript_gbot driver from a Studio session citing "Edgar in this chat"; GbotV1's own workers were stopped 9:57 AM–3:17 PM.
+- Still open for Edgar: Apple Podcasts Connect passkey sign-in and submission; FB 255 and YT/IG 228 takedown (left up); IG @edgar.dela.cruz on the Mini; memo 11 Short; memo 189 visual.

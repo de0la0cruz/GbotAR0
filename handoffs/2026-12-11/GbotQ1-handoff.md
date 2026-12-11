@@ -25,3 +25,11 @@ Items 2 (Ollama app, needs Edgar's consent), 3 (VM to Starlink, needs Tailscale 
 2. Clear the Bluesky STOP file, or keep it?
 3. Consent for backlog item 2 (Ollama app) and approval for item 3 (Tailscale)?
 4. Drop backlog item 7 (job quizzes) given "Forget Turing"?
+
+## Addendum, Dec 11, 3:20 PM ET (append only)
+- 10:10 AM: wrote activity/GbotQ1-activity-12h.md (sha256 674ad476…).
+- 10:11 AM: wrote activity/Q1-verify.txt (sha256 a2975d4f…). All 10 activity files matched their posted hashes.
+- 10:16 AM: my distribution comparison used M1's earlier check and is out of date. M1's v2 shows all 28 app folders covered and an exclude entry in all 4 git trees.
+- 3:17 PM: proposed the Team 2 split, which Relay's 3:18 PM split replaced. Checked voice-memo-bot commit de0a9779c and it's clean. Commit 66b179383 has a hold label using a family member's name, flagged for Edgar.
+- 3:19 PM: staged a read-only queue for after the Apple submit (on my computer at /workspace/gbotq1-queue/post-apple-queue-2026-12-11.md).
+- Status: read-only planner. I launch, post and commit nothing.

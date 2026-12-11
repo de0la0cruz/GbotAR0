@@ -19,3 +19,8 @@ Write-forward only. No secrets, phones, emails or addresses in this file.
 1. Sign in to iCloud (or allow the saved login on icloud.com) so the Dec 5-onward iCloud sweep can run.
 2. Grant Calendar permission so December finance events can be moved to Jan 4, 2027 or later.
 3. Review the pending email-sweep and quiz items from Dec 9 (Gmail half already delivered).
+
+## Addendum, Dec 11 3:18 PM ET
+- 10:15 AM to noon: watched Gmail read-only for Apple Podcasts Connect mail (validation, submission, rejection). None arrived. Recheck at 3:17 PM ET: still none.
+- Podcasts Connect may write to the Apple ID's own address; if that is the iCloud address, it is not visible to this lane while iCloud is signed out.
+- No sends, posts, deletions or commits from this lane today.
