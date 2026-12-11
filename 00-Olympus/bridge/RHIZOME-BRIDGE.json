@@ -60,9 +60,9 @@
       },
       "cosmos": {
         "chain_id": "agng2-ledger-1",
-        "height": 23,
-        "tip_hash_prefix": "65c7c2d440d0",
-        "verified": "VALID (read-only check of AGNG2 Maintainer's report and Studio ledger tail, 2026-12-03 ~16:05 ET)",
+        "height": 186,
+        "tip_hash_prefix": "7228fc887855",
+        "verified": "VALID (chain_cli.py verify on Studio, Mini, Air, box; 187 blocks, tip 7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add; sync_service PARITY on all 4; 2026-12-09 ET)",
         "ledger": "realtime/ledger/cosmos_chain.jsonl (read-only reference; owned by AGNG2 Maintainer)",
         "mode": "VALID",
         "double_ledger": true,
@@ -141,6 +141,27 @@
       "to": "edgardaiappswebsite",
       "type": "rhizomic pointer (separate tree)",
       "how": "apps/edgardaiappswebsite-link.json; website heartbeats from all 4 hosts; registry from Edgar's AI Applications/00-schematics-and-audit/APPS-REGISTRY.json"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "agng-cerg-largest-local",
+      "type": "git-mesh registry link (pointer only; no AGNG2 content)",
+      "how": "00-Olympus/state/git-mesh-manifest.json entry agng-cerg-largest-local; folder Edgar's AI Applications/CERG-RASE Claude-Ollama Run",
+      "added": "2026-12-06 ET (Edgar steer Q2 yes)"
+    },
+    {
+      "from": "agng-cerg-largest-local",
+      "to": "cerg-raseldlomlan-generations",
+      "type": "producer -> posting app (pointer only; no AGNG2 content in GbotAR0)",
+      "how": "CERG batch v2 calls bin/cerg-post sync; git-mesh entry cerg-raseldlomlan-generations; folder Edgar's AI Applications/CERG-RASELDLOMLAN Generations",
+      "added": "2026-12-06 ET (owner: connected rhizomatically to the rest of the git trees)"
+    },
+    {
+      "from": "GbotAR0",
+      "to": "cerg-raseldlomlan-generations",
+      "type": "git-mesh registry link (pointer only)",
+      "how": "00-Olympus/state/git-mesh-manifest.json entry cerg-raseldlomlan-generations",
+      "added": "2026-12-06 ET"
     }
   ],
   "double_ledger": {
@@ -258,6 +279,38 @@
       "ledger_height": 2,
       "run_exe": true,
       "updated_at": "2026-12-03"
+    },
+    "excuse-my-recursion": {
+      "repo": "https://github.com/de0la0cruz/EXCUSE-MY-RECURSION",
+      "pages": "https://de0la0cruz.github.io/EXCUSE-MY-RECURSION/",
+      "visibility": "public",
+      "path": "~/Desktop/EXCUSE MY RECURSION (linked as bot-repos/excuse-my-recursion)",
+      "run_exe": true,
+      "default_model": "llama3.3:70b-32k",
+      "cosmos_chain": "excuse-my-recursion-ledger-1",
+      "cosmos_parent": "edgars-ai-applications-ledger-1",
+      "added": "2026-12-05"
+    },
+    "ollama-local-models": {
+      "repo": "https://github.com/de0la0cruz/ollama-local-models",
+      "visibility": "private",
+      "path": "~/Desktop/Ollama local models (linked as bot-repos/ollama-local-models)",
+      "run_exe": true,
+      "default_model": "llama3.3:70b-32k",
+      "cosmos_chain": "ollama-local-models-ledger-1",
+      "cosmos_parent": "edgars-ai-applications-ledger-1",
+      "added": "2026-12-05"
+    },
+    "rhizome-agents": {
+      "repo": "https://github.com/de0la0cruz/rhizome-agents",
+      "visibility": "private",
+      "path": "~/Desktop/Rhizome Agents (linked as bot-repos/rhizome-agents)",
+      "run_exe": true,
+      "default_model": "llama3.3:70b-32k",
+      "cosmos_chain": "rhizome-agents-ledger-1",
+      "cosmos_parent": "edgars-ai-applications-ledger-1",
+      "role": "parallel sub-agent fleet coordinator",
+      "added": "2026-12-05"
     }
   },
   "mirror_sync_manifest": {
@@ -281,7 +334,9 @@
       "latest-in-ai",
       "pornotheologist",
       "regex-bot",
-      "voice-memo-bot"
+      "voice-memo-bot",
+      "agng-cerg-largest-local / CERG-RASE Claude-Ollama Run (private; 4-host git-mesh)",
+      "cerg-raseldlomlan-generations / CERG-RASELDLOMLAN Generations (private; 4-host git-mesh)"
     ],
     "cosmos_rule": "Ledgers report VALID (hash-verified); LIVE reserved for verified running end-to-end services."
   },
