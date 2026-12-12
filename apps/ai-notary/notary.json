@@ -1,0 +1,84 @@
+{
+  "backend_notify": {
+    "bridge_feed": "/Users/edgardelacruz/Desktop/GbotAR0/00-Olympus/bridge/ai-notary-actions.jsonl"
+  },
+  "backfill": {
+    "note": "full history is 353k events ~547MB; backfill is windowed to protect a 97%-full disk. Live capture going forward is complete.",
+    "window_days": 7
+  },
+  "chain_id": "ai-notary-ledger-1",
+  "guardrails": {
+    "never_fork_chain": "claude-bridge-ledger-1",
+    "never_touch": [
+      "AG_NG_GITHUB_TOKEN"
+    ],
+    "write_forward_only": true,
+    "zero_deletions": true
+  },
+  "host": "air",
+  "ollama": {
+    "endpoint": "http://localhost:11434",
+    "keep_alive": "30m",
+    "max_prompt_chars": 400,
+    "memory_note": "8GB M1: qwen2.5:7b-instruct alone resides at ~5.46GB and starves the system (observed 8% free). The daemon must stay on the 1.5b tier locally; 'largest' belongs on tier_largest_cloud (0 local RAM, needs: ollama signin).",
+    "never_autoload_local": [
+      "qwen2.5:7b-instruct",
+      "qwen2.5-coder:7b",
+      "bonsai-2:9b",
+      "bonsai-2:9b-16k"
+    ],
+    "num_predict": 48,
+    "prefer_cloud_when_available": true,
+    "tier_deep": "granite4.2:3b",
+    "tier_largest_cloud": "nemotron-3-super",
+    "tier_live": "qwen2.5:1.5b-instruct",
+    "timeout_s": 120
+  },
+  "schema": "gbotar0.ai-notary/v1",
+  "scope_note": "widened 2026-12-12: the iCloud 'Edgar's AI Apps' root matched only 96 of 22225 backfilled events; the real AI working roots are on Desktop. Out-of-scope events are still notarized, only flagged in_scope_folder=false.",
+  "scope_roots": [
+    "/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/Edgar's AI Apps",
+    "/Users/edgardelacruz/Desktop/Edgar's AI Applications",
+    "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2",
+    "/Users/edgardelacruz/Desktop/GbotAR0",
+    "/Users/edgardelacruz/Desktop/Chaucer"
+  ],
+  "sources": {
+    "claude_code": {
+      "kind": "jsonl",
+      "local_llm": false,
+      "paid_third_party": true,
+      "path": "/Users/edgardelacruz/Desktop/GbotAR0/00-Olympus/bridge/claude-actions.jsonl",
+      "provider": "anthropic",
+      "surface": "claude-code"
+    },
+    "codex": {
+      "glob": "/Users/edgardelacruz/.codex/sessions/*/*/*/rollout-*.jsonl",
+      "include_types": [
+        "event_msg",
+        "response_item"
+      ],
+      "kind": "jsonl_glob",
+      "local_llm": false,
+      "note": "world_state/token_usage_record/turn_context/inter_agent_communication_metadata are read for attribution but not notarized as actions (volume control)",
+      "paid_third_party": true,
+      "provider": "openai",
+      "surface": "codex"
+    },
+    "grok": {
+      "kind": "jsonl",
+      "local_llm": false,
+      "paid_third_party": true,
+      "path": "/Users/edgardelacruz/.grok/sandbox-events.jsonl",
+      "provider": "xai",
+      "surface": "grok"
+    },
+    "ollama_local": {
+      "kind": "ollama_ps",
+      "local_llm": true,
+      "paid_third_party": false,
+      "provider": "ollama",
+      "surface": "ollama-local"
+    }
+  }
+}
