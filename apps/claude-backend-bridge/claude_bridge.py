@@ -67,8 +67,15 @@ def get_roots(host: str) -> dict:
             "fotos_fam": Path("/home/box/Fotos - Fam"),
         }
     desktop = home / "Desktop"
+    # After a Desktop move into iCloud ("Desktop - <host>" subfolder), use the moved GbotAR0 when the old one is gone.
+    gbotar0 = desktop / "GbotAR0"
+    if not (gbotar0 / "00-Olympus" / "bridge" / "claude-actions.jsonl").exists():
+        for moved in sorted(desktop.glob("Desktop - *Mac Studio/GbotAR0")):
+            if (moved / "00-Olympus" / "bridge").is_dir():
+                gbotar0 = moved
+                break
     return {
-        "gbotar0": desktop / "GbotAR0",
+        "gbotar0": gbotar0,
         "chaucer": desktop / "Chaucer",
         "bot_repos": desktop / "bot-repos",
         "fotos_fam": desktop / "Fotos - Fam",
