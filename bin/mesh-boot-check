@@ -23,7 +23,7 @@ ollama_url() { # host -> base URL usable from here
   case "$1" in studio) echo "http://edgars-mac-studio.$TN:11434";; mini) echo "http://edgars-mac-mini.$TN:11434";;
     air) echo "http://agng-aen-rpc.$TN:11434";; box) echo "";; esac
 }
-models_for() { case "$1" in studio) echo "llama3.3:70b";; mini) echo "gemma4:12b qwen2.5-coder:7b";;
+models_for() { case "$1" in studio) echo "llama3.3:70b";; mini) echo "gemma4:12b";; # qwen2.5-coder:7b is on-demand (memory)
   air) echo "bonsai-2:9b";; box) echo "qwen2.5-3b-hf:latest";; esac; }
 echo "mesh-boot-check on $HOST at $(date '+%F %T %Z')"
 printf '%-6s %-7s %-34s %s\n' HOST STATE CHECK DETAIL
