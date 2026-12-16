@@ -31,16 +31,19 @@ Existing bridge tools are unchanged: ping_cursor, ping_from_cursor, ping_grok, b
 
 One place for hosts, URLs, Host header, enabled flag and preferred (default) model. Edit the registry, not code.
 
-| Host | URL | Default model (preferred_model) | Notes |
+| Host | URL | Default model (preferred_model) | Other models / role |
 |---|---|---|---|
-| mini | http://127.0.0.1:11434 | gemma4:12b | Bridge host, local. Only model on the Mini. |
-| studio | http://edgars-mac-studio.tail9ff217.ts.net:11434 | llama3.3:70b | Also llama3.3:70b-32k, qwen3:30b-a3b, qwen3-coder:30b, ... |
-| air | http://agng-aen-rpc.tail9ff217.ts.net:11434 (100.85.12.105) | bonsai-2:9b | Tailnet name is agng-aen-rpc. Also qwen2.5:7b-instruct, qwen2.5-coder:7b, bonsai-2:9b-16k, granite4.2:3b. |
+| mini | http://127.0.0.1:11434 | gemma4:12b | qwen2.5-coder:7b for coding (coding_model). Bridge host, local. |
+| studio | http://edgars-mac-studio.tail9ff217.ts.net:11434 | llama3.3:70b (coordinator) | llama3.3:70b-32k; papa-sancho-abuelito-edgar:latest, with backup tag papa-sancho-abuelito-edgar:20261209. |
+| air | http://agng-aen-rpc.tail9ff217.ts.net:11434 (100.85.12.105) | bonsai-2:9b | Backup qwen2.5:3b (backup_model). bonsai needs think:false; without it the reply has no response field. Tailnet name is agng-aen-rpc. |
+| box | none from the bridge | qwen2.5-3b-hf:latest | Reference only, enabled=false: the box has no tailnet IP, so it calls the bridge and the bridge cannot call it. All 8 Qwen models (see section 8). |
+
+Final defaults recorded 2026-12-16 8:17 AM ET per parent update. Mesh run 3 (about 8:16 AM ET) passed on all six models and on Mini to Studio and Air to Mini, all with Host: localhost and think:false.
 
 ## 3. Rules for Ollama calls over Tailscale
 
 1. **Host: localhost.** Ollama returns 403 when the HTTP Host header is the MagicDNS name. Every registry host sets "host_header": "localhost"; lib/bridge/models.py sends it.
-2. **think: false.** Sent on every generate call, so reasoning models (e.g. gemma4) do not spend the token budget on hidden thinking.
+2. **think: false.** Sent on every generate call, so reasoning models (e.g. gemma4, bonsai-2:9b) do not spend the token budget on hidden thinking. bonsai-2:9b without think:false returns no response field.
 3. Only registered hosts and models installed on that host are callable. No arbitrary URLs, no shell.
 4. Tailscale: DELACRUZ identity only. If Tailscale is down or signed out, report to Edgar; do not re-authenticate.
 
@@ -104,12 +107,18 @@ Verified 2026-12-16 about 7:56 AM ET through the public bridge URL: mini gemma4:
 The Air is enabled (2026-12-16 morning, Ollama listening on *:11434 via LaunchAgent com.gbotar0.ollama-host-env with OLLAMA_HOST=0.0.0.0:11434). If it drops off:
 1. Edgar brings the Air up and it joins the tailnet (DELACRUZ identity).
 2. Check from the Mini: curl -s -H 'Host: localhost' http://agng-aen-rpc.tail9ff217.ts.net:11434/api/tags
-3. In config/model-mesh.hosts.json set hosts.air.enabled = true and preferred_model to the chosen default; bin/bridge-up --reload only if the bridge process needs to re-read nothing (the registry is read on every call, so normally no reload).
+3. In config/model-mesh.hosts.json set hosts.air.enabled = true and keep preferred_model = bonsai-2:9b (backup qwen2.5:3b). The registry is read on every call, so no reload is needed.
 4. models_list {"host": "air"} should show ONLINE; model_generate {"host": "air", "prompt": "..."}.
 
 ## 8. Box (Relay VM) Ollama
 
-**FOLLOW-UP — details to be added.** Box Ollama autostart (so Qwen 2.5 3B comes back after the box restarts) and the ~8 GB download restart are being set up by another worker on the box. Add the box autostart command, file paths and verification here when that work reports.
+Set up by another worker on the box (its notes: /workspace/model-mesh/SOP-box-ollama.md, 2026-12-16). Summary:
+- Binary /home/box/.local/ollama/bin/ollama (v0.40.19); models in ~/.ollama/models; env ~/.config/ollama/env (OLLAMA_HOST=127.0.0.1:11434).
+- No real boot hook on the box (PID 1 is tini, no systemd/cron). Autostart is a guarded hook near the top of ~/.bashrc that runs /home/box/.local/ollama/bin/ollama-autostart.sh ensure-quiet in the background, only for shells that read ~/.bashrc. So after a box restart Ollama stays down until the first such shell, or until someone runs the script. The hook's guards (OLLAMA_AUTOSTART_DONE, unsetting BASH_ENV) stop a fork storm seen 07:42-07:50 ET; do not remove them.
+- Check: /home/box/.local/ollama/bin/ollama-autostart.sh status ; curl -s http://127.0.0.1:11434/api/version
+- Models (8): qwen2.5-3b-hf:latest (main), qwen2.5:3b, qwen2.5-coder:7b, qwen2.5-coder:0.5b, qwen2.5:1.5b-instruct, qwen2.5:1.5b-instruct-registry, qwen2.5:0.5b, qwen2.5:0.5b-registry. ollama pull does not work on the box (registry blob host refused); blobs were fetched with curl and registered.
+- Five zero-filled *-partial files (about 8.4 GB) remain in ~/.ollama/models/blobs. Do not delete without Edgar's approval.
+- The box reaches the bridge at https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp with the bearer.
 
 ## 9. Files
 
