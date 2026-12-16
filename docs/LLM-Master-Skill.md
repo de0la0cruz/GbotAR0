@@ -82,9 +82,16 @@ Every action here is written as a plain shell command or an HTTP request (curl).
 - Every order a lane must act on goes out with the urgent wake flag (SendToAgent priority true). Verify within about two minutes, by reading the lane's transcript, that the lane acknowledged it; re-send once urgently; then report any lane still silent. Another agent uses its own urgent-delivery mechanism and the same verify step.
 
 ### 1.8 Other standing rules carried from the master SOP
-- 80/20: 80% operations, 20% creative R&D on local models (2026-12-09). The 2026-12-15 delegation of 80% to the Q4 7B Llama cannot run, because that model was deleted (§4.3).
+- 80/20: 80% operations, 20% creative R&D on local models (2026-12-09). The 2026-12-15 delegation of 80% to the Q4 7B Llama is a separate rule; see §1.9.
 - Chrome on Edgar's desktop: never type the destination URL; open a new tab, choose the site from Chrome History, and sign in with the saved account.
 - Disk floors: Mini 5 GB; box (cloud agent host) 1.5 GB free on /workspace; Studio at least 20 GiB.
+
+### 1.9 80/20 local-model delegation (Edgar, 2026-12-15 7:43 PM ET)
+- Rule: delegate 80% of all work to the local Q4-quantized 7B Llama (llama2:7b-chat-q4_K_M) on Edgar's hosts, through the `bin/q7` wrapper. The operator agent (currently Relay, GbotAR0) personally handles the other 20%: directing the work, reviewing the 7B's output and synthesizing the result.
+- Scope: every task from 2026-12-15 7:43 PM ET on, including GitHub repo work, machine health checks and lane management.
+- Host: the Mac Studio only (Edgar, 2026-12-15 8:06 PM ET). Never the Mini, Air or cloud agent host.
+- Current state: **unavailable.** Edgar had the model deleted from the Studio on 2026-12-15 at 8:28 PM ET, so `bin/q7` has no model. Until Edgar says to reinstall it on the Studio, the operator agent does the work itself or uses the models already running (§4.3), and says so. Never substitute another model as "the 7B" or reinstall it without his word.
+- This is separate from the 2026-12-09 80/20 split in §1.8 (80% operations, 20% creative R&D).
 
 ---
 
@@ -550,3 +557,4 @@ Other agents: per SOP-mesh-restart §9, bootout and move aside as \`.disabled-YY
 | 2026-12-16 | Approved fixes: mesh-boot-check dashboard port 8790 → 8797; box-boot-ensure.sh now starts the logging proxy. Removed the proxy "unverified" mark. | Relay (GbotAR0) |
 | 2026-12-16 | Edgar 8:52 AM ET: Ollama.app is the Studio's main Ollama server on the agng2 model folder; dev.agng.studio.ollama retired. §2, §4, §7, §11 updated; checker and log terminal updated. | Relay (GbotAR0) |
 | 2026-12-16 | Edgar 8:56 AM ET: restructured for any AI operator agent: agent-neutral front matter, fixed Mac host profiles, pluggable cloud agent host role, per-procedure host matrices, standing rules, quick start and troubleshooting. No facts dropped. | Relay (GbotAR0) |
+| 2026-12-16 | Edgar 9:09 AM ET (call): added §1.9, the full 80/20 delegation rule to the Q4 7B Llama, with the operator steering 20%, scope, Studio-only host, and current unavailable state (deleted 2026-12-15 8:28 PM ET; `bin/q7` has no model). | Relay (GbotAR0) |
