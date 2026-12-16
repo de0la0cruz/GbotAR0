@@ -48,7 +48,7 @@ done
 bh="$(curl -s -m 6 "https://edgars-mac-mini.$TN/bridge/health" 2>/dev/null)"
 case "$bh" in *'"ok":true'*) row mini GREEN "bridge /bridge/health" "$(printf '%s' "$bh" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(str(d.get("tools_n"))+" tools")' 2>/dev/null)";; *) row mini RED "bridge /bridge/health" "no ok:true from https://edgars-mac-mini.$TN/bridge/health";; esac
 # local-only rows
-term_pat() { case "$1" in studio) echo "tail -n 20 -F /Users/edgardelacruz/Library/Application Support/agng2 Studio/ollama/logs/stderr.log";;
+term_pat() { case "$1" in studio) echo "tail -n 20 -F /Users/edgardelacruz/.ollama/logs/server.log";;
   mini) echo "tail -n 20 -F /opt/homebrew/var/log/ollama.log";; air) echo "tail -n 20 -F /Users/edgardelacruz/.ollama/logs/server.log";;
   box) echo "tail -n 20 -F /home/box/.local/share/ollama/ollama-serve.log";; esac; }
 if ps -axo command 2>/dev/null | grep -v grep | grep -F -q -- "$(term_pat $HOST)" || ps -eo args 2>/dev/null | grep -v grep | grep -F -q -- "$(term_pat $HOST)"; then
@@ -61,12 +61,13 @@ agent() { # label
   else row $HOST RED "agent $1" "not loaded"; fi; }
 case "$HOST" in
   studio)
-    for a in dev.agng.studio.ollama com.gbotar0.ollama-warm com.gbotar0.ollama-logterm com.gbotar0.llm-coord com.gbotar0.llm-dashboard; do agent $a; done
+    for a in com.ollama.ollama com.gbotar0.ollama-app-env com.gbotar0.ollama-warm com.gbotar0.ollama-logterm com.gbotar0.llm-coord com.gbotar0.llm-dashboard; do agent $a; done
     o="$(lsof -nP -iTCP:11434 -sTCP:LISTEN 2>/dev/null | awk 'NR>1{print $2}' | head -1)"
     oc="$(ps -o command= -p "$o" 2>/dev/null)"
-    case "$oc" in *ollama-0.40.13*) row studio GREEN "port 11434 owner" "agng2 bundled ollama 0.40.13 (pid $o)";; *Ollama.app*) row studio RED "port 11434 owner" "Ollama.app won the race (pid $o) - models dir differs";; *) row studio RED "port 11434 owner" "${oc:-nobody}";; esac
-    dc="$(curl -s -m 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8790/)"
-    [ "$dc" = 200 ] && row studio GREEN "dashboard http :8790" "HTTP 200" || row studio RED "dashboard http :8790" "HTTP $dc"
+    # Since 2026-12-16 08:52 (Edgar): Ollama.app is the Studio main Ollama server, on the agng2 model folder; dev.agng.studio.ollama is retired.
+    case "$oc" in *Ollama.app*) row studio GREEN "port 11434 owner" "Ollama.app server (pid $o)";; *ollama-0.40.13*) row studio RED "port 11434 owner" "retired agng2 bundled ollama 0.40.13 is serving (pid $o)";; *) row studio RED "port 11434 owner" "${oc:-nobody}";; esac
+    dc="$(curl -s -m 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8797/)"
+    [ "$dc" = 200 ] && row studio GREEN "dashboard http :8797" "HTTP 200" || row studio RED "dashboard http :8797" "HTTP $dc"
     sf="$HOME/relay-work/llm-coord/state/status.json"
     if [ -f "$sf" ]; then age=$(( $(date +%s) - $(stat -f %m "$sf") ))
       [ $age -lt 900 ] && row studio GREEN "coord heartbeat" "status.json ${age}s old" || row studio RED "coord heartbeat" "status.json ${age}s old"
