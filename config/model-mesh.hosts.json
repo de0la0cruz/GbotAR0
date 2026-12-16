@@ -1,0 +1,39 @@
+{
+  "_comment": "Model-mesh host registry for the MCP bridge on the Mac Mini (/bridge/mcp tools models_list, model_generate). Edit here, not in code. Remote Ollama calls send header 'Host: localhost' because Ollama answers 403 when the Host header is the MagicDNS name. Override path with MODEL_MESH_HOSTS env. model_generate with model empty uses the host's preferred_model when installed, else the largest generation model by size on disk.",
+  "defaults": {
+    "max_tokens_default": 256,
+    "max_tokens_cap": 2048,
+    "timeout_s_default": 300,
+    "timeout_s_cap": 600,
+    "probe_timeout_s": 6,
+    "think": false
+  },
+  "hosts": {
+    "mini": {
+      "label": "Mac Mini (bridge host, local)",
+      "url": "http://127.0.0.1:11434",
+      "host_header": "localhost",
+      "enabled": true,
+      "preferred_model": "gemma4:12b",
+      "magicdns": "edgars-mac-mini.tail9ff217.ts.net"
+    },
+    "studio": {
+      "label": "Mac Studio",
+      "url": "http://edgars-mac-studio.tail9ff217.ts.net:11434",
+      "host_header": "localhost",
+      "enabled": true,
+      "preferred_model": "llama3.3:70b",
+      "magicdns": "edgars-mac-studio.tail9ff217.ts.net"
+    },
+    "air": {
+      "label": "MacBook Air (tailnet name agng-aen-rpc)",
+      "url": "http://agng-aen-rpc.tail9ff217.ts.net:11434",
+      "host_header": "localhost",
+      "enabled": true,
+      "preferred_model": "bonsai-2:9b",
+      "magicdns": "agng-aen-rpc.tail9ff217.ts.net",
+      "tailnet_ip": "100.85.12.105",
+      "note": "Live on the tailnet since 2026-12-16 morning; Ollama listens on *:11434 (LaunchAgent com.gbotar0.ollama-host-env, OLLAMA_HOST=0.0.0.0:11434). Default model bonsai-2:9b."
+    }
+  }
+}
