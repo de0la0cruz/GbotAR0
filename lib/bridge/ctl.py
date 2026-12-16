@@ -264,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
             "\n".join(
                 [
                     "gbotar0 bridge — two-way Cursor ↔ Grok Bot ping",
+                    "  up [--reload|--check|--no-models]  idempotent bring-up via launchd (bin/bridge-up)",
                     "  doctor          named failures. no click. no funnel.",
                     "  status          same look",
                     "  start           reload the local daemon only if /bridge is down",
@@ -278,6 +279,10 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
         return 0
+    if sub == "up":
+        # Idempotent bring-up via launchd (bin/bridge-up). Does not touch tailscale serve/funnel.
+        script = home() / "bin" / "bridge-up"
+        os.execv("/bin/bash", ["bash", str(script), *args[1:]])
     if sub == "doctor":
         return _print(doctor())
     if sub == "status":

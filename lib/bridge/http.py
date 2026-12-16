@@ -7,7 +7,8 @@ from typing import Any, Awaitable, Callable
 
 Asgi = Callable[[dict[str, Any], Callable, Callable], Awaitable[None]]
 
-TOOLS = ("ping_cursor", "ping_grok", "bridge_status", "read_cursor_ping")
+MODEL_TOOLS = ("models_list", "model_generate")
+TOOLS = ("ping_cursor", "ping_grok", "bridge_status", "read_cursor_ping", *MODEL_TOOLS)
 
 
 def health_payload() -> dict:
