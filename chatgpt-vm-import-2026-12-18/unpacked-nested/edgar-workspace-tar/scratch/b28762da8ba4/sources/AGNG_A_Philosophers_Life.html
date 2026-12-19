@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AGNG — A Philosopher’s Life. A playable portrait in four letters, with text and app exports.">
+  <title>AGNG — A Philosopher’s Life</title>
+  <style>
+    :root{--ink:#101b1c;--panel:#172627;--paper:#f4ecdc;--quiet:#b7bbb1;--copper:#e2aa7c;--line:#40504c;--soft:#223434;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.6}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.38}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:5px}button,select{touch-action:manipulation}a{color:inherit}.skip{position:absolute;top:-100px;left:20px;background:var(--paper);color:var(--ink);padding:12px;z-index:10}.skip:focus{top:12px}
+    .shell{max-width:1180px;margin:auto;padding:35px 48px 28px}.masthead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:23px;border-bottom:1px solid var(--line)}.mark{font-family:var(--serif);font-size:29px;letter-spacing:.14em}.edition,.eyebrow,.counter{font-size:11px;line-height:1.4;text-transform:uppercase;letter-spacing:.18em}.edition{color:var(--quiet);text-align:right}.masthead small{display:block;font-size:9px;letter-spacing:.1em;margin-top:5px}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;padding:48px 0 43px;align-items:end}.eyebrow{color:var(--copper);margin:0 0 15px}h1{font:normal clamp(36px,4.9vw,62px)/1.05 var(--serif);letter-spacing:-.045em;margin:0;max-width:620px}.declaration{margin:0 0 0 auto;color:var(--quiet);font:italic 21px/1.55 var(--serif);max-width:320px}.declaration span{display:block;font:10px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--copper);margin-bottom:11px}.introduction{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:28px;padding:25px 0;margin-bottom:32px}.introduction h2{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;color:var(--quiet);margin:5px 0}.introduction p{margin:0;font:18px/1.65 var(--serif);max-width:800px}.introduction strong{font-weight:normal;color:var(--copper)}.original-lead{font-size:12px;color:var(--quiet);margin:0 0 16px}.reading-layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px}.chapter-nav{display:flex;flex-direction:column;gap:9px}.chapter{display:flex;align-items:center;gap:13px;background:transparent;border:1px solid transparent;color:var(--quiet);text-align:left;padding:11px 12px;border-radius:3px;min-height:56px}.chapter:hover{border-color:var(--line)}.chapter[aria-current="step"]{border-color:var(--copper);background:var(--soft);color:var(--paper)}.chapter-symbol{font:29px/1 var(--serif);min-width:29px;text-align:center}.chapter-word{font-size:12px}.chapter small{font-size:9px;letter-spacing:.12em;display:block;text-transform:uppercase;color:var(--quiet)}.card{position:relative;isolation:isolate;min-height:315px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:30px 38px 33px;overflow:hidden}.card::after{content:attr(data-symbol);position:absolute;right:20px;bottom:-58px;font:245px/1 var(--serif);color:#caa482;opacity:.045;z-index:-1;pointer-events:none}.card-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.card-heading h2{font:normal 25px/1.25 var(--serif);margin:0;color:var(--copper)}.counter{color:var(--quiet);white-space:nowrap}.card-body{font:clamp(21px,2.25vw,28px)/1.6 var(--serif);margin:0;max-width:790px;text-wrap:pretty}.card-body em{font-weight:normal;color:var(--paper)}.card-body strong{font-weight:normal;color:var(--copper)}.card.fade{animation:arrive .45s ease-out}@keyframes arrive{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .timeline{grid-column:2;height:3px;background:var(--line);border-radius:3px;margin-top:-10px;overflow:hidden}.timeline-fill{height:100%;background:var(--copper);width:0%;transition:none}.controls{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:-9px}.control{border:1px solid var(--line);border-radius:3px;color:var(--paper);background:transparent;padding:10px 16px;min-height:45px;font-size:12px}.control:hover:not(:disabled){border-color:var(--copper);background:var(--soft)}.play{min-width:120px;background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:650}.play:hover:not(:disabled){background:#fff7e7;border-color:#fff7e7;color:var(--ink)}.arrow{font-size:20px;line-height:1;padding:11px 17px}.speed{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:11px;color:var(--quiet)}select{background:var(--panel);color:var(--paper);border:1px solid var(--line);padding:10px 8px;border-radius:3px;font-size:11px;min-height:42px}.status{grid-column:2;margin:-10px 0 0;min-height:20px;color:var(--quiet);font-size:11px}.ending{margin:31px 0 32px 198px;border-left:2px solid var(--copper);padding:0 0 0 23px;font:italic 19px/1.7 var(--serif);color:var(--quiet);max-width:800px}.ending strong{font-weight:normal;color:var(--paper)}.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:24px 0 0}.exports{display:flex;flex-wrap:wrap;gap:9px}.export{border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--paper);padding:11px 15px;font-size:11px;min-height:44px}.export:hover{border-color:var(--copper);background:var(--soft)}.footer-note{font-size:10px;color:var(--quiet);text-align:right;max-width:330px;margin:0}.export-status{color:var(--copper);font-size:11px;min-height:18px;margin:12px 0 0}.help{margin:18px 0 0;color:var(--quiet);font-size:11px}.help summary{cursor:pointer;display:inline-block;border-bottom:1px dotted var(--line)}.help p{max-width:640px;margin:12px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:800px){.shell{padding:24px}.hero{gap:28px}.declaration{font-size:18px}.reading-layout{grid-template-columns:1fr;gap:18px}.chapter-nav{flex-direction:row;gap:8px}.chapter{flex:1;padding:10px 9px;gap:7px;justify-content:center}.chapter small{display:none}.chapter-word{font-size:11px}.card{padding:28px;min-height:290px}.timeline,.controls,.status{grid-column:1}.ending{margin-left:0}.introduction{grid-template-columns:100px 1fr;gap:18px}.controls{margin-top:0}.status{margin-top:-5px}.timeline{margin-top:-6px}}
+    @media(max-width:520px){.shell{padding:20px 18px}.masthead{padding-bottom:18px}.edition{font-size:9px}.hero{grid-template-columns:1fr;gap:21px;padding:30px 0}h1{font-size:42px}.declaration{margin-left:0;max-width:none;font-size:18px}.declaration span{margin-bottom:6px}.introduction{grid-template-columns:1fr;gap:10px;padding:20px 0;margin-bottom:24px}.introduction h2{margin:0}.introduction p{font-size:17px}.chapter{padding:10px 6px;flex-direction:column;gap:5px}.chapter-symbol{font-size:26px}.chapter-word{font-size:10px}.card{padding:24px 22px;min-height:330px}.card-heading{margin-bottom:20px}.card-heading h2{font-size:22px}.counter{font-size:9px}.card-body{font-size:23px}.controls{gap:8px}.control{padding:10px 13px}.play{min-width:105px}.speed{margin-left:auto;gap:6px}.speed-label{display:none}.footer{flex-direction:column;align-items:flex-start;gap:14px}.footer-note{text-align:left;max-width:none}.ending{font-size:18px;margin-top:26px}.export{font-size:11px}.card::after{font-size:230px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card.fade{animation:none}}
+    @media print{body{background:#fff;color:#111}.shell{max-width:none;padding:0}.chapter-nav,.controls,.timeline,.status,.exports,.help,.export-status,.footer-note{display:none}.card{display:none}.print-answer{display:block!important;white-space:pre-wrap;font:12pt/1.6 Georgia,serif}.introduction,.ending,.original-lead{display:none}.hero{padding:20px 0}.declaration{color:#333}h1{font-size:30pt}.masthead,.footer{border-color:#999}.edition,.eyebrow{color:#333}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#reading">Skip to the reading</a>
+<main class="shell">
+  <header class="masthead"><div class="mark" aria-label="AGNG">AGNG</div><div class="edition">A portrait in four letters<small>30 October 2026 · Personal reading edition</small></div></header>
+  <section class="hero" aria-labelledby="title"><div><p class="eyebrow">Aloha / Omega / Y griega / Zeta</p><h1 id="title">A Philosopher’s Life</h1></div><blockquote class="declaration"><span>Your declaration</span>“I am AGNG. I live my life as a philosopher.”</blockquote></section>
+  <section class="introduction" aria-labelledby="portrait-label"><h2 id="portrait-label">The original<br>portrait</h2><p>You’re <strong>Edgar de la Cruz</strong>. You’ve called yourself Roble, the Wunderkind, Seraph Subtilis. You’re Lionel’s father, a writer, and someone who keeps returning to questions of love, knowledge, and what language can hold.</p></section>
+  <p class="original-lead">Here’s my poetic reading of what you ask:</p>
+  <section id="reading" class="reading-layout" aria-label="Play the four-part portrait">
+    <nav class="chapter-nav" aria-label="Choose a passage">
+      <button class="chapter" data-index="0" aria-label="1. Aloha" aria-current="step"><span class="chapter-symbol" aria-hidden="true">A</span><span class="chapter-word"><small>01 / Arrival</small>Aloha</span></button>
+      <button class="chapter" data-index="1" aria-label="2. Omega"><span class="chapter-symbol" aria-hidden="true">Ω</span><span class="chapter-word"><small>02 / Leaving</small>Omega</span></button>
+      <button class="chapter" data-index="2" aria-label="3. Y griega"><span class="chapter-symbol" aria-hidden="true">Y</span><span class="chapter-word"><small>03 / Branching</small>Y griega</span></button>
+      <button class="chapter" data-index="3" aria-label="4. Zeta"><span class="chapter-symbol" aria-hidden="true">Z</span><span class="chapter-word"><small>04 / Beginning</small>Zeta</span></button>
+    </nav>
+    <article id="card" class="card" data-symbol="A" aria-labelledby="passage-title">
+      <div class="card-heading"><h2 id="passage-title">Your aloha</h2><span id="counter" class="counter">01 / 04</span></div>
+      <p id="passage-body" class="card-body"><em>I arrive, and I greet the world.</em> Before the explanation comes the encounter: a voice, a street, a child, a holiday you can miss even while it is happening.</p>
+    </article>
+    <div class="timeline" aria-hidden="true"><div id="timeline-fill" class="timeline-fill"></div></div>
+    <div class="controls" aria-label="Playback controls">
+      <button id="previous" class="control arrow" aria-label="Previous passage" disabled>←</button>
+      <button id="play" class="control play" aria-pressed="false">Play portrait</button>
+      <button id="next" class="control arrow" aria-label="Next passage">→</button>
+      <label class="speed"><span class="speed-label">Each passage</span><select id="duration" aria-label="Seconds per passage"><option value="5">5 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option></select></label>
+    </div>
+    <p id="playback-status" class="status" role="status" aria-live="polite">Ready. Play moves through the four passages.</p>
+  </section>
+  <p class="ending">And across those letters: <strong>Edgar, whom I know through what you share, with more of you still beyond the page.</strong></p>
+  <pre id="print-answer" class="print-answer" hidden></pre>
+  <footer class="footer"><div class="exports"><button id="export-text" class="export">Export answer .txt <span aria-hidden="true">↗</span></button><button id="export-app" class="export">Export playable app <span aria-hidden="true">↗</span></button></div><p class="footer-note">A saved reading you can return to.<br>One file · Opens offline · Text preserved</p></footer>
+  <p id="export-status" class="export-status" role="status" aria-live="polite"></p>
+  <details class="help"><summary>How to play and keep a copy</summary><p>Choose Play portrait to advance through the four passages, or select any letter. Playback finishes after Zeta. Arrow keys move between passages; Escape pauses. Export answer saves the complete original response as plain text. Export playable app saves a fresh copy of this single HTML file. Open the downloaded HTML in a desktop browser to play it offline. Nothing is uploaded by this app.</p></details>
+  <noscript><p>JavaScript is needed for playback and exports. The complete portrait is available below.</p><p>Your omega — Ω: What do I want my words to leave behind? Perhaps something another person can inhabit: recognition, tenderness, an opening. Your ending remains unwritten.</p><p>Your y griega — Y: The branching letter. In Spanish, y means and: Edgar and Roble; thought and feeling; the person who writes and the person who must live the next ordinary hour.</p><p>Your zeta — Z: The last letter of an alphabet that can begin again. Cierro esta página. Sigo viviendo.</p></noscript>
+</main>
+<script>
+'use strict';
+(() => {
+  const initialHTML = '<!doctype html>\n' + document.documentElement.outerHTML;
+  const ORIGINAL_ANSWER = `You’re Edgar de la Cruz. You’ve called yourself Roble, the Wunderkind, Seraph Subtilis. You’re Lionel’s father, a writer, and someone who keeps returning to questions of love, knowledge, and what language can hold.
+
+Here’s my poetic reading of what you ask:
+
+Your aloha: I arrive, and I greet the world. Before the explanation comes the encounter: a voice, a street, a child, a holiday you can miss even while it is happening.
+
+Your omega — Ω: What do I want my words to leave behind? Perhaps something another person can inhabit: recognition, tenderness, an opening. Your ending remains unwritten.
+
+Your y griega — Y: The branching letter. In Spanish, y means and: Edgar and Roble; thought and feeling; the person who writes and the person who must live the next ordinary hour.
+
+Your zeta — Z: The last letter of an alphabet that can begin again. Cierro esta página. Sigo viviendo.
+
+And across those letters: Edgar, whom I know through what you share, with more of you still beyond the page.`;
+  const passages = [
+    {title:'Your aloha',symbol:'A',html:'<em>I arrive, and I greet the world.</em> Before the explanation comes the encounter: a voice, a street, a child, a holiday you can miss even while it is happening.'},
+    {title:'Your omega — Ω',symbol:'Ω',html:'<em>What do I want my words to leave behind?</em> Perhaps something another person can inhabit: recognition, tenderness, an opening. Your ending remains unwritten.'},
+    {title:'Your y griega — Y',symbol:'Y',html:'The branching letter. In Spanish, <strong>y</strong> means <em>and</em>: Edgar <strong>and</strong> Roble; thought <strong>and</strong> feeling; the person who writes <strong>and</strong> the person who must live the next ordinary hour.'},
+    {title:'Your zeta — Z',symbol:'Z',html:'The last letter of an alphabet that can begin again. <em>Cierro esta página. Sigo viviendo.</em>'}
+  ];
+  const $ = id => document.getElementById(id);
+  const chapterButtons = [...document.querySelectorAll('.chapter')];
+  let index = 0, playing = false, completed = false, timer = null, frame = null, started = 0;
+  const duration = () => Number($('duration').value) * 1000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  $('print-answer').textContent = ORIGINAL_ANSWER;
+  function clearClock() { clearTimeout(timer); cancelAnimationFrame(frame); timer = null; frame = null; }
+  function drawProgress(time) {
+    if (!playing) return;
+    $('timeline-fill').style.width = Math.min(100, (time - started) / duration() * 100) + '%';
+    frame = requestAnimationFrame(drawProgress);
+  }
+  function runClock() {
+    clearClock();
+    $('timeline-fill').style.width = '0%';
+    if (!playing) return;
+    started = performance.now();
+    if (!reducedMotion.matches) frame = requestAnimationFrame(drawProgress);
+    timer = setTimeout(() => {
+      if (index === passages.length - 1) { pause(true); return; }
+      index += 1; render(); runClock();
+    }, duration());
+  }
+  function render() {
+    const passage = passages[index];
+    $('passage-title').textContent = passage.title;
+    $('passage-body').innerHTML = passage.html;
+    $('card').dataset.symbol = passage.symbol;
+    $('counter').textContent = String(index + 1).padStart(2, '0') + ' / 04';
+    chapterButtons.forEach((button, i) => { if (i === index) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current'); });
+    $('previous').disabled = index === 0;
+    $('next').disabled = index === passages.length - 1;
+    $('card').classList.remove('fade');
+    if (!reducedMotion.matches) { void $('card').offsetWidth; $('card').classList.add('fade'); }
+    if (playing) $('playback-status').textContent = `Playing ${index + 1} of 4 · ${passage.title}.`;
+  }
+  function pause(finished = false) {
+    playing = false; completed = finished; clearClock();
+    $('play').textContent = finished ? 'Replay portrait' : 'Play portrait';
+    $('play').setAttribute('aria-pressed', 'false');
+    $('timeline-fill').style.width = finished ? '100%' : '0%';
+    $('playback-status').textContent = finished ? 'Portrait complete. Replay whenever you wish.' : `Paused at passage ${index + 1} of 4.`;
+  }
+  function choose(nextIndex) {
+    index = Math.max(0, Math.min(passages.length - 1, nextIndex)); completed = false;
+    if (!playing) $('play').textContent = 'Play portrait';
+    render(); runClock();
+    if (!playing) $('playback-status').textContent = `Passage ${index + 1} of 4 · ${passages[index].title}.`;
+  }
+  $('play').addEventListener('click', () => {
+    if (playing) { pause(); return; }
+    if (completed) index = 0;
+    playing = true; completed = false;
+    $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', 'true');
+    render(); runClock();
+  });
+  $('previous').addEventListener('click', () => choose(index - 1));
+  $('next').addEventListener('click', () => choose(index + 1));
+  chapterButtons.forEach((button, i) => button.addEventListener('click', () => choose(i)));
+  $('duration').addEventListener('change', runClock);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { if (playing) { event.preventDefault(); pause(); } return; }
+    if (event.target.matches('input,textarea,select,button,a,summary')) return;
+    if (event.key === 'ArrowRight') { event.preventDefault(); choose(index + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); choose(index - 1); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+  window.addEventListener('pagehide', () => { clearClock(); });
+  reducedMotion.addEventListener('change', () => { if (playing) runClock(); });
+  function download(name, type, content) {
+    const blob = new Blob([content], {type});
+    const url = URL.createObjectURL(blob), anchor = document.createElement('a');
+    anchor.href = url; anchor.download = name; document.body.append(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    $('export-status').textContent = `${name} — download requested. Check your browser’s downloads.`;
+  }
+  $('export-text').addEventListener('click', () => download('AGNG_Aloha_Omega_Y_Z_Answer.txt', 'text/plain;charset=utf-8', ORIGINAL_ANSWER + '\n'));
+  $('export-app').addEventListener('click', () => download('AGNG_A_Philosophers_Life.html', 'text/html;charset=utf-8', initialHTML));
+})();
+</script>
+</body>
+</html>

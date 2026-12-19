@@ -1,0 +1,376 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/X1.jsonl
+CHUNK 9 of 58 (id F47_C009)
+
+<<<EXCERPT
+[397 tool] (tool result GetDynamicTools, 2215 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"SaveToLibrary","description":"Save a file you created on your box into the Library so the user can find it later. In this direct message, files go to the user's private files by default, and saving one asks the user to approve. When the user asks to save the file to the bot's Library or bot files, for everyone who uses the bot, or to share it with the team or the bot, pass scope `bot`; the file is then visible to everyone who can use this bot. Otherwise keep the private default. When the user asks to share a file sent in this chat, or to keep a private copy of one, save it from the path it was sent at with the scope they asked for. When the user says to move a file from their private Library to the shared Library, pass mode `move`; when they say copy, save, or share, keep the default copy. Library names are flat file names. Pass replace to update a file you saved before.","inputSchema":{"type":"object","properties":{"path":{"type":"string","minLength":1,"description":"Absolute path of the file on your box, or the path a file sent in this chat was given at."},"scope":{"type":"string","enum":["bot","private"],"description":"Omit to save to the user's private files, the default in this direct message; the user is asked to approve. `bot`: the bot's shared Library, seen by everyone who can use this bot; use it when the user asks to save the file to the bot's Library or bot files, for everyone who uses the bot, or to share it with the team or the bot."},"name":{"type":"string","minLength":1,"description":"File name in the Library. Defaults to the source file's name; for a file sent in this chat, pass the name it was sent with."},"replace":{"type":"boolean","description":"true to overwrite the Library file with exactly this name. Otherwise a clashing name is saved as `name (2).ext`."},"mode":{"type":"string","enum":["copy","move"],"description":"`copy` (the default) leaves the original where it is. `move` only when the user says to move a file from their pri
+
+[398 assistant] (tool call CallDynamicTool/SaveToLibrary) path: /workspace/ambassador-video/pornotheologist_ambassador.mp4
+
+[399 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="SaveToLibrary">
+Saved "pornotheologist_ambassador (2).mp4" (20140169 bytes) in the user's private Library.
+</cursor_untrusted_data_1337>
+
+[400 assistant] (tool call SendToUser) content: Your ambassador video is done. The download copy is just above, and it's also saved in your Library. It's 22 seconds long and vertical, built on your blue-sky photo. Each line is on screen, with a French voice reading the Derrida line and an English voice reading the rest.
+
+I couldn't post it to X for you. X wouldn't let me upload the video because your X connection doesn't include video uploads. The fastest way is to post it from your phone: save the video, then attach it to a new post or reply under your ambassador post. If you'd rather I try your Aphorism Reel app on the Mac mini instead, just say so.
+
+[401 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t58s3)
+</cursor_untrusted_data_1337>
+
+[402 user] <attached_videos>
+The following videos have been attached by the user and saved to your filesystem. You can watch them using your WatchVideo subagent.
+- /home/box/agent-data/agents/bf3344f9-a992-417d-86d5-3f1b00b9b2d6/attachments/7b046877f4186ccc05561aad246a6c870d390f4e4f49632b0a1f6ca6d9b20750.mp4
+</attached_videos>
+
+[402 user] <timestamp>Wednesday, Nov 25, 2026, 11:26 AM (UTC-5)</timestamp>
+<user_query>
+[t59u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+
+Post this version please to x with audio as text tag @justinsun ans @presidentchi if you mught can
+
+The user attached a file. They are already materialized on your box at the exact paths below (nothing needs copying). Read them with Read if they're relevant.
+- /home/box/agent-data/agents/bf3344f9-a992-417d-86d5-3f1b00b9b2d6/attachments/7b046877f4186ccc05561aad246a6c870d390f4e4f49632b0a1f6ca6d9b20750.mp4 (100.0 MB): a video, so hand this path to the watchVideo subagent via Subagent file_attachments to watch it
+</user_query>
+
+[403 assistant] (thinking) Video upload through the X connection is blocked, so I'm considering posting the audio as a text post instead, with the video transcribed into the text. I'll acknowledge that, transcribe the video, and draft the post with tags, using @justinsuntron for Justin Sun, since @justinsun may be a different account. I'm doubtful about @presidentchi, since there's no Xi account and that tag is probably wrong.
+
+[403 assistant] (tool call SendToUser) content: On it. I'll transcribe your video's audio and turn it into the post text with the tags. X still won't let me upload the video itself, so you may need to attach that part yourself.
+
+[403 assistant] (tool call UpdateTrackedTasks) updates: key: POR-2
+version: 17
+add_messages: t59u
+body_edits: old_string: Edgar t54u:
+new_string: t59u: Edgar sent his own 100MB video version; wants it posted to X with its audio transcribed as post text, tagging Justin Sun + 'President Xi' (no real Xi account; Justin Sun = @justinsuntron). Video upload blocked (X media_upload needs developer.billing.write scope). Transcribing then drafting text post for approval.
+Edgar t54u:
+
+[404 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t59s0)
+</cursor_untrusted_data_1337>
+
+[405 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+POR-2 · version: 18 · [for-review] Ambassador post video for @pornotheologist
+</cursor_untrusted_data_1337>
+
+[406 assistant] (tool call CallDynamicTool/Subagent) subagent_type: executor
+task_ids: POR-2
+resume: sand-subagent-1bd61723-2a35-682b-e14f-9846bcfc78f1
+description: Transcribe Edgar's video
+prompt: New step. Edgar sent his own video: /home/box/agent-data/agents/bf3344f9-a992-417d-86d5-3f1b00b9b2d6/attachments/7b046877f4186ccc05561aad246a6c870d390f4e4f49632b0a1f6ca6d9b20750.mp4 (100 MB). Extract its audio with ffmpeg and transcribe it accurately (use whisper / faster-whisper locally, install if needed; it may mix French, English and Spanish, so use language auto-detect or per-segment). Report: duration, the full verbatim transcript (keep his wording and language exactly, light punctuation only), and its character count. Do not post anything. Also report the video's resolution, codec and size via ffprobe.
+
+[407 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1bd61723-2a35-682b-e14f-9846bcfc78f1 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task POR-2 ("Ambassador post video for @pornotheologist").
+</cursor_untrusted_data_1337>
+
+[408 assistant] I'm transcribing your video's audio now. I'll send you the post text with the tags once it's ready.
+
+On the tags:
+- **Justin Sun:** his real account is `@justinsuntron`, so I'll tag that one rather than `@justinsun`.
+- **President Xi:** he doesn't have an X account, so `@presidentchi` won't tag him and I'll leave his name untagged in the text.
+
+X still won't let me upload the video through your account. You'll need to attach it yourself when you post.
+
+[409 user] <timestamp>Wednesday, Nov 25, 2026, 11:26 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text after its tool calls. Each SendToUser call in that turn that succeeded reached the user; any that returned an error did not. The plain text you wrote after your tool calls did not reach the user either: plain assistant text is never shown. Compare that text, and anything a failed SendToUser call tried to send, with what your successful SendToUser calls in that turn said. If it adds anything the user has not been told (an answer, a result, a status update, what happens next, a condition or a caveat), send the new part now by actually invoking the SendToUser tool, without repeating what they already have. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. If it adds nothing for the user, because it only says the reply is already sent or the turn is done, or it restates a successful send, end your turn now with no text and no SendToUser.
+</user_query>
+
+[410 assistant] (tool call SendToUser) content: One note on the tags. Justin Sun's real X handle is `@justinsuntron`, so I'll use that one. President Xi doesn't have an X account, so `@presidentchi` won't reach him. I'll name him in the text without a tag.
+
+[411 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t59s1)
+</cursor_untrusted_data_1337>
+
+[412 user] <timestamp>Wednesday, Nov 25, 2026, 11:27 AM (UTC-5)</timestamp>
+<user_query>
+[t60u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+
+What are your critical tasks then execute
+</user_query>
+
+[413 assistant] (tool call SendToUser) content: Here's what's on my list right now:
+
+1. Transcribe your new video's audio. That's running now.
+2. Turn the transcript into an X post that tags `@justinsuntron` and names President Xi, then send it to you as a draft. It goes out only after you say "post it."
+3. Your video itself: X won't let me upload it through your account, so you'll attach it when you post, or reply with it under the text post.
+4. Keep tracking your account and run every new post past you first.
+
+I'll send the draft here as soon as the transcript is done.
+
+[414 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t60s0)
+</cursor_untrusted_data_1337>
+
+[415 user] <timestamp>Wednesday, Nov 25, 2026, 11:37 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "New step. Edgar sent his own video: /home/box/agent-data/agents/bf3344f9-a992-4…" (executor) finished:
+The video was not posted. Audio was extracted and transcribed locally with faster-whisper (medium, multilingual), with language auto-detect plus per-segment French/English/Spanish checks. There is no Spanish in the recording. Speech runs from about 1.9s to 19.0s; the rest of the file is silence.
+
+**Video (ffprobe)**
+- File: `/home/box/agent-data/agents/bf3344f9-a992-417d-86d5-3f1b00b9b2d6/attachments/7b046877f4186ccc05561aad246a6c870d390f4e4f49632b0a1f6ca6d9b20750.mp4`
+- Duration: 57.08 seconds (57.078s)
+- Size: 104,891,487 bytes (100.03 MiB)
+- Video: HEVC (H.265) Main, 1284×2778, yuvj420p (full range, bt709, progressive), variable frame rate (avg 41.86 fps, 59.94 tbr), ~14,673 kb/s
+- Audio: AAC LC, 44.1 kHz, stereo, ~25 kb/s
+- Extracted audio: `/workspace/ambassador-video/edgar-vo/audio_16k.wav` (57.05s)
+- Recorded around 11:25 AM America/Detroit (file timestamp 2026-11-25T16:25:11Z)
+
+**Transcript** (verbatim wording; light punctuation; pauses kept as blank lines)
+
+J'ai ri tout entièrement : Derrida, déconstructionnisme, platonisme, tout entièrement les fous que je suis.
+
+I want to be an ambassador.
+
+Hello, Xi Xi.
+
+And hello, Ambassador Justin Sun.
+
+**Character count:** 186, including spaces, punctuation, and the blank lines between beats. Counted as four lines with only single newlines, it is 183.
+
+A plain-text copy is at `/workspace/ambassador-video/edgar-vo/transcript.txt`.
+
+On proper nouns: the raw model sometimes heard “des ridas / Shishi / Justin Son.” Split French segments and English language-detect passes support Derrida, déconstructionnisme, platonisme, Xi Xi, and Justin Sun, which also match the wording of the post he is reading. “Hello, Xi Xi” is pronounced “Shishi.” Nothing was published.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-1bd61723-2a35-682b-e14f-9846bcfc78f1 was working on your task POR-2 ("Ambassador post video for @pornotheologist"), now In Progress at version 21. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 21. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[417 assistant] (thinking) The transcript matches the post that's already live, so posting it again would get rejected as a duplicate. The cleaner move is to reply under the existing post with his video. I could also draft a short reply for him to send.
+
+I'm keeping the task simple and marking it for review.
+
+[417 assistant] (tool call SendToUser) content: Your video's audio matches the post that's already live on X, word for word: the Derrida line, "I want to be an ambassador," "Hello, Xi Xi," and the hello to Ambassador Justin Sun. X rejects the same text posted twice, so I'd have to change the wording to post it again as text.
+
+The cleanest move is to reply to [your ambassador post](https://x.com/i/status/2125623083411046756) from your phone and attach the video. That puts your voice right under the words. X won't let me upload the video through your account. If you want a short caption for that reply, I can write one for you.
+
+[418 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t60s1)
+</cursor_untrusted_data_1337>
+
+[419 user] <timestamp>Wednesday, Nov 25, 2026, 12:01 PM (UTC-5)</timestamp>
+<user_query>
+[t61u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+
+Did you post the video to X and to Instagram and to Facebook?
+</user_query>
+
+[421 assistant] (tool call SendToUser) content: No, the video isn't posted anywhere yet. Only the text version of your ambassador post is live on X. X won't let me upload video through your account, and I haven't posted anything to Instagram or Facebook. I can try posting it to all three through your Aphorism Reel app on the Mac mini. Want me to?
+
+[422 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t61s0)
+</cursor_untrusted_data_1337>
+
+[423 user] <timestamp>Wednesday, Nov 25, 2026, 12:02 PM (UTC-5)</timestamp>
+<user_query>
+[t62u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Post it.
+</user_query>
+
+[424 assistant] (thinking) I'm checking which video this is: Edgar's own voice version, from his latest request. It needs posting through Aphorism Reel on the Mac mini, since that's the heavy part, so I'll acknowledge him, update the task, and dispatch the executor to run on the Mac mini.
+
+[424 assistant] (tool call SendToUser) content: On it. I'll post your own voice version to X, Instagram and Facebook through Aphorism Reel on the Mac mini. That'll take a few minutes.
+
+[424 assistant] (tool call UpdateTrackedTasks) updates: key: POR-2
+version: 22
+add_messages: t61u
+t62u
+body_edits: old_string: t59u: Edgar sent
+new_string: t62u: Edgar said 'Post it' -> post his own voice video (7b046877...mp4) to X, IG, FB via Aphorism Reel on Mac mini ec55850d. Caption = transcript text w/ @justinsuntron.
+t59u: Edgar sent
+
+[425 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s0)
+</cursor_untrusted_data_1337>
+
+[426 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+POR-2 · version: 23 · [for-review] Ambassador post video for @pornotheologist
+</cursor_untrusted_data_1337>
+
+[427 assistant] (thinking) I'm settling on a caption that doesn't repeat the post text word for word, so I'll open with "In my own voice" plus the mic emoji. Edgar has already approved posting the audio as text, so I'm treating the caption as good to go.
+
+I'm handing the posting job to the executor on the Mac mini, resuming the same agent so it keeps context. I'm giving it the Aphorism Reel folder location, pointing it to the README and scripts, and noting that it should launch Chrome from Terminal with osascript and post to Instagram (with auto-share to Facebook) before X, checking each permalink afterward. The video is about 100MB in HEVC, so I'm planning to convert it to H.264 at 1080x1920 for compatibility and move it over before posting.
+
+[427 assistant] (tool call CallDynamicTool/Subagent) subagent_type: executor
+task_ids: POR-2
+resume: sand-subagent-1bd61723-2a35-682b-e14f-9846bcfc78f1
+description: Post Edgar's video to X/IG/FB
+prompt: Edgar explicitly approved ("Post it.") posting HIS OWN voice video to X, Instagram and Facebook. Do it via his Aphorism Reel app on the Mac mini (machineId ec55850d-8914-40e2-afb3-bdf0e8476172), the same way post A2173 was posted on Nov 6 (search past transcripts for 'A2173' / 'Aphorism Reel' to reuse the exact launch method).
+
+Known setup: app folder /Users/edgardelacruz/Desktop/Aphorism Reel. Its posters run in Chrome, launched from Terminal.app via osascript. Order: Instagram first (auto-shares to Facebook), then X; before each next platform confirm the previous one has a live permalink. Captions come from caption.txt. Read the folder's scripts/README first and don't break the existing queue (A2174+ untouched; old queue launchers were stopped earlier, keep them stopped).
+
+Source video: /home/box/agent-data/agents/bf3344f9-a992-417d-86d5-3f1b00b9b2d6/attachments/7b046877f4186ccc05561aad246a6c870d390f4e4f49632b0a1f6ca6d9b20750.mp4 (57s, HEVC 1284x2778, 100 MB; speech ends ~19s). On the box, transcode to H.264/AAC 1080x1920, trim trailing silence to ~21s, keep audio, under ~100 MB, then CopyFromBox to the Mac mini (check its 5 GB free-disk floor first).
+
+Caption (exact):
+In my own voice. 🎙️
+
+J'ai ri tout entièrement : Derrida, déconstructionnisme, platonisme, tout entièrement les fous que je suis.
+
+I want to be an ambassador.
+
+Hello, Xi Xi.
+
+And hello, Ambassador @justinsuntron.
+
+(On IG/FB @justinsuntron may not resolve; that's fine, keep text as-is.)
+
+Post once per platform only; check for an existing post before any retry so nothing duplicates. If the Mac mini is offline, a login/2FA appears, or the app can't do it, STOP and report exactly where it blocked. Report back the live permalinks for each platform (or the exact blocker per platform).
+
+[428 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-1bd61723-2a35-682b-e14f-9846bcfc78f1 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task POR-2 ("Ambassador post video for @pornotheologist").
+</cursor_untrusted_data_1337>
+
+[429 assistant] Your own voice version is being prepared for X, Instagram and Facebook now, through Aphorism Reel on the Mac mini; nothing is posted yet. Instagram goes first, and it shares to Facebook automatically; X comes after. I'll send you the live links once they're up, or tell you exactly where it got stuck.
+
+Because X won't take the same text twice, the caption starts with "In my own voice. 🎙️" and then your post's text, tagging `@justinsuntron`.
+
+[430 user] <timestamp>Wednesday, Nov 25, 2026, 12:02 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text after its tool calls. Each SendToUser call in that turn that succeeded reached the user; any that returned an error did not. The plain text you wrote after your tool calls did not reach the user either: plain assistant text is never shown. Compare that text, and anything a failed SendToUser call tried to send, with what your successful SendToUser calls in that turn said. If it adds anything the user has not been told (an answer, a result, a status update, what happens next, a condition or a caveat), send the new part now by actually invoking the SendToUser tool, without repeating what they already have. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. If it adds nothing for the user, because it only says the reply is already sent or the turn is done, or it restates a successful send, end your turn now with no text and no SendToUser.
+</user_query>
+
+[431 assistant] (tool call SendToUser) content: X rejects the same text posted twice, so the caption starts with "In my own voice. 🎙️" and then your post's text with `@justinsuntron`. I'll send the live links when they're up.
+
+[432 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s1)
+</cursor_untrusted_data_1337>
+
+[433 user] <timestamp>Wednesday, Nov 25, 2026, 12:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar explicitly approved ("Post it.") posting HIS OWN voice video to X, Instag…" (executor) finished:
+Stopped before posting. Nothing went to Instagram, Facebook, or X, and no poster was started.
+
+The Mac mini is online, with 15 Gi free (above the 5 GB floor). The Aphorism Reel app is no longer at `/Users/edgardelacruz/Desktop/Aphorism Reel`. After the Desktop reorganization it lives at `/Users/edgardelacruz/Desktop/07 Gallery/Publishing/Aphorism Reel`. I read README.md and `box/APHORISM.PLAY.md` there. A2174+ was left untouched, and the old queue launchers are still stopped.
+
+The blocker is the app’s own global privacy hold, so every reel is refused before Chrome opens:
+
+- `work/RUNNER.MAINTENANCE.json` — active until 2027-11-10T00:00:00Z (7:00 PM America/Detroit on 2026-11-09, when it was written), `auto_resume` is false. Reason: “Privacy containment: unreviewed media; explicit clearance required. Hold restored after unexpected disappearance; preserve uncertain outcomes.” Created 2026-11-10T21:14:00Z, which is 4:14 PM America/Detroit on Nov 10.
+- `work/PRIVACY.ACTIVATION.json` — `production_authorized` is false, `hold_state` is `privacy-hold-active`, allowlist is empty. Reason: “No reviewed run has authorized production.”
+
+`load_reel` → `privacy_gate.block_reel` will return “global privacy hold active.” I did not lift, edit, or bypass that hold.
+
+The voice video is transcoded and ready on the box, but I did not copy it to the Mac mini or create a reel record:
+
+- `/workspace/ambassador-video/post/edgar_own_voice_1080x1920.mp4`
+- 21.00s, 1080×1920, H.264 High (yuv420p tv/bt709), AAC 48 kHz, 16 MB
+
+If you clear that hold and authorize production, I can copy the file, set up a one-off reel outside the 4710–5856 queue (A9000 is free), and post Instagram first (Facebook auto-share), then X, with a live permalink before each next platform.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-1bd61723-2a35-682b-e14f-9846bcfc78f1 was working on your task POR-2 ("Ambassador post video for @pornotheologist"), now In Progress at version 26. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 26. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[435 assistant] (thinking) I'll tell Edgar and send him the ready file as an attachment so he can post it himself. I also want to ask whether to lift the privacy hold for this one reel, since that's a significant call, so I'll put that question to the user through the widget.
+
+[435 assistant] (tool call SendToUser) type: attachment
+url: file:///workspace/ambassador-video/post/edgar_own_voice_1080x1920.mp4
+
+[435 assistant] (tool call SendToUser) content: Your video isn't posted yet. Aphorism Reel on the Mac mini has a privacy hold on, and it refuses to post any reel until someone clears it. That hold was set on Nov 10 and doesn't lift on its own, so I left it alone. Your voice version is above, trimmed to 21 seconds and sized for all three apps. You can post it straight from your phone right now. Or I can lift the hold just for this one video and post it for you: Instagram first, which shares to Facebook, then X.
+
+[435 assistant] (tool call SendToUser) type: widget
+widget: prompt: Lift the Aphorism Reel privacy hold for this one video and post it?
+options: label: Yes, lift it for this video and post
+value: Yes, lift the hold for this one video and post it
+style: primary
+label: No, I'll post it from my phone
+value: No, I'll post it myself from my phone
+
+[436 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s2)
+</cursor_untrusted_data_1337>
+
+[437 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s3)
+</cursor_untrusted_data_1337>
+
+[438 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s4)
+</cursor_untrusted_data_1337>
+
+[439 assistant] (tool call SendToUser) content: On it. I'll post your own voice version to X, Instagram and Facebook through Aphorism Reel on the Mac mini. That'll take a few minutes.
+
+[440 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s0)
+</cursor_untrusted_data_1337>
+
+[441 assistant] (tool call SendToUser) content: X rejects the same text posted twice, so the caption starts with "In my own voice. 🎙️" and then your post's text with `@justinsuntron`. I'll send the live links when they're up.
+
+[442 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s1)
+</cursor_untrusted_data_1337>
+
+[443 assistant] (tool call SendToUser) type: attachment
+url: file:///workspace/ambassador-video/post/edgar_own_voice_1080x1920.mp4
+
+[443 assistant] (tool call SendToUser) content: Your video isn't posted yet. Aphorism Reel on the Mac mini has a privacy hold on, and it refuses to post any reel until someone clears it. That hold was set on Nov 10 and doesn't lift on its own, so I left it alone. Your voice version is above, trimmed to 21 seconds and sized for all three apps. You can post it straight from your phone right now. Or I can lift the hold just for this one video and post it for you: Instagram first, which shares to Facebook, then X.
+
+[443 assistant] (tool call SendToUser) type: widget
+widget: prompt: Lift the Aphorism Reel privacy hold for this one video and post it?
+options: label: Yes, lift it for this video and post
+value: Yes, lift the hold for this one video and post it
+style: primary
+label: No, I'll post it from my phone
+value: No, I'll post it myself from my phone
+
+[444 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s2)
+</cursor_untrusted_data_1337>
+
+[444 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s3)
+</cursor_untrusted_data_1337>
+
+[444 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s4)
+</cursor_untrusted_data_1337>
+
+[445 user] <timestamp>Wednesday, Nov 25, 2026, 1:17 PM (UTC-5)</timestamp>
+<user_query>
+
+[Answering your question t62s4: "Lift the Aphorism Reel privacy hold for this one video and post it?"]
+Yes, lift the hold for this one video and post it
+</user_query>
+
+[447 assistant] (tool call SendToUser) content: Got it. I'm lifting the hold for just this video and posting it now: Instagram first (which shares to Facebook), then X. This takes a few minutes.
+
+[447 assistant] (tool call GetDynamicTools/Subagent) toolName: Subagent
+
+[448 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t62s5)
+</cursor_untrusted_data_1337>
+
+
+EXCERPT>>>

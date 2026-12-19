@@ -1,0 +1,857 @@
+[2552 assistant] (tool call Shell) command: set -e
+mkdir -p /workspace/apply-2026-12-09
+cp -a ~/.codex/config.toml /workspace/apply-2026-12-09/box-codex-config.before.toml
+cp -a ~/.grok/config.toml /workspace/apply-2026-12-09/box-grok-config.before.toml
+echo 'before:'
+codex --version || true
+vibe --version || true
+grok --version || true
+cursor-agent --version || true
+echo '=== codex alpha.2 ==='
+CODEX_NON_INTERACTIVE=1 CODEX_RELEASE=0.177.0-alpha.2 sh /tmp/codex-install.sh --release 0.177.0-alpha.2
+echo '=== after codex ==='
+hash -r
+codex --version
+readlink -f "$(command -v codex)" || true
+ls -la ~/.codex/packages/standalone/current 2>/dev/null || true
+
+description: Install Codex 0.177.0-alpha.2 on the box
+block_until_ms: 180000
+
+[2553 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+before:
+codex-cli 0.174.0-alpha.16
+vibe 3.2.0
+grok 1.0.98 (11c359439e88) [alpha]
+2026.12.01-2cce722
+=== codex alpha.2 ===
+==> Updating Codex CLI from 0.174.0-alpha.16 to 0.177.0-alpha.2
+==> Detected platform: Linux (x64)
+==> Resolved version: 0.177.0-alpha.2
+==> Downloading Codex CLI
+==> Installing standalone package to /home/box/.codex/packages/standalone/releases/0.177.0-alpha.2-x86_64-unknown-linux-musl
+==> /home/box/.local/bin is already on PATH
+==> Current terminal: codex
+==> Future terminals: open a new terminal and run: codex
+Codex CLI 0.177.0-alpha.2 installed successfully.
+=== after codex ===
+codex-cli 0.177.0-alpha.2
+/home/box/.codex/packages/standalone/releases/0.177.0-alpha.2-x86_64-unknown-linux-musl/bin/codex
+lrwxrwxrwx 1 box box 87 Dec  9 07:58 /home/box/.codex/packages/standalone/current -> /home/box/.codex/packages/standalone/releases/0.177.0-alpha.2-x86_64-unknown-linux-musl
+
+```
+
+Command completed in 6818 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2554 assistant] (tool call Shell) command: echo '=== codex model ==='
+grep -n -E '^(model|model_reasoning_effort)' ~/.codex/config.toml
+diff -u /workspace/apply-2026-12-09/box-codex-config.before.toml ~/.codex/config.toml || true
+echo '=== vibe ==='
+uv tool install --force --python 3.14 'mistral-vibe==3.2.1'
+vibe --version
+echo '=== cursor ==='
+curl -fsSL https://cursor.com/install | bash
+hash -r
+cursor-agent --version
+echo '=== grok alpha ==='
+GROK_CHANNEL=alpha bash /tmp/grok-legacy-install.sh
+hash -r
+grok --version
+echo '=== grok model ==='
+grep -n -E 'default|channel' ~/.grok/config.toml | head -12
+diff -u /workspace/apply-2026-12-09/box-grok-config.before.toml ~/.grok/config.toml || true
+
+description: Update Vibe, cursor-agent, and legacy Grok on box
+block_until_ms: 180000
+
+[2555 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== codex model ===
+1:model = "gpt-6.2-astra"
+2:model_reasoning_effort = "ultra"
+=== vibe ===
+Resolved 97 packages in 290ms
+Downloading brotli (1.4MiB)
+Downloading cryptography (4.5MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading mistralai-vibe-harness (24.4MiB)
+Downloading mistral-vibe (77.8MiB)
+Downloading mistralai (1.7MiB)
+ Downloaded brotli
+ Downloaded pydantic-core
+ Downloaded cryptography
+ Downloaded mistralai
+ Downloaded mistralai-vibe-harness
+ Downloaded mistral-vibe
+Prepared 73 packages in 838ms
+Installed 97 packages in 106ms
+ + agent-client-protocol==1.0.0
+ + annotated-types==0.7.0
+ + anyio==4.15.1
+ + attrs==26.1.0
+ + authlib==1.9.1
+ + beautifulsoup4==4.14.3
+ + brotli==1.2.1
+ + cachetools==7.0.6
+ + certifi==2026.10.19
+ + cffi==2.1.1
+ + charset-normalizer==3.4.7
+ + click==8.3.3
+ + croniter==6.2.4
+ + cryptography==50.0.0
+ + eval-type-backport==0.3.1
+ + filelock==4.2.1
+ + gitdb==4.0.12
+ + gitpython==3.2.1
+ + giturlparse==0.15.0
+ + google-auth==2.62.0
+ + googleapis-common-protos==1.74.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.0
+ + httpx==0.28.1
+ + httpx2==2.16.0
+ + humanize==4.16.0
+ + idna==3.18
+ + jaraco-classes==3.4.0
+ + jaraco-context==6.1.2
+ + jaraco-functools==4.4.0
+ + jeepney==0.9.0
+ + joserfc==1.7.7
+ + jsonpatch==1.48
+ + jsonpath-python==1.1.5
+ + jsonpointer==3.12
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + keyring==25.7.0
+ + markdownify==1.2.3
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + miniaudio==1.73
+ + mistral-vibe==3.2.1
+ + mistralai==3.5.0
+ + mistralai-otel-observability==0.5.2
+ + mistralai-vibe-harness==0.1.33
+ + more-itertools==11.0.2
+ + opentelemetry-api==1.45.1
+ + opentelemetry-exporter-http-transport==0.66b1
+ + opentelemetry-exporter-otlp-common==0.66b1
+ + opentelemetry-exporter-otlp-proto-common==1.45.1
+ + opentelemetry-exporter-otlp-proto-http==1.45.1
+ + opentelemetry-proto==1.45.1
+ + opentelemetry-sdk==1.45.1
+ + opentelemetry-sema[... 3010 chars omitted; call ReadTranscript(in="1
+
+[2556 assistant] (tool call Shell) command: echo "PATH=$PATH"
+type -a grok agent cursor-agent codex vibe 2>&1
+echo '=== links ==='
+ls -la ~/.local/bin/agent ~/.local/bin/cursor-agent ~/.grok/bin/grok ~/.grok/bin/agent 2>&1
+echo '=== codex config unchanged except none ==='
+diff -u /workspace/apply-2026-12-09/box-codex-config.before.toml ~/.codex/config.toml && echo codex-config-same
+
+description: Verify PATH still prefers Grok for agent
+
+[2557 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+PATH=/home/box/.local/bin:/home/box/.grok/bin:/home/box/.grok/bin:/tmp/xdg-runtime-box-6/fnm_multishells/3512818_1796820957976/bin:/home/box/.fnm:/home/box/.local/bin:/home/box/.npm-global/bin:/home/box/cli-portals/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+grok is /home/box/.local/bin/grok
+grok is /home/box/.grok/bin/grok
+grok is /home/box/.grok/bin/grok
+grok is /home/box/.local/bin/grok
+agent is /home/box/.local/bin/agent
+agent is /home/box/.grok/bin/agent
+agent is /home/box/.grok/bin/agent
+agent is /home/box/.local/bin/agent
+cursor-agent is /home/box/.local/bin/cursor-agent
+cursor-agent is /home/box/.local/bin/cursor-agent
+codex is /home/box/.local/bin/codex
+codex is /home/box/.local/bin/codex
+vibe is /home/box/.local/bin/vibe
+vibe is /home/box/.local/bin/vibe
+=== links ===
+lrwxrwxrwx 1 box box 30 Dec  9 07:58 /home/box/.grok/bin/agent -> ../downloads/grok-linux-x86_64
+lrwxrwxrwx 1 box box 30 Dec  9 07:58 /home/box/.grok/bin/grok -> ../downloads/grok-linux-x86_64
+lrwxrwxrwx 1 box box 76 Dec  9 07:58 /home/box/.local/bin/agent -> /home/box/.local/share/cursor-agent/versions/2026.12.04-3564be9/cursor-agent
+lrwxrwxrwx 1 box box 76 Dec  9 07:58 /home/box/.local/bin/cursor-agent -> /home/box/.local/share/cursor-agent/versions/2026.12.04-3564be9/cursor-agent
+=== codex config unchanged except none ===
+codex-config-same
+
+```
+
+Command completed in 91 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2558 assistant] (tool call Shell) command: ls -la ~/.local/bin/grok ~/.local/bin/agent ~/.local/bin/gork 2>&1
+echo '=== versions ==='
+~/.local/bin/grok --version 2>&1 | head -2
+~/.local/bin/agent --version 2>&1 | head -2
+~/.grok/bin/grok --version 2>&1 | head -2
+echo '=== login path ==='
+bash -lc 'echo PATH=$PATH; type -a agent; agent --version' 2>&1 | head -20
+
+description: See whether agent command still launches Grok
+
+[2559 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ls: cannot access '/home/box/.local/bin/gork': No such file or directory
+lrwxrwxrwx 1 box box 76 Dec  9 07:58 /home/box/.local/bin/agent -> /home/box/.local/share/cursor-agent/versions/2026.12.04-3564be9/cursor-agent
+lrwxrwxrwx 1 box box 24 Dec  4 14:00 /home/box/.local/bin/grok -> /home/box/.grok/bin/grok
+=== versions ===
+grok 1.0.109 (5c723cf07778) [alpha]
+2026.12.04-3564be9
+grok 1.0.109 (5c723cf07778) [alpha]
+=== login path ===
+PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+agent is /home/box/.local/bin/agent
+2026.12.04-3564be9
+
+```
+
+Command completed in 1614 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2560 assistant] (tool call Shell) command: rg -l "local/bin/agent" /workspace/ag-ng-2/docs /workspace/GbotAR0 --glob '*.md' 2>/dev/null | head -20
+echo '=== mentions ==='
+rg -n "local/bin/agent" /workspace/ag-ng-2/docs/FRONTIER-STACK-UPDATES.md 2>/dev/null | head
+rg -n "agent stays|Agent stays|~/.grok/bin" /workspace/ag-ng-2/docs/FRONTIER-STACK-UPDATES.md 2>/dev/null | head
+
+description: Find prior note on agent symlink target
+
+[2561 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== mentions ===
+15:| 8 | Nov 25 t49u/t50u/t62u | Codex 0.174.0-alpha.5, default gpt-6.2-astra/ultra; Grok 1.0.92 grok-4.7/xhigh; Vibe 3.1.5; cursor-agent 2026.11.22; `~/.grok/bin` first on PATH | Defaults carried forward |
+
+```
+
+Command completed in 213 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2562 assistant] (tool call Shell) command: rg -n "grok/bin" ~/.bashrc ~/.profile ~/.zshrc ~/.bash_profile 2>/dev/null | head
+echo '=== agent history? ==='
+ls -la ~/.local/bin | rg -i "agent|grok|cursor" 
+
+description: Check shell PATH order and agent links
+
+[2563 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/home/box/.bashrc:121:export PATH="$HOME/.grok/bin:$PATH"
+/home/box/.bashrc:134:export PATH="$HOME/.grok/bin:$PATH"
+=== agent history? ===
+lrwxrwxrwx 1 box box        76 Dec  9 07:58 agent -> /home/box/.local/share/cursor-agent/versions/2026.12.04-3564be9/cursor-agent
+-rwxr-xr-x 1 box box       805 Dec  4 13:57 cursor
+lrwxrwxrwx 1 box box        76 Dec  9 07:58 cursor-agent -> /home/box/.local/share/cursor-agent/versions/2026.12.04-3564be9/cursor-agent
+lrwxrwxrwx 1 box box        24 Dec  4 14:00 grok -> /home/box/.grok/bin/grok
+lrwxrwxrwx 1 box box        47 Dec  4 14:00 grok-1.0.30.bak -> ../lib/node_modules/@xai-official/grok/bin/grok
+-rwxr-xr-x 1 box box       231 Dec  4 13:51 tiny-agents
+
+```
+
+Command completed in 90 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2564 assistant] (tool call Shell) command: sed -n '110,140p' ~/.bashrc
+echo '=== interactive ==='
+bash -ic 'echo PATH=$PATH; type -a agent; agent --version' 2>&1 | tail -15
+
+description: See interactive PATH and agent resolution
+
+[2565 tool] (tool result Shell, 2094 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+# CLI portals (Owner t2011u)
+export PATH="/home/box/.fnm:/home/box/.local/bin:/home/box/.npm-global/bin:/home/box/cli-portals/bin:$PATH"
+[ -x /home/box/.fnm/fnm ] && eval "$(/home/box/.fnm/fnm env --shell bash)"
+fnm use 22 >/dev/null 2>&1 || true
+
+# Official Grok Build CLI
+export PATH="$HOME/.grok/bin:$PATH"
+
+
+# Ollama 32k context (box, 2026-12-04)
+if [ -f "$HOME/.config/ollama/env" ]; then
+  # shellcheck source=/dev/null
+  . "$HOME/.config/ollama/env"
+fi
+
+# ollama-ensure (added 2026-12-04, GbotQ1): keep the box Ollama server up
+[ -x "$HOME/.config/ollama-ensure/ensure.sh" ] && "$HOME/.config/ollama-ensure/ensure.sh"
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+[[ -r "$HOME/.grok/completions/bash/grok.bash" ]] && source "$HOME/.grok/completions/bash/grok.bash"
+if [[ -r "$HOME/.grok/completions/bash/gork.bash" ]]; then source "$HOME/.grok/completions/bash/gork.bash"; fi
+# <<< grok installer <<<
+=== interactive ===
+bash: cannot set terminal process group (3519298): Inappropriate ioctl for device
+bash: no job control in this shell
+PATH=/home/box/.grok/bin:/home/box/.grok/bin:/tmp/xdg-runtime-box-6/fnm_multishells/3519306_1796821113260/bin:/home/box/.fnm:/home/box/.local/bin:/home/box/.npm-global/bin:/home/box/cli-portals/bin:/home/box/.local/bin:/home/box/.grok/bin:/home/box/.grok/bin:/tmp/xdg-runtime-box-6/fnm_multishells/3512818_1796820957976/bin:/home/box/.fnm:/home/box/.local/bin:/home/box/.npm-global/bin:/home/box/cli-portals/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+agent is /home/box/.grok/bin/agent
+agent is /home/box/.grok/bin/agent
+agent is /home/box/.local/bin/agent
+agent is /home/box/.local/bin/agent
+agent is /home/box/.grok/bin/agent
+agent is /home/box/.grok/bin/agent
+agent is /home/box/.local/bin/agent
+grok 1.0.109 (5c723cf07778) [alpha]
+
+```
+
+Command completed in 188 ms.
+
+Shell state (cwd, env vars) persists for s
+
+[2566 assistant] (tool call Shell) command: set -e
+mkdir -p /tmp/apply-2026-12-09
+cp -a ~/.codex/config.toml /tmp/apply-2026-12-09/codex-config.before.toml
+cp -a ~/.grok/config.toml /tmp/apply-2026-12-09/grok-config.before.toml
+echo '=== before ==='
+command -v codex; codex --version
+vibe --version
+grok --version
+cursor-agent --version
+echo '=== which codex ==='
+type -a codex
+ls -la ~/.local/bin/codex
+df -h /System/Volumes/Data | tail -1
+echo '=== codex ==='
+curl -fsSL https://chatgpt.com/codex/install.sh -o /tmp/apply-2026-12-09/codex-install.sh
+CODEX_NON_INTERACTIVE=1 sh /tmp/apply-2026-12-09/codex-install.sh --release 0.177.0-alpha.2
+hash -r
+echo '=== after codex ==='
+codex --version
+ls -la ~/.codex/packages/standalone/current
+diff -u /tmp/apply-2026-12-09/codex-config.before.toml ~/.codex/config.toml && echo codex-config-same
+grep -n -E '^(model|model_reasoning_effort)' ~/.codex/config.toml
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Install Codex 0.177.0-alpha.2 on Studio
+block_until_ms: 180000
+
+[2566 assistant] (tool call Shell) command: set -e
+mkdir -p /tmp/apply-2026-12-09
+cp -a ~/.codex/config.toml /tmp/apply-2026-12-09/codex-config.before.toml
+cp -a ~/.grok/config.toml /tmp/apply-2026-12-09/grok-config.before.toml
+echo '=== before ==='
+command -v codex; codex --version
+vibe --version
+grok --version
+cursor-agent --version
+type -a codex
+ls -la ~/.local/bin/codex
+df -h /System/Volumes/Data | tail -1
+echo '=== codex ==='
+curl -fsSL https://chatgpt.com/codex/install.sh -o /tmp/apply-2026-12-09/codex-install.sh
+CODEX_NON_INTERACTIVE=1 sh /tmp/apply-2026-12-09/codex-install.sh --release 0.177.0-alpha.2
+hash -r
+echo '=== after codex ==='
+codex --version
+ls -la ~/.codex/packages/standalone/current
+diff -u /tmp/apply-2026-12-09/codex-config.before.toml ~/.codex/config.toml && echo codex-config-same
+grep -n -E '^(model|model_reasoning_effort)' ~/.codex/config.toml
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Install Codex 0.177.0-alpha.2 on Mini
+block_until_ms: 180000
+
+[2567 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== before ===
+/Users/edgardelacruz/.local/bin/codex
+codex-cli 0.174.0-alpha.16
+vibe 3.2.0
+grok 1.0.98 (11c359439e88)
+2026.12.01-2cce722
+=== which codex ===
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /opt/homebrew/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /opt/homebrew/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /opt/homebrew/bin/codex
+codex is /opt/homebrew/bin/codex
+lrwxr-xr-x@ 1 edgardelacruz  staff  65 Dec  1 15:08 /Users/edgardelacruz/.local/bin/codex -> /Users/edgardelacruz/.codex/packages/standalone/current/bin/codex
+/dev/disk3s5   1.8Ti   1.8Ti    13Gi   100%    9.4M  136M    7%   /System/Volumes/Data
+=== codex ===
+==> Updating Codex CLI from 0.174.0-alpha.16 to 0.177.0-alpha.2
+==> Detected platform: macOS (Apple Silicon)
+==> Resolved version: 0.177.0-alpha.2
+==> Downloading Codex CLI
+==> Installing standalone package to /Users/edgardelacruz/.codex/packages/standalone/releases/0.177.0-alpha.2-aarch64-apple-darwin
+==> /Users/edgardelacruz/.local/bin is already on PATH
+==> Current terminal: codex
+==> Future terminals: open a new terminal and run: codex
+Codex CLI 0.177.0-alpha.2 installed successfully.
+=== after codex ===
+codex-cli 0.177.0-alpha.2
+lrwxr-xr-x@ 1 edgardelacruz  staff  93 Dec  9 07:59 /Users/edgardelacruz/.codex/packages/standalone/current -> /Users/edgardelacruz/.codex/packages/standalone/releases/0.177.0-alpha.2-aarch64-apple-darwin
+codex-config-same
+2:model = "gpt-6.2-astra"
+3:model_reasoning_effort = "ultra"
+6:model_verbosity = "medium"
+
+```
+
+Command completed in 45703 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2568 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== before ===
+/Users/edgardelacruz/.local/bin/codex
+codex-cli 0.174.0-alpha.5
+vibe 3.1.5
+grok 1.0.92 (b06756fd6256) [stable]
+2026.11.22-e9042b2
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+codex is /Users/edgardelacruz/.local/bin/codex
+lrwxr-xr-x@ 1 edgardelacruz  staff  65 Nov 25 05:52 /Users/edgardelacruz/.local/bin/codex -> /Users/edgardelacruz/.codex/packages/standalone/current/bin/codex
+/dev/disk3s5   460Gi   388Gi    30Gi    93%    6.2M  314M    2%   /System/Volumes/Data
+=== codex ===
+==> Updating Codex CLI from 0.174.0-alpha.5 to 0.177.0-alpha.2
+==> Detected platform: macOS (Apple Silicon)
+==> Resolved version: 0.177.0-alpha.2
+==> Downloading Codex CLI
+==> Installing standalone package to /Users/edgardelacruz/.codex/packages/standalone/releases/0.177.0-alpha.2-aarch64-apple-darwin
+==> /Users/edgardelacruz/.local/bin is already on PATH
+==> Current terminal: codex
+==> Future terminals: open a new terminal and run: codex
+Codex CLI 0.177.0-alpha.2 installed successfully.
+=== after codex ===
+codex-cli 0.177.0-alpha.2
+lrwxr-xr-x@ 1 edgardelacruz  staff  93 Dec  9 07:59 /Users/edgardelacruz/.codex/packages/standalone/current -> /Users/edgardelacruz/.codex/packages/standalone/releases/0.177.0-alpha.2-aarch64-apple-darwin
+codex-config-same
+2:model = "gpt-6.2-astra"
+3:model_reasoning_effort = "ultra"
+
+```
+
+Command completed in 36227 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2569 assistant] (tool call Shell) command: set -e
+echo '=== uv ==='
+command -v uv; uv --version
+echo '=== vibe ==='
+uv tool install --force --python 3.14 'mistral-vibe==3.2.1'
+vibe --version
+echo '=== cursor ==='
+curl -fsSL https://cursor.com/install | bash
+hash -r
+cursor-agent --version
+echo '=== grok ==='
+curl -fsSL https://x.ai/cli/install.sh -o /tmp/apply-2026-12-09/grok-legacy-install.sh
+GROK_CHANNEL=alpha bash /tmp/apply-2026-12-09/grok-legacy-install.sh
+hash -r
+grok --version
+echo '=== configs ==='
+diff -u /tmp/apply-2026-12-09/grok-config.before.toml ~/.grok/config.toml || true
+grep -n -E '^(model|model_reasoning_effort)|default =|default_reasoning' ~/.codex/config.toml ~/.grok/config.toml
+echo '=== agent ==='
+ls -la ~/.local/bin/agent ~/.grok/bin/agent ~/.local/bin/grok 2>&1
+bash -ic 'type -a agent; agent --version' 2>&1 | tail -8
+df -h /System/Volumes/Data | tail -1
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Update Vibe, cursor-agent, Grok on Studio
+block_until_ms: 180000
+
+[2569 assistant] (tool call Shell) command: set -e
+echo '=== uv ==='
+command -v uv; uv --version
+echo '=== vibe ==='
+uv tool install --force --python 3.14 'mistral-vibe==3.2.1'
+vibe --version
+echo '=== cursor ==='
+curl -fsSL https://cursor.com/install | bash
+hash -r
+cursor-agent --version
+echo '=== grok stable ==='
+curl -fsSL https://x.ai/cli/install.sh -o /tmp/apply-2026-12-09/grok-legacy-install.sh
+GROK_CHANNEL=stable bash /tmp/apply-2026-12-09/grok-legacy-install.sh
+hash -r
+grok --version
+echo '=== configs ==='
+diff -u /tmp/apply-2026-12-09/grok-config.before.toml ~/.grok/config.toml || true
+grep -n -E '^(model|model_reasoning_effort)|default =|default_reasoning|channel' ~/.codex/config.toml ~/.grok/config.toml
+echo '=== agent ==='
+ls -la ~/.local/bin/agent ~/.grok/bin/agent ~/.local/bin/grok 2>&1
+bash -ic 'type -a agent; agent --version' 2>&1 | tail -8
+df -h /System/Volumes/Data | tail -1
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Update Vibe, cursor-agent, stable Grok on Mini
+block_until_ms: 180000
+
+[2570 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+=== uv ===
+/opt/homebrew/bin/uv
+uv 0.13.6 (Homebrew 2026-10-26 aarch64-apple-darwin)
+=== vibe ===
+Resolved 95 packages in 1.43s
+Downloading mistral-vibe (40.0MiB)
+Downloading mistralai-vibe-harness (21.7MiB)
+ Downloaded mistralai-vibe-harness
+ Downloaded mistral-vibe
+Prepared 5 packages in 40.46s
+Installed 95 packages in 146ms
+ + agent-client-protocol==1.0.0
+ + annotated-types==0.7.0
+ + anyio==4.15.1
+ + attrs==26.1.0
+ + authlib==1.9.1
+ + beautifulsoup4==4.14.3
+ + brotli==1.2.1
+ + cachetools==7.0.6
+ + certifi==2026.10.19
+ + cffi==2.1.1
+ + charset-normalizer==3.4.7
+ + click==8.3.3
+ + croniter==6.2.4
+ + cryptography==50.0.0
+ + eval-type-backport==0.3.1
+ + filelock==4.2.1
+ + gitdb==4.0.12
+ + gitpython==3.2.1
+ + giturlparse==0.15.0
+ + google-auth==2.62.0
+ + googleapis-common-protos==1.74.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.0
+ + httpx==0.28.1
+ + httpx2==2.16.0
+ + humanize==4.16.0
+ + idna==3.18
+ + jaraco-classes==3.4.0
+ + jaraco-context==6.1.2
+ + jaraco-functools==4.4.0
+ + joserfc==1.7.7
+ + jsonpatch==1.48
+ + jsonpath-python==1.1.5
+ + jsonpointer==3.12
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + keyring==25.7.0
+ + markdownify==1.2.3
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + miniaudio==1.73
+ + mistral-vibe==3.2.1
+ + mistralai==3.5.0
+ + mistralai-otel-observability==0.5.2
+ + mistralai-vibe-harness==0.1.33
+ + more-itertools==11.0.2
+ + opentelemetry-api==1.45.1
+ + opentelemetry-exporter-http-transport==0.66b1
+ + opentelemetry-exporter-otlp-common==0.66b1
+ + opentelemetry-exporter-otlp-proto-common==1.45.1
+ + opentelemetry-exporter-otlp-proto-http==1.45.1
+ + opentelemetry-proto==1.45.1
+ + opentelemetry-sdk==1.45.1
+ + opentelemetry-semantic-conventions==0.66b1
+ + packaging==26.3
+ + pexpect==4.9.0
+ + protobuf==6.33.6
+ + ptyprocess==0.7.0
+ + pyasn1==0.6.5
+ + pyasn1-modules==0.4.2
+ + pycparser==3.0
+ + pydantic==2.14.3
+ + pydantic-core==2.50.4
+ + pydantic-settings==2.14[... 808 chars omitted; call ReadTranscript(in="10
+
+[2571 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== uv ===
+/Users/edgardelacruz/.local/bin/uv
+uv 0.12.5 (210d1f678 2026-08-14 aarch64-apple-darwin)
+=== vibe ===
+Resolved 95 packages in 4.05s
+Downloading mistral-vibe (40.0MiB)
+Downloading mistralai (1.7MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading cryptography (3.8MiB)
+Downloading mistralai-vibe-harness (21.7MiB)
+ Downloaded mistralai
+ Downloaded pydantic-core
+ Downloaded cryptography
+ Downloaded mistralai-vibe-harness
+ Downloaded mistral-vibe
+Prepared 75 packages in 59.49s
+Installed 95 packages in 134ms
+ + agent-client-protocol==1.0.0
+ + annotated-types==0.7.0
+ + anyio==4.15.1
+ + attrs==26.1.0
+ + authlib==1.9.1
+ + beautifulsoup4==4.14.3
+ + brotli==1.2.1
+ + cachetools==7.0.6
+ + certifi==2026.10.19
+ + cffi==2.1.1
+ + charset-normalizer==3.4.7
+ + click==8.3.3
+ + croniter==6.2.4
+ + cryptography==50.0.0
+ + eval-type-backport==0.3.1
+ + filelock==4.2.1
+ + gitdb==4.0.12
+ + gitpython==3.2.1
+ + giturlparse==0.15.0
+ + google-auth==2.62.0
+ + googleapis-common-protos==1.74.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.0
+ + httpx==0.28.1
+ + httpx2==2.16.0
+ + humanize==4.16.0
+ + idna==3.18
+ + jaraco-classes==3.4.0
+ + jaraco-context==6.1.2
+ + jaraco-functools==4.4.0
+ + joserfc==1.7.7
+ + jsonpatch==1.48
+ + jsonpath-python==1.1.5
+ + jsonpointer==3.12
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + keyring==25.7.0
+ + markdownify==1.2.3
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + miniaudio==1.73
+ + mistral-vibe==3.2.1
+ + mistralai==3.5.0
+ + mistralai-otel-observability==0.5.2
+ + mistralai-vibe-harness==0.1.33
+ + more-itertools==11.0.2
+ + opentelemetry-api==1.45.1
+ + opentelemetry-exporter-http-transport==0.66b1
+ + opentelemetry-exporter-otlp-common==0.66b1
+ + opentelemetry-exporter-otlp-proto-common==1.45.1
+ + opentelemetry-exporter-otlp-proto-http==1.45.1
+ + opentelemetry-proto==1.45.1
+ + opentelemetry-sdk==1.45.1
+ + opentelemetry-semantic-conventions==0.66b1
+ + packaging==26.3
+ [... 1218 chars omitted; call ReadTranscript(in="1
+
+[2572 assistant] (tool call Shell) command: echo '=== studio versions ==='
+codex --version; vibe --version; grok --version; cursor-agent --version
+echo '=== grok links ==='
+ls -la ~/.grok/bin ~/.grok/downloads | head -30
+echo '=== path agent ==='
+echo PATH=$PATH
+type -a agent grok
+agent --version 2>&1 | head -2
+echo '=== zsh ==='
+zsh -ic 'echo PATH=$PATH; type -a agent; agent --version' 2>&1 | tail -12
+echo '=== channel ==='
+grep -n channel ~/.grok/config.toml | head
+df -h /System/Volumes/Data | tail -1
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Verify Studio versions and agent command
+
+[2572 assistant] (tool call Shell) command: echo '=== mini versions ==='
+codex --version; vibe --version; grok --version; cursor-agent --version
+echo '=== downloads ==='
+ls -la ~/.grok/bin ~/.grok/downloads
+echo '=== config cli ==='
+sed -n '1,12p' ~/.grok/config.toml
+echo '=== pointers ==='
+echo -n 'stable '; curl -fsSL https://x.ai/cli/stable; echo
+echo -n 'alpha '; curl -fsSL https://x.ai/cli/alpha; echo
+echo '=== zsh agent ==='
+zsh -ic 'echo PATH=$PATH; type -a agent; agent --version' 2>&1 | tail -12
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Verify Mini Grok channel and versions
+
+[2573 tool] (tool result Shell, 2966 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== studio versions ===
+codex-cli 0.177.0-alpha.2
+vibe 3.2.1
+grok 1.0.109 (5c723cf07778)
+2026.12.04-3564be9
+=== grok links ===
+/Users/edgardelacruz/.grok/bin:
+total 0
+drwxr-xr-x   5 edgardelacruz  staff   160 Dec  9 08:00 .
+drwxr-xr-x  48 edgardelacruz  staff  1536 Dec  9 08:00 ..
+lrwxr-xr-x@  1 edgardelacruz  staff    31 Dec  9 08:00 agent -> ../downloads/grok-macos-aarch64
+lrwxr-xr-x@  1 edgardelacruz  staff    31 Dec  9 08:00 gork -> ../downloads/grok-macos-aarch64
+lrwxr-xr-x@  1 edgardelacruz  staff    31 Dec  9 08:00 grok -> ../downloads/grok-macos-aarch64
+
+/Users/edgardelacruz/.grok/downloads:
+total 1111576
+drwxr-xr-x   5 edgardelacruz  staff        160 Dec  9 08:00 .
+drwxr-xr-x  48 edgardelacruz  staff       1536 Dec  9 08:00 ..
+-rwxr-xr-x@  1 edgardelacruz  staff  184995488 Nov  7 14:05 grok-1.0.77-macos-aarch64
+-rwxr-xr-x@  1 edgardelacruz  staff  192034928 Dec  1 15:09 grok-1.0.98-macos-aarch64
+-rwxr-xr-x@  1 edgardelacruz  staff  192092080 Dec  9 08:00 grok-macos-aarch64
+=== path agent ===
+PATH=/Users/edgardelacruz/.grok/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/edgardelacruz/.docker/bin
+agent is /Users/edgardelacruz/.grok/bin/agent
+agent is /Users/edgardelacruz/.local/bin/agent
+agent is /Users/edgardelacruz/.local/bin/agent
+grok is /Users/edgardelacruz/.grok/bin/grok
+grok is /opt/homebrew/bin/grok
+grok is /opt/homebrew/bin/grok
+grok 1.0.109 (5c723cf07778)
+=== zsh ===
+PATH=/Users/edgardelacruz/.grok/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.grok/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.local/b
+
+[2574 tool] (tool result Shell, 2824 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== mini versions ===
+codex-cli 0.177.0-alpha.2
+vibe 3.2.1
+grok 1.0.106 (f5c6f2a85b5a) [alpha]
+2026.12.04-3564be9
+=== downloads ===
+/Users/edgardelacruz/.grok/bin:
+total 0
+drwxr-xr-x   5 edgardelacruz  staff   160 Dec  9 08:01 .
+drwxr-xr-x  51 edgardelacruz  staff  1632 Dec  9 08:01 ..
+lrwxr-xr-x@  1 edgardelacruz  staff    31 Dec  9 08:01 agent -> ../downloads/grok-macos-aarch64
+lrwxr-xr-x@  1 edgardelacruz  staff    31 Dec  9 08:01 gork -> ../downloads/grok-macos-aarch64
+lrwxr-xr-x@  1 edgardelacruz  staff    31 Dec  9 08:01 grok -> ../downloads/grok-macos-aarch64
+
+/Users/edgardelacruz/.grok/downloads:
+total 1108848
+drwxr-xr-x   5 edgardelacruz  staff        160 Dec  9 08:01 .
+drwxr-xr-x  51 edgardelacruz  staff       1632 Dec  9 08:01 ..
+-rwxr-xr-x@  1 edgardelacruz  staff  184995488 Nov  9 08:39 grok-1.0.77-macos-aarch64
+-rwxr-xr-x@  1 edgardelacruz  staff  190640272 Nov 21 05:18 grok-1.0.92-macos-aarch64
+-rwxr-xr-x@  1 edgardelacruz  staff  192088800 Dec  9 08:01 grok-macos-aarch64
+=== config cli ===
+[cli]
+installer = "internal"
+
+[marketplace]
+default_skills_installs_purged = true
+official_marketplace_auto_installed = true
+
+[[marketplace.sources]]
+name = "xAI Official"
+git = "https://github.com/xai-org/plugin-marketplace.git"
+
+[mcp_servers.aen-triad]
+=== pointers ===
+stable 1.0.106
+alpha 1.0.109
+=== zsh agent ===
+PATH=/Users/edgardelacruz/.grok/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.antigravity-ide/antigravity-ide/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.grok/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.antigravity-ide/antigravity-ide/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.local/bin:/Users/edgardelacruz/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/
+
+[2575 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+git status -sb | head -40
+echo '=== head ==='
+git log -5 --oneline
+echo '=== frontier doc tail ==='
+wc -l docs/FRONTIER-STACK-UPDATES.md
+tail -40 docs/FRONTIER-STACK-UPDATES.md
+echo '=== ledger tools ==='
+ls tools 2>/dev/null | head -40
+ls | head -40
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect Studio AGNG2 state and frontier record
+
+[2575 assistant] (tool call Shell) command: cd /workspace/ag-ng-2
+git status -sb | head -20
+git log -3 --oneline
+echo '=== frontier tail ==='
+tail -30 docs/FRONTIER-STACK-UPDATES.md
+echo '=== sop hints ==='
+ls docs | rg -i 'sop|ledger|sync' | head
+
+description: Inspect box AGNG2 frontier record and SOP files
+
+[2576 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

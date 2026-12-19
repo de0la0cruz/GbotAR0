@@ -1,0 +1,51 @@
++-------------------+
+| No data returned. |
++-------------------+
+Unique constraints added: 1
+
++-------------------+
+| No data returned. |
++-------------------+
+Nodes created: 165
+Properties set: 330
+Labels added: 165
+
++-------------------+
+| No data returned. |
++-------------------+
+Relationships created: 2096
+Properties set: 2096
+If a part of a query contains multiple disconnected patterns, this will build a cartesian product between all those parts. This may produce a large amount of data and slow down query processing. While occasionally intended, it may often be possible to reformulate the query that avoids the use of this cross product, perhaps by adding a relationship between the different parts or by using OPTIONAL MATCH (identifier is: (t))
+
++-------------+
+| p.id  | e.n |
++-------------+
+| "R1"  | 1   |
+| "R11" | 1   |
+| "R18" | 1   |
+| "R3"  | 1   |
+| "R31" | 2   |
+| "R32" | 1   |
++-------------+
+6 rows
+
++-----------------------------------------------------------+
+| b.id  | shared | collect(k.id)                            |
++-----------------------------------------------------------+
+| "R29" | 4      | ["pleasure","permission","care","happy"] |
+| "R11" | 3      | ["permission","meaning","care"]          |
+| "R16" | 3      | ["happy","permission","pleasure"]        |
+| "R2"  | 3      | ["permission","pleasure","happy"]        |
+| "R23" | 3      | ["happy","pleasure","permission"]        |
+| "R30" | 3      | ["happy","care","permission"]            |
++-----------------------------------------------------------+
+6 rows
+
++-------------------------------+
+| witnesses | relations | terms |
++-------------------------------+
+| 134       | 2096      | 31    |
++-------------------------------+
+1 row
+
+JPype: the JVM's signal handlers were replaced while it was running (faulthandler?); restoring them for JVM shutdown.

@@ -1,0 +1,291 @@
+#### [hub] `GbotAR0/axioms/CANONICAL_SEARCH_ROUTE.md`
+- sha256 `4092b6240fd37538d45c7cd5e45a90867c609603055ee6966ba470c974a2213b` — identical to `axioms/CANONICAL_SEARCH_ROUTE.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.BOT.PACKET.md`
+- sha256 `7dd9383020c4f5136185aadb0849c886b94c8d23f1ebe95b2d7bb05d119ffd68` — identical to `docs/operations/WRITE_FORWARD.BOT.PACKET.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.KERNEL.md`
+- sha256 `f7a2bff5e199f70f94355bd1c58bce1effae6cac35caef2569d7995e4ea41ad4` — identical to `docs/operations/WRITE_FORWARD.KERNEL.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.MCP.md`
+- sha256 `900bd5aaaaf9d92cd0c572b5a96909d28bda1781062cb5c11e7fc9f625d74469` — identical to `docs/operations/WRITE_FORWARD.MCP.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.FACE.md`
+- sha256 `d32fc348d9aa9baaacad562d11f5f6aa5ac29ac866c6acfd4be0a9945a57f56d` — identical to `docs/operations/WRITE_FORWARD.FACE.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.LANE.md`
+- sha256 `84da5b2a856ae28885acf4cfbbcfa3a3497233b5961f981e33654c41bb9fbb55` — identical to `docs/operations/WRITE_FORWARD.LANE.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.RELAY.md`
+- sha256 `7915d98f92b5c7dcff243dc64857005d6d5164691ad25aec0cd08f502386f418` — identical to `docs/operations/WRITE_FORWARD.RELAY.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/operations/WRITE_FORWARD.OWNER.PROMOTE.md`
+- sha256 `c098e0fc0db2397385cd79620a91c7ebd067eff3642755aba25c871b9e0c3821` — identical to `docs/operations/WRITE_FORWARD.OWNER.PROMOTE.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/sops/WRITE_FORWARD.SOP.md`
+- sha256 `4d97caad29a5c51897f132f922bfd838cb9ac1315cb1fcf25d3a82027a1d40b9` — identical to `docs/sops/WRITE_FORWARD.SOP.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/sops/SOP-CANONICAL-APP-LOCATIONS.md`
+- sha256 `d8b3c3589ed9f9fbfe8054f45511ec6e7f9cace08a03e639e4ad70bafecc97cb` — identical to `docs/sops/SOP-CANONICAL-APP-LOCATIONS.md` (inlined above)
+
+#### [hub] `GbotAR0/SOP-EAA-CANONICAL-PATHS.md`
+- sha256 `51fb0fc5e96eb1fe03af1470189c5659e45c6de13b37916223cc51ddd15911be` — identical to `SOP-EAA-CANONICAL-PATHS.md` (inlined above)
+
+#### [hub] `GbotAR0/SOP-GitArchitecture.md`
+- abs path: `~/Desktop/GbotAR0/SOP-GitArchitecture.md` · size: 3.8 KB · sha256: `6372c5341414079216899eb2302f4f07683b3999aad90316dd5eb833cd3beb39` · git blob: `33210f76b6739eff937c9748ba860ab4005e372c` · tracked in GbotAR0
+```
+# SOP-GitArchitecture (Effective 2026-12-02)
+
+**Authority.** Standing rule from Edgar de la Cruz, given 2026-12-02. Sibling of SOP-WorkStealing; companions SOP-Parallelism, SOP-Sequentialism, SOP-Four-Host-Maximization. Where an older entry conflicts, this newer dated entry wins. Operating mode: write-forward only, zero deletions.
+
+## 1. Architecture: two separate repos, one rhizomic hub
+
+| Tree | GitHub repo (remote `origin`) | Role |
+|---|---|---|
+| **GbotAR0** | `https://github.com/de0la0cruz/GbotAR0.git` | Hub. Own clean history. App tree with sub-apps under `apps/`. |
+| **AGNG2** | `https://github.com/de0la0cruz/agng-corpus-architect.git` (remote of Mini `~/Desktop/openai-codex-execution-prompt-ag-ng-2`) | Separate tree. Holds the old `ag-ng-2` snapshots and the quarantine. |
+
+Rules:
+
+1. `GbotAR0` and `AGNG2` are **separate GitHub repositories**. They never intersect directly, never merge histories, never share a working directory, and never share a `.git`.
+2. Connection is **rhizomic**, with `GbotAR0` as the hub. `GbotAR0` refers to `AGNG2` only by an **external link / manifest** (`EXTERNAL-REPOS.md` in the GbotAR0 root), or, if Edgar later approves it, a clean **submodule pointer** (`.gitmodules` entry that records a URL and a commit SHA, with no history imported). No subtree merge, no `git merge --allow-unrelated-histories`, no copying of AGNG2 files into GbotAR0, no symlink from one working tree into the other.
+3. The link is one-directional for references: GbotAR0 may name AGNG2; AGNG2 content is never vendored into GbotAR0.
+4. Link mechanism today: **`EXTERNAL-REPOS.md` manifest** (URL, purpose, local path per host, link type = external reference). No `.gitmodules` exists yet. Adding one is a separate approved action.
+
+## 2. Quarantine boundary (hard rule)
+
+- The **32 leaked GitHub tokens** and **62 private keys** found in old `ag-ng-2` snapshots stay **quarantined strictly inside the AGNG2 tree**.
+- They are **never pulled into, copied into, referenced by, or rotated from** the GbotAR0 tree. No GbotAR0 file, commit message, manifest, log, or SOP may contain a raw value, a fingerprint, or a path that points at one. Counts (32 / 62) are the only thing GbotAR0 documents.
+- Rotation and revocation of those credentials is handled as an AGNG2-side task by Edgar, outside GbotAR0 automation. GbotAR0 agents do not touch them.
+- Before any GbotAR0 commit, a secret-pattern scan of the staged paths must come back clean. A hit halts the commit.
+
+## 3. GbotAR0 history and credentials
+
+- GbotAR0 keeps a **clean, linear-intent history**: no force-push, no history rewrite, no imported AGNG2 commits. Commits are made by explicit path, with a summary message, under the Standing Git-Tree Update Rule (one writer on `.git` at a time).
+- Access uses **new minimum-scope GitHub PATs scoped to the GbotAR0 repository only**, with the minimum permissions for **push and read** (fine-grained: Contents read/write, Metadata read). No AGNG2 scope, no org-wide or `repo`-wide classic tokens.
+- PATs are stored only in the GbotAR0 credentials location on the Mini, Studio, and Linux box, outside any tracked path (git-ignored, mode 600). Reports name the token (name only) and the storage path, never the value.
+- Old tokens that were scoped to GbotAR0 are revoked or left unused. Creating or revoking a token is done by Edgar's explicit approval.
+
+## 4. Per-host notes
+
+- Mini and Studio hold the GbotAR0 git working tree. The Linux box and MacBook Air hold byte-identical SOP copies.
+- Mirrors are real-time mirrors of the canonical tree (Studio and Linux box canonical). Git writes happen on one host at a time.
+- The AGNG2 working directory on the Mini is read from only with read-only commands such as `git remote -v`. Its history and contents are never altered by GbotAR0 work.
+
+---
+
+*End of SOP-GitArchitecture. Effective 2026-12-02. Sibling: SOP-WorkStealing.*
+```
+
+#### [hub] `GbotAR0/docs/identity/GBOTAR0.md`
+- abs path: `~/Desktop/GbotAR0/docs/identity/GBOTAR0.md` · size: 0.5 KB · sha256: `e2f29c5c0c78964be8f3b66c1de0676911e82b17622da05664cd0b3b5a980791` · git blob: `3cb76dc5179da87b8e4f2db1b2243eab22fc7998` · tracked in GbotAR0
+```
+# GbotAR0
+
+**GbotAR0** = Grok Bot Agentastic Relay Root.
+
+- Casual name was "Relay" / "Agentastic Relay".
+- The **only** Grok Bot `0` (root) in ag-ng-2 protocol.
+- Executive operative for Grok Bot decisions/actions and Agentastic/project coordination.
+- **Not** an AEN triad seat. AEN roots remain Mini `M-A0` / `M-C0` / `M-G0`.
+- Find, read, inject, relay; synthesize statuses; RCA and retry; do not invent barriers from stale reads.
+- Does **not** attest, start Path-1, or self-sign Owner keys.
+```
+
+#### [hub] `GbotAR0/docs/identity/GBOT_0_1_LAW.md`
+- abs path: `~/Desktop/GbotAR0/docs/identity/GBOT_0_1_LAW.md` · size: 0.5 KB · sha256: `64d5f736b905948c0f672715f09cffe2173f1562f270bf83f84c84bc432aee8a` · git blob: `83abcfccae8aa22f758d675d6cbff21cb439676f` · tracked in GbotAR0
+```
+# Grok Bot 0 / 1 law (ag-ng-2 only)
+
+- `0` = root route. Only **GbotAR0** is `0`.
+- `1` = delegate to domain Root (not serial numbering).
+- There is **no** GbotAR2 / GbotR2 nomenclature.
+- Example: REGEX Grok Bot chat = **GbotR1** (real WRITE_FORWARD pen; hierarchy is decision/context, not quality).
+- Executive Grok Bot decisions / Agentastic-project external action coordinate upstream to GbotAR0.
+- External Agentastic/project action may proceed independently if coordinated with GbotAR0.
+```
+
+#### [hub] `GbotAR0/docs/identity/LANES.md`
+- abs path: `~/Desktop/GbotAR0/docs/identity/LANES.md` · size: 1.0 KB · sha256: `9d01f9b01561a0b32bf118edaaae3b2361f31ce2b1ed9e0d185952b742326382` · git blob: `ea1c4599ecdecabcac6f3cf619a2ecdd04bb8474` · tracked in GbotAR0
+```
+# Lanes (Mini / Air)
+
+## Prefix law
+Always identify Mini vs Air: `M-*` vs `A-*`. Never bare A0/C0 when both hosts in play.
+
+## Mini vocal (registry-known)
+Roots: M-A0, M-C0, M-G0  
+Children: M-A1, M-A3, M-C1, M-C2, M-G1, M-G4  
+Also: M-AX (RASe / S12A), M-GX (10x / S13B CERG)
+
+## Silent / off-registry
+A2, C3, G2, G3 (and Mini equivalents if present) — do not put unbounded AEN work lacking fan-in.
+
+## Approves
+- Children publish; roots approve children (A0→A1/A3, C0→C1/C2, G0→G1/G4).
+- No root approves itself; reciprocal ring for root work.
+- Relay/GbotAR0 does not attest.
+
+## Sector lane critical map (Owner-approved)
+One Mini lane per sector; M-A0 only approves + stamps live.
+
+| Sector | Lane |
+|---|---|
+| S10 | M-C0 |
+| S11 | M-G1 |
+| S12 | M-A3 |
+| S12A | M-AX |
+| S13 | M-G0 |
+| S14 | M-C2 |
+| S14.2 | M-G4 | S14.2 
+| S15A | M-G4 |
+| S15B | M-C1 |
+| S13B | M-GX |
+
+Map file (worktree): `.context/a0/SECTOR_LANE_CRITICAL_MAP.v1.md` sha256 `7ff9e619…`
+```
+
+#### [hub] `GbotAR0/docs/identity/CERG-R_ASe_LDLOMLAN.OFFICIAL_NAME.CANON.v1.md`
+- sha256 `3b6f501f3f8081f5fc51aa4a9d1d55ef89157f003f611bab8daf74a0108ecb52` — identical to `docs/identity/CERG-R_ASe_LDLOMLAN.OFFICIAL_NAME.CANON.v1.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/identity/CERG.SEVEN_MODULES.CANON.v1.md`
+- sha256 `f90ec33620ea84e756afbdd5300ed787db091e702c209ac5a1987aefc4741a42` — identical to `docs/identity/CERG.SEVEN_MODULES.CANON.v1.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/identity/RLDLOMLAN.EXPANSION.CANON.v1.md`
+- sha256 `631f661514df09289411e0125b19301849bd00e5cd5572b747947b88fad397f1` — identical to `docs/identity/RLDLOMLAN.EXPANSION.CANON.v1.md` (inlined above)
+
+#### [hub] `GbotAR0/docs/identity/CAPPP0_BRIDGE_ROUTE.CANON.v1.md`
+- sha256 `c2b38df3425831dd71bfb0f97001fc2989966889c36f34aedc420648a3dfa78b` — identical to `docs/identity/CAPPP0_BRIDGE_ROUTE.CANON.v1.md` (inlined above)
+
+#### [hub] `GbotAR0/topology/CANONICAL_TOPOLOGY.SOURCE.md`
+- sha256 `4a2258be078fe59f7e33ea42cc606e20f68a81cf1be944b4bcdcc59659d46be1` — identical to `topology/CANONICAL_TOPOLOGY.SOURCE.md` (inlined above)
+
+#### [hub] `GbotAR0/catalogs/REGEX_SOURCE.CANON.md`
+- sha256 `c9a06c8e36d93660404fd082892e2204b02ecfed535daf6d68e4c61f2800dcd3` — identical to `catalogs/REGEX_SOURCE.CANON.md` (inlined above)
+
+## Runnable Modus Operandi (addendum)
+
+_Generated from this app's real files on 2026-12-09. Every path below was verified to exist at generation time. Nothing was executed._
+
+### Prerequisites
+- Host: Edgar's Mac Studio (primary). App path: `~/Desktop/GbotAR0`
+- Tools: `bash`, `python3` (3.9+ is fine), `shasum`, `git`.
+- Ollama: `http://127.0.0.1:11434` must be up for `run.exe` plays (classify/plan-only). Model preference order read from run.exe: `qwen3-coder:30b`, `qwen2.5:7b-instruct`, `qwen2.5-coder:7b`, `qwen2.5:1.5b-instruct`. Override with `OLLAMA_MODEL`; `OLLAMA_HOST`/`OLLAMA_TIMEOUT` also honored.
+
+### Procedure
+1. **Open the app folder and confirm the entry points exist (start of every run):**
+```bash
+cd "/Users/edgardelacruz/Desktop/GbotAR0"
+ls -l "run.exe" "GbotAR0.command" "run-gbotar0.command" "run-gbotar0.sh" "scripts/check-face-apply.py" "scripts/check-ir-capsules.py" "scripts/check-mirror-refresh.py" "scripts/check-supervisor.py" "scripts/check-tower-hardening.py" "config/launchd/com.gbotar0.wf-mcp.plist" "config/launchd/com.gbotar0.aen-attest.plist" "config/launchd/com.gbotar0.writeforward.plist"
+shasum -a 256 "MEMORY-SOP-GOD-IS-ALIVE-2026-12-09.md"
+```
+
+2. **Start / run:**
+```bash
+./run.exe --list            # list this app's play commands (read-only)
+./run.exe --help
+./run.exe --dry-run status  # plan only, no model call side-effects on the app folder
+./run.exe status
+./run.exe next
+./run.exe verify
+plutil -lint "config/launchd/com.gbotar0.wf-mcp.plist"        # validate only
+plutil -lint "config/launchd/com.gbotar0.aen-attest.plist"        # validate only
+plutil -lint "config/launchd/com.gbotar0.writeforward.plist"        # validate only
+open "/Users/edgardelacruz/Desktop/GbotAR0/GbotAR0.app"
+```
+   - Launcher `GbotAR0.command` (executable): `bash "GbotAR0.command"`
+   - Launcher `run-gbotar0.command` (executable): `bash "run-gbotar0.command"`; header: # GbotAR0 launcher (command). Same engine as GbotAR0.app. Args: --test | --cli | --headless | --run-all [--limit N] | --list
+   - Launcher `run-gbotar0.sh` (executable): `bash "run-gbotar0.sh"`; header: # GbotAR0 launcher (sh). Same engine as GbotAR0.app. Args: --test | --cli | --headless | --run-all [--limit N] | --list
+   - Launcher `scripts/check-face-apply.py` (executable): `python3 "scripts/check-face-apply.py"`
+   - Launcher `scripts/check-ir-capsules.py` (not +x, call via interpreter): `python3 "scripts/check-ir-capsules.py"`
+   - Launcher `scripts/check-mirror-refresh.py` (not +x, call via interpreter): `python3 "scripts/check-mirror-refresh.py"`
+   - Launcher `scripts/check-supervisor.py` (not +x, call via interpreter): `python3 "scripts/check-supervisor.py"`
+   - Launcher `scripts/check-tower-hardening.py` (not +x, call via interpreter): `python3 "scripts/check-tower-hardening.py"`
+   - launchd plist `config/launchd/com.gbotar0.wf-mcp.plist` (Label `com.gbotar0.wf-mcp`): load only after reading it: `launchctl load "/Users/edgardelacruz/Desktop/GbotAR0/config/launchd/com.gbotar0.wf-mcp.plist"`; check: `launchctl list | grep com.gbotar0.wf-mcp`; stop: `launchctl unload "/Users/edgardelacruz/Desktop/GbotAR0/config/launchd/com.gbotar0.wf-mcp.plist"`
+   - launchd plist `config/launchd/com.gbotar0.aen-attest.plist` (Label `com.gbotar0.aen-attest`): load only after reading it: `launchctl load "/Users/edgardelacruz/Desktop/GbotAR0/config/launchd/com.gbotar0.aen-attest.plist"`; check: `launchctl list | grep com.gbotar0.aen-attest`; stop: `launchctl unload "/Users/edgardelacruz/Desktop/GbotAR0/config/launchd/com.gbotar0.aen-attest.plist"`
+   - launchd plist `config/launchd/com.gbotar0.writeforward.plist` (Label `com.gbotar0.writeforward`): load only after reading it: `launchctl load "/Users/edgardelacruz/Desktop/GbotAR0/config/launchd/com.gbotar0.writeforward.plist"`; check: `launchctl list | grep com.gbotar0.writeforward`; stop: `launchctl unload "/Users/edgardelacruz/Desktop/GbotAR0/config/launchd/com.gbotar0.writeforward.plist"`
+
+3. **Verify:**
+```bash
+./run.exe verify
+test -s "MEMORY-SOP-GOD-IS-ALIVE-2026-12-09.md" && shasum -a 256 "MEMORY-SOP-GOD-IS-ALIVE-2026-12-09.md"   # file present, non-empty; record the hash
+git -C "/Users/edgardelacruz/Desktop/GbotAR0" status --short -- "MEMORY-SOP-GOD-IS-ALIVE-2026-12-09.md"          # only this file should be new/changed by the compile
+```
+
+4. **Stop:**
+   - `run.exe` runs in the foreground: press Ctrl-C. Its run log goes to a per-user state dir (never into the app folder).
+   - launchd jobs: `launchctl unload "<plist path above>"`.
+   - Launchers above are one-shot; Ctrl-C ends them. Do not `kill -9` or delete lockfiles/ledgers — stop and write forward a note instead.
+
+### Standing rules (from the canonical sources above)
+- **WRITE_FORWARD**: write only forward (new files, new ledger entries, new branches). Zero deletions, zero overwrites of other lanes' files; never modify, move, zip or delete other apps' folders on any host.
+- **No recursive iCloud scans**: never run recursive `find`/`grep`/`du`/`rsync` on `~/Library/Mobile Documents`; do not follow symlinks into iCloud.
+- **VALID vs LIVE**: a read-back/hash check makes something VALID; only external confirmation (the thing really running or posted) makes it LIVE. Never claim LIVE from a file or watch alone (see `WRITE_FORWARD_IS_NOT_EOD.md`).
+- **Git**: never force-push, reset, rebase, or `--no-verify`; never pull/merge when the tree has unresolved conflicts; never commit `.env`/credentials; do not touch `AG_NG_GITHUB_TOKEN`.
+- **Audits unpark writes**: two audits in a row means RCA, not a third audit.
+
+### Success check
+- Every command above exits 0 with no errors; `ls` shows each entry point; the sha256 of this file matches; `git status` shows no unexpected changes; no file was deleted or overwritten.
+
+### On failure
+- Stop at the first non-zero exit; capture the command, exit code and last 20 lines of output.
+- Do not retry destructively, do not delete or overwrite anything, do not bypass hooks or push protection.
+- Write the failure forward as a new dated note in the app's own lane (or report to Edgar/GbotAR0); re-run only after the cause is understood.
+- If a path is missing, re-read the Memory / SOP sections above — the app may have moved; use `Edgar's AI Apps/NESTED-REPOS.md` / `STRUCTURE.md` for canonical locations.
+
+## Appendix — listed-only paths
+
+### Duplicate (`from-box`/`from-mini`) files — content not inlined (6)
+- `SOP-EdgarAIAppsWebsite-ModusOperandi.md.from-box-home` — 2.3 KB
+- `SOP-AppCreationModusOperandi.md.from-box-ws` — 22.0 KB
+- `memory/LOG_INDEX.md.from-box-home` — 12.0 KB
+- `muse/box-staging/SOP-CONSOLIDATED.md.from-box-ws` — 106.5 KB
+- `docs/sops/INSTRUCTION_ROUTER.SOP.md.from-box-home` — 2.0 KB
+- `docs/sops/INDEX.md.from-box-home` — 3.3 KB
+
+### Huge / log / jsonl files — path and size only (0)
+
+### Non-text matches (scripts/binaries) — path and size only (3)
+- `memory/run.exe` — 9.1 KB
+- `muse/box-staging/GODISALIVE.md.bak-20261209-cass` — 85.5 KB
+- `runbooks/run.exe` — 9.1 KB
+
+### Withheld credential-like files (0)
+
+### Not inlined (size budget 20.00 MB) (0)
+
+### Skipped directories (counts) — 33
+- `./.audit-watch`
+- `./.capp0-watch`
+- `./.context`
+- `./.watch-look`
+- `./.watch`
+- `./.watch-scratch`
+- `./.capp0-cursor-watch-tmp`
+- `./.credentials`
+- `./.agng`
+- `./.git`
+- `daycycle/daycycle/run/__pycache__`
+- `daycycle/run/__pycache__`
+- `lib/maps/__pycache__`
+- `lib/writeforward/__pycache__`
+- `lib/lean/__pycache__`
+- `lib/grill/__pycache__`
+- `lib/p2/__pycache__`
+- `lib/aide/__pycache__`
+- `lib/update/__pycache__`
+- `lib/tower/__pycache__`
+- `lib/spine/__pycache__`
+- `lib/bridge/__pycache__`
+- `lib/leverage/__pycache__`
+- `lib/sequences/__pycache__`
+- `lib/throughput/__pycache__`
+- `lib/measure/__pycache__`
+- `lib/ir_capsule/__pycache__`
+- `lib/loop/__pycache__`
+- `lib/supervisor/__pycache__`
+- `lib/look/__pycache__`
+- `lib/wf/__pycache__`
+- `lib/wf/.venv`
+- `lib/router/__pycache__`
+

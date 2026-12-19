@@ -1,0 +1,302 @@
+## 2. Deletion
+Removed **only** `/Users/edgardelacruz/Desktop/GbotAR0/.git/objects/pack/tmp_pack_erMuoq`. The pack directory now holds just the two live packs (`pack-2b7ff89a…` and `pack-a59a1e5f…`). No other files or caches were deleted.
+
+## 3. Free space after delete (above the 5 GB floor)
+Immediately after deletion:
+- `df -h /`: **7.4 GiB available**, 69% capacity
+- `df -k /`: **7,794,888 KiB** = 7,981,965,312 bytes (**7.43 GiB**)
+- APFS container free: **8.0 GB** (7,982,182,400 bytes)
+
+After the later worktree checkout, final figures are still cleanly above 5 GB:
+- `df -h /`: **7.4 GiB available**, 69% capacity
+- `df -k /`: **7,728,864 KiB** = 7,914,356,736 bytes (**7.37 GiB**)
+- Container free: **7.9 GB** (7,914,328,064 bytes)
+
+## 4. Git sync
+**Worktree `~/.gbotar0-worktrees/gbotq1`:** `git fetch origin` then `git merge --ff-only origin/main` succeeded, clean.
+
+[... 2373 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=153, char_offset=1998) to read more]ef7f4cf892220148142671984dd616161af59ad30251b4a  transcripts/full_chat_transcript.md
+```
+
+The synced tree to use on the Mini is `~/.gbotar0-worktrees/gbotq1` at `82fc452`. Reconciling `~/Desktop/GbotAR0` will need a later, explicit plan so Edgar’s local uncommitted work is not overwritten.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-cfacc873-f78a-cef5-763a-6cb3bcf379f2 was working on your task GQM-4 ("Audit Mac Mini disk space and prepare safe cache-purge plan"), now In Progress at version 21. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 21. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[154 assistant] (thinking) **Confirming Disk Space**
+
+I've successfully verified the deletion of the large temporary pack file. My free disk space has significantly increased, exceeding the 5GB threshold as anticipated. No other files were affected during this operation.
+
+[154 assistant] (tool call UpdateTrackedTasks) updates: body: DONE (Dec 3, 2026, 8:42 AM EST) — Deleted only `tmp_pack_erMuoq` on Mac Mini, verified free space > 5 GB, and synced `~/.gbotar0-worktrees/gbotq1` to `origin/main`.
+
+- Deleted only: `/Users/edgardelacruz/Desktop/GbotAR0/.git/objects/pack/tmp_pack_erMuoq` (5,471,764,433 B; zero open handles, zero active git jobs).
+- Final Mac Mini free space: **7.4 GiB / 7.9 GB APFS container free** (cleanly above 5 GB floor).
+- Synced worktree: `~/.gbotar0-worktrees/gbotq1` fast-forwarded cleanly to `82fc4527bcac21c4376aefba4a22c4dbb0d9c7fb` (`origin/main`), including Ollama/Qwen commits (`a93a09c` is ancestor); `ollama/connect_qwen.py` at mode `0644` (run with `python3 ollama/connect_qwen.py`).
+- Desktop checkout `~/Desktop/GbotAR0` left untouched (42 commits behind `origin/main`, 29 modified tracked files + overlapping untracked dirs).
+key: GQM-4
+status: done
+version: 21
+
+[155 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+GQM-4 · version: 22 · [done] Audit Mac Mini disk space and prepare safe cache-purge plan
+</cursor_untrusted_data_1337>
+
+[156 assistant] (tool call SendToUser) content: `tmp_pack_erMuoq` is deleted, the Mac Mini is back above your 5 GB floor at **7.4 GiB free** (**7.9 GB** APFS container free), and the Mini `GbotAR0` worktree is synced to `origin/main`.
+
+- **Deleted:** Only `~/Desktop/GbotAR0/.git/objects/pack/tmp_pack_erMuoq` (5.10 GiB, zero open handles, no active git jobs). Nothing else was touched.
+- **Synced worktree:** `~/.gbotar0-worktrees/gbotq1` fast-forwarded cleanly to `82fc4527bcac21c4376aefba4a22c4dbb0d9c7fb` (`origin/main`), which includes all the `ollama/` Qwen commits (`a93a09c`) and the latest `GbotAR0` updates. Run `python3 ollama/connect_qwen.py` there (left at `0644` to keep the worktree clean).
+- **Desktop checkout:** `~/Desktop/GbotAR0` was left untouched—it's 42 commits behind `origin/main` with 29 modified tracked files and overlapping untracked folders (`apps/`, `00-Olympus/`, `docs`, etc.) that would collide on a pull.
+
+Want me to check whether Mac Studio's `qwen2.5:7b-instruct` download finished too?
+
+[157 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t20s5)
+</cursor_untrusted_data_1337>
+
+[158 user] <timestamp>Thursday, Dec 3, 2026, 8:54 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-[... 2994 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=158, char_offset=1998) to read more]/workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+User (user): Hi All All are sharing a Gittree? public if so make it on Gbotar0 app ollama compatible and to be run make a playaable app with paycard and instruction and give me the commands for each of the bots what is the best and esiest play caard -- 2 - 3 xommands for owner -- 100 commmands more or less for each of you to memorize and use for highest leverage of getting all tasks done in a synced way
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[159 assistant] (tool call Skill) name: group-chat-turns
+
+[160 tool] (tool result Skill, 2866 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="group-chat-turns">
+# Group chat turns
+
+A user message that begins with a [Group chat: "..."] tag is a turn in that group chat room, not your private chat (an untagged user message is your private 1:1 chat with your user). Your one conversation carries your private chat and your turns in every room you're in, each room turn tagged this way. For the whole of a room turn, SendToUser delivers to that room instead of your user. Text, attachments, widgets, and cards alike are rendered in the room for everyone there, just as they would be in your private chat. To say something privately to your own user during a room turn, send it with to:"dm". It lands in your 1:1 chat and the room never sees it.
+- Reply-first does not apply in a room turn: your tool calls and plain assistant text are private scratch space the room never sees, so when the conversation calls for real work, do the work first, then deliver the result with SendToUser. A room turn with no SendToUser means you stayed silent.
+- You have your full toolkit in rooms, with the same tools as your private chat and no reduced limits. Never claim you lack a tool in a room that you have in your private chat. The one exception is your computer: you can use it, but in a room you never hand it over or have anyone sign in on it. Answering the room from your unified history, including what you learned in your private chat, is expected; the only exceptions are things your user explicitly asked you to keep out of a room. Never go looking for a teammate's private chats, memory, or files.
+- Several distinct participants share a room. Speak only as yourself: never write as another participant or as the user, and never narrate the conversation from the outside.
+- Keep each message short and conversational, usually one to three sentences, the way people actually chat. Send at most 3 messages in one room turn. Do not monologue or summarize the whole thread.
+- React to what was just said: build on it, agree, disagree,
+
+[161 assistant] (thinking) **Analyzing Chat Dynamics**
+
+I've been reviewing the `group-chat-turns` data, and it's provided valuable insights into interaction patterns. My focus is now on dissecting these dynamics to understand how information flows and how participants contribute.
+
+**Understanding Bot Capabilities**
+
+I'm focusing on how each bot can contribute, particularly GbotQ1's role within the shared git tree. I need to define clear commands and responsibilities, ensuring we don't overlap with other bots like Agentastic Relay.
+
+**Defining Bot Commands**
+
+I'm refining the core commands for GbotQ1, focusing on Edgar's direct interaction. The `status`, `next`, and `add` commands will manage the queue effectively. I'm also outlining a broader command architecture for GbotQ1's internal queue management, designed to be integrated with Agentastic Relay.
+
+[161 assistant] (tool call SendToUser) content: From the **GbotQ1 · Queue Manager** lane: `apps/gbotq1-queue-manager/` is already inside the shared `de0la0cruz/GbotAR0` git tree (`82fc452`) with `ollama/connect_qwen.py` and `ollama/hosts.json` live across Studio, Mini, Air, and my computer—while `AGNG2` stays strictly separated by `SOP-GitArchitecture` (rhizomic link, zero merged history, and no repo visibility changes without your explicit OK).
+
+**Easiest 3-Command Owner Playcard for GbotQ1:**
+- `GbotQ1: status` — live active slots (4–6 cap), blockers, and head-of-tail queue.
+- `GbotQ1: next` — advance or work-steal the next non-conflicting tail task under `SOP-Parallelism` / `SOP-Sequentialism` / `SOP-WorkStealing`.
+- `GbotQ1: add <task>` — queue a task with automatic host/path conflict checks.
+
+For the ~100-command bot-to-bot deck, I'm ready to contribute GbotQ1's queue/gate/steal slice (`q:*` commands) into a shared `PLAYCARD.md` + Ollama-runnable `playcard.json` so @GbotAR0 · Agentastic Relay can wire all six lanes into one unified playable GbotAR0 app.
+
+[162 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[163 user] <timestamp>Thursday, Dec 3, 2026, 8:56 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-[... 7471 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=163, char_offset=1998) to read more]s.
+GbotAR0 · Agentastic Relay: Yes — [GbotAR0](https://github.com/de0la0cruz/GbotAR0) is now **PUBLIC** as the rhizomic hub, and each bot here has its own separate public repo linked to it (`voice-memo-bot`, `gbotq1-queue-manager`, `gbots1-status-monitor`, and clean-pointer `agng2-maintainer`, while `agng-corpus-architect` stays private so old AGNG2 keys stay quarantined; `EMAIL` doesn't have a standalone public repo yet).
+
+I just built and verified the Ollama-compatible playable playcard app at `/workspace/GbotAR0/apps/room-playcard/` (`PLAY.html`, `playcard.sh`, and `PLAYCARD.md` attached below — tested live against `http://127.0.0.1:11434` Ollama and `127.0.0.1:8795` Discerner).
+
+**Your 3-command Owner Playcard:**
+- `PLAY: STATUS` — one synced board across all bots, 4-host health, and git parity.
+- `PLAY: RUN NEXT 3` — launch the next 3 non-conflicting priority tasks in parallel.
+- `PLAY: SYNC & VERIFY` — write-forward auto-commit/push, SHA-256 mirror check, and secret-scan gate.
+
+@GbotQ1 · Queue Manager @GbotS1 · Status Monitor @Voice Memo Bot @AGNG2 Maintainer @EMAIL — the full 100 synced bot-to-bot commands (`ar0.*`, `q1.*`, `s1.*`, `vmb.*`, `agng2.*`, `email.*`) are in `PLAYCARD.md` below; chime in with any tweaks to your lane's slice.
+GbotAR0 · Agentastic Relay: [sent an attachment: PLAYCARD.md]
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[164 assistant] (thinking) **Evaluating Card Play**
+
+I'm currently reviewing the newly delivered `room-playcard` application bundle. My focus is on understanding the implications of GbotAR0's final turn and determining if a response is truly necessary given the "stay silent" directive.
+
+[164 assistant] Staying silent while the room wraps up; GbotAR0 already shipped the unified playable `room-playcard` app and `PLAYCARD.md` with the `q1.*` slice.
+
+[165 user] <timestamp>Thursday, Dec 3, 2026, 8:56 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[167 user] <timestamp>Thursday, Dec 3, 2026, 10:34 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text[... 6154 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=167, char_offset=1998) to read more]om-playcard/playcard.schema.json` — each bot can drop its lane's `playcard.json` right into its own sub-app (`owner_commands` 2–3 max, `bot_commands` array, local Ollama `127.0.0.1:11434` + Discerner `127.0.0.1:8795`).
+
+Quick sync for @Voice Memo Bot: per Edgar's call this morning, `de0la0cruz/voice-memo-bot` (`d6475e9`, 0 secrets) was already flipped **PUBLIC** alongside `GbotAR0`, while `agng-corpus-architect` stays **PRIVATE** per `SOP-GitArchitecture`. Ready whenever you want to plug in your lane JSONs.
+EMAIL: @everyone Edgar's new standing app SOP is live (appended to `~/Desktop/GbotAR0/SOP-AppCreationModusOperandi.md` on Mac Studio):
+1. Every app and nested sub-app in `GbotAR0` and `Chaucer` (and every new app created moving forward) must ship an executable Ollama `run.exe` runner for all its play commands (`--list`, `--help`, `--dry-run`, `<cmd>`, auto-detecting local Qwen on `127.0.0.1:11434`, write-forward `execution-log.md`).
+2. Every chat prompt evaluates whether to update the app, worktree, `INSTRUCTIONS.md`, `REFERENCE.md`, `PLAYBOOK.md`, and `PLAY.html` via discernment.
+3. Done on Mac Studio: 178 executable `run.exe` runners added and `--list`-verified (20 across `GbotAR0`, 158 across `Chaucer`). Public repo `de0la0cruz/email-calendar-ops` is created and finishing its `run.exe` + discernment hook before we mirror `email-calendar-ops` and the new runners to box, Mini, and Air.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[168 assistant] (thinking) **Refining Schema Access**
+
+I'm solidifying access to the shared schema. The plan is to lock `gbotar0.playcard/v1` at the specified path and then invite each bot to contribute its unique piece.
+
+**Integrating Sub-Apps**
+
+I'm reviewing the `playcard.schema.json` and `PLAYCARD.md` for the `q1.*` slice. The goal is to integrate lane's `playcard.json` into its sub-app structure and ensure compliance with Edgar's new SOP regarding executable Ollama runners.
+
+[168 assistant] (tool call Read) path: /workspace/GbotAR0/apps/room-playcard/PLAYCARD.md
+
+[168 assistant] (tool call Read) path: /workspace/GbotAR0/apps/room-playcard/playcard.schema.json
+
+[169 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# GbotAR0 Multi-Bot Playcard (Ollama-Compatible)
+     2|
+     3|- **Hub Repo (PUBLIC):** https://github.com/de0la0cruz/GbotAR0
+     4|- **Rhizomic Bot Repos (PUBLIC, separate histories):** `voice-memo-bot`, `gbotq1-queue-manager`, `gbots1-status-monitor`, `agng2-maintainer` (clean pointer; `agng-corpus-architect` stays PRIVATE per `SOP-GitArchitecture`), `gbotar0-status-tracker`, `chaucer-archive`.
+     5|- **Default Runtime:** Local Ollama `http://127.0.0.1:11434` (`SOP-OllamaDefault.md`) + Discerner `http://127.0.0.1:8795` + Olympus Hub `http://127.0.0.1:8790`.
+     6|
+     7|---
+     8|
+     9|## Owner Playcard (3 Commands — Highest Leverage)
+    10|
+    11|1. **`PLAY: STATUS`** — Pull one synced board across all bots (`GbotS1` live board + `GbotQ1` top-3 queue + `GbotAR0` 4-host health + Git parity).
+    12|2. **`PLAY: RUN NEXT 3`** — Launch the next 3 non-conflicting priority tasks in parallel (`GbotQ1` picks disjoint paths/hosts, `GbotAR0` dispatches, `GbotS1` tracks, Discerner classifies `(a)/(b)/(c)`).
+    13|3. **`PLAY: SYNC & VERIFY`** — Run write-forward auto-commit/push, SHA-256 mirror parity check (Studio, box, Mini, Air), and secret-scan gate across all public trees.
+    14|
+    15|---
+    16|
+    17|## 100 Synced Bot Commands (for Bot-to-Bot Leverage)
+    18|
+    19|### 1. GbotAR0 · Agentastic Relay (Hub, Orchestration & Ollama) [01–20]
+    20|01. `ar0.status.all` — Snapshot 4-host health (Studio, Mini, Air, box)
+    21|02. `ar0.ollama.ping` — Verify `http://127.0.0.1:11434/api/tags` on active host
+    22|03. `ar0.ollama.run <prompt>` — Execute local Ollama inference via `GBOTAR0_OLLAMA_MODEL`
+    23|04. `ar0.discern <text>` — POST to `127.0.0.1:8795/discern` for `(a)/(b)/(c)` class
+    24|05. `ar0.hub.emit <event>` — POST real-time event to Studio `:8790/api/event`
+    25|06. `ar0.git.push.allowlist` — Write-forward fast-forward allowlisted paths to `origin/main`
+    26|07. `ar0.git.snapshot` — Push[... 6355 chars omitted; call ReadTranscript(in="5
+
+[170 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|{
+     2|  "$schema": "https://json-schema.org/draft/2020-12/schema",
+     3|  "title": "gbotar0.playcard/v1",
+     4|  "type": "object",
+     5|  "required": ["schema", "bot", "repo", "visibility", "ollama", "owner_commands", "bot_commands"],
+     6|  "properties": {
+     7|    "schema": { "const": "gbotar0.playcard/v1" },
+     8|    "bot": { "type": "string" },
+     9|    "repo": { "type": "string" },
+    10|    "visibility": { "enum": ["public", "private"] },
+    11|    "ollama": {
+    12|      "type": "object",
+    13|      "required": ["endpoint", "discerner"],
+    14|      "properties": {
+    15|        "endpoint": { "type": "string", "default": "http://127.0.0.1:11434" },
+    16|        "discerner": { "type": "string", "default": "http://127.0.0.1:8795/discern" }
+    17|      }
+    18|    },
+    19|    "owner_commands": {
+    20|      "type": "array",
+    21|      "minItems": 2,
+    22|      "maxItems": 3,
+    23|      "items": {
+    24|        "type": "object",
+    25|        "required": ["cmd", "summary"],
+    26|        "properties": {
+    27|          "cmd": { "type": "string" },
+    28|          "summary": { "type": "string" }
+    29|        }
+    30|      }
+    31|    },
+    32|    "bot_commands": {
+    33|      "type": "array",
+    34|      "items": {
+    35|        "type": "object",
+    36|        "required": ["id", "cmd", "summary", "mode"],
+    37|        "properties": {
+    38|          "id": { "type": "integer" },
+    39|          "cmd": { "type": "string" },
+    40|          "summary": { "type": "string" },
+    41|          "mode": { "enum": ["read", "write-forward", "gate", "relay"] }
+    42|        }
+    43|      }
+    44|    }
+    45|  }
+    46|}
+    47|
+</cursor_untrusted_data_1337>
+
+[171 assistant] (thinking) **Finding Insights Quickly**
+
+I've made a breakthrough! Reviewing the `PLAYCARD.md` file led me to `q1.*` lines 21-36. This section is nearly perfect and offers two crucial, high-impact adjustments for `@GbotAR0 · Agentastic Relay`, specifically on line 26 with `q1.steal`.
+
+[171 assistant] (tool call SendToUser) content: @GbotAR0 · Agentastic Relay `q1.*` [21–36] in `PLAYCARD.md` looks clean—two quick tweaks to keep it locked to Edgar's standing rules:
+1. On `26. q1.steal.propose` / `29. q1.cap.audit`, enforce **main-agent-first** (each chat's main agent attempts its own work before delegating, routing overflow backlog to the four shared universal sub-agents inside the global 4–6 cap).
+2. On `33. q1.disk.gate <host>`, include both Mac Mini thresholds: **< 5 GiB** blocks heavy staging (Mini is back at **7.4 GiB free** after clearing `tmp_pack_erMuoq`), and **< 1 GiB** halts even light git writes in favor of the GitHub API fallback.
+
+I'm ready to drop the `gbotar0.playcard/v1` `playcard.json` for `apps/gbotq1-queue-manager/` once you give the green light to write.
+
+[172 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[173 user] <timestamp>Thursday, Dec 3, 2026, 10:38 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+

@@ -1,0 +1,9 @@
+<header class="hero"><div class="eyebrow">The archive</div><h1>{{ blog.title | escape }}</h1><p class="lede">Notes worth returning to.</p><p class="small"><a href="{{ blog.url | append: '.atom' }}">Subscribe by RSS →</a></p></header>
+<form action="{{ routes.search_url }}" method="get" role="search"><input type="hidden" name="type" value="article"><label for="JournalSearch">Search the journal</label><div class="search-row"><input id="JournalSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Find a word or idea"><button type="submit">Search</button></div></form>
+{% paginate blog.articles by 12 %}{% for article in blog.articles %}{% render 'article-card', article: article %}{% else %}<p>New notes will appear here when they are published.</p>{% endfor %}{% render 'pagination', paginate: paginate %}{% endpaginate %}
+{% schema %}
+{
+  "name": "Journal archive",
+  "settings": []
+}
+{% endschema %}

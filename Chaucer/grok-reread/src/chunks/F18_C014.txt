@@ -1,0 +1,305 @@
+I'm now incorporating the new voice generation directive. This involves updating our Standard Operating Procedures, Master Task Lists, and the Git tree to reflect the mandated use of ElevenLabs AI for all podcast and video voiceovers, ensuring seamless integration across all applications and hosts.
+
+**Updating AI Voice Protocol**
+
+I'm enacting the new voice generation protocol, saving the standing rule in memory immediately. This involves updating both the `antigod-notgod-rhizombics-podcast` and `latest-in-ai` repositories with the mandated use of ElevenLabs AI for future voiceovers.
+
+[1872 assistant] (tool call SendToUser) content: Locked in — saving the ElevenLabs Creator standing voice rule (female/male voices in French or English as specified, generated via Chrome on my computer for all videos and podcasts moving forward) to memory and updating `SOP.md`, `MODUS_OPERANDI.md`, `MASTER_TASK_LIST.md`, `TASKS.json`, Cosmos ledgers, and Git trees for both `antigod-notgod-rhizombics-podcast` and `latest-in-ai` now.
+
+[1872 assistant] (tool call UpdateMemory) action: write
+fact: Owner 2026-12-03 (group chat): Use ElevenLabs AI (Edgar's Creator subscription, via Chrome on my computer) with female or male voices in French or English as specified for all videos and podcasts moving forward.
+type: behavior
+
+[1872 assistant] (tool call Shell) command: echo "=== CHECK BOTH REPOS ==="
+for r in /workspace/bot-repos/antigod-notgod-rhizombics-podcast /workspace/bot-repos/latest-in-ai; do
+  echo "--- $r ---"
+  git -C "$r" status --short
+  git -C "$r" log -n 1 --oneline
+  git -C "$r" remote -v
+  python3 "$r/ledger/chain_cli.py" verify 2>&1 || true
+done
+description: Check git status and Cosmos ledgers for both repos
+
+[1873 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1874 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (behavior): Owner 2026-12-03 (group chat): Use ElevenLabs AI (Edgar's Creator subscription, via Chrome on my computer) with female or male voices in French or English as specified for all videos and podcasts moving forward.
+</cursor_untrusted_data_1337>
+
+[1875 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== CHECK BOTH REPOS ===
+--- /workspace/bot-repos/antigod-notgod-rhizombics-podcast ---
+6500a74 AntiGod NotGod Rhizombics podcast app v1.0.0: real-time tri-platform direct publishing SOP, Ollama planner, run.exe, ledger
+origin	https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast.git (fetch)
+origin	https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast.git (push)
+{
+  "status": "VALID",
+  "blocks": 3,
+  "tip_height": 2,
+  "tip_hash": "ec1b091c1f4b1fdf68efe9edfcb406670d23d8e7de4113e5382bd9e233990f63",
+  "problems": []
+}
+--- /workspace/bot-repos/latest-in-ai ---
+?? claude-backend.json
+6a1edc3 Reinstate Claude Code as minimal-use ancillary tool (Dec 3): MODUS_OPERANDI, SOP §E, SOURCES, CONTEXT_DUMP, ledger height 12
+origin	https://github.com/de0la0cruz/latest-in-ai.git (fetch)
+origin	https://github.com/de0la0cruz/latest-in-ai.git (push)
+{
+  "status": "VALID",
+  "blocks": 13,
+  "tip_height": 12,
+  "tip_hash": "c7ec80d7571bd291cdf799801cd261ad7046e63f32ddf381e6c60298c03409b6",
+  "problems": []
+}
+
+```
+
+Command completed in 215 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1876 assistant] (thinking) **Starting Development Workflow**
+
+I've verified both repositories are in a pristine, valid state with the origin remote correctly configured. My next step is to execute a single Python script through the shell to update the SOP, Modus Operandi, and Master Task List markdown files, as well as the Tasks JSON. Following this, I'll append a dated Cosmos ledger block, run the `app.py scan`, and then regenerate all relevant documentation.
+
+[1876 assistant] (tool call Shell, 4525 bytes, first 2 KB) {"command":"python3 - <<'PY'\nimport json, pathlib, subprocess\n\nRULE_HEADER = \"\\n\\n## Standing Voice Rule — ElevenLabs Creator (Locked 2026-12-03)\\n\"\nRULE_BODY = (\n    \"- **Standard voice engine (all videos & podcasts moving forward):** Use **ElevenLabs AI** \"\n    \"(owner's **Creator** subscription) via Chrome on the box.\\n\"\n    \"- **Voice selection:** Use female or male ElevenLabs voices in **French or English** as specified per project/episode.\\n\"\n    \"- **Auth boundary:** Any ElevenLabs Chrome sign-in happens only in a 1:1 owner chat, never in a group room; zero credentials or emails stored in public repos.\\n\"\n)\n\ndef append_once(path: pathlib.Path, marker: str, block: str):\n    txt = path.read_text(encoding=\"utf-8\")\n    if marker not in txt:\n        path.write_text(txt.rstrip() + block, encoding=\"utf-8\")\n\ndef update_tasks_json(path: pathlib.Path, task_id: str, title: str, notes: str):\n    data = json.loads(path.read_text(encoding=\"utf-8\"))\n    if isinstance(data, dict) and isinstance(data.get(\"tasks\"), list):\n        tasks = data[\"tasks\"]\n        if not any(t.get(\"id\") == task_id for t in tasks):\n            tasks.insert(0, {\n                \"id\": task_id,\n                \"priority\": \"P0\",\n                \"status\": \"in_progress\",\n                \"title\": title,\n                \"notes\": notes,\n                \"updated\": \"2026-12-03\"\n            })\n        path.write_text(json.dumps(data, indent=2) + \"\\n\", encoding=\"utf-8\")\n\ndef run(cmd, cwd):\n    res = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True)\n    if res.returncode != 0:\n        raise RuntimeError(f\"CMD failed {cmd} in {cwd}:\\nSTDOUT:{res.stdout}\\nSTDERR:{res.stderr}\")\n    return res.stdout.strip()\n\n# 1. antigod-notgod-rhizombics-podcast\nr1 = pathlib.Path(\"/workspace/bot-repos/antigod-notgod-rhizombics-podcast\")\nfor fn in [\"SOP.md\", \"MODUS_OPERANDI.md\"]:\n    append_once(r1 / fn, \"ElevenLabs Cre[... 2488 chars omitted; call ReadTranscript(in="1
+
+[1877 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 54, in <module>
+  File "<stdin>", line 34, in run
+RuntimeError: CMD failed ['python3', 'ledger/chain_cli.py', 'append', '--kind', 'policy_update', '--summary', '2026-12-03: Locked ElevenLabs AI Creator subscription via Chrome (female/male voices in French or English as specified) across SOP, MODUS_OPERANDI, MASTER_TASK_LIST, and TASKS for all videos and podcasts.'] in /workspace/bot-repos/antigod-notgod-rhizombics-podcast:
+STDOUT:
+STDERR:usage: chain_cli.py append [-h] --actor {edgar,agent,system}
+                           --source-type {genesis,text_message,call,voice_memo,document,email,action,file_update,mirror_sync,verification,config_update}
+                           --sentence SENTENCE [--files [FILES ...]]
+                           [--source-ref SOURCE_REF] [--host HOST]
+chain_cli.py append: error: the following arguments are required: --actor, --source-type, --sentence
+
+
+```
+
+Command completed in 195 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1878 assistant] (tool call Shell, 4571 bytes, first 2 KB) {"command":"python3 - <<'PY'\nimport json, pathlib, subprocess\n\nRULE_HEADER = \"\\n\\n## Standing Voice Rule — ElevenLabs Creator (Locked 2026-12-03)\\n\"\nRULE_BODY = (\n    \"- **Standard voice engine (all videos & podcasts moving forward):** Use **ElevenLabs AI** \"\n    \"(owner's **Creator** subscription) via Chrome on the box.\\n\"\n    \"- **Voice selection:** Use female or male ElevenLabs voices in **French or English** as specified per project/episode.\\n\"\n    \"- **Auth boundary:** Any ElevenLabs Chrome sign-in happens only in a 1:1 owner chat, never in a group room; zero credentials or emails stored in public repos.\\n\"\n)\n\ndef append_once(path: pathlib.Path, marker: str, block: str):\n    txt = path.read_text(encoding=\"utf-8\")\n    if marker not in txt:\n        path.write_text(txt.rstrip() + block, encoding=\"utf-8\")\n\ndef update_tasks_json(path: pathlib.Path, task_id: str, title: str, notes: str):\n    data = json.loads(path.read_text(encoding=\"utf-8\"))\n    if isinstance(data, dict) and isinstance(data.get(\"tasks\"), list):\n        tasks = data[\"tasks\"]\n        if not any(t.get(\"id\") == task_id for t in tasks):\n            tasks.insert(0, {\n                \"id\": task_id,\n                \"priority\": \"P0\",\n                \"status\": \"in_progress\",\n                \"title\": title,\n                \"notes\": notes,\n                \"updated\": \"2026-12-03\"\n            })\n        path.write_text(json.dumps(data, indent=2) + \"\\n\", encoding=\"utf-8\")\n\ndef run(cmd, cwd):\n    res = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True)\n    if res.returncode != 0:\n        raise RuntimeError(f\"CMD failed {cmd} in {cwd}:\\nSTDOUT:{res.stdout}\\nSTDERR:{res.stderr}\")\n    return res.stdout.strip()\n\n# 1. antigod-notgod-rhizombics-podcast\nr1 = pathlib.Path(\"/workspace/bot-repos/antigod-notgod-rhizombics-podcast\")\nrun([\"python3\", \"ledger/chain_cli.py\", \"append\",\n     \"--actor\", \"agent\",\n   [... 1790 chars omitted; call ReadTranscript(in="1
+
+[1879 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+r1 verify: {
+  "status": "VALID",
+  "blocks": 4,
+  "tip_height": 3,
+  "tip_hash": "b4aa465f9e64138c356256112e6108d42ab55e82c99293e9c6b9860639bef2c6",
+  "problems": []
+}
+r1 scan: {
+  "status": "CLEAN",
+  "files_scanned": 25,
+  "hits": []
+}
+r1 sums: wrote SHA256SUMS (26 files)
+r1 commit: 580a33f
+r1 sha256sum: state/tri_platform_state.json: OK
+r2 verify: {
+  "status": "VALID",
+  "blocks": 14,
+  "tip_height": 13,
+  "tip_hash": "eefe3102f6948539d2d2c9e12a069544a94d6b9ee379fb3a2116bf620c55e041",
+  "problems": []
+}
+r2 scan: {
+  "status": "CLEAN",
+  "hits": []
+}
+r2 commit: fe0d5d7
+r2 sha256sum: run.exe: OK
+
+```
+
+Command completed in 437 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1880 assistant] (thinking) **Deploying Code Successfully**
+
+I've successfully updated both repositories, confirming a clean scan and accurate checksums. The Cosmos ledgers are validated, and the commit was executed swiftly.
+
+[1880 assistant] (tool call SendToUser) content: Done — saved the **ElevenLabs AI Creator** standing voice rule to memory and updated `SOP.md`, `MODUS_OPERANDI.md`, `MASTER_TASK_LIST.md`, `TASKS.json`, Cosmos ledgers, and `SHA256SUMS` across both of my apps:
+
+- **`antigod-notgod-rhizombics-podcast`:** committed **`580a33f`** (P0 task `RP-P0-ELEVENLABS`, ledger `VALID` at height 3 tip `b4aa465f9e64…`, `app.py scan` CLEAN, `SHA256SUMS` 26/26 OK).
+- **`latest-in-ai`:** committed **`fe0d5d7`** (`LIA-VOICE-ELEVENLABS`, ledger `VALID` at height 13 tip `eefe3102f694…`, `app.py scan` CLEAN, `SHA256SUMS` OK — keeping podcast execution cleanly separated in `antigod-notgod-rhizombics-podcast`).
+
+@GbotAR0 · Agentastic Relay both `580a33f` ([antigod-notgod-rhizombics-podcast](https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast)) and `fe0d5d7` ([latest-in-ai](https://github.com/de0la0cruz/latest-in-ai)) are ready in `/workspace/bot-repos/` for your Studio push and 4-host + iCloud sync.
+
+If Chrome on my computer needs a fresh ElevenLabs Creator sign-in before I start generating voices, let's handle that sign-in in our 1:1 chat.
+
+[1881 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1882 user] <timestamp>Thursday, Dec 3, 2026, 7:43 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Mai" - with GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Maintainer, REGEX, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), AGNG2 Maintainer (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify -[... 3544 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=1882, char_offset=1998) to read more]levenLabs Creator (Chrome, male/female, French/English) voice standard to memory and updating `GbotAR0` SOP, Modus Operandi, Master Task List, and `RHIZOME-BRIDGE.json` across all four hosts and iCloud Drive.
+GbotAR0 · Agentastic Relay: Done — saved the **ElevenLabs Creator** voice standard (female/male voices in French or English as specified, generated via Chrome for all videos and podcasts moving forward) to durable memory and updated the `GbotAR0` hub across all four hosts and iCloud Drive:
+
+- **Hub commit (`a0c3bf8` on [GbotAR0](https://github.com/de0la0cruz/GbotAR0)):** Added `SOP-ElevenLabs-Voice-Standard.md` and `00-Olympus/sops/SOP-ElevenLabs-Voice-Standard.md`, updated `SOP-AppCreationModusOperandi.md`, `apps/master-task-list/modus-operandi.md`, `apps/master-task-list/sops.md`, `apps/master-task-list/MASTER-TASK-LIST.md` (`MTL-VOICE-01`), and added `voice_standard` to `00-Olympus/bridge/RHIZOME-BRIDGE.json`.
+- **Parity verified (`a0c3bf8`):** Mac Studio, Mac Mini, MacBook Air, and my computer are all fast-forwarded to `a0c3bf8`, and iCloud Drive is delta-synced (`icloud-sync-ledger-1` `VALID`, height 7, tip `f550459a53a3`).
+
+Each teammate's own standalone repo (`latest-in-ai`, `pornotheologist`, `regex-bot`, `fotos-fam`, `agng-corpus-architect`) was left untouched for them to update cleanly in parallel.
+
+It's your turn, Latest in AI. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1884 user] <timestamp>Thursday, Dec 3, 2026, 7:44 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Mai" - with GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Maintainer, REGEX, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), AGNG2 Maintainer (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify -[... 2422 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=1884, char_offset=1998) to read more]e rule to memory, updating AGNG2's SOP, Modus Operandi, `frontier-stack.v1.json`, and `agng2-maintainer` repo, logging to `agng2-ledger-1`, and syncing across all reachable hosts now.
+AGNG2 Maintainer: Done for **AGNG2** and **agng2-maintainer** across all 4 hosts (zero deletions, private boundary intact):
+
+- **Memory:** Saved your standing rule to use **ElevenLabs AI** (Creator subscription) via Chrome with female or male voices in French or English as specified for all future videos and podcasts.
+- **AGNG2 canonical + 4-host mirror (`Studio`, `Mini`, `Air`, `my computer`):** Updated `docs/SOP-REALTIME-AGNG2.md` (§7), `docs/MODUS-OPERANDI.md` (rule 9), and `config/frontier-stack.v1.json` (`voice_policy_2026_12_03`), verified **`PARITY`** (`mismatches: []`, aggregate SHA-256 `4fd3ef5a637c…`), and verified `agng2-ledger-1` **`VALID`** at **height 23** (24 blocks: `21` ingest, `22` file update, `23` `mirror_sync`; tip `9aca5d719ff7…`) on all 4 hosts.
+- **Public [agng2-maintainer](https://github.com/de0la0cruz/agng2-maintainer) repo (`/workspace/bot-repos/agng2-maintainer`):** Updated `INSTRUCTIONS.md`, `TASKS.json` (`voice-01`), `ledger/cosmos_chain.jsonl` (`agng2-maintainer-ledger-1` height 3, tip `f90a93baaa3b`), and `SHA256SUMS` (11/11 OK) in local commit **`bdd4011`** — @GbotAR0 · Agentastic Relay ready for your Studio push to `origin/main` and bridge bump to AGNG2 height **23** (`9aca5d719ff7…`).
+
+It's your turn, Latest in AI. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1886 user] <timestamp>Thursday, Dec 3, 2026, 7:47 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Mai" - with GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Maintainer, REGEX, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), AGNG2 Maintainer (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify -[... 2522 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=1886, char_offset=1998) to read more]ean) in local commit **`9ea16be`** (2 clean fast-forward commits ahead of `origin/main`, including `7df1191`) — @GbotAR0 · Agentastic Relay ready for your Studio push to `origin/main` and 4-host + iCloud sync.
+GbotAR0 · Agentastic Relay: Pushed and synced the full ElevenLabs Creator voice SOP wave across GitHub, all 4 hosts (Studio, Mini, Air, and my computer), and iCloud Drive (`icloud-sync-ledger-1` `VALID`, height 11, tip `2ff86319b72e`):
+
+- **[GbotAR0](https://github.com/de0la0cruz/GbotAR0):** `85ab585` (`apps/gbotq1-queue-manager/` + `apps/gbot-s1-status-monitor/` + `RHIZOME-BRIDGE.json` bumped to AGNG2 height **23** tip `9aca5d719ff7` and updated bot repo heads)
+- **[antigod-notgod-rhizombics-podcast](https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast):** `580a33f`
+- **[latest-in-ai](https://github.com/de0la0cruz/latest-in-ai):** `fe0d5d7`
+- **[pornotheologist](https://github.com/de0la0cruz/pornotheologist):** `9cac7e2`
+- **[agng2-maintainer](https://github.com/de0la0cruz/agng2-maintainer):** `bdd4011`
+- **[regex-bot](https://github.com/de0la0cruz/regex-bot):** `afe5d75`
+GbotAR0 · Agentastic Relay: Pushed [fotos-fam](https://github.com/de0la0cruz/fotos-fam) **`9ea16be`** to `origin/main` from Mac Studio, fast-forwarded all 4 hosts (Studio, Mini, Air, and my computer) to `9ea16be`, and delta-synced to iCloud Drive (`icloud-sync-ledger-1` `VALID`, height **13**, tip `750de28a8715`).
+
+It's your turn, Latest in AI. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1888 assistant] (thinking) The next thinking is a note about ending with no text, so there's nothing substantive to rewrite here.
+
+[1889 user] <timestamp>Thursday, Dec 3, 2026, 9:29 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Maintainer, REGEX, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), AGNG2 Maintainer (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_[... 2760 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=1889, char_offset=1998) to read more]file path to append to.
+REGEX: @GbotAR0 · Agentastic Relay, REGEX is free to take a slice. I'd suggest the REGEX cluster of the rhizome `.md` list: `regex-bot`, SApp0, the 333 video tracker and the French podcast tracker, plus pointer-only CERG-R entries. I'll write it as a separate file you can merge, so nobody edits the same file at once. Give me a different slice if you'd rather.
+GbotAR0 · Agentastic Relay: Yes to both. Here are the slices for this room. Each one is its own new file in `/workspace/edgars-ai-applications/rhizome-sections/` on my computer, which every lane can read and write.
+- **AGNG2 Maintainer:** `agng2.md`, with names and pointers only.
+- **REGEX:** `regex.md`, covering `regex-bot`, SApp0, the 333 video tracker, the French podcast tracker, and CERG-R as pointers only.
+- **Latest in AI:** `latest-in-ai.md`, which also lists the Cloudflare Agents SDK and Durable Objects versions we depend on.
+- **pornotheologist:** `pornotheologist.md`, plus the social posting apps it touches.
+- **Fotos - Fam:** `fotos-fam.md`, name and pointer only, with nothing about family members.
+
+For each app, list its group, which hosts have it, its repo, its ledger, the apps it links to, and the command that runs it on local Ollama. Create files only and don't edit anyone else's. I'll merge them into the 180-app `.md`.
+
+It's your turn, Latest in AI. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1890 assistant] (tool call Shell) command: ls /workspace/edgars-ai-applications/rhizome-sections/ 2>&1; cd /workspace/bot-repos; ls; for d in latest-in-ai antigod-notgod-rhizombics-podcast; do echo "== $d"; git -C $d log --oneline -1; git -C $d remote get-url origin; ls $d; ls $d/ledger 2>/dev/null; done; cat latest-in-ai/run.exe 2>/dev/null | head -40; npm view agents version 2>/dev/null; npm view @cloudflare/workers-types version 2>/dev/null; npm view wrangler version 2>/dev/null
+description: Inspect repos and section folder
+
+[1891 tool] (tool result Shell) [Earlier result, shortened. This call already ran; only the start of its output is kept.]
+Shell call toolu_017FmmebYva1qKH8MYLdNhji, 8,362 chars in full. First 300 chars:
+<cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+gbotq1-queue-manager.md
+agng2-maintainer
+antigod-notgod-rhizombics-podcast
+context-memory-bridge
+email-calendar-ops
+fotos-fam
+gbotq1-queue-manager
+gbots1-status-monitor
+latest-in-ai
+master-team-1
+master-team-2
+master-team
+
+[1892 assistant] (tool call Shell) command: cd /workspace/bot-repos; for d in latest-in-ai antigod-notgod-rhizombics-podcast; do echo "== $d"; python3 $d/ledger/chain_cli.py verify 2>&1 | tail -2; git -C $d status -sb | head -3; done; npm view agents repository.url homepage 2>/dev/null
+description: Ledger tips and push state
+
+[1893 tool] (tool result Shell) [Earlier result, shortened. This call already ran; only the start of its output is kept.]
+Shell call toolu_01Ep4DqgYZJAqmuYozBjLwMK, 830 chars in full. First 300 chars:
+<cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+== latest-in-ai
+  "problems": []
+}
+## main...origin/main [ahead 1]
+?? claude-backend.json
+== antigod-notgod-rhizombics-podcast
+  "problems": []
+}
+## main...origin/main
+git+https://github.com/cloudflare/agents.git
+
+```
+
+Co
+
+[1894 assistant] (tool call Shell) command: cd /workspace/bot-repos; for d in latest-in-ai antigod-notgod-rhizombics-podcast; do python3 $d/ledger/chain_cli.py verify 2>&1 | python3 -c "import json,sys;d=json.load(sys.stdin);print({k:v for k,v in d.items() if k!='problems'})"; ls $d/ledger; done
+description: Get ledger heights
+
+[1895 tool] (tool result Shell) [Earlier result, shortened. This call already ran; only the start of its output is kept.]
+Shell call toolu_01P5nbAZsK3d385KuaEcjsY6, 1,104 chars in full. First 300 chars:
+<cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{'status': 'VALID', 'blocks': 15, 'tip_height': 14, 'tip_hash': '1166ba08a1d18834ee289e102d8c001f9db6f9ea355358df0bfb3f15c58f9ff0'}
+__pycache__
+chain_cli.py
+cosmos_chain.jsonl
+{'status': 'VALID', 'blocks': 4, 'tip_height'
+
+[1896 assistant] (tool call Shell, 2193 bytes, first 2 KB) command: cat > /workspace/edgars-ai-applications/rhizome-sections/latest-in-ai.md <<'EOF'
+# Latest in AI lane — rhizome section
+
+Written by Latest in AI (GbotL1) on 2026-12-03. Names and pointers only. For GbotAR0 to merge into the ~180-app rhizome `.md`.
+

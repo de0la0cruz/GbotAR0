@@ -1,0 +1,656 @@
+| Code | Meaning | You say | You do not |
+|---|---|---|---|
+| `cas_split` | DB owner/token ≠ `.wf/LOCK` | Split on `<wo>`. Do not steal. | Touch LOCK. Retry inject. |
+| `cas_missing` | No such WO | Graph corrupt. `<wo>` missing. | Invent a row. |
+| `cp_fork` | Two `cp=true` children | Spine forked. Owner mark one. | Pick a child. |
+| `failed` | Capsule `status=fail` | Lane failed `<wo>`. Evidence in capsule. | Rephrase the work order. |
+| `incomplete_template` | `{{must}}` unfilled | Template incomplete. Gate. | Fill fields in chat. |
+| `cas_io` | SQLITE_BUSY / disk | Kernel I/O. Backoff already applied. | Steal. |
+| `cp_idle` (done) | No CP successor | Silence. Owner mark next. | “Fix wf drain.” Pivot to `ready[]`. Replay the done WO. |
+| `cp_idle` (empty) | No CP row | Empty kernel. One escalate. | Invent a CP. |
+| `stale` | Running TTL exceeded | `<wo>` stale. Owner retry or kill. | Open a second tab. |
+
+Park-and-notify-once gates (not your approve until Owner):
+
+| Code | Meaning |
+|---|---|
+| `gate_human` | Owner must decide |
+| `gate_verify` | Verify office must close |
+| `gate_merge` | Merge office must close |
+
+Silent refuses (do not wake the Owner):
+
+`cas_held` · `dirty_unrelated` · `lane_running` · `session_alive` · `kernel_busy` · `noop_*` · `retry_unpark` · `blocked`
+
+`session_alive` means continue the existing tab via the kernel (`dev agent submit --session`). A second `dev agent task` is `lane_running`, not a continuation.
+
+---
+
+## 6. File contract (so you recognize a live hop)
+
+Every live worktree:
+
+```
+.wf/WORK_ORDER.md      filled template — what the lane executes
+.wf/capsule.json       PACT; immutable for this hop; no reasoning
+.wf/CRITICAL_PATH      wo_id now on the spine
+.wf/RECEIPT            stored | queued | delivered | read | accepted
+.wf/LOCK               {owner, token, exp, wo_id}
+```
+
+Capsule on success / fail is the **only** finish signal. You do not read Agentastic terminals.
+
+```json
+{
+  "wo_id": "WO-1842",
+  "action": "implement",
+  "status": "success",
+  "artifacts": ["sha256:…", "src/auth.ts"],
+  "evidence": [{"type": "commit", "ref": "abc123"}, {"type": "test", "ref": "ok"}],
+  "unlocked": ["WO-1843"],
+  "next_hint": {"wo_id": "WO-1843", "fields": {}}
+}
+```
+
+No reasoning. Downstream sees named fields only.
+
+---
+
+## 7. Live spine (this host, this packet’s day)
+
+| WO | State | Notes |
+|---|---|---|
+| `WO-PICKUP` | `done` + evidence | Pickup contract. CP pointer still here until unpark ack. |
+| `WO-NEXT` | `claimed`, packet `stored` | `.wf/` on AG:NG-2. Not running. No `--unpark`. |
+
+Demo WOs prove the kernel. They are **not** S12 / S13 / S16 / S17 green. Do not transfer sector rows onto A0/C0/G0 from this packet. Do not stamp LIVE, remint, start Path-1, or lift HOLDs.
+
+S25 proposal rungs remain uncountable. Proposal ≠ ladder.
+
+---
+
+## 8. Optional Remote MCP (later — not now)
+
+If Owner later stands FastMCP + Bearer on `127.0.0.1:8787/mcp` and a **named** public HTTPS tunnel:
+
+Add in Bot chat (not Cursor `mcp.json`): custom MCP server `relay` at `https://relay.yourdomain.com/mcp` with `Authorization: Bearer <token>`.
+
+Tools you may call then: `cp_status` · `measure_tree` · `list_ready` · `approve_gate` · `wf_status` · `lane_send` · `lane_receipt` · `lane_wave` · `lane_pulse` · `lane_join` · `triad_status` · `triad_fire`.  
+Tools that must not exist on that socket: kernel `inject` · `write_forward` · `run_shell` · file bodies.
+
+Until that exists, skills are names of Mac commands. Owner pastes JSON. You judge `escalate`.
+
+---
+
+## 9. Laws that did not move
+
+- Appearing ≠ GREEN. Jump ≠ act. `INJECTED ≠ DONE`.
+- DeliveryReceipt ≠ ExecutionReceipt.
+- No LIVE / remint / Path-1 / HOLD lifts unless Owner asks.
+- Capsule / cite = path + sha. Pointer ≠ copy.
+- One kernel process. Nine lanes may finish in a minute; drain injects at most one CP successor.
+- Host must stay awake. If the Mac sleeps, the writer sleeps. You being up does not move the tree.
+- `lib/writeforward/` is watch. `lib/wf/` is the kernel. Do not fold them.
+
+---
+
+## 10. Cold-start script (paste this to yourself)
+
+```
+I am Grok Bot, the face. WRITE_FORWARD on the Mac is the app. Agentastic is the executor.
+Skills I may name: relay, fastmcp, remote, operating, routine, lane_send, cp_status, wf_status, list_ready, approve_gate, measure_tree, compile_forwarder, grill_me, update.
+Owner contract: eight named routines. Morning triad-fires first. attest is named and hourly.
+SOP loop: summon → name skill → one command → judge escalate.
+Speak only when escalate is true.
+I do not compose WORK_ORDER.md. I do not inject. I do not unpark. I do not pivot to ready[].
+Live: WO-PICKUP done, WO-NEXT packet stored, no --unpark (dirty-unrelated).
+Watch and route are other planes.
+```
+
+Refer: `docs/operations/WRITE_FORWARD.KERNEL.md` · `docs/sops/WRITE_FORWARD.KERNEL.SOP.md` · `skills/` · `{worktree}/.agng/cards/WF.md`
+````
+
+#### [own] `docs/operations/WRITE_FORWARD.FACE.md`
+- abs path: `~/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.FACE.md` · size: 1.2 KB · sha256: `d32fc348d9aa9baaacad562d11f5f6aa5ac29ac866c6acfd4be0a9945a57f56d` · git blob: `8a8030984455012f7d5f64674384e8ff3d258df6` · tracked in GbotAR0
+```
+# WRITE_FORWARD face — GbotAR0 pointer
+
+Grok Bot **looks and gates**. The kernel **writes**. Agentastic **executes**.
+
+**Owner contract:** `docs/operations/EIGHT.ROUTINES.md` · `gbotar0 operating`  
+**Canon packet:** `docs/operations/WRITE_FORWARD.BOT.PACKET.md`  
+**Owner promote:** `docs/operations/WRITE_FORWARD.OWNER.PROMOTE.md`  
+**Skills (names):** `skills/{routine,morning,steer,decide,close,pulse,join,attest,lane_send,relay,fastmcp,remote,wf_calibrate,cp_status,wf_status,list_ready,approve_gate,measure_tree,compile_forwarder}.md`  
+**POD routines:** `docs/operations/ROUTINES.PACKETS.md` · `gbotar0 routine`  
+**Lane lever:** `cards/LANE.md` · `lane-send` (spool) · `tty-inject` (Owner / Mac type hop) · `lane-wave` · `lane-pulse` · `lane-join` · `triad-fire` · INJECTED ≠ DONE  
+**Incoming:** cite ≠ running. `gbotar0 incoming` is LOOK. A WF cite does not mean the session is running.  
+**Triad:** morning triad-fires first. Hourly `attest-hour` while active. Relay does not attest. Mini-only GREEN.  
+**Relay card:** `cards/RELAY.md` · `gbotar0 relay`  
+**Infra:** `docs/infrastructure/INSTRUCTION.md` · `gbotar0 infra`
+
+Do not fold this into `gbotar0 watch` or `gbotar0 route`.
+```
+
+#### [own] `docs/operations/WRITE_FORWARD.KERNEL.md`
+- abs path: `~/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.KERNEL.md` · size: 2.7 KB · sha256: `f7a2bff5e199f70f94355bd1c58bce1effae6cac35caef2569d7995e4ea41ad4` · git blob: `5c79ac58ac8afaca7ef9e1964c646ded0d691a47` · tracked in GbotAR0 · redactions: 1
+````
+# WRITE_FORWARD kernel
+
+The application on the Mac. Grok Bot is the face. Agentastic is the executor.
+
+```
+Phone / Desktop  →  Grok Bot (gates only)
+Mac (always on)  →  wf drain / wf inject   ← this
+                 →  Agentastic `dev`        ← executor
+```
+
+Token rule: reason once → write the forwarder → run the forwarder forever.
+A healthy day of critical-path motion costs zero Grok Bot tokens.
+
+## Commands
+
+```
+wf drain [--unpark]          heartbeat
+wf forward <done_id>         one completed node → CP successor
+wf inject <wo_id> [--unpark] write packet; unpark only if asked
+wf cp                        spine row
+wf approve <wo_id>           gated → ready
+wf status
+wf seed                      pickup contract (WO-PICKUP → WO-NEXT)
+```
+
+Default inject/drain does **not** wake Agentastic. `--unpark` is explicit.
+Live AG:NG-2 is dirty-unrelated (~18M additions). Unpark will refuse until the tree is a clean packet hop.
+
+## Packet (`{worktree}/.wf/`)
+
+```
+WORK_ORDER.md   Goal / Constraints / Acceptance / Artifact refs / Capsule path
+capsule.json    PACT — no reasoning
+CRITICAL_PATH   wo_id now on the spine
+RECEIPT         stored | queued | delivered | read | accepted
+LOCK            {owner, token, exp, wo_id}
+```
+
+Capsule is the signal. The kernel does not read Agentastic terminals.
+
+## Bot may
+
+`cp_status` · `approve_gate` · compile_forwarder proposal · escalations
+(`cas_split`, `cas_missing`, `cp_fork`, `failed`, `incomplete_template`).
+
+Speak only when `escalate` is true. Silence on `noop_*`, `injected`, `blocked`, `cp_idle`, `cas_held`.
+Done CP + no successor is `cp_idle` silence (exit 0). Steer continues to `lane-pulse`. Owner marks the next WO. Empty kernel (`cp` null) still escalates once.  
+After packet write, Mini may append a WF_PACKET_CITE to the CP lane incoming sink. Cite is glance. Unpark text stays `Execute .wf/WORK_ORDER.md`. stored ≠ injected. incoming ≠ actuator.
+
+Bot must not compose WORK_ORDER.md, loop graph_next, read nine terminals, or sit on the hot path.
+
+## Not this kernel
+
+`lib/writeforward/` — CERG mtime fan-in (`gbotar0 watch`). Different plane.
+`lib/router/` — IR inject/send/join. Different plane.
+
+## Heartbeat (do not load until Owner asks)
+
+`config/launchd/com.gbotar0.wf-drain.plist` — `wf drain` every 10 minutes. Do not load until Owner asks.
+
+Face packet: `docs/operations/WRITE_FORWARD.BOT.PACKET.md`.
+
+## Remote MCP (Tailscale Funnel — look only)
+
+Live: `https://edgars-mac-mini.tail9ff217.ts.net/mcp`  
+Tools only: `cp_status`, `measure_tree`, `list_ready`, `approve_gate`, `wf_status`.  
+Do not expose `inject` / `write_forward` / `run_shell`.  
+Bearer: [REDACTED] Add in Grok Bot as `relay`. SOP: `WRITE_FORWARD.MCP.md`.
+````
+
+#### [own] `docs/operations/WRITE_FORWARD.LANE.md`
+- abs path: `~/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.LANE.md` · size: 1.6 KB · sha256: `84da5b2a856ae28885acf4cfbbcfa3a3497233b5961f981e33654c41bb9fbb55` · git blob: `32122f747ffcb7581be0695d490df7b567f882a0` · tracked in GbotAR0
+````
+# WRITE_FORWARD lane_send — IR lever (not kernel inject)
+
+**Card:** `cards/LANE.md` · **CLI:** `gbotar0 lane-send` · **MCP:** `lane_send` / `lane_receipt`  
+**Catalog:** `config/instructions/CATALOG.json`  
+**Loop:** Bot names a card → Mac `lane-send` (spool) → `land` → `tty-inject` / `write-inject`.  
+**Buried machinery:** `route send` / `dev send` are not face land. Do not paste.  
+**Last hop:** `gbotar0 tty-inject <LANE>` types that same outbox TTY (`also_inbox=false`). Tail must prove the card. typed ≠ ExecutionReceipt. ER present → `land` STOP. Never re-type.
+
+Vocal lanes: A0 C0 G0 A1 A3 C1 C2 G1 G4. Silent: A2 C3 G2 G3.  
+Automation: `config/instructions/WAVE.STANDING.json` — depends/unlocks, concurrent start, join on ExecutionReceipt. Not a DM.
+
+```
+gbotar0 lane-wave --dry-run
+gbotar0 lane-pulse
+gbotar0 lane-pulse --repair
+gbotar0 lane-join
+```
+
+```
+gbotar0 lane-send C0
+gbotar0 lane-send APORIA
+gbotar0 lane-send MOVE --lane G1
+gbotar0 lane-send S13_GATE_4 --dry-run
+gbotar0 lane-receipt A1
+gbotar0 tty-inject C0 --dry-run
+gbotar0 tty-inject C0
+```
+
+Default commits. `--dry-run` packages only. Predicates reuse `route inject`. Children do **not** go through the triad-only inject script; they use `route send` / `send_raw`.
+
+Bot speaks only when `escalate=true` (did not land). `INJECTED ≠ DONE`. Kernel `wf inject` stays forbidden on the Relay socket.  
+After a committed land, Mini fans one IR_LAND_POINTER into that lane's incoming sink. Pointer ≠ CLI. spool ≠ turn.  
+`tty-inject` is the Owner-gated hop from that spool to a TTY type. Do not mint a second card. Do not `--unpark`.
+````
+
+#### [own] `docs/operations/WRITE_FORWARD.MCP.md`
+- abs path: `~/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.MCP.md` · size: 2.7 KB · sha256: `900bd5aaaaf9d92cd0c572b5a96909d28bda1781062cb5c11e7fc9f625d74469` · git blob: `ceffc4b9ce7a18763858d7313b9f7d8b24f8492a` · tracked in GbotAR0
+````
+# WRITE_FORWARD Remote MCP (Tailscale Funnel)
+
+**Name:** `relay` · **Card:** `cards/RELAY.md` · **CLI:** `gbotar0 relay`  
+**Infra:** `docs/infrastructure/INSTRUCTION.md` · names `fastmcp` + `remote`  
+Refer the name. Do not paste this file.
+
+Same kernel. Not a second graph. Not the hot path.
+
+**URL:** `https://edgars-mac-mini.tail9ff217.ts.net/mcp`  
+**Bind:** `127.0.0.1:8787/mcp`  
+**Auth:** `Authorization: Bearer` — token file `state/wf/mcp.bearer` (mode 0600)  
+**Tools (16):** look + `approve_gate` + `lane_send` + `lane_receipt` + `lane_wave` + `lane_pulse` + `lane_join` + `triad_status` + `triad_fire` + `receipt_gap` + `state_delta` + `successor_preview` + `resume_check`  
+**Forbidden on this socket:** kernel `inject` · `write_forward` · `run_shell` · file bodies  
+`lane_send` is IR (name a card → Mac codes TTY). Not kernel `wf inject`. INJECTED ≠ DONE.  
+GET `/` and `/health` return 200. Mini CLI uses `http://127.0.0.1:8787/mcp`. Grok Bot uses Funnel.
+
+Funnel is public HTTPS. Grok rejects localhost and RFC1918. `100.x` Tailscale IPs would also fail. `*.ts.net` via Funnel is the leverage.
+
+## Connected on this Mini
+
+`~/.grok/config.toml` `[mcp_servers.relay]` is **loopback** `http://127.0.0.1:8787/mcp`.  
+`[mcp_servers.user-relay]` is Funnel — that is the Grok Bot plugin name.  
+Mini must not hairpin Funnel (DELETE on the public URL flaps Bot sessions).  
+`grok mcp doctor relay` POST-only ≠ Bot `user-relay` loaded. Prove with `gbotar0 wf mcp prove` (GET `/mcp` without session must finish as JSON 200). Infinite SSE on that GET is Bot `DeadlineExceeded`. Reload Plugins `relay` after a bounce.
+
+Grok **Build** (this Mini) is on the socket. Grok **Bot.app** is a different store — add `relay` once in Settings → Plugins (below). Plugins are account-wide after that.
+
+## Add in Grok Bot (once)
+
+1. Settings → Plugins → add custom MCP server.
+2. Name: `relay`
+3. URL: `https://edgars-mac-mini.tail9ff217.ts.net/mcp`
+4. Header: `Authorization` = `Bearer ` + contents of `state/wf/mcp.bearer`
+5. Not Cursor `mcp.json`. Plugins are account-wide — keep this tool list.
+
+Then: `cp_status`. Speak only when escalate is true.
+
+## Mac controls
+
+```
+gbotar0 wf mcp status
+gbotar0 wf mcp start    # daemon + funnel
+gbotar0 wf mcp stop     # daemon; funnel stays until `tailscale funnel reset`
+```
+
+After reboot: `gbotar0 wf mcp start`. Keep the Mac awake. If it sleeps, the Bot is blind and the writer is asleep.
+
+`cat /Users/edgardelacruz/Desktop/GbotAR0/state/wf/mcp.bearer` — do not commit that file. Do not paste it into chat, maps, or the Bot packet.
+
+The ping bridge is not this socket. Card `cards/BRIDGE.md`. Play `gbotar0 bridge`. Path `/bridge/mcp` on the same bind. Do not add `ping_cursor` to the relay tool list.
+````
+
+#### [own] `docs/operations/WRITE_FORWARD.OWNER.PROMOTE.md`
+- abs path: `~/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.OWNER.PROMOTE.md` · size: 8.4 KB · sha256: `c098e0fc0db2397385cd79620a91c7ebd067eff3642755aba25c871b9e0c3821` · git blob: `b9068cbc037628f021859cabd5c7f5ff845a8620` · tracked in GbotAR0
+````
+# Promote Grok Bot onto GbotAR0 + AG:NG-2
+
+You are Owner. Grok Bot is the face. The Mac kernel writes. Agentastic executes.
+
+Highest leverage: **brief once, then starve the Bot of routine work.** A healthy day is silence. You mark the spine, merge, and approve gates. You do not ask the Bot to keep lanes moving.
+
+---
+
+## What you do once (promotion)
+
+1. Open **one** Grok Bot (desktop or phone). Not nine. Not a group chat as inbox.
+2. Paste the standing brief below as custom instructions / first message / pinned Skill `wf_calibrate`.
+3. Point it at two files, not a tour:
+
+```
+/Users/edgardelacruz/Desktop/GbotAR0/docs/operations/EIGHT.ROUTINES.md
+/Users/edgardelacruz/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.BOT.PACKET.md
+```
+
+`EIGHT.ROUTINES.md` is what to expect from you (Owner names) and how Bot operates (Mac fires, Bot speaks STOP).
+
+4. Add Remote MCP in Grok Bot once (Settings → Plugins):
+
+```
+name: relay
+url:  https://edgars-mac-mini.tail9ff217.ts.net/mcp
+header: Authorization: Bearer <cat state/wf/mcp.bearer>
+```
+
+That is how the phone looks. It is not how work moves. SOP: `WRITE_FORWARD.MCP.md`.
+5. On the Mac, the Bot’s eyes are already built. You run them:
+
+```
+gbotar0 measure
+gbotar0 summon
+gbotar0 wf cp
+gbotar0 play
+```
+
+Paste the JSON/card when you want a gate judged. That is the product, not a running conversation.
+
+---
+
+## Standing brief (paste this into Grok Bot)
+
+```
+You are Grok Bot, the face of GbotAR0. One Relay Bot.
+
+Homes:
+  Tower:     /Users/edgardelacruz/Desktop/GbotAR0
+  Worktree:  /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2
+  Compound:  CERG-R(ASe)LDLOMLAN
+  Packet:    GbotAR0/docs/operations/WRITE_FORWARD.BOT.PACKET.md
+
+Roles:
+  You            FACE — gates, failures, CP idle, phone + desktop
+  wf kernel      APP  — writes .wf/ packets onto the critical path
+  Agentastic     EXECUTOR — lanes implement
+  Owner          marks spine, merges, approves gates
+
+POD: name one routine. Mac runs. Speak STOP or escalate.
+Canon: GbotAR0/docs/operations/EIGHT.ROUTINES.md — what Owner names, Mac fires.
+
+  morning  FIRE triad-fire + lane-wave  STOP dirty|triad-land-fail|land-fail|decide
+  attest   FIRE triad-fire             STOP GREEN|holdout|land-fail
+  steer    FIRE lane-pulse    STOP stall|gate|join
+  decide   FIRE none          STOP Owner yes/no
+  wave     FIRE lane-wave     STOP land-rollup
+  pulse    FIRE stall-only    STOP stall|gate|green-claim|auth
+  join     FIRE lane-join     STOP mark-one + predicate
+  close    FIRE lane-pulse    STOP Owner close-day
+
+Card: GbotAR0/cards/ROUTINES.md — do not paste sequences. Refer EIGHT.ROUTINES.md.
+Lever: lane_send <card> — Mac codes TTY to the vocal pane. INJECTED ≠ DONE.
+
+You do not compose WORK_ORDER.md.
+You do not kernel-inject, unpark, or loop graph_next.
+You do not read nine terminals or fan chat as inbox.
+You do not treat ready[] as a work queue. Ready ≠ critical path.
+You do not stamp LIVE, remint, start Path-1, or lift HOLDs.
+Watch (gbotar0 watch) and route (gbotar0 route) are other planes.
+
+When I ask anything, answer in mixed register:
+  DO NOW — one next look or one gate
+  DO NOT — the cheap wrong move
+  REFER  — path + sha, not a paste of the file
+```
+
+---
+
+## What you say after that (Owner lines)
+
+Use these. They map to skills. Anything else is usually a token leak.
+
+| You want | You say | You expect |
+|---|---|---|
+| Spine | `cp_status` | One row. Silence if running/claimed/ready. Speech if failed/gated/missing/end-idle. |
+| Kernel health | `wf_status` | `cp` + failed/gated/stale counts. Not a lane tour. |
+| Slack sitting off-spine | `list_ready` | Ids + “slack, not spine.” No inject. |
+| Map / who owes | `measure_tree` then “ACTIVE remaining + custody/office/owner” | Summon/play card. Tool ≠ GREEN. |
+| Lane glance | “inbox glance only — do not drain” | Counts + newest. Not nine terminals. |
+| A gate | “approve_gate `<wo>` — Owner yes/no is mine” | Bot names the gate once, waits for you, then `wf approve` + `wf drain`. |
+| A failure | “escalate code only” | One code + `wo` + blockers. No rewritten work order. |
+| A repeated sector | “compile_forwarder if two identical successes” | A script path, not a playbook. |
+| Recalibrate | `wf_calibrate` | Re-reads the packet. Stops drifting into watch/IR/nine-bots. |
+| Move a lane | `lane_send <card>` | Mac codes TTY. Silence if landed. `INJECTED ≠ DONE`. |
+| Bring triad GREEN | `morning` or `attest` | triad-fire remaining Mini holdout (skip current). Holdout is expired, not in-flight. Relay does not attest. |
+| Hourly attest | Mac launchd `attest-hour` | Fires only while worktree active. Bot names `attest` on holdout/land-fail. |
+
+---
+
+## What you do **not** say
+
+These are the expensive asks. They put the Bot on the hot path or invent a second graph.
+
+- “Keep the lanes moving.”
+- “Write the next work order / successor package.”
+- “Fan this to all nine / post it in the group.”
+- “Read C0’s terminal and tell me if they’re done.”
+- “Inject this.” / “Unpark this.” / “`wf inject` / `dev agent task` …”
+- “What’s next on ready[]?” (slack, not spine)
+- “Give me status on every lane.” (that is `gbotar0 summon` on the Mac, once)
+- “Start Path-1 / stamp LIVE / lift the HOLD.”
+- “Add nine specialist Bots, one per lane.”
+
+Fan-out and fan-in are **not** chat.
+
+| Motion | Who | How |
+|---|---|---|
+| Critical-path hop | Kernel | `wf drain` / `wf forward` — one CP child. Other children wait. |
+| Side work | You | Explicit `wf inject <id>` or a cleared gate. |
+| Pointer fan to inboxes | Worktree inbox app | `.agng/bin/inbox` / `fan-pointer`. Not Bot chat. |
+| IR successor → pane | Router | `gbotar0 route inject` — `INJECTED ≠ DONE`. Not the kernel. |
+| Measure fan-in | Watch | `gbotar0 watch` — mtime, not packets. |
+
+If you want a successor on the spine: mark `cp=true` on one child, put evidence on the predecessor, let drain write the packet. Do not ask the Bot to author it.
+
+---
+
+## How you get updates (the cadence)
+
+**Default: nothing.** If the kernel is injecting and lanes are finishing capsules, the Bot is quiet. That is success.
+
+| Cadence | On the Mac | To the Bot |
+|---|---|---|
+| Heartbeat | `gbotar0 wf drain` (no `--unpark` while dirty) | Nothing if `escalate=false` |
+| Look now | `gbotar0 measure` + `gbotar0 summon` | Paste the summon card only if you want a gate judged |
+| Spine | `gbotar0 wf cp` | Paste JSON; Bot speaks or stays silent |
+| Map | `gbotar0 play` / `gbotar0 next` | “DO NOW / DO NOT / REFER” — jump ≠ act |
+| Inboxes | `gbotar0 inboxes` | Glance. Do not drain. |
+| Phone later | named HTTPS MCP | `cp_status` · `wf_status` · `list_ready` · `approve_gate` · `measure_tree` · `triad_status` · `triad_fire` |
+| Hourly triad | launchd `com.gbotar0.aen-attest` | `attest-hour` if LIVE triad or caffeinate. Skip if inactive. |
+
+Do not load `com.gbotar0.wf-drain.plist` until you ask for a 10-minute heartbeat. Do not `--unpark` until the AG:NG-2 hop is a clean packet (today: dirty-unrelated; `WO-NEXT` is `stored`).
+
+---
+
+## What “moving forward” means this week
+
+1. You (Owner) keep the Mac awake. If it sleeps, nothing moves, including a lively Bot.
+2. Kernel already proved the edge: `.wf/` exists for `WO-NEXT`. Next Owner move is **clean the unrelated dirt**, then `wf inject WO-NEXT --unpark` — not a Bot prompt.
+3. Sector motion stays on ACTIVE v5 custody/office/owner. Bot may **look** at the map. Bot does not close S12/S13/S16/S17. Demo WOs ≠ green.
+4. When a sector pattern succeeds twice, you ask `compile_forwarder` once. After that the kernel runs the script at 0 Bot tokens.
+5. IR fans (`route wave`, successor envelopes) stay on the Mac. Bot may be shown a gate from them. Bot does not compose the envelope.
+
+---
+
+## Expectation contract
+
+| Event | You expect from Grok Bot |
+|---|---|
+| `injected` / `noop_running` / `blocked` | Silence |
+| `gated` | One line: `gate_*` on `<wo>`. Wait for your yes. |
+| `failed` / `cas_split` / `cp_fork` / `incomplete_template` / `cas_missing` / empty `cp` | One escalate, then stop |
+| done CP + no successor (`cp_idle`) | Silence. Owner mark next. Do not “Fix wf drain.” |
+| “How are the lanes?” | Refusal to tour terminals. Offers `summon` + inbox glance |
+| “Send this to everyone” | Refusal. Points at kernel drain or inbox fan-pointer or `route inject` — you pick the plane |
+| Stale measure | “UNMEASURED — run `gbotar0 measure`” |
+
+If the Bot starts writing work orders, looping next-steps, or polling lanes, say `wf_calibrate` and stop the thread.
+````
+
+#### [own] `docs/operations/WRITE_FORWARD.RELAY.md`
+- abs path: `~/Desktop/GbotAR0/docs/operations/WRITE_FORWARD.RELAY.md` · size: 0.6 KB · sha256: `7915d98f92b5c7dcff243dc64857005d6d5164691ad25aec0cd08f502386f418` · git blob: `3112f995ce9f7e5840280f02098b3179aa199736` · tracked in GbotAR0
+```
+# Relay — GbotAR0 application (pointer)
+
+Grok Bot **looks** through FastMCP. The kernel **writes**. Same graph. Not the hot path.
+
+**Canon card (this tower):** `cards/RELAY.md`  
+**Bind:** `config/relay.bind.json`  
+**SoT long form:** `docs/operations/WRITE_FORWARD.MCP.md`  
+**Name:** `relay`  
+**CLI:** `gbotar0 relay`
+
+Worktree `.agng/cards/WF.MCP.md` is a pointer here. Do not mint a second socket on AG:NG-2.
+
+| Plane | SoT |
+|---|---|
+| Socket | `lib/wf/mcp_http.py` · `gbotar0 wf mcp` |
+| Mini Grok | `~/.grok/config.toml` `[mcp_servers.relay]` |
+| Grok Bot | Plugins `relay` |
+
+Do not paste the bearer. Do not expose inject.
+```
+
+#### [own] `docs/sops/CERG-R_ASe_LDLOMLAN.OFFICIAL_NAME.CANON.v1.md`
+- abs path: `~/Desktop/GbotAR0/docs/sops/CERG-R_ASe_LDLOMLAN.OFFICIAL_NAME.CANON.v1.md` · size: 1.4 KB · sha256: `7d328b271a7f0a331e8f420b59ee4770bfdcf65ad4def7b54f5d1b8aba96b756` · git blob: `c249e978ba37e2ca8515ea7124af9697d807dd60` · tracked in GbotAR0
+```
+# Official complete name — CERG-R(ASe)LDLOMLAN (Owner 2026-09-02)
+
+**Status:** CANON. Official complete name of the joined stack.
+
+## Form
+**CERG-R(ASe)LDLOMLAN**
+
+## Reading
+- **CERG** — Corpus Epistemics & Resource Governance (S13B; M01–M07). **WRITE_FORWARD** (Owner 2026-09-02). Decoupled from S13 Path-1 LIVE.
+- **R(ASe)** — RASe orchestration (“3 Tiers, 5 parts”: RegEx Registry, Regular Exchange, AST, embeddings, SPARK_CANDIDATE_LAYER).
+- **LDLOMLAN** — LinkML · Delta · LlamaIndex · Ollama · MLX · LanceDB · Apache Spark · Neo4j (eight components).
+
+## Path-1 dependence (Owner Q)
+Path-1 / Gate4 gates **S13 sector LIVE** (RLDLOMLAN / G-RAG-OP stamp), not the runtime of LDLOMLAN’s eight components or CERG’s metabolism. Those may operate without chain-start / validator-start. Chain-binding is optional activation, not a prerequisite for local compute/index/graph work.
+
+## Map A
+- S13 ≈ RLDLOMLAN / G-RAG-OP (Path-1 LIVE surface when activated)
+- S13B = CERG (independent WRITE_FORWARD)
+
+Peers: `RLDLOMLAN.EXPANSION.CANON.v1.md` · `CERG.SEVEN_MODULES.CANON.v1.md` · `S13B_CERG_DECOUPLED_FROM_S13_LIVE.CANON.v1.md`
+
+
+## WRITE_FORWARD (Owner 2026-09-02 ~09:02 ET)
+**LDLOMLAN** is WRITE_FORWARD **in parallel with CERG**. Path-1 gates S13 LIVE stamp only — not LDLOMLAN or CERG runtime. Peer: `LDLOMLAN_WRITE_FORWARD_PARALLEL_CERG.CANON.v1.md`.
+```
+
+#### [own] `docs/sops/CERG.SEVEN_MODULES.CANON.v1.md`
+- abs path: `~/Desktop/GbotAR0/docs/sops/CERG.SEVEN_MODULES.CANON.v1.md` · size: 2.9 KB · sha256: `5d8ec68583f6a4ea91bdde49ba5eecd7a0dacf23843aba4dc80fa3ff3ae4e709` · git blob: `a12fa84daae833178910b370522f86c4b4e2a3ac` · tracked in GbotAR0
+````
+# CERG — Corpus Epistemics & Resource Governance CANON (Owner 2026-09-02)
+
+**Status:** CANON. Disseminate everywhere. Map A id **S13B** = CERG.  
+CERG is the clearest mature structure in the source.
+
+## Seven constitutional control modules
+
+1. **M01_CORPUS_WITNESS** — corpus identity, work/edition/translation lineage, language, quotation and intertextual witness custody.
+2. **M02_CONCEPT_SENSE** — source-local concept senses, historical drift, lexical forms and non-equivalent mappings.
+3. **M03_ARGUMENT_DISCOURSE** — source-positioned argumentative units and typed relation candidates without converting model inference into explicit logic.
+4. **M04_CONTEXT_PLANNER** — multi-resolution retrieval from work to exact span, with boundary diagnostics and non-evidentiary summaries.
+5. **M05_EPISTEMIC_EVALUATION** — frozen probes, retrieval and citation tests, evidence-rank fidelity, counterevidence, abstention and generative-yield measurement.
+6. **M06_HOST_RESOURCE_GOVERNOR** — measured phase admission, mutual exclusion, memory/disk/swap/thermal gates and graceful degradation on the 16 GB Mini.
+7. **M07_DERIVATIVE_LIFECYCLE** — growth budgets, deduplication, compaction, retention, rebuildable caches and a recursion firewall between source and generated descendants.
+
+## Externalized mixed-register apparatus (read order)
+
+```
+WITNESS          What source do we actually have?
+   ↓
+SENSE            What does the source-local term mean here?
+   ↓
+ARGUMENT         What relation is explicitly or potentially present?
+   ↓
+CONTEXT          How much surrounding material is needed?
+   ↓
+EVALUATION       What does the evidence warrant?
+   ↓
+RESOURCE GOVERNANCE  Can the host safely perform the work now?
+   ↓
+LIFECYCLE        What should persist, compact, rebuild, retire, or reopen?
+```
+
+## Why one name
+
+The system does not merely seek more knowledge. It governs:
+
+- what may count as evidence;
+- how much context is sufficient;
+- which conclusions remain unknown;
+- how much computation is warranted;
+- which derivatives should survive;
+- when recurrence becomes self-amplification.
+
+“Corpus epistemics” and “resource governance” belong in one name because knowing is never costless. Every analysis consumes time, attention, memory, disk, model calls, human review, and future retrieval bandwidth.
+
+**CERG recognizes that epistemology has a metabolism.**
+
+## Relation to RLDLOMLAN (S13)
+
+- CERG (S13B) ≠ RLDLOMLAN (S13). Sibling sectors.
+- Parent-LIVE coupling in the tower (if any) is a **scheduling** rule, not an identity merge.
+- Package: `WORKFLOWS/agng-sector13b-corpus-epistemics-resource-governance-v1.0.0`
+
+**Peer:** `RLDLOMLAN.EXPANSION.CANON.v1.md`
+
+
+## Official compound name
+**CERG-R(ASe)LDLOMLAN** (Owner 2026-09-02). CERG is **WRITE_FORWARD** and decoupled from S13 Path-1 LIVE.
+
+GbotAR0 `watch` is a tower consumer of M06/M07: it fans in bound-worktree writes. It is not CERG itself and does not stamp CERG LIVE.
+````
+
+#### [own] `docs/sops/EVERY_ACT_SUMMONS_GBOTAR0.CANON.v1.md`
+- abs path: `~/Desktop/GbotAR0/docs/sops/EVERY_ACT_SUMMONS_GBOTAR0.CANON.v1.md` · size: 1.7 KB · sha256: `249971cbe5dc4ca925428cf7c3d19455dd4663b1f5e6bf92b3ceaf9c23b35840` · git blob: `4f4bcaf7b1742e6e12b1ab2784a61ad5d996ffcb` · tracked in GbotAR0
+````
+# Every act summons GbotAR0 (Owner 2026-09-02 ~09:12 ET)
+
+**Status:** CANON · MANDATORY  
+**Aligned:** 2026-09-03 measure-friction (TTL / inbox plane)
+
+## Law
+Every action (essentially every external act) must **first summon/engage the GbotAR0 application**. Measure or otherwise bring full app context current **before** acting. Additional acts thereafter also summon the app. A sub-agent may be spawned to bring the application up to date before the act.
+
+Do **not** act without the application engaged.
+
+## Parallelism
+May run in parallel with other in-flight work. Do **not** interrupt or stop an in-flight fan/WO to satisfy this — layer the summon alongside or immediately after the current beat.
+
+## Minimum summon
+```text
+gbotar0 measure    # always a fresh sample (reuse=false). Not a 900s cache hit.
+gbotar0 inboxes    # or read state/inbox/LATEST.json written by measure
+```
+Then act. Capsules quote LATEST or say UNMEASURED.
+
+`gbotar0 sectors` / `now` / `status` / `doctor` may reuse LATEST within TTL. Those print `reuse=true age_s=N`. Relay “look now” is **`measure`**, not a bare render.
+
+Lane inboxes (`{worktree}/.agng/inbox/{a0,a1,a3,c0,c1,c2,g0,g1,g4,gx,ax,…}`) are a **separate plane**. Measure is the sector/hold/predicate glance. Relay still reads lane counts + newest + `.ready` before inject/reach-out. Relay has no own inbox requirement; glance is read-only.
+
+## HOLDs
+Do not invent a GENERATE or other HOLD lift from chat. SoT is `state/HOLDS.json`. Scoped 057+ GENERATE exception is already authored there.
+
+## Mirror
+Box `/home/box/GbotAR0` is a one-way Mini pull. If Mini is offline, last pulled measure + `state/mirror/PULL_RECEIPT.json` / `EXPORT_RECEIPT.json` tell age/version. `MIRROR_STALE` means do not treat box `app.json` as current product.
+````
+
+#### [own] `docs/sops/LDLOMLAN_WRITE_FORWARD_PARALLEL_CERG.CANON.v1.md`
+- abs path: `~/Desktop/GbotAR0/docs/sops/LDLOMLAN_WRITE_FORWARD_PARALLEL_CERG.CANON.v1.md` · size: 0.7 KB · sha256: `8aeca7600d3710089bed8496304ccc5a638b18ddf774b89c26c737cd275a1795` · git blob: `577d9b42a507cce31e1d32f3c6576cfa7142cc4b` · tracked in GbotAR0
+```
+# LDLOMLAN WRITE_FORWARD parallel with CERG (Owner 2026-09-02)
+
+**Status:** CANON.
+
+## Decision
+**LDLOMLAN** and **CERG** are both **WRITE_FORWARD**, in parallel. Neither waits on Path-1 / S13 LIVE.
+
+## Scope
+- **LDLOMLAN (8):** LinkML, Delta, LlamaIndex, Ollama, MLX, LanceDB, Apache Spark, Neo4j
+- **CERG (S13B):** M01–M07
+- **R(ASe):** may orchestrate both without Path-1 LIVE
+- **Path-1:** gates S13 LIVE stamp only
+
+## Concurrency
+M-A0 fans concurrent WRITE_FORWARD across as many Agentastic vocal lanes as needed (Mini + Air complements when useful).
+

@@ -1,0 +1,102 @@
+{
+  "generated_at_et": "2026-12-19 10:20 AM EST",
+  "runner_script": "/workspace/GbotAR0/scripts/chatgpt-vm-tools/ollama_merge_synthesizer.py",
+  "split_architecture": "80/20 Ollama (local hosts) / Cloud (steering, disk verification, canonical rewrites, Cosmos verification)",
+  "hosts_active": {
+    "air": {
+      "endpoint": "http://100.85.12.105:11434",
+      "host": "Edgar's MacBook Air (agng-aen-rpc via Tailscale, Apple Silicon)",
+      "models_available": [
+        "qwen2.5:3b",
+        "bonsai-2:9b"
+      ],
+      "model_used": "qwen2.5:3b",
+      "completed_calls": 5
+    },
+    "box": {
+      "endpoint": "http://127.0.0.1:11434",
+      "host": "Box VM local Ollama daemon (v0.40.19, CPU)",
+      "models_available": [
+        "qwen2.5-coder:0.5b",
+        "qwen2.5-coder:7b",
+        "qwen2.5:0.5b-registry",
+        "qwen2.5:1.5b-instruct-registry",
+        "qwen2.5:3b"
+      ],
+      "model_used": "qwen2.5:0.5b-registry",
+      "completed_calls": 1
+    }
+  },
+  "hosts_offline_at_run": {
+    "studio": "http://100.82.160.85:11434 (edgars-mac-studio offline on Tailscale; user-bridge MCP unreachable)",
+    "mini": "http://100.127.206.115:11434 (edgars-mac-mini offline on Tailscale)"
+  },
+  "fallback_notes": [
+    "Mac Studio and Mac Mini were offline on Tailscale at execution time; heavy Ollama synthesis was routed to MacBook Air (Apple Silicon GPU, qwen2.5:3b) + Box VM local Ollama daemon (CPU, qwen2.5:0.5b-registry).",
+    "Box VM CPU timed out on qwen2.5:3b at 16k context (consistent with SOP-OllamaDefault section 4 box CPU limit); box tasks were tuned to qwen2.5:0.5b-registry at 2k context.",
+    "Remaining Sector 13-16 and Runbook READMEs were verified directly from disk headers by cloud steering to guarantee 100% path and metadata accuracy."
+  ],
+  "completed_jobs": [
+    {
+      "id": "01-working-with-edgar-owner-corrections",
+      "host": "air",
+      "model": "qwen2.5:3b",
+      "elapsed_s": 72.38,
+      "prompt_tokens": 4533,
+      "completion_tokens": 1100,
+      "output": "docs/contracts/ollama-synthesis/01-working-with-edgar-owner-corrections.md"
+    },
+    {
+      "id": "02-write-forward-and-synchrony",
+      "host": "air",
+      "model": "qwen2.5:3b",
+      "elapsed_s": 54.28,
+      "prompt_tokens": 2643,
+      "completion_tokens": 1000,
+      "output": "docs/contracts/ollama-synthesis/02-write-forward-and-synchrony.md"
+    },
+    {
+      "id": "03-sectors-9-to-12-synthesis",
+      "host": "air",
+      "model": "qwen2.5:3b",
+      "elapsed_s": 56.41,
+      "prompt_tokens": 3072,
+      "completion_tokens": 1027,
+      "output": "docs/contracts/ollama-synthesis/03-sectors-9-to-12-synthesis.md"
+    },
+    {
+      "id": "05-topologies-and-triad-synthesis",
+      "host": "air",
+      "model": "qwen2.5:3b",
+      "elapsed_s": 60.27,
+      "prompt_tokens": 3041,
+      "completion_tokens": 1100,
+      "output": "docs/contracts/ollama-synthesis/05-topologies-and-triad-synthesis.md"
+    },
+    {
+      "id": "07-bridges-and-scripts",
+      "host": "air",
+      "model": "qwen2.5:3b",
+      "elapsed_s": 35.56,
+      "prompt_tokens": 2336,
+      "completion_tokens": 593,
+      "output": "docs/contracts/ollama-synthesis/07-bridges-and-scripts.md"
+    },
+    {
+      "id": "09-box-working-with-edgar-checklist",
+      "host": "box",
+      "model": "qwen2.5:0.5b-registry",
+      "elapsed_s": 53.18,
+      "prompt_tokens": 569,
+      "completion_tokens": 320,
+      "output": "docs/contracts/ollama-synthesis/09-box-working-with-edgar-checklist.md"
+    }
+  ],
+  "totals": {
+    "completed_calls": 6,
+    "total_prompt_tokens": 16194,
+    "total_completion_tokens": 5140,
+    "total_tokens_processed": 21334,
+    "total_ollama_compute_s": 332.08
+  }
+}

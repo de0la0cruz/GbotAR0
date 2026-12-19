@@ -1,0 +1,60 @@
+{
+  "schema": "agng.sector14.delivery-receipt.v1",
+  "sector": "14",
+  "title": "Local Trusted Execution Environment",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-08-30T18:41:50Z",
+  "status": "PACKAGE_VERIFIED_CONSTITUTIONAL_SUCCESSOR_CANDIDATE_NOT_ACTIVE",
+  "assurance_profile": "HOST_ASSISTED_HARDWARE_BACKED_ATTESTATION_NOT_CONFIDENTIAL_TEE",
+  "artifact": {
+    "filename": "AGNG_Sector14_Local_Trusted_Execution_Environment_v1.0.0.zip",
+    "sha256": "5fda68edfc5b5321552bcf0c1d3b4fd1b841af5ba290e8f6e748ab264c16d8f4",
+    "size_bytes": 511766,
+    "package_file_count_including_manifest": 112,
+    "internal_manifest_sha256": "128af78741a8fbbc8edf03ea93454b0bc02813d7af2da7855734ce9674408fcf"
+  },
+  "owner_prompt": {
+    "filename": "AGNG_Sector14_Identical_Owner_Steering_Prompt_v1.0.0.md",
+    "sha256": "12aac69383223f591cf164b182e0b88bdec101b3e10ab492811fedc8865eb519",
+    "byte_identical_to_internal_prompt": true
+  },
+  "verification": {
+    "contract_tests_passed": 152,
+    "contract_tests_failed": 0,
+    "migration_tests_passed": 7,
+    "strict_draft_2020_12_schemas_passed": 33,
+    "package_verifier": "PASS",
+    "fresh_archive_package_verifier": "PASS",
+    "zip_crc": "PASS",
+    "mjs_syntax": "PASS",
+    "json_and_schema_graph": "PASS",
+    "launchd_template_contract": "PASS",
+    "documentation_contract": "PASS",
+    "unexpected_package_files": 0
+  },
+  "constitutional_boundaries": {
+    "secure_enclave_role": "NONEXPORTABLE_P256_SIGNATURE_OPERATIONS_ONLY",
+    "timer_role": "MACH_CONTINUOUS_TIME_OBSERVATION_NOT_HARDWARE_SCHEDULER",
+    "execution_role": "LAUNCHD_PLUS_SELF_ENFORCED_COORDINATOR_LOOP",
+    "docker_role": "HARDENED_LOGICAL_VERIFIER_NOT_CONFIDENTIAL_TEE",
+    "durable_writer": "MINI/G0",
+    "air_hardware_attestation": "NOT_CLAIMED",
+    "public_chain_closure": "SECTOR12_5_FINALITY_REQUIRED"
+  },
+  "activation_prerequisites": [
+    "Bind and build the native Secure Enclave signer on the physical Apple Silicon Mac mini",
+    "Supply the exact measured host, AEN, Sector 12.5 finality, and authorization adapters",
+    "Supply and prove adapter-owned closeStaleSlotDirectiveGapAtomic",
+    "Supply and prove adapter-owned atomicBootTransitionReanchor",
+    "Complete shadow, canary, one real 3600-second interval, reboot/logout recovery, and chain-finality gates",
+    "Adopt through Owner authorization and distinct MINI/G0 registration"
+  ],
+  "not_claimed": [
+    "Physical Mac installation or activation",
+    "Third-party confidential-computing enclave semantics",
+    "Protection from a fully compromised macOS kernel",
+    "Secure Enclave execution of agents, Docker, AEN, or model inference",
+    "Hardware scheduling by mach_continuous_time",
+    "Native SQLite v4 custody for stale closure or reboot reanchor"
+  ]
+}

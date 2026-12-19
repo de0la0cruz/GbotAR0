@@ -1,0 +1,780 @@
+```
+{"title":"Planet Rock Madison Heights 2 \u2014 Voice Memo 218","author_name":"Edgar de la Cruz","author_url":"https://www.youtube.com/@Daidalos_Zeus","type":"video","height":113,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https://www.youtube.com/","thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https://i.ytimg.com/vi/UJJFKOv_9cs/hqdefault.jpg","html":"\u003ciframe width=\u0022200\u0022 height=\u0022113\u0022 src=\u0022https://www.youtube.com/embed/UJJFKOv_9cs?feature=oembed\u0022 frameborder=\u00220\u0022 allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 allowfullscreen title=\u0022Planet Rock Madison Heights 2 \u2014 Voice Memo 218\u0022\u003e\u003c/iframe\u003e"}
+isPrivate false
+isUnlisted false
+lengthSeconds "307"
+playability OK
+date True
+title True
+start True
+Wed Dec  9 10:50:48 EST 2026
+
+```
+
+Command completed in 2025 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1543 assistant] (tool call Shell, 4615 bytes, first 2 KB) {"command":"python3 - << 'PY'\nimport json\nfrom pathlib import Path\nuuid=\"60898B3F-098D-4B6D-B21A-72914A0C6550\"\nout=Path.home()/\"tmp/vm-posts/vmb1-yt218-20261209\"\nside=out/\"vm218_youtube_fresh.mp4.photo.json\"\nif not side.exists():\n    side.write_text(json.dumps({\n        \"memo\":218,\"platform\":\"youtube\",\"photo_uuid\":uuid,\"theme\":\"art\",\n        \"note\":\"Picasso still life with JOB; under 0.90 vs used/past frames; planned similarity 0.863; eyeballed, no nudity, no excluded person\",\n        \"sha256\":\"26a2083d2a3c3c577a6fdd0a762ab37e23f5e26cd5eb0a8a3c8c60bbbef9dbd7\",\n        \"bytes\":14959895\n    }, indent=2)+\"\\n\")\nfresh=Path.home()/\"tmp/vm-posts/fresh-photos/fresh_ledger.tsv\"\nused=Path.home()/\"tmp/vm-posts/photo-pool/photos_used_ledger.tsv\"\nif uuid not in fresh.read_text():\n    with fresh.open(\"a\") as f:\n        f.write(f\"{uuid}\\t218\\tyoutube\\tart\\t2026-12-09 10:51:00 ET\\t/Users/edgardelacruz/tmp/vm-posts/vmb1-yt218-20261209/vm218_youtube_fresh.mp4\\n\")\nif uuid not in used.read_text():\n    with used.open(\"a\") as f:\n        f.write(f\"218\\t{uuid}\\t/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/{uuid}.jpg\\t2026-12-09 10:51:00 ET\\tfresh per-post pick platform=youtube theme=art (never reuse)\\n\")\n\naudit=Path.home()/\"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl\"\nfor line in audit.read_text().splitlines():\n    o=json.loads(line)\n    if o.get(\"memo\")==218 and o.get(\"platform\")==\"youtube\" and str(o.get(\"url\",\"\")).startswith(\"http\"):\n        raise SystemExit(\"already recorded\")\nrow={\n  \"ts_et\":\"2026-12-09 10:51 AM ET\",\n  \"event\":\"posted\",\n  \"memo\":218,\n  \"platform\":\"youtube\",\n  \"url\":\"https://youtu.be/UJJFKOv_9cs\",\n  \"run_id\":\"20261209T105039-vm218-youtube\",\n  \"driver\":\"chrome_applescript_gbot\",\n  \"note\":\"published 2026-12-09 10:50 AM ET via AppleScript-driven Edgar's Google Chrome YouTube Studio (Default profile, channel Edgar de la Cruz / @[... 386 chars omitted; call ReadTranscript(in="8a
+
+[1544 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+recorded
+[main eec7f7a] post: vm218 youtube live (append-only)
+ Committer: Edgar de la Cruz <edgardelacruz@Edgars-Mac-Studio.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 2 insertions(+)
+To https://github.com/de0la0cruz/voice-memo-bot.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/de0la0cruz/voice-memo-bot.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+From https://github.com/de0la0cruz/voice-memo-bot
+   c662f43..514d737  main       -> origin/main
+Merge made by the 'ort' strategy.
+ ledger/cosmos_chain.jsonl | 2 ++
+ 1 file changed, 2 insertions(+)
+To https://github.com/de0la0cruz/voice-memo-bot.git
+   514d737..abba68f  main -> main
+abba68f Merge remote-tracking branch 'origin/main'
+## main...origin/main
+ M data/podcast-upload-status.json
+ M data/vm-photo-ledger.jsonl
+ M docs/VM-PHOTO-LEDGER.md
+ M ledger/ollama-steer.jsonl
+?? out-review/
+Wed Dec  9 10:50:59 EST 2026
+
+```
+
+Command completed in 3509 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1545 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+for m in (245,246,216,218):
+    print("---", m)
+    for line in p.read_text().splitlines():
+        o=json.loads(line)
+        if o.get("memo")==m and str(o.get("url","")).startswith("http") and o.get("event") in ("posted","provenance"):
+            if o.get("event")=="posted":
+                print(o.get("ts_et"), o.get("platform"), o.get("url"))
+PY
+ls ~/tmp/vm-posts/pack-more/batch/pos246/
+date
+
+description: Check memo 246 platform status and source files
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1546 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+--- 245
+2026-12-05 9:36 PM ET bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xrwe6q672l
+2026-12-09 10:45 AM ET facebook https://www.facebook.com/reel/1100559236350822
+--- 246
+2026-12-05 9:39 PM ET bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xs4g3nqf2i
+--- 216
+2026-12-05 11:57 AM ET bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wrmhdffa2e
+2026-12-07 11:02 AM ET facebook https://www.facebook.com/reel/1136420455851942
+2026-12-07 11:13 AM ET x https://x.com/pornotheologist/status/2129972481574191169
+2026-12-07 2:25 PM ET instagram_pure_atheologist https://www.instagram.com/pure_atheologist/reel/DgqLGC0hUY9/
+2026-12-09 10:37 AM ET youtube https://youtu.be/KNlHGDPU9MI
+--- 218
+2026-12-05 12:01 PM ET bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wrtlg4wz2b
+2026-12-07 11:18 AM ET facebook https://www.facebook.com/reel/1080718781649925
+2026-12-07 12:51 PM ET x https://x.com/pornotheologist/status/2129997193050255830
+2026-12-08 7:00 AM ET instagram_pure_atheologist https://www.instagram.com/reel/Dgq2ZEmMYRa/
+2026-12-09 10:51 AM ET youtube https://youtu.be/UJJFKOv_9cs
+ig.txt
+part01.txt
+part02.txt
+part03.txt
+part04.txt
+part05.txt
+part06.txt
+vm246.mp4
+x.txt
+Wed Dec  9 10:51:03 EST 2026
+
+```
+
+Command completed in 132 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1547 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+mkdir -p "$OUT"
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243_b.py "$OUT/diag_fb246.py"
+~/tmp/vm-posts/.venv/bin/python "$OUT/diag_fb246.py" 2>/dev/null | head -12
+date
+
+description: List unused photo candidates for Facebook 246
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 120000
+
+[1548 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+alive 21
+0.854 6DA43C35-F4A1-41B4-A306-9764C8E79784 theme=people score=0.214 nearest_plan=197:facebook 6982CC18-F178-40D2-B4DC-BE96E3FDACB1 people man in shadows
+0.859 2335D7C8-1AF4-4CCD-8F4E-54A98A77B0D4 theme=art score=0.249 nearest_plan=199:x 1DE30F71-F7FE-4EE0-AE4B-B347339DE037 things quill pen
+0.860 B6F7D477-8ED3-4ADD-94FB-FA34BC431166 theme=places score=0.214 nearest_plan=227:instagram_pure_atheologist AA39DBAC-C01E-4BCD-A9E3-E5761E17C926 places man in shadows
+0.862 2009EED2-8246-466B-9BDC-EB71F10752EC theme=art score=0.255 nearest_plan=196:facebook 32E38DE5-5927-4E44-897F-6659E1A65007 art vintage doll
+0.865 DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812 theme=art score=0.235 nearest_plan=201:facebook E6DFF81B-9BA2-4B10-B70E-819B18CF8B54 art ancient Greek vase
+0.865 96DB9F01-601D-4D7F-BE21-BC27FD931B58 theme=art score=0.258 nearest_plan=206:facebook E7CE0461-79C0-463C-8EED-0D881C232B01 art old manuscript page
+0.866 5ADD7E7B-3427-4723-B8C0-3003F95F7A7A theme=places score=0.205 nearest_plan=216:youtube 2A337008-BA51-4A6F-B2E7-B057CEB3B169 art desert sunset
+0.870 A2017821-FF16-4E6D-A226-4F1D97FFE372 theme=art score=0.247 nearest_plan=213:x 1CA9935B-0340-4443-B26E-86BC87097310 art Distorted portrait painting
+0.873 75527F3D-E7A8-414D-9769-184C0AA771DA theme=art score=0.233 nearest_plan=198:instagram_pure_atheologist 5AFE4051-B5B9-47D6-90E5-71D7825F585F people man with arms crossed
+0.874 82D80F1A-32E8-4571-95A2-D2BD64DC02BD theme=places score=0.191 nearest_plan=226:instagram_pure_atheologist E5BABD6E-52BA-48C5-ADCD-42C46EE1C3C2 places man alone in shadows
+0.879 C3142058-7C4E-45B3-86C6-04F9E962D403 theme=things score=0.232 nearest_plan=175:youtube F52C1C93-90BA-4B13-8078-0307D9255394 things open laptop
+Wed Dec  9 10:51:09 EST 2026
+
+```
+
+Command completed in 3945 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1549 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+~/tmp/vm-posts/.venv/bin/python - << 'PY'
+from PIL import Image, ImageOps
+from pathlib import Path
+out = Path.home()/"tmp/vm-posts/vmb1-fb246-20261209/photo.jpg"
+if out.exists():
+    raise SystemExit("photo exists")
+src = Path.home()/"tmp/vm-posts/photo-pool/jpeg/DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812.jpg"
+ImageOps.exif_transpose(Image.open(src)).convert("RGB").save(out, quality=92)
+print("photo", out.stat().st_size)
+PY
+ffmpeg -nostdin -v error -loop 1 -framerate 20 -i "$OUT/photo.jpg" -i ~/tmp/vm-posts/pack-more/batch/pos246/vm246.mp4 \
+  -filter_complex "[0:v]split[a][b];[a]scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]" \
+  -map "[v]" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \
+  "$OUT/vm246_facebook_fresh.mp4"
+echo ffmpeg:$?
+ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,width,height -of default=nw=1 "$OUT/vm246_facebook_fresh.mp4"
+shasum -a 256 "$OUT/vm246_facebook_fresh.mp4"
+ffmpeg -nostdin -i "$OUT/vm246_facebook_fresh.mp4" -af volumedetect -f null - 2>&1 | awk '/mean_volume|max_volume/'
+ffmpeg -nostdin -v error -ss 15 -i "$OUT/vm246_facebook_fresh.mp4" -frames:v 1 "$OUT/frame_mid.jpg"
+echo '=== x caption ==='
+cat ~/tmp/vm-posts/pack-more/batch/pos246/x.txt
+date
+
+description: Render Facebook 246 video and read caption
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 180000
+
+[1550 tool] (tool result Shell, 3358 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+photo 784818
+ffmpeg:0
+codec_type=video
+width=1080
+height=1080
+codec_type=audio
+duration=331.968005
+size=12146443
+597b8687bc860c2e13473d52e80757e17113e8963493a8f4c8eb49058e0d6497  /Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209/vm246_facebook_fresh.mp4
+[Parsed_volumedetect_0 @ 0x7cfd01df80] mean_volume: -14.7 dB
+[Parsed_volumedetect_0 @ 0x7cfd01df80] max_volume: -0.0 dB
+=== x caption ===
+May we, may we, may we, may we, may we, may we wonder what we were once. There's no word to be said in English. There's only shit to be shit and shit. Oh, there are so many people whose skin is white that are black-souled. that is to say the feet are dirty on them. They're unclean. These people are unclean. Please take a shower, will you? Or at least remove yourself from my sphere for you are unclean to me. I, I, I, I, the wide, hygienic one will let you witness freedom in me. But, dear, you claim it for yourself, insulin batard! Enfouillez! Lâche! Quand éteis-vous les tortures des hommes? Avez-vous pris ce show pour vous et n'ayant pas fouillez, not satisfied what I'm how did I get this in English I mean in French when did we sleep I was a doctor it was a doctor the healthy one the one who claims to know and have ownership over with his degree scientific his certificate of the ...gol mordissant... ...mordissant son sort... ...parce que voyant toujours les... ...misérables... How many dirty people do you have to see before you realize that you are... ...not pure? How many people must you kill before you are... ...it? That is to say... ...a thing? ...no longer living? Oh, the living, the living, the living, the living. Talk, talk, talk, talk, talk about the living, the living, the living, the living. I've heard the living talk about right privilege. So many things that I almost wondered whether it was worth living those sayings. And then I witnessed a bird turd on my nerd. Oh you break, you sink, you wear a new rag and drive in a black, in a Cadill
+
+[1552 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209/frame_mid.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1552 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/peek.scpt "$OUT/peek.scpt"
+for f in detail.js peek.js reels.js grid.js reloadreels.js clicknext.js clickpost.js capcheck.js clearcap.js; do
+  cp ~/tmp/vm-posts/vmb1-fb243-20261209/$f "$OUT/$f"
+done
+osascript "$OUT/peek.scpt" "$OUT/reloadreels.js" 1819203913
+sleep 5
+osascript "$OUT/peek.scpt" "$OUT/reels.js" 1819203913 | head -8
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+print("latest audit")
+for line in p.read_text().splitlines()[-4:]:
+    o=json.loads(line)
+    print(o.get("ts_et"), o.get("memo"), o.get("platform"), o.get("url"))
+for line in p.read_text().splitlines():
+    o=json.loads(line)
+    if o.get("memo")==246 and o.get("platform")=="facebook":
+        print("246 fb", o.get("url"))
+PY
+osascript -e 'tell application "Google Chrome"
+set out to ""
+repeat with w in windows
+repeat with t in tabs of w
+set out to out & (id of t) & " | " & (URL of t) & linefeed
+end repeat
+end repeat
+return out
+end tell'
+date
+
+description: Confirm Facebook 246 is unposted and Chrome is free
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1553 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209/frame_mid.jpg
+</cursor_untrusted_data_1337>
+
+[1554 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ok
+https://www.facebook.com/edgar.delacruz.883432/reels/
+(20+) AntiGod NotGod Reels | Facebook
+reels=11
+https://www.facebook.com/reel/
+https://www.facebook.com/reel/1100559236350822/
+https://www.facebook.com/reel/2826543657782882/
+https://www.facebook.com/reel/1459467499185589/
+https://www.facebook.com/reel/1979712913441387/
+latest audit
+2026-12-09 10:34 AM ET 243 facebook https://www.facebook.com/reel/2826543657782882
+2026-12-09 10:37 AM ET 216 youtube https://youtu.be/KNlHGDPU9MI
+2026-12-09 10:45 AM ET 245 facebook https://www.facebook.com/reel/1100559236350822
+2026-12-09 10:51 AM ET 218 youtube https://youtu.be/UJJFKOv_9cs
+1819203845 | chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html
+1819203665 | https://x.com/home
+1819203852 | https://www.facebook.com/
+1819203856 | https://www.instagram.com/
+1819203860 | https://bsky.app/
+1819203864 | https://www.threads.com/
+1819203868 | https://www.youtube.com/
+1819203872 | https://open.spotify.com/
+1819203876 | https://x.com/home
+1819203880 | https://www.facebook.com/reel/1459467499185589
+1819203887 | chrome-extension://hafhkoalnlpoifpidohfjlmeemfifndi/welcome.html
+1819203893 | https://www.facebook.com/
+1819203897 | https://www.facebook.com/reel/1100559236350822
+1819203901 | https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg
+1819203905 | https://www.facebook.com/content/insights/?content_id=UzpfSTIyNjA5OTI6MTAxMjY3NjAxMzczNzcwMDM6MTAxMjY3NjAxMzczNzcwMDM%3D&entry_point=ProdashCometContentLibraryTable
+1819203909 | https://www.facebook.com/
+1819203913 | https://www.facebook.com/edgar.delacruz.883432/reels/
+1819203917 | https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload?d=ud&filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D
+
+Wed Dec  9 10:52:12 EST 2026
+
+```
+
+Command completed in 6856 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1556 assistant] (tool call Shell, 2183 bytes, first 2 KB) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+cp ~/tmp/vm-posts/pack-more/batch/pos246/x.txt "$OUT/caption.txt"
+python3 - << 'PY'
+import json, base64
+from pathlib import Path
+out=Path.home()/"tmp/vm-posts/vmb1-fb246-20261209"
+cap=(out/"caption.txt").read_text()
+vid=(out/"vm246_facebook_fresh.mp4").read_bytes()
+b64=base64.b64encode(vid).decode()
+size=350000
+parts=[b64[i:i+size] for i in range(0,len(b64),size)]
+for i,p in enumerate(parts):
+    js=("window.__vmb=window.__vmb||[];window.__vmb=[];" if i==0 else "")+"window.__vmb.push('%s');window.__vmb.length"%p
+    (out/f"chunk{i}.js").write_text(js)
+(out/"attach.js").write_text("""(function(){
+var b=atob(window.__vmb.join(''));
+var u=new Uint8Array(b.length);
+for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var f=new File([u],'vm246_facebook_fresh.mp4',{type:'video/mp4',lastModified:Date.now()});
+var inp=document.querySelector('input[type=file]');
+if(!inp) return 'no file input';
+var dt=new DataTransfer();
+dt.items.add(f);
+inp.files=dt.files;
+inp.dispatchEvent(new Event('change',{bubbles:true}));
+return 'size='+f.size+' files='+inp.files.length+' url='+location.href;
+})()
+""")
+(out/"pastecap.js").write_text("""(function(){
+var text=%s;
+var el=document.querySelector('[contenteditable=true][aria-label="Describe your reel..."]') || document.querySelector('[contenteditable=true]');
+if(!el) return 'no editor';
+el.focus();
+var dt=new DataTransfer();
+dt.setData('text/plain', text);
+var ev=new ClipboardEvent('paste', {bubbles:true, cancelable:true, clipboardData:dt});
+el.dispatchEvent(ev);
+return 'pasted len='+(el.innerText||'').length;
+})()
+""" % json.dumps(cap))
+print("chunks", len(parts), "caption", len(cap))
+PY
+osascript -e 'tell application "Google Chrome"
+  tell front window
+    set t to make new tab with properties {URL:"https://www.facebook.com/reels/create"}
+    return id of t
+  end tell
+end tell'
+sleep 5
+osascript "$OUT/peek.scpt" "$OUT/detail.js" 1819203913 >/dev/null
+date
+
+description: Prepare Facebook 246 files and open reel composer
+machineId: 46e57831-ef46-
+
+[1557 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+chunks 47 caption 2728
+1819203923
+Wed Dec  9 10:52:23 EST 2026
+
+```
+
+Command completed in 5838 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1558 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+osascript "$OUT/peek.scpt" "$OUT/detail.js" 1819203923 | head -12
+date
+
+description: Confirm Facebook composer is ready for memo 246
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1559 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://www.facebook.com/reels/create
+files=1
+buttons=Back to previous page | Exit typeahead | Facebook menu | Messenger, 4 unread | 4 Unread Chats
+4 | Notifications, 35 unread | Number of unread notifications
+20+ | Account, your profile | People | Feeling/activity | Location | Fundraiser | Emoji | Add video
+or drag and drop | Audio | Crop | Closed captions | Audio descriptions | Text transcripts | Next | New message
+edits=What's on your mind, AntiGod?
+TEXT
+ 
+4 Unread Chats
+4
+Number of unread notifications
+Wed Dec  9 10:52:27 EST 2026
+
+```
+
+Command completed in 554 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1560 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+TAB=1819203923
+for i in $(seq 0 46); do
+  r=$(osascript "$OUT/peek.scpt" "$OUT/chunk$i.js" "$TAB")
+  echo "chunk $i -> $r"
+done
+osascript "$OUT/peek.scpt" "$OUT/attach.js" "$TAB"
+sleep 10
+osascript "$OUT/peek.scpt" "$OUT/detail.js" "$TAB"
+date
+
+description: Upload Facebook 246 video into the reel composer
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 180000
+
+[1561 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+chunk 0 -> 1
+chunk 1 -> 2
+chunk 2 -> 3
+chunk 3 -> 4
+chunk 4 -> 5
+chunk 5 -> 6
+chunk 6 -> 7
+chunk 7 -> 8
+chunk 8 -> 9
+chunk 9 -> 10
+chunk 10 -> 11
+chunk 11 -> 12
+chunk 12 -> 13
+chunk 13 -> 14
+chunk 14 -> 15
+chunk 15 -> 16
+chunk 16 -> 17
+chunk 17 -> 18
+chunk 18 -> 19
+chunk 19 -> 20
+chunk 20 -> 21
+chunk 21 -> 22
+chunk 22 -> 23
+chunk 23 -> 24
+chunk 24 -> 25
+chunk 25 -> 26
+chunk 26 -> 27
+chunk 27 -> 28
+chunk 28 -> 29
+chunk 29 -> 30
+chunk 30 -> 31
+chunk 31 -> 32
+chunk 32 -> 33
+chunk 33 -> 34
+chunk 34 -> 35
+chunk 35 -> 36
+chunk 36 -> 37
+chunk 37 -> 38
+chunk 38 -> 39
+chunk 39 -> 40
+chunk 40 -> 41
+chunk 41 -> 42
+chunk 42 -> 43
+chunk 43 -> 44
+chunk 44 -> 45
+chunk 45 -> 46
+chunk 46 -> 47
+size=12146443 files=0 url=https://www.facebook.com/reels/create
+https://www.facebook.com/reels/create
+files=1
+buttons=Back to previous page | Exit typeahead | Facebook menu | Messenger, 4 unread | 4 Unread Chats
+4 | Notifications, 35 unread | Number of unread notifications
+20+ | Account, your profile | Settings | People | Feeling/activity | Location | Fundraiser | Emoji | Replace media
+or drag and drop | Cover | Audio | Crop | Closed captions | Audio descriptions | Text transcripts | Next | Pause video | Change volume | Scrubber left handle | Scrubber right handle | Scrubber middle handle | Reset edits | Add music | New message
+edits=Describe your reel...
+TEXT
+ 
+4 Unread Chats
+4
+Number of unread notifications
+20+
+Create reel
+Edit › Settings
+People
+Feeling/activity
+Location
+Fundraiser
+
+
+
+
+Describe your reel...
+Uploaded media
+Replace media
+or drag and drop
+Cover
+5:31
+Edit
+Audio
+Crop
+Closed captions
+Audio descriptions
+Text transcripts
+Next
+Preview
+Uploading 40%
+0:00/5:31
+0s
+26s
+52s
+78s
+104s
+130s
+156s
+182s
+208s
+234s
+260s
+286s
+312s
+Add music
+Wed Dec  9 10:53:04 EST 2026
+
+```
+
+Command completed in 34033 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1562 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+osascript "$OUT/peek.scpt" "$OUT/pastecap.js" 1819203923
+cat > "$OUT/dupcheck.js" << 'EOF'
+(function(){
+var el=document.querySelector('[contenteditable=true][aria-label="Describe your reel..."]') || document.querySelector('[contenteditable=true]');
+var t=el? (el.innerText||"") : "";
+function count(s){var n=0,i=0; while((i=t.indexOf(s,i))>=0){n++; i+=s.length;} return n;}
+var b=document.body.innerText||"";
+return "len="+t.length+" starts="+count("May we, may we")+" date="+count("Voice memo, May 23, 2019")+" end="+count("when it is sung")+"\nsafe="+(b.indexOf("safe to publish")>=0)+" uploading="+(b.indexOf("Uploading")>=0)+" copyrightcheck="+(b.indexOf("Checking for copyrighted")>=0);
+})()
+EOF
+sleep 8
+osascript "$OUT/peek.scpt" "$OUT/dupcheck.js" 1819203923
+date
+
+description: Paste memo 246 caption and check upload status
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1563 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+pasted len=1
+len=2729 starts=1 date=1 end=1
+safe=false uploading=true copyrightcheck=false
+Wed Dec  9 10:53:16 EST 2026
+
+```
+
+Command completed in 9067 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1564 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+sleep 18
+osascript "$OUT/peek.scpt" "$OUT/dupcheck.js" 1819203923
+date
+
+description: Wait for Facebook 246 copyright check
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1565 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+len=2729 starts=1 date=1 end=1
+safe=false uploading=false copyrightcheck=true
+Wed Dec  9 10:53:38 EST 2026
+
+```
+
+Command completed in 18603 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1566 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+sleep 20
+osascript "$OUT/peek.scpt" "$OUT/dupcheck.js" 1819203923
+date
+
+description: Wait again for Facebook 246 to be safe to publish
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1567 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+len=2729 starts=1 date=1 end=1
+safe=true uploading=false copyrightcheck=false
+Wed Dec  9 10:54:01 EST 2026
+
+```
+
+Command completed in 20617 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1568 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+osascript "$OUT/peek.scpt" "$OUT/clicknext.js" 1819203923
+sleep 3
+osascript "$OUT/peek.scpt" "$OUT/detail.js" 1819203923 | head -40
+date
+
+description: Advance Facebook 246 to the share step
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1569 tool] (tool result Shell, 2753 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked 1
+https://www.facebook.com/reels/create
+files=1
+buttons=Back to previous page | Exit typeahead | Facebook menu | Messenger, 4 unread | 4 Unread Chats
+4 | Notifications, 35 unread | Number of unread notifications
+20+ | Account, your profile | Back | Edit | Emoji | Choose cover | Post audience
+Public | Add product
+Add a product to your reel so people can shop what they see. | Share to groups
+Reach more people when you share your post in relevant groups. | Share to story
+Off | Remixing and use of original audio
+Allow remixing and use of original audio. Learn more | Learn more | Save as draft | Schedule | Post | Pause | Mute | Picture in picture | Search Reel | New message
+edits=Describe your reel...
+TEXT
+ 
+4 Unread Chats
+4
+Number of unread notifications
+20+
+Create reel
+Edit › Settings
+Share
+Post audience
+Public
+Add AI label
+We require you to label certain realistic content that’s made with AI. Learn more
+Add product
+Add a product to your reel so people can shop what they see.
+Share to groups
+Reach more people when you share your post in relevant groups.
+Share to story
+Off
+Boost post
+You'll choose settings after you click Post. You can only boost public posts.
+Remixing and use of original audio
+Allow remixing and use of original audio. Learn more
+Your reel is safe to publish!
+Schedule
+Post
+Preview
+AntiGod NotGod
+May we, may we, may we, may we, may we, may we wonder what we were once. There's no word to be said in English. There's only shit to be shit and shit. Oh, there are so many people whose skin is white that are black-souled. that is to say the feet are dirty on them. They're unclean. These people are unclean. Please take a shower, will you? Or at least remove yourself from my sphere for you are unclean to me. I, I, I, I, the wide, hygienic one will let you witness freedom in me. But, dear, you claim it for yourself, insulin batard! Enfouillez! Lâche! Quand éteis-vous les tortures des hommes? Avez-vous pris ce show pour vous e
+
+[1570 user] <timestamp>Wednesday, Dec 9, 2026, 10:25 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar asked in our private chat at 10:24 AM ET to activate all agents in parallel, keep a master-task-list backlog, and let a finished agent take the next backlog item. RCA and WRITE_FORWARD.
+
+You own voice-memo posting. The Studio ledger now has Facebook memo 239 at 10:16 AM ET and Facebook memo 241 at 10:24 AM ET. Continue from the next unposted memo. Do not repost 239 or 241. Memo 99 stays held. Memo 119 only blurred, or skip. Rhizome stays queued. Do not let another agent drive Studio Chrome while you are posting.
+
+When this posting step finishes or stalls, write the RCA, then take the next non-conflicting backlog item in /workspace/agent-backlog/parallel-backlog-2026-12-09.md. Report memo, platform, permalink or blocker, and byte count.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[1571 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+hit=False
+for line in p.read_text().splitlines():
+    o=json.loads(line)
+    if o.get("memo")==246 and o.get("platform")=="facebook":
+        print("already", o.get("url")); hit=True
+print("246 facebook recorded" if hit else "246 facebook absent")
+PY
+OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+osascript "$OUT/peek.scpt" "$OUT/clickpost.js" 1819203923
+sleep 8
+osascript "$OUT/peek.scpt" "$OUT/detail.js" 1819203923 | tail -8
+date
+
+description: Publish Facebook reel for memo 246 once
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1572 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+246 facebook absent
+clicked 1 at Wed Dec 09 2026 10:54:12 GMT-0500 (Eastern Standard Time)
+join.elevenlabs.io
+Price your next job on more accurate costs
+ad.doubleclick.net
+Birthdays
+Kyle Mouch and 
+6 others
+ have birthdays today.
+Your Post is successfully shared with EVERYONE
+Wed Dec  9 10:54:21 EST 2026
+
+```
+
+Command completed in 9118 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1573 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb246-20261209
+sleep 20
+osascript "$OUT/peek.scpt" "$OUT/reloadreels.js" 1819203913
+sleep 7
+osascript "$OUT/peek.scpt" "$OUT/reels.js" 1819203913 | head -8
+date
+
+description: Reload reels grid to find the memo 246 reel
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1574 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ok
+https://www.facebook.com/edgar.delacruz.883432/reels/
+(20+) AntiGod NotGod Reels | Facebook
+reels=11
+https://www.facebook.com/reel/
+https://www.facebook.com/reel/1100559236350822/
+https://www.facebook.com/reel/2826543657782882/
+https://www.facebook.com/reel/1459467499185589/
+https://www.facebook.com/reel/1979712913441387/
+Wed Dec  9 10:54:53 EST 2026
+
+```
+
+Command completed in 28126 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+

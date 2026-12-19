@@ -1,0 +1,9 @@
+Write a Markdown reflection titled "How to Work with the System" for the ollama-synthesis-watcher child of GbotAR0 · Relay.
+Facts from this session (do not invent others):
+- Box VM Ollama at 127.0.0.1:11434 had qwen2.5 models (0.5b to 3b, qwen2.5-coder:7b). It and the synthesizer were killed by the kernel OOM killer at 10:09:22 AM ET; the watcher did not restart it because memory was tight (two firebase MCP processes ~2 GB each).
+- Mac Studio Ollama 100.82.160.85:11434 returned an empty reply (binds 127.0.0.1 only; tailnet/bridge unreachable). MacBook Air Ollama 100.85.12.105:11434 was reachable with qwen2.5:3b and bonsai-2:9b, and was used for all watcher audit calls.
+- The synthesizer caps output at num_predict 1100; files 01, 02 and 05 hit the cap and were cut off mid-sentence, and 01 and 02 left an unclosed ```markdown fence.
+- Background poll loops started without setsid/nohup were killed when the tool call ended; detached ones survived.
+- qwen2.5:3b audit passes caught real issues but also invented findings (e.g., claimed Sector 11 status was EXECUTED; invented source read orders), so every model finding must be checked against the source files.
+- Planned outputs 04, 06, 08, telemetry.json, SOP-Working-With-Edgar.md and INTEGRATION-MANIFEST-2026-12-19.md had not landed when the watch ended.
+Write 6-9 concise bullets of durable operational lessons. Markdown only.

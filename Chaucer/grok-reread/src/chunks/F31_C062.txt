@@ -1,0 +1,567 @@
+```
+======= ledger dir =======
+total 976
+drwxr-xr-x@  4 edgardelacruz  staff     128 Dec  9 10:24 .
+drwxr-xr-x@ 23 edgardelacruz  staff     736 Dec  7 20:36 ..
+-rw-r--r--@  1 edgardelacruz  staff  229423 Dec  9 10:24 cosmos_chain.jsonl
+-rw-r--r--@  1 edgardelacruz  staff  264985 Dec  8 14:37 ollama-steer.jsonl
+======= data dir recent =======
+total 9000
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 vm-posting-audit.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff    30042 Dec  8 14:37 vm-photo-ledger.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     2151 Dec  8 14:26 podcast-upload-status.json
+-rw-r--r--@ 1 edgardelacruz  staff     3210 Dec  5 06:07 vm-resume-queue-20261204.skips.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     1582 Dec  5 05:37 vm-nudity-check-169-190-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     2384 Dec  5 05:37 vm-ig-removed-content-mapping-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     1114 Dec  5 05:01 vm-queue-archive-instagram_pure_atheologist-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     8922 Dec  4 20:21 vm-resume-queue-20261204.json
+-rw-r--r--@ 1 edgardelacruz  staff    61728 Dec  4 17:34 podcast-episodes.v2-video.json
+-rw-r--r--@ 1 edgardelacruz  staff    40789 Dec  4 14:53 podcast-episodes.json
+-rw-r--r--@ 1 edgardelacruz  staff   980078 Dec  4 12:50 posting-audit-2026-12-04.json
+-rw-r--r--@ 1 edgardelacruz  staff      777 Dec  3 19:44 voice-config.json
+-rw-r--r--@ 1 edgardelacruz  staff     2031 Dec  3 08:12 context-fork-summary.json
+-rw-r--r--@ 1 edgardelacruz  staff   223424 Dec  3 08:03 ARCHIVE_CATALOG.csv
+-rw-r--r--@ 1 edgardelacruz  staff    69046 Dec  3 08:03 POSTED-MEMOS.md
+-rw-r--r--@ 1 edgardelacruz  staff   311061 Dec  3 08:03 next-queue.json
+-rw-r--r--@ 1 edgardelacruz  staff   217725 Dec  3 08:03 posted-memos.json
+======= AGNG-Posting state =======
+total 6136
+-rw-r--r--@   1 edgardelacruz  staff   415747 Dec  9 10:24 results.jsonl
+drwx[... 5928 chars omitted; call ReadTranscript(in="3
+
+[4778 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# AGENTS-WORK - every bot, its current work and its WRITE_FORWARD backlog
+     2|
+     3|Generated 2026-12-09T10:24:11-05:00 (America/Detroit) by `tools/refresh-roster.py`. Source of truth for the web page is `state/agents-work.json` (same data).
+     4|
+     5|Rules: Roster is the bots in the Master Team 1/2/3 rooms only; Mac/Agentastic lanes (C0, G0, A0) are never bots. Backlog items are WRITE_FORWARD (zero deletions, no overwrites) and tied to critical-path or master-task-list ids. 'unverified' = taken from a relayed room message or inferred; files are shown with their own date. No all-clear or go-live claims are ever made here; the private seat is only a label.
+     6|
+     7|| Bot | Home host | Rooms | Current work | Backlog |
+     8||---|---|---|---|---:|
+     9|| GbotAR0 · Relay | studio | T1, T2, T3 | Reopening every Grok TUI terminal opened on the Studio in the last four hours, one at a time: resume that fold | 100 |
+    10|| GbotX1 · Pornotheologist | studio | T1 | Copied the GM-066 files to the Studio Desktop; reported that Apple direct upload takes audio only; Les Plis Va | 8 |
+    11|| GbotM1 · AGNG2 | studio | T1, T2 | Checked all 49 open Grok terminals on the Studio: none are in the AGNG2 folder and it opened none; will add a  | 4 |
+    12|| GbotR1 · REGEX | studio | T1, T3 | Re-voicing French episode 001 of 'What Is Atheology: 333 Rhizomes' in ElevenLabs; after the transcript check i | 10 |
+    13|| GbotL1 · Latest | box | T1 | No Grok terminal opened on the Studio (read-only file searches only); relayed Edgar's Apple answers to the roo | 7 |
+    14|| GbotF1 · Fotos | studio | T1, T3 | Building this Agents Monitor (application monitor and AGENTS-WORK roster) and handing it to GbotAR0 to fold in | 4 |
+    15|| GbotE1 · Email | studio | T2 | Quiz tracker rows and parity re-audit; dispatched the 12 Grok TUI apply lanes on the Studio | 15 |
+    16|| GbotV1 · Voice | studio | T2 | Held: podcast and voice[... 9986 chars omitted; call ReadTranscript(in="3
+
+[4779 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os
+from collections import Counter
+p = os.path.expanduser("~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl")
+print("audit size", os.path.getsize(p))
+rows=[]
+bad=0
+with open(p) as f:
+    for i,line in enumerate(f,1):
+        line=line.strip()
+        if not line: continue
+        try:
+            rows.append(json.loads(line))
+        except Exception:
+            bad += 1
+print("rows", len(rows), "bad", bad)
+# keys
+keys=Counter()
+for r in rows:
+    keys.update(r.keys())
+print("keys", keys.most_common(40))
+# sample last 8
+print("--- last 12 raw ---")
+for r in rows[-12:]:
+    print(json.dumps(r, ensure_ascii=False)[:700])
+PY
+echo '======= control ======='
+ls -la ~/Desktop/AGNG-Posting/state/control
+echo '======= recent runs ======='
+ls -lt ~/Desktop/AGNG-Posting/state/runs | head -25
+echo '======= results tail ======='
+tail -c 4000 ~/Desktop/AGNG-Posting/state/results.jsonl
+echo
+echo '======= cosmos tail ======='
+tail -c 2500 ~/Desktop/voice-memo-bot/ledger/cosmos_chain.jsonl
+echo
+echo '======= chrome procs ======='
+ps -axo pid,lstart,command | grep -i '[Cc]hrome' | grep -v grep | head -30
+
+description: Read today's posting ledger rows and STOP files
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4780 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+audit size 1568945
+rows 2134 bad 0
+keys [('ts_et', 2134), ('event', 2134), ('memo', 2111), ('platform', 2088), ('url', 2075), ('note', 1953), ('video_path', 1720), ('driver', 1621), ('run_id', 1462), ('posted_from', 1430), ('video_source', 1429), ('posted_ts', 1058), ('ledger_src', 868), ('archive_copy_now', 845), ('archive_copy_source', 845), ('photo_uuid', 790), ('source_audio', 790), ('video_bytes', 428), ('video_built_et', 428), ('field', 290), ('was', 290), ('now', 290), ('video_evidence', 212), ('from', 161), ('to', 161), ('method', 161), ('batch', 161), ('verified', 161), ('why', 161), ('visibility', 156), ('photo_note', 149), ('photo_theme', 147), ('platforms', 28), ('reason', 20), ('source', 20), ('status', 8), ('ts', 7), ('memos', 6), ('path', 3), ('range', 1)]
+--- last 12 raw ---
+{"ts_et": "2026-12-08 2:13 PM ET", "event": "posted", "memo": 237, "platform": "x", "url": "https://x.com/pornotheologist/status/2130380117549490181", "run_id": "20261208T130127-vm237-x", "driver": "claude_in_chrome", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · Edgar's Google Chrome (Default profile 'Edgar', real pid, not an automation Chrome)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm237-x/vm237_x_fresh.mp4", "video_source": "fresh never-used thematic photo per post (Edgar 2026-12-06): planned photo + the pack video's own audio, copied; fresh_photo.py", "vide
+{"ts_et": "2026-12-08 2:13 PM ET", "event": "posted", "memo": 213, "platform": "youtube", "url": "https://youtu.be/o3okKCVc2e8", "run_id": "20261208T072044-vm213-youtube", "driver": "youtube_studio_ext", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · YouTube Studio upload in Edgar's Google Chrome (Default profile)"[... 2207 chars omitted; call ReadTranscript(in="3
+
+[4781 assistant] (tool call Shell, 2074 bytes, first 2 KB) command: python3 << 'PY'
+import json, os
+from collections import Counter, defaultdict
+p = os.path.expanduser("~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl")
+rows=[]
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if line:
+            rows.append(json.loads(line))
+print("rows", len(rows))
+# dates
+dates=Counter()
+for r in rows:
+    ts=str(r.get("ts_et",""))
+    dates[ts[:10]] += 1
+print("by date", sorted(dates.items())[-12:])
+today=[r for r in rows if "2026-12-09" in str(r.get("ts_et","")) or "2026-12-09" in json.dumps(r)]
+print("today-ish", len(today))
+for r in today:
+    slim={k:r.get(k) for k in ("ts_et","event","memo","platform","url","note","driver","run_id","reason","status","posted_from","why") if k in r}
+    print(json.dumps(slim, ensure_ascii=False)[:1200])
+
+print("\n=== events overall ===")
+print(Counter(r.get("event") for r in rows))
+
+# results.jsonl today
+rp=os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")
+rrows=[]
+with open(rp) as f:
+    for line in f:
+        line=line.strip()
+        if line:
+            try: rrows.append(json.loads(line))
+            except: pass
+print("\nresults rows", len(rrows))
+if rrows:
+    print("result keys", list(rrows[-1].keys()))
+rtoday=[r for r in rrows if "2026-12-09" in json.dumps(r)]
+print("results today", len(rtoday))
+for r in rtoday[-30:]:
+    print(json.dumps(r, ensure_ascii=False)[:900])
+print("--- last 5 results ---")
+for r in rrows[-5:]:
+    print(json.dumps(r, ensure_ascii=False)[:700])
+PY
+echo '======= CONTROL ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/control"
+echo '======= RUNS TODAY ======='
+ls -lt "$HOME/Desktop/AGNG-Posting/state/runs" | head -30
+echo '======= CHROME MAIN ======='
+ps -axo pid,lstart,command | awk '/Google Chrome.app\/Contents\/MacOS\/Google Chrome/ && !/Helper/ {print}'
+
+description: Extract Dec 9 posting ledger and control state
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4782 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+rows 2134
+by date [('2026-12-04', 77), ('2026-12-05', 1888), ('2026-12-06', 55), ('2026-12-07', 64), ('2026-12-08', 41), ('2026-12-09', 2), ('Fri Dec 04', 7)]
+today-ish 2
+{"ts_et": "2026-12-09 10:16 AM ET", "event": "posted", "memo": 239, "platform": "facebook", "url": "https://www.facebook.com/reel/1979712913441387", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "driver": "chrome_applescript_gbot", "run_id": "20261209T101550-vm239-facebook", "posted_from": "Mac Studio · adapter chrome_applescript_gbot"}
+{"ts_et": "2026-12-09 10:24 AM ET", "event": "posted", "memo": 241, "platform": "facebook", "url": "https://www.facebook.com/reel/1459467499185589", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "driver": "chrome_applescript_gbot", "run_id": "20261209T102402-vm241-facebook", "posted_from": "Mac Studio · adapter chrome_applescript_gbot"}
+
+=== events overall ===
+Counter({'provenance': 1057, 'posted': 561, 'provenance_correction': 290, 'visibility_change': 161, 'hold': 20, 'blocked': 5, 'packed_poetry_rule': 5, 'verified_live': 3, 'packed': 2, 'caption_added_as_comment': 2, 'visual_check': 2, 'blocker': 2, 'fb173_page_check': 2, 'session_start': 1, 'rebuild': 1, 'silence_check': 1, 'driver_hang': 1, 'session_stop': 1, 'correction': 1, 'caption_add_failed': 1, 'duplicate_flag': 1, 'skipped_duplicate_of_175': 1, 'process_note': 1, 'platform_blocked': 1, 'ig_removed_content_mapping': 1, 'flag': 1, 'skipped_duplicate_of_186': 1, 'stop_archived': 1, 'chrome_profile': 1, 'ledger_correction': 1, 'rca': 1, 'youtube_superseded_upload': 1, 'observed_external_post': 1, 'handoff_ollama': 1, 'note': 1})
+
+results rows 453
+result keys ['item', 'platform', 'account', 'ts', 'ts_et', 'host', 'run_id', 'adapter', 'status', 'permalink', 'note', 'provenance']
+results today 2
+{"item": "vm239", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-09T15:16:03+00:00", "ts_et": "W[... 6701 chars omitted; call ReadTranscript(in="3
+
+[4783 assistant] (tool call Shell) command: echo '======= cleared today ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/control/cleared-2026-12-09"
+echo '======= cleared contents ======='
+for f in "$HOME/Desktop/AGNG-Posting/state/control/cleared-2026-12-09"/*; do echo "--- $f ---"; cat "$f"; echo; done
+echo '======= run 239 ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/runs/20261209T101550-vm239-facebook"
+echo '======= run 241 ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/runs/20261209T102402-vm241-facebook"
+echo '======= dec8 241 fb ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/runs/20261208T130209-vm241-facebook"
+echo '======= dec8 239 fb ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/runs/20261208T130140-vm239-facebook"
+echo '======= tmp vm-posts recent ======='
+ls -lt ~/tmp/vm-posts | head -30
+echo '======= pack ======='
+ls -la ~/tmp/vm-posts/pack-20261209-vmb1
+
+description: Inspect cleared STOPs and today's posting runs
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4784 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= cleared today =======
+total 24
+drwxr-xr-x@ 5 edgardelacruz  staff  160 Dec  9 10:12 .
+drwxr-xr-x@ 9 edgardelacruz  staff  288 Dec  9 10:12 ..
+-rw-r--r--@ 1 edgardelacruz  staff   80 Dec  5 21:41 STOP_bluesky
+-rw-r--r--@ 1 edgardelacruz  staff   72 Dec  4 21:29 STOP_threads
+-rw-r--r--@ 1 edgardelacruz  staff  268 Dec  5 07:13 STOP_truthsocial
+======= cleared contents =======
+--- /Users/edgardelacruz/Desktop/AGNG-Posting/state/control/cleared-2026-12-09/STOP_bluesky ---
+auto-stop 2026-12-06T02:41:57+00:00: Bluesky daily video limit: canUpload=false
+
+--- /Users/edgardelacruz/Desktop/AGNG-Posting/state/control/cleared-2026-12-09/STOP_threads ---
+auto-stop 2026-12-05T02:29:36+00:00: not signed in as @pure_atheologist
+
+--- /Users/edgardelacruz/Desktop/AGNG-Posting/state/control/cleared-2026-12-09/STOP_truthsocial ---
+auto-stop 2026-12-05T12:13:45+00:00: no result line written | last: ;\n  var vids = Array.from(document.querySelectorAll('video'));\n  var main = vids.map(function(v){\n    var r = v.getBoundingClientRect();\n    return {w:Math.round(r.width), h:Math.round(r.height),
+
+======= run 239 =======
+total 112
+drwxr-xr-x@  16 edgardelacruz  staff    512 Dec  9 10:15 .
+drwxr-xr-x@ 547 edgardelacruz  staff  17504 Dec  9 10:24 ..
+-rw-r--r--@   1 edgardelacruz  staff    156 Dec  9 10:15 bsky_part01.txt
+-rw-r--r--@   1 edgardelacruz  staff    298 Dec  9 10:15 bsky_part02.txt
+-rw-r--r--@   1 edgardelacruz  staff     31 Dec  9 10:15 bsky_part03.txt
+-rw-r--r--@   1 edgardelacruz  staff    413 Dec  9 10:15 cmd.txt
+-rw-r--r--@   1 edgardelacruz  staff    315 Dec  9 10:15 ext_job.json
+-rw-r--r--@   1 edgardelacruz  staff    485 Dec  9 10:15 full.txt
+-rw-r--r--@   1 edgardelacruz  staff    485 Dec  9 10:15 ig.txt
+-rw-r--r--@   1 edgardelacruz  staff   1390 Dec  9 10:15 job.json
+-rw-r--r--@   1 edgardelacruz  staff   1819 Dec  9 10:15 prompt.txt
+-rw-r--r--@   1 edgardelacruz  staff    485 Dec [... 5107 chars omitted; call ReadTranscript(in="3
+
+[4785 assistant] (tool call Shell) command: ls -la ~/tmp/vm-posts/retry-20261209-gbot
+echo '======= vmb-run ======='
+ls -lt ~/tmp/vm-posts/vmb-run-20261205 | head -40
+echo '======= logs in retry ======='
+find ~/tmp/vm-posts/retry-20261209-gbot -maxdepth 2 -type f -printf '%TY-%Tm-%Td %TH:%TM %s %p\n' | sort
+
+description: List today's voice-memo retry folder
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4786 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 25880
+drwxr-xr-x@ 35 edgardelacruz  staff     1120 Dec  9 10:24 .
+drwxr-xr-x@ 53 edgardelacruz  staff     1696 Dec  9 10:12 ..
+-rw-r--r--@  1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@  1 edgardelacruz  staff      438 Dec  9 10:13 attach.js
+-rw-r--r--@  1 edgardelacruz  staff      438 Dec  9 10:16 attach241.js
+-rw-r--r--@  1 edgardelacruz  staff   400000 Dec  9 10:16 c_aa
+-rw-r--r--@  1 edgardelacruz  staff   400000 Dec  9 10:16 c_ab
+-rw-r--r--@  1 edgardelacruz  staff   272996 Dec  9 10:16 c_ac
+-rwxr-xr-x@  1 edgardelacruz  staff      418 Dec  9 10:13 clicktxt.sh
+-rw-r--r--@  1 edgardelacruz  staff        6 Dec  9 10:13 clipboard-backup.txt
+-rw-r--r--@  1 edgardelacruz  staff        6 Dec  9 10:16 clipboard-backup2.txt
+-rw-r--r--@  1 edgardelacruz  staff   400081 Dec  9 10:16 js_c_aa.js
+-rw-r--r--@  1 edgardelacruz  staff   400081 Dec  9 10:16 js_c_ab.js
+-rw-r--r--@  1 edgardelacruz  staff   273077 Dec  9 10:16 js_c_ac.js
+-rw-r--r--@  1 edgardelacruz  staff      173 Dec  9 10:23 list.js
+-rw-r--r--@  1 edgardelacruz  staff       56 Dec  9 10:22 nav.js
+-rw-r--r--@  1 edgardelacruz  staff       68 Dec  9 10:23 nav2.js
+-rw-r--r--@  1 edgardelacruz  staff       89 Dec  9 10:23 play.js
+-rw-r--r--@  1 edgardelacruz  staff      221 Dec  9 10:17 run.scpt
+-rw-r--r--@  1 edgardelacruz  staff  1145059 Dec  9 10:12 s1.png
+-rw-r--r--@  1 edgardelacruz  staff   670565 Dec  9 10:17 s10.png
+-rw-r--r--@  1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@  1 edgardelacruz  staff   666586 Dec  9 10:12 s2.png
+-rw-r--r--@  1 edgardelacruz  staff   955816 Dec  9 10:13 s3.png
+-rw-r--r--@  1 edgardelacruz  staff   991011 Dec  9 10:13 s4.png
+-rw-r--r--@  1 edgardelacruz  staff   904705 Dec  9 10:13 s5.png
+-rw-r--r--@  1 edgardelacruz  staff  1022896 Dec  9 10:14 s6.png
+-rw-r--r--@  1 edgardelacruz  staff  1041132 Dec  9 10:14 s7.png
+-rw-r--r--@  1 edgardelacruz [... 1093 chars omitted; call ReadTranscript(in="3
+
+[4787 assistant] (tool call Shell) command: echo '======= RETRY NOTE ======='
+cat ~/tmp/vm-posts/retry-20261209-gbot/RETRY-20261209.md
+echo
+echo '======= cleared vmb-run ======='
+ls -la ~/tmp/vm-posts/vmb-run-20261205/cleared-2026-12-09
+for f in ~/tmp/vm-posts/vmb-run-20261205/cleared-2026-12-09/*; do echo "--- $f ---"; ls -la "$f"; if [ -f "$f" ]; then cat "$f"; echo; fi; done
+echo '======= job 239 ======='
+cat "$HOME/Desktop/AGNG-Posting/state/runs/20261209T101550-vm239-facebook/job.json"
+echo
+echo '======= cmd 239 ======='
+cat "$HOME/Desktop/AGNG-Posting/state/runs/20261209T101550-vm239-facebook/cmd.txt"
+echo
+echo '======= job 241 ======='
+cat "$HOME/Desktop/AGNG-Posting/state/runs/20261209T102402-vm241-facebook/job.json"
+echo
+echo '======= run100 tail ======='
+python3 - << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")
+rows=[]
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        try: rows.append(json.loads(line))
+        except Exception as e:
+            rows.append({"_raw": line[:300]})
+print("rows", len(rows))
+# today
+today=[]
+for r in rows:
+    s=json.dumps(r)
+    if "2026-12-09" in s or "20261209" in s:
+        today.append(r)
+print("today", len(today))
+for r in today:
+    print(json.dumps(r, ensure_ascii=False)[:1000])
+print("--- last 8 ---")
+for r in rows[-8:]:
+    print(json.dumps(r, ensure_ascii=False)[:800])
+PY
+
+description: Read retry notes and run100 log for today
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4788 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= RETRY NOTE =======
+# Voice-memo posting retry, 2026-12-09 (GbotAR0 executor, Edgar's voice-call ask)
+- Chrome running (pid 32002), Facebook signed in as AntiGod NotGod.
+- FB 239: click 10:13 AM ET, https://www.facebook.com/reel/1979712913441387 , plays 64.0 s, caption+date verified, ledger 10:16 AM ET, commit 6fb9a8b pushed.
+- FB 241: click 10:22 AM ET, https://www.facebook.com/reel/1459467499185589 , plays 25.6 s, caption+date verified, ledger 10:24 AM ET, commit 569e5c5 pushed.
+- Driver: AppleScript execute javascript in Edgar's Chrome (file injected via DataTransfer), adapter label chrome_applescript_gbot.
+- Note: live engine ~/Desktop/AGNG-Posting/state/control still has STOP_bluesky, STOP_threads, STOP_truthsocial (only the Edgar's AI Apps copy was cleared). Not touched.
+
+======= cleared vmb-run =======
+total 8
+drwxr-xr-x@  3 edgardelacruz  staff    96 Dec  9 10:10 .
+drwxr-xr-x@ 33 edgardelacruz  staff  1056 Dec  9 10:10 ..
+-rw-r--r--@  1 edgardelacruz  staff   197 Dec  5 21:48 STOP
+--- /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/cleared-2026-12-09/STOP ---
+-rw-r--r--@ 1 edgardelacruz  staff  197 Dec  5 21:48 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/cleared-2026-12-09/STOP
+stop 2026-12-05 9:48 PM ET: Edgar said to leave Bluesky out of this round ("keep posting the next round, except bluesky"). Bluesky lane only; the Chrome lane (ext_post.py) does not read this file.
+
+======= job 239 =======
+{
+ "run_id": "20261209T101550-vm239-facebook",
+ "item": "vm239",
+ "platform": "facebook",
+ "label": "Facebook",
+ "account": "AntiGod NotGod",
+ "adapter": "codex_chrome",
+ "host": "studio",
+ "dry": true,
+ "blockers": [],
+ "notes": [],
+ "run_dir": "/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261209T101550-vm239-facebook",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos239/vm239.mp4",
+ "duration_s": 64.128005,
+ "texts": {
+  "full.txt": "full.txt"[... 6551 chars omitted; call ReadTranscript(in="3
+
+[4789 assistant] (tool call Shell) command: echo '======= AI Apps AGNG control ======='
+ls -la "$HOME/Desktop/Edgar's AI Apps/AGNG-Posting/state/control" 2>&1 | head -30
+echo '======= Desktop AGNG-Posting control again ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/control"
+echo '======= same inode? ======='
+stat -f '%i %N' "$HOME/Desktop/AGNG-Posting" "$HOME/Desktop/Edgar's AI Apps/AGNG-Posting" 2>&1
+echo '======= posting processes ======='
+ps -axo pid,lstart,command | grep -E 'run100|ext_post|lane3|post|chrome_applescript|vm-posts' | grep -v grep | head -40
+echo '======= files modified today under vm-posts and AGNG state, depth limited ======='
+find ~/tmp/vm-posts/retry-20261209-gbot ~/tmp/vm-posts/pack-20261209-vmb1 ~/Desktop/AGNG-Posting/state ~/Desktop/voice-memo-bot/data ~/Desktop/voice-memo-bot/ledger -type f -newermt '2026-12-09 00:00' -print 2>/dev/null | head -80
+echo '======= git log voice memo? ======='
+ls -d ~/Desktop/AGNG-Posting/.git ~/Desktop/voice-memo-bot/.git 2>&1
+
+description: Compare posting controls and today's write set
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4790 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= AI Apps AGNG control =======
+total 32
+drwxr-xr-x@  9 edgardelacruz  staff   288 Dec  9 10:10 .
+drwxr-xr-x@ 26 edgardelacruz  staff   832 Dec  5 21:39 ..
+-rw-r--r--@  1 edgardelacruz  staff     0 Nov 26 10:21 DISPATCH_ON
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2255ET
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2319ET
+-rw-r--r--@  1 edgardelacruz  staff   204 Dec  5 06:45 _archived-STOP_facebook-20261205.txt
+drwxr-xr-x@ 37 edgardelacruz  staff  1184 Dec  5 20:46 _cleared-20261204
+drwxr-xr-x@  5 edgardelacruz  staff   160 Dec  9 10:10 cleared-2026-12-09
+======= Desktop AGNG-Posting control again =======
+total 32
+drwxr-xr-x@  9 edgardelacruz  staff   288 Dec  9 10:12 .
+drwxr-xr-x@ 26 edgardelacruz  staff   832 Dec  5 21:39 ..
+-rw-r--r--@  1 edgardelacruz  staff     0 Nov 26 10:21 DISPATCH_ON
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2255ET
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2319ET
+-rw-r--r--@  1 edgardelacruz  staff   204 Dec  5 06:45 _archived-STOP_facebook-20261205.txt
+drwxr-xr-x@ 37 edgardelacruz  staff  1184 Dec  5 20:46 _cleared-20261204
+drwxr-xr-x@  5 edgardelacruz  staff   160 Dec  9 10:12 cleared-2026-12-09
+======= same inode? =======
+17291010 /Users/edgardelacruz/Desktop/AGNG-Posting
+37839696 /Users/edgardelacruz/Desktop/Edgar's AI Apps/AGNG-Posting
+======= posting processes =======
+32722 Tue Dec  8 17:15:36 2026     /Applications/Claude.app/Contents/Helpers/disclaimer --pgroup -- /Users/edgardelacruz/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude --output-format stream-json --verbose --input-format stream-json --effort=medium --model=claude-opus-5-5 --permission-prom[... 2676 chars omitted; call ReadTranscript(in="3
+
+[4791 assistant] (tool call Shell) command: echo '======= AI apps cleared ======='
+ls -la "$HOME/Desktop/Edgar's AI Apps/AGNG-Posting/state/control/cleared-2026-12-09"
+echo '======= desktop cleared ======='
+ls -la "$HOME/Desktop/AGNG-Posting/state/control/cleared-2026-12-09"
+echo '======= STOP files still named STOP* in both controls ======='
+ls -la "$HOME/Desktop/Edgar's AI Apps/AGNG-Posting/state/control" | grep -i stop || true
+ls -la "$HOME/Desktop/AGNG-Posting/state/control" | grep -i stop || true
+echo '======= AI apps results mtime ======='
+ls -l "$HOME/Desktop/Edgar's AI Apps/AGNG-Posting/state/results.jsonl" "$HOME/Desktop/AGNG-Posting/state/results.jsonl"
+echo '======= AI apps runs today ======='
+ls -lt "$HOME/Desktop/Edgar's AI Apps/AGNG-Posting/state/runs" | head -8
+echo '======= cosmos tail parsed ======='
+python3 - << 'PY'
+import json, os
+p=os.path.expanduser("~/Desktop/voice-memo-bot/ledger/cosmos_chain.jsonl")
+rows=[]
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if line:
+            try: rows.append(json.loads(line))
+            except: rows.append({"raw": line[:200]})
+print("rows", len(rows))
+print("keys", list(rows[-1].keys()) if rows else None)
+today=[r for r in rows if "2026-12-09" in json.dumps(r) or "20261209" in json.dumps(r)]
+print("today", len(today))
+for r in today[-20:]:
+    print(json.dumps(r, ensure_ascii=False)[:900])
+print("--- last 3 ---")
+for r in rows[-3:]:
+    print(json.dumps(r, ensure_ascii=False)[:600])
+PY
+echo '======= driver processes short ======='
+ps -axo pid,etime,comm | grep -Ei 'python|osascript|run100|node' | head -5
+ps -axo pid,command | grep -E 'run100\.py|ext_post\.py|lane3_bsky|chrome_applescript' | grep -v grep
+echo '======= pack manifest next ======='
+sed -n '1,80p' ~/tmp/vm-posts/pack-20261209-vmb1/MANIFEST.md
+
+description: Compare both posting engines and cosmos ledger
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4792 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= AI apps cleared =======
+total 24
+drwxr-xr-x@ 5 edgardelacruz  staff  160 Dec  9 10:10 .
+drwxr-xr-x@ 9 edgardelacruz  staff  288 Dec  9 10:10 ..
+-rw-r--r--@ 1 edgardelacruz  staff   80 Dec  5 21:41 STOP_bluesky
+-rw-r--r--@ 1 edgardelacruz  staff   72 Dec  4 21:29 STOP_threads
+-rw-r--r--@ 1 edgardelacruz  staff  268 Dec  5 07:13 STOP_truthsocial
+======= desktop cleared =======
+total 24
+drwxr-xr-x@ 5 edgardelacruz  staff  160 Dec  9 10:12 .
+drwxr-xr-x@ 9 edgardelacruz  staff  288 Dec  9 10:12 ..
+-rw-r--r--@ 1 edgardelacruz  staff   80 Dec  5 21:41 STOP_bluesky
+-rw-r--r--@ 1 edgardelacruz  staff   72 Dec  4 21:29 STOP_threads
+-rw-r--r--@ 1 edgardelacruz  staff  268 Dec  5 07:13 STOP_truthsocial
+======= STOP files still named STOP* in both controls =======
+-rw-r--r--@  1 edgardelacruz  staff   204 Dec  5 06:45 _archived-STOP_facebook-20261205.txt
+-rw-r--r--@  1 edgardelacruz  staff   204 Dec  5 06:45 _archived-STOP_facebook-20261205.txt
+======= AI apps results mtime =======
+-rw-r--r--@ 1 edgardelacruz  staff  415747 Dec  9 10:24 /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff  413103 Dec  8 14:37 /Users/edgardelacruz/Desktop/Edgar's AI Apps/AGNG-Posting/state/results.jsonl
+======= AI apps runs today =======
+total 0
+drwxr-xr-x@ 14 edgardelacruz  staff   448 Dec  8 13:07 20261208T130727-vm243-instagram_pure_atheologist
+drwxr-xr-x@ 15 edgardelacruz  staff   480 Dec  8 13:07 20261208T130726-vm248-x
+drwxr-xr-x@ 20 edgardelacruz  staff   640 Dec  8 13:07 20261208T130715-vm227-youtube
+drwxr-xr-x@ 18 edgardelacruz  staff   576 Dec  8 13:07 20261208T130652-vm247-x
+drwxr-xr-x@ 30 edgardelacruz  staff   960 Dec  8 13:06 20261208T130556-vm226-youtube
+drwxr-xr-x@ 29 edgardelacruz  staff   928 Dec  8 13:05 20261208T130458-vm246-x
+drwxr-xr-x@ 34 edgardelacruz  staff  1088 Dec  8 13:04 20261208T130359-vm224-youtube
+======= cosmos tail parsed =======
+r[... 5163 chars omitted; call ReadTranscript(in="3
+
+[4793 assistant] (tool call Shell) command: echo '======= box files mentioning today posts ======='
+rg -l --glob '!*.mp4' --glob '!*.jsonl' --glob '!*.jpg' '1979712913441387|1459467499185589|retry-20261209' /workspace 2>/dev/null | head -40
+echo '======= recent md today ======='
+find /workspace -maxdepth 2 -type f -newermt '2026-12-09 09:50' \( -name '*.md' -o -name '*.txt' -o -name '*.json' \) -printf '%TH:%TM %s %p\n' 2>/dev/null | sort | tail -80
+
+description: Find today's lane reports about voice-memo posts
+
+[4793 assistant] (tool call Shell) command: echo '======= studio recent notes ======='
+find ~/Desktop ~/tmp/vm-posts -maxdepth 3 -type f -newermt '2026-12-09 09:50' \( -name '*.md' -o -name '*.txt' -o -name '*.log' \) -print 2>/dev/null | head -80
+echo '======= git log desktop AGNG ======='
+git -C ~/Desktop/AGNG-Posting log --since='2026-12-09 00:00' --format='%h %ci %s' | head -20
+echo '======= git log vmb ======='
+git -C ~/Desktop/voice-memo-bot log --since='2026-12-09 00:00' --format='%h %ci %s' | head -20
+
+description: Find Studio notes and commits from today's retry
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4794 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+The command did not complete in 30000ms and was sent to the background.
+Shell ID: 336000
+PID: 3669910
+The output is being written to /home/box/.cursor/projects/workspace/terminals/336000.txt. Don't mention Shell ID to the user.
+
+Output collected before backgrounding:
+
+```
+======= box files mentioning today posts =======
+
+```
+</cursor_untrusted_data_1337>
+
+[4795 tool] (tool result Shell, 3568 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= studio recent notes =======
+/Users/edgardelacruz/Desktop/voice-memo-count-dashboard/ACTION-LOG.md
+/Users/edgardelacruz/Desktop/voice-memo-count-dashboard/README.md
+/Users/edgardelacruz/Desktop/voice-memo-count-dashboard/GIT-TREE-LINK.md
+/Users/edgardelacruz/Desktop/agng2/agng2 Studio/VM-STARLINK-LINK.md
+/Users/edgardelacruz/Desktop/agng2/agng2 Studio/VOICE-MEMO-GIT-LINK.md
+/Users/edgardelacruz/Desktop/master-task-list.txt
+/Users/edgardelacruz/Desktop/voice-memo-lane-status-2026-12-09.md
+/Users/edgardelacruz/Desktop/bot-repos/.tools/autocommit.log
+/Users/edgardelacruz/Desktop/master-task-list/auto-commit-5m.log
+/Users/edgardelacruz/Desktop/voice-memo-archive-inventory.md
+/Users/edgardelacruz/Desktop/Chaucer/CONTEXT.txt
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/VM-STARLINK-LINK.md
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/VOICE-MEMO-GIT-LINK.md
+/Users/edgardelacruz/Desktop/sop-modus-operandi.txt
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/REFERENCE.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/MODUS_OPERANDI.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/README.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/MEMORY.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/PLAYBOOK.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/GIT-TREE-LINK.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/SOP.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/SOUL.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/INSTRUCTIONS.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/MASTER_TASK_LIST.md
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/generation/primary.log
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/generation/docs.log
+/Users/edgardelacruz/Desktop/voice-memo-podcast-app/generation/primary-attempt1-404.log
+/Users/edgardelacruz/Desktop/Edgar's AI Apps/SOP-TOKEN-REFRESH-UPSTREAM.md
+/Users/edgardelacruz/Desktop/Edgar's AI App
+

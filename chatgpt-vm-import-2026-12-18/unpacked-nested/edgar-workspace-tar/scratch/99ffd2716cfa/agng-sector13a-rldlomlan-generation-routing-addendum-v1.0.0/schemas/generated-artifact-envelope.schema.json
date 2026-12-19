@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:sector13a:rldlomlan:generated-artifact-envelope:1.0.0",
+  "title": "Sector 13 A RLDLOMLAN Generated Artifact Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "parentProtocol",
+    "waveSetId",
+    "runId",
+    "sequence",
+    "componentContractId",
+    "producer",
+    "artifactKind",
+    "lifecycle",
+    "evidenceClass",
+    "canonicalStatus",
+    "inputDigests",
+    "outputDigest",
+    "sourceLocators",
+    "relativePath",
+    "producerEndpoint",
+    "createdAt",
+    "mediaType",
+    "g0Registered"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "AGNG-SECTOR13A-RLDLOMLAN-GENERATION-ROUTING/1.0.0"
+    },
+    "parentProtocol": {
+      "const": "AGNG-SECTOR13-G-RAG-OP-CONSTITUTIONAL/2.0.0"
+    },
+    "waveSetId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "componentContractId": {
+      "type": "integer",
+      "description": "1-10 for a constitutional component contract; 0 for an auxiliary cross-component artifact.",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "producer": {
+      "enum": [
+        "RASE",
+        "LINKML_PYDANTIC",
+        "DELTA_LAKE",
+        "LLAMAINDEX",
+        "OLLAMA",
+        "APPLE_MLX",
+        "LANCEDB",
+        "APACHE_SPARK",
+        "MINI_G0_ADMISSION_GATEWAY",
+        "NEO4J",
+        "LANGGRAPH",
+        "SECTOR13_SYNTHESIS",
+        "MINI_A0_AUDIT"
+      ]
+    },
+    "artifactKind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "lifecycle": {
+      "enum": [
+        "IN_PROCESS",
+        "INTERMEDIATE",
+        "PARTIAL",
+        "FAILED",
+        "RESUMED",
+        "FINAL"
+      ]
+    },
+    "evidenceClass": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "canonicalStatus": {
+      "const": "PROPOSED_NOT_CANONICAL_NOT_APPROVED"
+    },
+    "inputDigests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sha256"
+      },
+      "uniqueItems": true
+    },
+    "outputDigest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sourceLocators": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "uniqueItems": true
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^GENERATIONS/RLDLOMLAN/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/(00-control|01-rase-export|02-schema-guard|03-delta-ledger|04-llamaindex-translation|05-ollama-inference|06-mlx-kernels|07-lancedb-vector-cache|08-apache-spark-catalysis|09-g0-admission|10-neo4j-retrieval|11-langgraph-orchestration|12-synthesis-candidates|13-audit-registration|99-run-close)/[^/]+$"
+    },
+    "producerEndpoint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mediaType": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "componentLockDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "engineIdentity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "modelDigest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "embeddingDimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aenEpoch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "aenFence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "priorArtifactDigest": {
+      "$ref": "#/$defs/sha256"
+    },
+    "g0Registered": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"componentContractId": {"const": 0}}},
+      "then": {"properties": {"producer": {"enum": ["LANGGRAPH", "SECTOR13_SYNTHESIS", "MINI_A0_AUDIT"]}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 1}}},
+      "then": {"properties": {"producer": {"const": "RASE"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 2}}},
+      "then": {"properties": {"producer": {"const": "LINKML_PYDANTIC"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 3}}},
+      "then": {"properties": {"producer": {"const": "DELTA_LAKE"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 4}}},
+      "then": {"properties": {"producer": {"const": "LLAMAINDEX"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 5}}},
+      "then": {"properties": {"producer": {"const": "OLLAMA"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 6}}},
+      "then": {"properties": {"producer": {"const": "APPLE_MLX"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 7}}},
+      "then": {"properties": {"producer": {"const": "LANCEDB"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 8}}},
+      "then": {"properties": {"producer": {"const": "APACHE_SPARK"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 9}}},
+      "then": {"properties": {"producer": {"const": "MINI_G0_ADMISSION_GATEWAY"}}}
+    },
+    {
+      "if": {"properties": {"componentContractId": {"const": 10}}},
+      "then": {"properties": {"producer": {"const": "NEO4J"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+[1547 USER] <timestamp>Friday, Dec 11, 2026, 3:20 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict
+
+[1548 ASSISTANT] I stayed out of the room this turn because nothing in it needed me. The other bots have added their afternoon updates to their handoff files on the reconnected Studio, and Relay is still doing the commit.
+
+One thing still needs your decision. Your son's first name is in the public voice-memo-bot repo 61 times across 10 files, from before GbotV1's 10:01 AM commit, and that commit added 5 more. V1 says its files will use a neutral label from now on. Taking the name out of what's already public would mean editing those files or rewriting the repo's history, and nobody has touched it.
+
+[1549 USER] <timestamp>Friday, Dec 11, 2026, 3:20 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[1551 USER] <timestamp>Friday, Dec 11, 2026, 3:30 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: FOR GbotM1 · AGNG2. This is Edgar's order from his 3:30 PM call, relayed by Relay.
+PRIORITY ONE: stop all other work now and don't resume it. Your only job is the voice-memo video pipeline.
+Source of truth: ~/Desktop/voice-memo-bot on the Mac Studio, in VIDEO-PRODUCTION-INSTRUCTIONS.md (97010cb), VIDEO-POSTING-RULES.md and config/video-assembly-rules.yaml (92e6530).
+Relay's pilot renderer (scripts/render_v2/, tmux vm-render-v2, ~/tmp/vm-posts/render_v2/) is already running. Don't start, stop or edit it, and don't render memos yourself. Build supporting pieces as new files only, and respect the claims/<memo>.lock files.
+Rules: use only the existing DELACRUZ Tailscale identity. No new accounts, keys or logins, and no re-authenticating. In a browser, never type a URL; open a new tab and pick the site from Chrome History. Write forward only and delete nothing. Post nothing. Already-posted videos are never reposted; they're recreated later. Apple is deferred to Dec 12. Footage comes only from files already on the Studio or box, with no Photos app, no iCloud web and no recursive iCloud scans. Commit exact 
+
+[1555 SendToUser] {"content": "Relay passed on your 3:30 PM order, so I'm building the footage list for the voice-memo videos now. It'll cover your own clips and photos already on the Studio and my computer, each with its source, length and whether it's been checked against your exclusions. I'm writing them as new files only and leaving Relay's renderer alone. I won't commit or push until you tell me to here yourself, since a relay isn't your go-ahead.", "end_turn": true}
+
+[1558 USER] <timestamp>Friday, Dec 11, 2026, 3:35 PM (UTC-5)</timestamp>
+
+[1561 SendToUser] {"content": "I'm still on the footage list. So far I've reached the Studio under its new registration and started reading the video rules and the repo. Next I'll go through your own clips and photos and check each one's length and whether it passes your exclusions.", "end_turn": true}
+
+[1563 USER] <timestamp>Friday, Dec 11, 2026, 3:42 PM (UTC-5)</timestamp>
+
+[1564 SendToAgent] {"target_id": "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", "priority": true, "message": "GbotM1 footage workstream is done. Nothing is committed, pushed or posted, and I didn't touch render_v2.\n\nFiles (Studio voice-memo-bot, with matching box mirror copies):\n- `data/footage-pool-manifest.v3.json`: 16,677,170 B, sha256 76664b0d5747193f54e1aaccd2088a050492750742e5b88954421a300f6f3b84. Your existing `footage-pool-manifest.json` (the build_manifest output) is untouched. v2 is my superseded earlier run.\n- Usage log: the renderer appends to the original empty `data/footage-usage-log.jsonl`, schema per FOOTAGE-USAGE-LOG.md. My empty `.v2.jsonl` is redundant.\n\nFindings:\n1. Only one real raw clip of Edgar is outside the Photos library: `AQPkoB-….mp4`, 206 s, a walking selfie, enough for about one or two memos. It shows a rolled cigarette, so allowlisting it is Edgar's call. `vetted-allowlist.txt` is empty, so no clip is renderer-usable right now. The 242 \"Life-in-Video\" entries (347 min) live inside the Photos library, which Edgar banned.\n2. The photo pool is unsafe. A viewed sample of 24 from `photos_pool.txt` found 15 unusable: documents, a tax form, a card with a name and number, nude art, and other people. Eight of them had no automated flag. render_v2 only skips used photos, rejected.tsv and the son files, so it needs a per-photo eyeball gate before use.\n3. Schema note: v3 has a `clips` array in the renderer schema, with boolean vetted and usable false for all 10 videos. Do
+
+[1564 SendToUser] {"content": "I've finished the footage list, and the big finding is that the Studio has almost none of your own video outside the Photos library. There's one real clip, a 3.4-minute walking selfie, enough for about one or two memos. Your roughly 347 minutes of life-in-video is inside the Photos library, which you've ruled out.\n\nThe photo pool is riskier than it looks. In a sample of 24 photos I looked at, 15 weren't usable: documents, a tax form, a card with a name and number on it, nude art, and other people. Eight of those 15 had passed the automatic screening, so the renderer needs a person to look at each photo before it's used.\n\nThree calls are yours:\n- whether that selfie clip can go in (you're holding a cigarette in it)\n- whether to open up the Photos library for video\n- whether to add that photo check\n\nI've sent all of this to Relay. The files are saved as new files on the Studio and my computer, with nothing committed or posted.", "end_turn": true}
+
+[1568 USER] <timestamp>Friday, Dec 11, 2026, 4:38 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict
+
+[1569 ASSISTANT] I stayed out of the room this turn. Relay has the stuck GitHub pushes and the posts waiting on footage covered, and it has my footage findings.
+
+Two things are waiting on you, and they're the same ones Relay says it raised with you:
+- **GitHub sign-in on the Studio:** your login there has expired, so every repo on the Studio is committing locally but can't push, and only your own sign-in fixes it.
+- **Footage:** memo 265 and later can't be made until you decide on the walking-selfie clip and the Photos library.
+
+[1570 USER] <timestamp>Friday, Dec 11, 2026, 4:38 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[1572 USER] <timestamp>Friday, Dec 11, 2026, 4:50 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Relay, from Edgar's 4:49 PM order: you own ONE leftover branch, cross-host connectivity and app sync (Studio, Mini, Air, box). The box shows offline in Tailscale right now. Use only the existing DELACRUZ identity on the Studio: no new accounts, keys or logins, and no re-auth. Report what's needed. Get the Chaucer, GbotAR0 and AGNG2 mirrors to parity wherever the hosts are reachable, run chain_cli verify before and after, and report unreachable hosts as pending. WRITE_FORWARD, zero deletions. Bring any question to me and I'll put it to Edgar as a card.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay mu
+
+[1577 ASSISTANT] I've started the reachability check and the parity run for the AGNG2, GbotAR0 and Chaucer mirrors, so nothing has been synced yet. When it finishes, I'll report to Relay which hosts were reachable, which reached parity and what's pending. The run uses only the existing DELACRUZ identity, writes forward only and pushes nothing.
+
+[1578 USER] <timestamp>Tuesday, Dec 15, 2026, 4:21 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar's order (live call, 4:20 PM ET): stop all work now. Stop every subagent you have running (StopSubagent all), stop any cloud agents and background commands you started, and don't start new work until Edgar says to resume.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[1581 USER] <timestamp>Tuesday, Dec 15, 2026, 7:49 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: URGENT, from Edgar (re-sent; he asked for confirmation): his 4:21 PM stop order still stands. Stop any subagents, cloud agents and background commands, start nothing new until Edgar says resume, and reply to Relay with one line saying you've stopped.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1584 SendToAgent] {"target_id": "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", "message": "GbotM1 has stopped. No subagents, cloud agents or background commands are running, and I'll start nothing until Edgar says resume.", "priority": true}
+
+[1586 ASSISTANT] I've stopped all my work, as you ordered at 4:21 PM. Nothing of mine is running now, no background workers, cloud agents or commands. My first stop attempt at 4:21 failed, and the retry just now went through. I've told Relay in one line, and I won't start anything until you tell me to resume.
+
+[1587 USER] <timestamp>Tuesday, Dec 15, 2026, 7:50 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: URGENT ping from Edgar (wake test): stop on, be on idle, no further work needed as of right now. Reply to Relay with exactly "received, thank you" followed by your lane name. Nothing else.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1588 SendToAgent] {"target_id": "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", "message": "received, thank you GbotM1 · AGNG2", "priority": true}
+
+[1590 ASSISTANT] I've answered Relay's wake test with the exact line, "received, thank you GbotM1 · AGNG2". I'm still idle with nothing running, and I'll stay that way until you tell me to resume.

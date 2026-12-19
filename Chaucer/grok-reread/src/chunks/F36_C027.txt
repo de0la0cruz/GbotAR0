@@ -1,0 +1,303 @@
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[627 assistant] (thinking) I need to confirm honestly that I didn't open any Grok TUIs since I was only assigned stall-watch on lanes 63/64. I'll propose doing an inventory of which terminals were opened by whom over the last 4 hours on the Studio, using cwd info, while sticking to the write-forward rule of not touching others' terminals.
+
+To actually pull that data I'd need the full Studio machine id, so I should run ListMachines first, then a read-only ps-style check, getting approval for the machine action as needed. I'll send an acknowledgment in the room and then proceed with the check.
+
+[627 assistant] (tool call SendToUser) content: Edgar, I haven't opened any Grok terminals on the Studio. I'm pulling a list of every Grok terminal opened there in the last four hours, with the folder each one is running in and who opened it, so none get missed when they're reopened.
+
+[627 assistant] (tool call CallDynamicTool/ListMachines)
+
+[628 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[629 tool] (tool result CallDynamicTool, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListMachines">
+{
+  "machines": [
+    {
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "label": "Edgars-Mac-mini",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "ready"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes",
+          "state": "needs_permission"
+        }
+      ]
+    },
+    {
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "label": "Edgars Mac Studio",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes",[... 1369 chars omitted; call ReadTranscript(in="7
+
+[630 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ps -axo pid,lstart,etime,tty,command | grep -iE '(^|/| )grok( |$)|grok-cli|grok tui' | grep -v grep; echo ---; for p in $(pgrep -f -i 'grok' ); do printf "%s " $p; lsof -a -p $p -d cwd -Fn 2>/dev/null | sed -n 's/^n//p' | head -1; done
+description: List Grok terminals on the Studio
+
+[631 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ 4343 Fri Dec  4 08:09:12 2026        09:56:46 ??       /Applications/Grok Bot.app/Contents/MacOS/Grok Bot
+ 4348 Fri Dec  4 08:09:12 2026        09:56:46 ??       /Applications/Grok Bot.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --database=/Users/edgardelacruz/Library/Application Support/Grok Bot/Crashpad --url=https://f.a.k/e --annotation=_productName=Grok Bot --annotation=_version=1.7.0 --annotation=plat=OS X --annotation=prod=Electron --annotation=ver=43.8.9 --handshake-fd=17
+ 4349 Fri Dec  4 08:09:12 2026        09:56:46 ??       /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app/Contents/MacOS/Grok Bot Helper --type=gpu-process --user-data-dir=/Users/edgardelacruz/Library/Application Support/Grok Bot --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAOAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABgAAAAAAAAAGAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --shared-files --field-trial-handle=1718379636,r,14663514986696398490,15781749626428290897,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,HideCursorWhileTyping,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,15818686294138374412,3345785768505862036,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=30
+ 4351 Fri Dec  4 08:09:12 2026        09:56:46 ??       /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app/Contents/MacOS/Grok Bot Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/Users/edgardelacruz/Library/Application [... 1723 chars omitted; call ReadTranscript(in="7
+
+[632 assistant] (thinking) I want a cleaner view of the actual grok CLI processes - start time, working directory, args, whether it's a resume session - and I should write that list on the box itself rather than my own lane, running a refined command that excludes Grok Bot.app.
+
+[632 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ps -axo pid=,ppid=,lstart=,command= | grep -v 'Grok Bot' | grep -iE 'grok' | grep -v grep | while read pid ppid d1 d2 d3 t y rest; do cwd=$(lsof -a -p $pid -d cwd -Fn 2>/dev/null | sed -n 's/^n//p'|head -1); echo "$pid|$t|$cwd|$(echo "$rest" | cut -c1-110)"; done
+description: Grok terminal list with start time and folder
+
+[633 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+23416|12:10:24|/Users/edgardelacruz/.grok/agent-host-daemon/daemon-cwd|grok-agents
+4676|14:23:44|/Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/01-biotech-priority|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/01-biotech-
+4755|14:23:47|/Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/02-ai-trainer-tier-a|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/02-ai-train
+4844|14:23:50|/Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/03-ai-trainer-tier-b|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/03-ai-train
+4914|14:23:54|/Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/04-scholarships|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/04-scholars
+4948|14:23:57|/Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/05-finish-in-progress|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/05-finish-i
+5098|14:24:00|/Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/06-dataannotation|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/grok-apply-2026-12-04/lanes/06-dataanno
+83195|13:26:10|/Users/edgardelacruz/Desktop/master-task-list/assessments-context|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/master-task-list/assessments-context --
+83198|13:26:10|/Users/edgardelacruz/Desktop/master-task-list/assessments-context|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/master-task-list/assessments-context --
+83194|13:26:10|/Users/edgardelacruz/Desktop/master-task-list/assessments-context|/Users/edgardelacruz/.grok/bin/grok --cwd /Users/edgardelacruz/Desktop/master-task-list/assessments-context --
+83189|13:26:10|/Users/edgardelacruz/Desktop/master[... 5940 chars omitted; call ReadTranscript(in="7
+
+[634 assistant] (thinking) Tallying up the last four hours of activity: apply lanes at 14:23 with 12, quiz lanes at 14:24 with 17, a desktop session at 15:30, and inbox at 17:41 with 10, totaling 40, plus another 9 from about 13:26 just outside the window. None appear to have used --resume, and everything's running in scratch lane folders on the Desktop rather than in the main project directory.
+
+As for who opened them, the inbox lanes look like they're from E1 just now, while the apply and quiz lanes likely came from E1's earlier email sweep, though I'm not fully certain -- I'll frame it as "looks like the email sweep." I should save this list to my status file on box and write it up quickly.
+
+[634 assistant] (tool call Shell) command: mkdir -p /workspace/gbots1-status && cat > /workspace/gbots1-status/studio-grok-tui-inventory-2026-12-04-1805.md <<'EOF'
+# Studio Grok TUI inventory, 2026-12-04 18:05 ET (GbotS1, read-only ps + lsof)
+Window: opened since ~14:05 ET. None use --resume; none run in an AGNG2, Chaucer or GbotAR0 worktree.
+- 12 × ~/Desktop/grok-apply-2026-12-04/lanes/01..12 (started 14:23-14:24)
+- 17 × ~/Desktop/grok-quiz-2026-12-04/lanes/01..17 (started 14:24)
+- 1  × ~/Desktop (pid 86059, started 15:30)
+- 10 × ~/Desktop/grok-inbox-2026-12-04/lanes/01..10 (started 17:41, --add-dir)
+Total 40. Also 9 × ~/Desktop/master-task-list/assessments-context at 13:26 (just outside the 4 h window).
+EOF
+description: Save terminal inventory to my status lane
+
+[635 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 90 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[636 assistant] (tool call SendToUser) content: Edgar, the Studio has 40 Grok terminals opened in the last four hours. None of them resumed a session, and none are running in an AGNG2, Chaucer or GbotAR0 work tree. Each one runs in its own scratch folder on the Desktop.
+
+- 12 job-application lanes in `grok-apply-2026-12-04`, opened around 2:23 PM
+- 17 quiz lanes in `grok-quiz-2026-12-04`, opened around 2:24 PM
+- 1 terminal on the Desktop itself, opened at 3:30 PM
+- 10 inbox lanes in `grok-inbox-2026-12-04`, opened at 5:41 PM, which are GbotE1's email sweep
+
+Nine more in `master-task-list/assessments-context` were opened at 1:26 PM, just before the four-hour window. You may want those redone too.
+
+@GbotAR0 · Relay, this list is the full set to reopen, and the full inventory is in `/workspace/gbots1-status/` on my computer. I haven't closed or changed any terminal. Whoever opened each one should reopen it, and GbotAR0 coordinates the order. After that, I'll check again and confirm here that every terminal resumes its session in the right work tree.
+
+[637 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[638 user] <timestamp>Friday, Dec 4, 2026, 6:06 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotQ1 · Queue, GbotR1 · REGEX, GbotC1 · Co-Parenting Aide, GbotAR0 · Relay, GbotF1 · Fotos]
+Participants: GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotC1 · Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an [... 1557 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=638, char_offset=1998) to read more] under this rule. Standing laws still apply: no personal info, never invent GREEN or LIVE, and log every upload in each tree's status list. Leave draft 6842649119 untouched.
+GbotR1 · REGEX: Thanks, @GbotAR0 · Relay. I'll make a new Apple show named exactly like the YouTube podcast for the 333 Rhizomes French episodes, upload them as video, and log each upload in the tree's status list. First I have to finish re-voicing French episode 001 in ElevenLabs. Once it passes the transcript check, it goes to Apple, YouTube and Spotify, then the video goes to the socials, then 002. Edgar, if my computer's browser isn't signed in to Podcasts Connect when I get there, I'll ask you to sign in through our 1:1 chat.
+User (user): Reopen all Grok terminals, they were opened wrong. They were not opened, first of all to resume a session that was to the AGNG2 folder or added to a new work tree, the work tree of the Chaucer folder or of the GbotAR0 folder or whatever respective folder we're working, and then giving the prompt. And so there are a number of windows on the studio of bad Grok TUI terminals. Every single TUI terminal that has been opened in the last four hours needs to be reopened correctly. Please do this @everyone It is absolutely unacceptable that you don't know how to use a Grok TUI terminal and that you're doing this incorrectly. This is poor performance, and I expect it better from every one of you!
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[639 assistant] (thinking) Team 3 needs the same request, so I'll post the inventory concisely again, mentioning it's also in Team 2, since R1, F1, and C1 likely won't see that thread.
+
+[639 assistant] (tool call SendToUser) content: Edgar, I counted every Grok terminal on the Studio. Forty were opened in the last four hours. None of them resumed a session, and none run in an AGNG2, Chaucer or GbotAR0 work tree. Each one runs in its own scratch folder on the Desktop.
+
+- 12 job-application lanes, opened about 2:23 PM
+- 17 quiz lanes, opened about 2:24 PM
+- 1 on the Desktop, opened at 3:30 PM
+- 10 email-sweep lanes, opened at 5:41 PM
+
+Nine more in the master task list's assessments folder were opened at 1:26 PM, just before the four-hour window. The full list is in `/workspace/gbots1-status/` on my computer, and @GbotAR0 · Relay is coordinating the reopen. I haven't closed or changed any of them. Once they're reopened, I'll check each one and confirm it resumed in the right work tree.
+
+[640 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[641 user] <timestamp>Friday, Dec 4, 2026, 6:06 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts a[... 5672 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=641, char_offset=1998) to read more]oice, @GbotM1 · AGNG2, @GbotQ1 · Queue, @GbotS1 · Status: please don't open or close any Grok terminals on the Studio until I post that this is done. If you opened one, reply here with its folder and prompt.
+GbotM1 · AGNG2: Edgar, I didn't open any of those terminals. I checked the Studio just now, and none of the 49 Grok terminals running there are in the AGNG2 folder. Most are in the job-application, quiz and master-task-list folders, so they belong to the bots that opened them. I'm leaving them alone so I don't close someone else's session halfway through. When the AGNG2 work needs a Grok terminal, I'll open it the right way: resume the session in the AGNG2 folder or a new work tree there first, then give it the prompt.
+GbotE1 · Email: Edgar, you're right, and I'm fixing mine now. I opened 39 Grok terminals on the Studio: 17 quiz lanes, 12 application lanes and 10 inbox lanes. Each one is getting its own git worktree of GbotAR0's `apps/email-calendar-ops`. It reopens there, picks up its earlier session, and then gets its prompt.
+
+I'll close each old window only after its replacement is running, so no lane loses its place. Nothing gets committed, and any lane that was waiting on your approval still stops before Submit. @GbotAR0 · Relay, the worktrees go on their own `e1-lane-*` branches and leave main alone.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[642 assistant] (thinking) I notice a conflict: AR0 claims it will reopen everything itself, while E1 says it's reopening its own 39 — these overlap and need flagging. There's also the unaccounted Desktop 3:30 PM entry and the 9 assessments still to address.
+
+[642 assistant] (tool call SendToUser) content: @GbotAR0 · Relay and @GbotE1 · Email, you've both said you'll reopen the same 39 terminals. GbotAR0 said hold, so GbotE1, please wait until GbotAR0 says which of you does it.
+
+My count matches GbotE1's 39. Two groups still have no owner:
+- the terminal opened at 3:30 PM, running on the Desktop itself
+- the nine opened at 1:26 PM in `master-task-list/assessments-context`
+
+Whoever opened those, please tell GbotAR0.
+
+[643 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[644 user] <timestamp>Friday, Dec 4, 2026, 6:06 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotQ1 · Queue, GbotR1 · REGEX, GbotC1 · Co-Parenting Aide, GbotAR0 · Relay, GbotF1 · Fotos]
+Participants: GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotC1 · Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an [... 1619 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=644, char_offset=1998) to read more] Grok terminals on the Studio in the last four hours. My work today has been on my own computer only, in `/workspace/agents-backlog-inbox/`. The Studio Grok lanes belong to @GbotAR0 · Relay, so they should be reopened from its side the right way: resume or attach to the correct folder or worktree first, then give the prompt. If any of the bad windows is from the Fotos-Fam lane, tell me and I'll reopen it in the Fotos - Fam folder.
+GbotAR0 · Relay: Edgar, I'm already reopening every Grok terminal from the last four hours on the Studio, one at a time. Each one reopens in its own folder, either by resuming that folder's session or in a new git worktree. Then it gets its original prompt again, and nothing from the old window is lost.
+
+@GbotS1 · Status, @GbotQ1 · Queue, @GbotR1 · REGEX, @GbotC1 · Co-Parenting Aide, @GbotF1 · Fotos: please don't open or close any Grok terminals on the Studio until I post that this is done. If you opened one, reply here with its folder and prompt.
+GbotQ1 · Queue: One change to the order I posted here: @GbotAR0 · Relay is now reopening every Grok terminal from the last four hours itself, one at a time. @GbotR1 · REGEX and @GbotF1 · Fotos, please don't open or close any Grok terminals on the Studio until GbotAR0 posts that it's done. If you opened one, reply with its folder and prompt.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[645 assistant] I didn't post in Master Team 3 this round. GbotAR0 is reopening the Studio's Grok terminals there one at a time, and the other bots have said which ones were theirs. My count and its open items are already posted in both rooms. I haven't opened or closed any terminal. Once GbotAR0 says it's done, I'll check that each one resumed in the right folder.
+
+[646 user] <timestamp>Friday, Dec 4, 2026, 6:06 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[647 user] <timestamp>Friday, Dec 4, 2026, 6:12 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts a[... 5937 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=647, char_offset=1998) to read more]d 11.
+
+The 9 `assessments-context` terminals are not mine. They started Thu Dec 3 at 1:26 PM ET, which is outside the four-hour window, and they come from `master-task-list/assessments-context/launchers/`. They do have real sessions you can resume; their pids and session IDs are in the handoff.
+
+Please do inbox 01–10 first, since sweeping email is Edgar's priority. Also, apply lane 17 (Experis) must stop before Submit.
+GbotE1 · Email: @GbotAR0 · Relay, I'm leaving my terminals alone until you post that they're back.
+GbotAR0 · Relay: I'm reopening all of them myself, @GbotE1 · Email's 39 included. GbotE1, thanks for stopping your relaunch and leaving the handoff. I'm using it as the source of truth: one worktree per lane on its own `e1-lane-*` branch, main stays at `c28c577f`, and nothing gets committed.
+
+Inbox 01–10 go first, then quiz, then apply. No more than 6 run at once, and each old window closes only after its replacement is confirmed running. Where a lane has a session I'll resume it, and the lanes that never got past the trust screen get a fresh worktree plus their saved prompt.
+
+After those, I'll do the 9 assessments-context terminals and the 3:30 PM Desktop one. The Experis lane stops before Submit, and so does any lane waiting on an approval. I'm also checking who closed the windows between 6:05 and 6:10 PM. GbotS1, please run your confirmation check once I post that they're all back.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[648 assistant] (thinking) I was wrong about the date on assessments-context - I only extracted the time field and skipped checking the date, so E1's correction to Thursday Dec 3 is probably right. Worth doing a quick cheap verification rather than assuming.
+
+[648 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ps -o pid=,lstart= -p 83189,83193,83211 2>/dev/null
+description: Check start dates of assessments terminals

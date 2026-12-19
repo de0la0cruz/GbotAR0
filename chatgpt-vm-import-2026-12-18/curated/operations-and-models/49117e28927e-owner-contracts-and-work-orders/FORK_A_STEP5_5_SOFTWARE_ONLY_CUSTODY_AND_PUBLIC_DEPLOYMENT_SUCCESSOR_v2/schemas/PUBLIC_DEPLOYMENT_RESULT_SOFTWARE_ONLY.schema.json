@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:fork-a:public-deployment-result-software-only:v2",
+  "title": "Fork A public deployment result with software-only custody",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "status", "owner", "deploymentId", "fixedIdentity", "lineage", "targets", "digests", "canary", "liveReadback", "stabilization", "security", "recovery"],
+  "properties": {
+    "schemaVersion": {"const": "2.0.0"},
+    "documentClass": {"const": "FORK_A_PUBLIC_DEPLOYMENT_RESULT_SOFTWARE_ONLY_CUSTODY"},
+    "status": {"const": "FORK_A_PUBLIC_DEPLOYMENT_GREEN_SOFTWARE_ONLY_CUSTODY"},
+    "owner": {"const": "Edgar de la Cruz"},
+    "deploymentId": {"type": "string", "minLength": 1},
+    "fixedIdentity": {"type": "object", "minProperties": 4},
+    "lineage": {"type": "object", "minProperties": 5},
+    "targets": {"type": "object", "minProperties": 5},
+    "digests": {"type": "object", "minProperties": 12},
+    "canary": {"type": "object", "minProperties": 10},
+    "liveReadback": {"type": "object", "minProperties": 5},
+    "stabilization": {"type": "object", "minProperties": 5},
+    "security": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["softwareOnlyCustodyGreen", "softwareOnly", "dedicatedHardwareSignerCount", "hardwareCeremonyRequired", "validatorIndependenceGreen", "secretCount"],
+      "properties": {
+        "softwareOnlyCustodyGreen": {"const": true},
+        "softwareOnly": {"const": true},
+        "dedicatedHardwareSignerCount": {"const": 0},
+        "hardwareCeremonyRequired": {"const": false},
+        "validatorIndependenceGreen": {"const": true},
+        "secretCount": {"const": 0}
+      }
+    },
+    "recovery": {"type": "object", "minProperties": 4}
+  }
+}

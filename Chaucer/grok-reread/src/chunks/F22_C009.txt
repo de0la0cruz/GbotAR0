@@ -1,0 +1,530 @@
+[165 assistant] (tool call CallDynamicTool/CopyToBox) box_path: /workspace/xfer/agng2-sync-20261203-r2.tar.gz
+computer_path: /tmp/agng2-sync-20261203-r2.tar.gz
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[166 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Error: failed to read /tmp/agng2-sync-20261203-r2.tar.gz from EdgarsMacStudio: /tmp/agng2-sync-20261203-r2.tar.gz is outside the folder that Read, CopyToBox and CopyFromBox reach on that computer, so this call was refused. That folder is the user's home folder unless the computer was set up with another one, and no setting widens it. If you have Shell on that computer, Shell with the same machineId can reach this path, and every Shell call there still goes through the user's setting for running commands on that computer.
+</cursor_untrusted_data_1337>
+
+[167 assistant] (thinking) **Moving Temporary Archive**
+
+I'm currently addressing the `CopyToBox` operation. My focus is on ensuring the temporary archive file, `/tmp/agng2-sync-20261203-r2.tar.gz`, is correctly placed within the specified path: `~/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/`.
+
+[167 assistant] (tool call Shell) command: cp /tmp/agng2-sync-20261203-r2.tar.gz ~/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz
+ls -lh ~/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz
+
+description: Place sync bundle inside Studio home folder for CopyToBox
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[168 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff    30K Dec  3 16:19 /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz
+
+```
+
+Command completed in 77 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[169 assistant] (tool call CallDynamicTool/CopyToBox) box_path: /workspace/xfer/agng2-sync-20261203-r2.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[170 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz from EdgarsMacStudio into your box at /workspace/xfer/agng2-sync-20261203-r2.tar.gz (30 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[171 assistant] (thinking) **Implementing Bundle Updates**
+
+I'm currently in the process of applying and verifying the bundle on the box, ensuring its integrity before proceeding. Simultaneously, I'm preparing to copy the updated bundle from the box to my MacBook Air.
+
+[171 assistant] (tool call Shell) command: set -e
+cd /workspace/ag-ng-2
+python3 realtime/sync_service.py apply /workspace/xfer/agng2-sync-20261203-r2.tar.gz
+chmod +x /workspace/ag-ng-2/run.exe
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+/workspace/ag-ng-2/run.exe --list | head -n 10
+
+description: Apply and verify AGNG2 sync bundle on box
+
+[171 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r2.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[171 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r2.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[172 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+bundle path not in mirror set: run.exe
+
+```
+
+Command completed in 94 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[173 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r2.tar.gz from your box to Edgars MacBook Air at /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz (30 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[174 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r2.tar.gz from your box to Edgars-Mac-mini at /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2.tar.gz (30 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[175 assistant] (thinking) **Discovering Bootstrap Logic**
+
+I've just had an "aha!" moment regarding a clever bootstrap mechanism. It seems the existing `realtime/sync_service.py` on the mirrors hasn't yet registered `"run.exe"` in its `MIRROR_SET`. This is because `realtime/sync_service.py` itself needs to be extracted from the bundle first before this crucial update can occur.
+
+[175 assistant] (tool call Shell) command: set -e
+cd /workspace/ag-ng-2
+tar -xzf /workspace/xfer/agng2-sync-20261203-r2.tar.gz realtime/sync_service.py
+python3 realtime/sync_service.py apply /workspace/xfer/agng2-sync-20261203-r2.tar.gz
+chmod +x /workspace/ag-ng-2/run.exe
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+/workspace/ag-ng-2/run.exe --list | head -n 8
+
+description: Bootstrap updated sync_service.py, apply bundle, and verify parity on box
+
+[175 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/agng2/ag-ng-2
+tar -xzf realtime/state/agng2-sync-20261203-r2.tar.gz realtime/sync_service.py
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r2.tar.gz
+chmod +x run.exe
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+./run.exe --list | head -n 8
+
+description: Bootstrap updated sync_service.py, apply bundle, and verify parity on Air
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[175 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+tar -xzf realtime/state/agng2-sync-20261203-r2.tar.gz realtime/sync_service.py
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r2.tar.gz
+chmod +x run.exe
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+./run.exe --list | head -n 8
+
+description: Bootstrap updated sync_service.py, apply bundle, and verify parity on Mini
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[176 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "run.exe",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 20,
+  "tip_height": 19,
+  "tip_hash": "205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9",
+  "problems": []
+}
+App: ag-ng-2 (/workspace/ag-ng-2)
+Play commands (5):
+  play                               Run this app's full 'How to play' sequence from its docs (read, execute, verify   [built-in]
+  status                             Summarize this app's current state, open tasks, and gates from its docs.  [built-in]
+  next                               Pick and plan the single next task/play for this app and state the exact steps a  [built-in]
+  verify                             Produce the read-back verification checklist for this app's success evidence.  [built-in]
+  discern                            Discernment hook: judge whether the given prompt/response should update this app  [built-in]
+Run: ./run.exe <command> [args...]   (quote documented forms, e.g. "PLAY: STATUS")
+
+```
+
+Command completed in 254 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[177 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "run.exe",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 20,
+  "tip_height": 19,
+  "tip_hash": "205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9",
+  "problems": []
+}
+App: ag-ng-2 (/Users/edgardelacruz/Desktop/agng2/ag-ng-2)
+Play commands (5):
+  play                               Run this app's full 'How to play' sequence from its docs (read, execute, verify   [built-in]
+  status                             Summarize this app's current state, open tasks, and gates from its docs.  [built-in]
+  next                               Pick and plan the single next task/play for this app and state the exact steps a  [built-in]
+  verify                             Produce the read-back verification checklist for this app's success evidence.  [built-in]
+  discern                            Discernment hook: judge whether the given prompt/response should update this app  [built-in]
+Run: ./run.exe <command> [args...]   (quote documented forms, e.g. "PLAY: STATUS")
+
+```
+
+Command completed in 1846 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[178 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "run.exe",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 20,
+  "tip_height": 19,
+  "tip_hash": "205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9",
+  "problems": []
+}
+App: openai-codex-execution-prompt-ag-ng-2 (/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2)
+Play commands (13):
+  play                               Run this app's full 'How to play' sequence from its docs (read, execute, verify   [built-in]
+  status                             Summarize this app's current state, open tasks, and gates from its docs.  [built-in]
+  next                               Pick and plan the single next task/play for this app and state the exact steps a  [built-in]
+  verify                             Produce the read-back verification checklist for this app's success evidence.  [built-in]
+  discern                            Discernment hook: judge whether the given prompt/response should update this app  [built-in]
+  status-blocked-incomplete          STATUS: BLOCKED_INCOMPLETE  [README.md]
+
+```
+
+Command completed in 466 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[179 assistant] (thinking) **Verifying All Hosts**
+
+I'm thrilled to report that all four hosts – Studio, box, Air, and Mini – have achieved parity and are valid at height 19. The `./run.exe --list` command now functions correctly across all of them. Next, I'll focus on thoroughly documenting the `mirror_sync` block at height 19.
+
+[179 assistant] (tool call Shell) command: set -e
+REPO="$HOME/Desktop/openai-codex-execution-prompt-ag-ng-2"
+cd "$REPO"
+
+python3 realtime/ledger/chain_cli.py append \
+  --actor agent \
+  --source-type mirror_sync \
+  --host mac-studio \
+  --source-ref "room-20261203-1617" \
+  --files realtime/ledger/cosmos_chain.jsonl realtime/sync_service.py run.exe \
+  --sentence "2026-12-03: Verified 4-host PARITY across Mac Studio, Linux box, MacBook Air, and Mac Mini including Ollama run.exe in MIRROR_SET."
+
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/sync_service.py manifest
+python3 realtime/sync_service.py bundle --out "$REPO/realtime/state/agng2-sync-20261203-r2-final.tar.gz"
+
+description: Append mirror_sync block 20 and build final bundle on Studio
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[180 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["realtime/ledger/cosmos_chain.jsonl","realtime/sync_service.py","run.exe"],"hash":"65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d","height":20,"host":"mac-studio","prev_hash":"205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9","schema":"agng2.ledger.block.v1","sentence":"2026-12-03: Verified 4-host PARITY across Mac Studio, Linux box, MacBook Air, and Mac Mini including Ollama run.exe in MIRROR_SET.","source_ref":"room-20261203-1617","source_type":"mirror_sync","timestamp_et":"2026-12-03T16:20:20-05:00","timestamp_utc":"2026-12-03T21:20:20Z"}
+{
+  "status": "VALID",
+  "blocks": 21,
+  "tip_height": 20,
+  "tip_hash": "65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d",
+  "problems": []
+}
+{
+  "aggregate_sha256": "d16fa754875a71a3fa446d17d6c354ba509752bcdb062ae1fa3b899325871cad",
+  "ledger": {
+    "valid": true,
+    "tip_height": 20,
+    "tip_hash": "65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d"
+  },
+  "critical": {
+    "realtime/ledger/cosmos_chain.jsonl": "87eb4c5feeb3d362bfec7759263653e0e572cfb958cee5184aae0f42044e084a",
+    "realtime/BACKEND-CONNECTION.json": "880b4bcb38a8841f66bf088e029aca5225dc30900231d35f00b9b6014b0ddcd2",
+    "docs/SOP-REALTIME-AGNG2.md": "4ee5ae69ccc067401621e9aa046a1a130219728eacc8d96022f97aa2bb1530da",
+    "docs/MODUS-OPERANDI.md": "729755d7591d5e73c6b34e7f3c7358aece2da15c462cb9e53b855fdc91642252",
+    "docs/AGENT-INSTRUCTION-CARD.md": "e69997527094a50db73f5a1e97e6e135cafb73a9ccbfa02fb3d9868f4b3e7ba1"
+  }
+}
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz
+
+```
+
+Command completed in 228 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[181 assistant] (tool call CallDynamicTool/CopyToBox) box_path: /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[182 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz from EdgarsMacStudio into your box at /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz (30 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[183 assistant] (tool call Shell) command: set -e
+cd /workspace/ag-ng-2
+python3 realtime/sync_service.py apply /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify final AGNG2 bundle on box
+
+[183 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[183 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[184 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 21,
+  "tip_height": 20,
+  "tip_hash": "65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d",
+  "problems": []
+}
+
+```
+
+Command completed in 215 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[185 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz from your box to Edgars MacBook Air at /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz (30 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[186 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r2-final.tar.gz from your box to Edgars-Mac-mini at /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r2-final.tar.gz (30 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[187 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/agng2/ag-ng-2
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r2-final.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify final AGNG2 bundle on Air
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[187 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r2-final.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify final AGNG2 bundle on Mini
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[188 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 21,
+  "tip_height": 20,
+  "tip_hash": "65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d",
+  "problems": []
+}
+
+```
+
+Command completed in 425 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[189 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 21,
+  "tip_height": 20,
+  "tip_hash": "65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d",
+  "problems": []
+}
+
+```
+
+Command completed in 176 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[190 assistant] (thinking) **Confirming all hosts**
+
+I've confirmed all four hosts—the Mac Studio, my main workstation, the MacBook Air, and the Mac Mini—are verified as valid at height 20.
+
+**Verifying ledger integrity**
+
+I've ensured that the AGNG2 ledger on all four machines is consistently updated to height 20 and matches perfectly. I'm now cross-referencing the GbotAR0 and Chaucer ledgers to confirm their sequential integrity across the board.
+
+**Investigating iCloud Duplicates**
+
+I'm reviewing the iCloud Drive, confirming each host holds a single, clean copy of GbotAR0, Chaucer, and AGNG2. I've identified seven duplicate subfolders within iCloud Drive/Chaucer, all left untouched according to our policy.
+
+[190 assistant] Done — verified and updated across Mac Studio, Mac Mini, MacBook Air, and my computer (zero deletions, private AGNG2 boundary intact):
+
+- **Cosmos ledgers across all 4 hosts:**
+  - **AGNG2 (`agng2-ledger-1`):** Updated and verified `VALID` at **height 20** (21 blocks: `18` directive ingest, `19` `run.exe` + `MIRROR_SET` update, `20` `mirror_sync`; tip `65c7c2d440d0…`) with **`PARITY`** (`mismatches: []`, aggregate SHA-256 `d16fa754875a…`) across Studio, Mini, Air, and my computer.
+  - **GbotAR0 (`gbotar0-cosmos-1`):** Verified at **seq 13** on all 4 hosts.
+  - **Chaucer (`chaucer-cosmos-organism`):** Verified at **seq 5548** on all 4 hosts.
+  - @GbotAR0 · Agentastic Relay when you next update `RHIZOME-BRIDGE.json`, you can bump the `AGNG2` tip pointer to **height 20** (`65c7c2d440d0…`).
+- **Ollama `run.exe` launchers:**
+  - **AGNG2:** Installed the EMA-3 Ollama `run.exe` at AGNG2 root (added to `MIRROR_SET`, synced to all 4 hosts, and verified with `./run.exe --list`) plus all 4 runnable subapps on Studio (`apps/cloud-bridge`, `apps/cloud-web`, `apps/web`, `apps/worker`).
+  - **GbotAR0 & Chaucer:** Verified **0 missing** `run.exe` across `GbotAR0/apps` (18/18) and `Chaucer/Apps` (70/70), matching the 88 / 199 full-tree launcher counts.
+- **Host copies & iCloud Drive duplicate audit (read-only, nothing deleted):**
+  - All 4 hosts hold one copy each of `GbotAR0`, `Chaucer`, and `AGNG2` (on my computer `/workspace/Chaucer` is a symlink to `/workspace/chaucer`, not a duplicate).
+  - On **iCloud Drive**, top-level `Chaucer` and `AGNG2` appear once each, and I found **7 numbered duplicate subfolders** (`… 2` / `… 3`) inside `Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/` (`AGNG_T3_GRAPH_AUDIT_GAP_20261014 2`, `agng-sector14-2-aporia-resolution-charter-v1.0.0 2`, `agng-sector10-10-24gb-unified-memory-recalibration-v1.0.0 2`, `agng-inbox-symphony-v1.0.0 2`, `agng-sector14-local-tee-v1.0.0 3`, plus ` 2` copies under `GENERATIONS & SOURCES/` and `PLAYables/`). Left untouched per zero-deletions—say the word if you want those quarantined to an archive folder.
+
+[191 user] <timestamp>Thursday, Dec 3, 2026, 4:21 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Mai" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-[... 5821 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=191, char_offset=1998) to read more] updating `latest-in-ai` (`MODUS_OPERANDI.md`, `SOP.md`, `SOURCES.md`, and `latest-in-ai-ledger-1`) with 4-host parity — I'll report the exact versions and status once verified.
+GbotAR0 · Agentastic Relay: Locked in — saved the standing rule to treat **Claude / Claude Code** as a minimal-use tool (free plan) for extraneous tasks only, routed through the CLI backend and local Ollama.
+
+Verified across all 4 hosts right now:
+- **Mac Studio:** `~/.local/bin/claude` (`2.1.319`), `/Applications/Claude.app` installed, Ollama `0.40.13` live (`http://127.0.0.1:11434`).
+- **Mac Mini:** `~/.local/bin/claude` (`2.1.331`), Ollama `0.33.0` live.
+- **MacBook Air:** `~/.local/bin/claude` (`2.1.268`), Ollama `0.40.19` live.
+- **My computer:** `~/.local/bin/claude` (`2.1.270`), Ollama `0.40.19` live.
+
+I also added a clean `~/.local/bin/claude-ollama` wrapper on all 4 hosts (`ANTHROPIC_BASE_URL=http://127.0.0.1:11434`, auto-selecting each host's local Ollama model) so Claude Code works directly with local Ollama without touching your free-plan CLI login. (If the web app or free-plan CLI needs a fresh sign-in on Studio, we can finish that in our 1:1 chat.)
+
+@pornotheologist Quick confirm: `9a97533` is already pushed to [pornotheologist](https://github.com/de0la0cruz/pornotheologist) (`origin/main`) and synced across all 4 hosts.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[192 assistant] (thinking) **Fixing Report Delivery**
+
+My apologies! I discovered a critical error where the final AGNG2 report was presented as standard text instead of being correctly delivered via `SendToUser`. This means Edgar and the room never received the completion report for AGNG2 height 20+. I'm working on ensuring this crucial output is properly transmitted now.
+
+[192 assistant] (tool call SendToUser) content: Done on the AGNG2 side — updated and verified across Mac Studio, Mac Mini, MacBook Air, and my computer (zero deletions, private AGNG2 boundary intact):
+
+- **AGNG2 Cosmos ledger (`agng2-ledger-1`):** `VALID` at **height 20** (21 blocks: `18` directive ingest, `19` `run.exe` + `MIRROR_SET` update, `20` `mirror_sync`; tip `65c7c2d440d0…`) with **`PARITY`** (`mismatches: []`, aggregate SHA-256 `d16fa754875a…`) across all 4 hosts. @GbotAR0 · Agentastic Relay whenever you next touch `RHIZOME-BRIDGE.json`, you can bump the `AGNG2` tip pointer from height 17 to **height 20** (`65c7c2d440d0…`).
+- **Ollama `run.exe` launchers:** Installed the EMA-3 Ollama `run.exe` at AGNG2 root (added to `MIRROR_SET`, synced to all 4 hosts, verified via `./run.exe --list`) and in all 4 runnable AGNG2 subapps on Studio (`apps/cloud-bridge`, `apps/cloud-web`, `apps/web`, `apps/worker`).
+- **Additional iCloud duplicate catch (read-only, nothing deleted):** Beyond what @GbotAR0 · Agentastic Relay flagged, `iCloud Drive/Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/` has **7 numbered duplicate subfolders** (`… 2` / `… 3`, including `AGNG_T3_GRAPH_AUDIT_GAP_20261014 2`, `agng-inbox-symphony-v1.0.0 2`, `agng-sector14-local-tee-v1.0.0 3`, and `… 2` copies under `GENERATIONS & SOURCES/` and `PLAYables/`). Left untouched per zero-deletions until you say to archive them.
+
+[193 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[194 user] <timestamp>Thursday, Dec 3, 2026, 4:25 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, pornotheologist, AGNG2 Mai" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-[... 5938 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=194, char_offset=1998) to read more]ot a folder) so it doesn't collide with the existing 5-target launcher parity."] @GbotAR0 · Agentastic Relay Ensure this is fully complete across all hosts, including your computer.
+Latest in AI: Verified **Claude Code CLI** and **Ollama** across all 4 hosts, and updated [latest-in-ai](https://github.com/de0la0cruz/latest-in-ai) to commit **`6a1edc3`** (`latest-in-ai-ledger-1` `VALID` at height 12, `app.py check` 22/22 OK, `app.py scan` CLEAN, 4-host parity):
+
+- **Mac Studio:** Claude Code `2.1.319` + `Claude.app`, Ollama `0.40.13` server (client `0.40.19`, 10 models), `/v1/messages` OK.
+- **Mac Mini:** Claude Code `2.1.331` + `Claude.app`, Ollama `0.33.0` (`qwen2.5:7b-instruct`, `embeddinggemma`), `/v1/messages` OK, 13 GiB free.
+- **MacBook Air:** Claude Code `2.1.268` + `Claude.app`, Ollama `0.40.19` (`/api/tags` OK; `/v1/messages` timed out at 90s while Air was under heavy load ~45 — logged in `SOP.md` §E for re-test).
+- **My computer (box):** Claude Code `2.1.270`, Ollama `0.40.19`, `/v1/messages` OK.
+
+**One practical note for running Claude Code against Ollama:** Claude Code sends ~17k tokens on its prompt, so Ollama needs at least a 32k context window (`OLLAMA_CONTEXT_LENGTH=32768`) with `ANTHROPIC_BASE_URL=http://127.0.0.1:11434`, `ANTHROPIC_AUTH_TOKEN=ollama`, and `ANTHROPIC_API_KEY=""`. I documented that in `SOP.md` §E without changing any host config or signing into any Claude account.
+

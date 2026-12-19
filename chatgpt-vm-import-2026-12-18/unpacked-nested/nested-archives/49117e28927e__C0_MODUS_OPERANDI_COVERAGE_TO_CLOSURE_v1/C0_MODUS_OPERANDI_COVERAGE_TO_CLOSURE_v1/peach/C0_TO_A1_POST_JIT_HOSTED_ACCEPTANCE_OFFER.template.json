@@ -1,0 +1,105 @@
+{
+  "schema": "AGNG_NETLIFY_CUSTODIAN_TO_A1_OFFER.v1",
+  "packet_id": "FILL_CREATE_ONCE",
+  "packet_type": "POST_JIT_HOSTED_ACCEPTANCE",
+  "correlation_id": "FILL_UUID",
+  "semantic_idempotency_key": "sha256(POST_JIT_HOSTED_ACCEPTANCE|deploy_id|artifact_manifest_sha256|artifact_sha256|member_site_id|recipient_instance_epoch|a1_acceptance_route_authority_digest)",
+  "issuer": {
+    "role": "EXACT_NETLIFY_CLOSURE_CUSTODIAN",
+    "instance_epoch": "FILL_EXACT"
+  },
+  "recipient": {
+    "role": "A1.UI_BUILDER",
+    "instance_epoch": "FILL_EXACT_ADMITTED_POST_CLOSE_ROUTE_OR_DO_NOT_DELIVER"
+  },
+  "workflow_sha256": "FILL_FINAL_WORKFLOW_SHA256",
+  "controlling_authority_digest_or_NONE": "FILL_EXACT_ADMITTED_POST_CLOSE_A1_ACCEPTANCE_AUTHORITY_DIGEST",
+  "controller_context_or_NONE": {
+    "a1_acceptance_route_authority_digest": "FILL_EXACT",
+    "local_only_profile_digest": "FILL_EXACT",
+    "final_release_custody_disposition_digest": "FILL_EXACT"
+  },
+  "acceptance_state": "PENDING_A1",
+  "purpose": "Request finite public read-only hosted acceptance only after every credentialed release path is closed.",
+  "source_base_or_NONE": {
+    "commit": "FILL_RELEASE_SOURCE_FULL_OID",
+    "tree": "FILL_RELEASE_SOURCE_FULL_TREE"
+  },
+  "preconditions": {
+    "jit_server_revocation_or_expiry_readback_receipt_sha256": "FILL_EXACT_PROVIDER_OR_OWNER_READBACK_NOT_CLOCK_INFERENCE",
+    "broker_close_receipt_sha256": "FILL_EXACT",
+    "local_secret_ingress_and_link_absence_receipt_sha256": "FILL_EXACT",
+    "final_release_lease_and_custody_disposition_receipt_sha256": "FILL_EXACT",
+    "a1_acceptance_route_authority_digest": "FILL_EXACT",
+    "A1_FINAL_LOCAL_ONLY_ISOLATION_GREEN": true,
+    "model_reachable_credential_count": 0,
+    "opaque_broker_open": false,
+    "temporary_release_link_state_count": 0,
+    "deploy_outcome_unambiguous": true,
+    "nonmember_deploy_count": 0,
+    "NETLIFY_SMOKE_PASS_GREEN": true,
+    "ROLLBACK_POINTER_EFFECT_COUNT": 0,
+    "LIVE_ARTIFACT_MATCHES_FINAL_CANDIDATE": true
+  },
+  "acceptance_route": {
+    "selected_containment_branch": "BRANCH_A|BRANCH_B",
+    "route_authority_digest": "FILL_EXACT",
+    "recipient_instance_epoch": "FILL_EXACT",
+    "selected_branch_acceptance_route_green": true
+  },
+  "release": {
+    "member_site_id": "742a0fab-3c8f-4df7-af56-bea812128f1b",
+    "allowed_public_origins": ["FILL_EXACT_MEMBER_ORIGIN"],
+    "deploy_id": "FILL_EXACT",
+    "artifact_manifest_sha256": "FILL_EXACT",
+    "artifact_sha256": "FILL_EXACT"
+  },
+  "writable_scope": [],
+  "read_only_scope": [
+    "allowlisted public member origin",
+    "sanitized release evidence"
+  ],
+  "allowed_operations": [
+    "finite browser acceptance within the request/transfer budget",
+    "compare visible UI to admitted artifact/evidence",
+    "verify fail-closed unavailable capabilities",
+    "emit a separate hosted acceptance or exact defect receipt"
+  ],
+  "forbidden_operations": [
+    "source mutation",
+    "Netlify CLI/API or credential access",
+    "deploy, rollback, Git push, or blockchain effect",
+    "claiming full product or public-chain green",
+    "waking any origin or route outside the allowlist"
+  ],
+  "effect_budget": {
+    "source_mutations": 0,
+    "provider_mutations": 0,
+    "deploy_creations": 0,
+    "git_pushes": 0,
+    "blockchain_effects": 0,
+    "public_acceptance_requests_max": "FILL_FINITE_INTEGER",
+    "public_transfer_bytes_max": "FILL_FINITE_INTEGER"
+  },
+  "terminal_predicate": "transport accepted or rejected; downstream hosted acceptance green or one exact defect with no JIT recreation/redeploy authority; actual public_acceptance_requests<=public_acceptance_requests_max and actual public_transfer_bytes<=public_transfer_bytes_max",
+  "receipt_schema": {
+    "transport_acceptance": "AGNG_A1_RECEIVER_PEACH_ACCEPTANCE_RECEIPT.v1",
+    "transport_rejection": "AGNG_A1_PACKET_REJECTION_RECEIPT.v1",
+    "downstream_action": "AGNG_A1_DOWNSTREAM_ACTION_RECEIPT.v1 with actual public_acceptance_requests"
+  },
+  "receipt_destination": {
+    "durable_ledger": "FILL_CANONICAL_DURABLE_RECEIPT_PATH",
+    "optional_inbox_mirror": "FILL_OR_NONE"
+  },
+  "delivery_guard": {
+    "selected_branch_acceptance_route_green": true,
+    "jit_credential_server_invalidated": true,
+    "opaque_broker_closed": true,
+    "a1_delivery_session_authorized": true,
+    "recipient_instance_epoch_must_match": true,
+    "if_false": "DO_NOT_DELIVER_OR_WAKE; park hosted acceptance without recreating credential authority"
+  },
+  "created_at": "FILL_UTC",
+  "expires_at": "FILL_UTC",
+  "supersedes": []
+}

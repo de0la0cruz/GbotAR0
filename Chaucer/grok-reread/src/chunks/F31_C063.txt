@@ -1,0 +1,452 @@
+[4796 assistant] (tool call Shell) command: ls -l ~/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md ~/Desktop/voice-memo-count-dashboard/ACTION-LOG.md
+echo '======= ACTION LOG tail ======='
+tail -40 ~/Desktop/voice-memo-count-dashboard/ACTION-LOG.md
+echo '======= AUDIT doc tail ======='
+tail -60 ~/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md
+echo '======= prompt 239 head ======='
+sed -n '1,40p' "$HOME/Desktop/AGNG-Posting/state/runs/20261209T101550-vm239-facebook/prompt.txt"
+echo '======= ext_job ======='
+cat "$HOME/Desktop/AGNG-Posting/state/runs/20261209T101550-vm239-facebook/ext_job.json"
+echo
+cat "$HOME/Desktop/AGNG-Posting/state/runs/20261209T102402-vm241-facebook/ext_job.json"
+echo
+echo '======= old STOP drivers ======='
+ls -la ~/tmp/vm-posts/codex-fb/STOP ~/tmp/vm-posts/codex-ig-edgar/STOP ~/tmp/vm-posts/codex-truth/STOP 2>&1 | head
+
+description: Read posting audit notes and today's job prompts
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4796 assistant] (tool call GetDynamicTools/SearchTranscripts) toolName: SearchTranscripts
+
+[4797 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff  486243 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md
+-rw-r--r--@ 1 edgardelacruz  staff     579 Dec  9 10:09 /Users/edgardelacruz/Desktop/voice-memo-count-dashboard/ACTION-LOG.md
+======= ACTION LOG tail =======
+# Voice-memo project action log
+
+From December 9, 2026, record each post, count change, agent assignment, and file created as a commit in this tree.
+
+| Time ET | Action |
+|---|---|
+| 10:05 AM | Inventory file created on the Studio Desktop. Archive total 2,315. |
+| 10:06 AM | Count app and dashboard copied onto the Studio Desktop. |
+| 10:06 AM | Cross-check status file written. No Dec 9 posts. |
+| 10:07 AM | Live dashboard opened in Safari, with YouTube podcast, Spotify podcast, and Apple Podcasts at 0. |
+| 10:10 AM | Link recorded to Edgar's AI Apps and the AGNG2 trees. |
+======= AUDIT doc tail =======
+- 2026-12-07 1:05 PM ET · memo 200 · youtube · https://youtu.be/-7mr_y4uL68 · posted from: Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · YouTube Studio upload in Edgar's Google Chrome (Default profile) · video: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm200-youtube/vm200_youtube_fresh.mp4 (fresh never-used thematic photo per post (Edgar 2026-12-06): planned photo + the pack video's own audio, copied; fresh_photo.py)
+- 2026-12-07 1:15 PM ET · memo 221 · facebook · https://www.facebook.com/reel/1672680000990798 · posted from: Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · Edgar's Google Chrome (Default profile 'Edgar', real pid, not an automation Chrome) · video: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm221-facebook/vm221_facebook_fresh.mp4 (fresh never-used thematic photo per post (Edgar 2026-12-06): planned photo + the pack video's own audio, copied; fresh_photo.py)
+- 2026-12-07 1:26 PM ET · memo 221 · x · https://x.com/pornoth[... 2527 chars omitted; call ReadTranscript(in="3
+
+[4798 tool] (tool result GetDynamicTools, 2673 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"SearchTranscripts","description":"Search earlier conversation transcripts, even long ago, for what was said and who said it. Results never include reasoning or tool calls. Don't mention reading your own transcripts. Say you remember things instead. Messages rank by words shared with `query`. When none share a word, as with a short id like a ticket number, it returns the messages that contain `query`'s exact text. Each match names its position for ReadTranscript around=<position>. A result with more matches or older messages left gives a `cursor` for the next page. Pass `in=\"session\"` for this session alone, or omit `in` to search this and your other sessions from the last 14 days. Omit `query` for newest-first messages. For what you and the user worked on, pass `with=\"user\"` and `after`.","inputSchema":{"type":"object","properties":{"query":{"type":"string","minLength":1,"description":"Words to look for in what was said, or the name of who said it. Omit to get all messages by recency, newest first."},"in":{"type":"string","description":"Which transcript to search. Omit it, the default, for this and your other recent sessions together, or pass \"session\" for this session only, or a session_id from your sessions list, the id of another agent that the same user owns, from your agent directory, or the Agent ID of a background subagent that you dispatched with Subagent. Each Slack thread, Slack DM and app chat is its own session, and what you said in one won't appear in another."},"with":{"type":"array","items":{"type":"string","minLength":1},"minItems":1,"maxItems":5,"description":"Filter cross-session searches to sessions where every listed person spoke while still searching all speakers there. Pass \"user\" for this turn's sender. Otherwise pass a speaker's ID copied exactly from beside them, such as cu:48213907, or a mentioned ID, such as slack:U0123ABCD, which also matches its linked Cursor account."},"after":{"type":"string","minLength":1,"descr
+
+[4800 assistant] (tool call CallDynamicTool/SearchTranscripts) query: voice memo posting Facebook
+after: 2026-12-09
+limit: 20
+
+[4800 assistant] (tool call Shell) command: python3 - << 'PY'
+import os
+p=os.path.expanduser("~/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md")
+text=open(p, errors='replace').read().splitlines()
+print("lines", len(text))
+hits=[(i+1,l) for i,l in enumerate(text) if "2026-12-09" in l or "Dec 9" in l]
+print("hits", len(hits))
+for i,l in hits[-20:]:
+    print(i, l[:500])
+print("--- tail 8 ---")
+for l in text[-8:]:
+    print(l[:400])
+PY
+echo '======= old stops ======='
+for f in ~/tmp/vm-posts/codex-fb/STOP ~/tmp/vm-posts/codex-ig-edgar/STOP ~/tmp/vm-posts/codex-truth/STOP; do echo "-- $f"; cat "$f"; echo; done
+echo '======= retry scripts ======='
+for f in attach.js attach241.js v.js v2.js st.js st2.js list.js nav.js; do echo "-- $f"; cat ~/tmp/vm-posts/retry-20261209-gbot/$f; echo; done
+
+description: Check audit doc and retry scripts for lane scope
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4800 assistant] (tool call Shell) command: ls -lt /workspace/*.md 2>/dev/null | head -25
+echo '======= kill broad search if running ======='
+ps -p 3669910 -o pid,etime,command 2>/dev/null || echo done
+
+description: List recent box notes and check search job
+
+[4801 tool] (tool result CallDynamicTool, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="SearchTranscripts">
+11 matches for "voice memo posting Facebook" in this session (20 messages searched, ranked by shared words):
+- this session, position 65226 at 2026-12-09T10:02:20-05:00 (GbotAR0 · Relay, agent:3995d7b1-122f-4cc4-bf5c-62affc0f9dfa) …finished and parked until a new batch is created. Do not resume it. The sole priority is the entire voice-memo video archive. GbotV1 owns that lane end to end. Do not start duplicate voice-memo posts on Facebook. If a login wall appears, Edgar's workaround is a new tab, type the site address, and cl…
+- this session, position 65224 at 2026-12-09T09:56:05-05:00 (assistant) GbotAR0 asked me to start posting voice memos on the Facebook AntiGod NotGod page, saying you put voice-memo posting ahead of Rhizome posting at 9:54 AM. I haven't posted anything, because I don't have that instruction from you directly. The French 001 video is still waiting on your review of the st…
+- this session, position 65223 at 2026-12-09T09:56:05-05:00 (assistant) I'm holding the Facebook AntiGod NotGod voice-memo lane. I don't have Edgar's own words assigning me those posts, and I won't publish on a relayed approval. Nothing has been posted. I'm asking Edgar directly, and I'll start only if he confirms. Rhizome posting stays untouched.
+- this session, position 65222 at 2026-12-09T09:55:48-05:00 (GbotAR0 · Relay, agent:3995d7b1-122f-4cc4-bf5c-62affc0f9dfa) Edgar put voice-memo posting ahead of Rhizome posting at 9:54 AM ET today. Rhizome posting stays queued behind it. Do not start Rhizome posts. Your lane, start now, do not wait on another bot: voice memos on the Facebook AntiGod NotGod page only. Shared brief: /workspace/voice-memo-parallel-dispatch…
+- this session, position 65227 at 2026-12-09T10:25:37-05:00 (GbotAR0 · Relay, agent:3995d7b1-122f-4cc4-bf5c-62affc0f9dfa) …inished agent take the next item. RCA and WRITE_FORWARD. Your task this cycle: RCA why the only new voice-memo posts today are Facebook m[... 195 chars omitted; call ReadTranscript(in="3c
+
+[4802 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+lines 1959
+hits 2
+1958 - 2026-12-09 10:16 AM ET · memo 239 · facebook · https://www.facebook.com/reel/1979712913441387 · posted from: Mac Studio · adapter chrome_applescript_gbot · video: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook/vm239_facebook_fresh.mp4 (other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook)
+1959 - 2026-12-09 10:24 AM ET · memo 241 · facebook · https://www.facebook.com/reel/1459467499185589 · posted from: Mac Studio · adapter chrome_applescript_gbot · video: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/vm241_facebook_fresh.mp4 (other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook)
+--- tail 8 ---
+- 2026-12-08 2:24 PM ET · memo 238 · x · https://x.com/pornotheologist/status/2130382711076298798 · posted from: Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · Edgar's Google Chrome (Default profile 'Edgar', real pid, not an automation Chrome) · video: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm238-x/vm238_x_fresh.mp4 (fresh never-used thematic photo per po
+- 2026-12-08 2:27 PM ET · memo 214 · youtube · https://youtu.be/eK-Uy4it_3Y · posted from: Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · YouTube Studio upload in Edgar's Google Chrome (Default profile) · video: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm214-youtube/vm214_youtube_fresh.mp4 (fresh never-used thematic photo per post (Edgar 2026-12-06): planne
+- 2026-12-08 2:35 PM ET · memo 238 · facebook · https://www.facebook.com/reel/2161868861361997 · posted from: Mac Studio · Claude Code (Opus 5.5) session · Claude in Chrome extension · Edgar's Google Chrome (Default profile 'Edgar', real pid, not an automation Chrome) · video: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm238-facebook/vm238_facebook_fresh.mp4 (fresh never-used thematic p
+- 2[... 2901 chars omitted; call ReadTranscript(in="3
+
+[4803 tool] (tool result Shell, 3009 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r-- 1 box box   4558 Dec  9 10:18 /workspace/vm-starlink-link-rca.md
+-rw-r--r-- 1 box box  45044 Dec  9 10:02 /workspace/edgars-ai-apps-audit-2026-12-09.md
+-rw-r--r-- 1 box box   3244 Dec  9 09:55 /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+-rw-r--r-- 1 box box   4543 Dec  9 09:52 /workspace/mtl-slice-01.md
+-rw-r--r-- 1 box box   4860 Dec  9 09:52 /workspace/mtl-slice-02.md
+-rw-r--r-- 1 box box   4726 Dec  9 09:52 /workspace/mtl-slice-03.md
+-rw-r--r-- 1 box box   4727 Dec  9 09:52 /workspace/mtl-slice-04.md
+-rw-r--r-- 1 box box   4767 Dec  9 09:52 /workspace/mtl-slice-05.md
+-rw-r--r-- 1 box box   5335 Dec  9 09:52 /workspace/mtl-slice-06.md
+-rw-r--r-- 1 box box   5141 Dec  9 09:52 /workspace/mtl-slice-07.md
+-rw-r--r-- 1 box box   5819 Dec  9 09:52 /workspace/mtl-slice-08.md
+-rw-r--r-- 1 box box   7334 Dec  9 09:52 /workspace/mtl-slice-09.md
+-rw-r--r-- 1 box box   6773 Dec  9 09:52 /workspace/mtl-slice-10.md
+-rw-r--r-- 1 box box   7287 Dec  9 09:52 /workspace/mtl-slice-11.md
+-rw-r--r-- 1 box box   8141 Dec  9 09:52 /workspace/mtl-slice-12.md
+-rw-r--r-- 1 box box   6426 Dec  9 09:52 /workspace/mtl-slice-13.md
+-rw-r--r-- 1 box box  11987 Dec  9 09:52 /workspace/mtl-slice-14.md
+-rw-r--r-- 1 box box  14021 Dec  9 09:52 /workspace/mtl-slice-15.md
+-rw-r--r-- 1 box box   9647 Dec  9 09:52 /workspace/mtl-slice-16.md
+-rw-r--r-- 1 box box  17738 Dec  9 09:52 /workspace/mtl-chat-part-1.md
+-rw-r--r-- 1 box box  17419 Dec  9 09:52 /workspace/mtl-chat-part-2.md
+-rw-r--r-- 1 box box  19944 Dec  9 09:52 /workspace/mtl-chat-part-3.md
+-rw-r--r-- 1 box box  20900 Dec  9 09:52 /workspace/mtl-chat-part-4.md
+-rw-r--r-- 1 box box  17428 Dec  9 09:52 /workspace/mtl-chat-part-5.md
+-rw-r--r-- 1 box box  18300 Dec  9 09:52 /workspace/mtl-chat-part-6.md
+======= kill broad search if running =======
+    PID     ELAPSED COMMAND
+3669910       00:36 /usr/bin/bash -O extglob -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/null || { builtin pri
+
+[4805 assistant] (tool call Shell) command: # stop the broad background search if still going
+if ps -p 3669910 >/dev/null 2>&1; then kill 3669910 2>/dev/null || true; echo killed; else echo search-already-done; fi
+echo '======= shallow today reports ======='
+find /workspace -maxdepth 2 -type f -newermt '2026-12-09 09:54' \( -name '*.md' -o -name '*.txt' \) -printf '%TH:%TM %s %p\n' 2>/dev/null | sort
+echo '======= dirs today ======='
+find /workspace -maxdepth 1 -type d -newermt '2026-12-09 09:50' -printf '%TH:%TM %p\n' | sort
+
+description: Find today's voice-memo lane reports on box
+
+[4805 assistant] (tool call Shell) command: echo '======= studio docs today ======='
+ls -lt ~/Desktop/voice-memo-bot/docs | head -15
+echo '======= tmp vm-posts top today ======='
+find ~/tmp/vm-posts -maxdepth 2 -type f -newermt '2026-12-09 09:50' -print 2>/dev/null | head -60
+echo '======= df ======='
+df -h / | tail -1
+echo '======= chrome pid ======='
+ps -p 32002 -o pid,lstart,command 2>&1 | head -3
+echo '======= facebook ledger posted set around 239 ======='
+python3 - << 'PY'
+import json, os
+from collections import defaultdict
+p=os.path.expanduser("~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl")
+posted=defaultdict(set)
+holds=[]
+for line in open(p):
+    r=json.loads(line)
+    if r.get("event")=="posted" and r.get("url") and r.get("memo") is not None:
+        posted[r.get("platform")].add(int(r["memo"]))
+    if r.get("event") in ("hold","blocked","blocker","platform_blocked"):
+        holds.append(r)
+print("platforms", {k:len(v) for k,v in sorted(posted.items())})
+for plat in ["facebook","x","instagram_pure_atheologist","instagram_edgar.dela.cruz","threads","bluesky","youtube","truthsocial"]:
+    s=posted.get(plat,set())
+    missing=[m for m in range(230,256) if m not in s]
+    print(plat, "count", len(s), "missing 230-255", missing, "has239", 239 in s, "has241", 241 in s)
+print("--- holds ---")
+for r in holds:
+    print(json.dumps({k:r.get(k) for k in ("ts_et","event","memo","platform","reason","note","status") if k in r}, ensure_ascii=False)[:400])
+PY
+
+description: Check platform gaps, holds, and Chrome state
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[4806 tool] (tool result Shell, 2086 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+killed
+======= shallow today reports =======
+09:55 3244 /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+09:57 2997 /workspace/edgars-ai-apps-gather/audit-head.md
+10:00 1244 /workspace/vmb1-20261209/COMBINED-RECEIPT-DRAFT.md
+10:00 2925 /workspace/vmb1-20261209/NEXT-UNPOSTED-20261209.md
+10:00 3370 /workspace/vmb1-20261209/MANIFEST.md
+10:02 10878 /workspace/edgars-ai-apps-gather/audit-tail.md
+10:02 2019 /workspace/gbots1-status/truthsocial-lane-check-2026-12-09.md
+10:02 45044 /workspace/edgars-ai-apps-audit-2026-12-09.md
+10:02 7414 /workspace/pornotheology-analytics/trajectory-2026-12-09.md
+10:02 8739 /workspace/pornotheology-analytics/handoff-posting-practices-2026-12-09.md
+10:03 395 /workspace/youtube-vm-2026-12-09/vm016-caption.txt
+10:04 3435 /workspace/vmb1-20261209/PROGRESS-20261209-1005.md
+10:04 559 /workspace/voice-memo-count-dashboard/README.md
+10:09 1750 /workspace/voice-memo-count-dashboard/GIT-TREE-LINK.md
+10:09 579 /workspace/voice-memo-count-dashboard/ACTION-LOG.md
+10:18 4558 /workspace/vm-starlink-link-rca.md
+10:24 25935 /workspace/agents-monitor-feed/AGENTS-WORK.md
+10:24 6998 /workspace/agents-monitor-feed/APPS.md
+10:26 2633 /workspace/gbots1-status/status-board-2026-12-09-1026.md
+10:26 32512 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+10:27 30750 /workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md
+10:27 4875 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+======= dirs today =======
+09:57 /workspace/agent-backlog
+10:02 /workspace/edgars-ai-apps-gather
+10:02 /workspace/pornotheology-analytics
+10:02 /workspace/voice-memo-completeness-2026-12-09
+10:04 /workspace/vmb1-20261209
+10:04 /workspace/youtube-vm-2026-12-09
+10:06 /workspace/vm-count-studio-copy
+10:09 /workspace/voice-memo-count-dashboard
+10:18 /workspace
+10:22 /workspace/mirrors
+10:24 /workspace/agents-monitor-feed
+10:26 /workspace/gbots1-status
+
+```
+
+Command completed in 261 ms.
+
+Shell state (cwd, env vars) persists for subsequen
+
+[4807 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= studio docs today =======
+total 1376
+-rw-r--r--@ 1 edgardelacruz  staff  486243 Dec  9 10:24 VM-POSTING-AUDIT.md
+-rw-r--r--@ 1 edgardelacruz  staff   21286 Dec  8 14:37 VM-PHOTO-LEDGER.md
+-rw-r--r--@ 1 edgardelacruz  staff    6506 Dec  7 20:36 POSTING-BACKLOG-2026-12-06.md
+-rw-r--r--@ 1 edgardelacruz  staff    9917 Dec  7 13:17 MODUS-OPERANDI.md
+-rw-r--r--@ 1 edgardelacruz  staff    2469 Dec  7 08:46 SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+-rw-r--r--@ 1 edgardelacruz  staff    6866 Dec  5 13:18 OLLAMA-HANDOFF-2026-12-05.md
+-rw-r--r--@ 1 edgardelacruz  staff    5090 Dec  5 13:15 SOP-YOUTUBE-MANUAL-UPLOAD.md
+drwxr-xr-x@ 5 edgardelacruz  staff     160 Dec  4 14:53 podcast
+-rw-r--r--@ 1 edgardelacruz  staff   72662 Dec  4 12:50 POSTING-AUDIT-2026-12-04.md
+-rw-r--r--@ 1 edgardelacruz  staff    1358 Dec  3 21:31 vmb-heartbeat.service.example
+-rw-r--r--@ 1 edgardelacruz  staff    1883 Dec  3 21:30 narration-policy.v1.json
+-rw-r--r--@ 1 edgardelacruz  staff     969 Dec  3 21:30 narration-account-observation.20261204T0055Z.json
+-rw-r--r--@ 1 edgardelacruz  staff    7130 Dec  3 21:30 NARRATION_POLICY.v1.md
+-rw-r--r--@ 1 edgardelacruz  staff    2565 Dec  3 19:44 SOP-ELEVENLABS-VOICE.md
+======= tmp vm-posts top today =======
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/st2.js
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/c_ab
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/attach241.js
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/st.js
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/c_ac
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/clicktxt.sh
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/play.js
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/RETRY-20261209.md
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/run.scpt
+/Users/edgardelacruz/tmp/vm-posts/retry-20261209-g[... 9285 chars omitted; call ReadTranscript(in="3
+
+[4808 assistant] (tool call Read) path: /workspace/gbots1-status/status-board-2026-12-09-1026.md
+
+[4808 assistant] (tool call Read) path: /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+
+[4808 assistant] (tool call Shell) command: python3 - << 'PY'
+import os
+p="/workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md"
+text=open(p, errors='replace').read().splitlines()
+print("lines", len(text), "mtime")
+# print headings and dec9 mentions
+for i,l in enumerate(text,1):
+    if l.startswith("#") or "10:2" in l or "239" in l or "241" in l or "today" in l.lower() or "Facebook" in l and "Dec 9" in l:
+        if i<80 or "2026-12-09" in l or l.startswith("#"):
+            print(f"{i}: {l[:240]}")
+PY
+echo '======= platform name variants ======='
+
+description: Scan updated completeness report headings
+
+[4809 tool] (tool result Read, 3057 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# GbotS1 status board — Wed Dec 9, 2026, 10:26 AM ET
+     2|
+     3|Read-only check. GbotS1 posted nothing and did not drive Studio Chrome.
+     4|
+     5|## Studio ledger
+     6|
+     7|Source: Mac Studio ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl, last written 10:24:02 AM ET, 2,134 rows. AGNG-Posting state/results.jsonl has the same two new rows.
+     8|
+     9|Today, both Facebook, AntiGod NotGod, adapter chrome_applescript_gbot, Mac Studio:
+    10|- Memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387, video_bytes 2,644,155. File on disk matches that size.
+    11|- Memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589, video_bytes 804,745. File on disk matches that size.
+    12|
+    13|Memo 240 is held (Dec 5, 11:26 AM ET): [child]-tagged still, not posted.
+    14|
+    15|The ledger names the adapter, not the bot. It does not say which agent posted.
+    16|
+    17|Last posted event per platform:
+    18|- Facebook: memo 241, Dec 9 10:24 AM ET
+    19|- X: memo 239, Dec 8 2:37 PM ET
+    20|- Instagram @pure_atheologist: memo 235, Dec 8 2:35 PM ET
+    21|- YouTube: memo 215, Dec 8 2:37 PM ET
+    22|- Bluesky: memo 246, Dec 5 9:39 PM ET
+    23|- Truth Social: memo 171, Dec 5 6:19 AM ET, https://truthsocial.com/@daidalos/posts/117733422315125142
+    24|- Instagram @edgar.dela.cruz: no event named posted; last URL row is memo 130, Dec 5 12:27 PM ET
+    25|- Threads: no event named posted; last URL row is memo 158, Dec 5 12:27 PM ET
+    26|
+    27|Studio Chrome process started 10:10 AM ET. Studio data volume about 16 GiB free.
+    28|
+    29|STOP_bluesky, STOP_threads, and STOP_truthsocial are in AGNG-Posting/state/control/cleared-2026-12-09 (folder time 10:12 AM ET). They are no longer in the control folder itself.
+    30|
+    31|## Assignments
+    32|
+    33|From /workspace/agent-backlog/parallel-backlog-2026-12-09.md, 10:25 AM ET. These are assignments in that file, not proof each agent is running:
+    34|
+    35|- GbotV1:
+
+[4810 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Parallel backlog — Dec 9, 2026, 10:25 AM ET
+     2|
+     3|Edgar, private chat and voice, 10:24 AM ET: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD. Do not wait for Edgar between cycles.
+     4|
+     5|## Specific task
+     6|
+     7|Voice-memo posting stays ahead of Rhizome posting. Rhizome stays queued.
+     8|
+     9|Studio ledger at 10:24 AM ET:
+    10|- Facebook memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387
+    11|- Facebook memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589
+    12|
+    13|Studio Chrome is in use by the Facebook posting lane. Other agents must not drive that Chrome.
+    14|
+    15|## First cycle, one task each
+    16|
+    17|| Agent | Task this cycle | Mode |
+    18||---|---|---|
+    19|| GbotV1 · Voice | Continue voice-memo posting on the Studio. Do not repost 239 or 241. | posting owner |
+    20|| GbotQ1 · Queue | Keep this backlog. When an agent reports finished, give it the next open item that does not conflict. Log steals. | queue |
+    21|| GbotS1 · Status | Read-only status of each agent's current task and the posting ledger. | status |
+    22|| GbotE1 · Email | Continue the Gmail and iCloud sweep. Do not post to Threads on this relay. | own lane |
+    23|| GbotL1 · Latest | Read-only check of whether voice-memo podcast shows exist on YouTube, Spotify, and Apple Podcasts. Do not create them while Chrome is posting. | read-only |
+    24|| GbotM1 · AGNG2 | Read-only AGNG-2 link check for the voice-memo and vm-starlink-link projects. Do not post Instagram. | read-only |
+    25|| GbotR1 · REGEX | RCA why only Facebook has new posts today. Do not drive Studio Chrome. | RCA |
+    26|| GbotF1 · Fotos | Read-only completenes[... 1489 chars omitted; call ReadTranscript(in="3
+
+[4811 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+lines 316 mtime
+1: # Voice-memo posting completeness cross-check
+5: # REFRESH — Dec 9, 2026 ~10:27 AM ET
+7: Studio ledgers were rewritten at **Dec 9, 2026 10:24 AM ET**. Compared with the 10:02 AM ET copies, each ledger gained exactly two appended rows and lost none.
+11: | 239 | Facebook AntiGod NotGod | posted | Dec 9 10:16 AM | https://www.facebook.com/reel/1979712913441387 | 2,644,155 | 9ca95614284398c6d6bc27fa1b9edd323f674b35bca26ee8e07b7a3ce22dde2b | ledger video_bytes matches the Studio file |
+12: | 241 | Facebook AntiGod NotGod | posted | Dec 9 10:24 AM | https://www.facebook.com/reel/1459467499185589 | 804,745 | ea984984be61c87215a1b13e1a338753ae63dc8f85baa32f240b1b9cfbdafa96 | ledger video_bytes matches the Studio file |
+14: Both permalinks returned HTTP 200 on a public read. That confirms the URL responds; it does not confirm playback. The ledger driver on both rows is `chrome_applescript_gbot` on the Mac Studio. The ledger does not name which bot posted them.
+16: No other platform has a new ledger row today. Latest non-Facebook ledger posts remain Dec 8: X memo 239 at 2:37 PM ET, YouTube memo 215 at 2:37 PM ET, Instagram @pure_atheologist memo 235 at 2:35 PM ET.
+18: ## Live counts after this refresh
+34: ## Gaps that changed
+36: Facebook not posted is now 14: 91, 141, 155, 243, 245-251, 253, 255-256. Memos 239 and 241 left that list.
+38: X gaps are unchanged: 16, 91, 141, 155, 241, 243, 245-251, 253. Memo 241 is still not posted on X.
+40: Memo 239 is live on X, Bluesky, and now Facebook. It is still not posted on Instagram @pure_atheologist, Instagram @edgar.dela.cruz, Threads, YouTube, or Truth Social.
+42: Memo 241 is live on Bluesky and now Facebook. It is still not posted on X, Instagram @pure_atheologist, Instagram @edgar.dela.cruz, Threads, YouTube, or Truth Social.
+46: ## Controls
+50: ## Coverage
+58: # Voice-memo posting completeness cross-check
+62: # CURRENT SECTION — D[... 118 chars omitted; call ReadTranscript(in="3c
+
+[4812 assistant] (tool call Read) path: /workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md
+offset: 1
+limit: 56
+
+[4812 assistant] (tool call Read) path: /workspace/vmb1-20261209/COMBINED-RECEIPT-DRAFT.md
+
+[4812 assistant] (tool call Shell, 2376 bytes, first 2 KB) command: echo '======= fresh ledger tail ======='
+ls -l ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv
+echo '======= results statuses today and failed ======='
+python3 - << 'PY'
+import json, os
+from collections import Counter
+rp=os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")
+rows=[json.loads(l) for l in open(rp) if l.strip()]
+print("status counts", Counter(r.get("status") for r in rows))
+# non posted recent
+for r in rows:
+    if r.get("status") not in ("POSTED",) and "2026-12-0" in str(r.get("ts_et",""))+str(r.get("ts","")):
+        if str(r.get("ts","")).startswith("2026-12-08") or str(r.get("ts","")).startswith("2026-12-09") or "Dec 08" in str(r.get("ts_et","")) or "Dec 09" in str(r.get("ts_et","")):
+            print(json.dumps({k:r.get(k) for k in ("ts_et","item","platform","status","note","adapter")}, ensure_ascii=False)[:500])
+print("--- platform names ---")
+print(Counter(r.get("platform") for r in rows))
+PY
+echo '======= dec8 241 facebook results? ======='
+python3 - << 'PY'
+import json, os
+rp=os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")
+for line in open(rp):
+    if "vm241" in line and "facebook" in line:
+        r=json.loads(line)
+        print(r.get("ts_et"), r.get("status"), r.get("run_id"), (r.get("note") or "")[:300])
+print("--- vm239 facebook ---")
+for line in open(rp):
+    if "vm239" in line and "facebook" in line:
+        r=json.loads(line)
+        print(r.get("ts_et"), r.get("status"), r.get("run_id"), (r.get("note") or "")[:300])
+PY
+echo '======= run100 events today besides result ======='
+python3 - << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")
+rows=[]
+for line in open(p):
+    if line.strip():
+        try: rows.append(json.loads(line))
+        except: pass
+from collections import Counter
+print(Counter(r.get("event") for r in rows))
+# look at events around end that are not result/synced
+for r in rows[-15:]:
+    print(r.get("event"), r.get("memo"), r.get("platform"), r.
+
+[4813 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting completeness cross-check
+     2|
+     3|Refresh sections are newest first. Read-only throughout: nothing posted, uploaded, deleted, moved, or modified on any host. Local file, not for a public repo.
+     4|
+     5|# REFRESH — Dec 9, 2026 ~10:27 AM ET
+     6|
+     7|Studio ledgers were rewritten at **Dec 9, 2026 10:24 AM ET**. Compared with the 10:02 AM ET copies, each ledger gained exactly two appended rows and lost none.
+     8|
+     9|| Memo | Platform | Status | Time (ET) | Permalink | Bytes | SHA-256 | Byte check |
+    10||---|---|---|---|---|---|---|---|
+    11|| 239 | Facebook AntiGod NotGod | posted | Dec 9 10:16 AM | https://www.facebook.com/reel/1979712913441387 | 2,644,155 | 9ca95614284398c6d6bc27fa1b9edd323f674b35bca26ee8e07b7a3ce22dde2b | ledger video_bytes matches the Studio file |
+    12|| 241 | Facebook AntiGod NotGod | posted | Dec 9 10:24 AM | https://www.facebook.com/reel/1459467499185589 | 804,745 | ea984984be61c87215a1b13e1a338753ae63dc8f85baa32f240b1b9cfbdafa96 | ledger video_bytes matches the Studio file |
+    13|
+    14|Both permalinks returned HTTP 200 on a public read. That confirms the URL responds; it does not confirm playback. The ledger driver on both rows is `chrome_applescript_gbot` on the Mac Studio. The ledger does not name which bot posted them. Both files are the packs that were prepared earlier today and previously listed as packed, not posted.
+    15|
+    16|No other platform has a new ledger row today. Latest non-Facebook ledger posts remain Dec 8: X memo 239 at 2:37 PM ET, YouTube memo 215 at 2:37 PM ET, Instagram @pure_atheologist memo 235 at 2:35 PM ET.
+    17|
+    18|## Live counts after this refresh
+    19|
+    20|| Platform | Bot | Live | Not posted | Held | Skipped | Unknown | Live rows with bytes |
+    21||---|---|---|---|---|---|---|---|
+    22|| X @pornotheologist | GbotX1 | 224 | 17 | 16 | 1 | 0 | 223 |
+    23|| Instagram @pure_atheologist | Gbot[... 397 chars omitted; call ReadTranscript(in="3c
+

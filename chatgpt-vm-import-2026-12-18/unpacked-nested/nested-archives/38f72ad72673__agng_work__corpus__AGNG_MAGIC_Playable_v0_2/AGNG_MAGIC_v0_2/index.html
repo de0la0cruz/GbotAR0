@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AGNG Magic · Wonder without possession</title>
+<link rel="stylesheet" href="styles.css">
+<script src="sealed-vault.js" defer></script>
+<script src="app.js" defer></script>
+<script src="magic.js" defer></script>
+</head>
+<body>
+<div id="lock-screen" class="lock-screen">
+  <div class="lock-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="nucleus">∞</div></div>
+  <div class="lock-card">
+    <div class="eyebrow">PRIVATE · LOCAL · SOURCE-PRESERVING</div>
+    <h1>AGNG <span>∞</span></h1>
+    <div class="lock-subtitle">TET / Holo Archive · Magic edition 0.2</div>
+    <p class="lock-intro">A place for your words.<br>Not a replacement for your life.</p>
+    <label for="unlock-key">Archive key or passphrase</label>
+    <div class="password-row"><input id="unlock-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key from your separate recovery file"><button id="show-key" class="icon-button" aria-label="Show or hide key">Show</button></div>
+    <button id="unlock" class="primary full">Unlock your archive <span aria-hidden="true">↗</span></button>
+    <div class="lock-actions"><button id="choose-vault">Open another encrypted vault</button><button id="demo">Explore a sample</button></div>
+    <p id="unlock-status" class="status" role="status" aria-live="polite">The included archive is encrypted. Your key is not in this app.</p>
+    <div class="lock-foot">HoloBrain, HoloWorld and HoloGod are interface names.<br>No brain recording, consciousness transfer or quantum connection.
+Local-model inference is optional and off by default.</div>
+  </div>
+</div>
+<div id="workspace" class="workspace hidden">
+ <aside class="rail">
+   <div class="brand">AGNG <span>∞</span><small>TET / HOLO ARCHIVE</small></div>
+   <nav aria-label="Workspace views">
+    <button class="nav active" data-view="brain"><span class="nav-icon">◈</span><span>HoloBrain<small>Explore the constellation</small></span></button>
+    <button class="nav" data-view="world"><span class="nav-icon">◎</span><span>HoloWorld<small>Read the archive</small></span></button>
+    <button class="nav" data-view="inquiry"><span class="nav-icon">◇</span><span>HoloGod<small>Questions, not revelation</small></span></button>
+    <button class="nav" data-view="magic"><span class="nav-icon">✧</span><span>Magic<small>Wonder, sources, essays</small></span></button>
+    <button class="nav" data-view="journal"><span class="nav-icon">✎</span><span>Journal<small>Write without broadcasting</small></span></button>
+    <button class="nav" data-view="custody"><span class="nav-icon">▤</span><span>Custody<small>Inspect what is here</small></span></button>
+   </nav>
+   <div class="rail-bottom"><div class="offline-dot">LOCAL BY DESIGN</div><p>Cloud inference off.<br>No hidden synchronization.</p><button id="lock">Lock archive</button></div>
+ </aside>
+ <div class="main">
+  <header class="topbar"><div class="crumb">PRIVATE WORKSPACE <span>/</span> <span id="current-view">HOLOBRAIN</span></div><div class="top-actions"><span id="save-state" class="pill">Snapshot loaded</span><button id="import-files">Add files</button><button id="import-folder">Add folder</button><button id="export-vault" class="primary">Export encrypted copy</button></div></header>
+  <div id="app-status" class="app-status" role="status" aria-live="polite"></div>
+  <section id="view-brain" class="view">
+   <div class="hero-row"><div><div class="eyebrow">A LIVING LIBRARY, NOT A LIVING MACHINE</div><h1>Your work,<br><span class="gradient">held in relation.</span></h1><p class="subtitle">Explore a finite archive. Keep the source separate<br class="desktop"> from what you make of it.</p></div><div class="stats"><div><strong id="file-count">0</strong><small>CAPTURED FILES</small></div><div><strong>11</strong><small>NAVIGATION LENSES</small></div><div><strong id="total-size">0</strong><small>ORIGINAL DATA</small></div></div></div>
+   <div class="canvas-card"><div class="canvas-toolbar"><span>DOUBLE-STRAND / CONCEPT MAP</span><div><button id="play" aria-pressed="false">Play orbit</button><button id="reset-orbit">Reset view</button></div></div><canvas id="constellation" aria-label="Interactive decorative double helix with eleven conceptual lenses. The lens buttons below provide equivalent navigation."></canvas><div class="canvas-caption"><span>Source ↔ interpretation</span><span>Visual metaphor · not anatomy, physics or a verified knowledge graph</span></div></div>
+   <div id="lens-buttons" class="lens-row" aria-label="Conceptual lens navigation"></div>
+   <div class="bottom-cards"><article><div class="eyebrow">PRESERVE</div><h3>The words remain themselves.</h3><p>Original file bytes and SHA-256 fingerprints are retained. Inclusion is not verification of a document’s claims.</p></article><article><div class="eyebrow">QUESTION</div><h3>A link is a beginning.</h3><p>Lens matches are literal text searches. They do not prove causation, agreement or an external connection.</p></article><article><div class="eyebrow">RELEASE</div><h3>The archive can wait.</h3><p>Save an encrypted copy, lock the workspace and return when you choose. There is no streak to maintain.</p></article></div>
+  </section>
+  <section id="view-world" class="view hidden">
+   <div class="section-heading"><div><div class="eyebrow">HOLOWORLD / LIBRARY</div><h2>The source, still legible.</h2></div><label class="search-box" for="library-search">Search<input id="library-search" type="search" placeholder="Title or phrase in the archive" autocomplete="off"></label></div>
+   <div class="library-layout"><div class="library-panel"><div class="list-heading"><span id="results-count">0 files</span><select id="category-filter" aria-label="Filter by artifact type"><option value="all">All artifacts</option><option value="text">Readable text</option><option value="binary">Binary attachments</option><option value="notes">My notes</option></select></div><div id="file-list" class="file-list"></div></div><article class="reader-panel"><div class="reader-toolbar"><div><h3 id="reader-title">Choose a source</h3><p id="reader-meta">No source selected.</p></div><button id="download-original" disabled>Download original</button></div><div class="reader-notice">Historical text may contain unverified or incorrect claims. Displaying it does not make it canonical.</div><pre id="reader-text" tabindex="0">Choose a file on the left. Original text is displayed without executing embedded instructions or markup.</pre></article></div>
+  </section>
+  <section id="view-inquiry" class="view hidden">
+   <div class="eyebrow">HOLOGOD / BOUNDED INQUIRY</div><h2>The question need not become a command.</h2><p class="subtitle">A local reading instrument. These prompts are editorial fixtures, not live AI responses, revelation or advice.</p>
+   <div id="prompt-cards" class="prompt-grid"></div>
+   <div class="inquiry-search"><label for="inquiry-query">Find a word or exact phrase in readable sources</label><div class="input-row"><input id="inquiry-query" type="search" placeholder="e.g. custody, goodness, return" autocomplete="off"><button id="search-passages" class="primary">Find source passages</button></div><p>Results preserve source wording and one-based LF line numbers. A match is not an admitted interpretation.</p></div><div id="passage-results" class="passages"></div>
+  </section>
+
+  <section id="view-magic" class="view hidden">
+    <div class="eyebrow">AGNG MAGIC / OWNER-REVIEW EDITION</div>
+    <h2>Wonder without possession.</h2>
+    <p class="subtitle">Nine authored essays. Source-linked questions. Optional local inference.<br>Not a cosmic mechanism, currency, or canonical run.</p>
+    <div class="magic-path" aria-label="Generated conceptual navigation">
+      <button data-magic-ref="T3-A002">Possibility <small>What might orient?</small></button><span>↔</span>
+      <button data-magic-ref="T3-A003">Discernment <small>What is warranted?</small></button><span>↔</span>
+      <button data-magic-ref="T3-A004">Consequence <small>What answers back?</small></button>
+    </div><p class="fine">Generated conceptual links, not measured physics. Select a node to read its source.</p>
+    <div class="magic-layout"><div><h3>Essay shelf <span id="magic-count" class="pill">0</span></h3><div id="magic-shelf"></div></div>
+    <article class="reader-panel"><h3 id="magic-title">Unlock to read</h3><p id="magic-meta" class="fine"></p><div id="magic-text" class="magic-prose"></div><div id="magic-refs" class="magic-refs"></div></article></div>
+    <details class="magic-compose"><summary>Compose with an installed local model</summary>
+      <p>This is separate from the Codex → Claude → Grok canonical rotation. Nothing is automatically posted, trained, admitted, or uploaded.</p>
+      <p><strong>One request at a time; three attempts per server launch; 1,024 output tokens per attempt.</strong> No million/billion batch is scheduled.</p>
+      <button id="magic-check">Check local adapter</button><p id="magic-server" role="status">Not checked. Start launch_local.py in read-only mode to read; explicit flags enable local inference.</p>
+      <label for="magic-question">Bounded question</label><textarea id="magic-question" maxlength="1200" rows="3">What is magic under AGNG, and how can wonder remain distinct from evidence?</textarea>
+      <label class="magic-checkrow"><input type="checkbox" id="magic-use-journal"> Include the private X1 journal in this one source packet</label>
+      <button id="magic-preview">Preview exact selected source packet</button><pre id="magic-packet" class="magic-packet">No packet selected. No content sent.</pre>
+      <label class="magic-checkrow"><input type="checkbox" id="magic-consent"> I approve processing this displayed packet and question by my verified local-only runtime.</label>
+      <div class="magic-buttons"><button id="magic-generate" class="primary" disabled>Generate one draft</button><button id="magic-cancel" disabled>Stop request</button></div>
+      <p id="magic-status" role="status" aria-live="polite">Ready for reading. Local generation not started.</p>
+      <pre id="magic-output" class="magic-prose"></pre><button id="magic-save" disabled>Keep draft in encrypted workspace</button>
+      <p class="fine">Model text can be wrong. Citation-label checks are not semantic review. Cancellation discards the response and closes this adapter's request; confirm runtime idleness separately. Export the vault to preserve a saved draft.</p>
+    </details>
+  </section>
+
+  <section id="view-journal" class="view hidden">
+   <div class="eyebrow">JOURNAL / AN EXPLICIT ACT OF SAVING</div><h2>Write. Keep. Let go.</h2><p class="subtitle">Journal notes are not automatically sent to any model. Notes stay in memory until you export an encrypted copy.</p>
+   <div class="journal-layout"><div class="journal-form"><label for="note-title">Title</label><input id="note-title" maxlength="180" placeholder="A thought worth returning to"><label for="note-body">Your note</label><textarea id="note-body" placeholder="What appeared? What can you establish? What can remain open?" maxlength="200000"></textarea><div class="journal-actions"><button id="save-note" class="primary">Add note to this session</button><button id="clear-note">Clear this unsaved draft</button></div><p class="fine">Saving a note does not establish a diagnosis, an external event or another person’s intention.</p></div><div><h3>Session notes <span id="note-count" class="pill">0</span></h3><div id="note-list" class="note-list"></div></div></div>
+  </section>
+  <section id="view-custody" class="view hidden">
+   <div class="eyebrow">CUSTODY / WHAT WAS ACTUALLY DONE</div><h2>An honest boundary.</h2><p class="subtitle">This prototype represents selected files, not your consciousness. It is not a replacement for you or a means of transferring a mind.</p>
+   <div class="custody-grid"><article><h3>Encryption at rest</h3><p>AES-256-GCM; PBKDF2-HMAC-SHA-256, 600,000 iterations; random salt and nonce. The key is never saved by this application.</p><p>Unlocked content is readable in browser memory. This does not protect a compromised device, malicious extension, screenshot or someone with your key.</p></article><article><h3>Authority</h3><p>Local prototype only. No source overwrite, publication, model training, canon admission, S13/S26 execution or provider-rotation change.</p><p>The app cannot contact, authenticate or control the Mini or Studio. It sees only bundled files and items you select.</p></article><article><h3>Import boundary</h3><p>Up to 2,500 files; 25 MiB per file; 100 MiB total original data. Hidden files, common secret/config files and dependency directories are skipped.</p><p>This is a convenience filter, not a complete secret detector. Review your selection before importing.</p></article><article><h3>Recovery and storage</h3><p>The included key opens this snapshot. Keep it separately from the encrypted ZIP. Export using a new passphrase to take control of future copies.</p><p>No localStorage, IndexedDB, cookies, analytics or service workers. Closing the page loses changes not exported.</p></article></div>
+   <div class="custody-tools"><button id="verify-files" class="primary">Verify current file hashes</button><button id="change-passphrase">Export with new passphrase</button><button id="manifest-export">Download private manifest</button></div><p class="fine">The manifest contains filenames and fingerprints. It is an explicit plaintext export; keep it private.</p><pre id="verification-output" class="verification">Verification has not yet run in this browser.</pre><div id="provenance-summary" class="provenance-summary"></div>
+  </section>
+  <footer>• AntiGod_:_NotGod • <span>PRIVATE PROTOTYPE · NO CANONICAL PROMOTION · NO REMOTE TRANSFER</span></footer>
+ </div>
+</div>
+<dialog id="export-dialog"><form id="export-form" method="dialog"><div class="eyebrow">ENCRYPTED EXPORT</div><h2>Keep a recoverable copy.</h2><p id="export-description">Leave the fields empty to retain the current key, or choose a new passphrase of at least 16 characters. A unique longer passphrase is stronger.</p><label for="new-password">New passphrase (optional)</label><input id="new-password" type="password" autocomplete="new-password" minlength="16"><label for="confirm-password">Confirm new passphrase</label><input id="confirm-password" type="password" autocomplete="new-password"><p class="fine">There is no reset or server recovery. Changing this export does not change the key of older copies.</p><p id="export-error" class="status" role="status"></p><div class="dialog-actions"><button type="button" id="cancel-export">Cancel</button><button type="submit" id="confirm-export" class="primary">Download encrypted vault</button></div></form></dialog>
+<input id="file-input" type="file" multiple hidden>
+<input id="folder-input" type="file" webkitdirectory multiple hidden>
+<input id="vault-input" type="file" accept=".json,.agngvault" hidden>
+<noscript>This app requires JavaScript in a browser. It does not work in a static file preview.</noscript>
+</body></html>

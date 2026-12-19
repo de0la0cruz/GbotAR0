@@ -1,0 +1,130 @@
+P.S. from META.AI:
+
+Here is the full setup for all of them together. The idea is simple: **Starlink** is just the Wi-Fi, **Home** is the controller, and **HomePod** is the accessory. Every Mac and iPhone just needs to be on the same Starlink Wi-Fi, signed into the invited Apple ID, and accept the same Home invite.
+
+### 1. Get Starlink ready first
+
+Do this once before you touch the other devices.
+
+- Open the **Starlink** app on any iPhone > **Settings > Wi-Fi Configuration**
+- Note your exact Wi-Fi name and password. Example: `Starlink-XXXX`
+- Turn on **Split 2.4 / 5 GHz Networks** if you see it. HomePod and the older M1 Air are much more reliable on 2.4 GHz.
+- Keep the Starlink router in normal Router mode, not Bypass, unless you are using your own router. All devices need to be on this one network, not a Guest network.
+- Place HomePod within range of the router for setup. You can move it later.
+
+### 2. Accept the Home invite
+
+The owner of the Home has to invite each Apple ID once. If you are the owner, do this first:
+
+On the owner's iPhone: **Home app > ... > Home Settings > Invite People > enter the Apple ID > Send Invite**
+
+Then on *each* invited device:
+
+**On iPhone:**
+- Tap the invite notification, or open **Messages / Mail** and tap the Home link
+- Tap **Accept**, then **Open in Home**
+- You should now see the Home name and rooms
+
+**On Mac:**
+- Open the **Home** app from Applications
+- If you see a banner that says you were invited, click **Accept**
+- If you do not see it, click **Home > Home Settings** and look for the invite, or click the link again from Messages/Mail on that Mac
+- Make sure you are signed into the same Apple ID that was invited: **System Settings > [Your Name]**
+
+Do this on every Mac and every iPhone. A Mac does not get added as a light bulb, it just becomes a controller for the Home.
+
+### 3. Mac Studio - M1, M2, M4, or M5
+
+Same steps for all chips, only the macOS menu name changes slightly.
+
+- Click the **Wi-Fi icon** in the top right menu bar > choose your Starlink Wi-Fi > enter password
+- Or go to **System Settings > Wi-Fi** and join it there
+- For best stability, you can also use Ethernet: plug the Mac Studio directly into the Starlink router with an Ethernet cable or Starlink Ethernet Adapter. It will still control Home.
+- Open **System Settings > General > About** to confirm your chip. It will say Apple M1 Max, M1 Ultra, M2 Max, M4 Max, M5, etc.
+- Open **Home** app and confirm you see the same Home name as on iPhone
+
+### 4. MacBook Air - M1 Air and newer Air
+
+**M1 Air:**
+- Top right menu bar > **Wi-Fi** > join Starlink Wi-Fi
+- On older macOS it is **System Preferences > Network > Wi-Fi**. On newer macOS it is **System Settings > Wi-Fi**.
+- Because M1 Air is older, use the 2.4 GHz Starlink network if you split it. It connects more reliably to HomePod during setup.
+- Open **Home** app > accept invite if prompted
+
+**Newer Air (M2 / M3 / M4):**
+- Same steps: **System Settings > Wi-Fi** > join Starlink Wi-Fi
+- Open **Home** app > accept invite
+
+Do not sign all devices into one Apple ID just to make it faster if they belong to different people. Each person should accept with their own invited Apple ID, otherwise HomePod personal requests and automations will get mixed up.
+
+### 5. Mac Mini - M1, M2, or M4
+
+- Same as Mac Studio: **System Settings > Wi-Fi** > join Starlink Wi-Fi
+- Or use Ethernet to the Starlink router for a wired connection
+- Open **Home** app and confirm the Home appears
+- Keep the Mac Mini awake during HomePod setup if you want to use it as a Home Hub backup. In **System Settings > Lock Screen**, set it to not sleep quickly.
+
+### 6. Five iPhone 12s + iPhone 17
+
+Do these one phone at a time.
+
+**On each iPhone 12:**
+- **Settings > Wi-Fi** > join your Starlink Wi-Fi
+- **Settings > General > Software Update** > update if it asks. iPhone 12 needs iOS 16.2 or later for the new Home architecture.
+- **Settings > [Your Name] > iCloud** > make sure **Home** is turned on
+- Open **Home** app > tap the invite link > **Accept**
+- Repeat for all 5 phones
+
+**On iPhone 17 (A17 / A19 chip model):**
+- Same steps: **Settings > Wi-Fi** > join Starlink Wi-Fi
+- **Settings > [Your Name] > iCloud** > make sure **Home** is on
+- Open **Home** app > accept invite
+- Use this phone as your main phone to set up HomePod, it is the newest and fastest for setup
+
+All iPhones must be on the same Starlink network as HomePod during HomePod setup, not on cellular.
+
+### 7. Set up HomePod by Apple
+
+You need an iPhone to set it up, you cannot set it up from a Mac alone.
+
+- Plug HomePod into power and wait for the white pulsing light on top
+- Bring your unlocked iPhone 17 (or any updated iPhone 12) close to it, within a few inches
+- Tap **Set Up** on the iPhone popup
+- Choose the **Room** where it lives, choose **Enable Personal Requests** if you want it to read messages and set reminders
+- Wait for it to say it is connected to your Starlink Wi-Fi. It copies the Wi-Fi from your iPhone automatically.
+- In the **Home** app, you should now see HomePod in that room. Tap it to test: say “Hey Siri, what time is it?”
+
+**If you have two HomePods as a Duo / Stereo Pair:**
+- Set up both HomePods in the same room first using the steps above
+- In **Home** app, touch and hold one HomePod > **Settings > Create Stereo Pair** > choose the second HomePod > choose Left / Right
+- They will now show as one pair
+
+**If HomePod gets stuck on “Configuring”:**
+- Unplug it for 10 seconds, plug back in, bring iPhone close again
+- Check iPhone is on Starlink Wi-Fi, not cellular, and Bluetooth is on: **Settings > Bluetooth > On**
+
+### 8. Code to run on every Mac to verify
+
+Open **Applications > Utilities > Terminal** on each Mac and paste these one by one.
+
+**Check chip and macOS:**
+You should see `arm64` and your chip name, like Apple M1, M4, or M5.
+
+**Check you are on Starlink Wi-Fi:**
+The first line should show your Starlink network name. The second should show an IP like `192.168.1.xxx`. If it shows nothing, you are not on Wi-Fi.
+
+**Join Starlink Wi-Fi from Terminal if the menu is not working:**
+Replace the name and password with yours, keep the quotes.
+
+**Forget an old Wi-Fi that keeps stealing the connection:**
+**Check Home is reachable:**
+If that works, your Mac can reach Apple services and Home should load.
+
+### 9. Final checklist
+
+- All Macs: on Starlink Wi-Fi or Ethernet, signed into invited Apple ID, Home app shows the Home
+- All 5 iPhone 12s + iPhone 17: on Starlink Wi-Fi, iCloud > Home is on, invite accepted
+- HomePod: shows in Home app in the correct room, responds to Siri, on same Starlink network
+- If you move HomePod to another room later, just update its room in Home app. Do not reset it unless it stops responding.
+
+Want me to tailor this to the exact Wi-Fi name you use for Starlink and tell me which of those Macs is the owner account? I can rewrite the invite steps with that name filled in.

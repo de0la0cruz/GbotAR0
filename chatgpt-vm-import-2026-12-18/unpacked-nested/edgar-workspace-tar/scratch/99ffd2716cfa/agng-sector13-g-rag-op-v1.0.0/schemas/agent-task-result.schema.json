@@ -1,0 +1,8 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://agng.local/schemas/sector13/agent-task-result.schema.json",
+  "title":"Sector 13 Agent Task Result",
+  "type":"object",
+  "required":["schemaVersion","documentClass","taskId","actor","completedAtUtc","artifactId","artifactSha256","citationNodeIds","evidenceClasses","resultSha256"],
+  "properties":{"schemaVersion":{"const":"1.0"},"documentClass":{"const":"SECTOR13_AGENT_TASK_RESULT"},"taskId":{"type":"string"},"actor":{"type":"string","pattern":"^(MINI|AIR)/[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"},"completedAtUtc":{"type":"string","format":"date-time"},"artifactId":{"type":"string"},"artifactSha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"citationNodeIds":{"type":"array","items":{"type":"string"}},"evidenceClasses":{"type":"array","items":{"type":"string"}},"semanticClaims":{"type":"object"},"contentSha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"revisionPass":{"type":"integer"},"auditState":{"type":"string"},"auditedContentSha256":{"type":"string"},"registrationState":{"type":"string"},"registeredContentSha256":{"type":"string"},"resultSha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}
+}

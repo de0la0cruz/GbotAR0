@@ -1,0 +1,10 @@
+<header class="hero"><div class="eyebrow">Art & editions</div><h1>{{ product.title | escape }}</h1></header>
+<div class="product-grid"><div>{% for image in product.images %}{{ image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 800, 1200, 1600' }}{% endfor %}</div><div><div class="reading">{{ product.description }}</div>
+{% if settings.enable_sales %}{% form 'product', product, class: 'product-form' %}<label for="Variant-{{ section.id }}">Choose an edition</label><select id="Variant-{{ section.id }}" name="id">{% for variant in product.variants %}<option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }} — {{ variant.price | money_with_currency }}{% unless variant.available %} — Sold out{% endunless %}</option>{% endfor %}</select><label for="Quantity-{{ section.id }}">Quantity</label><input id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" step="1" value="1" inputmode="numeric"><button type="submit" name="add"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to cart{% else %}Sold out{% endif %}</button>{{ form.errors | default_errors }}{% endform %}<p class="small">Available payment methods are shown at checkout. Review the product details and store policies before ordering.</p>
+{% else %}<p class="small">This is a collection preview. Ordering is not open.</p>{% endif %}</div></div>
+{% schema %}
+{
+  "name": "Artwork details",
+  "settings": []
+}
+{% endschema %}

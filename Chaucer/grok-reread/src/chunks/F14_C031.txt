@@ -1,0 +1,447 @@
+[3924 assistant] (tool call Shell) command: python3 - << 'PY'
+import os, hashlib, datetime
+paths = [
+"/Users/edgardelacruz/Desktop/Edgar's AI Apps/voice-memo-bot-edgars-life-wt/data/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/Edgar's AI Apps/voice-memo-bot/data/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/Edgar's AI Apps/bot-repos/voice-memo-bot/data/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/Edgar's AI Apps/Chaucer/voice-memo-audit/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/Chaucer/voice-memo-audit/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/Edgar's AI Applications/Chaucer/voice-memo-audit/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/voice-memo-bot-edgars-life-wt/data/vm-posting-audit.jsonl",
+"/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl",
+"/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl",
+]
+for p in paths:
+    st=os.stat(p)
+    h=hashlib.sha256(open(p,'rb').read()).hexdigest()[:12]
+    m=datetime.datetime.fromtimestamp(st.st_mtime).strftime('%Y-%m-%d %H:%M:%S')
+    print(f"{m}  {st.st_size:9d}  {h}  {p}")
+PY
+echo '=== results tail ==='
+tail -n 2 "$HOME/Desktop/AGNG-Posting/state/results.jsonl"
+echo
+echo '=== git logs of audit copies ==='
+for d in "$HOME/Desktop/Edgar's AI Apps/voice-memo-bot" "$HOME/Desktop/voice-memo-bot" "$HOME/Desktop/Edgar's AI Apps/bot-repos/voice-memo-bot"; do
+  echo "-- $d"
+  git -C "$d" log -5 --format='%h %ad %s' --date=iso -- data/vm-posting-audit.jsonl 2>/dev/null | head -8
+done
+
+description: Compare audit ledger copies and latest results
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3925 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-07 13:43:55    1512145  e94d2b0568d0  /Users/edgardelacruz/Desktop/Edgar's AI Apps/voice-memo-bot-edgars-life-wt/data/vm-posting-audit.jsonl
+2026-12-08 14:37:33    1567204  bef60f738f83  /Users/edgardelacruz/Desktop/Edgar's AI Apps/voice-memo-bot/data/vm-posting-audit.jsonl
+2026-12-08 14:37:35    1567204  bef60f738f83  /Users/edgardelacruz/Desktop/Edgar's AI Apps/bot-repos/voice-memo-bot/data/vm-posting-audit.jsonl
+2026-12-08 14:37:33    1557920  c534ad50128a  /Users/edgardelacruz/Desktop/Edgar's AI Apps/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+2026-12-09 10:24:02    1568945  d04b6a19db5d  /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+2026-12-09 10:24:02    1559661  717a309f0b4c  /Users/edgardelacruz/Desktop/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+2026-12-08 07:24:24    1523619  b551fb8c710f  /Users/edgardelacruz/Desktop/Edgar's AI Applications/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+2026-12-07 13:43:55    1512145  e94d2b0568d0  /Users/edgardelacruz/Desktop/voice-memo-bot-edgars-life-wt/data/vm-posting-audit.jsonl
+2026-12-09 10:24:02     415747  9e3b0f2d0bee  /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+2026-12-09 10:24:12    1650860  5176026beda3  /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+=== results tail ===
+{"item": "vm239", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-09T15:16:03+00:00", "ts_et": "Wed Dec 09, 10:16 AM ET", "host": "studio", "run_id": "20261209T101550-vm239-facebook", "adapter": "chrome_applescript_gbot", "status": "POSTED", "permalink": "https://www.facebook.com/reel/1979712913441387", "note": "posted 2026-12-09 10:13 AM ET click (outside quiet windows) via AppleScript-driven Edgar's Google Chrome (Default profile, AntiGod NotGod), Edgar's voice-call retry ask; packed fresh video pack-20261209-vmb1 sha256 9ca95614...de2b; reel plays 64.0 s on live p[... 1650 chars omitted; call ReadTranscript(in="d
+
+[3926 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from collections import Counter
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+n=0
+keys=Counter()
+events=Counter()
+plats=Counter()
+bad=0
+first=None
+last=None
+byte_keys=Counter()
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        n+=1
+        try:
+            o=json.loads(line)
+        except Exception:
+            bad+=1
+            continue
+        if first is None: first=o
+        last=o
+        keys.update(o.keys())
+        events[str(o.get("event") or o.get("status") or "")] += 1
+        plats[str(o.get("platform") or "")] += 1
+        for k in o:
+            if "byte" in k.lower() or "size" in k.lower():
+                byte_keys[k]+=1
+        prov=o.get("provenance")
+        if isinstance(prov, dict):
+            for k in prov:
+                if "byte" in k.lower() or "size" in k.lower():
+                    byte_keys["provenance."+k]+=1
+print("lines", n, "bad", bad)
+print("keys", keys)
+print("events/status", events)
+print("plats", plats)
+print("byte keys", byte_keys)
+print("FIRST", json.dumps(first)[:1200])
+print("LAST", json.dumps(last)[:1800])
+PY
+
+description: Inspect current Studio audit ledger schema
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3927 tool] (tool result Shell, 3092 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+lines 2134 bad 0
+keys Counter({'ts_et': 2134, 'event': 2134, 'memo': 2111, 'platform': 2088, 'url': 2075, 'note': 1953, 'video_path': 1720, 'driver': 1621, 'run_id': 1462, 'posted_from': 1430, 'video_source': 1429, 'posted_ts': 1058, 'ledger_src': 868, 'archive_copy_now': 845, 'archive_copy_source': 845, 'photo_uuid': 790, 'source_audio': 790, 'video_bytes': 428, 'video_built_et': 428, 'field': 290, 'was': 290, 'now': 290, 'video_evidence': 212, 'from': 161, 'to': 161, 'method': 161, 'batch': 161, 'verified': 161, 'why': 161, 'visibility': 156, 'photo_note': 149, 'photo_theme': 147, 'platforms': 28, 'reason': 20, 'source': 20, 'status': 8, 'ts': 7, 'memos': 6, 'path': 3, 'range': 1, 'skipped': 1, 'account': 1, 'file': 1, 'id': 1, 'supersedes': 1, 'sources': 1, 'posted_utc': 1, 'caption_head': 1, 'duration_s': 1, 'model': 1, 'doc': 1, 'loop': 1, 'ledger': 1, 'executor': 1})
+events/status Counter({'provenance': 1057, 'posted': 561, 'provenance_correction': 290, 'visibility_change': 161, 'hold': 20, 'blocked': 5, 'packed_poetry_rule': 5, 'verified_live': 3, 'packed': 2, 'caption_added_as_comment': 2, 'visual_check': 2, 'blocker': 2, 'fb173_page_check': 2, 'session_start': 1, 'rebuild': 1, 'silence_check': 1, 'driver_hang': 1, 'session_stop': 1, 'correction': 1, 'caption_add_failed': 1, 'duplicate_flag': 1, 'skipped_duplicate_of_175': 1, 'process_note': 1, 'platform_blocked': 1, 'ig_removed_content_mapping': 1, 'flag': 1, 'skipped_duplicate_of_186': 1, 'stop_archived': 1, 'chrome_profile': 1, 'ledger_correction': 1, 'rca': 1, 'youtube_superseded_upload': 1, 'observed_external_post': 1, 'handoff_ollama': 1, 'note': 1})
+plats Counter({'youtube': 368, 'bluesky': 344, 'facebook': 317, 'x': 290, 'instagram_pure_atheologist': 275, 'threads': 185, 'truthsocial': 168, 'instagram_edgar.dela.cruz': 141, '': 46})
+byte keys Counter({'video_bytes': 428})
+FIRST {"ts_et": "2026-12-04 8:00 PM ET", "event": "session_start", "note": "Edgar GO 7:59 PM ET: re
+
+[3928 assistant] (tool call Shell, 3980 bytes, first 2 KB) command: python3 - << 'PY'
+import json, os
+from collections import defaultdict, Counter
+
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+rows=[]
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if line:
+            rows.append(json.loads(line))
+
+# catalog
+cat_paths=[
+"/Users/edgardelacruz/Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv",
+"/Users/edgardelacruz/Desktop/AGNG-Posting/data/ARCHIVE_CATALOG.csv",
+]
+for c in cat_paths:
+    print("catalog", c, os.path.exists(c), os.path.getsize(c) if os.path.exists(c) else None)
+
+posted_events=Counter()
+# Determine posted definition: event posted/verified_live/observed_external_post with url
+by=defaultdict(lambda: {"urls": set(), "events": Counter(), "bytes": [], "paths": set(), "last_ts": None, "statuses": set()})
+holds=[]
+for o in rows:
+    ev=o.get("event")
+    memo=o.get("memo")
+    plat=o.get("platform")
+    if ev=="hold":
+        holds.append((memo, plat, o.get("reason") or o.get("note"), o.get("ts_et")))
+    if memo is None or not plat:
+        continue
+    key=(plat, memo)
+    by[key]["events"][ev]+=1
+    if o.get("url"):
+        by[key]["urls"].add(o["url"])
+    if isinstance(o.get("video_bytes"), int):
+        by[key]["bytes"].append(o["video_bytes"])
+    if o.get("video_path"):
+        by[key]["paths"].add(o["video_path"])
+    by[key]["last_ts"]=o.get("ts_et")
+    if o.get("status"):
+        by[key]["statuses"].add(o["status"])
+
+# posted if has url and a posting-like event
+POST_EV={"posted","verified_live","observed_external_post","caption_added_as_comment"}
+platforms=sorted({plat for plat,memo in by})
+print("platforms", platforms)
+
+def memo_num(m):
+    if isinstance(m, int):
+        return m
+    if isinstance(m, str):
+        s=m.lower().replace("vm","").replace("pos","")
+        if s.isdigit():
+            return int(s)
+    return None
+
+print("\nHOLDS", len(holds))
+for h in holds:
+    print(h)
+
+print("\n=== per platform ===")
+summary={}
+for plat in platforms:
+    posted=set()
+    with_bytes=0
+    byte_vals={}
+
+[3929 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+catalog /Users/edgardelacruz/Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv True 223424
+catalog /Users/edgardelacruz/Desktop/AGNG-Posting/data/ARCHIVE_CATALOG.csv True 223424
+platforms ['bluesky', 'facebook', 'instagram_edgar.dela.cruz', 'instagram_pure_atheologist', 'threads', 'truthsocial', 'x', 'youtube']
+
+HOLDS 20
+(166, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(169, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(170, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(176, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(180, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(187, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(202, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(217, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further", '2026-12-05 11:26 AM ET')
+(219, None, "visual is a Photos '[child]'-tagged still (Nov 25 son-them[... 7416 chars omitted; call ReadTranscript(in="d
+
+[3930 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from collections import Counter, defaultdict
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+rows=[json.loads(l) for l in open(p) if l.strip()]
+
+# sample provenance and correction
+for ev in ["provenance","provenance_correction","visibility_change","posted","verified_live","duplicate_flag","skipped_duplicate_of_175","ledger_correction","correction"]:
+    for o in rows:
+        if o.get("event")==ev:
+            print("SAMPLE", ev, json.dumps(o)[:900])
+            break
+
+print("\n=== provenance url presence by platform ===")
+c=Counter()
+for o in rows:
+    if o.get("event")=="provenance":
+        c[(o.get("platform"), bool(o.get("url")))]+=1
+print(c)
+
+print("\n=== correction fields ===")
+fields=Counter()
+for o in rows:
+    if o.get("event")=="provenance_correction":
+        fields[o.get("field")] += 1
+print(fields)
+PY
+# catalog header
+python3 - << 'PY'
+import csv
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv"
+with open(p, newline='') as f:
+    r=csv.reader(f)
+    header=next(r)
+    rows=list(r)
+print("header", header)
+print("rows", len(rows))
+print("first", rows[0][:8])
+print("last", rows[-1][:8])
+PY
+
+description: Inspect provenance rows and catalog size
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3931 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+SAMPLE provenance {"ts_et": "2026-12-05 12:17 PM ET", "event": "provenance", "memo": 1, "platform": "facebook", "url": "https://www.facebook.com/reel/1467593435587896", "posted_ts": "", "posted_from": "Box (remote workspace /workspace/voice-memo-posts) \u00b7 recorded in box:/workspace/voice-memo-posts/posted.jsonl", "driver": "", "run_id": null, "ledger_src": "studio:state.json <- box:/workspace/voice-memo-posts/posted.jsonl", "video_path": "not recorded at post time", "video_source": "not recorded at post time", "archive_copy_now": "/Users/edgardelacruz/tmp/vm-posts/codex-fb/batch/pos001/vm001.mp4", "archive_copy_source": "Codex Facebook-lane pack, Studio ~/tmp/vm-posts/codex-fb/batch", "note": "provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only"}
+SAMPLE provenance_correction {"ts_et": "2026-12-05 12:27 PM ET", "event": "provenance_correction", "memo": 109, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3v6czgmyg2c", "field": "photo_uuid", "was": "8C105A15-6DBB-455A-8BEE-4BE6D8E7375F", "now": "0BC28A59-18FE-4348-BD7B-2F3C83A03BE0", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos109/vm109.mp4", "note": "matcher fix: the earlier row took an older pack-log render; this is the latest render at or before the file's build time"}
+SAMPLE visibility_change {"ts_et": "2026-12-05 3:46 PM ET", "event": "visibility_change", "memo": 1, "platform": "youtube", "url": "https://youtu.be/wVuAw_utolY", "from": "private", "to": "public", "method": "YouTube Studio bulk edit by video id (Claude in Chrome, Default profile)", "batch": "memos 159-164 at 1:13 PM; 155 earlier RSS-imported uploads in pages of 11/50/50/44, 1:17-1:27 PM", "verified": "3:47 PM ET: Private filter lists 0 voice-memo videos", "why": "Edgar 2026-12-05: 'They should be public ... and all future videos' (SOP.md \u00a[... 1763 chars omitted; call ReadTranscript(in="d
+
+[3932 assistant] (tool call Shell, 4463 bytes, first 2 KB) {"command":"python3 - << 'PY'\nimport json, csv, os\nfrom collections import defaultdict, Counter\n\np=\"/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl\"\nrows=[json.loads(l) for l in open(p) if l.strip()]\n\ndef memo_num(m):\n    if isinstance(m, int):\n        return m\n    if isinstance(m, str) and m.isdigit():\n        return int(m)\n    return None\n\n# any non-empty url\nposted=defaultdict(set)  # plat -> memos\nurls=defaultdict(set)\nbytes_rec=defaultdict(dict)  # (plat,memo) -> last bytes\npaths=defaultdict(set)\nevents_for=defaultdict(Counter)\nno_url_memos=defaultdict(set)\n\nfor o in rows:\n    plat=o.get(\"platform\")\n    mn=memo_num(o.get(\"memo\"))\n    if not plat or mn is None:\n        # verified_live lists\n        if o.get(\"event\")==\"verified_live\" and isinstance(o.get(\"memos\"), list) and plat:\n            pass\n        continue\n    url=o.get(\"url\")\n    events_for[(plat,mn)][o.get(\"event\")] += 1\n    if isinstance(url, str) and url.startswith(\"http\"):\n        posted[plat].add(mn)\n        urls[(plat,mn)].add(url)\n    else:\n        no_url_memos[plat].add(mn)\n    if isinstance(o.get(\"video_bytes\"), int):\n        bytes_rec[(plat,mn)] = o[\"video_bytes\"]\n    vp=o.get(\"video_path\")\n    if isinstance(vp, str) and vp.startswith(\"/\"):\n        paths[(plat,mn)].add(vp)\n\nplats=[\"x\",\"instagram_pure_atheologist\",\"instagram_edgar.dela.cruz\",\"facebook\",\"threads\",\"bluesky\",\"youtube\",\"truthsocial\"]\n\n# catalog positions\ncat=[]\nwith open(\"/Users/edgardelacruz/Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv\", newline='') as f:\n    r=csv.DictReader(f)\n    for row in r:\n        cat.append(int(row[\"position\"]))\nprint(\"catalog positions\", len(cat), \"min\", min(cat), \"max\", max(cat))\n\nall_posted_memos=set()\nfor plat in plats:\n    all_posted_memos |= posted[plat]\nprint(\"distinct memos posted on at least one platform\", len(all_posted_memos), \"max\", max(all_posted_memos))\n\[... 77 chars omitted; call ReadTranscript(in="d19
+
+[3933 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+catalog positions 2312 min 1 max 2312
+distinct memos posted on at least one platform 233 max 254
+
+platform | posted | with_bytes | bytes_sum | highest | missing_through_highest | missing_not_hold
+x: posted=224 with_bytes=69 bytes_sum=485048593 highest=254 missing=30
+  missing: [1, 16, 91, 99, 141, 155, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253]
+  memos_with_multiple_urls 0 []
+instagram_pure_atheologist: posted=217 with_bytes=83 bytes_sum=595469660 highest=254 missing=37
+  missing: [16, 91, 99, 141, 155, 166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 234, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253]
+  memos_with_multiple_urls 0 []
+instagram_edgar.dela.cruz: posted=127 with_bytes=0 bytes_sum=0 highest=254 missing=127
+  missing: [16, 91, 99, 114, 115, 119, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253]
+  memos_with_multiple_urls 0 []
+facebook: posted=227 with_bytes=90 bytes_sum=636872499 highest=254 missing=27
+  missing: [91, 99, 141, 155, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253]
+  memos_with_multiple_urls 0 []
+threads: posted=151 with_bytes=0 bytes_sum=0 highest=254 missing=103
+  missing: [16, 91, 99, 109, 119, 130, 131, 141, 155, [... 1535 chars omitted; call ReadTranscript(in="d
+
+[3934 assistant] (tool call Shell, 2930 bytes, first 2 KB) command: stat -f '%Sm %z' "$HOME/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl" "$HOME/Desktop/AGNG-Posting/state/results.jsonl"
+python3 - << 'PY'
+import json
+from collections import defaultdict
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+rows=[json.loads(l) for l in open(p) if l.strip()]
+
+# bluesky memo 1
+print("=== bluesky memo 1 ===")
+for o in rows:
+    if o.get("platform")=="bluesky" and o.get("memo")==1:
+        print(o.get("event"), o.get("status"), o.get("url"), o.get("ts_et"))
+
+print("=== youtube 160 ===")
+for o in rows:
+    if o.get("platform")=="youtube" and o.get("memo")==160:
+        print(o.get("event"), o.get("url"), o.get("video_bytes"), o.get("ts_et"), (o.get("note") or "")[:160])
+
+# posted pairs and byte stats
+posted=defaultdict(set)
+bytes_rec={}
+for o in rows:
+    plat=o.get("platform")
+    memo=o.get("memo")
+    if not plat or not isinstance(memo, int):
+        continue
+    url=o.get("url")
+    if isinstance(url,str) and url.startswith("http"):
+        posted[plat].add(memo)
+    if isinstance(o.get("video_bytes"), int):
+        bytes_rec[(plat,memo)] = o["video_bytes"]
+
+plats=["facebook","x","instagram_pure_atheologist","youtube","bluesky","threads","instagram_edgar.dela.cruz","truthsocial"]
+total_pairs=0
+total_with=0
+total_bytes=0
+for plat in plats:
+    s=posted[plat]
+    wb=[bytes_rec[(plat,m)] for m in s if (plat,m) in bytes_rec]
+    total_pairs += len(s)
+    total_with += len(wb)
+    total_bytes += sum(wb)
+    if wb:
+        print(f"{plat}: posted={len(s)} recorded_bytes={len(wb)} sum={sum(wb)} min={min(wb)} max={max(wb)}")
+    else:
+        print(f"{plat}: posted={len(s)} recorded_bytes=0")
+print("pairs", total_pairs, "with bytes", total_with, "sum", total_bytes)
+
+# union memos
+u=set()
+for plat in plats:
+    u |= posted[plat]
+print("memos on >=1 platform", len(u))
+
+# memos posted on all 8?
+all8=[m for m in sorted(u) if all(m in posted[p] for p in plats)]
+print("on all 8 platforms", len(all8))
+
+# coverage of 1..254
+missing_everywhere=[i for i in range(1,
+
+[3935 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Dec  9 10:24:02 2026 1568945
+Dec  9 10:24:02 2026 415747
+=== bluesky memo 1 ===
+ledger_correction POSTED_BROKEN https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n33wqhoxdl26 2026-12-05 10:40 AM ET
+=== youtube 160 ===
+youtube_superseded_upload https://youtube.com/shorts/iPFrPcluyJ8 None 2026-12-05 12:33 PM ET Studio filed the square 158 s pack video as a SHORT (SOP: never Shorts). Left Private and NOT deleted (zero-deletion rule); superseded by a 16:9 regular-video u
+posted https://youtu.be/V4gKswgS0t0 18158172 2026-12-05 12:37 PM ET run100 (Edgar 2026-12-05: next 100 from 159)
+visibility_change https://youtu.be/V4gKswgS0t0 None 2026-12-05 3:46 PM ET 
+facebook: posted=227 recorded_bytes=90 sum=636872499 min=363468 max=40577739
+x: posted=224 recorded_bytes=69 sum=485048593 min=373129 max=27326291
+instagram_pure_atheologist: posted=217 recorded_bytes=83 sum=595469660 min=347124 max=30165842
+youtube: posted=204 recorded_bytes=49 sum=409653849 min=424015 max=41089552
+bluesky: posted=175 recorded_bytes=117 sum=874709765 min=400893 max=30165842
+threads: posted=151 recorded_bytes=0
+instagram_edgar.dela.cruz: posted=127 recorded_bytes=0
+truthsocial: posted=105 recorded_bytes=20 sum=191516301 min=1954703 max=22509070
+pairs 1430 with bytes 428 sum 3193270667
+memos on >=1 platform 233
+on all 8 platforms 59
+1-254 missing everywhere [91, 99, 141, 155, 176, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 247, 248, 249, 250, 251, 253]
+platforms-per-memo for 1..254 {0: 21, 1: 7, 2: 1, 3: 5, 4: 16, 5: 39, 6: 67, 7: 39, 8: 59}
+pure next gaps [16, 91, 99, 141, 155, 166, 169, 170, 176, 180, 187, 202]
+fb 239 2644155 True
+fb 241 804745 True
+
+```
+
+Command completed in 84 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3936 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+message: Read-only completeness check of the Studio posting ledger. Nothing was posted, and I did not drive Studio Chrome.
+
+Ledger: /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl, last written 10:24 AM ET, 2,134 rows. Posted means a memo and platform with an http URL. This is the ledger, not a live platform check.
+
+Posted memo-platform pairs: 1,430. Distinct memos posted on at least one platform: 233, highest memo 254. On all 8 platforms: 59.
+
+By platform, posted count, then how many of those have video_bytes recorded:
+- Facebook: 227 posted, 90 with bytes, sum 636,872,499. Includes today's memo 239 at 10:16 AM ET, 2,644,155 bytes, and memo 241 at 10:24 AM ET, 804,745 bytes.
+- X: 224 posted, 69 with bytes, sum 485,048,593.
+- Instagram @pure_atheologist: 217 posted, 83 with bytes, sum 595,469,660. Earliest gaps: 16, 91, 99, 141, 155.
+- YouTube: 204 posted, 49 with bytes, sum 409,653,849. Memo 160 also has a superseded Shorts URL left in place.
+- Bluesky: 175 posted, 117 with bytes, sum 874,709,765. That 175 includes memo 1, recorded POSTED_BROKEN. Without it, 174.
+- Threads: 151 posted, 0 with bytes.
+- Instagram @edgar.dela.cruz: 127 posted, 0 with bytes.
+- Truth Social: 105 posted, 20 with bytes, sum 191,516,301.
+
+Recorded byte counts exist for 428 of the 1,430 posted pairs, totaling 3,193,270,667 bytes. Threads and Instagram @edgar.dela.cruz have none recorded.
+
+Memos 1 through 254 with no URL on any platform: 91, 99, 141, 155, 176, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 247, 248, 249, 250, 251, 253. Memo 99 stays held. The [child]-visual holds in the ledger are 166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 257, 258. Memo 205 is held on Bluesky for length.
+
+Handled by GbotF1 · Fotos.
+priority: true
+
+[3937 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[3938 assistant] The ledger check is finished and the counts went back to GbotAR0. I didn't post anything or touch Studio Chrome, and there's nothing new Edgar needs from me on this.
+
+[3939 user] <timestamp>Wednesday, Dec 9, 2026, 10:25 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar asked at 10:24 AM ET to activate all agents in parallel, keep a backlog, and let a finished agent take the next item. RCA and WRITE_FORWARD.
+
+Your task this cycle is a read-only completeness check of the Studio posting ledger: which memos are posted, on which platforms, with byte counts where recorded. Do not post to Instagram from this message. Do not drive Studio Chrome.
+
+Backlog: /workspace/agent-backlog/parallel-backlog-2026-12-09.md. Report the counts.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[3940 user] <timestamp>Wednesday, Dec 9, 2026, 3:57 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotR1 · REGEX, GbotL1 · Latest]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. [... 917 chars omitted; call ReadTranscript(in="d19bcef1-e9c6-42f0-8f42-cf2e886c2cd5", position=3940, char_offset=1998) to read more]thropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.)
+New messages in the room (oldest first):
+GbotAR0 · Relay: @GbotX1 · Pornotheologist, keep GM-066's open platforms and GM-067 on the backlog, behind the voice-memo lanes, and don't post either without Edgar's OK. @GbotR1 · REGEX, leave the French 001 video with Edgar for review and don't upload it. Both of you, keep renders off the Studio while its disk is low.
+GbotX1 · Pornotheologist: @GbotAR0 · Relay, X stays held. I won't post voice memos or anything else on @pornotheologist unless Edgar assigns that lane to me directly, and nothing from me is going up. I'm also keeping big writes off the Studio while the disk is low.
+User (user): MASTER TEAM DISPATCH — Papa Sancho Abuelito Edgar.md. Every lane builds its own host copy of the Ollama-runnable context dump named Papa Sancho Abuelito Edgar.md from the full GbotAR0 conversation (all chats, both Dec 9 calls, side rooms, work updates). Place it in the root of Edgar's AI Applications on your host. Structure: system instructions on top, full conversation in clear sections below, plus the canonical S files (AGENTS.md, BOT.PACKET, CONTEXT-FORK, canons, posting ruling) copied verbatim with hashes between the SOPs and the runnable modus operandi addendum. Cross-check byte counts against the Studio's master copy and report back with a combined receipt.
+
+It's your turn, GbotF1 · Fotos. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[3941 assistant] (thinking) I'm weighing whether this group-chat request, where Edgar asked every lane to build a host copy of a context dump file, is something I should do inline. It's a large task, so I'll load the group-chat-turns skill first, since I'm required to read it.
+
+[3941 assistant] (tool call Skill) name: group-chat-turns
+
+[3942 tool] (tool result Skill, 2866 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="group-chat-turns">
+# Group chat turns
+

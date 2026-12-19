@@ -1,0 +1,665 @@
+1. `look measure` → `triad-status` → `look summon` → `wf cp` → `lane-pulse` (no `--repair`)
+2. Final capsule if none this hour (optional). **Zero capsules are valid** when OSE hourly is paused.
+3. Fan-in for today — may be thin; does not replace the fat sample.
+4. Archive → `daycycle/archive/YYYY-MM-DD/`:
+   - `capsules/` (may be empty/thin)
+   - `FANIN.md`
+   - `HANDOFF.md` (day **delta**, not blocker paste)
+   - `RESUME_ANYTIME.md`
+   - `fat_sample/` (command outs)
+   - `CLOSE_RECEIPT.json` (schema `gbotar0.close_receipt.v2`)
+5. Handoff:
+   - `daycycle/handoff/LATEST.md`
+   - `daycycle/handoff/HANDOFF_YYYY-MM-DD_for_NEXT.md`
+   - `daycycle/handoff/RESUME_ANYTIME.md` (primary cold reopen)
+   - `daycycle/handoff/WAKE_NEXT.md` (compat alias → same resume card)
+6. Refresh `MANIFEST.sha256` (best-effort).
+
+## HANDOFF must include
+- Day archive path + capsules policy (zero OK)
+- Fat sample: measure digest, triad sentence, summon ok, **CP**, **pulse classes**
+- **HOLDs** still effective + **dirty** count (do not lift a HOLD here)
+- **Day delta** (spotlight S12/S13/S13A/S13B/Gate4 + digest vs prior close) — **not** raw blocker paste
+- DO NOW / who owes / alerts at close
+- Triad note + **First look** (`resume-check`) + **First verb** (only if `next` ≠ `NO_OWNER_ACTION`)
+- OSE Owner asks (may be stale if hourly paused)
+- CU rotation next
+- Resume-anytime steps (morning boot **not** required)
+
+## Laws
+- Ad-hoc fan-in ≠ close.
+- Close ≠ product GREEN / LIVE stamp / Gate4 lift.
+- Relay does not attest. Mini GREEN ≠ product GREEN.
+- Do not remint, Path-1, or expand `NEXT_VERBS`.
+- Next touch = [SOP_RESUME.md](SOP_RESUME.md). Name `morning` only if you intend triad-fire + lane-wave.
+
+_DRY:_ `DAYCYCLE_DRY=1` writes under `daycycle/archive/_staging/` only. Staging is not a live close.
+
+_Refreshed: 2026-09-09 9:30 PM EDT_
+
+## Playable box mirror (Owner t2040u)
+
+After fat sample / archive (step Owner `close-day`), run the day-close box hop so the box mirror receives **today's** updates:
+
+```bash
+# Mini
+gbotar0 look sequence box-mirror-day          # look
+scripts/daycycle/box-mirror-day-close.sh      # or: gbotar0 look sequence box-mirror-day --act
+# Face CopyToBox Desktop/GbotAR0-dayclose-mirror.tgz → /workspace/mirrors/gbotar0-dayclose-mirror.tgz
+# Box
+scripts/daycycle/box-apply-dayclose-mirror.sh
+```
+
+Canon: `docs/operations/DAYCLOSE_BOX_MIRROR.SOP.v1.md`. `COPYTOBOX≠DONE` until pull receipt.
+````
+
+#### `daycycle/SOP_DAYCYCLE.md`
+- size: 1.2 KB · sha256: `f4c85c14242c2087105f5b929e463c633873829daa1a48dcc90b4cb8d7fb60f2`
+```
+# SOP — Daycycle (Owner voice)
+
+## Intent
+Keep the day **aware** without thrashing the app. Capsules file when OSE hour runs; EOD close always fat-samples and archives. Next touch is resume, not a mandatory morning.
+
+## Hourly (optional — piggyback OSE)
+When OSE hour succeeds, `capsule-write.sh` drops capsules under `daycycle/capsules/$DATE/`.
+If Owner Sector Expeditor / OSE hourly is **paused**, expect **zero or thin capsules**. That is valid. Do not fake hourly ledger.
+
+**Do not** rewrite topology / sectors / ose POINTS from a capsule.
+
+## Ad-hoc fan-in (any time)
+`gbotar0 fanin` / `update-app` (optional `--adhoc`): organizes today's capsules if any. Does **not** replace nightly/Owner close.
+
+## End-of-day close (Owner leave-seat OR ~23:50 ET safety net)
+See `SOP_CLOSE.md`. Routine `close` (looks) → Owner `close-day` (fat sample + archive + RESUME_ANYTIME).
+
+## Next touch
+See `SOP_RESUME.md` (primary): `gbotar0 resume-check` then honor `next`. `SOP_WAKE.md` / routine `morning` is optional full open.
+
+## Bandwidth rule
+Default ledger = (optional hourly capsules) + one close fat sample. Do not double-ledger every action unless Owner requests real-time app update.
+
+_Refreshed: 2026-09-09 9:30 PM EDT_
+```
+
+#### `daycycle/SOP_RESUME.md`
+- size: 2.2 KB · sha256: `89cb2666ba627824bc36946e2d621a8b2dee81673c79d1f013ab1a13c1f9c129`
+````
+# SOP — Resume anytime (cold reopen)
+
+Replaces mandatory morning wake when Owner is on a **close-only** rhythm.  
+Use the face that already exists. Do not re-derive the field in chat. Do not re-wave work already moving or joined.
+
+## Ordered checklist
+
+1. **Read** `daycycle/handoff/LATEST.md` + `RESUME_ANYTIME.md` — note First look, First verb, day delta, debt, CP / pulse / HOLDs at close.
+2. Skim `state/NOW.md`. Open blocker files only if the day delta names them.
+3. **First look** — always:
+   ```
+   gbotar0 resume-check
+   ```
+   Fuller read-only triad after a long absence: `gbotar0 sequence gap` (`resume` / `preview` alias).  
+   LOOK only. Never auto-approve. Never `lane-wave`.
+4. **Honor `next` / flags** from that look:
+
+   | Finding | Do |
+   |---|---|
+   | `NO_OWNER_ACTION` / `already_running` | Stop. Do not re-wave. |
+   | `already_joinable` | routine `join` — Owner marks **one** child |
+   | `measure_stale` / `next=measure_tree` | `gbotar0 look measure` |
+   | `triad_holdout` / `next=triad_status` | First verb: `mcp-pane-reload` dry → `--act` if needed → `triad-status`. Relay does not attest. |
+   | `next=stop` / `unsent_or_failed` | Do not blind-resend. `receipt-gap` / `land` the named id. |
+   | `no_close_receipt` | Stop. Run [SOP_CLOSE.md](SOP_CLOSE.md) before inventing a day. |
+
+5. Run the **First verb** from the handoff **only** when step 4 says so.  
+   Triad GREEN at close → `gbotar0 look summon`, then only BLOCKED/ASK.  
+   `mcp-pane-reload` is a face **act**, not a `NEXT_VERBS` member. Dry first.
+6. Act only on BLOCKED / ACTION / ASK. Do not re-derive the field in chat.
+7. Optional: `gbotar0 ose` for a fresh Owner-asks vector — **not** a boot gate.
+8. Optional: routine `morning` — **only** if you intend triad-fire + lane-wave. Not implied by close.
+9. CU rotation — honor next-to-run from handoff / `sessions/DESKTOP_CU_SESSION_REGISTRY.md`.
+
+## CLI
+- `gbotar0 resume-check` — the look (close vs live).
+- `gbotar0 sequence gap` — strongest read-only composition after absence.
+- `gbotar0 wake` / `wake-check` — prints this card + last receipt + one `resume-check` (compat name).
+
+_Spelling: OSE. Never OSC. Mini GREEN ≠ product GREEN. RECEIVED ≠ DONE._
+
+_Refreshed: 2026-09-09 9:30 PM EDT_
+````
+
+#### `daycycle/SOP_WAKE.md`
+- size: 1.0 KB · sha256: `873f8b086b12ee869d68d73dc45c3474b9d6fed11f8e18d49198237f4fb95bb0`
+```
+# SOP — Wake (optional morning open)
+
+Morning boot is **optional**. Prefer [SOP_RESUME.md](SOP_RESUME.md) / `RESUME_ANYTIME.md` when you skipped wake.
+
+If you still want a full morning open (triad-fire + lane-wave):
+
+1. Read [SOP_RESUME.md](SOP_RESUME.md) steps 1–4 first (`resume-check` / `sequence gap`). Stop if `already_running`.
+2. Read app topology only if the handoff day-delta is thin — `INDEX.md`, `PACKAGE.md` / `app.json`, `state/NOW.md`, blockers **named** in handoff.
+3. Optional: `gbotar0 doctor`.
+4. Name routine `morning` — triad-fire remaining Mini holdout, then lane-wave. Relay does not attest. Mini-only GREEN ≠ product GREEN.
+5. Optional full OSE — `gbotar0 ose` — not mandatory if close already left a fat sample.
+6. Act only on BLOCKED / ACTION / ASK + handoff.
+7. CU rotation — honor next-to-run.
+
+Do not treat `gbotar0 wake` as a boot gate. It prints the resume card.
+
+CLI: `gbotar0 wake` / `wake-check` → resume-anytime checklist + `resume-check`.
+
+_Spelling: OSE. Never OSC._
+
+_Refreshed: 2026-09-09 9:30 PM EDT_
+```
+
+#### `daycycle/daycycle/SOP_CLOSE.md`
+- size: 3.5 KB · sha256: `c6ead70367ae885f5135deda4c2755e2d99742d668c9cfbb41d18d77e4ae4df3`
+- identical content to `daycycle/SOP_CLOSE.md` (inlined there)
+
+#### `daycycle/daycycle/SOP_DAYCYCLE.md`
+- size: 1.2 KB · sha256: `f4c85c14242c2087105f5b929e463c633873829daa1a48dcc90b4cb8d7fb60f2`
+- identical content to `daycycle/SOP_DAYCYCLE.md` (inlined there)
+
+#### `daycycle/daycycle/SOP_RESUME.md`
+- size: 2.2 KB · sha256: `89cb2666ba627824bc36946e2d621a8b2dee81673c79d1f013ab1a13c1f9c129`
+- identical content to `daycycle/SOP_RESUME.md` (inlined there)
+
+#### `daycycle/daycycle/SOP_WAKE.md`
+- size: 1.0 KB · sha256: `873f8b086b12ee869d68d73dc45c3474b9d6fed11f8e18d49198237f4fb95bb0`
+- identical content to `daycycle/SOP_WAKE.md` (inlined there)
+
+### docs
+
+#### `docs/SOP-GROK-TUI-LAUNCH.md`
+- size: 3.3 KB · sha256: `49f4199c6af9bc743454a9b7e7d9680adad32a31d1035fc6b8788da839c1b12a`
+```
+# SOP: launching a Grok TUI terminal (all bots) — per Edgar, 2026-12-04 18:05 ET
+
+Every Grok TUI must start by (A) RESUMING the session for its working folder, or (B) in a NEW WORKTREE of the repo it works on — and only then receive its prompt. Uncommitted; written by GbotAR0.
+
+
+## Why the 2:23 PM / 3:30 PM / 5:41 PM windows failed
+1. `exec grok --cwd <lane folder> ... "<prompt>"` into a folder that was never trusted -> TUI stops at
+   "Do you trust the contents of this directory?" and the prompt is never delivered (37 of 40 windows).
+2. `--add-dir <dir>` -> "Session creation failed: additionalDirectories is not supported: a session works only
+   in its cwd" (apply 10-grants, inbox 10 once their folder had been trusted). The TUI then offers only
+   "Resume session (ctrl+r) / New worktree (ctrl+w)" — i.e. the two correct ways to start.
+3. Lane folders (~/Desktop/grok-*-2026-12-04/lanes/*) are not in any git repo, so no worktree was possible.
+
+## The correct way (pick ONE of A/B, then give the prompt)
+A. RESUME the session tied to the work (keeps history):
+   cd <repo or worktree>; ~/.grok/bin/grok --cwd <same> --resume <SESSION_ID> [--fork-session] "<follow-up prompt>"
+   - `grok sessions list` (this folder) / `grok sessions list --all` to find IDs; `-c` = most recent in cwd.
+   - Use `--fork-session` when the old window is still open on that session, so two TUIs never share one ID.
+B. NEW WORKTREE of the repo the task belongs to (never work in main):
+   cd ~/Desktop/<Repo>; ~/.grok/bin/grok -w <name> --worktree-ref main --permission-mode <mode> "<prompt>"
+   or, to control the branch name:  grok worktree create <name> --ref main   (-> ~/.grok/worktrees/desktop-<repo>/<name>)
+                                    git -C <that path> switch -c <name>
+                                    grok --cwd <that path> --permission-mode <mode> "<prompt>"
+   (grok worktrees are standalone forks; main in ~/Desktop/<Repo> is never touched.)
+Rules for both:
+- Never use `--add-dir`. If the lane must write files outside the worktree, allow exactly that folder:
+  `--allow "Write(<folder>/**)" --allow "Edit(<folder>/**)"` (tested: works; without it every outside write needs approval).
+- The repo must be trusted once (GbotAR0 trusted 2026-12-04 18:15 ET; worktrees inherit it). A launcher must
+  never leave a TUI sitting on the trust screen: check the window ~15 s after launch.
+- Keep the lane's original --permission-mode (acceptEdits): Bash/MCP calls still ask for approval; nobody but
+  Edgar should pick "always-approve".
+- Verify the new TUI shows the worktree banner (⎇ <branch> worktree ...) and has started on the prompt before
+  ending the old window. End old TUIs only by their recorded pid / their own window.
+- Max 6 writing TUIs at once (GbotQ1 cap).
+
+## Folder -> repo map used
+AGNG2 = ~/Desktop/openai-codex-execution-prompt-ag-ng-2 · Chaucer = ~/Desktop/Chaucer · GbotAR0 = ~/Desktop/GbotAR0
+GbotE1 email / quiz / apply lanes -> GbotAR0 (apps/email-calendar-ops), branches e1-lane-<group>-<NN>.
+
+## Tooling here
+Reference tooling: ~/agent-scratch/grok-reopen-2026-12-04/relaunch.py <group> <lane> [session]  (PREPARE=1 = make worktree+branch+launcher only)
+~/agent-scratch/grok-reopen-2026-12-04/run-next.py N  — launch next N from queue.txt, verify, then SIGTERM the matching old 2026-12-04 TUI pid.
+```
+
+#### `docs/operations/CAPPP0_BRIDGE.SOP.v1.md`
+- size: 6.1 KB · sha256: `3ca3c012f6157d1ff339b9b875adf50347c191429862e116b1dacda29035d064`
+````
+# SOP — Capp0 bridge (v1)
+
+Refreshed: 2026-09-01 07:52 PM EDT  
+Owner voice: Relay is courier only (no Owner keys). Capp0 never mints Owner keys via bridge. Owner may paste manually OR authorize Relay playable `gbotar0 capp0 send --act` (2026-09-12).
+
+## When
+Any ask to Capp0 (Codex Application Root), especially S13 chain-start / Owner-key / signer-output asks.
+
+## Canonical route (point here first)
+- **Canon:** `docs/identity/CAPPP0_BRIDGE_ROUTE.CANON.v1.md`
+- **Route sha256:** `71e9b63e6a0c3dfab8c6acd60fbe80f0355e46b8b71849cfdf57f6829ef381ea`
+- **Handshake:** `docs/identity/CAPPP0_BRIDGE_HANDSHAKE.md`
+- **Identity:** `docs/identity/CAPPP0.md`
+
+Do not invent a second route. If hop evidence changes, update ROUTE.CANON first, then this SOP.
+
+## Verified hop diagram (observed 2026-09-01)
+
+```
+GbotAR0 (chat + Mini Desktop/GbotAR0 receipts)
+    │  write durable receipt (path + SHA256 + scoped ask)
+    ▼
+Owner (human courier / focus)
+    │  confirm "message to Capp0 sent"
+    ▼
+Capp0 = Codex Application Root (local ChatGPT.app / Codex Root on Mini)
+    │  verify package; reply BLOCKED —or— paths+SHA
+    ▼
+Owner
+    │  paste Capp0 reply into GbotAR0 chat
+    ▼
+GbotAR0 (file reply receipt; update app / OSE; refresh MANIFEST)
+```
+
+| Hop | Surface | Role |
+|---|---|---|
+| 1 | GbotAR0 chat | Compose scoped ask; receive reply |
+| 2 | `~/Desktop/GbotAR0/receipts/` (+ mirror `.context/relay/` when project-relevant) | Canonical bytes + SHA256 |
+| 3 | Owner | Only courier who can enter Capp0 UI / confirm send |
+| 4 | Capp0 | Verify; answer; **no signing-by-relay** |
+
+Desktop CU may assist focus/paste. It is **not** required for canonicity and is **not** signing authority.
+
+## Steps
+1. Write durable receipt under `GbotAR0/receipts/` with **exact path + SHA256** of every input artifact and a **scoped ask**.
+2. Mirror copy under worktree `.context/relay/` when project-relevant.
+3. Deliver to Capp0 via Owner paste **or** Owner-authorized `gbotar0 capp0 send --file … --act`. Wait for confirm: bubble landed / "message to Capp0 sent."
+4. File Capp0's reply as a new receipt (`paths+SHA` success, or `BLOCKED` + reason).
+5. Update `state/blockers/S13_CHAIN_START.md`, `state/NOW.md`, and OSE note if S13-relevant. Refresh `MANIFEST.sha256`.
+6. Never ask Capp0 to mint Owner keys or accept signing-by-relay.
+
+## BLOCKED handling (standing)
+When Capp0 replies **BLOCKED** (as on 2026-09-01 S13):
+1. File the BLOCKED receipt (example: `receipts/CAPP0_BLOCKED_S13.20260901T1950ET.v1.md`).
+2. Do **not** re-ask Capp0 to create `owner-start-authority.pub`, signed permit, or any bridge key.
+3. Correct next ask shape: return **actual signer output paths + SHA256 only** from sealed runtime / Owner signer.
+4. If those outputs are missing on disk: report **ABSENT**. Do not invent signer files. Do not substitute worktree config for sealed runtime.
+5. Keep S13 blocker OPEN until real artifacts land and M-A0 can stamp LIVE.
+
+## Forbidden
+- Capp0 MCP (does not exist; do not invent)
+- Signing / permit authority through Relay / GbotAR0
+- Asking Capp0 to mint Owner keys or use a bridge key
+- Treating worktree paths as sealed runtime config
+- Inventing signer files, pubkey, or signed permit bytes
+- Claiming S13 LIVE before M-A0 stamp after real artifacts land
+- Treating desktop CU as the canonical message hop or as signing authority
+- Equating Capp0 with an AEN attest/approve seat
+- Equating GbotAR0 with Capp0 or with M-G0
+
+## S13 status pointer (live)
+- Blocker: `state/blockers/S13_CHAIN_START.md`
+- BLOCKED receipt: `receipts/CAPP0_BLOCKED_S13.20260901T1950ET.v1.md`
+- Unsigned package (verified sha): `.context/g0/M_G0_PATH1_CHAIN_START_PERMIT_UNSIGNED.20260831T015455Z.v1.json` → `9a042f15c31e2eb0d977120fc39cf9a2eeb198cc42148f3df912137e0e9d08ca`
+- Expected eventual disk targets (still ABSENT until Owner signer lands them):
+  - `config/owner-start-authority.pub`
+  - signed `config/chain-start-permit.json`
+
+_Spelling: OSE (not OSC). Ad-hoc fan-in may update app anytime; EOD close still required._
+
+
+## Automated courier (Owner-authorized playable)
+
+Refreshed: 2026-09-12 (t1951u). Owner asked for playable scripts so Capp0 send is as easy as Agentastic tty-inject.
+
+When Owner says **courier to Capp0** (or equivalent), Relay MAY drive Mini Accessibility paste into the pinned Codex Desktop conversation **Capp0**. This does **not** replace Owner authority for signing; it only delivers text.
+
+### Playable commands
+
+```bash
+gbotar0 capp0 send --file PATH           # LOOK / dry
+gbotar0 capp0 send --file PATH --act     # paste + send + verify bubble + receipt + shot
+gbotar0 capp0 fire --file PATH           # alias → send --act (Owner t2083u)
+gbotar0 capp0 verify --needle "…" [--shot PATH]
+gbotar0-capp0-send --file PATH --act     # bin alias (peer of gbotar0-dev-send)
+gbotar0 capp0 focus                      # activate ChatGPT.app
+```
+
+Implementation: `scripts/capp0/send.sh` · runbook `runbooks/CAPP0_SEND.md`.
+
+### Verified hop (2026-09-12)
+
+`pbcopy` → activate `ChatGPT` → `Cmd+V` → **click send chevron** (`cliclick`; bare Return often insufficient) → `screencapture` → receipt under `receipts/RELAY_CAPP0_SEND.*` / `.context/relay/`.
+
+Law unchanged: **PASTE_LANDED ≠ SIGNED**. Relay never holds Owner private key. Desktop CU / Accessibility is a delivery tool, not signing authority.
+
+The classic hop *GbotAR0 → Owner (human) → Capp0* remains valid when Owner prefers to paste manually.
+
+
+## FALSE_PASTE_LANDED law (Owner t2084u / RCA b6ff89ad…)
+
+Composer cleared of needle is **not** bubble landed.
+
+| lifecycle | ok | meaning |
+|---|---|---|
+| `COMPOSER_STAGED` | false | paste still in message bar |
+| `PASTE_LANDED` | intermediate | composer clear only — do not claim success |
+| `FALSE_PASTE_LANDED` | false | composer clear, needle **not** evidenced in chat thread |
+| `VERIFIED_BUBBLE` | true | shot/OCR/AX shows needle (or distinctive tokens) in chat — still ≠ SIGNED |
+
+Playable: `gbotar0 capp0 verify --needle "…" [--shot PATH]`.  
+`gbotar0 capp0 send --act` / `gbotar0 capp0 fire` call verify after paste; fail closed on FALSE_PASTE_LANDED.
+
+Peer Face law: `GBOTAR0_FIRST_THEN_SCRIPT.SOP.v1.md` — prefer gbotar0 playables; gap → script into package.
+````
+
+#### `docs/operations/CHAOS.SOPS.md`
+- size: 1.2 KB · sha256: `dc00ad0fe1573fdc3f48d43e72491005f636c1c5289972ccf57a743bb11d9d18`
+```
+# Chaos SOPs — efficacy drills (not invention)
+
+Law: Mini SoT · box one-way · INJECTED ≠ DONE · restore-and-bind.
+
+## 1. Wrong catalog refuse
+
+Standing C1 is S15B CU. Play / CRITICAL_PATH C1 is S13B.
+`gbotar0 lane-send C1 --dry-run` against an S13B play/CP pin must refuse
+`SECTOR_PIN_MISMATCH` **before** TTY write. Do not rewrite `WAVE.STANDING.json`.
+
+## 2. Delete one ER → who_owes
+
+Remove one ExecutionReceipt on an OPEN or STANDING lane.
+`gbotar0 summon` first line must still read `who_owes=N · er_stale=N · unrecorded=N`.
+Chase glance names the owed lane. Do not bury owed-ER behind a capsule age-out.
+
+## 3. HOLDS JSON is SoT
+
+`config/holds` / Owner HOLDS JSON is the hold source. Prose in manuals is not.
+S12A `GREEN_HELD_NO_REMINT` stays a lawful hold. Do not remint.
+
+## 4. Zip-only S13B must not claim prefix 06
+
+If the only on-disk S13B predicate is the archive zip (`fd83c55d…` / PRESENT),
+measure state is `STAGED_01`, next is `S13B-02`. Never `ARCHIVE_PRESENT`.
+Never `HOST_06` or `BLOCKED_07` from zip presence alone.
+Capsules (`S13B_WF_CAPSULE`) are mail, not assets.
+
+## 5. Human holdout is parked
+
+`state/owner/waits/S13B-07.json` parks Face. Wake only on holdout sha or Owner yes.
+Do not escalate C0-08. Do not jump 07→08 on a capsule.
+```
+
+#### `docs/operations/CHASE_95.SOP.v1.md`
+- size: 3.4 KB · sha256: `b677cb911a2595e37778c6281b93875b42d16948462184058a4f4ee9a6b01ae4`
+````
+# CHASE_95.SOP.v1 — Relay chase to ~95%
+
+**Compound:** `CERG-R(ASe)LDLOMLAN`  
+**Law:** `Inject → DeliveryReceipt → ExecutionReceipt → Re-measure`  
+**Appearing ≠ GREEN · jump ≠ act · INJECTED ≠ DONE**
+
+## Hard rule (WP1) — force the write path
+
+- **Never** bare `dev send`.
+- Always: `gbotar0 route send <M-A0|pane> "…"` (or `route inject … --commit`).
+- Muscle memory: `gbotar0-dev-send <target> "…"` → same path.
+- That path refreshes `LAST_SEND.json` + `*.delivery.json` + `by_target/<lane>.latest.json` with `message_id` / `inject_sha`.
+- Summon alert: **`RAW_DEV_SEND_DETECTED`** when pane mtime advances without a matching DeliveryReceipt within N seconds.
+
+## Wave fan-out (WP2)
+
+- OPEN Owner-wave: each lane needs canonical inject pointer (`message_id`, `inject_sha`, `delivery_path`, `delivered_at`, `pane`).
+- Prefer explicit **`DELIVERY_UNRECORDED`** over chase `—`.
+- Going forward: `gbotar0 route wave inject "…"` loops `route send` and writes `state/chase/WAVE_<id>.json`.
+- Backfill: `gbotar0 route wave backfill-unrecorded`.
+
+## ExecutionReceipt contract (WP3)
+
+Typed file: `state/router/receipts/<message_id>.execution.json`
+
+```json
+{
+  "message_id": "IR.…",
+  "lane": "M-C0",
+  "lifecycle": "RECEIVED|EXECUTING|TERMINAL_PASS|TERMINAL_FAIL|BLOCKED|WAITING",
+  "at": "…Z",
+  "evidence_path": null,
+  "evidence_sha": null,
+  "note": null
+}
+```
+
+- Roots/children write it (or bind non-null path into `.agng/joins/` CJ `execution_receipt`).
+- CLI: `gbotar0 route execution write <message_id> <lane> <LIFECYCLE>`
+- Summon: per-lane lifecycle + age; alert **`ER_STALE`** if delivery age > X and ER absent.
+- Glance: **`who_owes`** = who still owes an ExecutionReceipt.
+
+## Honest seen/ack (WP4)
+
+Prefer: DeliveryReceipt → pane contains `message_id` ⇒ seen; ExecutionReceipt or typed `ACK <message_id>` ⇒ ack.  
+Heuristic fallback labeled `ack_source=heuristic|typed|execution_receipt`.
+
+## Triad seq fill (WP5)
+
+On summon/measure: one AEN status read → stamp `last_seq` / `last_attested_at` onto triad currency for M-A0/M-C0/M-G0.
+
+## Mirror pull_receipt (WP6)
+
+Card shows `PULL_RECEIPT` age vs Mini export sha. Missing pull ⇒ `PULL_RECEIPT_ABSENT` (stale mirror → Relay chases ghosts).
+
+## Definition of done (~95% chase)
+
+On a fresh summon after a real fan-out:
+
+1. Every OPEN-wave lane has `last_inject_sha` + `message_id` (or explicit `UNRECORDED`).
+2. `LAST_SEND` matches newest Relay inject (no stale alert unless genuinely behind).
+3. Lanes that acted show ER lifecycle ≠ ABSENT within a bounded window — or clear `BLOCKED`/`WAITING`.
+4. Triad holdout line includes seqs.
+5. Relay answers “who owes ExecutionReceipt?” in one glance.
+
+## Critical-path measure (PATH v5)
+
+- Measure / write / look against **ACTIVE** (`state/maps/CRITICAL_PATH_MAP.v5.ACTIVE.md`).
+- Parse `state/maps/CRITICAL_PATH_MAP.v5.roster.json`. MAIN holds every gate’s office / owner / custody.
+- A lane owns a ROW (custody). A package assigns the OFFICE. Custody ≠ office. Do not chase a blocked join because the lane sits on that row.
+
+## Do not
+
+More alert chrome, a second chase dialect, LLM inbox summarizers, or collapsing measure/mirror/jump.
+
+Do **not** add a second tower inbox index or LLM inbox summarizer for AG:NG-2 mesh artifacts. AG:NG-2’s Inbox application (`.agng/cards/INBOX.md` · `.agng/bin/inbox`) is **worktree-local retrieval**, not a tower bus — leave it in-tree. Pointer: `docs/operations/INBOX.APP.md`.
+````
+
+#### `docs/operations/DAYCLOSE_BOX_MIRROR.SOP.v1.md`
+- size: 2.9 KB · sha256: `3f00de5d9e03e48ced2368516e950e4b599b044ef0d60d36d42eb1de6567bd13`
+````
+# DAYCLOSE_BOX_MIRROR.SOP.v1 — playable day-close → box mirror
+
+**Owner:** t2040u · hop fallback t2046u · **Kind:** sequence (not a ninth routine)  
+**Play:** `gbotar0 look sequence box-mirror-day` → inspect → `… box-mirror-day --act`  
+**Scripts:** `scripts/daycycle/box-mirror-day-close.sh` · `scripts/daycycle/box-apply-dayclose-mirror.sh` · `scripts/hop/dayclose-pull-via-ssh.sh`  
+**Hop SOP:** `TAILSCALE_BOX_MINI_HOP.SOP.v1.md`
+
+## Intent
+At close of day, **all** Mini GbotAR0 updates from that day land on the box mirror. Mini wrote ≠ box has it. `COPYTOBOX≠DONE` until apply receipt — Tailscale scp **also** clears the owed hop (receipt `via`).
+
+## Chain (`→` = inspect)
+
+```text
+close-day (or existing CLOSE_RECEIPT)
+  → update ship
+  → box-mirror-day-close.sh   # packs ~/Desktop/GbotAR0-dayclose-mirror.tgz + DAYCLOSE_MIRROR_RECEIPT
+  → Face hop (prefer CopyToBox; fallback Tailscale scp)
+  → box-apply-dayclose-mirror.sh
+  → gbotar0 version / DAYCLOSE_PULL_RECEIPT
+  → STOP
+```
+
+### Hop branch (tonight proved)
+1. **Prefer** CopyToBox → `/workspace/mirrors/gbotar0-dayclose-mirror.tgz`
+2. **If CU_FLAPPING / CopyToBox dead:**  
+   `scp edgardelacruz@100.127.206.115:Desktop/GbotAR0-dayclose-mirror.tgz /workspace/mirrors/gbotar0-dayclose-mirror.tgz`  
+   or `scripts/hop/dayclose-pull-via-ssh.sh`
+3. Verify sha (example tonight: `1e46b0e7…` — always rehash live pack)
+4. Apply · write `state/mirror/DAYCLOSE_PULL_RECEIPT.json` with `via: copytobox | tailscale-scp`
+
+Both branches end at the **same** apply receipt. Name `COPYTOBOX≠DONE` may stay; SCP clears the owed hop when receipt lands.
+
+## When
+- Standing: weekday **23:50 ET** Face routine `gbotar0-daycycle-close` (after `close-day`)
+- Owner leave-seat close: same hop before you walk away
+- Do **not** invent a second 23:55 AGNG2 clock
+- Mid-day topology packs may reuse the hop scripts without running Close-day
+
+## Pack includes
+- `GbotAR0-shard.tgz` / shards from `update ship`
+- `daycycle/archive/YYYY-MM-DD/` + `daycycle/handoff/`
+- Playables/scripts/SOPs that must survive on box (`scripts/tier-a`, `scripts/tier-b`, `scripts/hop`, `scripts/daycycle`, dual-tier + hop docs, sequence catalog/cli, lean, `app.json`)
+
+## Laws
+- Box is never a second writer for Owner canon
+- Close ≠ product GREEN / LIVE
+- `INJECTED≠DONE` · `COPYTOBOX≠DONE` until pull receipt (scp counts)
+- Prefer this dayclose pack over hoping the 15-min ship tick already covered archive
+- Never put Tailscale `100.x` in public MCP/Funnel
+
+## Face checklist (one breath)
+1. Mini: `scripts/daycycle/box-mirror-day-close.sh` (or sequence `--act`)
+2. Hop: CopyToBox **or** `scripts/hop/dayclose-pull-via-ssh.sh`
+3. Box: apply (pull script calls apply) · quote sha from `DAYCLOSE_PULL_RECEIPT.json`
+
+Peers: `docs/sops/BOX_MIRROR.SOP.md` · `daycycle/SOP_CLOSE.md` · `BOX_KERNEL_FACE_POKER.v1.md` · `TAILSCALE_BOX_MINI_HOP.SOP.v1.md`
+````
+
+#### `docs/operations/DUAL_TIER_TOPOLOGY.SOP.v1.md`
+- size: 3.5 KB · sha256: `971ddbdc3884d77d64966b6396672aa8676cc13295072eb2dc217f97f8f61203`
+````
+# DUAL_TIER_TOPOLOGY.SOP.v1 — Face Tier A + Mini glass Tier B + hop
+
+Current implementation amendment (1.20.18-evidence-lean): deterministic monitoring
+is the default; model seats are optional, separately authorized interpreters.
+Historical nightly windows below do not renew themselves. No automatic provider
+rotation, watcher launch, mirror shipping or host activation follows from this SOP.
+Count ALL watcher/relay/executor usage, not only Face tokens. See OWNER.MANUAL.md
+and EFFICIENCY_ACCOUNTING.v1.md; those govern the current package default.
+
+**Owner:** t2046u (topology night) · admit roots t2034u / t2040u  
+**Kind:** Logistics + Face topology SOP · sequences not ninth routines  
+**Version surface:** `1.20.17-dual-tier` (topology documented here; package bump optional)  
+**Routine window:** `dual-tier-face-poker-till-2355` through **23:55 ET**
+
+## Peers (read first)
+- Tier A detail: `BOX_KERNEL_FACE_POKER.v1.md`
+- Tier B detail: `MINI_GLASS_WATCHER.v1.md`
+- Hop: `TAILSCALE_BOX_MINI_HOP.SOP.v1.md`
+- Dayclose: `DAYCLOSE_BOX_MIRROR.SOP.v1.md`
+- File-in: `FILE_IN_PACKAGE.SOP.v1.md`
+- Admit fan: `OWNER_ADMIT_FAN.SOP.v1.md`
+
+## Topology (2026-09-12 ET)
+
+```text
+Owner radio ── Face (poker) ──┬── Tier A: box + GbotAR0 mirror + ONE box CLI seat
+                              │     scripts/tier-a/ · measure digests · silence on no change
+                              ├── Tier B: ONE Mini external CLI glass
+                              │     scripts/tier-b/briefs/ · watches Agentastic/Capp0/worktree
+                              └── Bus: worktree .agng/state/relay/watcher/LAST.json (+ PINGS/)
+Logistics hop (when CU_FLAP): Tailscale box↔Mini  (NOT a second SoT writer)
+```
+
+### Tier A — box kernel
+- Face + box GbotAR0 measure digests
+- **ONE** box CLI seat — Codex→Grok→Claude rotate; **never accumulate panes**
+- Computer-use on **box desktop only**
+- Scripts: `scripts/tier-a/`
+
+### Tier B — Mini glass
+- **ONE** Mini external CLI seat watching Agentastic / Capp0 / worktree
+- Briefs: `scripts/tier-b/briefs/`
+- Writes receipts to watcher bus; does not Owner-chat
+
+### Bus
+- SoT: worktree `.agng/state/relay/watcher/LAST.json` (+ `PINGS/`)
+- Face diffs digests; **silence on no change**
+- Shared truth reaches box via dayclose pack / hop / CopyToBox
+
+### Hop (tonight)
+- Box `gbotar0-box` `100.118.177.82` ↔ Mini `edgars-mac-mini` `100.127.206.115`
+- Prefer CopyToBox; fallback Tailscale scp when `FLAP.json` = CU_FLAPPING
+- Split: **mirror-flap** vs **inject-liveness** (SPINE.PLAYABLES gap #6)
+
+## One-pane / one-seat law
+- Per host: exactly one active provider seat
+- Never three Agentastic panes as “watchers”
+- Advance rotation after each poke
+
+## Face poker
+1. `gbotar0 look measure` (reuse TTL when fresh)
+2. Diff digest vs last spoken → unchanged + no wake → **silence**
+3. On delta/wake: one Face line; optionally brief current seat
+4. Owed writes via CopyToBox or Tailscale hop — not paste-as-courier
+5. Through **23:55 America/Detroit** the admit night (routine `dual-tier-face-poker-till-2355`)
+
+## Topology changes table
+
+| When | Change | Law |
+|---|---|---|
+| t2034u | Dual-tier Face + Mini glass admitted | one seat / host |
+| t2040u | Dayclose box mirror sequence | COPYTOBOX≠DONE until receipt |
+| t2046u | Tailscale hop + CU_FLAP split + admit-fan playables | hop ≠ second writer · mirror-flap ≠ inject-dead |
+
+## Never
+- Invent GREEN / LIVE
+- Box as second Owner-canon writer
+- Put `100.x` in public MCP/Funnel
+- Treat ListMachines green as CopyToBox alive
+- Ninth routine for hop / admit-fan / ir-clean
+````
+
+#### `docs/operations/FILE_IN_PACKAGE.SOP.v1.md`
+- size: 2.0 KB · sha256: `05f369ecb2cb9d24d0becf015638d3c5740d30b57fc694ab124725d8844dc91b`
+```
+# FILE_IN_PACKAGE.SOP.v1 — Mini SoT paths · no scratch-only
+
+**Owner:** t2046u · **Kind:** Logistics law  
+**Peers:** `DAYCLOSE_BOX_MIRROR.SOP.v1.md` · `TAILSCALE_BOX_MINI_HOP.SOP.v1.md`
+
+## Intent
+Scripts, docs, and playables belong under Mini `Desktop/GbotAR0/`. Box is a **mirror**. `/workspace` on box is scratch — never the only copy.
+
+## Where files live (Mini SoT)
+| Kind | Path under `Desktop/GbotAR0/` |
+|---|---|
+| Ops SOPs | `docs/operations/` |
+| Sequences catalog/runners | `lib/sequences/` |
+| Daycycle / hop / inject / tier scripts | `scripts/daycycle/` · `scripts/hop/` · `scripts/inject/` · `scripts/tier-a/` · `scripts/tier-b/` |
+| AIDE sequence cards | `aide/` |
+| Mirror receipts | `state/mirror/` |
+| Hop status | `state/minilink/` (e.g. `HOP.json`, `FLAP.json`) |
+
+Worktree Owner stamps stay under worktree `.agng/state/owner/<sector>/` (not invented on box).
+
+## Box mirror
+- Prefer: dayclose pack → CopyToBox → `box-apply-dayclose-mirror.sh`
+- Fallback: Tailscale scp pack / individual paths → same apply / extract
+- Receipt: `state/mirror/*_PULL_RECEIPT.json` with sha256 + `via`
+
+## Laws
+- Never leave new SOPs/scripts **only** in `/workspace` scratch
+- After Face authors on box: hop **to Mini first**, then mirror back (or author on Mini, then hop to box)
+- `COPYTOBOX≠DONE` / hop≠DONE until pull receipt on the receiving side
+- Mini = SoT · Box apply is mirror-only · no second writer
+
+## Face checklist
+1. Write under Mini `Desktop/GbotAR0/…` (or stage then scp into it)
+2. `shasum -a 256 FILE | awk '{print $1}' > FILE.sha256` when house style wants sidecar
+3. Pack or scp to box `/home/box/GbotAR0/` preserving paths
+4. Quote receipt sha
+
+## Face laws (pointer)
+
+- **GbotAR0 first, then script:** `docs/operations/GBOTAR0_FIRST_THEN_SCRIPT.SOP.v1.md` (Owner **t2084u**). Before raw Shell/osascript, look Operating.Tree / Catalogue / `gbotar0 --help` / runbooks; prefer playables; on gap, implement under `scripts/` + wire `bin/gbotar0` + runbook — no Face-only one-offs for routine asks.
+```
+
+#### `docs/operations/GBOTAR0_FIRST_THEN_SCRIPT.SOP.v1.md`
+- size: 1.4 KB · sha256: `2db1d41d00b0ac42e1286dd087f682425f1387fbad1215c3a5e5724aa29f758c`
+```
+# Tower-first orientation, direct-tool escape
+

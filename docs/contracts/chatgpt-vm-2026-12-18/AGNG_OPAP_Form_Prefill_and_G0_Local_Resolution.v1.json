@@ -1,0 +1,949 @@
+{
+  "schema": "AGNG_OWNER_PRODUCTION_APPLY_FORM.v1",
+  "packet_id": "AGNG-OPAP-PREFILL-2026-08-06",
+  "prepared_at_utc": "2026-08-06T17:07:14Z",
+  "operating_mode": [
+    "WRITE_FORWARD",
+    "WRITE_FIRST",
+    "ACTUAL_SINGLE_ARM_PUBLIC_PRODUCTION"
+  ],
+  "submission_status": "PARTIALLY_FILLED_PENDING_LOCAL_RESOLUTION_AND_EXACT_ECONOMIC_ACCEPTANCE",
+  "current_authorized_phase": "READ_ONLY_DISCOVERY",
+  "requested_unlock_target": [
+    "OWNER_IP_RESTRICTED_INTERNET_PUBLIC_READ_ONLY_RPC",
+    "PUBLIC_PRODUCTION_PORTAL_WITH_MUTATIONS_FAIL_CLOSED",
+    "WALLET_AUTHENTICATION_PROFILE_PREPARED_WITH_MUTATIONS_FAIL_CLOSED"
+  ],
+  "not_yet_authorized": [
+    "ANY_ON_CHAIN_VALUE_MOVEMENT",
+    "ANY_PUBLIC_BROADCAST_OR_MUTATION_ROUTE",
+    "ANY_NEW_DOMAIN_OR_CLOUD_ACCOUNT_PURCHASE",
+    "ANY_PAYMENT_CARD_DISCLOSURE_TO_AN_AGENT",
+    "ANY_NEW_CHAIN_GENESIS_OR_ARM_B"
+  ],
+  "phase_control": {
+    "current_phase": "READ_ONLY_DISCOVERY",
+    "authorized_ceiling": "PREPARE_CANDIDATE",
+    "read_only_local_discovery_authorized": true,
+    "external_read_only_lookup_authorized": true,
+    "external_read_only_lookups_may_create_provider_access_logs": true,
+    "prepare_candidate_authorized": true,
+    "current_phase_external_mutations_allowed": false,
+    "effectful_activation_authorized": false,
+    "public_listener_or_dns_change_authorized": false,
+    "cloud_deploy_or_database_change_authorized": false,
+    "economic_effect_authorized": false,
+    "wallet_or_signer_secret_access_authorized": false,
+    "schema_validation_is_admission": false,
+    "g0_recommendation_is_authority": false
+  },
+  "discovery_evidence_window": {
+    "opening_baseline": {
+      "repository": null,
+      "worktree": null,
+      "ref": null,
+      "head": null,
+      "tree_digest": null,
+      "dirty_state_digest": null,
+      "runtime_state_digest": null
+    },
+    "opened_at_utc": "2026-08-06T17:07:14Z",
+    "observation_cutoff_utc": null,
+    "cutoff_state": "SET_ON_READ_ONLY_DISCOVERY_TERMINAL_BEFORE_RECONCILIATION",
+    "freshness_rule": "NO_VALUE_MAY_BE_ADMITTED_FROM_OBSERVATION_AFTER_CUTOFF;LATER_EVIDENCE_REQUIRES_A_SUCCESSOR_REVISION",
+    "baseline_drift_disposition": "QUARANTINE_AFFECTED_FIELDS_AND_REBASE_ONLY_THEIR_DEPENDENCY_CONE"
+  },
+  "known_source_constraints_requiring_local_reconciliation": {
+    "contract_evidence": {
+      "aen_profile_values": [
+        "disabled",
+        "local_devnet"
+      ],
+      "real_value_enabled": false,
+      "public_rpc_enabled": false,
+      "source": "OpenAI_Codex_Fourth_Late_Steering_Addendum_AGNG_Sovereign_Devnet_Wallet_DEX_Typed_Assets_and_OnChain_Art.v1.md"
+    },
+    "effect": "A_FILLED_FORM_DOES_NOT_CREATE_A_PRODUCTION_RUNTIME_PROFILE_OR_ENABLE_PUBLIC_RPC_OR_REAL_VALUE",
+    "required_disposition": "G0_MUST_COMPARE_THIS_CONTRACT_EVIDENCE_TO_CURRENT_SOURCE_AND_RUNTIME;IF_STILL_TRUE_PREPARE_THE_MINIMUM_REVIEWABLE_PRODUCTION_PROFILE_SUCCESSOR_UNDER_A_SEPARATE_SOURCE_PEN_AND_KEEP_ACTIVATION_FALSE"
+  },
+  "unresolved_field_states": [
+    {
+      "json_pointer_prefix": "/discovery_evidence_window/opening_baseline",
+      "state": "LOCAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "discovery_evidence_window"
+    },
+    {
+      "json_pointer": "/discovery_evidence_window/observation_cutoff_utc",
+      "state": "DERIVABLE_AT_READ_ONLY_DISCOVERY_TERMINAL",
+      "resolution_ref": "discovery_evidence_window"
+    },
+    {
+      "json_pointer": "/form/A_public_rpc_protected_gateway/public_rpc_hostname",
+      "state": "LOCAL_AND_EXTERNAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "public_rpc_hostname"
+    },
+    {
+      "json_pointer": "/form/A_public_rpc_protected_gateway/public_rpc_tls_mode",
+      "state": "LOCAL_AND_EXTERNAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "public_rpc_tls_mode"
+    },
+    {
+      "json_pointer": "/form/A_public_rpc_protected_gateway/public_rpc_ip_allowlist_or_open",
+      "state": "LOCAL_AND_EXTERNAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "public_rpc_ip_allowlist_or_open"
+    },
+    {
+      "json_pointer": "/form/B_portal_deploy/portal_domain",
+      "state": "LOCAL_AND_EXTERNAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "portal_domain_portal_https_origin_deploy_target"
+    },
+    {
+      "json_pointer": "/form/B_portal_deploy/portal_https_origin",
+      "state": "DERIVABLE_AFTER_PORTAL_DOMAIN_VERIFIED",
+      "resolution_ref": "portal_domain_portal_https_origin_deploy_target"
+    },
+    {
+      "json_pointer": "/form/B_portal_deploy/deploy_target",
+      "state": "LOCAL_AND_EXTERNAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "portal_domain_portal_https_origin_deploy_target"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/cosmos_chain_id",
+      "state": "LOCAL_SOURCE_AND_RUNTIME_DISCOVERY_REQUIRED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/cosmos_caip2",
+      "state": "DERIVABLE_AFTER_COSMOS_CHAIN_ID_AND_GENESIS_VERIFY",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/genesis_sha256",
+      "state": "LOCAL_SOURCE_AND_RUNTIME_DISCOVERY_REQUIRED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/native_bech32_hrp",
+      "state": "LOCAL_SOURCE_AND_RUNTIME_DISCOVERY_REQUIRED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/native_account_address_format",
+      "state": "LOCAL_SOURCE_AND_RUNTIME_DISCOVERY_REQUIRED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/evm_enabled",
+      "state": "LOCAL_SOURCE_AND_RUNTIME_DISCOVERY_REQUIRED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/evm_eip155_chain_id_decimal",
+      "state": "LOCAL_SOURCE_AND_RUNTIME_DISCOVERY_REQUIRED_IF_EVM_ENABLED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/wallet_chain_binding/evm_caip2",
+      "state": "DERIVABLE_AFTER_EVM_CHAIN_ID_VERIFIED_IF_EVM_ENABLED",
+      "resolution_ref": "wallet_chain_binding_and_address_format"
+    },
+    {
+      "json_pointer": "/form/C_wallet_auth_and_mutation_policy/owner_admin_step_up_profile_ref",
+      "state": "LOCAL_DISCOVERY_REQUIRED_OR_OWNER_SELECTION_IF_ABSENT",
+      "resolution_ref": "owner_admin_step_up_profile"
+    },
+    {
+      "json_pointer_prefix": "/form/D_bounded_real_value_economic_effect_exactly_once",
+      "state": "OWNER_EXACT_INPUT_REQUIRED_AFTER_LOCAL_SOURCE_RESOLUTION",
+      "resolution_ref": "section_D_economic_fields"
+    },
+    {
+      "json_pointer": "/form/E_provider_spend_and_observation/alert_route/exact_log_path",
+      "state": "LOCAL_CANDIDATE_PREPARATION_REQUIRED",
+      "resolution_ref": "alert_route"
+    },
+    {
+      "json_pointer": "/form/E_provider_spend_and_observation/alert_route/optional_owner_email",
+      "state": "OWNER_INPUT_OPTIONAL",
+      "resolution_ref": "alert_route"
+    },
+    {
+      "json_pointer": "/form/E_provider_spend_and_observation/provider_projects_or_accounts",
+      "state": "LOCAL_AND_EXTERNAL_READ_ONLY_DISCOVERY_REQUIRED",
+      "resolution_ref": "provider_accounts_and_spend_controls"
+    },
+    {
+      "json_pointer": "/form/final_acceptance_request/candidate_packet_digest_sha256",
+      "state": "DERIVABLE_AFTER_CANDIDATE_PACKET_FREEZE",
+      "resolution_ref": "final_acceptance_fields"
+    },
+    {
+      "json_pointer": "/form/final_acceptance_request/requested_scope_digest_sha256",
+      "state": "DERIVABLE_AFTER_MACHINE_ENFORCEABLE_SCOPE_FREEZE",
+      "resolution_ref": "final_acceptance_fields"
+    },
+    {
+      "json_pointer": "/form/owner_acceptance_receipt",
+      "state": "OWNER_ACCEPTANCE_REQUIRED_AFTER_CANDIDATE_FREEZE",
+      "resolution_ref": "final_acceptance_fields"
+    },
+    {
+      "json_pointer_prefix": "/form/E_provider_spend_and_observation/detached_authority_receipt_fields",
+      "state": "SEPARATE_PROVIDER_BUDGET_OWNER_ACCEPTANCE_REQUIRED",
+      "resolution_ref": "provider_accounts_and_spend_controls"
+    },
+    {
+      "json_pointer_prefix": "/requested_unlock_recommendation",
+      "state": "DERIVABLE_AFTER_CURRENT_PHASE_TERMINAL",
+      "resolution_ref": "phase_terminal_and_unlock_recommendation"
+    }
+  ],
+  "form": {
+    "A_public_rpc_protected_gateway": {
+      "public_rpc_hostname": null,
+      "public_rpc_tls_mode": null,
+      "public_rpc_listen_port": 443,
+      "public_rpc_gateway_profile": "READ_ONLY_DENY_DEFAULT_V1",
+      "public_rpc_gateway_profile_status": "RESEARCH_RECOMMENDED_CANDIDATE_DEFAULT_PENDING_LOCAL_VERIFICATION",
+      "public_rpc_endpoint_allowlist": [
+        "/health",
+        "/status",
+        "/commit",
+        "/validators"
+      ],
+      "public_rpc_endpoint_constraints": {
+        "methods": [
+          "GET",
+          "HEAD"
+        ],
+        "json_rpc_post_at_root": "DENY",
+        "height": "OPTIONAL_POSITIVE_INTEGER_NOT_ABOVE_CURRENT_COMMITTED_HEIGHT_AND_WITHIN_RETAINED_LATEST_128_HEIGHTS",
+        "validators_page": 1,
+        "validators_per_page": 1,
+        "unknown_or_duplicate_query_parameters": "REJECT",
+        "percent_encoded_path_separators_or_noncanonical_paths": "REJECT",
+        "request_body_on_get_or_head": "DENY",
+        "cache": "NO_CACHE_FOR_HEALTH_STATUS_OR_ANY_ADMISSION_OR_LIVENESS_PROBE;CACHE_ONLY_EXPLICIT_IMMUTABLE_HEIGHT_BOUND_RESPONSES_WITH_A_BOUNDED_TTL",
+        "optional_endpoints_after_separate_exposure_and_load_proof": [
+          "/genesis",
+          "/blockchain",
+          "/block",
+          "/header",
+          "/block_results",
+          "/consensus_params",
+          "/abci_info"
+        ]
+      },
+      "public_rpc_explicit_denylist": [
+        "/",
+        "/websocket",
+        "/net_info",
+        "/consensus_state",
+        "/dump_consensus_state",
+        "/genesis_chunked",
+        "/unconfirmed_txs",
+        "/num_unconfirmed_txs",
+        "/tx",
+        "/tx_search",
+        "/block_search",
+        "/abci_query",
+        "/broadcast_tx_async",
+        "/broadcast_tx_sync",
+        "/broadcast_tx_commit",
+        "/dial_peers",
+        "/dial_seeds",
+        "/unsafe_flush_mempool",
+        "/unsafe_profile",
+        "/metrics",
+        "/debug",
+        "/admin"
+      ],
+      "public_rpc_rate_limit": {
+        "requests_per_minute_per_ip": 60,
+        "concurrent_connections_max": 4,
+        "concurrent_connections_scope": "PER_IP",
+        "body_bytes_max": 0,
+        "websocket_allowed": false,
+        "path_specific_requests_per_minute_per_ip": {
+          "/health": 60,
+          "/status": 30,
+          "/commit": 15,
+          "/validators": 15
+        },
+        "upstream_concurrent_requests_global_max": 8,
+        "request_timeout_seconds": 5,
+        "initial_profile_status": "CONSERVATIVE_STARTING_LIMIT_PENDING_LOCAL_LOAD_CANARY",
+        "change_rule": "G0_MAY_LOWER_IMMEDIATELY;_ANY_RAISE_REQUIRES_ENDPOINT_SPECIFIC_LOAD_AND_ABUSE_CANARY_RECEIPT"
+      },
+      "public_rpc_cors_origins": "NONE",
+      "public_rpc_ip_allowlist_or_open": null,
+      "public_rpc_ip_allowlist_classification": "PRIVATE_OPERATIONAL_CONFIGURATION_NOT_FOR_PUBLIC_LEDGER_OR_CAPSULE_PAYLOAD",
+      "emergency_public_gateway_disable_authority": "G0_OR_OWNER"
+    },
+    "B_portal_deploy": {
+      "portal_domain": null,
+      "portal_https_origin": null,
+      "deploy_target": null,
+      "portal_tls_mode": "PLATFORM_MANAGED",
+      "portal_tls_mode_status": "CANDIDATE_DEFAULT_ONLY_IF_EXISTING_NETLIFY_MANAGED_CERTIFICATE_IS_VERIFIED",
+      "portal_environment": "PRODUCTION",
+      "portal_environment_status": "OWNER_SELECTED_TARGET_STATE_NOT_EVIDENCE_THAT_PRODUCTION_IS_ALREADY_LIVE"
+    },
+    "C_wallet_auth_and_mutation_policy": {
+      "wallet_chain_binding": {
+        "selection": "EXPLICIT_CHAIN_BINDING",
+        "cosmos_chain_id": null,
+        "cosmos_caip2": null,
+        "genesis_sha256": null,
+        "native_bech32_hrp": null,
+        "native_account_address_format": null,
+        "evm_enabled": null,
+        "evm_eip155_chain_id_decimal": null,
+        "evm_caip2": null,
+        "known_candidate_not_admitted_for_value_movement": {
+          "cosmos_chain_id": "agng-aen-devnet-1",
+          "cosmos_caip2": "cosmos:agng-aen-devnet-1"
+        },
+        "binding_rule": "BIND_EXACT_RUNNING_COSMOS_CHAIN_ID_GENESIS_DIGEST_ADDRESS_FORMAT_AND_SERVICE_ORIGIN;IF_COSMOS_EVM_IS_ENABLED_SEPARATELY_BIND_THE_INTEGER_ETH_CHAIN_ID_AND_EIP155_CAIP2;NEVER_COLLAPSE_COSMOS_AND_EVM_CHAIN_IDENTITIES;NEVER_INFER_PRODUCTION_FROM_DEVNET_NAME"
+      },
+      "wallet_challenge_policy": {
+        "policy": "AEN_WALLET_CHALLENGE_V1",
+        "evm_profile": "EIP_4361_VERSION_1_WHEN_EVM_ACCOUNT_IS_USED",
+        "cosmos_native_profile": "CAIP_122_DERIVED_AEN_PROFILE_USING_THE_ACTUAL_WALLET_SUPPORTED_SIGNING_METHOD",
+        "bare_adr_036_as_chain_binding": "PROHIBITED",
+        "max_age_seconds": 300,
+        "owner_step_up_max_age_seconds": 120,
+        "maximum_clock_skew_seconds": 30,
+        "domain_separated": true,
+        "single_use_nonce": true,
+        "nonce_minimum_entropy_bits": 128,
+        "chain_binding_by_profile": {
+          "cosmos_native": "cosmos_caip2",
+          "evm_eip4361": "evm_eip155_chain_id_decimal"
+        },
+        "binds": [
+          "challenge_version",
+          "profile_specific_chain_identity",
+          "genesis_digest",
+          "portal_https_origin",
+          "wallet_address",
+          "issued_at",
+          "expires_at",
+          "request_id",
+          "single_use_nonce",
+          "operation_digest",
+          "intended_target_and_value_when_applicable"
+        ],
+        "server_requirements": [
+          "VERIFY_CHAIN_SPECIFIC_SIGNATURE",
+          "ATOMICALLY_CONSUME_NONCE",
+          "REJECT_REPLAY_EXPIRED_WRONG_CHAIN_WRONG_ORIGIN_WRONG_WALLET_OR_TAMPERED_OPERATION",
+          "DERIVE_ROLES_PERMISSIONS_TENANT_LIMITS_SERVER_SIDE",
+          "DO_NOT_RECEIVE_OR_STORE_WALLET_PRIVATE_KEYS_OR_SEED_PHRASES"
+        ]
+      },
+      "authorized_mutation_ops": "NONE",
+      "future_candidate_after_exact_section_D_acceptance": [
+        "TRANSFER_NATIVE_BOUNDED"
+      ],
+      "client_supplied_roles_accepted": false,
+      "authorization_decision_location": "SERVER_SIDE_ONLY",
+      "owner_admin_step_up_required": true,
+      "owner_admin_step_up_profile_ref": null,
+      "owner_admin_step_up_required_controls": [
+        "CURRENT_PRIVILEGED_OWNER_SESSION",
+        "FRESH_EXISTING_OWNER_AUTHENTICATOR",
+        "FRESH_WALLET_SIGNATURE_OVER_EXACT_EFFECT_DIGEST"
+      ],
+      "owner_admin_step_up_single_use": true,
+      "owner_admin_step_up_max_age_seconds": 120,
+      "owner_admin_ui_requirement": "PROVIDE_A_SERVER_VERIFIED_STEP_UP_SCREEN_SHOWING_EXACT_OPERATION_ASSET_AMOUNT_FEE_CAP_SOURCE_DESTINATION_CHAIN_ID_AND_EXPIRY_BEFORE_OWNER_CONFIRMATION"
+    },
+    "D_bounded_real_value_economic_effect_exactly_once": {
+      "denomination": null,
+      "exact_amount": null,
+      "amount_unit": "base_units",
+      "source_identity": null,
+      "destination_identity": null,
+      "fee_cap": null,
+      "fee_cap_unit": null,
+      "total_exposure_cap": null,
+      "total_exposure_cap_unit": null,
+      "effect_memo_or_reference": "AGNG_AEN_PRODUCTION_FIRST_EFFECT_V1",
+      "effect_memo_classification": "PUBLIC_IMMUTABLE_NONSENSITIVE",
+      "effect_idempotency_key": null,
+      "productionParametersApproved": false,
+      "external_value_intended": true,
+      "external_value_intent_is_authority": false,
+      "retry_policy": "NEVER_BLIND_RESEND",
+      "economic_effect_terminal_predicate": "EXACT_OWNER_ACCEPTED_D_PACKET_FINALIZED_ON_CHAIN_AND_POST_STATE_VERIFIED_AND_TWO_ADDITIONAL_CONSECUTIVE_HEIGHTS_COMMITTED_AND_POST_COMMIT_RECOVERY_VERIFIED_AND_NO_HARD_ABORT_PREDICATE_TRUE",
+      "separate_authority_packet_required": true,
+      "detached_authority_receipt_fields": {
+        "packet_id": null,
+        "scope_digest_sha256": null,
+        "accepted_at_utc": null,
+        "expires_at_utc": null,
+        "owner_acceptance_receipt_ref": null
+      },
+      "detached_receipt_fields_excluded_from_candidate_digest": true,
+      "section_status": "OWNER_EXACT_ACCEPTANCE_REQUIRED_AFTER_LOCAL_SOURCE_RESOLUTION",
+      "clarification": "THIS_SECTION_IS_AN_ON_CHAIN_ECONOMIC_EFFECT;IT_IS_NOT_THE_HOSTING_OR_AI_API_BUDGET"
+    },
+    "E_provider_spend_and_observation": {
+      "provider_projects_or_accounts": null,
+      "provider_projects_or_accounts_required_shape": "ARRAY_OF_EXACT_OPAQUE_NONSECRET_PROVIDER_PROJECT_OR_ACCOUNT_REFERENCES_WITH_ONE_EXPLICIT_SUBCAP_EACH",
+      "provider_spend_cap": {
+        "new_cash_spend_amount": "20.00",
+        "new_cash_spend_minor_units": "2000",
+        "currency": "USD",
+        "window": {
+          "type": "FIXED_NON_OVERLAPPING",
+          "duration_days": 28,
+          "anchor_source": "DETACHED_PROVIDER_BUDGET_OWNER_ACCEPTANCE_RECEIPT",
+          "authorized_window_count": 1
+        },
+        "recurring_budget_intent_recorded": true,
+        "future_window_rule": "REQUIRES_AN_EXACT_WINDOW_ANCHOR_COUNT_OR_END_DATE_AND_A_FRESH_OWNER_RECEIPT;DO_NOT_INFER_INDEFINITE_CARD_CHARGING",
+        "scope": "AGGREGATE_NEW_METERED_API_CLOUD_AND_HOSTING_SPEND_FOR_THIS_APPLICATION",
+        "existing_fixed_subscriptions": "OUTSIDE_THIS_NEW_CASH_CAP_BUT_DO_NOT_COUNT_AS_API_CREDITS_UNLESS_PROVIDER_CONFIRMS",
+        "existing_prepaid_credits": "MAY_BE_USED_UNTIL_EXHAUSTED_WITH_USAGE_METERING;NO_UNBOUNDED_OVERAGE",
+        "auto_reload_or_auto_top_up": "DISABLED_UNLESS_OWNER_SEPARATELY_CONFIGURES_A_PROVIDER_HARD_CAP_WITH_TOTAL_AGGREGATE_EXPOSURE_NOT_ABOVE_20_USD_IN_THE_EXACT_OWNER_ACCEPTED_FIXED_NONOVERLAPPING_28_DAY_WINDOW",
+        "aggregate_enforcement": "LOCAL_FAIL_CLOSED_SPEND_CONTROLLER_PLUS_PROVIDER_NATIVE_LIMITS_OR_PREPAID_BALANCE_WHERE_AVAILABLE",
+        "provider_subcap_rule": "G0_MUST_ALLOCATE_PROVIDER_SUBCAPS_WHOSE_SUM_IS_NOT_GREATER_THAN_20_USD_IN_THE_EXACT_OWNER_ACCEPTED_FIXED_NONOVERLAPPING_28_DAY_WINDOW",
+        "on_exhaustion": "FAIL_CLOSED_AND_ALERT;DO_NOT_SILENTLY_SWITCH_TO_POSTPAID_OR_ANOTHER_ACCOUNT"
+      },
+      "observation_terminal_predicate": "EXACT_PROVIDER_ACCOUNTS_AND_SUBCAPS_BOUND_AND_FIXED_WINDOW_ANCHOR_BOUND_AND_AGGREGATE_CAP_ENFORCEMENT_ACTIVE_AND_EXHAUSTION_FAIL_CLOSED_AND_TEST_ALERT_RECEIPTED",
+      "maximum_observation_duration_seconds": 1800,
+      "on_cutoff_without_organic_traffic": "RECORD_EVIDENCE_LIMITATION_AND_RUN_BOUNDED_AUDIT;DO_NOT_WAIT_INDEFINITELY_OR_CREATE_AN_IDLE_AGENT_WATCHER",
+      "separate_authority_packet_required": true,
+      "detached_authority_receipt_fields": {
+        "packet_id": null,
+        "scope_digest_sha256": null,
+        "accepted_at_utc": null,
+        "expires_at_utc": null,
+        "owner_acceptance_receipt_ref": null,
+        "window_start_utc": null,
+        "window_end_utc": null
+      },
+      "provider_window_receipt_rule": "WINDOW_END_UTC_MUST_EQUAL_WINDOW_START_UTC_PLUS_EXACTLY_28_DAYS;FUTURE_WINDOWS_REMAIN_UNAUTHORIZED",
+      "detached_receipt_fields_excluded_from_candidate_digest": true,
+      "alert_route": {
+        "type": "LOCAL_MACOS_NOTIFICATION_AND_REDACTED_APPEND_ONLY_LOCAL_LOG",
+        "exact_log_path": null,
+        "optional_owner_email": null,
+        "acceptance": "G0_MUST_TRIGGER_AND_RECEIPT_ONE_TEST_ALERT_BEFORE_PUBLIC_MUTATIONS_OPEN"
+      }
+    },
+    "F_explicit_acknowledgements": {
+      "ack_single_validator_not_bft": true,
+      "ack_native_rpc_stays_private": true,
+      "ack_no_arm_b": true,
+      "ack_one_shot_real_value": true,
+      "acceptance_maximum_validity_seconds": 600,
+      "expiry_policy": "ACTUAL_ACCEPTED_AT_UTC_AND_EXPIRES_AT_UTC_EXIST_ONLY_IN_THE_DETACHED_OWNER_ACCEPTANCE_RECEIPT;SINGLE_USE;EXPIRY_DOES_NOT_AUTHORIZE_REPLAY"
+    },
+    "final_acceptance_request": {
+      "status": "PENDING_OWNER_ACCEPTANCE",
+      "packet_revision": 1,
+      "requested_unlock": "OWNER_IP_RESTRICTED_PUBLIC_READ_ONLY_RPC_PLUS_PUBLIC_PRODUCTION_PORTAL_WITH_ALL_MUTATIONS_CLOSED_PLUS_WALLET_AUTH_PROFILE_PREPARED;ECONOMIC_EFFECT_DEFERRED_PENDING_EXACT_SECTION_D",
+      "approval_scope": "PUBLIC_READ_ONLY_RPC_AND_PORTAL_MUTATIONS_CLOSED",
+      "approval_digest_contract": {
+        "canonicalization": "RFC_8785_JSON_CANONICALIZATION_SCHEME",
+        "digest_algorithm": "SHA-256",
+        "candidate_packet_digest_scope": "FROZEN_PACKET_REVISION_EXCLUDING_ALL_DETACHED_AUTHORITY_RECEIPT_FIELDS_OWNER_ACCEPTANCE_RECEIPTS_AND_THIS_CANDIDATE_PACKET_DIGEST_FIELD",
+        "requested_scope_digest_scope": "EXACT_MACHINE_ENFORCEABLE_UNLOCK_SCOPE_AND_CONSTRAINTS_ONLY"
+      },
+      "candidate_packet_digest_sha256": null,
+      "requested_scope_digest_sha256": null,
+      "maximum_validity_seconds": 600,
+      "one_shot": true,
+      "owner_or_approving_authority": "OWNER_AS_AUTHENTICATED_BY_THE_EXISTING_OWNER_ACCEPTANCE_ROUTE",
+      "request_context_reference": "OWNER_PROMPT_2026-08-06_OPAP_PREFILL_AND_LOCAL_DISCOVERY_AUTHORIZATION",
+      "additional_constraints_or_notes": [
+        "ONE_CANONICAL_AEN_ONE_GENESIS_ONE_LEDGER_ARM_A_ONLY",
+        "NATIVE_VALIDATOR_RPC_ENDPOINT_MATCHES_THE_MANIFEST_AND_REMAINS_LOOPBACK_PRIVATE",
+        "PUBLIC_GATEWAY_IS_DENY_BY_DEFAULT_AND_READ_ONLY",
+        "INITIAL_PUBLIC_RPC_ACCESS_IS_RESTRICTED_TO_OWNER_CURRENT_PUBLIC_EGRESS_CIDR",
+        "NO_WALLET_OR_ECONOMIC_MUTATION_UNTIL_SECTION_D_IS_EXACT_DIGEST_BOUND_AND_OWNER_ACCEPTED",
+        "NO_CARD_NUMBER_CVV_PIN_BANK_CREDENTIAL_API_KEY_TOKEN_PRIVATE_KEY_OR_SEED_PHRASE_IN_THIS_PACKET_OR_ANY_AGENT_MESSAGE",
+        "NO_NEW_NETLIFY_SUPABASE_OR_PROVIDER_PROJECT_IF_AN_EXISTING_ADMITTED_PROJECT_SERVES_THE_APPLICATION",
+        "NO_MULTI_DAY_PRIVATE_SOAK",
+        "NO_ARM_B"
+      ],
+      "approval_credential_material_in_packet": false,
+      "bearer_approval_token_storage_prohibited": true
+    },
+    "owner_acceptance_receipt": null
+  },
+  "detached_owner_acceptance_receipt_schema": {
+    "receipt_id": "NONSECRET_OPAQUE_REFERENCE",
+    "packet_id": "EXACT_PACKET_ID",
+    "packet_revision": "POSITIVE_INTEGER",
+    "candidate_packet_digest_sha256": "SHA256_HEX",
+    "requested_scope_digest_sha256": "SHA256_HEX",
+    "accepted_unlock": "EXACT_MACHINE_ENFORCEABLE_SCOPE",
+    "accepted_at_utc": "RFC3339_UTC",
+    "expires_at_utc": "RFC3339_UTC",
+    "one_shot": true,
+    "proof_mechanism": "OWNER_UI_ACCEPTANCE_OR_DETACHED_NON_BEARER_SIGNATURE_OR_ONE_TIME_TOKEN_CONSUMED_BY_LOCAL_BROKER",
+    "verification_receipt_ref": "NONSECRET_OPAQUE_REFERENCE",
+    "credential_material_in_receipt": false
+  },
+  "fresh_credential_scan_contract": {
+    "required_before_every_effectful_release": true,
+    "must_bind": [
+      "CURRENT_PACKET_DIGEST",
+      "CURRENT_PRODUCTION_APPLY_MANIFEST_DIGEST",
+      "CURRENT_SOURCE_TREE_AND_DIRTY_STATE_DIGEST",
+      "CURRENT_DEPLOY_ARTIFACT_AND_CONFIG_DIGESTS",
+      "OBSERVATION_CUTOFF_UTC"
+    ],
+    "must_detect_or_prohibit": [
+      "API_KEY_OR_BEARER_TOKEN_VALUE",
+      "PASSWORD_COOKIE_OR_SESSION_VALUE",
+      "PRIVATE_KEY_SEED_OR_MNEMONIC",
+      "PAYMENT_CARD_PAN_CVV_CVC_PIN_TRACK_DATA_OR_CARD_IMAGE",
+      "BANK_CREDENTIAL",
+      "UNREDACTED_WEBHOOK_OR_BILLING_URL_WITH_CREDENTIAL",
+      "LOW_ENTROPY_SECRET_OR_APPROVAL_TOKEN_HASH"
+    ],
+    "only_permitted_sensitive_metadata": [
+      "OPAQUE_SECRET_REFERENCE",
+      "SECRET_VERSION",
+      "PRESENCE_BOOLEAN",
+      "ROTATION_STATUS",
+      "PROVIDER_ISSUED_NONSECRET_FINGERPRINT"
+    ],
+    "terminal_predicate": "FRESH_SCAN_PASS_AND_ONLY_OPAQUE_SECRET_REFERENCES_PRESENT"
+  },
+  "local_resolution_register": {
+    "discovery_evidence_window": {
+      "owner": "G0",
+      "mode": "READ_ONLY_BASELINE_BIND_AND_TERMINAL_CUTOFF",
+      "instruction": "Before resolving any field, bind the canonical repository, worktree, ref, HEAD, tree digest, dirty-state digest, and a digest of relevant runtime/process/listener state. When the read-only discovery orders terminate, set one RFC3339 UTC observation cutoff before reconciling results. Evidence observed after the cutoff belongs to a successor revision.",
+      "terminal_predicate": "OPENING_BASELINE_COMPLETE_AND_OBSERVATION_CUTOFF_FROZEN_AND_EVERY_EVIDENCE_REFERENCE_BINDS_THAT_WINDOW"
+    },
+    "public_rpc_hostname": {
+      "owner": "G0",
+      "mode": "READ_ONLY_DISCOVERY_THEN_EXACT_OWNER_OR_EXISTING_AUTHORITY_BIND",
+      "instruction": "Inventory existing owned DNS names and gateway configuration. Select an existing FQDN intended for AEN RPC. Do not invent, purchase, or mutate DNS merely to fill the form. If none exists, return ONE_EXACT_OWNER_GATE_FOR_RPC_FQDN_AND_DNS_TARGET.",
+      "terminal_predicate": "FQDN_OWNERSHIP_AND_DNS_TARGET_VERIFIED_AND_EXTERNAL_TLS_NAME_PROBE_PATH_DECLARED"
+    },
+    "public_rpc_tls_mode": {
+      "owner": "G0",
+      "mode": "LOCAL_TOPOLOGY_DISCOVERY",
+      "instruction": "Inspect the actual gateway/CDN/load-balancer topology. Choose TERMINATE_AT_CDN_OR_LB only for an already admitted managed edge; choose ACME_LOCAL when the local gateway obtains and renews ACME certificates; otherwise choose TERMINATE_AT_GATEWAY only when a separately managed certificate is already bound there. Never terminate TLS on native validator RPC.",
+      "terminal_predicate": "ONE_MODE_MATCHES_RUNNING_TOPOLOGY_AND_CERTIFICATE_ISSUANCE_RENEWAL_AND_EMERGENCY_DISABLE_ARE_PROVEN"
+    },
+    "public_rpc_ip_allowlist_or_open": {
+      "owner": "G0",
+      "mode": "LOCAL_NETWORK_DISCOVERY",
+      "instruction": "Resolve the Owner's current public egress IPv4 and, if used, IPv6 through the trusted router or two agreeing external observations. Fill IPv4 as an exact /32 and IPv6 as an exact /128. Do not use a private LAN address. Detect VPN, carrier-grade NAT, or dynamic-address drift and record the limitation. Do not select OPEN_INTERNET in this packet.",
+      "terminal_predicate": "OWNER_EGRESS_CIDR_CONFIRMED_FROM_AN_EXTERNAL_VANTAGE_AND_NEGATIVE_NONOWNER_SOURCE_PROBE_IS_PLANNED"
+    },
+    "gateway_profile": {
+      "owner": "C0_OR_A0_UNDER_ONE_EXCLUSIVE_PEN_ASSIGNED_BY_G0",
+      "mode": "PREPARE_CANDIDATE_IF_MISSING",
+      "instruction": "Locate an existing gateway profile before creating one. If absent, write READ_ONLY_DENY_DEFAULT_V1 as an isolated loopback-only candidate, implementing the exact allowlist, denylist, method/query/response bounds, rate limits, redacted logs, CORS NONE, owner CIDR, and independent disable control in this packet. Under this packet, test the candidate only on loopback/nonpublic surfaces. External probes of an already-existing public surface may be read-only; external probes of the new gateway run only after a separately accepted effectful public-bind order and before final unlock.",
+      "terminal_predicate": "PROFILE_DIGESTED_AND_REQUIRED_ENDPOINTS_PASS_AND_EVERY_DENIED_ROUTE_FAILS_CLOSED_AND_THE_MANIFEST_DISCOVERED_NATIVE_RPC_ENDPOINT_DEFAULT_26657_IS_NOT_EXTERNALLY_REACHABLE_AND_THE_EXTERNAL_NEGATIVE_PROBE_TARGETS_THAT_EXACT_ENDPOINT"
+    },
+    "public_rpc_rate_limit": {
+      "owner": "G0_WITH_C0_OR_A0_EXECUTOR",
+      "mode": "LOCAL_NONDESTRUCTIVE_LOAD_CANARY",
+      "instruction": "Start the isolated candidate with the packet's aggregate 60 RPM per IP, 4 client connections per IP, 8 global upstream concurrent requests, zero-byte request body, five-second timeout, path-specific ceilings, and WebSocket disabled. Benchmark representative allowed endpoints on loopback while recording CPU, memory, disk I/O, file descriptors, event-loop latency, block interval, and gateway latency. GPU capacity is not the sizing basis. Lower candidate values when unsafe; do not change a live gateway under this packet unless a separately admitted emergency authority already applies. Any increase requires an endpoint-specific load and abuse receipt.",
+      "terminal_predicate": "LIMITS_ENFORCED_WITH_429_OR_EQUIVALENT_AND_CHAIN_FINALITY_AND_PORTAL_LATENCY_REMAIN_WITHIN_DECLARED_BOUNDS"
+    },
+    "runtime_profile_and_cometbft_security_baseline": {
+      "owner": "G0_WITH_C0_OR_A0_SOURCE_INSPECTION_AND_CUR0_VERIFICATION",
+      "mode": "READ_ONLY_DISCOVERY_THEN_SEPARATE_SOURCE_CANDIDATE_IF_REQUIRED",
+      "instruction": "Resolve the actual aend, Cosmos SDK, Cosmos EVM, and CometBFT versions and artifact digests from the current build and dependency locks. Reconcile current source against the recorded disabled|local_devnet-only profile and false public-RPC/real-value flags. For CometBFT v0.38, reject v0.38.18 or older because GHSA-hrhf-2vcr-ghch is fixed in v0.38.19; also check every newer current advisory applicable to the exact dependency graph. If the production profile is absent, prepare the smallest isolated source candidate that introduces one typed production profile and derived fail-closed capabilities; do not flip freehand Boolean overrides or activate it under this packet.",
+      "terminal_predicate": "EXACT_RUNTIME_VERSIONS_AND_DIGESTS_CURRENT_ADVISORIES_AND_PRODUCTION_PROFILE_CAPABILITY_ARE_EVIDENCED_OR_THE_AFFECTED_CONE_IS_EXACTLY_BLOCKED"
+    },
+    "portal_domain_portal_https_origin_deploy_target": {
+      "owner": "G0",
+      "mode": "READ_ONLY_NETLIFY_AND_REPOSITORY_DISCOVERY",
+      "instruction": "From the canonical project root, inspect netlify.toml, the linked .netlify/state.json site ID, and `netlify status` after confirming the installed CLI syntax with `netlify --help`. Resolve the existing production project's exact site name, primary production domain, HTTPS origin, current production deploy ID, and TLS state. Fill deploy_target as netlify:<exact-site-name>. Do not run netlify init, link, create, env export, or deploy; do not print auth tokens or secret environment values. If no existing admitted site matches, return one exact target-selection gate instead of creating a second site.",
+      "terminal_predicate": "EXACT_EXISTING_NETLIFY_SITE_DOMAIN_ORIGIN_DEPLOY_ID_AND_SOURCE_LINEAGE_MATCH_AND_HTTPS_CERTIFICATE_IS_VALID"
+    },
+    "supabase_boundary_check": {
+      "owner": "G0_WITH_CUR0_READ_ONLY_REVIEW",
+      "mode": "READ_ONLY_EXISTING_PROJECT_CORRELATION",
+      "instruction": "Resolve only the existing Supabase project reference, URL hostname, schema/migration baseline, public-versus-secret key placement, exposed-object grants, and RLS posture needed to prove the portal points to the intended project. Record identifiers and digests, not secret values. Do not create a project, migrate a schema, change grants, or expose a table during form resolution.",
+      "terminal_predicate": "PORTAL_TO_EXISTING_SUPABASE_PROJECT_CORRELATION_PROVEN_AND_NO_SERVER_SECRET_IS_PRESENT_IN_CLIENT_BUNDLE_OR_PACKET"
+    },
+    "wallet_chain_binding_and_address_format": {
+      "owner": "G0_WITH_C0_OR_A0_SOURCE_INSPECTION",
+      "mode": "READ_ONLY_SOURCE_AND_RUNTIME_RESOLUTION",
+      "instruction": "Read the exact Cosmos string chain ID and genesis digest from the manifest-bound genesis file and confirm the running network field independently through the private status route. Derive the Cosmos CAIP-2 value only if the source-verified runtime is Cosmos/CometBFT compatible. Resolve the native account encoding and Bech32 HRP from source/config and positive/negative tests. If Cosmos EVM is enabled, separately query the admitted private EVM JSON-RPC eth_chainId, convert it to the integer EIP-155 domain, derive its eip155 CAIP-2 value, and prove the native-to-EVM address mapping. Do not infer either identity from examples or collapse them into one field.",
+      "terminal_predicate": "SOURCE_GENESIS_RUNTIME_COSMOS_CHAIN_ID_CAIP2_NATIVE_ACCOUNT_FORMAT_AND_IF_ENABLED_EVM_ETH_CHAIN_ID_EIP155_CAIP2_AND_ADDRESS_MAPPING_ALL_MATCH"
+    },
+    "owner_admin_step_up_profile": {
+      "owner": "G0_READ_ONLY_DISCOVERY_THEN_OWNER_SELECTION_IF_ABSENT",
+      "mode": "DISCOVER_EXISTING_PRIVILEGED_AUTHENTICATOR_PROFILE",
+      "instruction": "Identify the existing Owner/Admin step-up mechanism by opaque non-secret reference only. It must support a fresh privileged Owner session, a fresh existing authenticator, and a wallet signature over the exact effect digest. Do not enroll a new factor, reveal a recovery code, or weaken the policy under this packet. If no compliant existing profile exists, return one exact Owner setup gate and keep mutations closed.",
+      "terminal_predicate": "EXACT_NONSECRET_PROFILE_REFERENCE_BOUND_AND_FRESHNESS_SINGLE_USE_AND_EFFECT_DIGEST_BINDING_TESTS_PASS_OR_MUTATION_CONE_REMAINS_BLOCKED"
+    },
+    "section_D_economic_fields": {
+      "owner": "OWNER_WITH_G0_PREPARATION_ONLY",
+      "mode": "LOCAL_DISCOVERY_THEN_CONSOLIDATED_EXACT_OWNER_GATE",
+      "instruction": "First prove a value-bearing production profile exists and that the retained genesis contains no unsafe prefunded test accounts, faucet/admin powers, development keys, unsafe allocations, or prior history incompatible with real value. If that proof fails, surface the exact conflict between retaining the genesis and enabling real value; do not resolve it silently. Then source-resolve the production asset/denom, decimal exponent, minimum gas price/fee rules, and eligible public source and destination wallet addresses. List public addresses and fingerprints only; never reveal or export seeds, private keys, PINs, recovery phrases, or Keychain contents. G0 may simulate or deterministically calculate a candidate fee ceiling without signing. Present denomination, integer-string base-unit amount, source, destination, fee cap, total exposure cap, public nonsensitive memo, and a newly generated single-use logical effect ID together for one digest-bound Owner acceptance. Do not use USD 20, a debit card, auto-aagng, or the devnet candidate as a substitute.",
+      "terminal_predicate": "VALUE_BEARING_PRODUCTION_PROFILE_AND_GENESIS_FITNESS_PROVEN_AND_ALL_D_FIELDS_EXACT_SOURCE_VERIFIED_AND_OWNER_ACCEPTANCE_BINDS_EXACT_DIGEST_BEFORE_PRODUCTIONPARAMETERSAPPROVED_BECOMES_TRUE"
+    },
+    "effect_idempotency_key": {
+      "owner": "G0_DURING_PREPARE_BEFORE_OWNER_ACCEPTANCE",
+      "mode": "GENERATE_ONCE_BEFORE_FINAL_PACKET_FREEZE",
+      "instruction": "After every other Section D field is exact, generate one CSPRNG logical effect ID and idempotency key, insert it into Section D, canonicalize and digest the complete economic-effect candidate, and only then request Owner acceptance bound to that digest. Preserve the same key through reconciliation; never regenerate it for an unknown result.",
+      "terminal_predicate": "SINGLE_USE_KEY_STORED_AND_DUPLICATE_INTENT_NEGATIVE_CANARY_PASSES"
+    },
+    "provider_accounts_and_spend_controls": {
+      "owner": "G0_WITH_OWNER_BILLING_UI_WHEN_REQUIRED",
+      "mode": "READ_ONLY_ACCOUNT_AND_CREDIT_INVENTORY_THEN_ISOLATED_LIMIT_CANDIDATE",
+      "instruction": "Identify existing admitted OpenAI, Anthropic, xAI, Netlify, and Supabase project/account identifiers and current prepaid-credit or billing-limit states without displaying API keys, tokens, invoices, payment-card data, or full account credentials. Reconcile subscription products separately from API billing. Prepare, but do not apply, exact provider subcaps whose aggregate new cash exposure is at most USD 20 in one fixed non-overlapping 28-day window with an exact Owner-accepted UTC anchor. Prefer prepaid-only or native hard-limit candidates, with auto-reload and overage disabled. Applying any provider billing or limit change requires a separately admitted effectful PROVIDER_LIMIT_CONFIGURATION order. Any card entry occurs only by the Owner in the provider's secure billing UI; agents never receive card data.",
+      "terminal_predicate": "EXACT_EXISTING_PROJECT_REFERENCES_AND_CANDIDATE_SUBCAPS_AND_WINDOW_ANCHOR_ARE_BOUND_AND_AGGREGATE_NEW_CASH_EXPOSURE_CANNOT_EXCEED_20_USD_IN_THAT_EXACT_WINDOW_AND_EXHAUSTION_FAILS_CLOSED"
+    },
+    "alert_route": {
+      "owner": "G0",
+      "mode": "ISOLATED_CANDIDATE_PREPARE_AND_TEST",
+      "instruction": "Prepare an isolated candidate for an owner-only 0700 directory and 0600 append-only redacted log file outside temporary/session/worktree paths, plus a macOS notification route. Store only structured identifiers, thresholds, timestamps, and redacted errors. If an already admitted Owner email exists, reference it opaquely without exposing the address in public artifacts; otherwise local notification and log are the initial candidate route. Installing the route into production requires a separate effectful order.",
+      "terminal_predicate": "CANDIDATE_TEST_ALERT_IS_DELIVERED_AND_RECEIPTED_AND_CANDIDATE_LOG_PERMISSIONS_REDACTION_AND_ROTATION_PASS_WITHOUT_LIVE_INSTALLATION"
+    },
+    "final_acceptance_fields": {
+      "owner": "OWNER_VIA_EXISTING_ACCEPTANCE_ROUTE",
+      "mode": "EXACT_DIGEST_ACCEPTANCE",
+      "instruction": "After every required local field is resolved, freeze the immutable candidate bytes, compute the candidate packet and requested-scope digests under the declared canonicalization contract, and request one correlated Owner approval through the existing trusted UI or detached-signature route. Acceptance metadata is returned in a separate detached non-bearer receipt and is never inserted into the already-digested candidate. A local trusted broker may consume a one-time approval credential but must never persist the credential or a low-entropy hash of it. G0 cannot generate or infer Owner acceptance. Any later change to hostname, origin, chain, wallets, amount, fee, exposure, provider account, or spend cap requires a successor revision and acceptance.",
+      "terminal_predicate": "DETACHED_OWNER_ACCEPTANCE_RECEIPT_REFERENCES_EXACT_PACKET_ID_REVISION_CANDIDATE_DIGEST_SCOPE_DIGEST_ACCEPTED_UNLOCK_ACCEPTED_AT_EXPIRY_ONE_SHOT_STATUS_PROOF_MECHANISM_AND_NONSECRET_VERIFICATION_RECEIPT"
+    },
+    "phase_terminal_and_unlock_recommendation": {
+      "owner": "G0",
+      "mode": "DETERMINISTIC_NONAUTHORIZING_DISPOSITION",
+      "instruction": "Evaluate the exact terminal predicates for the current phase against the frozen evidence window. Set the recommendation, exact scope digest, and expiry only after the phase receipt is sealed. The recommendation remains non-authorizing; effectful activation requires a separate detached Owner acceptance receipt.",
+      "terminal_predicate": "ONE_RECOMMENDATION_EMITTED_WITH_BASIS_RECEIPTS_UNRESOLVED_FIELDS_SCOPE_DIGEST_EXPIRY_AND_RECOMMENDATION_IS_AUTHORITY_FALSE"
+    }
+  },
+  "g0_owner_authorized_local_work_order": {
+    "objective": "RESOLVE_EVERY_NULL_FORM_FIELD_FROM_EXISTING_LOCAL_AND_ADMITTED_EXTERNAL_STATE_WITHOUT_INVENTION_AND_PREPARE_THE_SHORTEST_SAFE_PUBLIC_READ_ONLY_AND_PORTAL_UNLOCK",
+    "authority_granted_by_this_owner_prompt": [
+      "READ_EXISTING_LOCAL_PROJECT_SOURCE_CONFIG_MANIFESTS_AND_NONSECRET_METADATA",
+      "READ_EXISTING_SERVICE_STATUS_LISTENERS_PROCESS_SUPERVISOR_AND_NETWORK_TOPOLOGY",
+      "READ_EXISTING_NETLIFY_SUPABASE_AND_PROVIDER_PROJECT_IDENTIFIERS_WHERE_ALREADY_AUTHENTICATED",
+      "READ_PUBLIC_WALLET_ADDRESSES_CHAIN_ID_GENESIS_DENOM_AND_FEE_CONFIGURATION",
+      "PREPARE_A_NONPUBLIC_LOOPBACK_ONLY_GATEWAY_PROFILE_CANDIDATE_IF_MISSING",
+      "RUN_NONDESTRUCTIVE_LOCAL_AND_FAIL_CLOSED_CANARIES",
+      "WRITE_A_SANITIZED_SUCCESSOR_PACKET_AND_RECEIPT"
+    ],
+    "authority_not_granted_by_this_packet": [
+      "READ_PRINT_COPY_OR_STORE_SECRET_VALUES_PRIVATE_KEYS_SEED_PHRASES_PAYMENT_CARD_DATA_OR_BANK_CREDENTIALS",
+      "CREATE_OR_PURCHASE_A_DOMAIN_CLOUD_ACCOUNT_PROVIDER_PROJECT_OR_WALLET",
+      "CHANGE_DNS_FIREWALL_PORT_FORWARDING_PUBLIC_BIND_OR_TLS_ISSUANCE",
+      "DEPLOY_OR_REDEPLOY_NETLIFY_OR_CHANGE_SUPABASE_SCHEMA_RLS_GRANTS_OR_KEYS",
+      "START_STOP_RESET_OR_MIGRATE_THE_VALIDATOR_OR_CHAIN",
+      "ENABLE_ANY_BROADCAST_MUTATION_ADMIN_OR_REAL_VALUE_ROUTE",
+      "SIGN_SUBMIT_RETRY_OR_COMPENSATE_ANY_ECONOMIC EFFECT",
+      "SET_PRODUCTIONPARAMETERSAPPROVED_TRUE",
+      "CREATE_ARM_B_A_SECOND_LEDGER_OR_A_NEW_GENESIS"
+    ],
+    "phase_dispatch_law": "RUN_ONLY_ORDERS_MATCHING_CURRENT_PHASE;PREPARE_CANDIDATE_ORDERS_RELEASE_ONLY_AFTER_READ_ONLY_DISCOVERY_TERMINAL_OR_AN_EXPLICIT_DISCOVERY_ON_ABSENT_BRANCH;NO_ORDER_IN_THIS_PACKET_MAY_PERFORM_EFFECTFUL_ACTIVATION",
+    "read_only_discovery_orders": [
+      {
+        "order_id": "OPAP-RD-01-BASELINE",
+        "execution_class": "READ_ONLY_DISCOVERY",
+        "scope": "CANONICAL_PROJECT_AND_RELEVANT_RUNTIME_METADATA",
+        "target_or_external_configuration_mutation_allowed": false,
+        "sanitized_control_plane_receipt_write_allowed": true,
+        "inevitable_external_access_log_side_effect_allowed": false,
+        "terminal_predicate": "OPENING_BASELINE_BOUND"
+      },
+      {
+        "order_id": "OPAP-RD-02-LOCAL-INVENTORY",
+        "execution_class": "READ_ONLY_DISCOVERY",
+        "scope": "EXISTING_LOCAL_SOURCE_CONFIG_MANIFEST_SERVICE_LISTENER_CHAIN_WALLET_AND_NONSECRET_ACCOUNT_METADATA",
+        "target_or_external_configuration_mutation_allowed": false,
+        "sanitized_control_plane_receipt_write_allowed": true,
+        "inevitable_external_access_log_side_effect_allowed": false,
+        "terminal_predicate": "EVERY_LOCAL_UNKNOWN_FOUND_PROVED_ABSENT_CONFLICTED_OR_EXACTLY_REROUTED"
+      },
+      {
+        "order_id": "OPAP-RD-03-EXISTING-EXTERNAL-METADATA",
+        "execution_class": "EXTERNAL_READ_ONLY_LOOKUP",
+        "scope": "EXISTING_ADMITTED_DNS_NETLIFY_SUPABASE_PROVIDER_AND_PUBLIC_NETWORK_METADATA_ONLY",
+        "target_or_external_configuration_mutation_allowed": false,
+        "sanitized_control_plane_receipt_write_allowed": true,
+        "inevitable_external_access_log_side_effect_allowed": true,
+        "terminal_predicate": "EVERY_EXTERNAL_LOOKUP_FOUND_PROVED_ABSENT_CONFLICTED_OR_EXACTLY_REROUTED"
+      },
+      {
+        "order_id": "OPAP-RD-04-CUTOFF-AND-RECONCILE",
+        "execution_class": "READ_ONLY_DISCOVERY",
+        "scope": "DISCOVERY_EVIDENCE_WINDOW_AND_FORM_FIELDS",
+        "target_or_external_configuration_mutation_allowed": false,
+        "sanitized_control_plane_receipt_write_allowed": true,
+        "inevitable_external_access_log_side_effect_allowed": false,
+        "terminal_predicate": "OBSERVATION_CUTOFF_FROZEN_AND_READ_ONLY_DISCOVERY_RECEIPT_SEALED"
+      }
+    ],
+    "prepare_candidate_orders": [
+      {
+        "order_id": "OPAP-PC-01-GATEWAY",
+        "execution_class": "PREPARE_CANDIDATE",
+        "release_condition": "READ_ONLY_DISCOVERY_TERMINAL_AND_EXISTING_COMPLIANT_GATEWAY_PROFILE_ABSENT",
+        "scope": "ISOLATED_NONPUBLIC_LOOPBACK_ONLY_GATEWAY_CANDIDATE",
+        "allowed_writes": [
+          "ISOLATED_CANDIDATE_CONFIG",
+          "CANDIDATE_MANIFEST",
+          "LOCAL_VALIDATION_RECEIPTS"
+        ],
+        "terminal_predicate": "CANDIDATE_PROFILE_AND_LOCAL_FAIL_CLOSED_CANARIES_TERMINAL"
+      },
+      {
+        "order_id": "OPAP-PC-02-ALERT-ROUTE",
+        "execution_class": "PREPARE_CANDIDATE",
+        "release_condition": "READ_ONLY_DISCOVERY_TERMINAL_AND_EXISTING_COMPLIANT_ALERT_ROUTE_ABSENT",
+        "scope": "ISOLATED_LOCAL_ALERT_CONFIGURATION_CANDIDATE",
+        "allowed_writes": [
+          "ISOLATED_CANDIDATE_CONFIG",
+          "LOCAL_TEST_RECEIPT"
+        ],
+        "terminal_predicate": "ALERT_CANDIDATE_VALIDATED_WITHOUT_LIVE_INSTALLATION"
+      },
+      {
+        "order_id": "OPAP-PC-03-PROVIDER-LIMITS",
+        "execution_class": "PREPARE_CANDIDATE",
+        "release_condition": "READ_ONLY_DISCOVERY_TERMINAL_AND_EXACT_EXISTING_PROVIDER_REFERENCES_BOUND",
+        "scope": "OFFLINE_PROVIDER_SUBCAP_AND_FAIL_CLOSED_CONTROLLER_MANIFEST_CANDIDATE",
+        "allowed_writes": [
+          "ISOLATED_CANDIDATE_MANIFEST",
+          "DETERMINISTIC_VALIDATION_RECEIPTS"
+        ],
+        "terminal_predicate": "PROVIDER_LIMIT_CANDIDATE_SEALED_WITH_NO_PROVIDER_CONFIGURATION_CHANGE"
+      }
+    ],
+    "prepare_candidate_absolute_prohibitions": [
+      "START_STOP_OR_LOAD_SERVICE",
+      "BIND_PUBLIC_PORT",
+      "CHANGE_DNS_FIREWALL_TLS_CLOUD_DATABASE_OR_PROVIDER_STATE",
+      "SIGN_OR_BROADCAST_TRANSACTION",
+      "SPEND_MONEY_OR_CREDIT",
+      "READ_SECRET_OR_PAYMENT_CARD_MATERIAL"
+    ],
+    "required_receipt": {
+      "type": "OPAP_LOCAL_RESOLUTION_RECEIPT",
+      "must_include": [
+        "packet_parent_id_and_digest",
+        "source_and_dirty_baseline",
+        "observation_cutoff",
+        "resolved_field_values",
+        "evidence_references_and_digests",
+        "unresolved_fields_and_exact_reason",
+        "secrets_redaction_attestation",
+        "gateway_positive_and_negative_canary_results",
+        "current_requested_unlock",
+        "remaining_exact_owner_gate_or_NONE"
+      ]
+    }
+  },
+  "phase_terminal_predicates": {
+    "READ_ONLY_DISCOVERY_TERMINAL": [
+      "OPENING_BASELINE_BOUND",
+      "OBSERVATION_CUTOFF_FROZEN",
+      "EVERY_LOCAL_UNKNOWN_RESOLVED_OR_REROUTED",
+      "NO_UNPATHED_UNKNOWN",
+      "NO_TARGET_RUNTIME_CONFIG_SERVICE_CLOUD_PROVIDER_BILLING_DNS_FIREWALL_DATABASE_OR_ECONOMIC_MUTATION",
+      "ONLY_SANITIZED_SUCCESSOR_PACKET_AND_RECEIPT_WRITES_OCCURRED",
+      "INEVITABLE_EXTERNAL_ACCESS_LOG_SIDE_EFFECTS_RECORDED_OR_NONE",
+      "NO_SECRET_CARD_OR_BEARER_MATERIAL",
+      "DISCOVERY_RECEIPT_SEALED"
+    ],
+    "PREPARE_CANDIDATE_TERMINAL": [
+      "ISOLATED_CANDIDATE_MANIFEST_SEALED",
+      "VALIDATION_TERMINAL",
+      "EXACT_OWNER_GAPS_COMPILED",
+      "NO_SERVICE_START_PUBLIC_BIND_CLOUD_PROVIDER_OR_ECONOMIC_EFFECT",
+      "SECRET_AND_PAYMENT_CARD_SCAN_PASS"
+    ],
+    "EFFECTFUL_ACTIVATION_TERMINAL": [
+      "DETACHED_OWNER_ACCEPTANCE_DIGEST_MATCH",
+      "ACCEPTANCE_UNEXPIRED_AND_UNUSED",
+      "BASELINE_AND_MANIFEST_CURRENT",
+      "RESOURCE_CUSTODY_FENCED",
+      "FRESH_SECRET_PAYMENT_CARD_AND_BEARER_CREDENTIAL_SCAN_PASS",
+      "ONLY_OPAQUE_SECRET_REFERENCES_PRESENT",
+      "REQUIRED_EFFECT_RECEIPTS_TERMINAL",
+      "NO_UNKNOWN_ECONOMIC_RESULT"
+    ]
+  },
+  "requested_unlock_recommendation": {
+    "recommendation": "REMAIN_READ_ONLY",
+    "permitted_successor_values": [
+      "REMAIN_READ_ONLY",
+      "AUTHORIZE_PREPARE_CANDIDATE",
+      "REQUEST_EXACT_OWNER_FIELDS",
+      "AUTHORIZE_EFFECTFUL_ACTIVATION",
+      "DENY"
+    ],
+    "target_phase": "READ_ONLY_DISCOVERY",
+    "recommendation_is_authority": false,
+    "basis_receipts": [],
+    "unresolved_required_fields": "SEE_UNRESOLVED_FIELD_STATES",
+    "exact_scope_digest_sha256": null,
+    "expires_at_utc": null,
+    "one_shot": true
+  },
+  "release_logic": {
+    "public_read_only_rpc_ready_when": [
+      "DETACHED_OWNER_ACCEPTANCE_RECEIPT_VERIFIED_UNEXPIRED_UNUSED_AND_BOUND_TO_THE_EXACT_PACKET_AND_PUBLIC_READ_ONLY_SCOPE_DIGEST",
+      "CURRENT_PRODUCTION_PROFILE_PUBLIC_RPC_CAPABILITY_ADMITTED",
+      "COMETBFT_SECURITY_BASELINE_GREEN",
+      "ACTUAL_AEN_PRODUCTION_UNIT_START_RECEIPT_ADMITTED",
+      "POST_LAUNCH_HISTORY_RECOVERY_RUNNING",
+      "INITIAL_COMMITTED_HEIGHT_RECOVERY_BASELINE_VERIFIED",
+      "EVENT_BASED_PREPUBLIC_RUNTIME_GREEN",
+      "OUT_OF_PROCESS_PRE_EFFECT_VERIFICATION_GREEN",
+      "ALL_SECTION_A_NULLS_RESOLVED",
+      "ACK_NATIVE_RPC_STAYS_PRIVATE_TRUE",
+      "ACK_SINGLE_VALIDATOR_NOT_BFT_TRUE",
+      "ACK_NO_ARM_B_TRUE",
+      "NATIVE_RPC_EXTERNAL_NEGATIVE_PROBE_PASS_AGAINST_THE_MANIFEST_DISCOVERED_ENDPOINT",
+      "GATEWAY_REQUIRED_AND_DENIED_ROUTE_CANARIES_PASS",
+      "OWNER_IP_CIDR_EXTERNAL_POSITIVE_AND_NONOWNER_NEGATIVE_PROBES_PASS",
+      "TLS_HOSTNAME_PROBE_PASS",
+      "RATE_CONCURRENCY_TIMEOUT_AND_RESPONSE_BOUNDS_ENFORCED",
+      "EMERGENCY_PUBLIC_GATEWAY_DISABLE_PROBE_PASS",
+      "FRESH_SECRET_PAYMENT_CARD_AND_BEARER_CREDENTIAL_SCAN_PASS_BOUND_TO_CURRENT_PACKET_MANIFEST_SOURCE_DEPLOY_DIGESTS_AND_OBSERVATION_CUTOFF",
+      "ONLY_OPAQUE_SECRET_REFERENCES_PRESENT",
+      "ADMISSION_PROBES_BYPASS_ALL_CACHES"
+    ],
+    "public_portal_mutations_closed_ready_when": [
+      "DETACHED_OWNER_ACCEPTANCE_RECEIPT_VERIFIED_UNEXPIRED_UNUSED_AND_BOUND_TO_THE_EXACT_PACKET_AND_PUBLIC_PORTAL_MUTATIONS_CLOSED_SCOPE_DIGEST",
+      "PROTECTED_PUBLIC_RPC_READ_ONLY_GREEN",
+      "ALL_SECTION_B_NULLS_RESOLVED",
+      "EXACT_NETLIFY_PRODUCTION_DEPLOY_BOUND",
+      "TLS_GREEN",
+      "PORTAL_SERVER_SIDE_AUTHORIZATION_AND_SECRET_PLACEMENT_NEGATIVE_TESTS_PASS",
+      "FRESH_SECRET_PAYMENT_CARD_AND_BEARER_CREDENTIAL_SCAN_PASS_BOUND_TO_CURRENT_PACKET_MANIFEST_SOURCE_DEPLOY_DIGESTS_AND_OBSERVATION_CUTOFF",
+      "ONLY_OPAQUE_SECRET_REFERENCES_PRESENT",
+      "ALL_MUTATION_ROUTES_FAIL_CLOSED"
+    ],
+    "provider_budget_ready_when": [
+      "SEPARATE_DETACHED_PROVIDER_BUDGET_OWNER_ACCEPTANCE_RECEIPT_VERIFIED_UNEXPIRED_UNUSED_AND_BOUND_TO_THE_EXACT_E_PACKET_AND_SCOPE_DIGEST",
+      "EXACT_PROVIDER_PROJECT_OR_ACCOUNT_REFERENCES_AND_SUBCAPS_BOUND",
+      "FIXED_NONOVERLAPPING_28_DAY_WINDOW_START_AND_END_BOUND",
+      "AGGREGATE_NEW_CASH_CAP_NOT_ABOVE_2000_USD_MINOR_UNITS",
+      "PROVIDER_NATIVE_LIMITS_OR_PREPAID_BALANCES_AND_LOCAL_FAIL_CLOSED_AGGREGATE_COUNTER_GREEN",
+      "AUTO_RELOAD_OVERAGE_AND_ACCOUNT_FALLBACK_DISABLED",
+      "TEST_ALERT_RECEIPTED",
+      "FRESH_SECRET_PAYMENT_CARD_AND_BEARER_CREDENTIAL_SCAN_PASS_BOUND_TO_CURRENT_PACKET_MANIFEST_SOURCE_DEPLOY_DIGESTS_AND_OBSERVATION_CUTOFF",
+      "ONLY_OPAQUE_SECRET_REFERENCES_PRESENT",
+      "NO_PAYMENT_CARD_OR_BILLING_CREDENTIAL_MATERIAL_IN_AGENT_CONTEXT_PACKET_LOG_GIT_OR_LEDGER"
+    ],
+    "wallet_mutation_and_real_value_ready_when": [
+      "SEPARATE_DETACHED_ECONOMIC_EFFECT_OWNER_ACCEPTANCE_RECEIPT_VERIFIED_UNEXPIRED_UNUSED_AND_BOUND_TO_THE_EXACT_D_PACKET_AND_SCOPE_DIGEST",
+      "COMETBFT_SECURITY_BASELINE_GREEN",
+      "ACTUAL_AEN_PRODUCTION_UNIT_START_RECEIPT_ADMITTED",
+      "POST_LAUNCH_HISTORY_RECOVERY_RUNNING",
+      "INITIAL_COMMITTED_HEIGHT_RECOVERY_BASELINE_VERIFIED",
+      "EVENT_BASED_PREPUBLIC_RUNTIME_GREEN",
+      "OUT_OF_PROCESS_PRE_EFFECT_VERIFICATION_GREEN",
+      "PROTECTED_PUBLIC_RPC_READ_ONLY_GREEN",
+      "PRIVILEGED_PORTAL_AND_WALLET_MUTATIONS_FAIL_CLOSED",
+      "EXTERNAL_POSITIVE_AND_NEGATIVE_PERIMETER_PROBES_GREEN",
+      "EVENT_DRIVEN_MONITORING_SPEND_LIMITS_AND_EMERGENCY_CONTAINMENT_GREEN",
+      "OPAP_ACCEPTED_OR_PRIOR_EXACT_OWNER_AUTHORITY_BOUND_FOR_THIS_ECONOMIC_EFFECT",
+      "ALL_SECTION_C_FIELDS_RUNTIME_VERIFIED",
+      "ALL_SECTION_D_NULLS_RESOLVED",
+      "PRODUCTIONPARAMETERSAPPROVED_TRUE_UNDER_EXACT_OWNER_ACCEPTANCE",
+      "EXTERNAL_VALUE_INTENDED_MATCHES_ACTUAL_ASSET_AND_NETWORK_HONESTY",
+      "SPEND_AND_ALERT_CONTROLS_GREEN",
+      "FRESH_SECRET_PAYMENT_CARD_AND_BEARER_CREDENTIAL_SCAN_PASS_BOUND_TO_CURRENT_PACKET_MANIFEST_SOURCE_DEPLOY_DIGESTS_AND_OBSERVATION_CUTOFF",
+      "ONLY_OPAQUE_SECRET_REFERENCES_PRESENT",
+      "ONE_SHOT_IDEMPOTENCY_AND_RECONCILIATION_CANARIES_PASS"
+    ],
+    "nonblocking_rule": "MISSING_SECTION_D_FIELDS_BLOCK_ONLY_THE_ECONOMIC_MUTATION_CONE;THEY_DO_NOT_BLOCK_ACTUAL_AEN_RUNTIME_OR_PREPARATION_OF_PROTECTED_READ_ONLY_PUBLIC_ACCESS;PUBLIC_BIND_STILL_REQUIRES_A_SOURCE_AND_RUNTIME_PROFILE_THAT_ACTUALLY_PERMITS_IT"
+  },
+  "research_basis": [
+    {
+      "topic": "CometBFT public RPC",
+      "url": "https://docs.cometbft.com/v0.38/core/running-in-production",
+      "application": "Keep validator RPC private; expose only necessary endpoints through a protected rate-limited gateway; never expose unsafe RPC."
+    },
+    {
+      "topic": "CometBFT RPC methods",
+      "url": "https://docs.cometbft.com/v0.38/spec/rpc/",
+      "application": "Bind exact read methods and parameter bounds; deny JSON-RPC root POST and search/broadcast surfaces in the initial profile."
+    },
+    {
+      "topic": "CometBFT v0.38 security baseline",
+      "url": "https://github.com/cometbft/cometbft/security/advisories/GHSA-hrhf-2vcr-ghch",
+      "application": "Reject affected CometBFT versions at or below v0.38.18; v0.38.19 contains the referenced network-halt fix."
+    },
+    {
+      "topic": "CAIP-2 chain identifiers",
+      "url": "https://standards.chainagnostic.org/CAIPs/caip-2",
+      "application": "Use an explicit namespace-qualified chain identifier."
+    },
+    {
+      "topic": "Cosmos CAIP-2 resolution",
+      "url": "https://namespaces.chainagnostic.org/cosmos/caip2",
+      "application": "Resolve the Cosmos chain reference from the actual runtime/genesis chain ID and reject empty or mismatched IDs."
+    },
+    {
+      "topic": "CAIP-122 wallet sign-in data model",
+      "url": "https://standards.chainagnostic.org/CAIPs/caip-122",
+      "application": "Bind domain, wallet, URI/origin, version, nonce, timestamps, request ID, and chain in the signed challenge."
+    },
+    {
+      "topic": "Cosmos EVM chain IDs",
+      "url": "https://docs.cosmos.network/evm/latest/documentation/concepts/chain-id",
+      "application": "Resolve and bind the Cosmos string chain ID and EVM integer EIP-155 chain ID as distinct transaction domains."
+    },
+    {
+      "topic": "EIP-4361 Sign-In with Ethereum",
+      "url": "https://eips.ethereum.org/EIPS/eip-4361",
+      "application": "Use the version-1 EVM challenge profile when an EVM account signs in."
+    },
+    {
+      "topic": "CORS explicit origins",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+      "application": "Use no CORS initially or one exact portal origin; never wildcard credentialed access."
+    },
+    {
+      "topic": "Netlify domains and managed HTTPS",
+      "url": "https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/",
+      "application": "Resolve the existing production domain and use platform-managed TLS for the Netlify portal."
+    },
+    {
+      "topic": "Netlify linked site discovery",
+      "url": "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/",
+      "application": "Use the existing linked site and .netlify/state.json; do not create a duplicate project."
+    },
+    {
+      "topic": "OpenAI API usage and costs",
+      "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage",
+      "application": "Meter project usage/cost separately and bind spend controls to the actual API project."
+    },
+    {
+      "topic": "Anthropic subscription versus API",
+      "url": "https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console",
+      "application": "Do not assume a Claude subscription supplies application API credits."
+    },
+    {
+      "topic": "xAI account and API billing separation",
+      "url": "https://docs.x.ai/developers/faq/accounts",
+      "application": "Do not assume a Grok subscription pays for xAI API usage."
+    },
+    {
+      "topic": "xAI prepaid and invoiced limits",
+      "url": "https://docs.x.ai/console/billing",
+      "application": "Prefer prepaid-only and zero invoiced overage; prevent automatic spend beyond the aggregate cap."
+    },
+    {
+      "topic": "Payment-card sensitive authentication data",
+      "url": "https://www.pcisecuritystandards.org/faqs/1280/",
+      "application": "Never place CVV/CVC or payment-card credentials into the AGNG packet, prompts, logs, Git, or ledger; use provider-hosted billing entry only."
+    },
+    {
+      "topic": "Supabase secure Data API defaults",
+      "url": "https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically",
+      "application": "Inventory explicit grants and RLS separately; do not expose new objects during form resolution."
+    }
+  ]
+}

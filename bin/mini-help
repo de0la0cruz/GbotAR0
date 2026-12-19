@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""mini-help - box-side steering helper for Grok Bot tasks (GbotAR0, 2026-12-16).
+
+The box is the third, steering connection: it holds memory/context
+(mesh/steer-context.md), picks the model, and logs every request/answer.
+
+  mini-help "TASK"                 # Mini: code -> qwen2.5-coder:7b, else gemma4:12b
+  mini-help --host air "TASK"      # Air:  code/short -> qwen2.5:3b, else bonsai-2:9b
+  echo "TASK" | mini-help -        # task from stdin
+  mini-help --model gemma4:12b "TASK"   # force a model on the chosen host
+  mini-help --dry-run "TASK"       # show routing + prompt size, send nothing
+  mini-help --status [--host air]  # show /api/ps and /api/tags on the host
+
+Options: --code / --general (override routing), --timeout S (default 420),
+         --num-predict N (default 512), --context FILE, --no-fallback.
+Never targets the Mac Studio.
+"""
+import argparse, datetime, json, os, re, sys, time, urllib.request, urllib.error
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CTX_DEFAULT = os.path.join(BASE, "mesh", "steer-context.md")
+LOGDIR = os.path.join(BASE, "mesh", "logs")
+
+HOSTS = {
+    "mini": {
+        "url": os.environ.get("MINI_OLLAMA_URL", "http://100.127.206.115:11434"),
+        "general": ("gemma4:12b", 4096),
+        "code": ("qwen2.5-coder:7b", 8192),
+    },
+    "air": {
+        "url": os.environ.get("AIR_OLLAMA_URL", "http://100.85.12.105:11434"),
+        "general": ("bonsai-2:9b", 4096),
+        "code": ("qwen2.5:3b", 4096),
+    },
+}
+
+CODE_RE = re.compile(
+    r"\b(code|coding|script|shell|bash|zsh|one[- ]liner|command[- ]line|cli|python|javascript|"
+    r"typescript|regex|function|debug|bug|git|json|yaml|sql|awk|sed|grep|cron|dockerfile|"
+    r"refactor|compile|syntax|terminal)\b", re.I)
+
+
+def is_code(task):
+    return "```" in task or bool(CODE_RE.search(task))
+
+
+def is_short(task):
+    return len(task.split()) <= 25
+
+
+def http(url, body=None, timeout=30):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # direct tailnet
+    with opener.open(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def log(rec):
+    os.makedirs(LOGDIR, exist_ok=True)
+    path = os.path.join(LOGDIR, "mini-help-%s.jsonl" % datetime.date.today().isoformat())
+    with open(path, "a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def load_ctx(path):
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def call(host, model, num_ctx, system, task, timeout, num_predict):
+    body = {
+        "model": model,
+        "stream": False,
+        "think": False,
+        "messages": ([{"role": "system", "content": system}] if system else [])
+        + [{"role": "user", "content": task}],
+        "options": {"num_ctx": num_ctx, "num_predict": num_predict},
+    }
+    t = time.time()
+    try:
+        r = http(HOSTS[host]["url"] + "/api/chat", body, timeout=timeout)
+        ans = (r.get("message") or {}).get("content", "")
+        ans = re.sub(r"<think>.*?</think>", "", ans, flags=re.S).strip()
+        return {"ok": True, "answer": ans, "latency_s": round(time.time() - t, 2),
+                "load_s": round(r.get("load_duration", 0) / 1e9, 2),
+                "prompt_tokens": r.get("prompt_eval_count"), "eval_tokens": r.get("eval_count"),
+                "eval_tps": round(r["eval_count"] / (r["eval_duration"] / 1e9), 1)
+                if r.get("eval_duration") else None}
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "error": "HTTP %s %s" % (e.code, e.read()[:200].decode(errors="replace")),
+                "latency_s": round(time.time() - t, 2)}
+    except Exception as e:
+        return {"ok": False, "error": "%s: %s" % (type(e).__name__, e),
+                "latency_s": round(time.time() - t, 2)}
+
+
+def now():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Steer a Grok Bot task to the Mini (or Air) local models.")
+    ap.add_argument("task", nargs="?", help="task prompt, or - for stdin")
+    ap.add_argument("--host", choices=["mini", "air"], default="mini")
+    ap.add_argument("--model")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--code", action="store_true")
+    g.add_argument("--general", action="store_true")
+    ap.add_argument("--timeout", type=float, default=420)
+    ap.add_argument("--num-predict", type=int, default=512)
+    ap.add_argument("--context", default=CTX_DEFAULT)
+    ap.add_argument("--no-fallback", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--status", action="store_true")
+    a = ap.parse_args()
+    h = HOSTS[a.host]
+
+    if a.status:
+        rc = 0
+        for ep in ("/api/ps", "/api/tags"):
+            try:
+                d = http(h["url"] + ep, timeout=10)
+                print(a.host, ep, json.dumps([
+                    {k: m.get(k) for k in ("name", "size", "context_length", "expires_at") if k in m}
+                    for m in d.get("models", [])]))
+            except Exception as e:
+                print(a.host, ep, "ERROR", e); rc = 1
+        return rc
+
+    task = sys.stdin.read() if (a.task == "-" or a.task is None) else a.task
+    task = task.strip()
+    if not task:
+        ap.error("empty task")
+
+    if a.code:
+        kind = "code"
+    elif a.general:
+        kind = "general"
+    elif is_code(task) or (a.host == "air" and is_short(task)):
+        kind = "code"
+    else:
+        kind = "general"
+    model, num_ctx = h[kind]
+    ctxmap = {m: c for m, c in (h["general"], h["code"])}
+    if a.model:
+        model = a.model
+        num_ctx = ctxmap.get(model, num_ctx)
+    other = h["general"] if model != h["general"][0] else h["code"]
+
+    ctx = load_ctx(a.context)
+    system = ("You are a local helper model assisting Edgar's Grok Bot (Relay, GbotAR0). "
+              "Use the context below. Be concise and concrete. Never invent facts.\n\n"
+              "=== BOX CONTEXT ===\n" + ctx) if ctx else ""
+
+    if a.dry_run:
+        print(json.dumps({"host": a.host, "url": h["url"], "kind": kind, "model": model,
+                          "num_ctx": num_ctx, "fallback": other[0], "system_chars": len(system)}, indent=1))
+        return 0
+
+    res = call(a.host, model, num_ctx, system, task, a.timeout, a.num_predict)
+    log({"ts": now(), "host": a.host, "url": h["url"], "kind": kind, "model": model,
+         "num_ctx": num_ctx, "task": task, "context_file": a.context, **res})
+    if res["ok"]:
+        print(res["answer"])
+        print("[mini-help] %s %s %ss" % (a.host, model, res["latency_s"]), file=sys.stderr)
+        return 0
+
+    print("[mini-help] %s %s failed after %ss: %s" % (a.host, model, res["latency_s"], res["error"]),
+          file=sys.stderr)
+    # Only fall back from the code model to the general model; never push a
+    # general task onto the code model (on the Mini it may be unable to load).
+    if a.no_fallback or a.model or model == h["general"][0]:
+        return 2
+    fb_model, fb_ctx = other
+    res2 = call(a.host, fb_model, fb_ctx, system, task, a.timeout, a.num_predict)
+    log({"ts": now(), "host": a.host, "url": h["url"], "kind": kind, "model": fb_model,
+         "num_ctx": fb_ctx, "fallback_from": model, "task": task, "context_file": a.context, **res2})
+    if res2["ok"]:
+        print(res2["answer"])
+        print("[mini-help] fallback %s %s %ss (primary %s failed)" % (a.host, fb_model, res2["latency_s"], model),
+              file=sys.stderr)
+        return 0
+    print("[mini-help] fallback %s also failed: %s" % (fb_model, res2["error"]), file=sys.stderr)
+    return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

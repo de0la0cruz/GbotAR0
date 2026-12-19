@@ -1,0 +1,7 @@
+<header class="hero"><div class="eyebrow">{{ article.tags.first | default: 'Journal' | escape }}</div><h1>{{ article.title | escape }}</h1></header><div class="byline">{{ article.author | escape }} · {{ article.published_at | date: '%B %d, %Y' }}</div><article class="post">{% if article.image %}{{ article.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 720, 1000, 1400' }}{% endif %}{{ article.content }}</article><p class="small"><a href="{{ blog.url }}">← Back to the archive</a> · <a href="{{ blog.url | append: '.atom' }}">RSS</a></p>
+{% schema %}
+{
+  "name": "Journal article",
+  "settings": []
+}
+{% endschema %}

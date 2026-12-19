@@ -1,0 +1,91 @@
+AGNG2 — THREE-PROVIDER GENERATION ROTATION
+Prepared: October 29, 2026 (America/Detroit)
+Status: OWNER-AUTHORIZED CHANGE / BLOCKED BY LIVE-SOURCE ACCESS
+This is an implementation handoff. It is not an applied change or GREEN receipt.
+
+OWNER REQUEST
+For future AGNG generations in AGNG2 and its applications, replace the
+two-provider alternation with the repeating cycle:
+
+OpenAI Codex -> Anthropic Claude -> xAI Grok -> OpenAI Codex -> ...
+
+The owner explicitly authorized the update and asked to proceed to GREEN.
+No further permission to make this bounded change is needed. GREEN still
+requires the actual change and its validation; authorization is not evidence
+that the change has been applied.
+
+VERIFIED SOURCE LOCATION
+GbotAR0 config/worktree.bind.json identifies the authoritative worktree as:
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2
+
+Evidence:
+https://github.com/de0la0cruz/GbotAR0/blob/main/config/worktree.bind.json
+Observed blob SHA: bf576468d2bfeda102e68c9640885f01b92c819f
+
+This Mac folder is not accessible in the current session. GbotAR0 describes
+itself as a control-tower binding, not a second worktree. Editing a mirror
+would not establish that the live AGNG2 implementation changed.
+
+OBSERVED EXISTING RULE
+GbotAR0 planes/AGENTS.md, EDC-02, currently states:
+"exactly one provider per run, alternating Claude and OpenAI across runs.
+Never both providers in one run. Append one entry per run to
+`knowledge/regex/canon/provider-alternation.jsonl`."
+
+Evidence:
+https://github.com/de0la0cruz/GbotAR0/blob/main/planes/AGENTS.md
+Observed blob SHA: c7d5dc93784e559f95925ea820f1d1946ebf4cc0
+
+The same rule is repeated in:
+https://github.com/de0la0cruz/GbotAR0/blob/main/axioms/REGEX_PINS.md
+Observed blob SHA: f51a47788b2e2de9d8153c5a2e6a354b9a5b329b
+
+The mirror names the binding derivation canon:
+knowledge/regex/canon/EDGAR_REGISTRY_DERIVATION_CANON.v1.json
+It states that the canon is checksummed on registry loads and drift fails
+closed. The current live JSON, checksum mechanism, ledger, provider adapters,
+and run state have not been read or validated in this session.
+
+IMPLEMENT IN THE LIVE WORKTREE
+1. Read the current AGENTS.md and applicable durable task/authority files.
+   Use the project's current Graphify navigation procedure where available.
+   Establish the live canon, its checksum/manifest dependencies, the provider
+   selector, affected applications, and the current alternation ledger.
+2. Introduce the owner-authorized rotation using the actual provider IDs in
+   the code. Preserve the existing OpenAI/Codex mapping and add xAI/Grok using
+   the project's supported provider path; do not guess adapter or model IDs.
+3. Keep exactly one generation provider per run. The successor of Codex is
+   Claude; of Claude is Grok; of Grok is Codex. Translate historical provider
+   aliases explicitly without rewriting old records.
+4. Determine the first future slot from verified live state. Preserve any
+   already-started or reserved run and document the cutover boundary. Do not
+   infer a run number or completed provider from a chat or an old survey.
+5. Update the binding rule and all operative copies through the project's
+   version/checksum procedure. Reconcile selector validation, provenance, and
+   application configuration so Grok is accepted consistently. Keep historic
+   generations and ledger entries unchanged. Record only genuine run events;
+   do not insert fictional generations to advance the cycle.
+6. Preserve existing retry, reservation, concurrency, and failure semantics.
+   An unavailable Grok slot must not silently become Codex or Claude. Expose
+   the blocker and preserve the pending provider until resolved.
+7. Validate the three transitions and at least two complete cycles using
+   deterministic tests. Check legacy provider aliases, interrupted/retried
+   runs, and concurrent selection if the implementation supports them. Run
+   the project's relevant type, canon-integrity, and application checks.
+8. Do not start an extra generation merely to test the configuration. Do not
+   publish or promote generated content as part of this rotation update.
+
+COMPLETION RECEIPT REQUIRED
+- Exact changed paths and version/commit identifiers.
+- Previous and new rotation rules, plus the verified cutover/next provider.
+- Actual commands run and their results, including canon integrity.
+- Provider availability or credential blockers, without exposing secrets.
+- A clear distinction between a configured rotation, a validated scheduler,
+  and an actual completed Grok generation.
+- GREEN only for checks that actually passed; otherwise the exact blocker.
+
+THIS SESSION'S RESULT
+No live project files were changed. No generations were started, no ledger
+entries were appended, and no runtime validation was performed. The source
+location and obsolete rule were identified. This handoff is the deliverable
+to continue the already-authorized change on the Mac with live AGNG2 access.

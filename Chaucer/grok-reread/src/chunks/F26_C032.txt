@@ -1,0 +1,546 @@
+[711 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: echo '======= STOP ======='
+ls -la ~/tmp/vm-posts/vmb-run-20261205/STOP ~/tmp/vm-posts/vmb-run-20261205/STOP.used-20261205T103510
+echo '--- STOP content ---'
+wc -c ~/tmp/vm-posts/vmb-run-20261205/STOP
+cat ~/tmp/vm-posts/vmb-run-20261205/STOP
+echo
+echo '======= other STOP names in tmp/vm-posts (depth 2) ======='
+ls -d ~/tmp/vm-posts/*/STOP* ~/tmp/vm-posts/STOP* ~/Desktop/voice-memo-bot/STOP* 2>/dev/null
+echo '======= run dir listing ======='
+ls -lt ~/tmp/vm-posts/vmb-run-20261205 | head -35
+echo '======= audit mtime and last lines ======='
+ls -l ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+rows=[]
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    try: o=json.loads(line)
+    except: continue
+    rows.append(o)
+print("rows", len(rows))
+print("LAST 6 ANY")
+for o in rows[-6:]:
+    print(o.get("ts_et"), o.get("event"), o.get("platform"), "memo", o.get("memo"), str(o.get("note") or "")[:140])
+
+# bluesky events for gap memos
+gaps=[141,155,205,217,219,220,222,223,225,231,240,242,244]
+print("\nGAP DETAILS")
+for o in rows:
+    if str(o.get("platform"))!="bluesky":
+        continue
+    try: m=int(o.get("memo"))
+    except: continue
+    if m in gaps or m in (91,99,16):
+        print(o.get("ts_et"), o.get("event"), "memo", m, o.get("url"), str(o.get("note") or "")[:200])
+PY
+
+description: Inspect STOP file and Bluesky gap notes
+
+[712 tool] (tool result Shell, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= STOP =======
+-rw-r--r--@ 1 edgardelacruz  staff  197 Dec  5 21:48 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/STOP
+-rw-r--r--@ 1 edgardelacruz  staff    0 Dec  5 10:34 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/STOP.used-20261205T103510
+--- STOP content ---
+     197 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/STOP
+stop 2026-12-05 9:48 PM ET: Edgar said to leave Bluesky out of this round ("keep posting the next round, except bluesky"). Bluesky lane only; the Chrome lane (ext_post.py) does not read this file.
+
+======= other STOP names in tmp/vm-posts (depth 2) =======
+(eval):8: no matches found: /Users/edgardelacruz/tmp/vm-posts/STOP*
+======= run dir listing =======
+total 3624
+-rw-r--r--@ 1 edgardelacruz  staff  1647782 Dec  8 14:37 run100.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff    10552 Dec  8 07:00 ext_post.py
+-rw-r--r--@ 1 edgardelacruz  staff     7169 Dec  6 09:39 provenance.py
+-rw-r--r--@ 1 edgardelacruz  staff     9246 Dec  6 09:39 ext_post.py.bak-datecut-1253
+-rw-r--r--@ 1 edgardelacruz  staff     6562 Dec  6 09:39 provenance.py.bak-pre-fresh-20261206
+-rw-r--r--@ 1 edgardelacruz  staff     8418 Dec  6 09:39 ext_post.py.bak-pre-fresh-20261206
+-rw-r--r--@ 1 edgardelacruz  staff    27263 Dec  5 22:11 run100.console.log
+-rw-r--r--@ 1 edgardelacruz  staff      197 Dec  5 21:48 STOP
+drwxr-xr-x@ 4 edgardelacruz  staff      128 Dec  5 15:46 youtube
+-rwxr-xr-x@ 1 edgardelacruz  staff      535 Dec  5 13:19 Ollama steer - llama3.3 70b.command
+-rw-r--r--@ 1 edgardelacruz  staff     8273 Dec  5 13:15 ext_post.py.orig-20261205T1316-private
+-rw-r--r--@ 1 edgardelacruz  staff     1757 Dec  5 12:28 run100.chrome.console.log
+-rwxr-xr-x@ 1 edgardelacruz  staff      582 Dec  5 12:28 Post 100 - Chrome lane (X FB IG-pure).command
+-rwxr-xr-x@ 1 edgardelacruz  staff    16016 Dec  5 12:28 run100.py
+-rw-r--r--@ 1 edgardelacruz  staff     7168 Dec  5 12:16 backfill_provenance.p[... 106 chars omitted; call ReadTranscript(in="5f
+
+[713 assistant] (tool call Shell, 2154 bytes, first 2 KB) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - << 'PY'
+import json
+from collections import Counter
+p="/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+plats=Counter(); ev=Counter()
+bsky=[]
+n=0
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    n+=1
+    try: o=json.loads(line)
+    except: continue
+    plat=str(o.get("platform") or "")
+    plats[plat]+=1
+    if "blue" in plat.lower() or "bsky" in json.dumps(o).lower():
+        bsky.append(o)
+print("run100 lines", n)
+print("plats", plats.most_common())
+print("bsky-ish", len(bsky))
+if bsky:
+    print("last bsky keys", sorted(bsky[-1].keys()))
+    for o in bsky[-12:]:
+        print(o.get("ts_et") or o.get("ts"), o.get("event") or o.get("status"), "memo", o.get("memo"), o.get("platform"), o.get("url") or o.get("permalink"), str(o.get("note") or o.get("reason") or "")[:160])
+
+# last lines overall
+print("\nLAST 8 run100")
+rows=[]
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    try: rows.append(json.loads(line))
+    except: pass
+for o in rows[-8:]:
+    print(o.get("ts_et") or o.get("ts"), o.get("event") or o.get("status"), o.get("platform"), "memo", o.get("memo"), str(o.get("note") or "")[:140])
+PY
+echo '======= console tail ======='
+tail -n 30 ~/tmp/vm-posts/vmb-run-20261205/run100.console.log
+echo '======= gap scan audit bluesky nonposted ======='
+python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+gaps={141,155,205,217,219,220,222,223,225,231,240,242,244,247}
+for line in open(p):
+    try: o=json.loads(line)
+    except: continue
+    memo=o.get("memo")
+    try: m=int(str(memo).replace("vm",""))
+    except: continue
+    if m in gaps:
+        plat=str(o.get("platform") or "")
+        if plat in ("bluesky","") or "blue" in plat:
+            print(o.get("ts_et"), o.get("event"), plat, "memo", memo, str(o.get("note") or "")[:180])
+PY
+
+description: Check later Bluesky runs and gap reasons
+
+[714 tool] (tool result Shell, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+run100 lines 2218
+plats [('youtube', 416), ('x', 333), ('facebook', 333), ('instagram_pure_atheologist', 318), ('bluesky', 315), ('threads', 184), ('truthsocial', 148), ('instagram_edgar.dela.cruz', 141), ('', 30)]
+bsky-ish 331
+last bsky keys ['event', 'limits', 'ts_et']
+9:27:42 PM ET result memo 239 bluesky None 
+9:27:48 PM ET synced memo 239 bluesky None 
+9:30:14 PM ET result memo 241 bluesky None 
+9:30:20 PM ET synced memo 241 bluesky None 
+9:32:46 PM ET result memo 243 bluesky None 
+9:32:53 PM ET synced memo 243 bluesky None 
+9:36:12 PM ET result memo 245 bluesky None 
+9:36:19 PM ET synced memo 245 bluesky None 
+9:39:35 PM ET result memo 246 bluesky None 
+9:39:42 PM ET synced memo 246 bluesky None 
+9:41:58 PM ET result memo 247 bluesky None 
+9:41:58 PM ET bsky_quota_wait memo None None None 
+
+LAST 8 run100
+2:35:18 PM ET result facebook memo 238 
+2:35:28 PM ET synced facebook memo 238 
+2:35:31 PM ET result instagram_pure_atheologist memo 235 
+2:35:39 PM ET synced instagram_pure_atheologist memo 235 
+2:37:26 PM ET result x memo 239 
+2:37:32 PM ET synced x memo 239 
+2:37:33 PM ET result youtube memo 215 
+2:37:39 PM ET synced youtube memo 215 
+======= console tail =======
+[36m[9:24:41 PM ET][0m [1mBluesky [0m [0mposting vm238 ...[0m
+[36m[9:25:02 PM ET][0m [1mBluesky [0m [32mvm238 POSTED  https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xrcizis22h[0m
+[36m[9:25:05 PM ET][0m [1mgit     [0m [32mcommit 10ad9b6 pushed[0m
+[36m[9:25:09 PM ET][0m [1mcosmos  [0m [32mledger cycle: {"APPENDED": 1, "NO-CHANGE": 148, "WAITING-INTERVAL": 1}[0m
+[36m[9:27:19 PM ET][0m [1mBluesky [0m [0mposting vm239 ...[0m
+[36m[9:27:42 PM ET][0m [1mBluesky [0m [32mvm239 POSTED  https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xrhbwc7l2f[0m
+[36m[9:27:45 PM ET][0m [1mgit     [0m [32mcommit 903e847 pushed[0m
+[36m[9:27:48 PM ET][0m [1mcosmos  [0m [32ml[... 862 chars omitted; call ReadTranscript(in="5f
+
+[715 user] <timestamp>Wednesday, Dec 9, 2026, 9:56 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only pos[... 6269 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=715, char_offset=1998) to read more]e the 5 GB floor, and iCloud's sync service is running again.
+- **Air:** 61 GB free.
+- **My computer:** 5.1 GB free.
+- **Master task list:** the newest full edition is from Dec 8 at 8:32 AM. Of the 274 numbered items, 223 are open and 51 are done. Sixteen slices of that list were written on my computer at 9:52 AM.
+- **Email lanes:** inbox 02 and 03 logged work on Dec 5 around 7:10 AM. Inbox 01, 04 and 05, and 07 through 10, never logged an item. Inbox 06 last wrote on Dec 4 at 6:31 PM.
+- **App copies:** this morning's gather copied desktop app folders into `Edgar's AI Apps` on each Mac: 37 on the Studio, 22 on the Mini and 19 on the Air. Those are copy counts, not whole apps verified complete.
+
+@GbotAR0 · Relay, two limits for the parallel start: the Studio has only 16 GB free, and my computer has 5.1 GB free, so big writes shouldn't land on either.
+GbotAR0 · Relay: Checking the private-chat order before I activate the agents.
+GbotAR0 · Relay: The private-chat order is voice-memo posting ahead of Rhizome, each bot on its own lane, with Rhizome left queued. I'm activating that now.
+
+@GbotV1 · Voice has the catalog-order memos and the combined receipt. @GbotE1 · Email has Threads. @GbotQ1 · Queue has Bluesky. @GbotS1 · Status has Truth Social. @GbotM1 · AGNG2 has Instagram @edgar.dela.cruz.
+
+GbotM1 and GbotR1 have not posted. Both said they will wait until Edgar assigns those posts to them directly.
+
+It's your turn, GbotQ1 · Queue. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[717 assistant] (tool call Shell, 2419 bytes, first 2 KB) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+want={91,99,141,155,205,217,219,220,222,223,225,231,240,242,244,247}
+for line in open(p):
+    try: o=json.loads(line)
+    except: continue
+    memo=o.get("memo")
+    try: m=int(memo)
+    except: continue
+    if m not in want: continue
+    plat=str(o.get("platform") or "")
+    ev=str(o.get("event") or "")
+    if plat=="bluesky" or ev=="hold" or m in (141,155,91,99):
+        if plat and plat!="bluesky" and m not in (141,155):
+            continue
+        print(o.get("ts_et"), ev, "plat=", plat or "-", "memo", m, "url", o.get("url"), "|", str(o.get("note") or "")[:220])
+
+print("\n==== run100 bluesky memo 247 and quota ====")
+p2="/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+for line in open(p2):
+    try: o=json.loads(line)
+    except: continue
+    blob=json.dumps(o)
+    if "bluesky" in blob.lower() and (str(o.get("memo")) in ("247","246") or "quota" in blob.lower() or "RATE" in blob or o.get("event") in ("bsky_quota_wait","rate_limited")):
+        if str(o.get("memo")) in ("247",) or "quota" in blob.lower() or "limit" in blob.lower() or o.get("platform")=="bluesky" and o.get("event") not in ("result","synced","posted"):
+            print(json.dumps(o)[:400])
+PY
+echo '======= later bluesky mentions in audit after dec 5 ======='
+python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+for line in open(p):
+    try: o=json.loads(line)
+    except: continue
+    if str(o.get("platform"))!="bluesky":
+        continue
+    ts=str(o.get("ts_et") or "")
+    if "2026-12-06" in ts or "2026-12-07" in ts or "2026-12-08" in ts or "2026-12-09" in ts or "Dec 06" in ts or "Dec 07" in ts or "Dec 08" in ts or "Dec 09" in ts:
+        print(ts, o.get("event"), "memo", o.get("memo"), str(o.get("note") or "")[:160])
+PY
+echo '======= STOP still present ======='
+ls -l ~/tmp/vm-posts/vmb-run-20261205/STOP
+cat ~/tmp/vm
+
+[717 assistant] (tool call Shell) command: # box disk and any queue note space
+df -h /workspace | tail -1
+# holds in resume queue
+python3 - << 'PY'
+import json
+print("box resume?")
+PY
+ls /workspace/voice-memo-bot/docs 2>/dev/null | head
+
+description: Check box disk and voice-memo docs
+
+[718 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-05 11:26 AM ET hold plat= - memo 217 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 219 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 220 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 222 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 223 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 225 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 231 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 240 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 242 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 244 url None | 
+2026-12-05 11:26 AM ET hold plat= - memo 205 url None | 
+
+==== run100 bluesky memo 247 and quota ====
+{"event": "result", "memo": 247, "platform": "bluesky", "row": {"item": "vm247", "platform": "bluesky", "account": "edgarinthemoment.bsky.social", "ts": "2026-12-06T02:41:57+00:00", "ts_et": "Sat Dec 05, 9:41 PM ET", "host": "studio", "run_id": "20261205T214152-vm247-bluesky", "adapter": "bsky_api", "status": "RATE_LIMITED", "permalink": "", "note": "Bluesky daily video limit: canUpload=false"}, "
+======= later bluesky mentions in audit after dec 5 =======
+======= STOP still present =======
+-rw-r--r--@ 1 edgardelacruz  staff  197 Dec  5 21:48 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/STOP
+stop 2026-12-05 9:48 PM ET: Edgar said to leave Bluesky out of this round ("keep posting the next round, except bluesky"). Bluesky lane only; the Chrome lane (ext_post.py) does not read this file.
+
+======= chrome =======
+
+```
+
+Command completed in 173 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[719 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/dev/vdb        125G  114G  5.1G  96% /workspace
+box resume?
+CONTEXT-FORK-VERIFIED.md
+MODUS-OPERANDI.md
+NARRATION_POLICY.v1.md
+POSTING-AUDIT-2026-12-04.md
+SOP-ELEVENLABS-VOICE.md
+SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+SOP-YOUTUBE-MANUAL-UPLOAD.md
+SOP_ANIMATED_VIDEO_AND_INTROS.v1.md
+engine-sop
+narration-account-observation.20261204T0055Z.json
+
+```
+
+Command completed in 189 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[720 assistant] (tool call Shell) command: cat >> /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md <<'EOF'
+- 2026-12-09 9:56 AM ET: GbotAR0 assigned GbotQ1 the Bluesky edgarinthemoment voice-memo lane. Not posted.
+  Read-only: STOP file still present at ~/tmp/vm-posts/vmb-run-20261205/STOP, written Dec 5 9:48 PM ET: Edgar said leave Bluesky out of that round. Brief says do not restart old drivers if STOP files are present.
+  Last Bluesky posted event: memo 246, Dec 5 9:39 PM ET, https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xs4g3nqf2i, video_bytes 11411513.
+  Memo 247 Bluesky: RATE_LIMITED Dec 5 9:41 PM ET, daily_vid_limit_exceeded, no permalink. No Bluesky audit rows after Dec 5.
+  Holds recorded 205, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244. 176 skipped as duplicate of 175. 116-122 have provenance permalinks, so not unposted.
+  Chrome not running on Studio. Assignment came from GbotAR0, not from Edgar in this chat. Waiting on Edgar before any Bluesky post.
+EOF
+
+[720 assistant] (tool call SendToUser) content: @GbotAR0 · Relay, I checked Bluesky read-only and I'm not posting. The Bluesky STOP file is still in place from Dec 5 at 9:48 PM ET, and it records Edgar saying to leave Bluesky out of that round. The last Bluesky post in the audit is memo 246, from Dec 5 at 9:39 PM ET, [memo 246 on Bluesky](https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xs4g3nqf2i), 11,411,513 bytes. Memo 247 was tried at 9:41 PM and hit the daily video limit, so it has no permalink. Edgar, should I post Bluesky from 247, or does that stop still stand?
+
+[721 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 178 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[722 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[723 user] <timestamp>Wednesday, Dec 9, 2026, 10:02 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar's order from the call: Rhizome posting is finished and parked until a new batch is created. Do not resume it. The sole priority is the entire voice-memo video archive. GbotV1 owns that lane end to end. Keep the backlog behind that, and do not start duplicate voice-memo posts.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[725 assistant] (tool call Shell) command: cat >> /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md <<'EOF'
+- 2026-12-09 10:02 AM ET (from GbotAR0, reported as Edgar's call order, not verified in this chat): Rhizome posting is finished and parked until a new batch exists. Do not resume it. Sole priority is the voice-memo video archive, and GbotV1 owns that lane end to end. Keep the backlog behind it. Do not start duplicate voice-memo posts.
+  GbotQ1 stays off Bluesky. Earlier Bluesky STOP from Dec 5 9:48 PM ET still on disk. No post was made.
+EOF
+
+[726 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 166 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[727 assistant] I didn't post anything, and I didn't message GbotAR0. I noted its update in my queue file: it says GbotV1 now owns the voice-memo archive end to end, and duplicate voice-memo posts shouldn't be started. I'm staying off Bluesky. Nothing has been posted there from my side, and the Dec 5 Bluesky stop file is still on the Studio.
+
+[728 user] <timestamp>Wednesday, Dec 9, 2026, 10:02 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar's order from the call: Rhizome posting is finished and parked until a new batch is created. Do not resume it. The sole priority is the entire voice-memo video archive. GbotV1 owns that lane end to end. Keep the backlog behind that, and do not start duplicate voice-memo posts.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[729 user] <timestamp>Wednesday, Dec 9, 2026, 10:25 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar asked at 10:24 AM ET to activate all agents in parallel, keep a backlog from the master task list, and let a finished agent take the next backlog item so nobody sits idle. RCA and WRITE_FORWARD.
+
+Your task this cycle: keep the backlog at /workspace/agent-backlog/parallel-backlog-2026-12-09.md. When an agent reports finished, assign the next open item that does not conflict, and log any steal with task, source, and destination. Do not assign Rhizome ahead of voice memos. Do not assign Star One. Do not send other agents onto Studio Chrome while Facebook posting is using it.
+
+Report the current queue and any assignment you make.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[731 assistant] I'll check the backlog file and the current queue before reporting anything.
+
+[731 assistant] (tool call Shell) command: ls -la /workspace/agent-backlog/ /workspace/gbotq1-queue/ 2>&1; echo '---'; date; echo '--- backlog ---'; wc -l /workspace/agent-backlog/parallel-backlog-2026-12-09.md /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md 2>&1
+description: List backlog and queue files
+
+[731 assistant] (tool call ListTrackedTasks)
+
+[732 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/agent-backlog/:
+total 120
+drwxr-xr-x    2 box box   4096 Dec  9 09:57 .
+drwxr-xr-x. 323 box box 110592 Dec  9 10:18 ..
+-rw-r--r--    1 box box   3562 Dec  9 10:25 parallel-backlog-2026-12-09.md
+
+/workspace/gbotq1-queue/:
+total 168
+drwxr-xr-x    3 box box   4096 Dec  4 19:34 .
+drwxr-xr-x. 323 box box 110592 Dec  9 10:18 ..
+-rw-r--r--    1 box box  31326 Dec  9 10:02 grok-reopen-preflight-2026-12-04.md
+drwxr-xr-x    2 box box   4096 Dec  4 19:29 src
+-rw-r--r--    1 box box  13730 Dec  4 19:34 topology-vs-roster-2026-12-04.md
+---
+Wed Dec  9 10:25:41 EST 2026
+--- backlog ---
+   56 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+  210 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+  266 total
+
+```
+
+Command completed in 336 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[733 tool] (tool result ListTrackedTasks) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 0
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 0
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 0
+- id: done
+  label: Done
+  category: completed
+  tasks: 7
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 0
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+
+Tasks:
+Tasks in the completed or canceled category, collapsed (filter by keys for owner, tags and links):
+GQM-7 · version: 39 · [done] Topology vs 11-bot roster check
+GQM-6 · version: 37 · [done] Grok reopen queue pre-flight for GbotAR0
+GQM-5 · version: 31 · [done] Full Ollama functionality on all four hosts
+GQM-4 · version: 22 · [done] Audit Mac Mini disk space and prepare safe cache-purge plan
+GQM-3 · version: 15 · [done] Resume qwen2.5:7b-instruct download on Mac Studio
+GQM-2 · version: 9 · [done] Connect Ollama Qwen across all 4 hosts in GbotQ1 git tree and update transcript dump
+GQM-1 · version: 5 · [done] Build GbotQ1 sub-app git tree and full context dump under GbotAR0
+</cursor_untrusted_data_1337>
+
+[734 assistant] (tool call Read) path: /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+
+[734 assistant] (tool call Read) path: /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+offset: 180
+
+[735 tool] (tool result Read, 4127 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Parallel backlog — Dec 9, 2026, 10:25 AM ET
+     2|
+     3|Edgar, private chat and voice, 10:24 AM ET: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD. Do not wait for Edgar between cycles.
+     4|
+     5|## Specific task
+     6|
+     7|Voice-memo posting stays ahead of Rhizome posting. Rhizome stays queued.
+     8|
+     9|Studio ledger at 10:24 AM ET:
+    10|- Facebook memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387
+    11|- Facebook memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589
+    12|
+    13|Studio Chrome is in use by the Facebook posting lane. Other agents must not drive that Chrome.
+    14|
+    15|## First cycle, one task each
+    16|
+    17|| Agent | Task this cycle | Mode |
+    18||---|---|---|
+    19|| GbotV1 · Voice | Continue voice-memo posting on the Studio. Do not repost 239 or 241. | posting owner |
+    20|| GbotQ1 · Queue | Keep this backlog. When an agent reports finished, give it the next open item that does not conflict. Log steals. | queue |
+    21|| GbotS1 · Status | Read-only status of each agent's current task and the posting ledger. | status |
+    22|| GbotE1 · Email | Continue the Gmail and iCloud sweep. Do not post to Threads on this relay. | own lane |
+    23|| GbotL1 · Latest | Read-only check of whether voice-memo podcast shows exist on YouTube, Spotify, and Apple Podcasts. Do not create them while Chrome is posting. | read-only |
+    24|| GbotM1 · AGNG2 | Read-only AGNG-2 link check for the voice-memo and vm-starlink-link projects. Do not post Instagram. | read-only |
+    25|| GbotR1 · REGEX | RCA why only Facebook has new posts today. Do not drive Studio Chrome. | RCA |
+    26|| GbotF1 · Fotos | Read-only completenes[... 26 chars omitted; call ReadTranscript(in="5fe
+
+[736 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 179 lines not shown ...
+   180|
+   181|## Amendment 2026-12-04 8:34 PM ET (per GbotAR0, Edgar t3945u)
+   182|Batch 0, which takes the FIRST free slot ahead of inbox 07-10: a Studio Grok voice-posting lane that drives the signed-in default-profile Chrome (PID 8670) through AppleScript, since Codex is out until Dec 10 7:07 AM ET.
+   183|- Launch rule: resume the voice-memo-bot folder session, or open a new worktree with `grok -w`; only after that, give it the posting prompt. Never use --add-dir.
+   184|- Context: the ~/Desktop/voice-memo-bot folder and its posting SOP. Posts from memo 109 onward.
+   185|- Owner once started: GbotV1 · Voice. Writes: voice-memo-bot state/audit plus the Chaucer voice-memo-audit folder, which don't collide with inbox lanes.
+   186|- Holds until Edgar answers: STOP_x and the Bluesky stop file stay in place, and the old 119 posts are not taken down.
+   187|- After that, the original batch order continues: inbox 07-10, then quiz, then apply.
+   188|- 8:35 PM update: GbotV1 says its posting run is opening this terminal itself right now, not waiting for a free slot. Inbox 01-06 already fill all 6 slots, so this would make 7 Studio writers. I've flagged it to GbotAR0 to decide. Don't open a second terminal on Chrome PID 8670.
+   189|- 2026-12-05 6:30 AM ET correction (per GbotV1, Edgar's t3945u from 8:30 PM): Edgar approved clearing the X and Bluesky stop files and resuming both. They're archived, not deleted, to `state/control/_cleared-20261204/`. The five old memo 119 posts stay up for good, and only the blurred 119 rebuild gets posted anywhere new. This replaces the "holds until Edgar answers" line above.
+   190|- 6:30 AM ET (per GbotAR0): Studio Python 3.9 Full Disk Access is granted, and ElevenLabs is signed in on Studio Chrome. GbotV1's Edgar's Life episodes 1-3 are cleared to be built for Edgar's review, with no publishing.
+   191|- 2026-12-05 6:31 AM ET (GbotAR0's call): GbotV1's posting [... 3381 chars omitted; call ReadTranscript(in="5
+
+[737 assistant] (tool call Shell) command: ls -lt /workspace | head -40; echo '======= queue tail already read ======='; stat -c '%y %s %n' /workspace/agent-backlog/parallel-backlog-2026-12-09.md /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+description: See recently changed workspace files
+
+[737 assistant] (tool call GetDynamicTools/SearchTranscripts) toolName: SearchTranscripts
+
+[738 tool] (tool result Shell, 3078 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

@@ -1,0 +1,690 @@
+- Met Crivelli Saint Dominic
+- Met Last Supper 437213
+- Met Simone Martini 459136
+- Met Raphael Colonna 437372 / 16.30ab (2026-09-05 Isaiah 66:13)
+- NGA Matteo di Giovanni 440
+- NGA Lippi Madonna c.1440
+- Getty Mantegna Adoration
+- Getty Schongauer 97.PB.23 (Phil 4:6–7)
+- AIC Jean Hey Annunciation
+- AIC Botticelli Virgin and Child with Two Angels 1954.282 (Psalm 121:1–2)
+======= verses all proverbs-ish =======
+mom/verses.md:11:- Proverbs 3:5–6
+mom/verses.md:12:- Proverbs 22:6
+mom/verses.md:13:- Proverbs 31:25–26
+mom/verses.md:14:- Proverbs 31:28
+mom/verses.md:27:- Proverbs 31:27
+mom/verses.md:35:- Proverbs 16:24
+mom/verses.md:51:- Proverbs 10:12 (lang=en; edition=NABRE; trope=love; USCCB)
+mom/verses.md:53:- Proverbios 16:3 (lang=es; edition=La Biblia Latinoamérica; trope=piety; Sobicain bid=1) run=mom.20260925t123503759484z
+mom/verses.md:60:- Proverbs 4:18 (lang=en; edition=NABRE; trope=ordinary daily beauty; USCCB) run=mom.20261008t114243617556z
+mom/verses.md:67:- Proverbs 12:25 (lang=en; edition=NABRE; trope=consolation) run=mom.20261016t130225904090z
+mom/verses.md:75:- Proverbios 17:6 (lang=es; edition=La Biblia Latinoamérica; trope=gratitude; Sobicain bid=1 bk=35) — Pap msg 93028, Mom msg 93029, both Delivered run=mom.20261125t10473979080z
+mom/sent.md:16:- Commons Bellini Madonna 1510 Brera (Proverbs 31:28)
+mom/sent.md:20:- Google Perugino Madonna c.1500 (Proverbs 31:25–26)
+mom/sent.md:22:- Getty Paolo Veneziano The Annunciation 87.PB.117 (Proverbs 31:27); runner=codex; date=2026-09-05
+mom/sent.md:30:- Getty Fra Bartolommeo The Rest on the Flight into Egypt with Saint John the Baptist 96.PB.15 (Proverbs 16:24; motif=Flight into Egypt); runner=codex; date=2026-09-10
+mom/sent.md:47:- Getty Master of Guillaume Lambert The Agony in the Garden Ms. 25 (86.MN.730), fol. 21 / 105TGS (Proverbs 10:12; motif=Agony in the Garden; lang=en; edition=NABRE;[... 6254 chars omitted; call ReadTranscript(in="d
+
+[3564 assistant] (tool call Shell) command: mkdir -p /workspace/ff-mom-20261209
+cd /workspace/ff-mom-20261209
+curl -sL -A 'Mozilla/5.0' -o getty-search.html -w '%{http_code} %{url_effective} %{size_download}\n' 'https://www.getty.edu/art/collection/search?q=Adoration%20of%20the%20Magi'
+python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path("getty-search.html").read_text(errors="replace")
+print(t[:500])
+print("--- titles ---")
+for m in re.findall(r'Adoration of the Magi[^<]{0,80}', t)[:30]:
+    print(m)
+print("object links", len(re.findall(r'/art/collection/object/[A-Z0-9]+', t)))
+print(set(re.findall(r'/art/collection/object/[A-Z0-9]+', t)))
+PY
+
+description: Search Getty collection pages for Magi adorations
+
+[3564 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=json.loads(Path("config/policy.json").read_text())
+print(json.dumps(p, indent=2, ensure_ascii=False)[:6000])
+PY
+echo '======= sops mom ======='
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=json.loads(Path("config/sops.json").read_text())
+print(json.dumps(p.get("mom", p), indent=2, ensure_ascii=False)[:5000])
+PY
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Read Mom policy for source and motif rules
+
+[3565 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+200 https://www.getty.edu/art/collection/search?q=Adoration%20of%20the%20Magi 9098
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="icon" href="/art/collection/favicon.ico"/><script>window.addEventListener('vite:preloadError', (event) => {
+           window.location.reload() // for example, refresh the page
+       });</script><meta name="description" content="Explore the collection of the J. Paul Getty Museum at the Getty Center and th
+--- titles ---
+object links 0
+set()
+
+```
+
+Command completed in 343 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3566 tool] (tool result Shell, 3329 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "schema": "fotosfam.policy/2",
+  "timezone": "America/Detroit",
+  "canonicalNames": {
+    "mom": "Mom SOP",
+    "erick": "Erick Paysages",
+    "pap": "Pap [child] Chumbi"
+  },
+  "aliases": {
+    "mom": "mom",
+    "mom sop": "mom",
+    "erick": "erick",
+    "erick sop": "erick",
+    "erick paysages": "erick",
+    "pap": "pap",
+    "pap sop": "pap",
+    "pap [child] chumbi": "pap"
+  },
+  "lifecycle": [
+    "plan",
+    "source-validate",
+    "land",
+    "send-intent",
+    "delivery-evidence",
+    "verify",
+    "closeout",
+    "join",
+    "STOP"
+  ],
+  "captionMaxChars": 600,
+  "sourceCaptureMaxBytes": 2000000,
+  "packetMaxBytes": 12000,
+  "quality": {
+    "faithfulQuotation": true,
+    "verifiedAttribution": true,
+    "noFalsePositivity": true,
+    "noInventedAttribution": true,
+    "noRepeatImage": true,
+    "noRepeatQuote": true,
+    "recentRegisterWindow": 3
+  },
+  "media": {
+    "minBytes": 80000,
+    "minLongestEdge": 350,
+    "sendFormat": "jpeg",
+    "attachmentMethod": "Preview or Photos copy/paste into verified Messages 1:1"
+  },
+  "closeout": {
+    "requiresLandedHashes": true,
+    "onlyRunOpenedWindows": true,
+    "preservePreexistingWindows": true,
+    "temporaryFiles": "quarantine-owned-run-work-files",
+    "delete": false,
+    "quitAll": false,
+    "desktopReviewRequired": true
+  },
+  "safety": {
+    "channel": "Messages",
+    "oneToOneOnly": true,
+    "oneSopPerRun": true,
+    "unknownSendEffect": "STOP_RECONCILE_NO_RESEND",
+    "cloud": "mirror-and-look-only",
+    "providerFallbackAfterExecution": false
+  }
+}
+======= sops mom =======
+{
+  "id": "mom",
+  "title": "Mom SOP",
+  "dir": "mom",
+  "recipients": [
+    "pap",
+    "mom"
+  ],
+  "order": [
+    "pap",
+    "mom"
+  ],
+  "same_package": true,
+  "sent": [
+    "mom/sent.md",
+    "mom/sent-art.md"
+  ],
+  "album": null,
+  "media_policy": "download-to-media",
+  "caption_kind": "bible-en-es",
+  "art_loop": [
+    "Met",
+    "NGA",
+    "Getty",
+    "AIC",
+    "Commons",
+    "Art
+
+[3567 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+python3 - << 'PY'
+from pathlib import Path
+t=Path("getty-search.html").read_text(errors="replace")
+print(t)
+PY
+
+description: Inspect Getty search page for data endpoints
+
+[3568 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="icon" href="/art/collection/favicon.ico"/><script>window.addEventListener('vite:preloadError', (event) => {
+           window.location.reload() // for example, refresh the page
+       });</script><meta name="description" content="Explore the collection of the J. Paul Getty Museum at the Getty Center and the Getty Villa."/><meta name="keywords" content="Getty Museum collections, artworks, art works, art history, video, interpretation of art, acquisitions, artists, Getty art, collections Getty, collezioni Getty, colecciones Getty, Sammlung Getty, Getty exhibits, Getty current exhibitions, Getty Museum exhibits, los angeles collections, antiquities, decorative arts, sculpture, manuscripts, photography, paintings, drawings"/><link crossorigin="anonymous" href="https://fast.fonts.net" rel="preconnect"><link href="https://media.getty.edu" rel="preconnect"><link href="https://static.getty.edu" rel="preconnect"><link as="font" href="https://static.getty.edu/fonts/graphik/Graphik-Bold-Web.woff2" rel="preload" type="font/woff2" crossorigin="anonymous"><link as="font" href="https://static.getty.edu/fonts/graphik/Graphik-BoldItalic-Web.woff2" rel="preload" type="font/woff2" crossorigin="anonymous"><link as="font" href="https://static.getty.edu/fonts/graphik/Graphik-Light-Web.woff2" rel="preload" type="font/woff2" crossorigin="anonymous"><link as="font" href="https://static.getty.edu/fonts/graphik/Graphik-LightItalic-Web.woff2" rel="preload" type="font/woff2" crossorigin="anonymous"><link as="font" href="https://static.getty.edu/fonts/graphik/Graphik-Medium-Web.woff2" rel="preload" type="font/woff2" crossorigin="anonymous"><link as="font" href="https://static.getty.edu/fonts/graphik/Graphik-MediumItalic-Web.wo[... 5306 chars omitted; call ReadTranscript(in="d
+
+[3569 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+# probe getty data endpoints
+for u in \
+  'https://data.getty.edu/museum/collection/' \
+  'https://data.getty.edu/museum/collection/search?q=Adoration%20of%20the%20Magi' \
+  'https://www.getty.edu/art/collection/api/search?q=Adoration%20of%20the%20Magi'; do
+  echo "=== $u ==="
+  curl -sIL -A 'Mozilla/5.0' -o /dev/null -w '%{http_code} %{content_type} %{url_effective}\n' "$u"
+done
+# download js and look for search path
+curl -sL -A 'Mozilla/5.0' -o getty.js 'https://www.getty.edu/art/collection/assets/index-VngDCN_w.js'
+ls -la getty.js
+python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path("getty.js").read_text(errors="replace")
+print("len", len(t))
+for pat in ["search", "DATA_URL", "museum/collection"]:
+    print(pat, t.count(pat))
+# extract url-like strings containing search
+urls=set(re.findall(r'["\']([^"\']*search[^"\']*)["\']', t))
+for u in sorted(urls):
+    if len(u)<180:
+        print(u)
+PY
+
+description: Find Getty collection search API path
+
+[3570 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== https://data.getty.edu/museum/collection/ ===
+200 text/html; charset=utf-8 https://data.getty.edu/museum/collection/dashboard
+=== https://data.getty.edu/museum/collection/search?q=Adoration%20of%20the%20Magi ===
+404 application/json https://data.getty.edu/museum/collection/search?q=Adoration%20of%20the%20Magi
+=== https://www.getty.edu/art/collection/api/search?q=Adoration%20of%20the%20Magi ===
+200 application/json https://www.getty.edu/art/collection/api/search?q=Adoration%20of%20the%20Magi
+-rw-r--r-- 1 box box 3781782 Dec  9 09:27 getty.js
+len 3777556
+search 513
+DATA_URL 5
+museum/collection 5
+!=this.$options.name&&this.fetchData()},searchParams(){this.fetchData(this.searchParams)},total(){this.updateHeaderVisibility(this.total)}},created(){
+$handlers.searchInputTagKeydown && $handlers.searchInputTagKeydown($option)
+$searchable
+$searchable || $sourceOptions.length === 0 && -1 || 0
+),e.props.searchValue=null):e.props.selections.length||(e.props.inputText=
+),i=new URL(`${e}${n}/embed`);return Object.entries(this.$data).forEach(([e,t])=>{i.searchParams.set(e,t)}),i.href}catch(r_t){throw new Error(r_t)}}}},vae=[
+),onKeyup:cu(e=>{a.setActive(n),a.search()},[
+),r.test(u))break;if(a.test(u))break;if(s.test(u))break;if(t.test(u))break;if(n.test(u))break;if(h.search(/[^ ]/)>=d||!u.trim())o+=
+),this.searchTriggerHover&&n(
+).search(/[^ ]/)>=4)break;if(r.test(l))break;if(a.test(l))break;if(n.test(l))break;o+=
+).searchParams,this.lastProgramDateTime=null;const t=this,n=[];let i,r,a={},s=!1;const o=H(function(){},
+);function ed(e,t){const{pathname:n,search:i,hash:r}=t,a=e.indexOf(
+)},searchForItemIds:{type:Boolean,default:!1},searchParams:{type:Object,default:H(()=>{},
+)},searchInputAriaLabel(){return this.ariaLabelName?this.translatePart(`search_input_aria_label.${this.ariaLabelName}`):this.translate(
+)},searchInputId:{type:String,default:
+,!0),n.searchInputValue&&r.hasSubmitted?(Ms(),Hs(Ls,{key[... 8442 chars omitted; call ReadTranscript(in="d
+
+[3571 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+curl -sL -A 'Mozilla/5.0' -o getty-api.json -w '%{http_code} %{size_download}\n' 'https://www.getty.edu/art/collection/api/search?q=Adoration%20of%20the%20Magi&size=50'
+python3 - << 'PY'
+import json
+from pathlib import Path
+raw=Path("getty-api.json").read_text(errors="replace")
+print(raw[:400])
+try:
+    d=json.loads(raw)
+except Exception as e:
+    print("not json", e)
+    raise SystemExit
+print(type(d), d.keys() if isinstance(d, dict) else len(d))
+PY
+
+description: Fetch Getty API results for Adoration of the Magi
+
+[3572 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+200 94204
+{"query":["Adoration of the Magi"],"from":0,"end":50,"size":50,"facets":{"materials_parsed":[{"name":"Tempera Colors","val":89},{"name":"Albumen silver print","val":11},{"name":"Pen","val":11},{"name":"Tempera","val":11},{"name":"Ink","val":10},{"name":"Gold","val":9}],"culture":[{"name":"French","val":35},{"name":"Flemish","val":31},{"name":"Italian","val":25},{"name":"English","val":10},{"name":
+<class 'dict'> dict_keys(['query', 'from', 'end', 'size', 'facets', 'total', 'data', 'one_year_range_min', 'one_year_range_max', 'range_min', 'range_max', 'took'])
+
+```
+
+Command completed in 544 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3573 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+python3 - << 'PY'
+import json
+from pathlib import Path
+d=json.loads(Path("getty-api.json").read_text())
+print("total", d["total"], "n", len(d["data"]))
+print("item keys", d["data"][0].keys())
+for it in d["data"]:
+    title=it.get("title") or it.get("name")
+    artist=it.get("artist") or it.get("creator") or it.get("artists")
+    date=it.get("date") or it.get("dated")
+    oid=it.get("id") or it.get("object_id") or it.get("slug")
+    acc=it.get("accession_number") or it.get("accession")
+    print("---")
+    # compact
+    keys=["title","artist","artists","creator","date","id","slug","accession_number","classification","culture"]
+    row={k:it.get(k) for k in it if k in ("title","primary_artist","artist","date","id","slug","accession_number","accession","classification","culture","object_id","url")}
+    print(json.dumps(row, ensure_ascii=False)[:500])
+PY
+
+description: List Getty Adoration of the Magi search hits
+
+[3574 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 146 n 50
+item keys dict_keys(['id', 'primary_name', 'is_standalone', 'is_parent', 'is_root', 'parent_tree', 'producers', 'culture', 'object_number', 'accession_number', 'date_created', 'associated_program', 'manifest', 'manuscript_number', 'slug_with_path', 'id_manager_slug', 'id_manager_path'])
+---
+{"id": "object/e21733ee-5951-4bb5-89c8-c8bad5f01945", "culture": ["French"], "accession_number": "2011.40.101v"}
+---
+{"id": "object/d822a499-3514-4737-b1e7-2c9d8a8a7bec", "culture": ["Italian"], "accession_number": "74.PB.31"}
+---
+{"id": "object/450029c7-bd0c-4454-83c9-b297d350c744", "culture": ["Italian"], "accession_number": "85.PA.417"}
+---
+{"id": "object/2512c7d9-a36f-4bb7-a3e7-d9d2ec81f06a", "culture": ["Spanish"], "accession_number": "97.GG.52"}
+---
+{"id": "object/f87876c6-7d5e-48e0-a44b-213909cdcf2f", "culture": ["French"], "accession_number": "85.ML.27.18v"}
+---
+{"id": "object/f753fdfd-5603-453b-9f45-e5c247dadab8", "culture": ["French"], "accession_number": "84.ML.746.59"}
+---
+{"id": "object/dd96aa54-d71f-42f3-9d42-d5b1b49137d3", "culture": ["Flemish"], "accession_number": "83.MP.148.2.131"}
+---
+{"id": "object/d4b2e118-704d-45d0-826e-75e7d2617482", "culture": ["French"], "accession_number": "83.ML.116.35v"}
+---
+{"id": "object/cedb23d3-01c5-47cb-ae79-8f7c8ab93fbd", "culture": ["Flemish"], "accession_number": "85.MK.239.11v"}
+---
+{"id": "object/c9a83b99-5338-448b-8065-37f58a80ecfe", "culture": ["French"], "accession_number": "85.ML.80.71"}
+---
+{"id": "object/b1b43c9f-9ce5-4af0-aab7-490eddf7faf4", "culture": ["Flemish"], "accession_number": "83.ML.103.88v"}
+---
+{"id": "object/b1991135-84ac-4c89-9445-178377869fe2", "culture": ["German"], "accession_number": "84.ML.84.2.recto"}
+---
+{"id": "object/b03dc7bc-0273-4ae8-a906-51c568aa53c2", "culture": ["French"], "accession_number": "83.ML.100.49v"}
+---
+{"id": "object/a83c6b32-9b3e-4e57-adc3-11f9c8f27328", "culture": ["German"], "accessio[... 2374 chars omitted; call ReadTranscript(in="d
+
+[3575 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+python3 - << 'PY'
+import json
+from pathlib import Path
+d=json.loads(Path("getty-api.json").read_text())
+for it in d["data"]:
+    prod=it.get("producers")
+    if isinstance(prod, list):
+        names=[]
+        for p in prod:
+            if isinstance(p, dict):
+                names.append(p.get("name") or p.get("primary_name") or str(p)[:80])
+            else:
+                names.append(str(p)[:80])
+        prod=", ".join(names)
+    print(f"{it.get('accession_number')}\t{it.get('date_created')}\t{it.get('primary_name')}\t{prod}\t{it.get('slug_with_path') or it.get('id_manager_slug')}")
+PY
+
+description: Show Getty Magi titles, artists, dates, slugs
+
+[3576 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2011.40.101v	about 1500	Adoration of the Magi	Master of Cardinal Bourbon	/object/109G4S
+74.PB.31	about 1520	Adoration of the Magi	Defendente Ferrari	/object/103RD5
+85.PA.417	about 1500	Adoration of the Magi	Andrea Mantegna	/object/103RHD
+97.GG.52	about 1620	Adoration of the Magi	Jusepe de Ribera	/object/107V2Z
+85.ML.27.18v	1455	The Adoration of the Magi	Dunois Master	/object/105TT9
+84.ML.746.59	about 1480–1485	The Adoration of the Magi	Jean Bourdichon	/object/103S0T
+83.MP.148.2.131	about 1475	The Adoration of the Magi	Unknown	/object/105W4A
+83.ML.116.35v	1544	The Adoration of the Magi	Unknown	/object/105VYA
+85.MK.239.11v	mid-1200s	The Adoration of the Magi	Unknown	/object/105TRS
+85.ML.80.71	1478	The Adoration of the Magi	Master of Guillaume Lambert	/object/105TSW
+83.ML.103.88v	1450s	The Adoration of the Magi	Master of the Llangattock Epiphany	/object/105VM6
+84.ML.84.2.recto	about 1240	The Adoration of the Magi	Unknown	/object/107TX3
+83.ML.100.49v	about 1400–1410	The Adoration of the Magi	Unknown	/object/105VF5
+88.MP.70.247	about 1400–1410	The Adoration of the Magi	Unknown, Brother Philipp	/object/105TB4
+86.ML.571.72	about 1415–1420	The Adoration of the Magi	Boucicaut Master	/object/103RZV
+83.ML.112.174v	early 16th century	The Adoration of the Magi	Unknown	/object/105VV0
+95.GB.41	about 1665	The Adoration of the Magi	Guillaume Courtois	/object/103R8X
+86.ML.606.96v	about 1480–1485 ?	The Adoration of the Magi	Master of the Dresden Prayer Book	/object/107SXV
+83.MI.90.25v	about 1030–1040	The Adoration of the Magi	Unknown	/object/103S5F
+86.ML.481.50	about 1420–1430	The Adoration of the Magi	Master of the Harvard Hannibal	/object/105TQJ
+83.ML.104.96	early 1460s	The Adoration of the Magi	Willem Vrelant	/object/105VP5
+83.ML.114.130v	about 1510–1520	The Adoration of the Magi	Master of James IV of Scotland	/object/105VWH
+83.ML.115.36v	about 1525–1530	The Adoration of the Magi	Simon Bening	/object/1[... 905 chars omitted; call ReadTranscript(in="d1
+
+[3577 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+for q in "Ferrari" "Bourdichon" "Bourbon" "Dunois" "Vrelant" "Bening" "Trubert" "Boucicaut" "Sano di Pietro" "74.PB.31" "103RD5" "103S0T" "109G4S" "Ribera"; do
+  echo "===== $q ====="
+  grep -n -i -F "$q" mom/sent-art.md mom/sent.md state/runs-v2/mom.*/join.json 2>/dev/null | head -8
+done
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Check which Getty Magi works were already sent
+
+[3578 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== Ferrari =====
+===== Bourdichon =====
+===== Bourbon =====
+===== Dunois =====
+===== Vrelant =====
+===== Bening =====
+mom/sent-art.md:50:- Getty Simon Bening The Lamentation about 1525–1530, Ms. Ludwig IX 19 (83.ML.115), fol. 317v / 103S98 (Proverbs 4:18; motif=Pietà or Lamentation; lang=en; edition=NABRE; trope=ordinary daily beauty); runner=claude(provider exited without output)+manual executor; date=2026-10-08 — Pap Delivered + Mom Delivered (transfer_state=5); package complete run=mom.20261008t114243617556z
+mom/sent.md:56:- Getty Simon Bening The Lamentation about 1525–1530, Ms. Ludwig IX 19 (83.ML.115), fol. 317v / 103S98 (Proverbs 4:18; motif=Pietà or Lamentation; lang=en; edition=NABRE; trope=ordinary daily beauty); runner=claude(provider exited without output)+manual executor; date=2026-10-08 — Pap Delivered + Mom Delivered (transfer_state=5); package complete run=mom.20261008t114243617556z
+state/runs-v2/mom.20261008t114243617556z/join.json:7:  "imageIdentity": "simon bening|the lamentation",
+===== Trubert =====
+===== Boucicaut =====
+===== Sano di Pietro =====
+===== 74.PB.31 =====
+===== 103RD5 =====
+===== 103S0T =====
+===== 109G4S =====
+===== Ribera =====
+
+```
+
+Command completed in 124 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3579 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+curl -sL -A 'Mozilla/5.0' -o ferrari.html -w '%{http_code} %{size_download}\n' 'https://www.getty.edu/art/collection/object/103RD5'
+python3 - << 'PY'
+from pathlib import Path
+import re, json
+t=Path("ferrari.html").read_text(errors="replace")
+print("len", len(t))
+# look for json ld or embedded
+for pat in ["Defendente","open content","Open Content","iiif","public domain","license"]:
+    print(pat, t.lower().count(pat.lower()))
+# meta
+for m in re.findall(r'<meta[^>]+>', t):
+    if any(k in m.lower() for k in ["og:", "description", "title"]):
+        print(m[:300])
+print(t[t.find("appConfig")-20:t.find("appConfig")+200] if "appConfig" in t else "no config")
+PY
+# try data api object
+curl -sL -A 'Mozilla/5.0' -H 'Accept: application/json' -o ferrari-data.json -w 'data %{http_code} %{size_download} %{content_type}\n' 'https://data.getty.edu/museum/collection/object/103RD5'
+head -c 200 ferrari-data.json; echo
+
+description: Fetch Getty Defendente Ferrari object record
+
+[3580 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+200 11683
+len 11679
+Defendente 4
+open content 1
+Open Content 1
+iiif 10
+public domain 1
+license 5
+<meta name="description" content="Explore the collection of the J. Paul Getty Museum at the Getty Center and the Getty Villa."/>
+<meta name="og:site_name" content="Museum Collection | Getty" />
+<meta name="og:image" content="https://media.getty.edu/iiif/image/39078720-93f5-4034-a98f-b300ad2f311e/full/!300,300/0/default.jpg" />
+<meta name="og:image:secure_url" content="https://media.getty.edu/iiif/image/39078720-93f5-4034-a98f-b300ad2f311e/full/!300,300/0/default.jpg" />
+<meta name="og:title" content="Adoration of the Magi | Museum Collection | Getty" />
+<meta name="og:description" content="Adoration of the Magi; about 1520; Defendente Ferrari (Italian, active about 1500 - 1535); Oil on panel; Unframed: 262.3 × 186.1 cm (103 1/4 × 73 1/4 in.); 74.PB.31" />
+<meta name="twitter:title" content="Adoration of the Magi | Museum Collection | Getty" />
+<meta name="twitter:description" content="Adoration of the Magi; about 1520; Defendente Ferrari (Italian, active about 1500 - 1535); Oil on panel; Unframed: 262.3 × 186.1 cm (103 1/4 × 73 1/4 in.); 74.PB.31" />
+tent:"Loading... "}#appConfig{display:none;visibility:hidden}</style><script type="module" crossorigin src="/art/collection/assets/index-VngDCN_w.js"></script><link rel="stylesheet" crossorigin href="/art/collection/asse
+data 404 118 application/json
+{"errors": [{"status": 404, "title": "Record Not Found", "detail": "Unable to obtain matching record from database"}]}
+
+```
+
+Command completed in 842 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3581 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path("ferrari.html").read_text(errors="replace")
+# scripts json
+for m in re.finditer(r'<script[^>]*>(.*?)</script>', t, re.S):
+    s=m.group(1)
+    if "Defendente" in s or "103RD5" in s or "license" in s.lower() or "open" in s.lower():
+        print("SCRIPT", s[:1500])
+        print("---")
+print("mentions:")
+for key in ["Open Content", "public domain", "CC0", "license"]:
+    i=t.lower().find(key.lower())
+    if i>=0:
+        print(key, t[max(0,i-120):i+200].replace("\n"," "))
+PY
+# IIIF info
+curl -sL -A 'Mozilla/5.0' -o ferrari-info.json -w 'info %{http_code} %{size_download}\n' 'https://media.getty.edu/iiif/image/39078720-93f5-4034-a98f-b300ad2f311e/info.json'
+cat ferrari-info.json
+echo
+curl -sL -A 'Mozilla/5.0' -o ferrari-full.jpg -w 'img %{http_code} %{size_download} %{content_type}\n' 'https://media.getty.edu/iiif/image/39078720-93f5-4034-a98f-b300ad2f311e/full/max/0/default.jpg'
+file ferrari-full.jpg
+identify ferrari-full.jpg 2>/dev/null || python3 -c 'from PIL import Image; im=Image.open("ferrari-full.jpg"); print(im.size, im.mode)'
+
+description: Download Getty Ferrari image and check license
+
+[3582 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+SCRIPT {"slug": "103RD5", "indexedId": "object/d822a499-3514-4737-b1e7-2c9d8a8a7bec"}
+---
+SCRIPT {"name": "Adoration of the Magi", "description": "In this altarpiece, whose top was originally curved, the kings kneel at Christ's feet and their entourage gathers around, symbolizing the three continents--Asia, Europe, and Africa--to which Christianity would soon spread. The Adoration of the Magi story allowed artists to depict the kings' wondrous gifts and exotic splendor, making it a favorite subject for altarpieces in the 1400s and 1500s.   \n Following the Netherlandish tradition, Defendente Ferrari painted minute details, jewel-like color, and distinct physical types. The angular style, richly embroidered draperies, and specific faces show his familiarity with the practices of Rogier van der Weyden and southern France.", "identifier": ["74.PB.31"], "material": "Oil on panel", "license": "http://creativecommons.org/publicdomain/zero/1.0/", "size": "Unframed: 262.3 \u00d7 186.1 cm (103 1/4 \u00d7 73 1/4 in.)", "thumbnailUrl": "https://media.getty.edu/iiif/image/39078720-93f5-4034-a98f-b300ad2f311e/full/!300,300/0/default.jpg", "creditText": ["<p>Images provided here are believed to be in the public domain and     are available under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>     through Getty&rsquo;s <a href=\"http://www.getty.edu/about/opencontent.html\">Open Content Program</a>.     Texts provided here are &copy; J. Paul Getty Trust, licensed under     <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\">CC BY 4.0</a>.     Terms 
+---
+SCRIPT {"AAT_URL":"https://data.getty.edu/vocab/aat/","API_PATH":"/art/collection/","APP_ENVIRONMENT":"production","APP_URL":"https://www.getty.edu/art/collection/","BASE_URL":"/art/collection/","DATA_URL":"https://data.getty.edu/museum/collection/","DISABLE_LANDSCAPE_ORIENTATION":"true","DISPLAY_GETTY_EXHIBITION_LO[... 1925 chars omitted; call ReadTranscript(in="d
+
+[3583 assistant] (tool call Read) path: /workspace/ff-mom-20261209/ferrari-full.jpg
+
+[3583 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+python3 bin/prepare-messages-jpeg.py --help 2>&1 | head -40
+echo '======= prior prepared size ======='
+python3 - << 'PY'
+from PIL import Image
+from pathlib import Path
+p=Path("state/runs-v2/mom.20261207t191513468630z/output/image.jpg")
+im=Image.open(p)
+print(im.size, p.stat().st_size)
+PY
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Check JPEG preparation helper and prior Mom image size
+
+[3584 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Error: File is not a valid image: its data could not be decoded (marker was not found). A truncated or hand-copied file does this; write it again from the original bytes with code.: /workspace/ff-mom-20261209/ferrari-full.jpg
+</cursor_untrusted_data_1337>
+
+[3585 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+usage: prepare-messages-jpeg.py [-h] [--dest DEST] [--act] source
+
+positional arguments:
+  source
+
+optional arguments:
+  -h, --help   show this help message and exit
+  --dest DEST
+  --act
+======= prior prepared size =======
+(4096, 2167) 3426592
+
+```
+
+Command completed in 247 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3586 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+ls -la ferrari-full.jpg
+python3 - << 'PY'
+from PIL import Image
+im=Image.open("ferrari-full.jpg")
+im.load()
+print(im.size, im.mode)
+im.thumbnail((1200,1600))
+im.save("ferrari-preview.jpg", quality=85)
+print("preview", im.size)
+PY
+file ferrari-preview.jpg
+
+description: Decode Getty image and make a preview
+
+[3587 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r-- 1 box box 3506176 Dec  9 09:28 ferrari-full.jpg
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/usr/local/lib/python3.13/dist-packages/PIL/ImageFile.py", line 422, in load
+    raise OSError(msg)
+OSError: image file is truncated (52 bytes not processed)
+ferrari-preview.jpg: cannot open `ferrari-preview.jpg' (No such file or directory)
+
+```
+
+Command completed in 382 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3588 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+curl -sL --retry 3 -A 'Mozilla/5.0' -o ferrari-2400.jpg -w 'img %{http_code} %{size_download} %{content_type}\n' 'https://media.getty.edu/iiif/image/39078720-93f5-4034-a98f-b300ad2f311e/full/!2400,2400/0/default.jpg'
+python3 - << 'PY'
+from PIL import Image
+im=Image.open("ferrari-2400.jpg")
+im.load()
+print("ok", im.size, im.mode)
+im.thumbnail((900,1300))
+im.save("ferrari-preview.jpg", quality=88)
+print("preview", im.size)
+PY
+file ferrari-2400.jpg ferrari-preview.jpg
+
+description: Redownload a complete Getty Ferrari JPEG
+
+[3589 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+img 200 1070945 image/jpeg
+ok (1732, 2400) RGB
+preview (900, 1247)
+ferrari-2400.jpg:    JPEG image data, JFIF standard 1.01, resolution (DPCM), density 39x39, segment length 16, comment: "iipsrv/1.3", baseline, precision 8, 1732x2400, components 3
+ferrari-preview.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, comment: "iipsrv/1.3", baseline, precision 8, 900x1247, components 3
+
+```
+
+Command completed in 672 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3590 assistant] (tool call Read) path: /workspace/ff-mom-20261209/ferrari-preview.jpg
+
+[3591 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /workspace/ff-mom-20261209/ferrari-preview.jpg
+</cursor_untrusted_data_1337>
+
+[3592 assistant] (tool call Shell) command: cd /workspace/ff-mom-20261209
+curl -sL -A 'Mozilla/5.0' -o sob-home.html -w '%{http_code} %{size_download}\n' 'https://sobicain.org/bibleapp/?bid=1'
+python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path("sob-home.html").read_text(errors="replace")
+print("len", len(t))
+# book options
+for m in re.finditer(r'Proverb[^<]{0,40}', t, re.I):
+    print(m.group(0))
+opts=re.findall(r'<option[^>]*value="([^"]+)"[^>]*>([^<]+)</option>', t)
+print("options", len(opts))
+for v,label in opts:
+    if re.search(r'prov|salmo|sabid', label, re.I):
+        print(v, label)
+PY
+
+description: Find Sobicain book id for Proverbs
+
+[3593 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

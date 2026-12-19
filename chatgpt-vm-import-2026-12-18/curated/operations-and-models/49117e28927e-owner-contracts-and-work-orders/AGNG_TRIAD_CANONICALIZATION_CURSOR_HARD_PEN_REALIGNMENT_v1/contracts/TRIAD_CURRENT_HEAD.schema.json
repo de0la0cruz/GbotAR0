@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:schema:triad-current-head:v1",
+  "title": "AGNG canonical triad current head",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "epochId", "predecessorHeadSha256OrGenesis", "canonicalRootSetSha256", "canonicalPairSetSha256", "roleMapSha256", "supersessionRegistrySha256", "epoch", "fence", "revision", "highWater", "rootReceiptSha256", "pairReadbackSha256", "counts", "status"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "AGNG_CANONICAL_TRIAD_CURRENT_HEAD"},
+    "epochId": {"type": "string", "minLength": 8},
+    "predecessorHeadSha256OrGenesis": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"const": "GENESIS_NO_PREDECESSOR"}]},
+    "canonicalRootSetSha256": {"$ref": "#/$defs/sha256"},
+    "canonicalPairSetSha256": {"$ref": "#/$defs/sha256"},
+    "roleMapSha256": {"$ref": "#/$defs/sha256"},
+    "supersessionRegistrySha256": {"$ref": "#/$defs/sha256"},
+    "epoch": {"type": "integer", "minimum": 1},
+    "fence": {"type": "integer", "minimum": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "highWater": {"type": "integer", "minimum": 1},
+    "rootReceiptSha256": {"type": "object", "additionalProperties": false, "required": ["A0", "C0", "G0"], "properties": {"A0": {"$ref": "#/$defs/sha256"}, "C0": {"$ref": "#/$defs/sha256"}, "G0": {"$ref": "#/$defs/sha256"}}},
+    "pairReadbackSha256": {"type": "object", "additionalProperties": false, "required": ["A0-C0", "A0-G0", "C0-G0"], "properties": {"A0-C0": {"$ref": "#/$defs/sha256"}, "A0-G0": {"$ref": "#/$defs/sha256"}, "C0-G0": {"$ref": "#/$defs/sha256"}}},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonicalRootCount", "canonicalPairCount", "currentRootReceiptCount", "currentPairReadbackCount", "cursorRequiredDependencyCount", "cursorCustodyCount", "cursorVoteCount"],
+      "properties": {
+        "canonicalRootCount": {"const": 3},
+        "canonicalPairCount": {"const": 3},
+        "currentRootReceiptCount": {"const": 3},
+        "currentPairReadbackCount": {"const": 3},
+        "cursorRequiredDependencyCount": {"const": 0},
+        "cursorCustodyCount": {"const": 0},
+        "cursorVoteCount": {"const": 0}
+      }
+    },
+    "status": {"const": "TRIAD_CURRENT"}
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

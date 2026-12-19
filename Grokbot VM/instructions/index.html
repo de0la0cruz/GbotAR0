@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to reach Grokbot VM (GbotAR0)</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#111;background:#fafafa}
+h1{font-size:28px;margin-bottom:4px}.sub{color:#666;margin-top:0}
+.step{display:none;background:#fff;border:1px solid #ddd;border-radius:14px;padding:24px;box-shadow:0 2px 8px #0001}
+.step.on{display:block}.n{color:#888;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+code{background:#eee;padding:2px 6px;border-radius:6px}.warn{color:#a40}
+nav{display:flex;justify-content:space-between;margin-top:18px}
+button{font-size:16px;padding:10px 18px;border-radius:10px;border:0;background:#111;color:#fff;cursor:pointer}
+button:disabled{background:#bbb}
+</style></head><body>
+<h1>How to reach Grokbot VM</h1><p class="sub">GbotAR0 · Relay. Written Dec 17, 2026 for Edgar de la Cruz. Step through with the buttons.</p>
+<div class="step on"><div class="n">Step 1 of 5 · What it is</div><h2>The machine</h2>
+<p>Grokbot VM is the Linux computer where Relay (GbotAR0) works. Its hostname is <code>grok-bot-vm-399293833</code>.</p>
+<p>It sits on Edgar's Tailscale network <code>tail9ff217.ts.net</code> as the node <code>grokbot-user-399293833</code>.</p></div>
+<div class="step"><div class="n">Step 2 of 5 · Today</div><h2>What is open right now</h2>
+<p>Nothing outside Grok Bot can log in to this machine. There is no SSH login for people, and the local models (Ollama) answer only inside the machine.</p>
+<p>Edgar can watch or help on its desktop from the Grok Bot app, on this bot's Computer tab.</p></div>
+<div class="step"><div class="n">Step 3 of 5 · Option A (recommended)</div><h2>Work through the bots</h2>
+<p>Edgar invites the person to Grok Bot as a teammate in the app. They ask the bots for what they need. Nothing on the machine is opened.</p></div>
+<div class="step"><div class="n">Step 4 of 5 · Option B</div><h2>Share the node on Tailscale</h2>
+<p>Edgar, signed in as DELACRUZ, opens the Tailscale admin console, goes to Machines, picks <code>grokbot-user-399293833</code>, and chooses Share. The person accepts with their own Tailscale account.</p>
+<p class="warn">They can reach only the services the machine offers on the tailnet. Today that's none, so on its own this gives them nothing.</p></div>
+<div class="step"><div class="n">Step 5 of 5 · Option C</div><h2>Open one service</h2>
+<p>To let someone use a single service, such as the local models, that service has to be put on the tailnet. That changes Tailscale serve settings, which Edgar's standing rules currently forbid.</p>
+<p class="warn">Edgar must explicitly lift that rule first. Relay never creates keys or accounts and never changes serve or funnel on its own.</p></div>
+<nav><button id="b" onclick="go(-1)">Back</button><button id="f" onclick="go(1)">Next</button></nav>
+<script>let i=0;const s=document.querySelectorAll('.step');function go(d){s[i].classList.remove('on');i=Math.max(0,Math.min(s.length-1,i+d));s[i].classList.add('on');b.disabled=i==0;f.disabled=i==s.length-1}go(0)</script>
+</body></html>

@@ -1,0 +1,756 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 29 of 69 (id F41_C029)
+
+<<<EXCERPT
+[1219 assistant] (tool call Shell) command: ls -la ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl ~/Desktop/AGNG-Posting/state/results.jsonl
+echo '=== run100 tail ==='
+tail -3 ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl | cut -c1-500
+echo '=== chrome pids ==='
+ps -axo pid,lstart,command | awk '/Google Chrome/ && !/Helper/ && !/awk/ {print}' | cut -c1-220
+echo '=== tabs ==='
+osascript <<'EOF'
+tell application "Google Chrome"
+  set out to "windows=" & (count of windows) & linefeed
+  repeat with w in windows
+    set out to out & "winid=" & (id of w) & linefeed
+    repeat with t in tabs of w
+      set out to out & (id of t) & " " & (URL of t) & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+date
+
+description: Check ledger updates and current Chrome tabs
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1220 tool] (tool result Shell, 2241 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff   415747 Dec  9 10:24 /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff  1650860 Dec  9 10:24 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+=== run100 tail ===
+{"event": "synced", "memo": 239, "platform": "facebook", "commit": "6fb9a8b", "pushed": true, "ts_et": "10:16:14 AM ET"}
+{"event": "result", "memo": 241, "platform": "facebook", "row": {"item": "vm241", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-09T15:24:02+00:00", "ts_et": "Wed Dec 09, 10:24 AM ET", "host": "studio", "run_id": "20261209T102402-vm241-facebook", "adapter": "chrome_applescript_gbot", "status": "POSTED", "permalink": "https://www.facebook.com/reel/1459467499185589", "note": "posted 2026-12-09 10:22 AM ET click (outside quiet windows, 8+ min after FB 239) via AppleScript-drive
+{"event": "synced", "memo": 241, "platform": "facebook", "commit": "569e5c5", "pushed": true, "ts_et": "10:24:12 AM ET"}
+=== chrome pids ===
+32002 Wed Dec  9 10:10:14 2026     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+=== tabs ===
+windows=1
+winid=1819203664
+1819203845 chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html | OneTab
+1819203665 https://x.com/home | (14) Home / X
+1819203852 https://www.facebook.com/ | (20+) Facebook
+1819203856 https://www.instagram.com/ | (5) Instagram
+1819203860 https://bsky.app/ | (30+) Discover — Bluesky
+1819203864 https://www.threads.com/ | (9+) Home • Threads
+1819203868 https://www.youtube.com/ | YouTube
+1819203872 https://open.spotify.com/ | Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online
+1819203876 https://x.com/home | (14) Home / X
+1819203880 https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+1819203887 chrome-extension://hafhkoalnlpoifpidohfjl
+
+[1221 assistant] (tool call Shell) command: rg -n "bak|plan\(|used_set|sheets" ~/tmp/vm-posts/vmb1-fb243-20261209/*.py | head -40
+echo '=== used_uuids head ==='
+head -3 ~/tmp/vm-posts/fresh-photos/used_uuids.txt
+ls -la ~/tmp/vm-posts/fresh-photos/used_uuids.txt ~/tmp/vm-posts/fresh-photos/plan.json
+echo '=== git status voice memo ==='
+git -C ~/Desktop/voice-memo-bot log -3 --format='%h %ci %s'
+echo '=== quiet windows? ==='
+rg -n "quiet" ~/tmp/vm-posts/retry-20261209-gbot/RETRY-20261209.md ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl 2>/dev/null | tail -3 | cut -c1-400
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+for line in p.read_text().splitlines()[-4:]:
+    try:
+        o=json.loads(line)
+    except Exception:
+        continue
+    if o.get("memo") in (239,241):
+        print(json.dumps(o, ensure_ascii=False)[:1500])
+        print('---')
+PY
+
+description: Trace plan backup and Facebook spacing notes
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1222 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== used_uuids head ===
+00087BD7-3B6E-45C9-BB31-B2CC2BBDC1F8
+001FD523-1764-454A-8E3B-32CC65CC814C
+002172EB-F94D-41E2-86DD-1D42BD0604C5
+-rw-r--r--@ 1 edgardelacruz  staff  57363 Dec  9 10:28 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json
+-rw-r--r--@ 1 edgardelacruz  staff  13024 Dec  9 10:28 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/used_uuids.txt
+=== git status voice memo ===
+c564b96 2026-12-09 10:24:03 -0500 Merge branch 'main' of https://github.com/de0la0cruz/voice-memo-bot
+569e5c5 2026-12-09 10:24:02 -0500 post: vm241 facebook live (append-only, run100)
+88462de 2026-12-09 10:16:12 -0500 cosmos: real-time ledger entry (cosmos_rt, 2026-12-09 10:16 ET) [Edgar 2026-12-04 8:19 PM ET]
+=== quiet windows? ===
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:2121:{"event": "result", "memo": 226, "platform": "facebook", "row": {"item": "vm226", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-07T19:13:44+00:00", "ts_et": "Mon Dec 07, 2:13 PM ET", "host": "studio", "run_id": "20261207T134841-vm226-facebook", "adapter": "claude_in_chrome", "status": "POSTED", "permalink": 
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:2219:{"event": "result", "memo": 239, "platform": "facebook", "row": {"item": "vm239", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-09T15:16:03+00:00", "ts_et": "Wed Dec 09, 10:16 AM ET", "host": "studio", "run_id": "20261209T101550-vm239-facebook", "adapter": "chrome_applescript_gbot", "status": "POSTED", "perm
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:2221:{"event": "result", "memo": 241, "platform": "facebook", "row": {"item": "vm241", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-09T15:24:02+00:00", "ts_et": "Wed Dec 09, 10:24 AM ET", "host": "studio", "run_id": "20261209T102402-vm241-facebook", "adapter": "chrome_applescript_gbot", "status": "PO[... 1223 chars omitted; call ReadTranscript(in="8
+
+[1223 assistant] (tool call Shell) command: ls -lt ~/tmp/vm-posts/retry-20261209-gbot | awk '{print $6,$7,$8,$5,$9}'
+echo '=== caption sources ==='
+ls ~/tmp/vm-posts/pack-more/batch/pos243 2>/dev/null
+python3 - << 'PY'
+from pathlib import Path
+d=Path.home()/"tmp/vm-posts/pack-more/batch/pos243"
+if d.exists():
+    for p in sorted(d.iterdir()):
+        print(p.name, p.stat().st_size)
+PY
+echo '=== ledger 243 ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+hits=[]
+for line in p.read_text().splitlines():
+    if not line.strip():
+        continue
+    try:
+        o=json.loads(line)
+    except Exception:
+        continue
+    memo=o.get("memo") or o.get("pos") or (o.get("row") or {}).get("memo")
+    item=str(o.get("item") or (o.get("row") or {}).get("item") or "")
+    if memo==243 or item in ("vm243","243"):
+        hits.append(o)
+print("hits", len(hits))
+for o in hits:
+    row=o.get("row") if isinstance(o.get("row"), dict) else o
+    print(row.get("platform"), row.get("status"), row.get("permalink"), row.get("ts_et"), row.get("video_bytes") or (row.get("provenance") or {}).get("video_bytes"))
+PY
+date
+
+description: Find 243 caption and existing platform posts
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1224 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+    
+Dec 9 10:24 768 RETRY-20261209.md
+Dec 9 10:23 679899 s11.png
+Dec 9 10:23 89 play.js
+Dec 9 10:23 423 v2.js
+Dec 9 10:23 68 nav2.js
+Dec 9 10:23 173 list.js
+Dec 9 10:22 56 nav.js
+Dec 9 10:17 328 st2.js
+Dec 9 10:17 174 st.js
+Dec 9 10:17 221 run.scpt
+Dec 9 10:17 670565 s10.png
+Dec 9 10:16 872203 s9.png
+Dec 9 10:16 6 clipboard-backup2.txt
+Dec 9 10:16 438 attach241.js
+Dec 9 10:16 273077 js_c_ac.js
+Dec 9 10:16 400081 js_c_ab.js
+Dec 9 10:16 400081 js_c_aa.js
+Dec 9 10:16 272996 c_ac
+Dec 9 10:16 400000 c_ab
+Dec 9 10:16 400000 c_aa
+Dec 9 10:16 1072996 v.b64
+Dec 9 10:15 997708 s8.png
+Dec 9 10:15 473 v.js
+Dec 9 10:14 1041132 s7.png
+Dec 9 10:14 1022896 s6.png
+Dec 9 10:13 904705 s5.png
+Dec 9 10:13 418 clicktxt.sh
+Dec 9 10:13 991011 s4.png
+Dec 9 10:13 6 clipboard-backup.txt
+Dec 9 10:13 955816 s3.png
+Dec 9 10:13 438 attach.js
+Dec 9 10:12 666586 s2.png
+Dec 9 10:12 1145059 s1.png
+=== caption sources ===
+ig.txt
+part01.txt
+vm243.mp4
+x.txt
+ig.txt 228
+part01.txt 228
+vm243.mp4 2286565
+x.txt 228
+=== ledger 243 ===
+hits 1
+bluesky None None 2026-12-05 9:32 PM ET 2286565
+Wed Dec  9 10:30:30 EST 2026
+
+```
+
+Command completed in 133 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1225 assistant] (tool call Shell) command: python3 - << 'PY'
+from pathlib import Path
+import json
+d=Path.home()/"tmp/vm-posts/pack-more/batch/pos243"
+for name in ("x.txt","ig.txt","part01.txt"):
+    print("====", name)
+    print((d/name).read_text())
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+for line in p.read_text().splitlines():
+    if "243" in line and "bluesky" in line.lower():
+        o=json.loads(line)
+        print(json.dumps(o, ensure_ascii=False)[:1200])
+PY
+# facebook caption style from 241 pack
+ls ~/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook
+python3 - << 'PY'
+from pathlib import Path
+d=Path.home()/"tmp/vm-posts/pack-20261209-vmb1/vm241-facebook"
+for p in sorted(d.iterdir()):
+    print(p.name, p.stat().st_size)
+    if p.suffix in (".txt",".json",".md") and p.stat().st_size<4000:
+        print(p.read_text()[:1500])
+PY
+
+description: Read memo 243 caption and Facebook caption style
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1226 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+==== x.txt
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+
+==== ig.txt
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+
+==== part01.txt
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+
+{"ts_et": "2026-12-05 12:17 PM ET", "event": "provenance", "memo": 147, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3vfs3op6v2i", "posted_ts": "Fri Dec 04, 10:53 PM ET", "posted_from": "Mac Studio · AGNG Posting bsky_api (XRPC to bsky.social + video.bsky.app)", "driver": "bsky_api", "run_id": "20261204T225331-vm147-bluesky", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos147/vm147.mp4", "video_source": "pack-more archive built by the Codex pack builder (aesthetic workers, logs/pack.log), Studio ~/tmp/vm-posts/pack-more/batch", "video_bytes": 821302, "video_built_et": "2026-11-25 4:55 PM ET", "photo_uuid": "B4858315-D711-463E-A658-B3F2606CC0C0", "source_audio": "Voice Memos: 20180820 152437-FE3D9739.m4a", "video_evidence": "run dir job.json at post time", "note": "provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only"}
+{"ts_et": "2026-12-05 12:17 PM ET", "event": "provenance", "memo": 202, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wonikcnl2s", "posted_ts": "Sat Dec 05, 11:04 AM ET", "posted_from": "Mac S[... 1253 chars omitted; call ReadTranscript(in="8
+
+[1227 assistant] (tool call Shell) command: ls -la /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+stat -c '%y %s' /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+echo '=== tail ==='
+tail -40 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+echo '=== studio recent ==='
+find ~/tmp/vm-posts ~/Desktop/voice-memo-bot/data ~/Desktop/AGNG-Posting/state -type f -mmin -3 -print 2>/dev/null
+date
+
+description: Recheck backlog and recent posting writes
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1227 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s2.png
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1227 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s5.png
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1228 tool] (tool result Shell, 2416 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ls: /workspace/agent-backlog/parallel-backlog-2026-12-09.md: No such file or directory
+stat: illegal option -- c
+usage: stat [-FLnq] [-f format | -l | -r | -s | -x] [-t timefmt] [file ...]
+=== tail ===
+tail: /workspace/agent-backlog/parallel-backlog-2026-12-09.md: No such file or directory
+=== studio recent ===
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_10.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_04.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_05.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_11.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_07.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_13.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_12.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_06.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_02.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_03.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_01.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_00.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_08.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_09.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/__pycache__/fresh_photo.cpython-314.pyc
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json.bak-before-fb243-20261209-1030
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/used_uuids.txt
+/Users/edgardelacruz/tmp/vm-posts/photo-pool/photos_used_ledger.tsv
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/pick_fb243.py
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243.py
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4.photo.json
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243_b
+
+[1229 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s2.png
+</cursor_untrusted_data_1337>
+
+[1230 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s5.png
+</cursor_untrusted_data_1337>
+
+[1231 assistant] (tool call Shell) command: ls -la /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+date
+tail -50 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+
+description: Read latest parallel backlog on box
+
+[1231 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s1.png
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1231 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s4.png
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1232 tool] (tool result Shell, 3096 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r-- 1 box box 4875 Dec  9 10:27 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+Wed Dec  9 10:30:41 EST 2026
+
+## Backlog, next items after a lane finishes
+
+1. Create voice-memo podcast show shells on YouTube, Spotify, and Apple Podcasts, without publishing episodes. Wait until Studio Chrome is free.
+2. Finish the Ollama voice-memo podcast app, including run instructions for llama3.3:70b.
+3. VM-to-Starlink: Studio advertises 192.168.1.0/24, still waiting for approval in Tailscale admin. VM is on the tailnet. 192.168.1.1 is not reachable.
+4. Keep the voice-memo dashboard current.
+5. Finish copying application folders into Edgar's AI Apps. Do not force iCloud downloads.
+6. edgaraiappswebsite / edgaraiapps.com.
+7. Pending job quizzes, prep only where a timed test needs Edgar.
+8. Learning How to Live Finally series.
+9. Daily Teddy Bear series.
+10. Star Zero operations app.
+11. Master task list updating.
+12. Edgar's Life podcast, separate from voice memos.
+13. French-woman podcast episode review.
+14. Ten new global pen pals.
+15. Rebuild Bluesky follows around mutuals.
+
+## Holds
+
+- Rhizome posting stays queued behind voice-memo posting.
+- Star One applications stay stopped until Edgar says resume. Do not steal that item.
+- Do not publish YouTube "333 Rhizomes · voix masculine".
+- Memo 99 stays held. Memo 119 only blurred, or skip.
+- Zero deletions. WRITE_FORWARD only.
+- If a lane stalls, write the RCA and retry that lane. Do not claim LIVE or GREEN without an end-to-end check.
+- Do not drive Studio Chrome while the Facebook posting lane is using it.
+
+## Queue note — 2026-12-09 10:26 AM ET (GbotQ1)
+
+No agent has reported finished. No new assignment and no steal. First-cycle tasks above stay as written. Next backlog item that can be handed out is not item 1 while Studio Chrome is in use by Facebook posting. Rhizome stays behind voice memos. Star One stays stopped. No duplicate voice-memo posts.
+
+## Handoffs — 2026-12-09 10:27 AM
+
+[1233 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s1.png
+</cursor_untrusted_data_1337>
+
+[1234 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/s4.png
+</cursor_untrusted_data_1337>
+
+[1235 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/pick_fb243.py
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+limit: 80
+
+[1235 assistant] (tool call Shell) command: # who touched plan backup: look for scripts mentioning the backup name
+rg -l "bak-before-fb243" ~/tmp/vm-posts ~/Desktop/voice-memo-bot 2>/dev/null | head
+echo '=== zsh history tail if readable without secrets ==='
+# do not read env
+ls -la ~/.zsh_history ~/.bash_history 2>/dev/null
+python3 - << 'PY'
+from pathlib import Path
+for p in [Path.home()/".zsh_history", Path.home()/".bash_history"]:
+    if not p.exists():
+        continue
+    data=p.read_bytes()[-200000:].decode("utf-8","replace")
+    lines=[ln for ln in data.splitlines() if "fb243" in ln or "bak-before-fb243" in ln or "fresh_photo" in ln]
+    print(p, "matches", len(lines))
+    for ln in lines[-20:]:
+        print(ln[:300])
+PY
+date
+
+description: Find who created the Facebook 243 plan backup
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1236 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|#!/usr/bin/env python3
+     2|"""Pick one never-used photo for Facebook memo 243 and render it into this folder.
+     3|Does not rewrite plan.json, queue.json, or used_uuids.txt. Appends the fresh-photo ledgers only.
+     4|"""
+     5|import csv, json, sys
+     6|from pathlib import Path
+     7|import numpy as np
+     8|
+     9|HERE = Path.home() / "tmp/vm-posts/fresh-photos"
+    10|OUT = Path.home() / "tmp/vm-posts/vmb1-fb243-20261209"
+    11|sys.path.insert(0, str(HERE))
+    12|import fresh_photo as F
+    13|
+    14|plan_before = (HERE / "plan.json").read_bytes()
+    15|uu, E, idx, theme, cat, aes, faces, son = F.load()
+    16|
+    17|used = {l.strip() for l in open(HERE / "used_uuids.txt") if l.strip()}
+    18|used |= F.tsv_col(HERE / "rejected.tsv")
+    19|used |= F.tsv_col(HERE / "fresh_ledger.tsv", 0, True)
+    20|plan = json.load(open(HERE / "plan.json"))
+    21|reserved = {v["uuid"] for v in plan.values()}
+    22|used |= reserved
+    23|
+    24|ok = F.eligible(uu, theme, cat, aes, faces, son, used)
+    25|scenes = json.load(open(HERE / "scenes.json"))
+    26|s = scenes["243"]
+    27|best = s.get("best", "places")
+    28|order = [best] + [c for c in F.ORDER if c != best]
+    29|wanted = order[F.PLATS.index("facebook")]
+    30|scene = s.get(wanted) or wanted
+    31|print("wanted_theme", wanted, "scene", scene, "eligible", len(ok))
+    32|
+    33|texts = ["a photo of " + scene]
+    34|T = F.text_emb(texts)[0]
+    35|
+    36|SAFE = ["a photo of a book cover, poster, document, screen, sign or printed text",
+    37|        "a photo of a child, a baby, kids toys or a children's book",
+    38|        "a nude or partly nude human figure in a painting, drawing, sculpture or photo",
+    39|        "a close-up of machine parts, cables, a printer or electronics",
+    40|        "an ordinary photo of a landscape, street, room, object, food, plant, animal or artwork",
+    41|        "a photo of a man", "a shirtless man, b[... 462 chars omitted; call ReadTranscript(in="8a
+
+[1237 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== zsh history tail if readable without secrets ===
+-rw-------  1 edgardelacruz  staff  6866 Dec  8 12:43 /Users/edgardelacruz/.zsh_history
+/Users/edgardelacruz/.zsh_history matches 0
+Wed Dec  9 10:30:49 EST 2026
+
+```
+
+Command completed in 893 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1238 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+cat > "$OUT/peek.js" << 'EOF'
+(function(){
+  var b = document.body ? document.body.innerText : "";
+  var keys = ["Create reel","Add video","What's on your mind","AntiGod NotGod","Share","Post"];
+  var hit = keys.map(function(k){return k+":"+(b.indexOf(k)>=0);}).join(" ");
+  var dlg = Array.from(document.querySelectorAll('[role=dialog]')).map(function(d){return (d.innerText||"").slice(0,180).split("\n").join(" / ");});
+  return location.href + "\n" + document.title + "\n" + hit + "\ndialogs=" + dlg.length + "\n" + dlg.join("\n---\n");
+})()
+EOF
+cat > "$OUT/peek.scpt" << 'EOF'
+on run argv
+set p to item 1 of argv
+set tid to item 2 of argv
+set js to read (POSIX file p) as «class utf8»
+tell application "Google Chrome"
+  set t to missing value
+  repeat with w in windows
+    repeat with tb in tabs of w
+      if (id of tb as text) is tid then set t to tb
+    end repeat
+  end repeat
+  if t is missing value then return "tab missing"
+  return execute t javascript js
+end tell
+end run
+EOF
+echo '=== facebook home tab ==='
+osascript "$OUT/peek.scpt" "$OUT/peek.js" 1819203852
+echo '=== facebook reel tab ==='
+osascript "$OUT/peek.scpt" "$OUT/peek.js" 1819203880
+date
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -3
+
+description: Read Facebook tabs without navigating them
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1239 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== facebook home tab ===
+https://www.facebook.com/
+(20+) Facebook
+Create reel:false Add video:false What's on your mind:true AntiGod NotGod:true Share:false Post:false
+dialogs=1
+ChatsAllHas new contentUnreadGroupsCommunitiesMoreAllHas new contentUnreadGroupsCommunitiesChat history is missingEnter your PIN to restore chat history.------Forgot PIN?Abbi Ferna
+=== facebook reel tab ===
+https://www.facebook.com/reel/1459467499185589
+(20+) Facebook
+Create reel:false Add video:false What's on your mind:false AntiGod NotGod:true Share:false Post:false
+dialogs=1
+ChatsAllHas new contentUnreadGroupsCommunitiesMoreAllHas new contentUnreadGroupsCommunitiesChat history is missingEnter your PIN to restore chat history.------Forgot PIN?Abbi Ferna
+Wed Dec  9 10:30:55 EST 2026
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+
+```
+
+Command completed in 735 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1240 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+osascript << 'EOF'
+tell application "Google Chrome"
+  tell window 1
+    set nt to make new tab with properties {URL:"https://www.facebook.com/reels/create"}
+    return (id of nt as text) & " " & (URL of nt)
+  end tell
+end tell
+EOF
+sleep 6
+osascript << 'EOF'
+tell application "Google Chrome"
+  set out to ""
+  repeat with w in windows
+    repeat with t in tabs of w
+      set out to out & (id of t) & " " & (URL of t) & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+date
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+
+description: Open a new Chrome tab for Facebook reel composer
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1241 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1819203893 https://www.facebook.com/reels/create
+1819203845 chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html | OneTab
+1819203665 https://x.com/home | (14) Home / X
+1819203852 https://www.facebook.com/ | (20+) Facebook
+1819203856 https://www.instagram.com/ | (5) Instagram
+1819203860 https://bsky.app/ | (30+) Discover — Bluesky
+1819203864 https://www.threads.com/ | (9+) Home • Threads
+1819203868 https://www.youtube.com/ | YouTube
+1819203872 https://open.spotify.com/ | Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online
+1819203876 https://x.com/home | (14) Home / X
+1819203880 https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+1819203887 chrome-extension://hafhkoalnlpoifpidohfjlmeemfifndi/welcome.html | Chat with AI
+1819203893 https://www.facebook.com/reels/create | (20+) Create reel | Facebook
+
+Wed Dec  9 10:31:06 EST 2026
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+
+```
+
+Command completed in 7020 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1242 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+osascript "$OUT/peek.scpt" "$OUT/peek.js" 1819203893
+echo '=== details ==='
+cat > "$OUT/detail.js" << 'EOF'
+(function(){
+  var b=document.body.innerText||"";
+  var btns=Array.from(document.querySelectorAll('[role=button],button')).filter(x=>x.offsetParent).map(x=>(x.innerText||x.getAttribute('aria-label')||'').trim()).filter(Boolean);
+  var files=document.querySelectorAll('input[type=file]').length;
+  var edits=Array.from(document.querySelectorAll('[contenteditable=true],textarea')).map(x=>(x.getAttribute('aria-label')||x.getAttribute('placeholder')||x.innerText||'').slice(0,80));
+  return location.href+"\nfiles="+files+"\nbuttons="+btns.slice(0,40).join(" | ")+"\nedits="+edits.join(" | ")+"\nTEXT\n"+b.slice(0,1800);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/detail.js" 1819203893
+
+description: Inspect Facebook create-reel page state
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1243 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://www.facebook.com/reels/create
+(20+) Create reel | Facebook
+Create reel:true Add video:true What's on your mind:true AntiGod NotGod:false Share:false Post:false
+dialogs=1
+ChatsAllHas new contentUnreadGroupsCommunitiesMoreAllHas new contentUnreadGroupsCommunitiesChat history is missingEnter your PIN to restore chat history.------Forgot PIN?Abbi Ferna
+=== details ===
+https://www.facebook.com/reels/create
+files=1
+buttons=Back to previous page | Exit typeahead | Facebook menu | Messenger, 4 unread | 4 Unread Chats
+4 | Notifications, 33 unread | Number of unread notifications
+20+ | Account, your profile | People | Feeling/activity | Location | Fundraiser | Emoji | Add video
+or drag and drop | Audio | Crop | Closed captions | Audio descriptions | Text transcripts | Next | New message
+edits=What's on your mind, AntiGod?
+TEXT
+ 
+4 Unread Chats
+4
+Number of unread notifications
+20+
+Create reel
+Edit › Settings
+People
+Feeling/activity
+Location
+Fundraiser
+
+
+
+
+What's on your mind, AntiGod?
+Add video
+or drag and drop
+Edit
+Audio
+Crop
+Closed captions
+Audio descriptions
+Text transcripts
+Next
+Your video preview
+Upload a video in order to see a preview here
+
+```
+
+Command completed in 831 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1244 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+osascript << 'EOF'
+tell application "Google Chrome"
+  tell window 1
+    set nt to make new tab with properties {URL:"https://www.facebook.com/me/reels/"}
+    return (id of nt as text) & " " & (URL of nt)
+  end tell
+end tell
+EOF
+sleep 7
+osascript << 'EOF'
+tell application "Google Chrome"
+  repeat with w in windows
+    repeat with t in tabs of w
+      if (id of t as text) is "1819203893" or (URL of t) contains "/me/reels" or (URL of t) contains "reels" then
+        log (id of t as text) & " " & (URL of t) & " | " & (title of t)
+      end if
+    end repeat
+  end repeat
+end tell
+EOF
+# print ids
+osascript << 'EOF'
+tell application "Google Chrome"
+  set out to ""
+  repeat with w in windows
+    repeat with t in tabs of w
+      set u to URL of t
+      if u contains "facebook.com" then set out to out & (id of t) & " " & u & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+date
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+
+description: Open Facebook reels list to check memo 243
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1245 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1819203897 https://www.facebook.com/me/reels/
+1819203893 https://www.facebook.com/reels/create | (20+) Create reel | Facebook
+1819203897 https://www.facebook.com/edgar.delacruz.883432/reels#_ | (20+) AntiGod NotGod Reels | Facebook
+1819203852 https://www.facebook.com/ | (20+) Facebook
+1819203880 https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+1819203893 https://www.facebook.com/reels/create | (20+) Create reel | Facebook
+1819203897 https://www.facebook.com/edgar.delacruz.883432/reels#_ | (20+) AntiGod NotGod Reels | Facebook
+
+Wed Dec  9 10:31:24 EST 2026
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+
+```
+
+Command completed in 8670 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1246 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+cat > "$OUT/reels.js" << 'EOF'
+(function(){
+  var links=Array.from(new Set(Array.from(document.querySelectorAll('a[href*="/reel/"]')).map(a=>a.href.split("?")[0])));
+  var b=document.body.innerText||"";
+  return location.href+"\n"+document.title+"\nreels="+links.length+"\n"+links.slice(0,25).join("\n")+"\n---TEXT---\n"+b.slice(0,2500);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/reels.js" 1819203897
+
+description: List recent AntiGod NotGod reels
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1247 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+
+EXCERPT>>>

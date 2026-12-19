@@ -1,0 +1,605 @@
+#### [own] `00-Olympus/bridge/RHIZOME-BRIDGE.json`
+- abs path: `~/Desktop/GbotAR0/00-Olympus/bridge/RHIZOME-BRIDGE.json` · size: 14.5 KB · sha256: `923d6e42aa500c1b170ef0046ba23dda1b10a2fed16c5331f7b8719cf3dfad88` · git blob: `f3a4df9bed04c5da2b7f36bd3f1c4d04aea86896` · tracked in GbotAR0
+```
+{
+ "schema": "gbotar0.rhizome-bridge/v1",
+ "name": "Rhizomic Bridge — GbotAR0 x Chaucer x AGNG2",
+ "created": "2026-12-03 16:15 ET",
+ "authority": "Edgar de la Cruz, group room 2026-12-03 3:55 PM ET: link Chaucer GitHub tree on all hosts and bridge GbotAR0, Chaucer and AGNG2 into one bridged app with double-ledger Cosmos chains.",
+ "sop": "SOP-GitArchitecture.md (GbotAR0 root): separate repos, zero merged histories, links by manifest only, AGNG2 never vendored, AG_NG_GITHUB_TOKEN never touched.",
+ "hub": "GbotAR0",
+ "nodes": {
+  "GbotAR0": {
+   "role": "hub / relay",
+   "repo": "https://github.com/de0la0cruz/GbotAR0.git",
+   "branch": "main",
+   "visibility": "public",
+   "paths": {
+    "studio": "~/Desktop/GbotAR0",
+    "mini": "~/Desktop/GbotAR0",
+    "air": "~/Desktop/GbotAR0",
+    "box": "/workspace/GbotAR0",
+    "icloud": "iCloud Drive/GbotAR0 (folder mirror)"
+   },
+   "cosmos": {
+    "chain_id": "gbotar0-cosmos-1",
+    "ledger": "00-Olympus/cosmos/cosmos-ledger.jsonl",
+    "config": "00-Olympus/cosmos/cosmos-config.json",
+    "mode": "LIVE",
+    "double_ledger": true
+   },
+   "git_mesh": "branch git-mesh (manifest.json + parity/<host>.json), 60 s loop 00-Olympus/tools/git-mesh-sync.sh"
+  },
+  "Chaucer": {
+   "role": "archive + 188-app suite",
+   "repo": "one private app",
+   "branch": "main",
+   "visibility": "public",
+   "paths": {
+    "studio": "~/Desktop/Chaucer",
+    "mini": "~/Desktop/Chaucer",
+    "air": "~/Desktop/Chaucer",
+    "box": "/workspace/chaucer (alias /workspace/Chaucer)",
+    "icloud": "iCloud Drive/Chaucer (folder mirror, no .git)"
+   },
+   "cosmos": {
+    "chain_id": "chaucer-cosmos-organism",
+    "ledger": "Cosmos Organism/ledger/cosmos-ledger.jsonl",
+    "working_mirror": "Apps/cosmos-underground-ledger.jsonl",
+    "config": "Cosmos Organism/cosmos-config.json",
+    "mode": "LIVE",
+    "double_ledger": true,
+    "public_push_note": "the ledger is tracked by the tree but its newer entries are NOT pushed to the public repo by this bridge (private names); it mirrors host-to-host only."
+   },
+   "gitignore": "Gallery/, images, audio/video, *.pdf, *.zip, *.db, secrets and volatile Cosmos mirrors stay out of the tree"
+  },
+  "AGNG2": {
+   "role": "separate corpus/maintainer tree (private boundary)",
+   "repo": "https://github.com/de0la0cruz/agng-corpus-architect.git (private; referenced, never mirrored)",
+   "pointer_in_hub": "GbotAR0/apps/agng2-maintainer (clean pointer only)",
+   "paths": {
+    "studio": "~/Desktop/openai-codex-execution-prompt-ag-ng-2 (canonical)",
+    "note": "AGNG2 Maintainer owns its 4-host mirrors; this bridge reads nothing beyond the ledger tip"
+   },
+   "cosmos": {
+    "chain_id": "agng2-ledger-1",
+    "height": 186,
+    "tip_hash_prefix": "7228fc887855",
+    "verified": "VALID (chain_cli.py verify on Studio, Mini, Air, box; 187 blocks, tip 7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add; sync_service PARITY on all 4; 2026-12-09 ET)",
+    "ledger": "realtime/ledger/cosmos_chain.jsonl (read-only reference; owned by AGNG2 Maintainer)",
+    "mode": "VALID",
+    "double_ledger": true,
+    "green": false,
+    "live": false,
+    "tip": "9aca5d719ff7"
+   },
+   "boundary": "no AGNG2 files, history, keys or tokens are copied; AG_NG_GITHUB_TOKEN never read"
+  },
+  "edgardaiappswebsite": {
+   "role": "owner control room website (Cloudflare Workers + Agents SDK)",
+   "repo": "https://github.com/de0la0cruz/edgardaiappswebsite.git",
+   "branch": "main",
+   "visibility": "public",
+   "live_url": "https://edgar-ai-apps.edgaraiapps.workers.dev",
+   "paths": {
+    "studio": "~/Desktop/Edgar's AI Applications/edgardaiappswebsite",
+    "mini": "~/Desktop/Edgar's AI Applications/edgardaiappswebsite",
+    "air": "~/Desktop/Edgar's AI Applications/edgardaiappswebsite",
+    "box": "/workspace/edgars-ai-applications/edgardaiappswebsite",
+    "icloud": "iCloud Drive/Edgar's AI Applications/edgardaiappswebsite"
+   }
+  }
+ },
+ "edges": [
+  {
+   "from": "GbotAR0",
+   "to": "Chaucer",
+   "type": "git-mesh registry link (manifest rev 2, link=true)",
+   "how": "00-Olympus/state/git-mesh-manifest.json + branch git-mesh"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "AGNG2",
+   "type": "external reference (EXTERNAL-REPOS.md + apps/agng2-maintainer pointer)",
+   "how": "manifest only, never submodule/subtree"
+  },
+  {
+   "from": "Chaucer",
+   "to": "AGNG2",
+   "type": "Cosmos cross-reference (tip hash only)",
+   "how": "BRIDGE.json"
+  },
+  {
+   "from": "chaucer-cosmos-organism",
+   "to": "gbotar0-cosmos-1",
+   "type": "cross-chain anchor",
+   "how": "each reconciliation pair carries the same actionId on both chains"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "master-teams",
+   "type": "manifest link (apps/master-teams)",
+   "how": "bridge-link.json + hub-index.json"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "master-team-1",
+   "type": "manifest link (apps/master-teams)",
+   "how": "bridge-link.json + hub-index.json"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "master-team-2",
+   "type": "manifest link (apps/master-teams)",
+   "how": "bridge-link.json + hub-index.json"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "master-team-3",
+   "type": "manifest link (apps/master-teams)",
+   "how": "bridge-link.json + hub-index.json"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "edgardaiappswebsite",
+   "type": "rhizomic pointer (separate tree)",
+   "how": "apps/edgardaiappswebsite-link.json; website heartbeats from all 4 hosts; registry from Edgar's AI Applications/00-schematics-and-audit/APPS-REGISTRY.json"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "agng-cerg-largest-local",
+   "type": "git-mesh registry link (pointer only; no AGNG2 content)",
+   "how": "00-Olympus/state/git-mesh-manifest.json entry agng-cerg-largest-local; folder Edgar's AI Applications/CERG-RASE Claude-Ollama Run",
+   "added": "2026-12-06 ET (Edgar steer Q2 yes)"
+  },
+  {
+   "from": "agng-cerg-largest-local",
+   "to": "cerg-raseldlomlan-generations",
+   "type": "producer -> posting app (pointer only; no AGNG2 content in GbotAR0)",
+   "how": "CERG batch v2 calls bin/cerg-post sync; git-mesh entry cerg-raseldlomlan-generations; folder Edgar's AI Applications/CERG-RASELDLOMLAN Generations",
+   "added": "2026-12-06 ET (owner: connected rhizomatically to the rest of the git trees)"
+  },
+  {
+   "from": "GbotAR0",
+   "to": "cerg-raseldlomlan-generations",
+   "type": "git-mesh registry link (pointer only)",
+   "how": "00-Olympus/state/git-mesh-manifest.json entry cerg-raseldlomlan-generations",
+   "added": "2026-12-06 ET"
+  }
+ ],
+ "double_ledger": {
+  "rule": "entry A (action): source host, files, commits, SHA-256; entry B (documentation): one-sentence dated summary; same actionId; B.prev_hash = A.hash",
+  "auto_approve": true,
+  "mirror_approval_base_hosts": [
+   "mac-studio",
+   "box"
+  ]
+ },
+ "targets": [
+  "mac-studio",
+  "mac-mini",
+  "macbook-air",
+  "box",
+  "icloud"
+ ],
+ "guardrails": [
+  "zero deletions (except Edgar-approved Mini GbotAR0/Library cache, moved to Trash)",
+  "zero force-push",
+  "no merged histories",
+  "no secrets / PENDING-JOB-QUIZZES* in public repos",
+  "Mini kept above 5 GiB free"
+ ],
+ "bot_apps": {
+  "agng2-maintainer": {
+   "repo": "https://github.com/de0la0cruz/agng2-maintainer",
+   "head": "bdd4011",
+   "run_exe": true,
+   "cosmos_blocks": 2,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "email-calendar-ops": {
+   "repo": "https://github.com/de0la0cruz/email-calendar-ops",
+   "head": "2174e9c",
+   "run_exe": true,
+   "cosmos_blocks": 2,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "fotos-fam": {
+   "repo": "https://github.com/de0la0cruz/fotos-fam",
+   "head": "53afd91",
+   "run_exe": true,
+   "cosmos_blocks": 2,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)",
+   "private_mirror_app": {
+    "version": "v2.2.2-20261203",
+    "tool": "Fotos - Fam/bin/mirror-bundle.py",
+    "cosmos_chain": "fotosfam-ledger-1",
+    "cosmos_height": 288,
+    "cosmos_mode": "VALID",
+    "boundary": "private local 4-host only; zero PII in public repo"
+   }
+  },
+  "gbotq1-queue-manager": {
+   "repo": "https://github.com/de0la0cruz/gbotq1-queue-manager",
+   "head": "d06fa61",
+   "run_exe": true,
+   "cosmos_blocks": 2,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "gbots1-status-monitor": {
+   "repo": "https://github.com/de0la0cruz/gbots1-status-monitor",
+   "head": "e3cbeb0",
+   "run_exe": true,
+   "cosmos_blocks": 2,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "latest-in-ai": {
+   "repo": "https://github.com/de0la0cruz/latest-in-ai",
+   "head": "fe0d5d7",
+   "run_exe": true,
+   "cosmos_blocks": 13,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "pornotheologist": {
+   "repo": "https://github.com/de0la0cruz/pornotheologist",
+   "head": "9cac7e2",
+   "run_exe": true,
+   "cosmos_blocks": 6,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "regex-bot": {
+   "repo": "https://github.com/de0la0cruz/regex-bot",
+   "head": "afe5d75",
+   "run_exe": true,
+   "cosmos_blocks": 1,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "voice-memo-bot": {
+   "repo": "https://github.com/de0la0cruz/voice-memo-bot",
+   "head": "c3d7814",
+   "run_exe": true,
+   "cosmos_blocks": 2,
+   "cosmos_mode": "VALID",
+   "mesh_sync": "60s git-mesh (Studio/Mini/Air/Box)"
+  },
+  "antigod-notgod-rhizombics-podcast": {
+   "repo": "https://github.com/de0la0cruz/antigod-notgod-rhizombics-podcast.git",
+   "branch": "main",
+   "visibility": "public",
+   "head": "580a33f",
+   "hub_pointer": "GbotAR0/apps/antigod-notgod-rhizombics-podcast",
+   "chain_id": "antigod-notgod-rhizombics-podcast-ledger-1",
+   "ledger_mode": "VALID",
+   "ledger_height": 2,
+   "run_exe": true,
+   "updated_at": "2026-12-03"
+  },
+  "ollama-local-models": {
+   "repo": "https://github.com/de0la0cruz/ollama-local-models",
+   "visibility": "private",
+   "path": "~/Desktop/Ollama local models (linked as bot-repos/ollama-local-models)",
+   "run_exe": true,
+   "default_model": "llama3.3:70b-32k",
+   "cosmos_chain": "ollama-local-models-ledger-1",
+   "cosmos_parent": "edgars-ai-applications-ledger-1",
+   "added": "2026-12-05"
+  },
+  "excuse-my-recursion": {
+   "repo": "https://github.com/de0la0cruz/EXCUSE-MY-RECURSION",
+   "pages": "https://de0la0cruz.github.io/EXCUSE-MY-RECURSION/",
+   "visibility": "public",
+   "path": "~/Desktop/EXCUSE MY RECURSION (linked as bot-repos/excuse-my-recursion)",
+   "run_exe": true,
+   "default_model": "llama3.3:70b-32k",
+   "cosmos_chain": "excuse-my-recursion-ledger-1",
+   "cosmos_parent": "edgars-ai-applications-ledger-1",
+   "added": "2026-12-05"
+  },
+  "rhizome-agents": {
+   "repo": "https://github.com/de0la0cruz/rhizome-agents",
+   "visibility": "private",
+   "path": "~/Desktop/Rhizome Agents (linked as bot-repos/rhizome-agents)",
+   "run_exe": true,
+   "default_model": "llama3.3:70b-32k",
+   "cosmos_chain": "rhizome-agents-ledger-1",
+   "cosmos_parent": "edgars-ai-applications-ledger-1",
+   "role": "parallel sub-agent fleet coordinator",
+   "added": "2026-12-05"
+  }
+ },
+ "mirror_sync_manifest": {
+  "updated_at": "2026-12-03T16:34:00-05:00",
+  "hosts": [
+   "Mac Studio",
+   "Mac Mini",
+   "MacBook Air",
+   "Linux Box"
+  ],
+  "includes": [
+   "GbotAR0",
+   "Chaucer",
+   "AGNG2 (private local-4-host)",
+   "Fotos - Fam v2.2.2-20261203 (private local-4-host)",
+   "agng2-maintainer",
+   "email-calendar-ops",
+   "fotos-fam",
+   "gbotq1-queue-manager",
+   "gbots1-status-monitor",
+   "latest-in-ai",
+   "pornotheologist",
+   "regex-bot",
+   "voice-memo-bot",
+   "agng-cerg-largest-local / CERG-RASE Claude-Ollama Run (private; 4-host git-mesh)",
+   "cerg-raseldlomlan-generations / CERG-RASELDLOMLAN Generations (private; 4-host git-mesh)"
+  ],
+  "cosmos_rule": "Ledgers report VALID (hash-verified); LIVE reserved for verified running end-to-end services."
+ },
+ "claude_backend_bridge": {
+  "app_path": "apps/claude-backend-bridge",
+  "script": "apps/claude-backend-bridge/claude_bridge.py",
+  "hook_binary": "~/.local/bin/claude-backend-hook",
+  "hook_events": [
+   "UserPromptSubmit",
+   "PostToolUse",
+   "Stop"
+  ],
+  "realtime_feed": "00-Olympus/bridge/claude-actions.jsonl",
+  "cosmos_ledger": "apps/claude-backend-bridge/ledger/cosmos_chain.jsonl",
+  "chain_id": "claude-bridge-ledger-1",
+  "pointer_filename": "claude-backend.json",
+  "hosts": [
+   "studio",
+   "mini",
+   "air",
+   "box"
+  ],
+  "updated_at": "2026-12-03"
+ },
+ "voice_standard": {
+  "effective_date": "2026-12-03",
+  "provider": "ElevenLabs AI",
+  "tier": "Creator",
+  "route": "Chrome (signed-in web studio)",
+  "genders": [
+   "female",
+   "male"
+  ],
+  "languages": [
+   "French",
+   "English"
+  ],
+  "selection_rule": "As specified per video or podcast episode",
+  "scope": "All videos and podcasts across all apps, sub-apps, and all 4 hosts",
+  "sop_path": "SOP-ElevenLabs-Voice-Standard.md"
+ },
+ "updated_at": "2026-12-04T01:00:39Z",
+ "context_memory_bridge": {
+  "repo": "https://github.com/de0la0cruz/context-memory-bridge",
+  "raw_index": "https://raw.githubusercontent.com/de0la0cruz/context-memory-bridge/main/dumps/INDEX.json",
+  "head": "fd42cc1",
+  "ledger": "context-memory-bridge-ledger-1",
+  "ledger_height": 1,
+  "ledger_tip": "b10dc6e8e76b"
+ },
+ "master_teams": {
+  "hub": {
+   "repo": "https://github.com/de0la0cruz/master-teams",
+   "head": "f6f1ffb",
+   "ledger": {
+    "chain_id": "master-teams-ledger-1",
+    "status": "VALID",
+    "height": 1,
+    "tip": "5bbb34ff3054"
+   },
+   "gbotar0_path": "apps/master-teams/",
+   "hub_ids": "115-118"
+  },
+  "teams": {
+   "master-team-1": {
+    "repo": "https://github.com/de0la0cruz/master-team-1",
+    "head": "b9830db",
+    "ledger": {
+     "chain_id": "master-team-1-ledger-1",
+     "status": "VALID",
+     "height": 1,
+     "tip": "2c6fd81898e2"
+    },
+    "gbotar0_path": "apps/master-teams/master-team-1/",
+    "room_id": "39a3b79b-476b-4e77-99f0-b203a1c2d02f",
+    "hub_ids": "119-121"
+   },
+   "master-team-2": {
+    "repo": "https://github.com/de0la0cruz/master-team-2",
+    "head": "e17cb95",
+    "ledger": {
+     "chain_id": "master-team-2-ledger-1",
+     "status": "VALID",
+     "height": 1,
+     "tip": "7ad29ba47c22"
+    },
+    "gbotar0_path": "apps/master-teams/master-team-2/",
+    "room_id": "2ce80e88-d430-44ef-a979-b6a15c67ed13",
+    "hub_ids": "122-124"
+   },
+   "master-team-3": {
+    "repo": "https://github.com/de0la0cruz/master-team-3",
+    "head": "5dfb6dd",
+    "ledger": {
+     "chain_id": "master-team-3-ledger-1",
+     "status": "VALID",
+     "height": 1,
+     "tip": "01d0c190ae76"
+    },
+    "gbotar0_path": "apps/master-teams/master-team-3/",
+    "room_id": "9ecf18f5-958a-400c-89ea-6dd1892d4ad3",
+    "hub_ids": "125-127"
+   }
+  }
+ }
+}
+```
+
+#### [own] `SOP-EAA-CANONICAL-PATHS.md`
+- abs path: `~/Desktop/GbotAR0/SOP-EAA-CANONICAL-PATHS.md` · size: 3.8 KB · sha256: `51fb0fc5e96eb1fe03af1470189c5659e45c6de13b37916223cc51ddd15911be` · git blob: `e6f09eaf42a49c9e2bdcc287c35ff1027b660b3f` · tracked in GbotAR0
+```
+# SOP — Edgar's AI Applications: one canonical path per device (and iCloud)
+
+Written 2026-12-04 (America/Detroit) per Edgar, Master Team 2: "Yes, copy then delete only at my word." Write-forward: this file adds a rule; it deletes and moves nothing.
+
+## 1. The one path per place
+
+Every count, parity audit, status board and copy job points at exactly these paths and no others. All were checked to exist on 2026-12-04 by a directory listing on each host.
+
+| Place | Host | Canonical path | Seen at check |
+|---|---|---|---|
+| Mac Studio | 46e57831 | `~/Desktop/Edgar's AI Applications` (`/Users/edgardelacruz/Desktop/Edgar's AI Applications`) | exists, 15 top-level entries |
+| Mac Mini | ec55850d | `~/Desktop/Edgar's AI Applications` | exists, 14 top-level entries |
+| MacBook Air | 9a4a92f7 | `~/Desktop/Edgar's AI Applications` | exists, 13 top-level entries |
+| Linux box | this box | `/workspace/edgars-ai-applications` (lowercase, hyphenated; the box has no `Desktop`) | exists, 17 top-level entries |
+| iCloud Drive | all Macs | `~/Library/Mobile Documents/com~apple~CloudDocs/Edgar's AI Applications` | exists on Studio, Mini and Air, 15 top-level entries |
+
+Notes from the check:
+- Common top-level layout on the Macs and iCloud: `00-schematics-and-audit`, `01-core-hubs`, `02-independent-bot-apps`, `03-extraneous-desktop-and-icloud-apps`, `04-centralized-archive-bin`, `apps`, `edgardaiappswebsite`, `ollama-parallel-agents`, `MANIFEST.json`, `README.md`, `POINTER.md`, `make-links.sh`, `run.exe`. Counts differ by host because each host is at a different copy stage; that is what the parity audit measures.
+- Not canonical: iCloud `Edgar's AI Apps` exists only as a small folder holding `AGNG2` (one entry). It is not an apps tree and is never counted as one. `~/Desktop/Edgar's AI Apps` does not exist on any Mac or on the box.
+- Not canonical: `/workspace/edgars-ai-applications-build` on the box (scratch for rebuilds) and any `GbotAR0` git checkout. A git checkout is not an Edgar's AI Applications tree; do not count it as one.
+- Private, family and court folders inside the tree are never walked, sized or copied by a count or a parity job. Skip them by name.
+
+## 2. Counting rule
+
+Counts, percent-complete figures and parity audits use only the five paths above, the same way on every host: whole apps complete out of `MANIFEST.json`, regular files and symlinks only, excluding macOS `._*` and `.DS_Store`. GbotE1's parity audit and GbotS1's status board both use this rule and these paths.
+
+## 3. Copy, unzip, verify, delete only on Edgar's word
+
+Applies to every big folder (galleries, archives, app trees) moved between any two of the five places.
+
+1. **Copy.** Zip the source folder (or copy in place) and copy it to the destination under the canonical path. The original is never touched by this step.
+2. **Unzip** at the destination, in a new folder. Never overwrite an existing folder.
+3. **Verify.** Compare file count and total bytes, and a SHA-256 for every file (or the manifest of them). Every file must match. Record the result in a short path note left in the app (`PATH-NOTE.md`: source path, destination path, date, counts, verification result).
+4. **Report** the verification to Edgar.
+5. **Delete only on Edgar's explicit word**, naming the folder. No agent deletes an original on its own judgment, after a passing check, to free space, or because a duplicate exists. Until Edgar says delete, the originals stay where they are.
+
+Merging iCloud into the canonical iCloud folder is also a copy, never a move.
+
+Other standing limits: Mini keeps its 5 GB free-disk floor, so bulky staging is not done on the Mini; no force-push; no reset --hard; no deletions.
+
+## 4. Where this is referenced
+
+- `SOP-AppCreationModusOperandi.md`, addendum dated 2026-12-04.
+- Parity and percent counts (GbotE1), status board (GbotS1), copy jobs (GbotAR0) all cite this file.
+```
+
+#### [own] `axioms/CANONICAL_SEARCH_ROUTE.md`
+- abs path: `~/Desktop/GbotAR0/axioms/CANONICAL_SEARCH_ROUTE.md` · size: 0.7 KB · sha256: `4092b6240fd37538d45c7cd5e45a90867c609603055ee6966ba470c974a2213b` · git blob: `b4e202dfbbc20ce9b4b8e306952d464af02c23b0` · tracked in GbotAR0
+```
+# Canonical search route (field-critical)
+
+Refreshed: 2026-09-01 05:04 PM EDT  
+Source: `CLAUDE.md` (also E-17 / V-31 of Rhizome duties)
+
+Before believing any zero / ABSENT:
+
+1. **POSITIVE CONTROL** — same search for a known-present token
+2. **FRAME** — UTC vs local; numeric vs lex sort; NFC vs NFD
+3. **SCOPE** — destination of delivery, not author sink
+4. **SUBJECT** — name ≠ measurement; count contents
+5. **ANCHOR** — cut on triggering event time, not your publication time
+
+Mechanics: prefer `os.walk`/`find` over `glob.glob` (skips `.context`/`.agng`); parse semver; use epoch then convert; `cd` repo before ssh relative paths; read emitter before grepping symbols; never bare numbers as keys.
+
+Reporting: every number carries scope + method.
+```
+
+#### [own] `axioms/MIRROR_IS_NOT_CANON.md`
+- abs path: `~/Desktop/GbotAR0/axioms/MIRROR_IS_NOT_CANON.md` · size: 1.2 KB · sha256: `e8a8d5945a90954837c37e3a51129628a5b3c5053ef646c1024846bc7bcfc797` · git blob: `ea2396f2023aa9be8a5ab3d8074e51e1cf854769` · tracked in GbotAR0
+```
+# Mirror is not canon · Jump is not act
+
+GbotAR0 **measures** sector predicates. It may also **mirror last state** of the bound worktree and **jump** to a path.
+
+Those are three distinctions. Do not collapse them.
+
+1. **Measure** (`state/measure/LATEST.json`) — who is PRESENT / NOT_LIVE / HELD. Truth of predicates.
+2. **Mirror** (`state/mirror/LATEST.json`) — last observed worktree topology (folders, packages, git head, MCP names, binding drift). **Not a copy of the tree. Not canon.**
+3. **Jump** (`state/jumps/`) — go to the path that measure + mirror just named. **Not an act.** HOLDs still bind. Tower still does not stamp LIVE, remint S12A, or start Path-1.
+
+`mirror-export` / `update ship` stages a **sharded tarball of this package** for Grok Bot’s computer. `mirror-export --full` is the cold-box whole-tree tarball. Neither is the worktree last-state mirror.
+
+Graphify query from the tower is orientation. Rebuild stays Owner-admitted in the worktree.
+
+Empty graphify ≠ ABSENT. Mirror dirty-count ≠ a file list (secrets).
+
+Write-forward watch may refresh this mirror as the worktree is written. Watch ≠ EOD. See `axioms/WRITE_FORWARD_IS_NOT_EOD.md`.
+```
+
+#### [own] `axioms/WRITE_FORWARD.md`
+- abs path: `~/Desktop/GbotAR0/axioms/WRITE_FORWARD.md` · size: 0.4 KB · sha256: `ec547426486172d90690a497a18e74cea59a8cfffdbfd6495b8cd0f12524e0b0` · git blob: `3e8a7e2dacb4c45c19bdea14ec7ea02233b1ca8d` · tracked in GbotAR0
+```
+# WRITE_FORWARD axioms
+
+1. WRITE_FORWARD concurrency is the currency across nine vocal lanes.
+2. An audit only counts as WRITE_FORWARD if it unparks the next write. Two audits in a row → RCA.
+3. Computer use is MO for roots; children follow parent fan.
+4. Automation is coordination, not antagonism.
+5. Relay is downstream only: chase misses; do not attest.
+6. Efficiency: compute moves, authority does not. Send hashes/paths/patches/citations.
+```
+
+#### [own] `axioms/WRITE_FORWARD_IS_NOT_EOD.md`
+- abs path: `~/Desktop/GbotAR0/axioms/WRITE_FORWARD_IS_NOT_EOD.md` · size: 1.2 KB · sha256: `f4b0fbaf951a17507a6e9059d78717fae51c61d7f38078cf6c1b6496cb1ba15e` · git blob: `ad28ff9a99649376f15b8a77ae18e9834309ead0` · tracked in GbotAR0
+```
+# Write-forward is not EOD · Watch is not LIVE
+
+CERG-R(ASe)LDLOMLAN is **WRITE_FORWARD**. GbotAR0 may fan in worktree writes as they happen. That is not the same as daycycle fan-in, and it is not activation.
+
+1. **Witness** (`state/writeforward/LEDGER.json` · `DELTA.md`) — what path actually changed. M01.
+2. **Light fan-in** — witness + delta always. If the write is probe-relevant (`WORKFLOWS/`, `aen/`, `.sector12/`, `AGENTS.md`, …) and M06 admits, queue a detached measure (which also refreshes the last-state mirror). Ordinary writes stay at witness. The watch loop does not wait on measure.
+3. **M06 admit** — load, free memory, debounce, cooldown. Deferred is a legal state. It is not ABSENT.
+4. **M07 firewall** — do not watch GbotAR0’s own home. Do not watch `graphify-out`. First scan is a baseline, not a created-storm. Ledger is capped and compacted.
+5. **Not EOD** — `gbotar0 fanin` still rolls capsules. The watch does not.
+6. **Not LIVE** — writes do not stamp S13, remint S12A, start Path-1, or lift HOLDs. Decoupled from Path-1 LIVE (Owner 2026-09-02).
+
+Measure remains the truth of predicates. Mirror remains last state. Jump remains go-there, not act.
+```
+
+#### [own] `catalogs/REGEX_SOURCE.CANON.md`
+- abs path: `~/Desktop/GbotAR0/catalogs/REGEX_SOURCE.CANON.md` · size: 8.7 KB · sha256: `c9a06c8e36d93660404fd082892e2204b02ecfed535daf6d68e4c61f2800dcd3` · git blob: `9b536ed359d767edde8d53ac3036ba4ec7a383e3` · tracked in GbotAR0
+```
+# REGEX SOURCE project canon — 337
+
+Owner 2026-09-01 8:17 AM ET. Disseminate to all Mini and Air roots. Project-level canon.
+
+## Count
+`REGEX SOURCE` on Mini origin: **337** files = **323** `.txt` + **14** `.json`.
+
+Prior pin was 293 (and historical 291 binding). This SOP supersedes 293 for live count. Do not delete 293 SOP files.
+
+## Path
+Mini origin: `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX SOURCE`
+
+## Catalog
+- Relay catalog: `.context/relay/REGEX_SOURCE_CANON_CATALOG.20260901T0817ET.v1.json`
+- Catalog sha256: `7559115acaee6ea3187e4793a5d11fcda196bb75ea8d39c8827220b1a96394c9`
+- New since registry.yaml (prior `68da53e1c415a157db5ebe966896b7e0cee97164c77153f97b73a9f5a73527a5`): **44** files
+- New-material note: `.context/relay/REGEX_SOURCE_CANON_NEW_MATERIAL.20260901T0817ET.v1.md`
+
+## Emphasis (new material + system link)
+Triptych v3; RASe umbrella + Voids/Metas/Aporias/Topologies/Seams/Koans/Questions; Proof-Carrying Rhizome; Regular Exchange / ASTsp / SSE; S12 / S12A / RASe system; conversations corpus; codex.json.
+
+System links (reference only): `WORKFLOWS/agng-sector12-regex-astsp-sse-v1.0.0`, `WORKFLOWS/Sector 12 A`, `.sector12/`, `.sector12/generations/`, `.sector12/machine/SECTOR12A_MACHINE_DEFINITION.v1.json`, `.sector12/cutover-live-book.mjs`, `REGEX GENERATIONS/`.
+
+## Law
+This folder is project canon for REGEX SOURCE. Lanes treat **337** as the live count. Air hops SSH to Mini; Air does not invoke AEN. Mini publishes AEN if a referential pin is owed. Do not copy sqlite. Do not rebind live book. No GENERATE remint. No S12 ACTIVE flip. HOLDs still bind.
+
+## Supersession
+- Supersedes: `REGEX_SOURCE_293.CANON.v1.md` / `.json` for live count
+- Keep 293 files on disk (do not delete)
+- `REGEX GENERATIONS/CANONICAL/SOURCE_BINDING.yaml` remains historical `file_count: 291` until separate re-verify
+

@@ -1,0 +1,47 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:agng:rhizomic:critical-path-map:v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schemaVersion","documentClass","status","snapshotDate","authorityBoundary","topology","evidencePolicy","globalTerminals","nodes","joins","antiGates","unresolvedExactBindings","secretMaterialIncluded"],
+  "properties": {
+    "schemaVersion":{"const":"1.0.0"},
+    "documentClass":{"const":"RHIZOMIC_CRITICAL_PATH_MAP"},
+    "status":{"const":"OWNER_SUPPLIED_RECONCILED_PLANNING_MAP_NOT_LIVE_AUTHORITY"},
+    "snapshotDate":{"type":"string","format":"date"},
+    "authorityBoundary":{"const":"COORDINATION_ONLY_EFFECTS_REQUIRE_EXACT_REFERENCED_WORK_ORDER"},
+    "topology": {
+      "type":"object","additionalProperties":false,
+      "required":["canonicalRoots","delegatedEndpoints","optionalBoundedPens","requiredCursorDependencyCount","positionality"],
+      "properties": {
+        "canonicalRoots":{"const":["A0","C0","G0"]},
+        "delegatedEndpoints":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["endpointId","accountableRoot","scope"],"properties":{"endpointId":{"const":"A1"},"accountableRoot":{"const":"A0"},"scope":{"type":"string"}}}},
+        "optionalBoundedPens":{"type":"array","contains":{"const":"CUR0"}},
+        "requiredCursorDependencyCount":{"const":0},
+        "positionality":{"const":"EQUILATERAL_NODE_RELATIVE_NO_PERMANENT_PRIMARY"}
+      }
+    },
+    "evidencePolicy":{"type":"object"},
+    "globalTerminals":{"type":"array","minItems":8,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+    "nodes":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/node"}},
+    "joins":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/join"}},
+    "antiGates":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+    "unresolvedExactBindings":{"type":"array","items":{"type":"string"}},
+    "secretMaterialIncluded":{"const":false}
+  },
+  "$defs": {
+    "id":{"type":"string","pattern":"^[A-Z][A-Z0-9_]{1,127}$"},
+    "node": {
+      "type":"object","additionalProperties":false,
+      "required":["id","title","lane","executorEndpoint","accountableRoot","priority","planningStatus","actionClass","effectClass","dependencies","joinIdOrNull","produces","preworkAllowed","blocksProduction","nextAction","successPredicate","evidenceRefs"],
+      "properties": {
+        "id":{"$ref":"#/$defs/id"},"title":{"type":"string"},"lane":{"$ref":"#/$defs/id"},"executorEndpoint":{"enum":["A0","C0","G0","A1"]},"accountableRoot":{"enum":["A0","C0","G0"]},"priority":{"type":"integer","minimum":0,"maximum":4},"planningStatus":{"$ref":"#/$defs/id"},"actionClass":{"$ref":"#/$defs/id"},"effectClass":{"$ref":"#/$defs/id"},"dependencies":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/id"}},"joinIdOrNull":{"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},"produces":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/id"}},"preworkAllowed":{"type":"boolean"},"blocksProduction":{"type":"boolean"},"nextAction":{"type":"string"},"successPredicate":{"type":"string"},"evidenceRefs":{"type":"array","items":{"type":"string"}}
+      }
+    },
+    "join": {
+      "type":"object","additionalProperties":false,
+      "required":["id","kind","consumerNodeId","contributorNodeIds","minimumForPrework","minimumForCommit","preworkAllowed","lastContributorMustPromptConsumer"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"kind":{"enum":["SINGLE","ALL_OF","INCREMENTAL_ALL_OF"]},"consumerNodeId":{"$ref":"#/$defs/id"},"contributorNodeIds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},"minimumForPrework":{"type":"integer","minimum":1},"minimumForCommit":{"type":"integer","minimum":1},"preworkAllowed":{"type":"boolean"},"lastContributorMustPromptConsumer":{"const":true}}
+    }
+  }
+}

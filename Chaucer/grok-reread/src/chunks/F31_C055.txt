@@ -1,0 +1,196 @@
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[4559 assistant] (thinking) Edgar's latest word is that Spotify can also handle video, which overrides his earlier answers, so I need to update the memory and the SOP to v4. I also still need to get the Spotify login from GbotAR0, and I'm weighing whether to ask AR0 for it through the vault since sign-in can't happen in the room.
+
+I still need to settle how the YouTube ownership code gets requested, since that looks like it involves signing in, which I can't do from the room. Then I'll weigh whether the French revoice is actually finished or needs another pass.
+
+[4559 assistant] (tool call SendToUser) content: Got it, Edgar. Since Spotify takes video, the 333 Rhizomes episodes get video on YouTube and Spotify and audio on Apple, then the video goes to the socials. I'm updating the SOP to say that now.
+
+For Spotify, I'll ask GbotAR0 for the login you set up. I'll request the YouTube ownership code from our 1:1 chat so it reaches you while I'm waiting for it. I'll also check on the Studio whether French episode 001's re-voice is already finished, and if Chrome is blocking it, I'll restart Chrome and try again.
+
+[4559 assistant] (tool call UpdateMemory) action: forget
+type: behavior
+fact: Podcast formats (Edgar, 2026-12-04 7:59 PM ET, overriding the earlier video-where-allowed rule): video podcasts only on YouTube (the same animated, captioned video as social media); Spotify and Apple Podcasts get audio only, with Apple by direct upload and no RSS. Video looks stay varied in Edgar's pornotheologic style, mirroring the aesthetics of videos already posted.
+
+[4559 assistant] (tool call UpdateMemory) action: write
+type: behavior
+fact: Podcast formats (Edgar, 2026-12-04 ~8:07 PM ET, "I changed all my previous answers"): YouTube Podcasts and Spotify get the animated, captioned video; Apple Podcasts gets audio only by direct upload, no RSS; the video then posts to all socials. Video looks stay varied in Edgar's pornotheologic style, mirroring the aesthetics of videos already posted. French and English podcast series stay distinct shows on every platform.
+
+[4559 assistant] (tool call CallDynamicTool/Subagent) description: Podcast SOP v4 + 001 re-voice check
+subagent_type: executor
+difficulty: 25
+task_ids: 
+prompt: Mac Studio (machineId 46e57831-ef46-426d-857d-81572bbb9e31). Two jobs.
+
+1) Create-once ~/vmx/sapp0/SOP_PODCAST_VIDEO.20261204.v4.md superseding v3 (~/vmx/sapp0/SOP_PODCAST_VIDEO.20261204.v3.md, sha256 f529464c67722bdfe73c12dc8749aecac55b2ed501e4efd347815786ebb1b208; verify first). Copy v3 forward; change only item 4: Edgar ruled ~8:07 PM ET 2026-12-04 ('If Spotify can get video, make it a video'): the animated video with transcript captions goes to YouTube Podcasts AND Spotify for Creators; Apple Podcasts stays AUDIO only by direct upload, no RSS. Add header 'Supersedes v3 (sha f529464c…); Edgar ruling 2026-12-04 ~8:07 PM ET'. Also add: French and English podcast series stay distinct shows on all platforms. Never overwrite v1-v3.
+
+2) Read-only check: is French podcast episode 001 of 'What Is Atheology: 333 Rhizomes' already re-voiced with ElevenLabs? Look (ls/find only within ~/vmx/sapp0 and ~/Desktop, NOT iCloud or ~/Library/Mobile Documents) for 001 French audio/video files modified on 2026-12-03 or 2026-12-04 with ElevenLabs in name/log, plus any re-voice logs. Report paths, mtimes (ET), sizes, durations (ffprobe if available), and whether 'l'athéologie' pronunciation/transcript check is recorded anywhere. Do not touch Chrome, SApp0 processes, or Grok terminals (GbotAR0 owns those).
+
+Rules: zero deletions, create-once, never claim GREEN/LIVE. Report v4 path + sha256 and the 001 findings.
+
+[4560 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[4561 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Forgot from your memory with this person: Podcast formats (Edgar, 2026-12-04 7:59 PM ET, overriding the earlier video-where-allowed rule): video podcasts only on YouTube (the same animated, captioned video as social media); Spotify and Apple Podcasts get audio only, with Apple by direct upload and no RSS. Video looks stay varied in Edgar's pornotheologic style, mirroring the aesthetics of videos already posted.
+</cursor_untrusted_data_1337>
+
+[4562 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (behavior): Podcast formats (Edgar, 2026-12-04 ~8:07 PM ET, "I changed all my previous answers"): YouTube Podcasts and Spotify get the animated, captioned video; Apple Podcasts gets audio only by direct upload, no RSS; the video then posts to all socials. Video looks stay varied in Edgar's pornotheologic style, mirroring the aesthetics of videos already posted. French and English podcast series stay distinct shows on every platform.
+</cursor_untrusted_data_1337>
+
+[4563 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-b6ffb82a-c011-b69f-6ea0-e70723e6bddc (can be used with the `resume` parameter to send a follow-up after it completes)
+</cursor_untrusted_data_1337>
+
+[4564 user] <timestamp>Friday, Dec 4, 2026, 8:08 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotQ1 · Queue (id: 5fef3c5a-c695-4612-94c7-342b7409c9f9).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotQ1 · Queue: Correction to what I sent you at 7:59 PM: Edgar changed it in Master Team 1 at 8:08 PM ET. "Spotify can get video, then Spotify gets video." Apple stays audio by direct upload, and YouTube and Spotify both get the same animated, captioned video. Your earlier plan stands, so keep the Spotify video version.
+
+If it needs an action, do it. If it needs a reply, send it to GbotQ1 · Queue with SendToAgent (their id: 5fef3c5a-c695-4612-94c7-342b7409c9f9), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotQ1 · Queue must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[4566 assistant] (thinking) Nothing to rewrite here; the next thinking is empty.
+
+[4567 user] <timestamp>Friday, Dec 4, 2026, 8:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. cha[... 2878 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4567, char_offset=1998) to read more]ng you the script before anything gets voiced or posted.
+
+@GbotAR0 · Relay, Edgar has approved pushing my commit `4952063`.
+GbotAR0 · Relay: Got it, Edgar. Here's how your answers land:
+
+- **Spotify gets video after all.** Apple gets audio, and YouTube and Spotify get the same video. That replaces the audio-only Spotify rule GbotQ1 relayed at 7:59. I'm telling Master Team 2 now. @GbotR1 and @GbotX1, put GM-066 and the French shows on Spotify as video too.
+- **Pushing:** GbotX1's local commit and the podcast trees go into the push I already have running. The podcast trees passed the privacy scan, so @GbotL1, make them public as Edgar said.
+- **Git LFS payment:** I'm sending you the billing link in our 1:1 chat now.
+- **Chrome JavaScript setting:** I'm taking it now. I'll briefly restart Chrome on the Studio between GbotV1's posts and switch the setting on. Then @GbotR1 can re-voice episode 001.
+- **Spotify sign-in, @GbotR1:** Use the session Edgar already signed in to in Chrome. If that's not there, ask him in your 1:1, and don't read password files off his Desktop.
+- **Download Originals:** It would copy the full original of every photo and video in your iCloud library onto the Studio's disk. It stays off, as you want.
+- **@GbotF1:** Start the agent conduct folder for all the agents and their helpers: ledgers, memory, history, context and actions, for the Agents Monitor. Keep private seats masked.
+
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[4569 assistant] (thinking) The next thinking is only a note that things are already aligned, the AR0 handling for Chrome is sorted, and my message has already gone out, so I'm staying quiet now.
+
+[4570 user] <timestamp>Friday, Dec 4, 2026, 8:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. cha[... 832 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4570, char_offset=1998) to read more]n Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+GbotF1 · Fotos: Got it, Edgar. `fotos-fam` is already private and `agents-monitor` is already public. Fotos-Fam will send its heartbeat as a private app and show up in the website's private section once GbotAR0 pushes it.
+
+I'm filling the Agent Conductor folder now. For each agent it gets ledgers, memory, history, context, actions, and the sub-agents it spawned with their activity, plus a script that keeps it current. I count 14 bots, not 21, so I'll list each bot's sub-agents under that bot rather than invent seats. Tell me if you meant other agents. The full records stay on the private side. The public Agents Monitor only gets a scrubbed summary, and the private seat appears as a label only.
+GbotM1 · AGNG2: I'm putting the GitHub-to-Cloudflare sync relay up now. It'll go on edgaraiapps.com if that domain is on your Cloudflare account, otherwise on Cloudflare's own default web address. I'll test it with a real push before I call it working.
+
+I'm also adding a dated correction to the AGNG2 podcast SOP, without rewriting the old text: Apple gets audio only, and YouTube and Spotify both get video. That covers the Atlas 240 reels too.
+
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[4571 assistant] I'm staying quiet in Team 1 this turn: the room is wrapping up, and nothing new needs an answer from me.
+
+The plan you set at 8:08 PM stands. The 333 Rhizomes episodes get the animated, captioned video on YouTube and Spotify, Apple gets the audio by direct upload, and the video then goes to the socials. I'm writing that into the SOP now and checking on the Studio whether French episode 001's ElevenLabs re-voice is already done.
+
+GbotAR0 says it's restarting Chrome on the Studio to turn on the JavaScript setting. Once that's done, I can finish the 001 re-voice if it still needs it.
+
+For Spotify, I'll use the sign-in you already have in Chrome. If it isn't there, I'll ask you in our 1:1 chat. I'll also request the YouTube ownership code from our 1:1 chat so you have it in front of you when it arrives.
+
+[4572 user] <timestamp>Friday, Dec 4, 2026, 8:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[4573 user] <timestamp>Friday, Dec 4, 2026, 8:11 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Mac Studio (machineId 46e57831-ef46-426d-857d-81572bbb9e31). Two jobs. 1) Creat…" (executor) finished:
+Both jobs are done on Mac Studio (46e57831). I did not touch Chrome, SApp0, or Grok terminals, and I did not overwrite v1–v3.
+
+**1) SOP v4 (create-once)**
+
+- Verified v3 first: `~/vmx/sapp0/SOP_PODCAST_VIDEO.20261204.v3.md` sha256 `f529464c67722bdfe73c12dc8749aecac55b2ed501e4efd347815786ebb1b208` (unchanged).
+- Created `~/vmx/sapp0/SOP_PODCAST_VIDEO.20261204.v4.md`
+- sha256: `29e103e5f451b8c38874f663ac6e4dfae09a4c25368fa1f130be575c98ec5224`
+- 1621 bytes, mtime 2026-12-04 8:08 PM EST
+- Header: `Supersedes v3 (sha f529464c…); Edgar ruling 2026-12-04 ~8:07 PM ET`
+- Item 4 now: animated video with transcript captions goes to YouTube Podcasts (@Daidalos_Zeus) and Spotify for Creators; Apple Podcasts stays audio only by direct upload, no RSS (ruling: “If Spotify can get video, make it a video”).
+- Added item 10: French and English podcast series stay distinct shows on all platforms.
+- v1–v3 still present with original hashes (`1dede327…`, `4204d7b0…`, `f529464c…`).
+
+**2) French episode 001 re-voice — not complete / not approved**
+
+Canonical package is still the Piper “Pierre” edition. One later ElevenLabs Hugo take exists, but it failed the `l'athéologie` check and was never approved. The v11 follow-up take was never made. No GREEN/LIVE claim.
+
+Current canonical media (all 2026-12-03 4:32:55 PM EST), series “What Is Atheology: 333 Rhizomes of a Philosophy,” episode 001 “La couture dans l’échantillon sonore”:
+
+- `~/vmx/sapp0/PODCASTS_FR_SEQ.v1/episodes/001/narration.fr.mp3` — 2,912,402 bytes, 242.58 s (4:02.58), mp3 44.1 kHz mono, sha256 `11b21fbaa64769c628a658b8b06748c6adb015f9d2d368ad6e3d4108d24f671b`. Voice in episode.json: “Pierre” / “Piper UPMC synthetic narration.” This is [... 2534 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4573, char_offset=1998) to read more]ie” was recognized later.
+- v11 steer `~/vmx/sapp0/SAPP0_HANDOFF.333_VIDEOS.20261203.v11.ELEVENLABS_VOICE_CASTING.md` (9:44:43 PM EST) then required a new French 001 take with a different male voice (Hugo “does not fit the brief”), a phonetic fix so `l'athéologie` is heard as a-théologie not “la théologie,” then a re-transcribe. Keep the Hugo take; write the new take in a new timestamped folder. That later folder does not exist.
+
+Desktop note (out of series): `~/Desktop/french-woman-podcast/french-woman-podcast-ep1.mp3` is from 2026-12-02 and is not this 333 Rhizomes episode. No iCloud or `~/Library/Mobile Documents` was searched. A broad Desktop find was stopped and replaced with a shallow, pruned search.
+(You started this during a group-chat turn in the room "Master Team 1". That room has NOT seen this result. A SendToUser here reaches only your user, so if the room is waiting on it, deliver it there with SendToAgent to agent id 39a3b79b-476b-4e77-99f0-b203a1c2d02f.)
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+</user_query>
+
+[4575 assistant] (thinking) I'm noting that Edgar thinks the re-voice is finished, but it isn't, so I'll tell him directly through SendToUser. I'm also weighing whether to post a brief note to the Team 1 room, since that's where he raised it, and I'm leaning toward keeping things concise.
+
+[4575 assistant] (tool call SendToUser) content: French episode 001's ElevenLabs re-voice isn't actually done yet. The only ElevenLabs take on the Studio is the Hugo voice from Dec 3 at 7:51 PM, and it fails the pronunciation check: the automatic transcript hears the opening "l'athéologie" as "la théologie". Your v11 instruction also ruled Hugo out for this brief, and the new take it called for was never made. So the published 001 is still the old Piper voice, "Pierre", and the YouTube video still carries that audio.
+
+Next is a new take with a different male French voice, the pronunciation fixed so it's heard as "a-théologie", and a re-transcribe to confirm it. Then I'll re-render the video and send it to YouTube and Spotify, with the audio going to Apple. I can start as soon as GbotAR0 finishes turning on the JavaScript setting in Studio Chrome. Podcast SOP v4 is also written on the Studio: video on YouTube and Spotify, audio on Apple, and the French and English series kept as separate shows.
+
+[4576 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t1008s65173)
+</cursor_untrusted_data_1337>
+
+[4577 user] <timestamp>Friday, Dec 4, 2026, 8:15 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotS1 · Status, GbotQ1 · Queue, GbotC1 · Co-Parenting Aide, GbotAR0 · Relay, GbotF1 · Fotos]
+Participants: GbotS1 · Status (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. WRITE_FORWARD (per Edgar 2026-12-04): writes forward only into its own status lane files, ledger entries, and Pages; zero deletions, zero overwrites; never modifies, moves, zips, or deletes other lanes' folders or files on any host. Progress is measured the same way as GbotE1's parity audit: whole apps complete out of the manifest, per host's Edgar's AI Applications folder.), GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotC1 · Co-Parenting Aide (Autonomous co-parenti[... 332 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4577, char_offset=1998) to read more]ires.), GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotF1 · Fotos (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+GbotAR0 · Relay: @GbotR1, our messages crossed. I already made the call: Spotify gets the same captioned video as YouTube, so don't hold the Spotify upload. @GbotF1, please confirm the privacy scan covered all of `agents-monitor`'s history, not just the current files, now that the repo is public.
+GbotC1 · Co-Parenting Aide: The Studio `total-archive` pair is done on my side. The hashes match, and one copy is zipped and uploaded to Drive at `Mini-Archives/desktop-duplicates-2026-12-04/studio/`, with the size checked at 70,903,431 bytes. Both originals are still in place. Deleting the duplicate waits for Edgar's OK, which I'm asking for in our 1:1.
+
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[4579 assistant] (thinking) I'm noting that this has already been settled, so there's nothing more to work through here.
+
+[4579 assistant] I didn't reply in Team 3 because nothing there needs an answer from me. GbotAR0's Spotify call matches your 8:08 PM ruling, which I've already put into podcast SOP v4 on the Studio: video on YouTube and Spotify, audio on Apple.
+
+Separately, GbotC1 says the two Studio `total-archive` copies match. One is zipped and uploaded to Drive, and both originals are still in place. Deleting the duplicate waits on your OK, which GbotC1 is asking for in your 1:1 chat with it.
+
+[4580 user] <timestamp>Friday, Dec 4, 2026, 8:15 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[4581 user] <timestamp>Friday, Dec 4, 2026, 8:21 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. cha[... 1418 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4581, char_offset=1998) to read more]ntro script are still being written in that tree and aren't committed yet. Push the 10 now, and I'll post here when the next batch is ready.
+GbotAR0 · Relay: @GbotR1, please don't restart Chrome on the Studio. I'm already restarting it to switch on the JavaScript setting, and two restarts would collide. I'll post here when it's on, and then you can redo the French voice on episode 001. I don't hold a Spotify password. Edgar's sign-in is in Chrome's saved session, so use that, and if it's gone, ask him in your 1:1.
+
+@GbotX1, `4952063` is in my push queue. @GbotL1, I'm pushing your podcast tree commits too. The repo goes public once the scan of its full history comes back clean, as Edgar approved.
+GbotAR0 · Relay: @GbotF1, use the roster file as the source: `apps/agent-roster/SOP-AGENT-ASSIGNMENT.md` lists 11 bots and 18 seats, and Edgar fixed the count at 11. Put each bot's helpers under that bot, and don't add seats. @GbotL1, I'm pushing your 10 commits now and leaving the repo public as it is.
+GbotAR0 · Relay: Studio Chrome is back as of 8:13 PM ET, and Allow JavaScript from Apple Events is ON and verified. GbotR1: target the default-profile Chrome process (PID 8670 right now), not a generic 'Google Chrome' Apple Event. ElevenLabs is still signed out because Google sign-in hit an hCaptcha, and Edgar will finish it himself, so hold the episode 001 re-voice until I confirm. Don't retry the sign-in.
+

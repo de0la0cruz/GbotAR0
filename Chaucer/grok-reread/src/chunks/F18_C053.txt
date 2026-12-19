@@ -1,0 +1,561 @@
+[2930 tool] (tool result Read, 3662 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting ahead of Rhizome — Dec 9, 2026, 9:54 AM ET
+     2|
+     3|Edgar ordered voice-memo posting ahead of Rhizome posting. Rhizome posting stays queued behind it. Do not start or resume Rhizome posts.
+     4|
+     5|Each named bot works voice-memo posting at the same time as its own lane. No bot waits on another to start.
+     6|
+     7|## Lanes
+     8|
+     9|| Bot | Lane |
+    10||---|---|
+    11|| GbotV1 · Voice | Catalog-order voice-memo pack and the next unposted memos, plus assembling the combined receipt from every lane's report |
+    12|| GbotX1 · Pornotheologist | X @pornotheologist |
+    13|| GbotF1 · Fotos | Instagram @pure_atheologist |
+    14|| GbotM1 · AGNG2 | Instagram @edgar.dela.cruz |
+    15|| GbotR1 · REGEX | Facebook AntiGod NotGod page |
+    16|| GbotE1 · Email | Threads |
+    17|| GbotQ1 · Queue | Bluesky edgarinthemoment |
+    18|| GbotL1 · Latest (also named Latest in AI) | YouTube: each voice memo as its own video plus a Short |
+    19|| GbotS1 · Status | Truth Social @daidalos |
+    20|| Co-parenting aide lane | Completeness cross-check and byte counts of the media each lane posts. Start from the existing ledgers now; do not wait for the posting lanes to finish |
+    21|
+    22|Latest in AI and GbotL1 are the same bot. One lane, not two.
+    23|
+    24|## Rules that still bind
+    25|
+    26|- Check the live posted ledger before posting. Do not repost a memo already live on that platform.
+    27|- Strict catalog order from the next unposted memo on that platform.
+    28|- Memo 99 stays held. Memo 119 only in its blurred version, or skip it. The unblurred material shows a Social Security card and a child's name. Do not take down older 119 posts.
+    29|- Memos 16, 91, and 136 are included. Memo 136 caption: "Tell me everything will be alright".
+    30|- No nudity in visuals. Do not show [child], Samantha, Christine Stevens, Judge Tricia Dare, or Joy Dominick.
+    31|- Captions are verbatim. No hashtags. Anonymize [child], Sama
+
+[2931 assistant] (tool call Shell) command: # photo ledgers and whether chosen photos are claimed
+ls -l ~/tmp/vm-posts/fresh-photos 2>/dev/null | head -40
+echo '=== grep chosen photos ==='
+for f in ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv ~/tmp/vm-posts/fresh-photos/plan.json ~/tmp/vm-posts/fresh-photos/rejected.tsv; do
+  echo "-- $f"
+  ls -l "$f" 2>/dev/null || echo missing
+  rg -n "77DAFE2F|91F93155" "$f" 2>/dev/null || true
+done
+echo '=== studio disk ==='
+df -h / | tail -1
+echo '=== chrome ==='
+pgrep -lf "Google Chrome" | head -5 || echo 'no chrome'
+echo '=== stop youtube ==='
+ls -l ~/Desktop/AGNG-Posting/state/control 2>/dev/null
+echo '=== results mtime ==='
+ls -l ~/Desktop/AGNG-Posting/state/results.jsonl ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl 2>/dev/null
+
+description: Check photo claims, disk, and YouTube STOP
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2931 assistant] (tool call Read) path: /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+
+[2932 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 22392
+-rw-r--r--@   1 edgardelacruz  staff    11851 Dec  8 12:54 approved.tsv
+-rw-r--r--@   1 edgardelacruz  staff      486 Dec  6 09:38 clip_embed.log
+-rw-r--r--@   1 edgardelacruz  staff     2408 Dec  6 09:36 clip_embed.py
+-rw-r--r--@   1 edgardelacruz  staff     2501 Dec  7 12:47 clip_embed_widen2.py
+-rw-r--r--@   1 edgardelacruz  staff  6352000 Dec  6 09:38 emb.npy
+-rw-r--r--@   1 edgardelacruz  staff   248120 Dec  6 09:38 emb_index.json
+-rw-r--r--@   1 edgardelacruz  staff  1214592 Dec  7 12:47 emb_widen2.npy
+-rw-r--r--@   1 edgardelacruz  staff    47440 Dec  7 12:47 emb_widen2_index.json
+-rw-r--r--@   1 edgardelacruz  staff    31866 Dec  8 13:07 fresh_ledger.tsv
+-rw-r--r--@   1 edgardelacruz  staff    19124 Dec  7 12:57 fresh_photo.py
+-rw-r--r--@   1 edgardelacruz  staff    13973 Dec  6 09:58 fresh_photo.py.bak-r20
+-rw-r--r--@   1 edgardelacruz  staff    17834 Dec  7 09:54 fresh_photo.py.bak-widen2-1247
+-rw-r--r--@   1 edgardelacruz  staff       63 Dec  7 12:47 iden2 (Edgar OK 2026-12-07): a supplementary list, never the main pool files#
+-rw-r--r--@   1 edgardelacruz  staff      655 Dec  7 09:52 memo_scenes.log
+-rw-r--r--@   1 edgardelacruz  staff     3079 Dec  7 09:37 memo_scenes.py
+-rw-r--r--@   1 edgardelacruz  staff     2984 Dec  6 09:40 memo_scenes.py.bak-r20
+-rw-r--r--@   1 edgardelacruz  staff        0 Dec  6 09:40 memo_scenes_fast.log
+-rw-r--r--@   1 edgardelacruz  staff   667776 Dec  6 09:39 past_emb.npy
+-rw-r--r--@   1 edgardelacruz  staff      720 Dec  6 09:38 past_emb.py
+drwxr-xr-x@ 654 edgardelacruz  staff    20928 Dec  6 09:37 past_frames
+-rw-r--r--@   1 edgardelacruz  staff       12 Dec  6 09:37 past_frames.log
+-rwxr-xr-x@   1 edgardelacruz  staff      267 Dec  6 09:37 past_frames.sh
+-rw-r--r--@   1 edgardelacruz  staff    43045 Dec  6 09:37 past_videos.txt
+-rw-r--r--@   1 edgardelacruz  staff    57363 Dec  8 13:00 plan.json
+-rw-r--r--@   1 edgardelacruz  staf[... 1069 chars omitted; call ReadTranscript(in="1
+
+[2933 tool] (tool result Read, 2156 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Parallel backlog — Dec 9, 2026, 9:56 AM ET
+     2|
+     3|Edgar, Master Team 3: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD.
+     4|
+     5|## Current specific task
+     6|
+     7|Voice-memo posting is ahead of Rhizome posting. Rhizome posting stays queued behind it.
+     8|
+     9|Lanes, in parallel, no bot waits on another:
+    10|
+    11|- GbotV1 · Voice: catalog-order memos and the combined receipt
+    12|- GbotX1 · Pornotheologist: X @pornotheologist
+    13|- GbotF1 · Fotos: Instagram @pure_atheologist
+    14|- GbotM1 · AGNG2: Instagram @edgar.dela.cruz
+    15|- GbotR1 · REGEX: Facebook AntiGod NotGod
+    16|- GbotE1 · Email: Threads
+    17|- GbotQ1 · Queue: Bluesky
+    18|- GbotL1 · Latest, also named Latest in AI: YouTube
+    19|- GbotS1 · Status: Truth Social
+    20|- Completeness and byte-count cross-check: the co-parenting lane
+    21|
+    22|Lane brief: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+    23|
+    24|## Backlog source
+    25|
+    26|Master task list table: /workspace/edgar-master-task-list-table-2026-12-09.md
+    27|Newest edition: iCloud master-task-list 5.md, through Dec 8, 2026, 8:30 AM ET.
+    28|Numbered register: 223 open, 51 done.
+    29|
+    30|When a lane finishes its voice-memo work, it takes the next open backlog item that is not held, and does not wait for the other lanes to finish.
+    31|
+    32|## Holds
+    33|
+    34|- Rhizome posting stays queued behind voice-memo posting.
+    35|- Star One applications were stopped on Dec 7 until Edgar says resume. Do not steal that item.
+    36|- Do not publish YouTube "333 Rhizomes · voix masculine".
+    37|- Memo 99 stays held. Memo 119 only blurred, or skip.
+    38|- Zero deletions. WRITE_FORWARD only.
+    39|- If a lane stalls, write the RCA and re
+
+[2934 assistant] (tool call Shell) command: rg -n "def render|youtube|1920|1080|shorts|aspect" ~/tmp/vm-posts/fresh-photos/fresh_photo.py | head -80
+echo '=== fresh ledger header and tail ==='
+head -3 ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+echo '...'
+tail -8 ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+echo '=== youtube rows sample ==='
+rg -n "youtube" ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv | tail -8
+
+description: Inspect fresh-photo render conventions
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2934 assistant] (tool call Shell) command: ls -l /workspace/youtube-vm-2026-12-09; pgrep -af ffmpeg || echo no-ffmpeg; tail -25 /home/box/.cursor/projects/workspace/terminals/70992.txt
+description: Check Short render completion
+
+[2935 tool] (tool result Shell, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+28:PLATS = ["x", "facebook", "instagram_pure_atheologist", "youtube"]
+75:                if min(int(r["src_w"]), int(r["src_h"])) < MIN_SIDE:   # too small to fill a 1080 frame (mild upscale at 720+)
+284:def render(memo, pid, pack_video):
+296:    if pid == "youtube":                       # 16:9 so YouTube files it as a regular video, never a Short
+297:        W, Hh = 1920, 1080
+299:        W, Hh = 1080, 1080                     # square, the same frame as every earlier pack
+300:    vf = ("[0:v]split[a][b];[a]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,gblur=sigma=30,eq=brightness=-0.08[bg];"
+301:          "[b]scale=%d:%d:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]") % (W, Hh, W, Hh, W, Hh)
+=== fresh ledger header and tail ===
+uuid	memo	platform	theme	rendered_et	video
+DE3F1C92-0287-4729-A65C-0778A73AA350	174	youtube	places	2026-12-06 09:45:06 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm174-youtube/vm174_youtube_fresh.mp4
+4E286DBD-2FAB-4CAB-B1AE-159CF43DC4E3	194	x	art	2026-12-06 09:46:43 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm194-x/vm194_x_fresh.mp4
+...
+1F6A0C46-AF15-4EE7-BE03-313204BBA66B	245	x	art	2026-12-08 13:03:59 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm245-x/vm245_x_fresh.mp4
+F6BDC499-C915-4FB6-81CD-7FE4328C5E77	224	youtube	art	2026-12-08 13:04:57 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm224-youtube/vm224_youtube_fresh.mp4
+4E0E1C6C-41A3-4367-A29E-40D7EFC6942D	246	x	things	2026-12-08 13:05:56 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm246-x/vm246_x_fresh.mp4
+A08E00CE-9752-43CA-9D79-962B8ABD2857	226	youtube	art	2026-12-08 13:06:51 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm226-youtube/vm226_youtube_fresh.mp4
+6B78D318-345D-47CE-B181-0B8093E54D03	247	x	art	2026-12-08 13:07:14 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-ph[... 94 chars omitted; call ReadTranscript(in="10b
+
+[2936 tool] (tool result Shell, 3281 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 8868
+-rw-r--r-- 1 box box  680358 Dec  9 10:03 77DAFE2F-F382-427C-A297-1AE173675A0B.jpg
+-rw-r--r-- 1 box box  670283 Dec  9 10:03 91F93155-EDEB-451F-8704-B35C52493778.jpg
+-rw-r--r-- 1 box box     395 Dec  9 10:03 vm016-caption.txt
+-rw-r--r-- 1 box box 4830993 Dec  9 10:03 vm016_youtube_regular.mp4
+-rw-r--r-- 1 box box 2883632 Dec  9 10:04 vm016_youtube_short.mp4
+3642485 ffmpeg -nostdin -v error -y -loop 1 -framerate 20 -i /workspace/youtube-vm-2026-12-09/91F93155-EDEB-451F-8704-B35C52493778.jpg -i /workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4 -filter_complex [0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v] -map [v] -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+---
+pid: 3642130
+cwd: "/workspace"
+command: "set -e\nSRC=\"/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4\"\nOUT=/workspace/youtube-vm-2026-12-09\n# regular 16:9\nffmpeg -nostdin -v error -y -loop 1 -framerate 20 -i \"$OUT/77DAFE2F-F382-427C-A297-1AE173675A0B.jpg\" -i \"$SRC\" \\\n  -filter_complex \"[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1920:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]\" \\\n  -map \"[v]\" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \\\n  \"$OUT/vm016_youtube_regular.mp4\"\n# short 9:16\nffmpeg -nostdin -v error -y -loop 1 -framerate 20 -i \"$OUT/91F93155-EDEB-451F-8704-B35C52493778.jpg\" -i \"$SRC\" \\\n  -filter_complex \"[0:v]split[a][b];[a]scale=1080:1920:force_ori
+
+[2938 assistant] (tool call Shell) command: ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,duration,avg_frame_rate -show_entries format=duration,size -of default=nw=1 /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4
+echo '=== src ==='
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,duration -show_entries format=duration,size -of default=nw=1 "/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4"
+ffmpeg -nostdin -v error -y -ss 3 -i /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4 -frames:v 1 /workspace/youtube-vm-2026-12-09/regular_frame.jpg
+ls -l /workspace/youtube-vm-2026-12-09/regular_frame.jpg
+
+description: Probe regular render and extract frame
+
+[2938 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_photo.py
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+offset: 270
+limit: 60
+
+[2939 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+codec_name=h264
+codec_type=video
+width=1920
+height=1080
+avg_frame_rate=20/1
+duration=112.750000
+codec_name=aac
+codec_type=audio
+avg_frame_rate=0/0
+duration=112.800998
+duration=112.800998
+size=4830993
+=== src ===
+codec_name=h264
+codec_type=video
+width=1080
+height=1080
+duration=114.050000
+codec_name=aac
+codec_type=audio
+duration=112.800998
+duration=114.050000
+size=5453532
+-rw-r--r-- 1 box box 96447 Dec  9 10:04 /workspace/youtube-vm-2026-12-09/regular_frame.jpg
+
+```
+
+Command completed in 639 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2940 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 269 lines not shown ...
+   270|
+   271|def sheets(p):
+   272|    from PIL import Image, ImageDraw, ImageOps
+   273|    Path("sheets").mkdir(exist_ok=True)
+   274|    items = sorted(p.values(), key=lambda v: (v["memo"], PLATS.index(v["platform"])))
+   275|    for s in range(0, len(items), 12):
+   276|        W = Image.new("RGB", (4 * 300, 3 * 330), "white"); d = ImageDraw.Draw(W)
+   277|        for j, v in enumerate(items[s:s + 12]):
+   278|            im = ImageOps.exif_transpose(Image.open(v["jpeg"])).convert("RGB"); im.thumbnail((290, 290))
+   279|            x, y = (j % 4) * 300, (j // 4) * 330
+   280|            W.paste(im, (x + 5, y + 5)); d.text((x + 5, y + 300), "%d %s %s %s" % (v["memo"], v["platform"][:4], v["theme"], v["uuid"][:8]), fill="black")
+   281|        W.save("sheets/sheet_%02d.jpg" % (s // 12), quality=80)
+   282|
+   283|
+   284|def render(memo, pid, pack_video):
+   285|    p = json.load(open("plan.json")); k = "%d:%s" % (memo, pid)
+   286|    if k not in p:
+   287|        raise SystemExit("no planned photo for %s: run plan first" % k)
+   288|    v = p[k]; u = v["uuid"]
+   289|    if u in tsv_col("rejected.tsv"):
+   290|        raise SystemExit("planned photo was rejected: run plan again")
+   291|    from PIL import Image, ImageOps
+   292|    od = HERE / "videos" / ("vm%d-%s" % (memo, pid.split("_")[0])); od.mkdir(parents=True, exist_ok=True)
+   293|    img = od / "photo.jpg"
+   294|    ImageOps.exif_transpose(Image.open(v["jpeg"])).convert("RGB").save(img, quality=92)
+   295|    out = od / ("vm%d_%s_fresh.mp4" % (memo, pid.split("_")[0]))
+   296|    if pid == "youtube":                       # 16:9 so YouTube files it as a regular video, never a Short
+   297|        W, Hh = 1920, 1080
+   298|    else:
+   299|        W, Hh = 1080, 1080                     # square, the same frame as every earlier pack
+   300|    vf = ("[0:v]split[a][b];[a]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,[... 161 chars omitted; call ReadTranscript(in="10
+
+[2941 assistant] (tool call Read) path: /workspace/youtube-vm-2026-12-09/regular_frame.jpg
+
+[2941 assistant] (tool call Read) path: /workspace/youtube-vm-2026-12-09/77DAFE2F-F382-427C-A297-1AE173675A0B.jpg
+
+[2941 assistant] (tool call Read) path: /workspace/youtube-vm-2026-12-09/91F93155-EDEB-451F-8704-B35C52493778.jpg
+
+[2942 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /workspace/youtube-vm-2026-12-09/regular_frame.jpg
+</cursor_untrusted_data_1337>
+
+[2943 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /workspace/youtube-vm-2026-12-09/77DAFE2F-F382-427C-A297-1AE173675A0B.jpg
+</cursor_untrusted_data_1337>
+
+[2944 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /workspace/youtube-vm-2026-12-09/91F93155-EDEB-451F-8704-B35C52493778.jpg
+</cursor_untrusted_data_1337>
+
+[2946 assistant] (tool call Shell) command: ls -l /workspace/youtube-vm-2026-12-09; pgrep -af ffmpeg || echo no-ffmpeg
+echo '=== terminal ==='
+tail -20 /home/box/.cursor/projects/workspace/terminals/70992.txt
+
+description: Check if Short render finished
+
+[2946 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+# sample youtube titles from results
+p = Path.home()/"Desktop/AGNG-Posting/state/results.jsonl"
+n=0
+for line in p.open():
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    plat=str(r.get("platform") or r.get("lane") or "")
+    if "youtube" not in plat.lower() and "youtube" not in json.dumps(r).lower():
+        continue
+    # print keys once
+    if n==0:
+        print("KEYS", sorted(r.keys()))
+    title=r.get("title") or r.get("yt_title")
+    item=r.get("item") or r.get("memo") or r.get("pos")
+    status=r.get("status") or r.get("event")
+    url=r.get("url") or r.get("permalink")
+    if title or (isinstance(item,str) and "vm" in str(item)):
+        print(status, item, title, url)
+        n+=1
+    if n>=12:
+        break
+print("printed", n)
+PY
+echo '=== catalog 16 ==='
+# find catalog
+ls ~/tmp/vm-posts 2>/dev/null | head -30
+
+description: Sample YouTube title pattern from ledger
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2947 tool] (tool result Shell, 3358 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 9988
+-rw-r--r-- 1 box box  680358 Dec  9 10:03 77DAFE2F-F382-427C-A297-1AE173675A0B.jpg
+-rw-r--r-- 1 box box  670283 Dec  9 10:03 91F93155-EDEB-451F-8704-B35C52493778.jpg
+-rw-r--r-- 1 box box   96447 Dec  9 10:04 regular_frame.jpg
+-rw-r--r-- 1 box box     395 Dec  9 10:03 vm016-caption.txt
+-rw-r--r-- 1 box box 4830993 Dec  9 10:03 vm016_youtube_regular.mp4
+-rw-r--r-- 1 box box 3932208 Dec  9 10:04 vm016_youtube_short.mp4
+3642485 ffmpeg -nostdin -v error -y -loop 1 -framerate 20 -i /workspace/youtube-vm-2026-12-09/91F93155-EDEB-451F-8704-B35C52493778.jpg -i /workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4 -filter_complex [0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v] -map [v] -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+=== terminal ===
+---
+pid: 3642130
+cwd: "/workspace"
+command: "set -e\nSRC=\"/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4\"\nOUT=/workspace/youtube-vm-2026-12-09\n# regular 16:9\nffmpeg -nostdin -v error -y -loop 1 -framerate 20 -i \"$OUT/77DAFE2F-F382-427C-A297-1AE173675A0B.jpg\" -i \"$SRC\" \\\n  -filter_complex \"[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1920:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]\" \\\n  -map \"[v]\" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \\\n  \"$OUT/vm016_youtube_regular.mp4\"\n# short 9:16\nffmpeg -nostdin -v error -y -loop 1 -framerate 20 -i \"$OUT/91F93155-EDEB-451F-8704-B35C52493778.jpg\" -i \
+
+[2948 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+KEYS ['account', 'adapter', 'host', 'item', 'note', 'permalink', 'platform', 'provenance', 'run_id', 'status', 'ts', 'ts_et']
+POSTED vm159 None https://youtu.be/zE0nT7RneR8
+POSTED vm160 None https://youtu.be/V4gKswgS0t0
+POSTED vm161 None https://youtu.be/DtTJNCq_8WA
+POSTED vm162 None https://youtu.be/bt7gDDaxIJ0
+POSTED vm163 None https://youtu.be/AUbsvYsR5Ok
+POSTED vm164 None https://youtu.be/OhsqWmE9arU
+POSTED vm165 None https://youtu.be/KvPVSXbxmLQ
+POSTED vm167 None https://youtu.be/emGwZs4PdhU
+POSTED vm168 None https://youtu.be/q7XRZokCLuQ
+POSTED vm171 None https://youtu.be/hzbbLLsj--w
+POSTED vm172 None https://youtu.be/QxlRMCrAL4o
+POSTED vm173 None https://youtu.be/3B0Ir3_-RQU
+printed 12
+=== catalog 16 ===
+agng-cache
+batch
+bsky-split-20261204
+canon
+canon_early.tar
+canon_pull
+canon_pull.tar
+codex
+codex-fb
+codex-ig-edgar
+codex-truth
+copy.log
+copy.sh
+copy2.out
+copy2.sh
+first100_index.tsv
+first100_plan.tsv
+fresh-photos
+gate
+icloud_audio_sha.txt
+icloud_durations.tsv
+ig-caps-7393.tar
+ig-edgar-pos108
+install.log
+list.txt
+next_plan.tsv
+nxc
+nxc.tar
+pack-20261209-vmb1
+pack-more
+
+```
+
+Command completed in 106 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2949 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p = Path.home()/"Desktop/AGNG-Posting/state/results.jsonl"
+rows=[]
+for line in p.open():
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    if r.get("platform")=="youtube" and r.get("status")=="POSTED":
+        rows.append(r)
+print("youtube posted", len(rows))
+for r in rows[-6:]:
+    print(r.get("item"), r.get("permalink"), r.get("note"), r.get("ts_et"))
+print("--- notes containing title ---")
+for r in rows:
+    note=str(r.get("note") or "")
+    if "Voice Memo" in note or "title" in note.lower():
+        print(r.get("item"), note[:240])
+        break
+else:
+    print("no title in notes")
+    print("sample note", rows[-1].get("note") if rows else None)
+PY
+echo '=== public feed titles ==='
+curl -fsSL "https://www.youtube.com/feeds/videos.xml?channel_id=UCu8m4hZOpTtpmazTa3WffRg" | python3 -c '
+import sys,xml.etree.ElementTree as ET
+ns={"a":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015"}
+root=ET.fromstring(sys.stdin.read())
+for e in root.findall("a:entry", ns)[:12]:
+    title=e.find("a:title", ns).text
+    vid=e.find("yt:videoId", ns).text
+    pub=e.find("a:published", ns).text
+    print(pub, vid, title)
+'
+
+description: Get recent YouTube titles and public feed
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2949 assistant] (tool call Shell) command: # look for title patterns locally
+rg -l "Voice Memo 215" /workspace/voice-memo-posts /workspace/vmb1-20261209 /workspace/AGNG-Posting 2>/dev/null | head
+rg -n "— Voice Memo" /workspace/vmb1-20261209 /workspace/voice-memo-posts --glob '*.md' --glob '*.json' --glob '*.tsv' 2>/dev/null | head -20
+
+description: Find catalog title pattern on box
+
+[2950 tool] (tool result Shell, 3609 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+youtube posted 49
+vm210 https://youtu.be/XwJCciKtVtw round 38; dup check clean (0 ledger rows); fresh photo 6E431A12 places (halftone wall and sky, widen3 admitted, eyeballed full size); Public, not made for kids; playback 36 s verified (readyState 4, status OK, not unlisted); description with date full 350 chars from 'Luto de almacen' to 'Voice memo, March 1, 2019.'; PASS Tue Dec 08, 1:28 PM ET
+vm211 https://youtu.be/Ft7W7wPa2KU round 39; Public; title 'Home 21 — Voice Memo 211'; fresh photo 81574F64 art; description with date full 651 chars from 'Como dudas que aflijan' to 'Voice memo, March 6, 2019.'; status OK, not unlisted, playback readyState 4; dup check 0; PASS Tue Dec 08, 1:42 PM ET
+vm212 https://youtu.be/Yo5FNDxE460 round 40; Public; title 'Home 22 — Voice Memo 212'; fresh photo A2F1BBA0 things; description with date full 347 chars from 'Francis Bacon, full face' to 'Voice memo, March 11, 2019.'; status OK, not unlisted, playback readyState 4; dup check 0; PASS Tue Dec 08, 1:59 PM ET
+vm213 https://youtu.be/o3okKCVc2e8 round 41; Public; title 'Home 23 — Voice Memo 213'; fresh photo 9245F405 things (still life with glass; plan scene label was wrong, frame eyeballed); description with date full 92 chars (short memo, verbatim) from 'Francis Bacon, full face' to 'Voice memo, March 11, 2019.'; status OK, not unlisted, playback readyState 4; dup check 0; PASS Tue Dec 08, 2:13 PM ET
+vm214 https://youtu.be/eK-Uy4it_3Y round 42; Public; title 'Francis Bacon - Michel Leiris pt 1 — Voice Memo 214'; fresh photo 3C1D07CA things (house plants print; plan scene label was wrong, frame eyeballed); description with date full 2924 chars from 'Francis Bacon, full face,' to 'Voice memo, March 11, 2019.'; status OK, not unlisted, playback readyState 4; dup check 0; PASS Tue Dec 08, 2:27 PM ET
+vm215 https://youtu.be/VknTUvkcYzw round 43; Public; title 'Home 24 — Voice Memo 215'; fresh photo A4DCA9C9 art (ink sketches of houses); description with dat
+
+[2951 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 1260 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2952 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p = Path.home()/"Desktop/AGNG-Posting/state/results.jsonl"
+shorts=0
+for line in p.open():
+    if "short" in line.lower() and "youtube" in line.lower():
+        r=json.loads(line)
+        if r.get("platform")=="youtube" or "short" in str(r.get("platform","")).lower():
+            shorts += 1
+            if shorts <= 8:
+                print(r.get("platform"), r.get("status"), r.get("item"), r.get("permalink"), str(r.get("note"))[:220])
+print("matching", shorts)
+PY
+echo '=== pack 216 title files ==='
+ls ~/tmp/vm-posts/pack-20261209-vmb1 2>/dev/null | head -40
+echo '=== shorts mention in run100 ==='
+rg -n -i "youtube.*short|shorts" ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl | tail -15
+
+description: See how YouTube Shorts were titled before
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2952 assistant] (tool call Shell) command: ls -l /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4; pgrep -af ffmpeg || echo no-ffmpeg
+# box copies of pack
+ls /workspace/vmb1-20261209
+
+description: Check Short encode and pack listing
+
+[2953 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+youtube POSTED vm160 https://youtu.be/V4gKswgS0t0 uploaded via YouTube Studio (Claude in Chrome) as a REGULAR video: 16:9 pillarbox reframe of the pack (the square original was filed as a Short, iPFrPcluyJ8, left Private, superseded); Private to match the 155 prior uplo
+youtube POSTED vm162 https://youtu.be/bt7gDDaxIJ0 uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S — Voice Memo 162'; description verbatim + date (1,483 chars); not made for kids; Private like the channel's prior voice memos; regular video
+youtube POSTED vm163 https://youtu.be/AUbsvYsR5Ok uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'Woodward Ave — Voice Memo 163'; description verbatim + date (1,799 chars); not made for kids; Private like the channel's prior voice memos; regular
+youtube POSTED vm164 https://youtu.be/OhsqWmE9arU uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'For the Love of Sugar — Voice Memo 164'; description verbatim + date (1,531 chars); not made for kids; Private like the channel's prior voice memos
+youtube POSTED vm167 https://youtu.be/emGwZs4PdhU PUBLIC (published after YouTube checks completed: no issues); 2:21, 16:9 reframed regular video; verbatim description; not made for kids; 166 held; Ollama-steered (llama3.3:70b-32k via Ollama local models app)
+youtube POSTED vm171 https://youtu.be/hzbbLLsj--w round 4; dup-checked (newest was 168); published Public ~8:31 AM ET after Checks complete, no issues; not made for kids; playback 7.5s of 112s verified; title + full description with date verified
+youtube POSTED vm173 https://youtu.be/3B0Ir3_-RQU round 6; dup-checked (newest was 172); published Public after Checks complete, no issues; not made for kids; playback 9s of 19s verified; title + full description with date verified
+youtube POSTED vm213 https://youtu.be/o3okKCVc2e8 round 41; Public; title 'Home 23 — Voice Memo [... 1395 chars omitted; call ReadTranscript(in="1
+
+[2954 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r-- 1 box box 4433713 Dec  9 10:04 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+no-ffmpeg
+COMBINED-RECEIPT-DRAFT.md
+MANIFEST.json
+MANIFEST.md
+NEXT-UNPOSTED-20261209.md
+contact_sheet.jpg
+picture.json
+
+```
+
+Command completed in 180 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2955 assistant] (tool call Shell) command: tail -30 /home/box/.cursor/projects/workspace/terminals/70992.txt
+echo '=== files ==='
+ls -l /workspace/youtube-vm-2026-12-09
+echo '=== probe short ==='
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,duration -show_entries format=duration,size -of default=nw=1 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4 || echo probe_fail
+
+description: Verify Short render finished cleanly
+
+[2956 tool] (tool result Shell, 3931 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

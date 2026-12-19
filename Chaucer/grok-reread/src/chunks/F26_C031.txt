@@ -1,0 +1,580 @@
+[688 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 09:53:16 EST 2026
+--- grok cli ---
+none
+--- df ---
+/dev/disk3s5   460Gi   390Gi    29Gi    94%    7.3M  306M    2%   /System/Volumes/Data
+--- bird ---
+  747 S    /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
+
+```
+
+Command completed in 126 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[689 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 09:53:17 EST 2026
+--- grok cli ---
+none
+--- df ---
+/dev/disk3s5   460Gi   357Gi    61Gi    86%    5.6M  644M    1%   /System/Volumes/Data
+
+```
+
+Command completed in 179 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[690 assistant] (tool call Shell) command: cat >> /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md <<'EOF'
+- 2026-12-09 9:53 AM ET: Edgar, in Master Team 2, asked GbotAR0 to activate all agents from their private chat, run specific tasks in parallel, keep a backlog, and allow steal when an agent finishes, with RCA and WRITE_FORWARD.
+  Read-only at 9:53 AM: no `/.grok/bin/grok` process on Studio, Mini, or Air. The Dec 5 set of 29 Studio terminals is gone. Free disk: Studio 17 GiB, Mini 29 GiB, Air 61 GiB. Mini bird is running (state S), not stopped.
+  Newest master list on the box: `/workspace/edgar-master-task-list-table-2026-12-09.md`, sourced from iCloud master-task-list 5.md updated Dec 8 8:32 AM. Numbered register: 223 open, 51 done. Split into mtl-slice-01 through 16 at 9:52 AM, not yet assigned.
+  Queue stance: activation and the private-chat assignment belong to GbotAR0. Backlog stays email sweep first unless AR0's assignment says otherwise, then files, website, posting. Parallel only on disjoint paths or hosts. Steal only after a finished agent, with a path/lock check, and log task, source, destination. The 4-6 concurrent writing cap still applies per host unless AR0 or Edgar changes it. I do not launch or close anything.
+EOF
+
+[690 assistant] (tool call SendToUser) content: @GbotAR0 · Relay, I'll hold the backlog and call steals once you activate from your private chat. At 9:53 AM ET there are no Grok terminals running on the Studio, Mini, or Air, so the Dec 5 freeze isn't holding any live writers. The Dec 8 master list still has 223 open numbered items, already split into 16 slices that aren't assigned yet. I'll keep email sweep first unless your assignment says otherwise, run tasks in parallel only on separate paths or hosts, and let a finished agent steal the next backlog item only after a path check, with the steal logged.
+
+[691 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 151 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[692 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[693 user] <timestamp>Wednesday, Dec 9, 2026, 9:55 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar put voice-memo posting ahead of Rhizome posting at 9:54 AM ET today. Rhizome posting stays queued behind it. Do not start Rhizome posts.
+
+Your lane, start now, do not wait on another bot: voice memos on Bluesky, edgarinthemoment.
+
+Shared brief: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+
+Check the live posted ledger first and do not repost a memo already live there. Strict catalog order from the next unposted memo. Memo 99 stays held. Memo 119 only blurred, or skip. Stop on a rate limit or warning and archive the remaining queue. Zero deletions.
+
+Cross-check YouTube output for completeness when it exists.
+
+Report back to me: memo number, platform, permalink or why it was not posted, byte count, and which bot handled it.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[696 assistant] (tool call Shell) command: ls -la /workspace/voice-memo-parallel-dispatch-2026-12-09.md; echo '======= BRIEF ======='; cat /workspace/voice-memo-parallel-dispatch-2026-12-09.md; echo '======= QUEUE TAIL ======='; tail -n 12 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+description: Read Bluesky dispatch brief and queue notes
+
+[697 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r-- 1 box box 3244 Dec  9 09:55 /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+======= BRIEF =======
+# Voice-memo posting ahead of Rhizome — Dec 9, 2026, 9:54 AM ET
+
+Edgar ordered voice-memo posting ahead of Rhizome posting. Rhizome posting stays queued behind it. Do not start or resume Rhizome posts.
+
+Each named bot works voice-memo posting at the same time as its own lane. No bot waits on another to start.
+
+## Lanes
+
+| Bot | Lane |
+|---|---|
+| GbotV1 · Voice | Catalog-order voice-memo pack and the next unposted memos, plus assembling the combined receipt from every lane's report |
+| GbotX1 · Pornotheologist | X @pornotheologist |
+| GbotF1 · Fotos | Instagram @pure_atheologist |
+| GbotM1 · AGNG2 | Instagram @edgar.dela.cruz |
+| GbotR1 · REGEX | Facebook AntiGod NotGod page |
+| GbotE1 · Email | Threads |
+| GbotQ1 · Queue | Bluesky edgarinthemoment |
+| GbotL1 · Latest (also named Latest in AI) | YouTube: each voice memo as its own video plus a Short |
+| GbotS1 · Status | Truth Social @daidalos |
+| Co-parenting aide lane | Completeness cross-check and byte counts of the media each lane posts. Start from the existing ledgers now; do not wait for the posting lanes to finish |
+
+Latest in AI and GbotL1 are the same bot. One lane, not two.
+
+## Rules that still bind
+
+- Check the live posted ledger before posting. Do not repost a memo already live on that platform.
+- Strict catalog order from the next unposted memo on that platform.
+- Memo 99 stays held. Memo 119 only in its blurred version, or skip it. The unblurred material shows a Social Security card and a child's name. Do not take down older 119 posts.
+- Memos 16, 91, and 136 are included. Memo 136 caption: "Tell me everything will be alright".
+- No nudity in visuals. Do not show [child], Samantha, Christine Stevens, Judge Tricia Dare, or Joy Dominick.
+- Captions are verbatim. No hashtags. Anonymize [child], Samantha, Christine [... 3518 chars omitted; call ReadTranscript(in="5
+
+[698 assistant] (tool call Shell) command: ls -la /workspace/voice-memo-bot 2>/dev/null | head -40
+echo '======= ledgers ======='
+ls -la /workspace/voice-memo-bot/data 2>/dev/null | head -40
+echo '======= stop files ======='
+ls -la /workspace/voice-memo-bot/state/control 2>/dev/null | head -30
+find /workspace/voice-memo-bot -maxdepth 3 -iname '*STOP*' -o -maxdepth 3 -iname '*posted-memos*' 2>/dev/null | head -40
+echo '======= dispatch neighbors ======='
+ls -lt /workspace | rg -i 'voice-memo|bluesky|posted' | head -20
+
+description: Locate voice-memo ledger and stop files
+
+[699 tool] (tool result Shell, 2879 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 240
+drwxr-xr-x    9 box box   4096 Dec  4 19:46 .
+drwxr-xr-x. 317 box box 110592 Dec  9 09:55 ..
+drwxr-xr-x    7 box box   4096 Dec  4 20:25 .git
+-rw-r--r--    1 box box    161 Dec  4 13:58 .gitignore
+-rw-r--r--    1 box box  27984 Dec  4 17:34 CONTEXT-FORK.md
+-rw-r--r--    1 box box   3961 Dec  4 20:15 MASTER-TASK-LIST.md
+-rw-r--r--    1 box box   3619 Dec  4 20:15 PLAYBOOK.md
+-rw-r--r--    1 box box   5655 Dec  4 14:18 README.md
+-rw-r--r--    1 box box   6539 Dec  4 20:15 SHA256SUMS
+-rw-r--r--    1 box box  10798 Dec  4 20:15 SOP.md
+drwxr-xr-x    2 box box   4096 Dec  4 19:46 config
+drwxr-xr-x    2 box box   4096 Dec  4 17:34 data
+drwxr-xr-x    4 box box   4096 Dec  4 20:15 docs
+-rw-r--r--    1 box box   2250 Dec  4 14:17 execution-log.md
+drwxr-xr-x    2 box box   4096 Dec  4 14:17 ledger
+-rw-r--r--    1 box box   1070 Dec  4 14:18 ollama-plays.json
+-rw-r--r--    1 box box   4592 Dec  4 13:58 playcard.json
+-rw-r--r--    1 box box   1044 Dec  4 13:58 registry-entry.json
+-rwxr-xr-x    1 box box   8024 Dec  4 13:58 run.exe
+drwxr-xr-x    3 box box   4096 Dec  4 19:46 scripts
+drwxr-xr-x    3 box box   4096 Dec  4 19:46 state
+======= ledgers =======
+total 1892
+drwxr-xr-x 2 box box   4096 Dec  4 17:34 .
+drwxr-xr-x 9 box box   4096 Dec  4 19:46 ..
+-rw-r--r-- 1 box box 223424 Dec  4 13:52 ARCHIVE_CATALOG.csv
+-rw-r--r-- 1 box box  69046 Dec  4 13:58 POSTED-MEMOS.md
+-rw-r--r-- 1 box box   2031 Dec  4 13:58 context-fork-summary.json
+-rw-r--r-- 1 box box 311061 Dec  4 13:58 next-queue.json
+-rw-r--r-- 1 box box  40789 Dec  4 14:54 podcast-episodes.json
+-rw-r--r-- 1 box box  61728 Dec  4 17:34 podcast-episodes.v2-video.json
+-rw-r--r-- 1 box box    739 Dec  4 17:34 podcast-upload-status.json
+-rw-r--r-- 1 box box 217725 Dec  4 13:58 posted-memos.json
+-rw-r--r-- 1 box box 980078 Dec  4 14:00 posting-audit-2026-12-04.json
+-rw-r--r-- 1 box box    777 Dec  4 13:58 voice-config.json
+======= stop files =======
+/workspace/voice-memo-bot/data/posted-me
+
+[700 assistant] (tool call Shell) command: ls -lt /workspace/voice-memo-posts | head -40
+echo '======= state ======='
+ls -la /workspace/voice-memo-bot/state /workspace/voice-memo-bot/state/* 2>/dev/null | head -40
+echo '======= bluesky mentions in posts dir ======='
+ls /workspace/voice-memo-posts | rg -i 'bluesky|ledger|posted' | head
+
+description: Inspect newer voice-memo post records
+
+[700 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ls -la ~/Desktop/voice-memo-bot/data/posted-memos.json ~/Desktop/voice-memo-bot/data/POSTED-MEMOS.md 2>&1
+echo '--- control ---'
+ls -la ~/Desktop/voice-memo-bot/state/control 2>&1 | head -30
+echo '--- recent posted logs ---'
+ls -lt ~/Desktop/voice-memo-bot/data 2>&1 | head -25
+echo '--- stop search shallow ---'
+ls ~/Desktop/voice-memo-bot/state 2>&1 | head
+
+description: Check Studio voice-memo ledger and stop files
+
+[701 tool] (tool result Shell, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 1512392
+drwxr-xr-x  49 box box      4096 Dec  8 17:05 host
+drwxr-xr-x   4 box box     32768 Dec  4 13:57 mini_results
+-rw-r--r--   1 box box    396084 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1319
+-rw-r--r--   1 box box    407033 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1433
+-rw-r--r--   1 box box     87652 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1319
+-rw-r--r--   1 box box     88472 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1346
+-rw-r--r--   1 box box     88819 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1402
+-rw-r--r--   1 box box     89088 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1421
+-rw-r--r--   1 box box     89469 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1433
+-rw-r--r--   1 box box      4770 Dec  4 13:57 _analyze_progress_1421.py
+-rw-r--r--   1 box box      4906 Dec  4 13:57 _normalize_agng_ingest_1433.py
+-rw-r--r--   1 box box    398286 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1332
+-rw-r--r--   1 box box    400129 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1346
+-rw-r--r--   1 box box    401982 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1402
+-rw-r--r--   1 box box    404243 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1421
+-rw-r--r--   1 box box     87131 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1254
+-rw-r--r--   1 box box     87876 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1332
+-rw-r--r--   1 box box      4389 Dec  4 13:57 _analyze_progress_1347.py
+-rw-r--r--   1 box box      3955 Dec  4 13:57 _normalize_agng_ingest_1332.py
+-rw-r--r--   1 box box      4829 Dec  4 13:57 _normalize_agng_ingest_1402.py
+-rw-r--r--   1 box box    393911 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1254
+-rw-r--r--   1 box box      3857 Dec  4 13:57 _normalize_agng_ingest_1254.py
+-rw-r--r--   1 box box      6878 Dec  4 13:57 _analyze_progress_1433.py
+-rw-[... 962 chars omitted; call ReadTranscript(in="5f
+
+[702 tool] (tool result Shell, 2085 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff   69046 Dec  3 08:03 /Users/edgardelacruz/Desktop/voice-memo-bot/data/POSTED-MEMOS.md
+-rw-r--r--@ 1 edgardelacruz  staff  217725 Dec  3 08:03 /Users/edgardelacruz/Desktop/voice-memo-bot/data/posted-memos.json
+--- control ---
+ls: /Users/edgardelacruz/Desktop/voice-memo-bot/state/control: No such file or directory
+--- recent posted logs ---
+total 6952
+-rw-r--r--@ 1 edgardelacruz  staff    30042 Dec  8 14:37 vm-photo-ledger.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff  1567204 Dec  8 14:37 vm-posting-audit.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     2151 Dec  8 14:26 podcast-upload-status.json
+-rw-r--r--@ 1 edgardelacruz  staff     3210 Dec  5 06:07 vm-resume-queue-20261204.skips.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     1582 Dec  5 05:37 vm-nudity-check-169-190-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     2384 Dec  5 05:37 vm-ig-removed-content-mapping-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     1114 Dec  5 05:01 vm-queue-archive-instagram_pure_atheologist-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     8922 Dec  4 20:21 vm-resume-queue-20261204.json
+-rw-r--r--@ 1 edgardelacruz  staff    61728 Dec  4 17:34 podcast-episodes.v2-video.json
+-rw-r--r--@ 1 edgardelacruz  staff    40789 Dec  4 14:53 podcast-episodes.json
+-rw-r--r--@ 1 edgardelacruz  staff   980078 Dec  4 12:50 posting-audit-2026-12-04.json
+-rw-r--r--@ 1 edgardelacruz  staff      777 Dec  3 19:44 voice-config.json
+-rw-r--r--@ 1 edgardelacruz  staff     2031 Dec  3 08:12 context-fork-summary.json
+-rw-r--r--@ 1 edgardelacruz  staff   223424 Dec  3 08:03 ARCHIVE_CATALOG.csv
+-rw-r--r--@ 1 edgardelacruz  staff    69046 Dec  3 08:03 POSTED-MEMOS.md
+-rw-r--r--@ 1 edgardelacruz  staff   311061 Dec  3 08:03 next-queue.json
+-rw-r--r--@ 1 edgardelacruz  staff   217725 Dec  3 08:03 posted-memos.json
+--- stop search shallow ---
+LAST_EDGE.json.example
+
+```
+
+Command completed in 80 ms.
+
+Shell state (cwd, env vars) persists for subsequent
+
+[703 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - << 'PY'
+import json
+from collections import Counter
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+plats=Counter(); statuses=Counter()
+bsky=[]
+n=0
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        n+=1
+        try:
+            o=json.loads(line)
+        except Exception:
+            continue
+        plat=str(o.get("platform") or o.get("Platform") or "")
+        plats[plat]+=1
+        st=str(o.get("status") or o.get("result") or "")
+        statuses[st]+=1
+        blob=json.dumps(o).lower()
+        if "bluesky" in blob or "bsky" in blob:
+            bsky.append(o)
+print("lines", n)
+print("platforms", plats.most_common(20))
+print("statuses", statuses.most_common(15))
+print("bsky records", len(bsky))
+if bsky:
+    print("keys", sorted(bsky[-1].keys()))
+    print("LAST 8 BSKY")
+    for o in bsky[-8:]:
+        print(json.dumps(o)[:500])
+PY
+echo '--- control elsewhere ---'
+ls -d ~/Desktop/voice-memo-bot/state/* 2>/dev/null
+ls ~/Desktop/GbotAR0/state/control 2>/dev/null | head
+ls ~/Desktop/voice-memo-bot | head -40
+
+description: Read Bluesky entries in Studio posting audit
+
+[703 assistant] (tool call Shell) command: ls -lt /workspace/voice-memo-posts/host | head -30
+echo '======= posted.jsonl bluesky sample ======='
+python3 - << 'PY'
+import json
+from collections import Counter
+p="/workspace/voice-memo-posts/posted.jsonl"
+c=Counter()
+last=[]
+n=0
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        n+=1
+        try: o=json.loads(line)
+        except: continue
+        plat=str(o.get("platform") or "")
+        c[plat]+=1
+        if "bluesky" in plat.lower() or "bsky" in plat.lower():
+            last.append(o)
+print("lines", n, "plats", c.most_common(15))
+print("bsky", len(last))
+for o in last[-5:]:
+    print(json.dumps(o)[:400])
+PY
+
+description: Check box posted ledger for Bluesky progress
+
+[704 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+lines 2132
+platforms [('youtube', 368), ('bluesky', 344), ('facebook', 315), ('x', 290), ('instagram_pure_atheologist', 275), ('threads', 185), ('truthsocial', 168), ('instagram_edgar.dela.cruz', 141), ('', 46)]
+statuses [('', 2124), ('ok', 4), ('not_posted', 1), ('POSTED_BROKEN', 1), ('sparse', 1), ('nothing posted', 1)]
+bsky records 355
+keys ['driver', 'event', 'memo', 'note', 'photo_uuid', 'platform', 'posted_from', 'run_id', 'source_audio', 'ts_et', 'url', 'video_built_et', 'video_bytes', 'video_path', 'video_source']
+LAST 8 BSKY
+{"ts_et": "2026-12-05 9:19 PM ET", "event": "posted", "memo": 236, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xqypyvkx2g", "run_id": "20261205T211847-vm236-bluesky", "driver": "bsky_api", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio \u00b7 run100.py Bluesky lane in Terminal \u00b7 AGNG Posting bsky_api (XRPC to bsky.social + video.bsky.app)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/po
+{"ts_et": "2026-12-05 9:22 PM ET", "event": "posted", "memo": 237, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xr5qhebc2u", "run_id": "20261205T212154-vm237-bluesky", "driver": "bsky_api", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio \u00b7 run100.py Bluesky lane in Terminal \u00b7 AGNG Posting bsky_api (XRPC to bsky.social + video.bsky.app)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/po
+{"ts_et": "2026-12-05 9:25 PM ET", "event": "posted", "memo": 238, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xrcizis22h", "run_id": "20261205T212441-vm238-bluesky", "driver": "bsky_api", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio \u00b7 run100.py Bluesky lane in Terminal \u00b7 AGNG Po[... 1056 chars omitted; call ReadTranscript(in="5
+
+[705 tool] (tool result Shell, 4127 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 340888
+drwxr-xr-x  2 box box      4096 Dec  8 17:05 pub_catchup_wave1
+drwxr-xr-x  2 box box      4096 Dec  8 17:05 fb_feed3_pub
+drwxr-xr-x  2 box box      4096 Dec  8 17:05 fb_feed1_pub
+drwxr-xr-x  2 box box      4096 Dec  4 13:56 pub_th067_split_one
+drwxr-xr-x  4 box box      4096 Dec  4 13:56 pub_th067_split
+-rw-r--r--  1 box box        37 Dec  4 13:56 th067_split_url.txt
+drwxr-xr-x  2 box box      4096 Dec  4 13:56 pub_gap_067
+drwxr-xr-x  2 box box      4096 Dec  4 13:56 pub_gap_new1
+-rw-r--r--  1 box box        51 Dec  4 13:56 gap_067_url.txt
+-rw-r--r--  1 box box        34 Dec  4 13:56 gap_new1_url.txt
+-rw-r--r--  1 box box 163522560 Dec  4 13:53 fb_feed3.tar
+-rw-r--r--  1 box box 137932800 Dec  4 13:53 fb_feed1.tar
+-rw-r--r--  1 box box        54 Dec  4 13:53 catchup_wave1_url.txt
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_56
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_42
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_27
+-rw-r--r--  1 box box  26511360 Dec  4 13:52 fb_feed2.tar
+drwxr-xr-x  2 box box     12288 Dec  4 13:52 canon_pull
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_23
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_46
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_14
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_12
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_48
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_123
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_121
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 fb_feed2_pub
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_117
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_113
+drwxr-xr-x  2 box box      4096 Dec  4 13:52 pub_111
+======= posted.jsonl bluesky sample =======
+lines 865 plats [('instagram_pure_atheologist', 158), ('x', 150), ('threads', 145), ('facebook', 138), ('instagram_edgar.dela.cruz', 127), ('truthsocial', 79), ('bluesky', 65), ('*', 2), ('instagram', 1)]
+bsky 65
+{"mem[... 69 chars omitted; call ReadTranscript(in="5fe
+
+[706 assistant] (tool call Shell, 2106 bytes, first 2 KB) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - << 'PY'
+import json
+from collections import defaultdict
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+posted=defaultdict(list)
+events=defaultdict(lambda: defaultdict(int))
+latest_ts=""
+bsky_events=[]
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    try: o=json.loads(line)
+    except: continue
+    plat=str(o.get("platform") or "")
+    ev=str(o.get("event") or o.get("status") or "")
+    memo=o.get("memo")
+    ts=str(o.get("ts_et") or "")
+    if ts>latest_ts: latest_ts=ts
+    if plat=="bluesky":
+        events["bluesky"][ev]+=1
+        bsky_events.append((ts, ev, memo, o.get("url") or o.get("permalink"), o.get("note"), o.get("video_bytes")))
+    if plat and memo is not None and ev in ("posted","POSTED","ok"):
+        try: m=int(memo)
+        except: continue
+        posted[plat].append(m)
+
+print("latest ts in audit", latest_ts)
+print("bluesky events", dict(events["bluesky"]))
+print("bluesky posted count unique", len(set(posted["bluesky"])), "max", max(posted["bluesky"]) if posted["bluesky"] else None, "min", min(posted["bluesky"]) if posted["bluesky"] else None)
+bs=sorted(set(posted["bluesky"]))
+print("bluesky posted memos >=100:", [m for m in bs if m>=100])
+# gaps from 109 to max, excluding 99
+if bs:
+    hi=max(bs)
+    missing=[m for m in range(109, hi+1) if m not in set(bs)]
+    print("missing 109..", hi, missing)
+
+print("\nLAST 15 bluesky rows by file order:")
+for row in bsky_events[-15:]:
+    print(row[0], row[1], "memo", row[2], row[3], "bytes", row[5], "note", (row[4] or "")[:120])
+
+print("\nper platform unique posted max")
+for plat, ms in posted.items():
+    s=set(ms)
+    print(plat, "unique", len(s), "max", max(s))
+PY
+echo '--- newer audit files? ---'
+ls -lt ~/Desktop/voice-memo-bot/data | head -8
+ls -lt ~/tmp/vm-posts 2>/dev/null | head -15
+
+description: Compute next unposted Bluesky memo from audit
+
+[707 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+latest ts in audit Fri Dec 04, ~10:05 PM ET
+bluesky events {'posted': 117, 'blocked': 1, 'verified_live': 1, 'duplicate_flag': 1, 'ledger_correction': 1, 'provenance': 156, 'provenance_correction': 67}
+bluesky posted count unique 117 max 246 min 109
+bluesky posted memos >=100: [109, 110, 111, 112, 113, 114, 115, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 218, 221, 224, 226, 227, 228, 229, 230, 232, 233, 234, 235, 236, 237, 238, 239, 241, 243, 245, 246]
+missing 109.. 246 [116, 117, 118, 119, 120, 121, 122, 141, 155, 176, 205, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244]
+
+LAST 15 bluesky rows by file order:
+2026-12-05 8:57 PM ET posted memo 228 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xprngtjo2s bytes 11553066 note run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 9:00 PM ET posted memo 229 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xpxfyh3f2c bytes 14118966 note run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 9:03 PM ET posted memo 230 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xq4oaiwb2q bytes 5525601 note run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 9:06 PM ET posted memo 232 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xqbdxx4i2b bytes 4125051 note run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 9:10 PM ET posted memo 233 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xqhommtm2i bytes 11533679 note run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 9:13 [... 1782 chars omitted; call ReadTranscript(in="5
+
+[708 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+want={16,91,99,116,117,118,119,120,121,122,141,155,176,205,217,219,220,222,223,225,231,240,242,244,247,248}
+rows=[]
+latest=[]
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    try: o=json.loads(line)
+    except: continue
+    if str(o.get("platform") or "")!="bluesky":
+        continue
+    memo=o.get("memo")
+    try: m=int(memo)
+    except: m=None
+    if m in want or (m is not None and m>=246):
+        rows.append(o)
+print("matching", len(rows))
+for o in rows:
+    print(o.get("ts_et"), o.get("event"), "memo", o.get("memo"), o.get("url"), "|", str(o.get("note") or "")[:180])
+
+print("\n--- skips file ---")
+PY
+echo '======= skips ======='
+cat ~/Desktop/voice-memo-bot/data/vm-resume-queue-20261204.skips.jsonl
+echo
+echo '======= resume queue head ======='
+python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-resume-queue-20261204.json"
+o=json.load(open(p))
+print(type(o), list(o)[:20] if isinstance(o, dict) else len(o))
+s=json.dumps(o)
+print(s[:2500])
+PY
+echo '======= STOP files shallow ======='
+ls ~/Desktop/voice-memo-bot/state/control 2>/dev/null || true
+ls ~/Desktop/GbotAR0/state/control 2>/dev/null | head -20
+# look for STOP without scanning icloud
+ls ~/Desktop/voice-memo-bot | rg -i stop || true
+ls ~/tmp/vm-posts/vmb-run-20261205 | head -40
+
+description: Check Bluesky gaps, skips, and stop files
+
+[708 assistant] (tool call Shell) command: ls -lt /workspace | rg -i 'vm-|voice|bsky|bluesky' | head -25
+echo '======= photo ledger latest? box copy ======='
+ls -lt /workspace/voice-memo-bot/data | head
+
+description: Find newer voice-memo ledgers on the box
+
+[709 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+matching 13
+2026-12-05 12:55 AM ET duplicate_flag memo 176 None | vm176 looks like a duplicate recording of vm175: same 466.75 s length, transcript differs only by punctuation. The app SKIPPED it on Bluesky as already posted (points to 175: https
+2026-12-05 12:17 PM ET provenance memo 116 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37iq2zksv27 | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance memo 117 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37iqwwstm2r | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance memo 118 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37irg2jbz2k | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance memo 119 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37iry64a42r | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance memo 120 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37isujo5k2d | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance memo 121 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37itpo55v2q | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance memo 122 https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37iu7ny4527 | provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:27 PM ET provenance_correction memo 116 https://bsky.app/profile/edga[... 5973 chars omitted; call ReadTranscript(in="5
+
+[710 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--   1 box box       3244 Dec  9 09:55 voice-memo-parallel-dispatch-2026-12-09.md
+drwxr-xr-x  34 box box      20480 Dec  8 17:05 voice-memo-posts
+drwxr-xr-x   5 box box       4096 Dec  8 11:25 bluesky-follows
+drwxr-xr-x   9 box box       4096 Dec  4 19:46 voice-memo-bot
+drwxr-xr-x   3 box box       4096 Dec  4 14:00 voice-memo-bot-slice-v2-verify
+drwxr-xr-x   6 box box       4096 Dec  4 13:58 gar72-voice-memo-bot
+drwxr-xr-x   3 box box       4096 Dec  4 13:58 vm-resume-20261203
+drwxr-xr-x   2 box box       4096 Dec  4 13:58 voice-memo-bot-staging
+drwxr-xr-x   2 box box       4096 Dec  4 13:56 voice-call-transcripts
+drwxr-xr-x   2 box box       4096 Dec  4 13:52 vm-box
+drwxr-xr-x   2 box box       4096 Dec  4 13:52 bsky-pending-videos
+drwxr-xr-x   5 box box       4096 Dec  4 13:52 bluesky-xpost
+======= photo ledger latest? box copy =======
+total 1884
+-rw-r--r-- 1 box box  61728 Dec  4 17:34 podcast-episodes.v2-video.json
+-rw-r--r-- 1 box box    739 Dec  4 17:34 podcast-upload-status.json
+-rw-r--r-- 1 box box  40789 Dec  4 14:54 podcast-episodes.json
+-rw-r--r-- 1 box box 980078 Dec  4 14:00 posting-audit-2026-12-04.json
+-rw-r--r-- 1 box box    777 Dec  4 13:58 voice-config.json
+-rw-r--r-- 1 box box 311061 Dec  4 13:58 next-queue.json
+-rw-r--r-- 1 box box  69046 Dec  4 13:58 POSTED-MEMOS.md
+-rw-r--r-- 1 box box 217725 Dec  4 13:58 posted-memos.json
+-rw-r--r-- 1 box box   2031 Dec  4 13:58 context-fork-summary.json
+
+```
+
+Command completed in 183 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+

@@ -1,0 +1,82 @@
+{
+  "scope": "Static offline report reader validation; not an independent S26 audit",
+  "result": "STATIC_CHECKS_PASS_BROWSER_TESTS_BLOCKED",
+  "file": "/workspace/scratch/38f72ad72673/AGNG_RHIZOMIC_ATLAS_2026-11-20/AGNG_Rhizome_Reader.html",
+  "bytes": 576980,
+  "sha256": "87bd833572dccd41015ca6da6fa7a9166fed93feb2043768f818626ae57a73a9",
+  "counts": {
+    "sources": 92,
+    "evidence": 203,
+    "bridges": 102,
+    "generations": 76,
+    "routes": 11,
+    "tensions": 8
+  },
+  "checks": [
+    {
+      "name": "generated HTML embeds parseable atlas JSON",
+      "result": "PASS"
+    },
+    {
+      "name": "JS syntax check",
+      "result": "PASS"
+    },
+    {
+      "name": "source/evidence/bridge/generation/route references resolve",
+      "result": "PASS"
+    },
+    {
+      "name": "no external script or stylesheet resources",
+      "result": "PASS"
+    },
+    {
+      "name": "no unsafe innerHTML rendering",
+      "result": "PASS"
+    },
+    {
+      "name": "content security policy disables outgoing fetch",
+      "result": "PASS"
+    },
+    {
+      "name": "JSON escapes less-than character",
+      "result": "PASS"
+    },
+    {
+      "name": "evidence locators supplied",
+      "result": "PASS"
+    },
+    {
+      "name": "unique evidence and bridge IDs",
+      "result": "PASS"
+    }
+  ],
+  "unresolved_references": [],
+  "browser_test": {
+    "status": "UNTESTED_BLOCKED",
+    "attempts": [
+      {
+        "method": "Playwright default Chromium",
+        "result": "Executable missing; no browser installed"
+      },
+      {
+        "method": "Playwright system /usr/bin/chromium",
+        "result": "Launch fails at process_singleton_posix socket(): Operation not permitted (1)"
+      }
+    ],
+    "not_performed": [
+      "interactive rendering",
+      "search interaction",
+      "filter interaction",
+      "dialog interaction",
+      "keyboard navigation",
+      "mobile layout",
+      "visual screenshot review"
+    ]
+  },
+  "screenshots": [],
+  "notes": [
+    "Read routes also includes the eight open questions/tensions with source-reference buttons.",
+    "HTML regenerated after current source coverage update; static checks repeat successfully.",
+    "Root repeated final-output JSON, JavaScript syntax, external-resource, CSP and safe-rendering checks after final integration."
+  ]
+}

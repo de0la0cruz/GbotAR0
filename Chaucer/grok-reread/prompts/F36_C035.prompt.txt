@@ -1,0 +1,562 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.jsonl
+CHUNK 35 of 51 (id F36_C035)
+
+<<<EXCERPT
+```
+-rw-r--r-- 1 box box  27984 Dec  4 17:34 /workspace/voice-memo-bot/CONTEXT-FORK.md
+-rw-r--r-- 1 box box 217725 Dec  4 13:58 /workspace/voice-memo-bot/data/posted-memos.json
+total 1512392
+drwxr-xr-x  49 box box      4096 Dec  8 17:05 host
+drwxr-xr-x   4 box box     32768 Dec  4 13:57 mini_results
+-rw-r--r--   1 box box    396084 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1319
+-rw-r--r--   1 box box    407033 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1433
+-rw-r--r--   1 box box     87652 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1319
+-rw-r--r--   1 box box     88472 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1346
+-rw-r--r--   1 box box     88819 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1402
+-rw-r--r--   1 box box     89088 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1421
+-rw-r--r--   1 box box     89469 Dec  4 13:57 POSTING_AUDIT.csv.bak-pre-ingest-20261126T1433
+-rw-r--r--   1 box box      4770 Dec  4 13:57 _analyze_progress_1421.py
+-rw-r--r--   1 box box      4906 Dec  4 13:57 _normalize_agng_ingest_1433.py
+-rw-r--r--   1 box box    398286 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1332
+-rw-r--r--   1 box box    400129 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1346
+-rw-r--r--   1 box box    401982 Dec  4 13:57 posted.jsonl.bak-pre-ingest-20261126T1402
+Wed Dec  9 09:56:04 EST 2026
+
+```
+
+Command completed in 167 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[807 assistant] (tool call Shell) command: ls -lt /workspace/voice-memo-bot/data/ 2>/dev/null | head -25
+echo '=== ledgers ==='
+find /workspace/voice-memo-bot /workspace/voice-memo-posts -maxdepth 3 \( -iname '*posted*' -o -iname '*ledger*' -o -iname '*audit*' -o -iname 'STOP*' \) -printf '%T+%p\n' 2>/dev/null | sort -r | head -40
+echo '=== stop files ==='
+find /workspace/voice-memo-bot -path '*control*' -printf '%T+%p\n' 2>/dev/null | sort -r | head -30
+echo '=== studio ledger? skip host writes ==='
+ls -lt /workspace/voice-memo-posts/host 2>/dev/null | head -8
+
+description: Find current posted ledger and STOP files
+
+[808 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 1884
+-rw-r--r-- 1 box box  61728 Dec  4 17:34 podcast-episodes.v2-video.json
+-rw-r--r-- 1 box box    739 Dec  4 17:34 podcast-upload-status.json
+-rw-r--r-- 1 box box  40789 Dec  4 14:54 podcast-episodes.json
+-rw-r--r-- 1 box box 980078 Dec  4 14:00 posting-audit-2026-12-04.json
+-rw-r--r-- 1 box box    777 Dec  4 13:58 voice-config.json
+-rw-r--r-- 1 box box 311061 Dec  4 13:58 next-queue.json
+-rw-r--r-- 1 box box  69046 Dec  4 13:58 POSTED-MEMOS.md
+-rw-r--r-- 1 box box 217725 Dec  4 13:58 posted-memos.json
+-rw-r--r-- 1 box box   2031 Dec  4 13:58 context-fork-summary.json
+-rw-r--r-- 1 box box 223424 Dec  4 13:52 ARCHIVE_CATALOG.csv
+=== ledgers ===
+2026-12-04+14:17:16.3842478020/workspace/voice-memo-bot/ledger
+2026-12-04+14:00:27.1201695290/workspace/voice-memo-bot/data/posting-audit-2026-12-04.json
+2026-12-04+14:00:27.1041696990/workspace/voice-memo-bot/scripts/build_posting_audit.py
+2026-12-04+14:00:27.0961697840/workspace/voice-memo-bot/docs/POSTING-AUDIT-2026-12-04.md
+2026-12-04+13:58:16.7495541450/workspace/voice-memo-bot/data/posted-memos.json
+2026-12-04+13:58:16.7495541450/workspace/voice-memo-bot/data/POSTED-MEMOS.md
+2026-12-04+13:57:20.0581562470/workspace/voice-memo-posts/posted.jsonl.bak-pre-ingest-20261126T1433
+2026-12-04+13:57:20.0581562470/workspace/voice-memo-posts/posted.jsonl.bak-pre-ingest-20261126T1319
+2026-12-04+13:57:20.0181566720/workspace/voice-memo-posts/posted.jsonl.bak-pre-ingest-20261126T1421
+2026-12-04+13:57:20.0181566720/workspace/voice-memo-posts/posted.jsonl.bak-pre-ingest-20261126T1402
+2026-12-04+13:57:20.0181566720/workspace/voice-memo-posts/posted.jsonl.bak-pre-ingest-20261126T1346
+2026-12-04+13:57:20.0181566720/workspace/voice-memo-posts/posted.jsonl.bak-pre-ingest-20261126T1332
+2026-12-04+13:57:20.0181566720/workspace/voice-memo-posts/POSTING_AUDIT.csv.bak-pre-ingest-20261126T1433
+2026-12-04+13:57:20.0181566720/workspace/voice-memo-posts/POSTING_A[... 1357 chars omitted; call ReadTranscript(in="7
+
+[809 assistant] (tool call Shell) command: python3 - <<'PY'
+import json
+p='/workspace/voice-memo-bot/data/posted-memos.json'
+d=json.load(open(p))
+print(type(d))
+if isinstance(d, dict):
+    print('keys', list(d)[:30])
+    for k,v in d.items():
+        if isinstance(v, list):
+            print(k, 'list', len(v), 'sample', str(v[0])[:300] if v else None)
+        elif isinstance(v, dict):
+            print(k, 'dict', len(v), 'subkeys', list(v)[:12])
+        else:
+            print(k, v)
+elif isinstance(d, list):
+    print('len', len(d), 'sample', str(d[0])[:400])
+PY
+echo '=== POSTED-MEMOS.md head ==='
+head -40 /workspace/voice-memo-bot/data/POSTED-MEMOS.md
+echo '=== ledger dir ==='
+ls -lt /workspace/voice-memo-bot/ledger | head -20
+
+description: Inspect posted-memos ledger structure
+
+[809 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ls -lt ~/Desktop/voice-memo-bot/data/posted-memos.json ~/Desktop/voice-memo-bot/data/POSTED-MEMOS.md 2>/dev/null
+echo '=== control ==='
+ls -la ~/Desktop/voice-memo-bot/state/control 2>/dev/null | head -40
+echo '=== audit ==='
+ls -lt ~/Desktop/Chaucer/voice-memo-audit 2>/dev/null | head -15
+echo '=== recent voice files ==='
+ls -lt ~/Desktop/voice-memo-bot/data 2>/dev/null | head -15
+
+description: Read Studio voice-memo ledger and STOP files
+
+[810 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+<class 'dict'>
+keys ['summary', 'memos']
+summary dict 17 subkeys ['generated_et', 'as_of', 'sources', 'catalog_total', 'memos_with_at_least_one_platform_post', 'highest_memo_posted_anywhere', 'last_in_order_memo_posted', 'out_of_order_early_posts', 'unposted_gaps_at_or_below_158', 'owner_holds', 'note_119', 'note_16']
+memos list 157 sample {'memo': 1, 'item': 'vm001', 'title': 'The Metrics Of Brené Brown', 'date_et': '2016-10-19 12:34:18', 'duration_s': 198.7, 'platforms_posted': 5, 'posted': {'facebook': {'url': 'https://www.facebook.com/reel/1467593435587896', 'src': 'studio:state.json <- box:/workspace/voice-memo-posts/posted.jsonl
+=== POSTED-MEMOS.md head ===
+# Posted voice memos — verified ledger
+
+As of: 2026-11-26 3:51 PM ET (America/Detroit): newest POSTED entry in any ledger (Mini AGNG-Posting results.jsonl, vm158 Truth Social). No posting activity found in any ledger after that time as of the 2026-12-03 8:00 AM ET audit.
+
+Sources:
+- Mac Studio ~/Desktop/AGNG-Posting/state/state.json (master merge, generated 2026-12-01 12:36 AM ET)
+- Mac Studio ~/Desktop/AGNG-Posting/state/results.jsonl
+- Mac Mini ~/Desktop/AGNG-Posting/state/results.jsonl (last write 2026-11-26 3:51 PM ET)
+- box /workspace/voice-memo-posts/posted.jsonl (865 lines)
+- catalog: AGNG-Posting/data/ARCHIVE_CATALOG.csv (2,312 memos)
+
+- Catalog total: **2312**
+- Memos live on ≥1 platform: **157**
+- Last in-order memo posted: **158** (Traffic and freedom); highest anywhere: **254** (early posts [195, 252, 254])
+- Never posted anywhere: **2155** (includes holds 91, 99 and gaps [141, 155])
+- Next unposted in strict order: **159** (Discourse on western civilization)
+
+## Per platform
+
+- X @pornotheologist: 155
+- Facebook AntiGod NotGod (page): 137
+- Instagram @pure_atheologist: 156
+- Instagram @edgar.dela.cruz: 127
+- Threads @pure_atheologist: 151
+- Bluesky edgarinthemoment.bsky.social: 57
+- Truth Social @daidalos: 85
+- You[... 2225 chars omitted; call ReadTranscript(in="7
+
+[811 tool] (tool result Shell, 2786 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff   69046 Dec  3 08:03 /Users/edgardelacruz/Desktop/voice-memo-bot/data/POSTED-MEMOS.md
+-rw-r--r--@ 1 edgardelacruz  staff  217725 Dec  3 08:03 /Users/edgardelacruz/Desktop/voice-memo-bot/data/posted-memos.json
+=== control ===
+=== audit ===
+total 3328
+-rw-r--r--@  1 edgardelacruz  staff  1557920 Dec  8 14:37 vm-posting-audit.jsonl
+-rwxr-xr-x@  1 edgardelacruz  staff      564 Dec  5 06:53 audit_watch_v2.sh
+-rwxr-xr-x@  1 edgardelacruz  staff    10705 Dec  5 06:52 chrome_pid8670_v2.py
+-rwxr-xr-x@  1 edgardelacruz  staff      382 Dec  5 06:52 bsky_loop5.sh
+-rwxr-xr-x@  1 edgardelacruz  staff     2928 Dec  5 06:52 seq_memo6v2.sh
+-rw-r--r--@  1 edgardelacruz  staff     2899 Dec  5 06:52 precheck_v3.py
+-rwxr-xr-x@  1 edgardelacruz  staff     3907 Dec  5 06:52 post_one_v5.py
+drwxr-xr-x@  6 edgardelacruz  staff      192 Dec  5 06:52 hooks
+-rwxr-xr-x@  1 edgardelacruz  staff     8605 Dec  5 06:49 chrome_pid8670_v1.py
+-rwxr-xr-x@  1 edgardelacruz  staff      382 Dec  5 06:49 bsky_loop4.sh
+-rwxr-xr-x@  1 edgardelacruz  staff     2909 Dec  5 06:49 seq_memo6.sh
+-rw-r--r--@  1 edgardelacruz  staff     2837 Dec  5 06:49 precheck_v2.py
+-rwxr-xr-x@  1 edgardelacruz  staff     3857 Dec  5 06:49 post_one_v4.py
+-rw-r--r--@  1 edgardelacruz  staff    18995 Dec  5 06:34 VM-POSTING-AUDIT.md
+=== recent voice files ===
+total 6952
+-rw-r--r--@ 1 edgardelacruz  staff    30042 Dec  8 14:37 vm-photo-ledger.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff  1567204 Dec  8 14:37 vm-posting-audit.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     2151 Dec  8 14:26 podcast-upload-status.json
+-rw-r--r--@ 1 edgardelacruz  staff     3210 Dec  5 06:07 vm-resume-queue-20261204.skips.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     1582 Dec  5 05:37 vm-nudity-check-169-190-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     2384 Dec  5 05:37 vm-ig-removed-content-mapping-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     1114 Dec  5 05:01 vm-queue-archive-in
+
+[812 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - <<'PY'
+import json, collections
+p='/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl'
+rows=[]
+bad=0
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    try:
+        rows.append(json.loads(line))
+    except Exception:
+        bad+=1
+print('rows', len(rows), 'bad', bad)
+print('keys', sorted(rows[-1].keys()) if rows else None)
+print('sample last', json.dumps(rows[-1])[:800])
+# platforms
+plats=collections.Counter()
+for r in rows:
+    plats[str(r.get('platform') or r.get('plat') or r.get('site'))]+=1
+print('platforms', plats)
+PY
+echo '=== audit md tail ==='
+tail -40 ~/Desktop/Chaucer/voice-memo-audit/VM-POSTING-AUDIT.md
+echo '=== state control search ==='
+ls -la ~/Desktop/voice-memo-bot/state 2>/dev/null | head
+find ~/Desktop/voice-memo-bot/state -name 'STOP*' -o -name '*truth*' 2>/dev/null | head
+
+description: Read Studio voice posting audit for Truth Social
+
+[813 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+rows 2132 bad 0
+keys ['driver', 'event', 'memo', 'note', 'photo_note', 'photo_theme', 'photo_uuid', 'platform', 'posted_from', 'run_id', 'source_audio', 'ts_et', 'url', 'video_built_et', 'video_bytes', 'video_path', 'video_source']
+sample last {"ts_et": "2026-12-08 2:37 PM ET", "event": "posted", "memo": 215, "platform": "youtube", "url": "https://youtu.be/VknTUvkcYzw", "run_id": "20261208T130150-vm215-youtube", "driver": "youtube_studio_ext", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio \u00b7 Claude Code (Opus 5.5) session \u00b7 Claude in Chrome extension \u00b7 YouTube Studio upload in Edgar's Google Chrome (Default profile)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm215-youtube/vm215_youtube_fresh.mp4", "video_source": "fresh never-used thematic photo per post (Edgar 2026-12-06): planned photo + the pack video's own audio, copied; fresh_photo.py", "video_bytes": 6157842, "video_built_et": "2026-12-08 1:02 PM ET", "photo_uuid": "A4DCA9C9-272B-4C09-BA1D-81FFC
+platforms Counter({'youtube': 368, 'bluesky': 344, 'facebook': 315, 'x': 290, 'instagram_pure_atheologist': 275, 'threads': 185, 'truthsocial': 168, 'instagram_edgar.dela.cruz': 141, 'None': 46})
+=== audit md tail ===
+- 2026-12-05 2:00 AM ET · memo 151 · facebook · https://www.facebook.com/reel/2816102315451428
+- 2026-12-05 2:07 AM ET · memo 152 · facebook · https://www.facebook.com/reel/4050164471959539
+- 2026-12-05 2:15 AM ET · memo 153 · facebook · https://www.facebook.com/reel/1198798326159359
+- 2026-12-05 2:22 AM ET · memo 154 · facebook · https://www.facebook.com/reel/29518354914450297
+- 2026-12-05 2:32 AM ET · memo 156 · facebook · https://www.facebook.com/reel/1461283546129561
+- 2026-12-05 2:39 AM ET · memo 157 · facebook · https://www.facebook.com/reel/4034750163500391
+- 2026-12-05 2:47 AM ET · memo 158 · facebook · https://www.facebook.com/reel/1453464[... 1760 chars omitted; call ReadTranscript(in="7
+
+[814 user] <timestamp>Wednesday, Dec 9, 2026, 9:55 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar put voice-memo posting ahead of Rhizome posting at 9:54 AM ET today. Rhizome posting stays queued behind it. Do not start Rhizome posts.
+
+Your lane, start now, do not wait on another bot: voice memos on Truth Social @daidalos. Use only the first part, cut with "et cetera" when long, and no reply threads.
+
+Shared brief: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+
+Check the live posted ledger first and do not repost a memo already live there. Strict catalog order from the next unposted memo. Memo 99 stays held. Memo 119 only blurred, or skip. Stop on a rate limit or warning. Zero deletions.
+
+Cross-check the Voice lane output for completeness when it exists.
+
+Report back to me: memo number, platform, permalink or why it was not posted, byte count, and which bot handled it.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[815 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - <<'PY'
+import json, collections
+p='/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl'
+rows=[json.loads(l) for l in open(p) if l.strip()]
+truth=[r for r in rows if r.get('platform')=='truthsocial']
+# provenance sample
+prov=[r for r in truth if str(r.get('event','')).startswith('provenance')]
+print('prov', len(prov))
+print(json.dumps(prov[0], ensure_ascii=False)[:900])
+print('--- keys of prov ---', sorted(prov[0].keys()))
+# collect memos that have a truth url in any event
+have={}
+for r in truth:
+    url=r.get('url') or ''
+    memo=r.get('memo')
+    if memo is None: continue
+    memo=int(memo)
+    if 'truthsocial.com' in str(url):
+        have.setdefault(memo, []).append((r.get('event'), r.get('ts_et'), url, r.get('video_bytes')))
+print('memos with truth url', len(have))
+nums=sorted(have)
+print('min', nums[0], 'max', nums[-1])
+print('all', nums)
+# gaps 109 to max+5
+hi=max(nums)
+gaps=[n for n in range(109, hi+1) if n not in have]
+print('gaps 109..', hi, gaps)
+# also check later memos posted on other platforms after 171
+print('--- latest events overall ---')
+for r in rows[-6:]:
+    print(r.get('ts_et'), r.get('event'), r.get('platform'), 'memo', r.get('memo'), r.get('url'))
+PY
+
+description: Union Truth Social URLs across audit events
+
+[815 assistant] (tool call Shell) command: # box copies of newer audits?
+find /workspace -maxdepth 3 -name 'vm-posting-audit.jsonl' -printf '%T+ %p\n' 2>/dev/null
+ls /workspace | rg -i 'voice-memo|truth' | head
+echo '=== dispatch siblings ==='
+ls -lt /workspace/*2026-12-09* 2>/dev/null | head
+
+description: Find newer box voice audit copies
+
+[816 tool] (tool result Shell, 2237 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+prov 148
+{"ts_et": "2026-12-05 12:17 PM ET", "event": "provenance", "memo": 1, "platform": "truthsocial", "url": "https://truthsocial.com/@daidalos/posts/117674376104821672", "posted_ts": "", "posted_from": "Mac Studio · recorded in studio:state.json", "driver": "", "run_id": null, "ledger_src": "studio:state.json", "video_path": "not recorded at post time", "video_source": "not recorded at post time", "archive_copy_now": "/Users/edgardelacruz/tmp/vm-posts/codex-fb/batch/pos001/vm001.mp4", "archive_copy_source": "Codex Facebook-lane pack, Studio ~/tmp/vm-posts/codex-fb/batch", "note": "provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only"}
+--- keys of prov --- ['archive_copy_now', 'archive_copy_source', 'driver', 'event', 'ledger_src', 'memo', 'note', 'platform', 'posted_from', 'posted_ts', 'run_id', 'ts_et', 'url', 'video_path', 'video_source']
+memos with truth url 105
+min 1 max 171
+all [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 107, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171]
+gaps 109.. 171 [141, 155]
+--- latest events overall ---
+2026-12-08 2:24 PM ET posted x memo 238 https://x.com/pornotheologist/status/2130382711076298798
+2026-12-08 2:27 PM ET posted youtube memo 214 https://youtu.be/eK-Uy4it_3Y
+2026-12-08 2:35 PM ET posted facebook memo 238 https://www.facebook.com/reel/2161868861361997
+2026-12-08 2:35 PM ET posted instagram_pure_atheologist memo 235 https://www.instagram.com/reel/Dgsw83_M5Gp/
+2026-12-08 2:37 PM ET posted x memo 239 https://x.com/pornotheologist/status/2130386118180765716
+2026-12-08
+
+[817 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+gar72-voice-memo-bot
+voice-memo-bot
+voice-memo-bot-slice-v2-verify
+voice-memo-bot-staging
+voice-memo-parallel-dispatch-2026-12-09.md
+voice-memo-posts
+=== dispatch siblings ===
+-rw-r--r-- 1 box box   3244 Dec  9 09:55 /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+-rw-r--r-- 1 box box 111534 Dec  9 09:52 /workspace/edgar-master-task-list-table-2026-12-09.md
+-rw-r--r-- 1 box box  22546 Dec  9 09:23 /workspace/app-folder-inventory-2026-12-09.md
+
+/workspace/apply-2026-12-09:
+total 356
+-rw-r--r-- 1 box box   3035 Dec  9 08:06 studio-manifest-h186.json
+-rw-r--r-- 1 box box 114234 Dec  9 08:06 agng2-mirror-bundle-h186.tgz
+-rw-r--r-- 1 box box  68285 Dec  9 08:06 air-cosmos_chain.jsonl
+-rw-r--r-- 1 box box  47158 Dec  9 08:06 mini-cosmos_chain.jsonl
+
+```
+
+Command completed in 341 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[818 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - <<'PY'
+import json
+p='/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl'
+rows=[json.loads(l) for l in open(p) if l.strip()]
+for memo in (16, 91, 99, 119, 136, 141, 155, 172):
+    hits=[r for r in rows if r.get('memo')==memo]
+    print('==== memo', memo, 'events', len(hits))
+    for r in hits:
+        if r.get('platform') in ('truthsocial', None) or memo in (141,155,119,99):
+            note=(r.get('note') or '')[:180]
+            print(' ', r.get('ts_et'), r.get('event'), r.get('platform'), r.get('url') or '', note)
+PY
+echo '=== files modified today outside git ==='
+find ~/Desktop/voice-memo-bot ~/Desktop/Chaucer/voice-memo-audit -type f -newermt '2026-12-09 00:00' ! -path '*/.git/*' -print 2>/dev/null | head -40
+echo '=== STOP named ==='
+find ~/Desktop/voice-memo-bot -name 'STOP_*' ! -path '*/.git/*' -print 2>/dev/null
+ls ~/Desktop/voice-memo-bot/state/control 2>/dev/null
+find ~/Desktop/voice-memo-bot -type d -name '_cleared*' -o -type d -name 'control' 2>/dev/null | head
+
+description: Check held memos, gaps, and today's Voice output
+
+[819 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+==== memo 16 events 1
+==== memo 91 events 0
+==== memo 99 events 0
+==== memo 119 events 6
+  2026-12-04 8:16 PM ET rebuild None  whole frame blurred (SS card with number + excluded name); id-scan CLEAN; 0 digit tokens in 205 frames; sha256 ab20d4166f1cee6e602e9b434bed3b0686e1d69fc2a51e3e2ffa282a4fd53a32
+  2026-12-05 12:17 PM ET provenance bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37iry64a42r provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+  2026-12-05 12:17 PM ET provenance facebook https://www.facebook.com/reel/3275463982648979 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+  2026-12-05 12:17 PM ET provenance instagram_pure_atheologist https://www.instagram.com/pure_atheologist/reel/DgM9IKWs3pQ/ provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+  2026-12-05 12:17 PM ET provenance truthsocial https://truthsocial.com/@daidalos/posts/117682384713929884 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+  2026-12-05 12:17 PM ET provenance x https://x.com/pornotheologist/status/2125907907778637933 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+==== memo 136 events 9
+  2026-12-05 12:17 PM ET provenance truthsocial https://truthsocial.com/@daidalos/posts/117683456089247143 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+==== memo 141 events 0
+==== memo 155 events 0
+==== memo 172 events 9
+=== files modified today outside git ===
+=== STOP named ===
+
+```
+
+Command completed in 151 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[820 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: python3 - <<'PY'
+import json
+p='/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl'
+rows=[json.loads(l) for l in open(p) if l.strip()]
+for memo in (16, 172, 173):
+    print('====', memo)
+    for r in rows:
+        if r.get('memo')==memo:
+            print(r.get('ts_et'), r.get('event'), r.get('platform'), r.get('url') or '', 'bytes', r.get('video_bytes'), (r.get('note') or '')[:140])
+
+# truth posted after 171?
+print('=== truth memos >171 ===')
+for r in rows:
+    if r.get('platform')=='truthsocial' and isinstance(r.get('memo'), int) and r['memo']>171:
+        print(r.get('ts_et'), r.get('event'), r.get('memo'), r.get('url'))
+
+# highest truth
+truth_urls=[]
+for r in rows:
+    if r.get('platform')=='truthsocial' and r.get('url') and 'truthsocial.com' in str(r.get('url')):
+        truth_urls.append(int(r['memo']))
+print('truth url memo max', max(truth_urls), 'count', len(set(truth_urls)))
+
+# gaps between 1 and 171 not in truth, restricted 109-215
+have=set(truth_urls)
+print('not on truth 109-215', [n for n in range(109,216) if n not in have])
+PY
+# look for voice lane receipts today on box
+ls -lt /workspace/voice-memo-bot 2>/dev/null | head -8
+find /workspace -maxdepth 2 -iname '*voice*receipt*' -o -maxdepth 2 -iname '*truth*2026-12-09*' -printf '%T+ %p\n' 2>/dev/null | head
+
+description: See memo 172 platforms and Truth gaps through 215
+
+[821 tool] (tool result Shell, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+==== 16
+2026-12-05 12:17 PM ET provenance facebook https://www.facebook.com/reel/1685225313270906 bytes None provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+==== 172
+2026-12-05 12:35 AM ET posted bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3vlhah7xf2b bytes None 
+2026-12-05 6:34 AM ET posted facebook https://www.facebook.com/reel/1738505267921238 bytes None Reel 5:37 uncut (337.05s); caption 3132; playback advanced 16.2s to 27.2s
+2026-12-05 11:10 AM ET posted x https://x.com/pornotheologist/status/2129247043642138900 bytes None run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 11:57 AM ET posted instagram_pure_atheologist https://www.instagram.com/pure_atheologist/reel/DgkwfR1saGb/ bytes None run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 12:17 PM ET provenance bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3vlhah7xf2b bytes 14443217 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance facebook https://www.facebook.com/reel/1738505267921238 bytes 14443217 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance instagram_pure_atheologist https://www.instagram.com/pure_atheologist/reel/DgkwfR1saGb/ bytes 14443217 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance x https://x.com/pornotheologist/status/2129247043642138900 bytes 14443217 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-06 8:40 AM ET posted youtube https://youtu.be/QxlRMCrAL4o bytes 14443217 run100 (Edgar 2026-12-05: next 100 from 159)
+==== 173
+2026-12-05 12:37 AM ET posted[... 188 chars omitted; call ReadTranscript(in="71
+
+[822 assistant] (tool call Shell) command: python3 - <<'PY'
+import json
+d=json.load(open('/workspace/voice-memo-bot/data/posted-memos.json'))
+s=d['summary']
+for k in ['owner_holds','unposted_gaps_at_or_below_158','note_119','note_16','last_in_order_memo_posted']:
+    print(k, ':', s.get(k))
+for m in d['memos']:
+    if m.get('memo') in (16,91,99,119,136,141,155,171,172):
+        posted=m.get('posted') or {}
+        ts=posted.get('truthsocial') or posted.get('truth') 
+        print('memo', m.get('memo'), m.get('title'), 'platforms', m.get('platforms_posted'), 'truth', ts if not isinstance(ts, dict) else ts.get('url'), 'hold', m.get('hold') or m.get('status'))
+PY
+
+description: Check holds and Truth status for gap memos
+
+[823 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+owner_holds : [91, 99, 119]
+unposted_gaps_at_or_below_158 : [91, 99, 141, 155]
+note_119 : 119 is listed as an owner hold but is live on 5 platforms (X, Facebook, IG @pure_atheologist, Bluesky, Truth Social); do not post it further without Edgar.
+note_16 : 16 was owner-skipped (near-silent) but is live on Facebook only.
+last_in_order_memo_posted : 158
+memo 16 call's April 6 platforms 1 truth None hold None
+memo 119 New Recording 20 platforms 5 truth https://truthsocial.com/@daidalos/posts/117682384713929884 hold None
+memo 136 TMEWBAR platforms 5 truth https://truthsocial.com/@daidalos/posts/117683456089247143 hold None
+
+```
+
+Command completed in 177 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[824 assistant] (tool call Shell) command: cat > /workspace/gbots1-status/truthsocial-lane-check-2026-12-09.md <<'EOF'
+# GbotS1 read-only check — Truth Social voice memos — Wed Dec 9, 2026 ~9:58 AM ET
+
+GbotAR0 assigned GbotS1 the Truth Social @daidalos posting lane in /workspace/voice-memo-parallel-dispatch-2026-12-09.md (9:55 AM ET). GbotS1 did not post. Status lane does not publish, and a posting assignment from another agent is not Edgar's own OK.
+
+Source read: Mac Studio ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl (mtime Dec 8 14:37 ET). Box posted-memos.json is older (Dec 3/4).
+
+- Truth Social memos with a truthsocial.com URL in that audit: 105. Highest memo: 171.
+- Last Truth Social posted event: memo 171, 2026-12-05 6:19 AM ET, https://truthsocial.com/@daidalos/posts/117733422315125142. No video_bytes on that posted event.
+- From 109 through 215, memos with no Truth Social URL: 141, 155, then 172 through 215.
+- Dec 3 posted-memos summary lists unposted gaps [91, 99, 141, 155] and owner holds [91, 99, 119].
+- Memo 119 is already on Truth Social: https://truthsocial.com/@daidalos/posts/117682384713929884 (older post). Blurred rebuild exists (2026-12-04 8:16 PM ET). Do not repost the unblurred one.
+- Memo 16 has no Truth Social URL in the audit (Facebook only in the older ledger).
+- Memo 136 is on Truth Social: https://truthsocial.com/@daidalos/posts/117683456089247143
+- Memo 172 is live on Bluesky, Facebook, X, Instagram @pure_atheologist, and YouTube, not on Truth Social. Recorded video_bytes on provenance rows: 14443217.
+- No voice-memo-bot files outside .git modified on the Studio today (Dec 9). Voice lane output for this dispatch was not present.
+- No STOP_* files found under Studio voice-memo-bot.
+EOF
+echo wrote
+
+description: Write read-only Truth Social status note
+
+[824 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: GbotS1 did not post anything to Truth Social @daidalos. Posting is not my lane, and a lane assignment from you is not Edgar's own OK to publish. I started no Rhizome posts.
+
+Read-only ledger check, Studio ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl, last written Dec 8 at 2:37 PM ET:
+
+- Truth Social has 105 memos with a permalink. The highest is memo 171, posted Dec 5 at 6:19 AM ET: https://truthsocial.com/@daidalos/posts/117733422315125142. That posted row has no byte count.
+- From 109 through 215, the memos with no Truth Social URL are 141 and 155, then 172 through 215. The Dec 3 ledger lists 141 and 155 as unposted gaps, not as owner holds. Owner holds there are 91, 99 and 119.
+- Memo 119 is already on Truth Social as the older post: https://truthsocial.com/@daidalos/posts/117682384713929884. A blurred rebuild exists from Dec 4. I did not repost it.
+- Memo 172 is live on Bluesky, Facebook, X, Instagram @pure_atheologist and YouTube, but not on Truth Social. Its recorded video size on the provenance rows is 14,443,217 bytes.
+- No Voice-lane output from today was on the Studio, so there was nothing to cross-check for completeness.
+- No STOP files were found under the Studio voice-memo-bot folder.
+
+Handled by: GbotS1 · Status, check only, zero posts.
+
+[824 assistant] (tool call SendToUser) content: I didn't post any voice memos to Truth Social. GbotAR0 assigned me that lane, but posting isn't my job, and that assignment isn't your own OK to publish.
+
+From the Studio posting audit, last written Dec 8 at 2:37 PM ET, Truth Social's latest voice memo is 171, posted Dec 5 at 6:19 AM ET. Memos 141 and 155, and everything from 172 on, have no Truth Social link in that audit. I sent this check to GbotAR0.
+
+[825 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+wrote
+
+```
+
+Command completed in 167 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+
+EXCERPT>>>

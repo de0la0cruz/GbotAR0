@@ -1,0 +1,859 @@
+```
+======= top-level dirs =======
+agng-cache
+batch
+bsky-split-20261204
+canon
+canon_early.tar
+canon_pull
+canon_pull.tar
+codex
+codex-fb
+codex-ig-edgar
+codex-truth
+copy.log
+copy.sh
+copy2.out
+copy2.sh
+first100_index.tsv
+first100_plan.tsv
+fresh-photos
+gate
+icloud_audio_sha.txt
+icloud_durations.tsv
+ig-caps-7393.tar
+ig-edgar-pos108
+install.log
+list.txt
+next_plan.tsv
+nxc
+nxc.tar
+pack-20261209-vmb1
+pack-more
+photo-pool
+retry-20261209-gbot
+retx-20261205
+safe-packs-20261205
+src
+studio-render
+studio-tx
+studio_chrome.holder.cleared-t3582u-20261126T0757
+studio_local_m4a.tsv
+tx
+tx.log
+tx.py
+tx1.tar
+vm119-blur-rebuild-20261204
+vm_sha.txt
+vmb-resume-20261204
+vmb-run-20261205
+vmb1-fb243-20261209
+yt-regular-20261205
+yt-shorts-20261204
+======= names matching 243-256 under vm-posts, depth-limited =======
+bsky-split-20261204/pos134/SHA256.txt
+canon_pull/2018-01-30 2251 - New Recording 14.txt
+codex-fb/batch/pos248
+codex-fb/batch/pos248/vm248.mp4
+codex-fb/batch/pos249
+codex-fb/batch/pos249/vm249.mp4
+codex-fb/batch/pos252
+codex-fb/batch/pos252/vm252.mp4
+codex-fb/batch/pos254
+codex-fb/batch/pos254/vm254.mp4
+codex-fb/batch/pos256
+codex-fb/batch/pos256/vm256.mp4
+codex-fb/claims.jsonl.bak-pre-retry-20261125053658
+codex-fb/failed-025-028-20261125053729
+codex-fb/fb252.err
+codex-fb/fb252.jsonl
+codex-fb/fb252.pid
+codex-fb/fb252.txt
+codex-fb/fb252_last.txt
+codex-fb/fb252_results.jsonl
+codex-fb/fb254.err
+codex-fb/fb254.jsonl
+codex-fb/fb254.pid
+codex-fb/fb254.txt
+codex-fb/fb254_last.txt
+codex-fb/fb254_results.jsonl
+codex-fb/frontier_live.txt.bak-pre-100-20261125T132533
+codex-fb/frontier_live.txt.bak-t3550u-hold091-20261126T053247
+codex-truth/batch/pos248
+codex-truth/batch/pos248/vm248.mp4
+codex-truth/batch/pos249
+codex-truth/batch/pos249/vm249.mp4
+codex-truth/batch/pos252
+codex-truth/batch/pos252/vm252.mp4
+codex-truth/batch/pos254
+codex-truth/batch/pos254/vm254.mp4
+codex-truth/batch/pos256
+codex-truth/batch/pos256/vm256.mp4
+[... 2613 chars omitted; call ReadTranscript(in="e
+
+[1294 assistant] (tool call Shell) command: python3 - << 'PY'
+import os
+base="/Users/edgardelacruz/tmp/vm-posts"
+hits=[]
+for root, dirs, files in os.walk(base):
+    # stay local tmp
+    rel=os.path.relpath(root, base)
+    depth=0 if rel=="." else rel.count(os.sep)+1
+    if depth>4:
+        dirs[:] = []
+        continue
+    for name in files:
+        low=name.lower()
+        if not (low.endswith(".mp4") or low.endswith(".mov")):
+            continue
+        if "fresh" not in low and "fresh" not in rel.lower():
+            # still record if memo number in name and path looks packed
+            pass
+        # memo numbers of interest
+        interesting=False
+        for m in range(241,259):
+            token=str(m)
+            if token in name or token in rel:
+                interesting=True
+                break
+        if not interesting:
+            continue
+        path=os.path.join(root, name)
+        try:
+            st=os.stat(path)
+        except OSError:
+            continue
+        hits.append((rel, name, st.st_size))
+for rel,name,size in sorted(hits):
+    print(f"{size}\t{rel}/{name}")
+print("hits", len(hits))
+PY
+echo '======= videos dir files for 241+ ======='
+python3 - << 'PY'
+import os
+base="/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos"
+for d in sorted(os.listdir(base)):
+    num=d[2:5] if d.startswith("vm") else ""
+    if not num.isdigit():
+        continue
+    m=int(num)
+    if m<241:
+        continue
+    p=os.path.join(base,d)
+    print("DIR", d)
+    for name in sorted(os.listdir(p)):
+        fp=os.path.join(p,name)
+        if os.path.isfile(fp):
+            print(f"  {os.path.getsize(fp)}\t{name}")
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: List video files for memos 241 through 258
+
+[1295 tool] (tool result Shell, 3498 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+110670	codex-fb/batch/pos248/vm248.mp4
+13938124	codex-fb/batch/pos249/vm249.mp4
+14872146	codex-fb/batch/pos252/vm252.mp4
+11417150	codex-fb/batch/pos254/vm254.mp4
+5219510	codex-fb/batch/pos256/vm256.mp4
+110670	codex-truth/batch/pos248/vm248.mp4
+13938124	codex-truth/batch/pos249/vm249.mp4
+14872146	codex-truth/batch/pos252/vm252.mp4
+11417150	codex-truth/batch/pos254/vm254.mp4
+5219510	codex-truth/batch/pos256/vm256.mp4
+804745	fresh-photos/videos/vm241-facebook/vm241_facebook_fresh.mp4
+1076005	fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4
+13612332	fresh-photos/videos/vm245-x/vm245_x_fresh.mp4
+13619132	fresh-photos/videos/vm246-x/vm246_x_fresh.mp4
+5125665	fresh-photos/videos/vm247-x/vm247_x_fresh.mp4
+166413	fresh-photos/videos/vm248-x/vm248_x_fresh.mp4
+804745	pack-20261209-vmb1/vm241-facebook/vm241_facebook_fresh.mp4
+1076005	pack-20261209-vmb1/vm243-instagram/vm243_instagram_fresh.mp4
+13612332	pack-20261209-vmb1/vm245-x/vm245_x_fresh.mp4
+13619132	pack-20261209-vmb1/vm246-x/vm246_x_fresh.mp4
+5125665	pack-20261209-vmb1/vm247-x/vm247_x_fresh.mp4
+166413	pack-20261209-vmb1/vm248-x/vm248_x_fresh.mp4
+1964023	pack-more/batch/pos241/vm241.mp4
+6206849	pack-more/batch/pos242/vm242.mp4
+2286565	pack-more/batch/pos243/vm243.mp4
+5119225	pack-more/batch/pos244/vm244.mp4
+14320639	pack-more/batch/pos245/vm245.mp4
+11411513	pack-more/batch/pos246/vm246.mp4
+6338674	pack-more/batch/pos247/vm247.mp4
+289018	pack-more/batch/pos248/vm248.mp4
+19743204	pack-more/batch/pos249/vm249.mp4
+13211113	pack-more/batch/pos250/vm250.mp4
+5312425	pack-more/batch/pos251/vm251.mp4
+14872146	pack-more/batch/pos252/vm252.mp4
+6062460	pack-more/batch/pos253/vm253.mp4
+11417150	pack-more/batch/pos254/vm254.mp4
+9813815	pack-more/batch/pos254.bak-aesthetic-rebuilt/vm254.mp4
+25599677	pack-more/batch/pos255/vm255.mp4
+6841968	pack-more/batch/pos256/vm256.mp4
+6546417	pack-more/batch/pos257/vm257.mp4
+4791469	pack-more/batch/pos258/vm258.mp4
+1964023	pack-more/videos/pos241.mp4
+62068
+
+[1296 assistant] (tool call Shell) command: python3 - << 'PY'
+import os
+base="/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos"
+print("ALL fresh video dirs")
+for d in sorted(os.listdir(base)):
+    p=os.path.join(base,d)
+    if not os.path.isdir(p):
+        print("FILE", d)
+        continue
+    mp4s=[]
+    for name in sorted(os.listdir(p)):
+        if name.endswith(".mp4"):
+            mp4s.append(f"{name}:{os.path.getsize(os.path.join(p,name))}")
+    print(d, "; ".join(mp4s) if mp4s else "NO MP4")
+PY
+echo '======= other fresh mp4 outside videos/ and known packs ======='
+python3 - << 'PY'
+import os
+roots=[
+ "/Users/edgardelacruz/tmp/vm-posts",
+ "/Users/edgardelacruz/Desktop/voice-memo-bot",
+]
+for base in roots:
+    if not os.path.isdir(base):
+        print("missing", base)
+        continue
+    for root, dirs, files in os.walk(base):
+        rel=os.path.relpath(root, base)
+        depth=0 if rel=="." else rel.count(os.sep)+1
+        if depth>5:
+            dirs[:] = []
+            continue
+        # skip huge photo pools
+        dirs[:] = [d for d in dirs if d not in ("photo-pool","jpeg","past_frames","sheets","node_modules",".git")]
+        for name in files:
+            if "fresh" in name.lower() and name.lower().endswith(".mp4"):
+                path=os.path.join(root,name)
+                print(os.path.getsize(path), path)
+PY
+echo '======= ledger ======='
+stat -f '%Sm %z %N' -t '%Y-%m-%d %H:%M:%S' "/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl" "/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl"
+date
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inventory all fresh-photo videos and ledger time
+
+[1297 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ALL fresh video dirs
+vm174-youtube vm174_youtube_fresh.mp4:11454360
+vm175-youtube vm175_youtube_fresh.mp4:21512997
+vm177-youtube vm177_youtube_fresh.mp4:447994
+vm178-youtube vm178_youtube_fresh.mp4:3109760
+vm179-youtube vm179_youtube_fresh.mp4:12189909
+vm181-youtube vm181_youtube_fresh.mp4:959013
+vm182-youtube vm182_youtube_fresh.mp4:2443607
+vm183-youtube vm183_youtube_fresh.mp4:3199878
+vm184-youtube vm184_youtube_fresh.mp4:23203106
+vm185-youtube vm185_youtube_fresh.mp4:4279917
+vm186-youtube vm186_youtube_fresh.mp4:1426969
+vm188-youtube vm188_youtube_fresh.mp4:4656085
+vm189-instagram vm189_instagram_fresh.mp4:2822157
+vm189-youtube vm189_youtube_fresh.mp4:5196599
+vm190-instagram vm190_instagram_fresh.mp4:6257790
+vm190-youtube vm190_youtube_fresh.mp4:9499375
+vm191-instagram vm191_instagram_fresh.mp4:553568
+vm191-youtube vm191_youtube_fresh.mp4:1273539
+vm192-instagram vm192_instagram_fresh.mp4:3272478
+vm192-youtube vm192_youtube_fresh.mp4:4565608
+vm193-instagram vm193_instagram_fresh.mp4:3735184
+vm193-youtube vm193_youtube_fresh.mp4:6422943
+vm194-instagram vm194_instagram_fresh.mp4:1329347
+vm194-x vm194_x_fresh.mp4:1827323
+vm194-youtube vm194_youtube_fresh.mp4:1583642
+vm196-facebook vm196_facebook_fresh.mp4:1487876
+vm196-instagram vm196_instagram_fresh.mp4:1211548
+vm196-x vm196_x_fresh.mp4:1312150
+vm196-youtube vm196_youtube_fresh.mp4:1137799
+vm197-facebook vm197_facebook_fresh.mp4:1077345
+vm197-instagram vm197_instagram_fresh.mp4:1527794
+vm197-x vm197_x_fresh.mp4:1391562
+vm197-youtube vm197_youtube_fresh.mp4:1512678
+vm198-facebook vm198_facebook_fresh.mp4:5517132
+vm198-instagram vm198_instagram_fresh.mp4:5761253
+vm198-x vm198_x_fresh.mp4:5597399
+vm198-youtube vm198_youtube_fresh.mp4:7805410
+vm199-facebook vm199_facebook_fresh.mp4:6273207
+vm199-instagram vm199_instagram_fresh.mp4:8761712
+vm199-x vm199_x_fresh.mp4:9129938
+vm199-youtube vm199_youtube_fresh.mp4:10425895
+vm200-facebook vm200_f[... 2727 chars omitted; call ReadTranscript(in="e
+
+[1298 assistant] (tool call Shell) command: ls -1 "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos"
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: List every fresh-photo video directory name
+
+[1298 assistant] (tool call Shell) command: python3 - << 'PY'
+import csv
+rows=[r for r in csv.DictReader(open("/workspace/voice-memo-completeness-2026-12-09/completeness.csv")) if r["section"]=="current_2026-12-09"]
+# status map
+st={}
+for r in rows:
+    st[(int(r["memo"]), r["platform"])]=r["status"]
+plats=["facebook","x","instagram_pure_atheologist","instagram_edgar.dela.cruz","threads","bluesky","youtube","truthsocial"]
+print("memo statuses for 16,91,141,155 and 216-258")
+for m in [16,91,141,155]+list(range(216,259)):
+    bits=[]
+    for p in plats:
+        bits.append(f"{p[:6]}={st.get((m,p),'?')}")
+    print(m, " | ".join(bits))
+PY
+description: Map memo posting status across platforms
+
+[1299 tool] (tool result Shell, 2281 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+vm174-youtube
+vm175-youtube
+vm177-youtube
+vm178-youtube
+vm179-youtube
+vm181-youtube
+vm182-youtube
+vm183-youtube
+vm184-youtube
+vm185-youtube
+vm186-youtube
+vm188-youtube
+vm189-instagram
+vm189-youtube
+vm190-instagram
+vm190-youtube
+vm191-instagram
+vm191-youtube
+vm192-instagram
+vm192-youtube
+vm193-instagram
+vm193-youtube
+vm194-instagram
+vm194-x
+vm194-youtube
+vm196-facebook
+vm196-instagram
+vm196-x
+vm196-youtube
+vm197-facebook
+vm197-instagram
+vm197-x
+vm197-youtube
+vm198-facebook
+vm198-instagram
+vm198-x
+vm198-youtube
+vm199-facebook
+vm199-instagram
+vm199-x
+vm199-youtube
+vm200-facebook
+vm200-instagram
+vm200-x
+vm200-youtube
+vm201-facebook
+vm201-instagram
+vm201-x
+vm201-youtube
+vm203-facebook
+vm203-instagram
+vm203-x
+vm203-youtube
+vm204-facebook
+vm204-instagram
+vm204-x
+vm204-youtube
+vm205-facebook
+vm205-instagram
+vm205-x
+vm205-youtube
+vm206-facebook
+vm206-instagram
+vm206-x
+vm206-youtube
+vm207-facebook
+vm207-instagram
+vm207-x
+vm207-youtube
+vm208-facebook
+vm208-instagram
+vm208-x
+vm208-youtube
+vm209-facebook
+vm209-instagram
+vm209-x
+vm209-youtube
+vm210-facebook
+vm210-x
+vm210-youtube
+vm211-facebook
+vm211-instagram
+vm211-x
+vm211-youtube
+vm212-facebook
+vm212-instagram
+vm212-x
+vm212-youtube
+vm213-facebook
+vm213-instagram
+vm213-x
+vm213-youtube
+vm214-facebook
+vm214-instagram
+vm214-x
+vm214-youtube
+vm215-facebook
+vm215-instagram
+vm215-x
+vm215-youtube
+vm216-facebook
+vm216-instagram
+vm216-x
+vm216-youtube
+vm218-facebook
+vm218-instagram
+vm218-x
+vm221-facebook
+vm221-instagram
+vm221-x
+vm221-youtube
+vm224-facebook
+vm224-instagram
+vm224-x
+vm224-youtube
+vm226-facebook
+vm226-instagram
+vm226-x
+vm226-youtube
+vm227-facebook
+vm227-instagram
+vm227-x
+vm227-youtube
+vm228-facebook
+vm228-instagram
+vm228-x
+vm229-facebook
+vm229-instagram
+vm229-x
+vm230-facebook
+vm230-instagram
+vm230-x
+vm232-facebook
+vm232-instagram
+vm232-x
+vm233-facebook
+vm233-instagram
+vm233-x
+vm234-facebook
+vm234-x
+vm235-facebook
+vm235-instagram
+vm235-x
+vm236-facebook
+vm236-instagram
+vm236-x
+vm237-facebook
+vm237-x
+
+[1300 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+memo statuses for 16,91,141,155 and 216-258
+16 facebo=live | x=not posted | instag=not posted | instag=not posted | thread=not posted | bluesk=not posted | youtub=not posted | truths=not posted
+91 facebo=not posted | x=not posted | instag=not posted | instag=not posted | thread=not posted | bluesk=not posted | youtub=not posted | truths=not posted
+141 facebo=not posted | x=not posted | instag=not posted | instag=not posted | thread=not posted | bluesk=not posted | youtub=not posted | truths=not posted
+155 facebo=not posted | x=not posted | instag=not posted | instag=not posted | thread=not posted | bluesk=not posted | youtub=not posted | truths=not posted
+216 facebo=live | x=live | instag=live | instag=not posted | thread=not posted | bluesk=live | youtub=not posted | truths=not posted
+217 facebo=held | x=held | instag=held | instag=held | thread=held | bluesk=held | youtub=held | truths=held
+218 facebo=live | x=live | instag=live | instag=not posted | thread=not posted | bluesk=live | youtub=not posted | truths=not posted
+219 facebo=held | x=held | instag=held | instag=held | thread=held | bluesk=held | youtub=held | truths=held
+220 facebo=held | x=held | instag=held | instag=held | thread=held | bluesk=held | youtub=held | truths=held
+221 facebo=live | x=live | instag=live | instag=not posted | thread=not posted | bluesk=live | youtub=not posted | truths=not posted
+222 facebo=held | x=held | instag=held | instag=held | thread=held | bluesk=held | youtub=held | truths=held
+223 facebo=held | x=held | instag=held | instag=held | thread=held | bluesk=held | youtub=held | truths=held
+224 facebo=live | x=live | instag=live | instag=not posted | thread=not posted | bluesk=live | youtub=not posted | truths=not posted
+225 facebo=held | x=held | instag=held | instag=held | thread=held | bluesk=held | youtub=held | truths=held
+226 facebo=live | x=live | instag=live | instag=not posted | thread=n[... 2566 chars omitted; call ReadTranscript(in="e
+
+[1301 assistant] (tool call Shell, 2181 bytes, first 2 KB) command: echo '======= instagram sidecars ======='
+for f in \
+  "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4.photo.json" \
+  "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm236-instagram/vm236_instagram_fresh.mp4.photo.json" \
+  "/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4.photo.json"
+do
+  echo "-- $f"
+  cat "$f"; echo
+done
+echo '======= youtube 16 ======='
+ls -la /workspace/youtube-vm-2026-12-09 2>&1 | head -20
+ls -la "/Users/edgardelacruz/tmp/vm-posts/yt-regular-20261205" 2>&1 | head
+echo '======= gaps 16 91 141 155 files ======='
+python3 - << 'PY'
+import os
+base="/Users/edgardelacruz/tmp/vm-posts"
+need={"016","16","091","91","141","155"}
+for root, dirs, files in os.walk(base):
+    rel=os.path.relpath(root, base)
+    depth=0 if rel=="." else rel.count(os.sep)+1
+    if depth>3:
+        dirs[:]=[]
+        continue
+    dirs[:] = [d for d in dirs if d not in ("photo-pool","past_frames","jpeg","sheets")]
+    for name in list(dirs)+files:
+        low=name.lower()
+        if any(tok in low for tok in ("pos016","pos091","pos141","pos155","vm016","vm091","vm141","vm155","vm16","vm91")):
+            p=os.path.join(root,name)
+            kind="dir" if os.path.isdir(p) else "file"
+            size="" if kind=="dir" else os.path.getsize(p)
+            print(kind, size, os.path.relpath(p, base))
+PY
+echo '======= fresh ledger memo < 174 or gaps ======='
+awk -F'\t' 'NR==1 || $2==16 || $2==91 || $2==141 || $2==155 || $2==241 || $2==243 {print}' "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_ledger.tsv"
+echo '======= fb243 still there ======='
+stat -f '%Sm %z %N' -t '%Y-%m-%d %H:%M:%S' "/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4"
+echo '======= posting ledger ======='
+stat -f '%Sm %z %N' -t '%Y-%m-%d %H:%M:%S' "/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+date
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Instagram pack targets and older gap vi
+
+[1302 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= instagram sidecars =======
+-- /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4.photo.json
+{
+ "memo": 243,
+ "platform": "instagram_pure_atheologist",
+ "photo_uuid": "09923CC9-054C-4CCF-BCC8-A441BB8E36CF",
+ "theme": "art",
+ "scene": "man with frustrated expression",
+ "audio_from": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4",
+ "rendered_et": "2026-12-08 13:07:31 ET",
+ "rule": "fresh never-used thematic photo per post (Edgar 2026-12-06)"
+}
+-- /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm236-instagram/vm236_instagram_fresh.mp4.photo.json
+{
+ "memo": 236,
+ "platform": "instagram_pure_atheologist",
+ "photo_uuid": "89953BB2-1B02-4A69-B3A5-B047AF25B707",
+ "theme": "places",
+ "scene": "empty theater stage",
+ "audio_from": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos236/vm236.mp4",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm236-instagram/vm236_instagram_fresh.mp4",
+ "rendered_et": "2026-12-08 13:02:35 ET",
+ "rule": "fresh never-used thematic photo per post (Edgar 2026-12-06)"
+}
+-- /Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4.photo.json
+{
+ "memo": 243,
+ "platform": "facebook",
+ "photo_uuid": "2C2F0BD2-E13F-4048-88C5-0354794DDF3A",
+ "theme": "art",
+ "scene": "abstract expressionist painting",
+ "audio_from": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4",
+ "rendered_et": "2026-12-09 10:30:04 ET",
+ "bytes": 1731328,
+ "sha256": "9c38a7e147e9aeeb71eb8fbf06f534354d337e54bf5136b2f83170a7895640dc",
+ "duration_s": 27.67,
+ "rule": "fresh never-used thematic photo per post (Edgar 2026-12-06)",
+ "note": "plan.json had no 243:facebook sl[... 3334 chars omitted; call ReadTranscript(in="e
+
+[1303 assistant] (tool call Shell) command: ls -la /workspace/youtube-vm-2026-12-09 2>&1
+echo '======= box fresh-looking vm files today ======='
+find /workspace -maxdepth 3 -type f \( -name '*fresh*.mp4' -o -name 'vm016*' -o -name '*243*facebook*' \) -printf '%TY-%Tm-%Td %TH:%TM %s %p\n' 2>/dev/null | sort
+echo '======= instagram sidecar platforms ======='
+python3 - << 'PY'
+import csv
+# sizes of instagram dirs? skip
+print("ok")
+PY
+
+description: Check box for YouTube 16 fresh videos
+
+[1303 assistant] (tool call Shell) command: python3 - << 'PY'
+import os, json
+base="/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos"
+for d in sorted(os.listdir(base)):
+    p=os.path.join(base,d)
+    if not os.path.isdir(p):
+        continue
+    for name in os.listdir(p):
+        if name.endswith(".photo.json"):
+            o=json.load(open(os.path.join(p,name)))
+            memo=o.get("memo")
+            try:
+                memo=int(memo)
+            except Exception:
+                pass
+            if isinstance(memo,int) and (memo>=216 or memo in (16,91,141,155)):
+                vid=None
+                for n2 in os.listdir(p):
+                    if n2.endswith(".mp4"):
+                        vid=os.path.getsize(os.path.join(p,n2))
+                print(f"{memo}\t{o.get('platform')}\t{vid}\t{d}/{name}\t{o.get('rendered_et')}")
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read platform labels on fresh-photo sidecars
+
+[1304 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 10648
+drwxr-xr-x    2 box box    4096 Dec  9 10:04 .
+drwxr-xr-x. 324 box box  110592 Dec  9 10:28 ..
+-rw-r--r--    1 box box  680358 Dec  9 10:03 77DAFE2F-F382-427C-A297-1AE173675A0B.jpg
+-rw-r--r--    1 box box  670283 Dec  9 10:03 91F93155-EDEB-451F-8704-B35C52493778.jpg
+-rw-r--r--    1 box box   96447 Dec  9 10:04 regular_frame.jpg
+-rw-r--r--    1 box box   53362 Dec  9 10:04 short_frame.jpg
+-rw-r--r--    1 box box     395 Dec  9 10:03 vm016-caption.txt
+-rw-r--r--    1 box box 4830993 Dec  9 10:03 vm016_youtube_regular.mp4
+-rw-r--r--    1 box box 4433713 Dec  9 10:04 vm016_youtube_short.mp4
+======= box fresh-looking vm files today =======
+2026-12-04 13:54 2709 /workspace/regex/CANON_TXT.20261125.v2/0011243__caption-facebook-01__c86cd9b0a957.txt
+2026-12-09 10:03 395 /workspace/youtube-vm-2026-12-09/vm016-caption.txt
+2026-12-09 10:03 4830993 /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4
+2026-12-09 10:04 4433713 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+======= instagram sidecar platforms =======
+ok
+
+```
+
+Command completed in 526 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1305 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+216	facebook	1593858	vm216-facebook/vm216_facebook_fresh.mp4.photo.json	2026-12-07 10:55:19 ET
+216	instagram_pure_atheologist	1443344	vm216-instagram/vm216_instagram_fresh.mp4.photo.json	2026-12-07 14:02:03 ET
+216	x	2035044	vm216-x/vm216_x_fresh.mp4.photo.json	2026-12-07 11:09:51 ET
+216	youtube	1715779	vm216-youtube/vm216_youtube_fresh.mp4.photo.json	2026-12-08 13:02:24 ET
+218	facebook	9715102	vm218-facebook/vm218_facebook_fresh.mp4.photo.json	2026-12-07 11:10:23 ET
+218	instagram_pure_atheologist	14792677	vm218-instagram/vm218_instagram_fresh.mp4.photo.json	2026-12-07 20:18:15 ET
+218	x	11950890	vm218-x/vm218_x_fresh.mp4.photo.json	2026-12-07 11:20:05 ET
+221	facebook	3375898	vm221-facebook/vm221_facebook_fresh.mp4.photo.json	2026-12-07 13:01:46 ET
+221	instagram_pure_atheologist	3338857	vm221-instagram/vm221_instagram_fresh.mp4.photo.json	2026-12-07 20:23:53 ET
+221	x	4647263	vm221-x/vm221_x_fresh.mp4.photo.json	2026-12-07 13:16:28 ET
+221	youtube	4618028	vm221-youtube/vm221_youtube_fresh.mp4.photo.json	2026-12-08 13:02:54 ET
+224	facebook	10257561	vm224-facebook/vm224_facebook_fresh.mp4.photo.json	2026-12-07 13:17:07 ET
+224	instagram_pure_atheologist	10728397	vm224-instagram/vm224_instagram_fresh.mp4.photo.json	2026-12-07 20:25:54 ET
+224	x	14096944	vm224-x/vm224_x_fresh.mp4.photo.json	2026-12-07 13:44:55 ET
+224	youtube	18967379	vm224-youtube/vm224_youtube_fresh.mp4.photo.json	2026-12-08 13:04:57 ET
+226	facebook	22022966	vm226-facebook/vm226_facebook_fresh.mp4.photo.json	2026-12-07 13:50:28 ET
+226	instagram_pure_atheologist	19133929	vm226-instagram/vm226_instagram_fresh.mp4.photo.json	2026-12-07 20:29:12 ET
+226	x	18912237	vm226-x/vm226_x_fresh.mp4.photo.json	2026-12-07 14:01:41 ET
+226	youtube	17709037	vm226-youtube/vm226_youtube_fresh.mp4.photo.json	2026-12-08 13:06:51 ET
+227	facebook	3696273	vm227-facebook/vm227_facebook_fresh.mp4.photo.json	2026-12-07 14:01:57 ET
+227	instagram_pure_atheolo[... 1551 chars omitted; call ReadTranscript(in="e
+
+[1306 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+for p in [
+ "/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl",
+ "/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl",
+]:
+    hits=[]
+    with open(p) as f:
+        for line in f:
+            if '"memo": 243' in line or '"memo":243' in line or '"item": "vm243"' in line or '"item":"vm243"' in line:
+                o=json.loads(line)
+                hits.append((o.get("ts_et"), o.get("event") or o.get("status"), o.get("platform"), o.get("url") or o.get("permalink")))
+    print(p, "hits", len(hits))
+    for h in hits:
+        print(" ", h)
+PY
+stat -f '%Sm %z %N' -t '%Y-%m-%d %H:%M:%S' "/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl" "/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl"
+# confirm no threads/bluesky/truth fresh names
+ls -1 "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos" | grep -E 'bluesky|threads|truth|edgar' || echo 'no bluesky/threads/truth/edgar fresh dirs'
+# youtube 218
+ls -d "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm218-youtube" 2>&1 || true
+date
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check whether memo 243 was posted and missing platform packs
+
+[1306 assistant] (tool call Shell) command: stat -c '%y %s %n' /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=nw=1 /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4
+echo '--- short ---'
+ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=nw=1 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+sha256sum /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+
+description: Verify YouTube memo 16 video files on box
+
+[1307 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl hits 1
+  ('2026-12-05 9:32 PM ET', 'posted', 'bluesky', 'https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xrqejleu2i')
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl hits 1
+  ('Sat Dec 05, 9:32 PM ET', 'POSTED', 'bluesky', 'https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xrqejleu2i')
+2026-12-09 10:24:02 1568945 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+2026-12-09 10:24:02 415747 /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+no bluesky/threads/truth/edgar fresh dirs
+ls: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm218-youtube: No such file or directory
+Wed Dec  9 10:31:00 EST 2026
+
+```
+
+Command completed in 129 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1308 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-09 10:03:45.044251210 -0500 4830993 /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4
+2026-12-09 10:04:17.756207110 -0500 4433713 /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+codec_type=video
+width=1920
+height=1080
+codec_type=audio
+duration=112.800998
+--- short ---
+codec_type=video
+width=1080
+height=1920
+codec_type=audio
+duration=112.800998
+a4423b0bda2852d5f6f4939fe072c7fb3f99b95eec68ede576e3530bc607d232  /workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4
+1cb98d8f449045ca215c9711489f3f744f64d5e7a16e046bc448a07b0442a1b3  /workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+
+```
+
+Command completed in 864 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1309 assistant] (tool call Shell, 2583 bytes, first 2 KB) command: mkdir -p /workspace/voice-memo-completeness-2026-12-09
+cat > /workspace/voice-memo-completeness-2026-12-09/PACKED-NEXT-20261209-1031.md << 'EOF'
+# Packed fresh-photo videos for next unposted voice memos
+
+Read-only check, Dec 9, 2026 ~10:31 AM ET. Nothing rendered, posted, or changed. Studio Chrome not used. Posting ledgers still last written Dec 9 10:24 AM ET.
+
+A packed fresh-photo video means a `*_fresh.mp4` whose sidecar names that platform. Older `pack-more` / `codex-fb` files are source videos, not fresh-photo packs.
+
+## Facebook, starting at 243
+
+| Memo | Platform | Packed fresh-photo video | Bytes | Where |
+|---|---|---|---|---|
+| 243 | Facebook | yes | 1,731,328 | ~/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4, rendered 10:30:04 ET, 27.67 s, 1080x1080, sha256 9c38a7e147e9aeeb71eb8fbf06f534354d337e54bf5136b2f83170a7895640dc. Not posted. plan.json still has no 243:facebook slot. |
+| 245 | Facebook | no | | |
+| 246 | Facebook | no | | |
+| 247 | Facebook | no | | |
+| 248 | Facebook | no | | |
+| 249 | Facebook | no | | |
+| 250 | Facebook | no | | |
+| 251 | Facebook | no | | |
+| 253 | Facebook | no | | |
+| 255 | Facebook | no | | |
+| 256 | Facebook | no | | |
+
+Earlier Facebook gaps still unposted: 91 has only an older non-fresh pack; 141 and 155 have transcripts only.
+
+## Other platforms, next unposted from 243, plus earlier next slots
+
+X, still unposted 241 and 243: no X fresh-photo video.
+X 245: yes, 13,612,332 bytes.
+X 246: yes, 13,619,132 bytes.
+X 247: yes, 5,125,665 bytes.
+X 248: yes, 166,413 bytes.
+X 249, 250, 251, 253, 255, 256: no.
+
+Instagram @pure_atheologist 243: yes, 1,076,005 bytes.
+Instagram @pure_atheologist 236: yes, 3,392,610 bytes.
+Instagram @pure_atheologist 234, 237, 238, 239, 241, and 245 onward in the unposted list: no Instagram fresh-photo video.
+
+Instagram @edgar.dela.cruz: no fresh-photo sidecar names this account.
+
+Threads, Bluesky, Truth Social: no fresh-photo directories for those platforms.
+
+YouTube 16: yes, on this computer, regular 4,830,993 bytes and short 4,4
+
+[1309 assistant] (tool call UpdateTrackedTasks) updates: key: CPA-8
+version: 77
+body: Packed-video check for next unposted memos, read-only, about 10:31 AM ET.
+
+Facebook 243 has a packed fresh-photo video: ~/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4, 1,731,328 bytes, rendered 10:30:04 ET, not posted. plan.json still has no 243:facebook slot.
+Facebook 245-251, 253, 255, 256: no Facebook fresh-photo video.
+X packed: 245, 246, 247, 248. X not packed: 241, 243, 249-251, 253, 255, 256.
+IG pure packed: 236, 243.
+YouTube packed: 16 (box), 216, 221, 224, 226, 227. YouTube 218 has no YouTube fresh video.
+No fresh-photo packs labeled for IG edgar, Threads, Bluesky, or Truth Social.
+
+Prior completeness refresh at 10:27 AM ET remains the posted-ledger result.
+Report file: /workspace/voice-memo-completeness-2026-12-09/PACKED-NEXT-20261209-1031.md
+
+[1310 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+wrote
+
+```
+
+Command completed in 210 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1311 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+CPA-8 · version: 78 · [done] Voice-memo posting completeness cross-check
+</cursor_untrusted_data_1337>
+
+[1312 assistant] (tool call SendToAgent, 2059 bytes, first 2 KB) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: Read-only packed-video check, as of 10:31 AM ET. I did not render, post, or use Studio Chrome. The posting ledgers are still last written at 10:24 AM ET.
+
+Facebook memo 243 does have a packed fresh-photo video now. It is at ~/tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4, 1,731,328 bytes, 27.67 seconds, 1080x1080, rendered at 10:30:04 AM ET. SHA-256 is 9c38a7e147e9aeeb71eb8fbf06f534354d337e54bf5136b2f83170a7895640dc. It is not in the posting ledger. plan.json still has no 243:facebook slot. The sidecar says the photo was chosen outside that slot. This is later than the 10:30 AM ET planner check that found no eligible photo left.
+
+Facebook, next unposted from 243:
+- 243: packed fresh-photo video exists
+- 245, 246, 247, 248, 249, 250, 251, 253, 255, 256: no Facebook fresh-photo video
+

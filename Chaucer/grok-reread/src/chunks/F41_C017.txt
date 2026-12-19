@@ -1,0 +1,468 @@
+```
+events [('provenance', 1057), ('posted', 559), ('provenance_correction', 290), ('visibility_change', 161), ('hold', 20), ('blocked', 5), ('packed_poetry_rule', 5), ('verified_live', 3), ('packed', 2), ('caption_added_as_comment', 2), ('visual_check', 2), ('blocker', 2), ('fb173_page_check', 2), ('session_start', 1), ('rebuild', 1), ('silence_check', 1), ('driver_hang', 1), ('session_stop', 1), ('correction', 1), ('caption_add_failed', 1)]
+late rows 160
+late events Counter({'posted': 160})
+2026-12-08 1:59 PM ET posted 212 youtube https://youtu.be/Yo5FNDxE460
+2026-12-08 2:00 PM ET posted 230 instagram_pure_atheologist https://www.instagram.com/reel/Dgss6qFMET6/
+2026-12-08 2:01 PM ET posted 236 x https://x.com/pornotheologist/status/2130377207612690795
+2026-12-08 2:09 PM ET posted 232 instagram_pure_atheologist https://www.instagram.com/reel/DgsuCwZsPle/
+2026-12-08 2:12 PM ET posted 236 facebook https://www.facebook.com/reel/1826564765261237
+2026-12-08 2:13 PM ET posted 237 x https://x.com/pornotheologist/status/2130380117549490181
+2026-12-08 2:13 PM ET posted 213 youtube https://youtu.be/o3okKCVc2e8
+2026-12-08 2:21 PM ET posted 237 facebook https://www.facebook.com/reel/1506957464834937
+2026-12-08 2:21 PM ET posted 233 instagram_pure_atheologist https://www.instagram.com/reel/DgsvTr9MQHK/
+2026-12-08 2:24 PM ET posted 238 x https://x.com/pornotheologist/status/2130382711076298798
+2026-12-08 2:27 PM ET posted 214 youtube https://youtu.be/eK-Uy4it_3Y
+2026-12-08 2:35 PM ET posted 238 facebook https://www.facebook.com/reel/2161868861361997
+2026-12-08 2:35 PM ET posted 235 instagram_pure_atheologist https://www.instagram.com/reel/Dgsw83_M5Gp/
+2026-12-08 2:37 PM ET posted 239 x https://x.com/pornotheologist/status/2130386118180765716
+2026-12-08 2:37 PM ET posted 215 youtube https://youtu.be/VknTUvkcYzw
+=== md tail ===
+- 2026-12-07 10:27 AM ET · memo 193 · youtube · https://youtu.be/txjUymNXRyI ·[... 1999 chars omitted; call ReadTranscript(in="8
+
+[950 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+rows=[]
+for line in Path('data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    line=line.strip()
+    if not line: continue
+    try: rows.append(json.loads(line))
+    except: pass
+posted=defaultdict(set)
+holds=defaultdict(list)
+for r in rows:
+    ev=r.get('event'); m=r.get('memo'); plat=r.get('platform')
+    if ev in ('posted','verified_live') and m is not None and plat:
+        try: posted[plat].add(int(m))
+        except: pass
+    if ev=='hold':
+        holds[plat].append((m, r.get('ts_et'), r.get('note') or r.get('reason')))
+plats=sorted(posted)
+print('HOLDS:')
+for r in rows:
+    if r.get('event')=='hold':
+        print(r.get('ts_et'), r.get('memo'), r.get('platform'), (r.get('note') or r.get('reason') or '')[:180])
+print('\nCOVERAGE 109-260')
+for plat in plats:
+    have=sorted(x for x in posted[plat] if 109<=x<=300)
+    missing=[n for n in range(109,261) if n not in posted[plat]]
+    print(f'{plat}: posted_in_109_300={len(have)} highest={max(have) if have else None} missing_109_260={missing[:40]}{"..." if len(missing)>40 else ""} nmiss={len(missing)}')
+PY
+echo '=== processes posting ==='
+ps -axo pid,etime,command | rg -i 'voice-memo|claude|post_one|seq_memo|bsky|grok' | rg -v 'rg -i' | head -40
+echo '=== edgars life ==='
+ls -la out-review/edgars-life-ep1-3-20261205 | head -30
+echo '=== next queue ==='
+ls -lt data/next-queue.json data/*queue* 2>/dev/null | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Compute remaining voice-memo gaps and holds
+
+[951 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+HOLDS:
+2026-12-05 11:26 AM ET 166 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 169 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 170 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 176 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 180 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 187 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 202 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 217 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 219 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 220 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+2026-12-05 11:26 AM ET 222 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme p[... 2620 chars omitted; call ReadTranscript(in="8
+
+[952 assistant] (tool call Read) path: /Users/edgardelacruz/agent-tools/c5425b1b-133f-4571-9ccd-42631d8693f2.txt
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+offset: 20
+limit: 20
+
+[952 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+rows=[]
+for line in Path('data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    line=line.strip()
+    if not line: continue
+    try: rows.append(json.loads(line))
+    except: pass
+posted=defaultdict(set)
+last={}
+for r in rows:
+    if r.get('event') in ('posted','verified_live') and r.get('memo') is not None and r.get('platform'):
+        try: m=int(r['memo'])
+        except: continue
+        posted[r['platform']].add(m)
+        last[r['platform']]=(r.get('ts_et'), m)
+for plat in sorted(posted):
+    have=sorted(x for x in posted[plat] if x>=109)
+    # next gap from 109
+    missing=[n for n in range(109, 320) if n not in posted[plat]]
+    print(plat, 'last_event', last[plat], 'highest>=109', max(have) if have else None, 'first_missing_from_109', missing[:12], 'count_missing_109_258', sum(1 for n in missing if n<=258))
+PY
+echo '=== life files ==='
+ls -la out-review/edgars-life-ep1-3-20261205/narration out-review/edgars-life-ep1-3-20261205/scripts out-review/edgars-life-ep1-3-20261205/transcripts 2>/dev/null
+echo '=== df ==='
+df -h /System/Volumes/Data | tail -1
+echo '=== chrome ==='
+ps -axo pid,lstart,command | rg 'Google Chrome.app/Contents/MacOS/Google Chrome' | rg -v 'Helper|rg ' | head
+echo '=== lane3 out ==='
+cat ~/tmp/lanes-20261207/tmp-lane3/cyc.out
+echo '=== lane3 script head ==='
+head -c 800 ~/tmp/lanes-20261207/tmp-lane3/cyc.sh
+echo
+ls ~/tmp/lanes-20261207 | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find next unposted memo per platform
+
+[953 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 19 lines not shown ...
+    20|2026-12-05 11:26 AM ET 258 None visual is a Photos '[child]'-tagged still (Nov 25 son-theme pick); SOP section 4 says never show [child]. Held for Edgar's decision; not posted further
+    21|2026-12-05 11:26 AM ET 205 None video 817.05 s is over Bluesky's 600 s maximum (video.bsky.app uploadVideo HTTP 400, verified 11:30 AM ET); never trimmed; awaiting a Bluesky form for over-length video
+    22|
+    23|COVERAGE 109-260
+    24|bluesky: posted_in_109_300=117 highest=246 missing_109_260=[116, 117, 118, 119, 120, 121, 122, 141, 155, 176, 205, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260] nmiss=35
+    25|facebook: posted_in_109_300=88 highest=238 missing_109_260=[109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 141, 155, 176, 180, 187, 195, 202, 217, 219, 220, 222, 223]... nmiss=64
+    26|instagram_pure_atheologist: posted_in_109_300=61 highest=235 missing_109_260=[109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]... nmiss=91
+    27|truthsocial: posted_in_109_300=20 highest=171 missing_109_260=[116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]... nmiss=132
+    28|x: posted_in_109_300=69 highest=239 missing_109_260=[109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148]... nmiss=83
+    29|youtube: posted_in_109_300=99 highest=254 missing_109_260=[119, 141, 155, 166, 169, 170, 176, 180, 187, 202, 2[... 1683 chars omitted; call ReadTranscript(in="8
+
+[954 tool] (tool result Shell, 3206 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+bluesky last_event ('2026-12-05 9:39 PM ET', 246) highest>=109 246 first_missing_from_109 [116, 117, 118, 119, 120, 121, 122, 141, 155, 176, 205, 217] count_missing_109_258 33
+facebook last_event ('2026-12-08 2:35 PM ET', 238) highest>=109 238 first_missing_from_109 [109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120] count_missing_109_258 62
+instagram_pure_atheologist last_event ('2026-12-08 2:35 PM ET', 235) highest>=109 235 first_missing_from_109 [109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120] count_missing_109_258 89
+truthsocial last_event ('2026-12-05 6:19 AM ET', 171) highest>=109 171 first_missing_from_109 [116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127] count_missing_109_258 130
+x last_event ('2026-12-08 2:37 PM ET', 239) highest>=109 239 first_missing_from_109 [109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120] count_missing_109_258 81
+youtube last_event ('2026-12-08 2:37 PM ET', 215) highest>=109 254 first_missing_from_109 [119, 141, 155, 166, 169, 170, 176, 180, 187, 202, 216, 217] count_missing_109_258 51
+=== life files ===
+out-review/edgars-life-ep1-3-20261205/narration:
+total 0
+drwxr-xr-x@ 2 edgardelacruz  staff   64 Dec  5 06:48 .
+drwxr-xr-x@ 6 edgardelacruz  staff  192 Dec  5 06:48 ..
+
+out-review/edgars-life-ep1-3-20261205/scripts:
+total 24
+drwxr-xr-x@ 5 edgardelacruz  staff   160 Dec  5 06:48 .
+drwxr-xr-x@ 6 edgardelacruz  staff   192 Dec  5 06:48 ..
+-rw-r--r--@ 1 edgardelacruz  staff  1263 Dec  5 06:48 ep01-elevenlabs-script.md
+-rw-r--r--@ 1 edgardelacruz  staff  1152 Dec  5 06:48 ep02-elevenlabs-script.md
+-rw-r--r--@ 1 edgardelacruz  staff  1165 Dec  5 06:48 ep03-elevenlabs-script.md
+
+out-review/edgars-life-ep1-3-20261205/transcripts:
+total 0
+drwxr-xr-x@ 2 edgardelacruz  staff   64 Dec  5 06:48 .
+drwxr-xr-x@ 6 edgardelacruz  staff  192 Dec  5 06:48 ..
+=== df ===
+/dev/disk3s5   1.8Ti   1.8Ti    16Gi   100%     11M  171M    6%   /System/Volumes/Data
+=== chrome ===
+=== lane3 out
+
+[955 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+from collections import defaultdict, Counter
+rows=[]
+for line in Path('data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    line=line.strip()
+    if not line: continue
+    try: rows.append(json.loads(line))
+    except: pass
+print('platforms', Counter(r.get('platform') for r in rows if r.get('event') in ('posted','verified_live')))
+posted=defaultdict(set)
+for r in rows:
+    if r.get('event') in ('posted','verified_live','caption_added_as_comment') and r.get('memo') is not None and r.get('platform'):
+        try: posted[r['platform']].add(int(r['memo']))
+        except: pass
+# also posted-memos.json
+pm=json.loads(Path('data/posted-memos.json').read_text())
+print('posted-memos type', type(pm).__name__, list(pm)[:8] if isinstance(pm, dict) else len(pm))
+PY
+echo '=== threads sample ==='
+python3 - <<'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+rows=[]
+for line in Path('/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    try: rows.append(json.loads(line))
+    except: pass
+posted=defaultdict(set)
+for r in rows:
+    if r.get('event') in ('posted','verified_live') and isinstance(r.get('memo'), int) and r.get('platform'):
+        posted[r['platform']].add(r['memo'])
+for plat in ['threads','instagram_edgar.dela.cruz','facebook','x','truthsocial']:
+    s=posted.get(plat,set())
+    miss=[n for n in range(159,250) if n not in s]
+    have=[n for n in range(159,250) if n in s]
+    print(plat,'have159-249',have,'\n  miss',miss)
+PY
+echo '=== chrome pids ==='
+pgrep -lf 'Google Chrome' | head -5 || true
+ps -axo pid,comm | awk '/Chrome/ && !/Helper/ {print}' | head
+echo '=== sop fresh photo note ==='
+ls -lt docs | head -12
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check gaps from memo 159 and Chrome status
+
+[956 tool] (tool result Shell, 3802 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+platforms Counter({'youtube': 204, 'bluesky': 118, 'facebook': 88, 'x': 69, 'instagram_pure_atheologist': 61, 'truthsocial': 20, None: 2})
+posted-memos type dict ['summary', 'memos']
+=== threads sample ===
+threads have159-249 [] 
+  miss [159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249]
+instagram_edgar.dela.cruz have159-249 [] 
+  miss [159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249]
+facebook have159-249 [159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 177, 178, 179, 181, 182, 183, 184, 185, 186, 188, 189, 190, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 218, 221, 224, 226, 227, 228, 229, 230, 232, 233, 234, 235, 236, 237, 238] 
+  miss [176, 180, 187, 195, 202, 217, 219, 220, 222, 223, 225, 231, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249]
+x have159-249 [159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 177, 178, 179, 181, 182, 183, 184, 185, 186, 188, 189, 190, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 218,
+
+[957 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+rows=[]
+for line in Path('data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    try: rows.append(json.loads(line))
+    except: pass
+posted=defaultdict(set)
+for r in rows:
+    if r.get('event') in ('posted','verified_live') and isinstance(r.get('memo'), int) and r.get('platform'):
+        posted[r['platform']].add(r['memo'])
+for plat in ['bluesky','youtube','instagram_pure_atheologist']:
+    s=posted[plat]
+    have=[n for n in range(159,260) if n in s]
+    miss=[n for n in range(159,260) if n not in s]
+    print(plat,'last have', have[-8:], 'miss', miss)
+# threads mentions
+th=[r for r in rows if 'thread' in str(r.get('platform','')).lower()]
+print('thread rows', len(th), 'events', set(r.get('event') for r in th))
+if th:
+    print('last thread', th[-1].get('ts_et'), th[-1].get('memo'), th[-1].get('platform'), th[-1].get('event'))
+PY
+echo '=== apps ==='
+ls /Applications | rg -i 'chrome|claude' || true
+pgrep -lf Chrome | awk '{print $1, $2}' | head
+echo '=== lane status summaries ==='
+for f in ~/tmp/lanes-20261207/lane-*.summary.json; do echo "-- $f"; python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print({k:d[k] for k in list(d)[:12]})" "$f"; done
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Bluesky, YouTube, Threads gaps and lanes
+
+[958 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+bluesky last have [236, 237, 238, 239, 241, 243, 245, 246] miss [176, 205, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259]
+youtube last have [210, 211, 212, 213, 214, 215, 252, 254] miss [166, 169, 170, 176, 180, 187, 202, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253, 255, 256, 257, 258, 259]
+instagram_pure_atheologist last have [226, 227, 228, 229, 230, 232, 233, 235] miss [166, 169, 170, 176, 180, 187, 195, 202, 217, 219, 220, 222, 223, 225, 231, 234, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259]
+thread rows 185 events {'blocked', 'provenance', 'provenance_correction'}
+last thread 2026-12-05 12:27 PM ET 158 threads provenance_correction
+=== apps ===
+Claude.app
+Google Chrome.app
+957 /Applications/Claude.app/Contents/Frameworks/Electron
+2900 /Applications/Claude.app/Contents/Helpers/disclaimer
+2902 /Users/edgardelacruz/Library/Application
+4995 /Applications/Claude.app/Contents/Helpers/disclaimer
+4996 /Users/edgardelacruz/Library/Application
+7624 /Applications/Claude.app/Contents/Helpers/disclaimer
+7625 /Users/edgardelacruz/Library/Application
+7838 /Applications/Claude.app/Contents/Helpers/disclaimer
+7841 /Users/edgardelacruz/Library/Application
+30660 /Applications/Claude.app/Contents/Helpers/disclaimer
+=== lane status summaries ===
+-- /Users/edgardelacruz/tmp/lanes-20261207/lane-1.summary.json
+{'updated': '2026-12-08T23:33:41Z', 'posted_this_run': {'facebook': 12, 'instagram-pure': 12, 'x': 20, 'bluesky': 6, 'youtube': 15}, 'posted_detail': {'041': ['instagram https://www.instagram.com/pure_atheologist/reel/DgqDMePsh6p/', 'facebook https://www.facebook.com/reel/1688358372729100'], '002': ['youtube https://www.yo[... 6724 chars omitted; call ReadTranscript(in="8
+
+[959 assistant] (tool call SendToUser) content: I'm picking the voice-memo lane back up. The Studio is connected again, with about 16 GB free. The last voice-memo posts in the audit are from Dec 8 at 2:37 PM ET: X reached 239, Facebook 238, Instagram @pure_atheologist 235, and YouTube 215. Bluesky's last recorded post is 246, from Dec 5 at 9:39 PM, and Truth Social is still at 171. Threads has nothing recorded after 158.
+
+Nothing is posting voice memos right now, and Chrome isn't running on the Studio. The Edgar's Life lane noted that Chrome shut down around 9:20 AM ET today and is waiting for it to be restarted. I won't restart Chrome myself while that lane is waiting on it.
+
+@GbotAR0 · Relay, once Chrome is back, I'll check each account live before posting anything, so a memo that already went up isn't posted again. After that I'll continue from the next unposted memo on each platform and skip the [child] holds. I'll leave the Studio's Chrome to whichever lane is already using it.
+
+[960 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[961 user] <timestamp>Wednesday, Dec 9, 2026, 9:55 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar put voice-memo posting ahead of Rhizome posting at 9:54 AM ET today. Rhizome posting stays queued behind it. Do not start Rhizome posts.
+
+Your lane, start now, do not wait on another bot: catalog-order voice-memo packing and the next unposted memos, then assemble the combined receipt from every lane's report.
+
+Shared brief: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+
+Check the live posted ledger first and do not repost a memo already live. Memo 99 stays held. Memo 119 only blurred, or skip. Memos 16, 91, and 136 are included. One lane per Chrome profile. Stop a platform on a rate limit or warning. Do not restart old drivers if a STOP file is present. Zero deletions.
+
+Cross-check the completeness lane's output when it exists.
+
+Report back to me: memo number, platform, permalink or why it was not posted, byte count, and which bot handled it. Do not claim a post is up without a permalink or live check.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[963 assistant] (tool call Read) path: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+
+[963 assistant] (tool call ListTrackedTasks) keys: VMB-5
+VMB-14
+include_body: true
+
+[964 tool] (tool result Read, 3662 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting ahead of Rhizome — Dec 9, 2026, 9:54 AM ET
+     2|
+     3|Edgar ordered voice-memo posting ahead of Rhizome posting. Rhizome posting stays queued behind it. Do not start or resume Rhizome posts.
+     4|
+     5|Each named bot works voice-memo posting at the same time as its own lane. No bot waits on another to start.
+     6|
+     7|## Lanes
+     8|
+     9|| Bot | Lane |
+    10||---|---|
+    11|| GbotV1 · Voice | Catalog-order voice-memo pack and the next unposted memos, plus assembling the combined receipt from every lane's report |
+    12|| GbotX1 · Pornotheologist | X @pornotheologist |
+    13|| GbotF1 · Fotos | Instagram @pure_atheologist |
+    14|| GbotM1 · AGNG2 | Instagram @edgar.dela.cruz |
+    15|| GbotR1 · REGEX | Facebook AntiGod NotGod page |
+    16|| GbotE1 · Email | Threads |
+    17|| GbotQ1 · Queue | Bluesky edgarinthemoment |
+    18|| GbotL1 · Latest (also named Latest in AI) | YouTube: each voice memo as its own video plus a Short |
+    19|| GbotS1 · Status | Truth Social @daidalos |
+    20|| Co-parenting aide lane | Completeness cross-check and byte counts of the media each lane posts. Start from the existing ledgers now; do not wait for the posting lanes to finish |
+    21|
+    22|Latest in AI and GbotL1 are the same bot. One lane, not two.
+    23|
+    24|## Rules that still bind
+    25|
+    26|- Check the live posted ledger before posting. Do not repost a memo already live on that platform.
+    27|- Strict catalog order from the next unposted memo on that platform.
+    28|- Memo 99 stays held. Memo 119 only in its blurred version, or skip it. The unblurred material shows a Social Security card and a child's name. Do not take down older 119 posts.
+    29|- Memos 16, 91, and 136 are included. Memo 136 caption: "Tell me everything will be alright".
+    30|- No nudity in visuals. Do not show [child], Samantha, Christine Stevens, Judge Tricia Dare, or Joy Dominick.
+    31|- Captions are verbatim. No hashtags. Anonymize [child], Sama
+
+[965 tool] (tool result ListTrackedTasks, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 1
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 0
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 4
+- id: done
+  label: Done
+  category: completed
+  tasks: 9
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 0
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+
+Tasks:
+VMB-5 [queued] Resume voice-memo posting across all 8 social platforms (zero repeats)
+  version: 157
+  body_first_line: On hold: the Mac Studio went offline at 6:56 AM ET while Truth 172 was mid-post; resumes when GbotAR0 says it's back.
+  owner: Edgar de la Cruz
+  links:
+    - subagent_id: sand-subagent-5f966fb0-d778-e5c0-e8a9-c496b1a6377b
+    - subagent_id: sand-subagent-78cb8bc4-6bd0-2ff3-e729-5cd8e48185c2
+    - subagent_id: sand-subagent-aa1c01f8-b8f4-a687-f129-a098a338c9dc
+VMB-14 [queued] Voice-memo podcast episodes with ElevenLabs voice
+  version: 155
+  body_first_line: The Studio went unreachable at 6:56 AM; the Misha ep1 intro is generated but not downloaded.
+  owner: Edgar de la Cruz
+  links:
+    - subagent_id: sand-subagent-f01bdc4d-1bae-3962-3ca4-ba1668e8c6ca
+
+Bodies:
+<body key="VMB-5">
+On hold: the Mac Studio went offline at 6:56 AM ET while Truth 172 was mid-post; resumes when GbotAR0 says it's back.
+
+6:59 AM Dec 5 state (executor sand-subagent-aa1c01f8-b8f4-a687-f129-a098a338c9dc, last commit 150de27 at 6:52, pushed, Chaucer identical):
+- Root cause of the 6:34 error: a second Chrome (pid 25191, /tmp/edgar-apply-chrome, port 9334, owned by GbotE1's assessments lane 01). NEVER target it. Use Edgar's Chrome pid 8670, DEFAULT profile (named 'Edgar'; Profile 1 is signed out), opened via `Google Chrome --profile-directory=Default --new-window`. Act only on windows you open yourself (last window 1819200809).
+- New files: chrome_pid8670_v2.py, grok_exec_shim_v3.py, post_one_v5.py, precheck_v3.py, seq_memo[... 630 chars omitted; call ReadTranscript(in="8a
+
+[966 assistant] (tool call UpdateTrackedTasks) updates: key: VMB-5
+version: 157
+status: queued
+body: Dec 9 9:55 AM: AR0 assigned this lane catalog-order packing, the next unposted memos, and the combined receipt. Platform posting is split across other bots.
+
+Brief: /workspace/voice-memo-parallel-dispatch-2026-12-09.md. Edgar (via AR0, 9:54 AM Dec 9) put voice-memo posting ahead of Rhizome. Do not start Rhizome.
+
+Lanes: GbotV1 packs and assembles the receipt. X = GbotX1. IG pure = GbotF1. IG edgar = GbotM1. Facebook = GbotR1. Threads = GbotE1. Bluesky = GbotQ1. YouTube = GbotL1. Truth = GbotS1. Completeness = co-parenting aide.
+
+Dec 9 9:52 AM Studio read (connected, ~16 GB free, Chrome not running): last audit posts Dec 8 2:37 PM ET. From 159, Facebook posted through 238 (next gaps 239+ plus holds), X through 239, IG pure through 235, YouTube through 215 with 252/254 also live, Bluesky through 246 (last Dec 5 9:39 PM), Truth still 171. Threads has no posted events after 158. Holds Dec 5 11:26 AM: [child]-tagged 166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 257, 258; 205 over Bluesky length. Memo 99 held. 119 blurred only.
+
+Old Dec 5 hold (Studio offline, Truth 172 in flight) is superseded by later Claude-in-Chrome run100 posts.
+
+Next: build the catalog-order pack/queue from the live ledger, write-forward, no platform posts from this lane if other lanes own them, no Chrome restart, report receipt fields to AR0.
+
+[966 assistant] (tool call CallDynamicTool/Subagent, 3848 bytes, first 2 KB) subagent_type: executor
+description: Pack next voice memos and receipt
+task_ids: VMB-5
+difficulty: 70
+prompt: You are working for GbotV1 · Voice, Edgar de la Cruz's voice-memo posting lane. Today is Wednesday Dec 9, 2026, about 9:55 AM ET.
+
+Read the shared brief first: /workspace/voice-memo-parallel-dispatch-2026-12-09.md on the box.
+
+YOUR LANE ONLY: catalog-order voice-memo packing and identifying the next unposted memos, plus preparing the combined receipt from every lane's report. Platform posting is assigned to other bots: X GbotX1, Instagram @pure_atheologist GbotF1, Instagram @edgar.dela.cruz GbotM1, Facebook GbotR1, Threads GbotE1, Bluesky GbotQ1, YouTube GbotL1, Truth Social GbotS1. Completeness cross-check is the co-parenting aide. Do NOT post to any platform yourself, do NOT start or resume Rhizome posts, do NOT drive or restart Chrome, do NOT restart old drivers.
+
+Canonical repo is on the Mac Studio (machineId 46e57831-ef46-426d-857d-81572bbb9e31) at ~/Desktop/voice-memo-bot. The Studio was connected at 9:52 AM with about 16 GB free. Chrome was not running. The box mirror /workspace/voice-memo-bot is stale (Dec 4); trust the Studio.
+
+Do this:
+1. Check the live posted ledger: data/vm-posting-audit.jsonl, docs/VM-POSTING-AUDIT.md, data/posted-memos.json, and any newer receipts. Also check STOP files under state/control and elsewhere in the repo. If a STOP file is present, do not restart drivers; record it.
+2. Build a catalog-order picture from memo 109 onward (include 16, 91, 136; 99 stays held; 119 only blurred or skip). For each of the 8 platforms, list the next unposted memo in strict catalog order and the gaps below the highest posted memo. Known holds from Dec 5 11:26 AM ([child]-tagged visuals, held for Edgar): 166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 257, 258. Memo 205 is over Bluesky's length limit. Re-read the hold records; do not treat a hold as posted.
+3. Pack the next unposted memos in catalog order as video packs, write-forward only, into a NEW date
+
+[967 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+VMB-5 · version: 158 · [queued] Resume voice-memo posting across all 8 social platforms (zero repeats)
+</cursor_untrusted_data_1337>
+
+[968 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-59021f14-327d-f5f4-0733-e06d8385febe (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task VMB-5 ("Resume voice-memo posting across all 8 social platforms (zero repeats)").
+</cursor_untrusted_data_1337>
+
+[969 assistant] I've started the packing and receipt work. I'll report to GbotAR0 once the ledger check and packs are done.
+

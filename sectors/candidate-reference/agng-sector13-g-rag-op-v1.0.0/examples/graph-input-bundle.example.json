@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "documentClass": "SECTOR13_RASE_GRAPH_INPUT_BUNDLE",
+  "protocol": "AGNG-SECTOR13-G-RAG-OP/1.0.0",
+  "sourceSnapshotSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "raSeRuntimeIdentitySha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "frozenAtUtc": "2026-08-29T00:00:00.000Z",
+  "waves": [
+    {"waveId":"wave-001","manifestSha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","artifactCount":7,"status":"GREEN"},
+    {"waveId":"wave-002","manifestSha256":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","artifactCount":9,"status":"GREEN"}
+  ],
+  "feeds": {
+    "tier1a": {"label":"REGULAR_EXPRESSION_REGISTRY","evidenceClass":"REGISTRY_LEXICAL","bindingSha256":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","artifactIds":["reg:agency"]},
+    "tier1b": {"label":"REGULAR_EXCHANGE","evidenceClass":"EXCHANGE_OCCURRENCE","bindingSha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","artifactIds":["ex:agency"]},
+    "tier2": {"label":"ASTSP","evidenceClass":"ASTSP_STRUCTURAL","bindingSha256":"1111111111111111111111111111111111111111111111111111111111111111","artifactIds":["ast:premise"]},
+    "tier3": {"label":"SSE","evidenceClass":"SSE_RESONANCE_HYPOTHESIS","bindingSha256":"2222222222222222222222222222222222222222222222222222222222222222","artifactIds":["sse:neighbor"]},
+    "tier4": {"label":"SPARK_DATA_INTERFACE","evidenceClass":"SPARK_PROPOSAL","bindingSha256":"3333333333333333333333333333333333333333333333333333333333333333","artifactIds":["spark:candidate"],"authorityClass":"SPARK_CANDIDATE_NONCANONICAL"}
+  },
+  "nodes": [
+    {"id":"reg:agency","kind":"REGISTRY_ENTRY","evidenceClass":"REGISTRY_LEXICAL","citation":{"type":"REGISTRY","sha256":"4444444444444444444444444444444444444444444444444444444444444444","jsonPointer":"/entries/42"},"attributes":{"canonicalSurface":"agency"}},
+    {"id":"ex:agency","kind":"EXCHANGE_ENTRY","evidenceClass":"EXCHANGE_OCCURRENCE","citation":{"type":"ARTIFACT","sha256":"5555555555555555555555555555555555555555555555555555555555555555","artifactId":"exchange-projection-1","relativePath":"02-tier-1b-regular-exchange/projection.json"},"attributes":{"exchangeId":"exchange-agency"}},
+    {"id":"source:one","kind":"SOURCE_REVISION","evidenceClass":"SOURCE_EXPLICIT","citation":{"type":"SOURCE","sha256":"6666666666666666666666666666666666666666666666666666666666666666","revisionId":"revision-one","sourcePath":"canon/one.md","startLine":1,"endLine":20,"startOffset":0,"endOffset":480}},
+    {"id":"chunk:one","kind":"CHUNK","evidenceClass":"SOURCE_EXPLICIT","citation":{"type":"SOURCE","sha256":"7777777777777777777777777777777777777777777777777777777777777777","revisionId":"revision-one","sourcePath":"canon/one.md","startLine":4,"endLine":9,"startOffset":80,"endOffset":240}},
+    {"id":"ast:premise","kind":"AST_NODE","evidenceClass":"ASTSP_STRUCTURAL","citation":{"type":"SOURCE","sha256":"7777777777777777777777777777777777777777777777777777777777777777","revisionId":"revision-one","sourcePath":"canon/one.md","startLine":4,"endLine":6,"startOffset":80,"endOffset":160},"attributes":{"statementKind":"PREMISE"}},
+    {"id":"ast:conclusion","kind":"AST_NODE","evidenceClass":"ASTSP_STRUCTURAL","citation":{"type":"SOURCE","sha256":"7777777777777777777777777777777777777777777777777777777777777777","revisionId":"revision-one","sourcePath":"canon/one.md","startLine":7,"endLine":9,"startOffset":161,"endOffset":240},"attributes":{"statementKind":"CONCLUSION"}},
+    {"id":"sse:neighbor","kind":"SSE_NEIGHBOR","evidenceClass":"SSE_RESONANCE_HYPOTHESIS","citation":{"type":"SOURCE","sha256":"8888888888888888888888888888888888888888888888888888888888888888","revisionId":"revision-two","sourcePath":"canon/two.md","startLine":10,"endLine":15,"startOffset":300,"endOffset":510},"attributes":{"profileId":"active-loopback-profile"}},
+    {"id":"chunk:two","kind":"CHUNK","evidenceClass":"SOURCE_EXPLICIT","citation":{"type":"SOURCE","sha256":"8888888888888888888888888888888888888888888888888888888888888888","revisionId":"revision-two","sourcePath":"canon/two.md","startLine":10,"endLine":15,"startOffset":300,"endOffset":510}},
+    {"id":"spark:candidate","kind":"SPARK_CANDIDATE","evidenceClass":"SPARK_PROPOSAL","citation":{"type":"ARTIFACT","sha256":"9999999999999999999999999999999999999999999999999999999999999999","artifactId":"spark-wave-two-17","relativePath":"05-spark-component/generations/wave-002/spark-17.json"},"attributes":{"status":"PROPOSED_NOT_CANONICAL_NOT_APPROVED"}},
+    {"id":"wave:two","kind":"WAVE_ARTIFACT","evidenceClass":"SOURCE_EXPLICIT","citation":{"type":"ARTIFACT","sha256":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","artifactId":"wave-002-manifest","relativePath":"waves/wave-002/manifest.json"}},
+    {"id":"claim:counter","kind":"CLAIM","evidenceClass":"COUNTERPOINT","citation":{"type":"SOURCE","sha256":"abababababababababababababababababababababababababababababababab","revisionId":"revision-three","sourcePath":"canon/three.md","startLine":2,"endLine":5,"startOffset":30,"endOffset":140}},
+    {"id":"claim:remainder","kind":"CLAIM","evidenceClass":"REMAINDER","citation":{"type":"SOURCE","sha256":"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd","revisionId":"revision-four","sourcePath":"canon/four.md","startLine":1,"endLine":3,"startOffset":0,"endOffset":100}}
+  ],
+  "edges": [
+    {"id":"edge:reg-ex","type":"REGISTRY_PROJECTS_TO_EXCHANGE","from":"reg:agency","to":"ex:agency","evidenceClass":"EXCHANGE_OCCURRENCE","attributes":{"parity":"ONE_TO_ONE"}},
+    {"id":"edge:ex-chunk","type":"OCCURS_IN","from":"ex:agency","to":"chunk:one","evidenceClass":"EXCHANGE_OCCURRENCE","attributes":{}},
+    {"id":"edge:chunk-source","type":"CHUNK_OF","from":"chunk:one","to":"source:one","evidenceClass":"SOURCE_EXPLICIT","attributes":{}},
+    {"id":"edge:ast-chunk","type":"STRUCTURES","from":"ast:premise","to":"chunk:one","evidenceClass":"ASTSP_STRUCTURAL","attributes":{}},
+    {"id":"edge:ast-parent","type":"AST_PARENT_OF","from":"ast:premise","to":"ast:conclusion","evidenceClass":"ASTSP_STRUCTURAL","attributes":{}},
+    {"id":"edge:semantic","type":"SEMANTIC_NEIGHBOR","from":"chunk:one","to":"sse:neighbor","evidenceClass":"SSE_RESONANCE_HYPOTHESIS","attributes":{"similarity":0.82,"modelProfileSha256":"1212121212121212121212121212121212121212121212121212121212121212","semanticClaims":{"truth":false,"identity":false,"implication":false,"contradiction":false,"authority":false}}},
+    {"id":"edge:sse-source","type":"CITES","from":"sse:neighbor","to":"chunk:two","evidenceClass":"SSE_RESONANCE_HYPOTHESIS","attributes":{}},
+    {"id":"edge:spark-reg","type":"CITES","from":"spark:candidate","to":"reg:agency","evidenceClass":"REGISTRY_LEXICAL","attributes":{}},
+    {"id":"edge:spark-ex","type":"CITES","from":"spark:candidate","to":"ex:agency","evidenceClass":"EXCHANGE_OCCURRENCE","attributes":{}},
+    {"id":"edge:spark-ast","type":"CITES","from":"spark:candidate","to":"ast:premise","evidenceClass":"ASTSP_STRUCTURAL","attributes":{}},
+    {"id":"edge:spark-sse","type":"CITES","from":"spark:candidate","to":"sse:neighbor","evidenceClass":"SSE_RESONANCE_HYPOTHESIS","attributes":{}},
+    {"id":"edge:spark-wave","type":"PRODUCED_IN","from":"spark:candidate","to":"wave:two","evidenceClass":"SOURCE_EXPLICIT","attributes":{}},
+    {"id":"edge:counter","type":"COUNTERPOINT_TO","from":"claim:counter","to":"spark:candidate","evidenceClass":"COUNTERPOINT","attributes":{}},
+    {"id":"edge:remainder","type":"REMAINDER_OF","from":"claim:remainder","to":"spark:candidate","evidenceClass":"REMAINDER","attributes":{}}
+  ]
+}

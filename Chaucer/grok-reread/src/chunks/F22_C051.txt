@@ -1,0 +1,569 @@
+- `VOICE-MEMO-GIT-LINK.md` was added in commit `caa7aa0c6` at 10:09 AM ET. It points to `~/Desktop/voice-memo-count-dashboard`, which exists and is a git tree with no remote. The pointer does not name `~/Desktop/voice-memo-bot`.
+- `VM-STARLINK-LINK.md` was added in commit `8d6d4e131` at 10:18 AM ET. It points to `~/Desktop/vm-starlink-link`, which exists. The pointer itself says the work is still in progress: the VM is not on Starlink, and Tailscale on the VM is logged out until you approve the login.
+
+Both commits are only on the Studio branch, which is 2 commits ahead of GitHub. I didn't pull, rebase, or post anything, and I didn't touch Instagram.
+
+[1179 user] <timestamp>Wednesday, Dec 9, 2026, 10:27 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Your AGNG-2 link check is done. Next item, write-forward only: VM-STARLINK-LINK.md still says Tailscale on the VM is logged out. That is stale. The VM is logged in as grok-bot-vm-399293833 at 100.121.226.123. The Mac Studio is advertising 192.168.1.0/24, but that route is not approved, and 192.168.1.1 is still unreachable. Append that correction. Do not pull, rebase, or touch the unrelated AGENTS.md changes. Do not post Instagram. Report the commit if you make one.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1180 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && echo "=== pointer ===" && cat VM-STARLINK-LINK.md && echo && echo "=== git ===" && git status -sb | head -8 && git log -3 --format='%h %ci %s' && echo "=== starlink project ===" && ls -la ~/Desktop/vm-starlink-link && echo "--- README ---" && cat ~/Desktop/vm-starlink-link/README.md && echo "--- status.json ---" && cat ~/Desktop/vm-starlink-link/status.json && echo && echo "=== project log ===" && git -C ~/Desktop/vm-starlink-link log -5 --format='%h %ci %s' && git -C ~/Desktop/vm-starlink-link status -sb | head -8 && echo "=== tailscale local ===" && (command -v tailscale; ls /Applications | grep -i tailscale; /Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | head -30)
+description: Read starlink pointer and verify Tailscale state
+
+[1181 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== pointer ===
+# VM-STARLINK-LINK
+
+Pointer to the standalone project connecting the GbotAR0 VM to Edgar's Starlink home network.
+
+- Project folder (Mac Studio): /Users/edgardelacruz/Desktop/vm-starlink-link
+- Git tree: /Users/edgardelacruz/Desktop/vm-starlink-link/.git
+- RCA and fix attempt: vm-starlink-link/README.md
+- Status page: vm-starlink-link/index.html (data in status.json)
+- Status (Dec 9, 2026): IN PROGRESS. Not complete. VM is not on Starlink; Tailscale client installed on the VM (userspace networking), logged out, awaiting Edgar's login approval.
+
+=== git ===
+## cursor/agng3z-c0-g0-reoffer-claim-plan-8765...origin/cursor/agng3z-c0-g0-reoffer-claim-plan-8765 [ahead 2]
+ M AGENTS.md
+ M WORKFLOWS/agng-sector13-g-rag-op-constitutional-v2.7.0-cerg-full-run-product/src/agng_grag_op/__pycache__/__init__.cpython-312.pyc
+ M WORKFLOWS/agng-sector13-g-rag-op-constitutional-v2.7.0-cerg-full-run-product/src/agng_grag_op/__pycache__/catalysis.cpython-312.pyc
+ M config/frontier-stack.v1.json
+ M docs/FRONTIER-STACK-UPDATES.md
+ M docs/operations/canons/CANONS.bind.json
+ M docs/operations/canons/README.md
+8d6d4e131 2026-12-09 10:18:29 -0500 Add VM-STARLINK-LINK pointer
+caa7aa0c6 2026-12-09 10:09:27 -0500 Link the voice-memo project git tree to the AGNG2 execution-prompt worktree
+e7ea538d1 2026-12-04 21:48:55 -0500 t15u: ledger mirror_sync block (PARITY Air/box at h108; Mini pending)
+=== starlink project ===
+total 32
+drwxr-xr-x@   6 edgardelacruz  staff   192 Dec  9 10:18 .
+drwx------@ 111 edgardelacruz  staff  3552 Dec  9 10:24 ..
+drwxr-xr-x@  12 edgardelacruz  staff   384 Dec  9 10:18 .git
+-rw-r--r--@   1 edgardelacruz  staff  4558 Dec  9 10:18 README.md
+-rw-r--r--@   1 edgardelacruz  staff  3003 Dec  9 10:18 index.html
+-rw-r--r--@   1 edgardelacruz  staff   464 Dec  9 10:18 status.json
+--- README ---
+# vm-starlink-link
+
+Status: **IN PROGRESS** (not complete). Date: December 9, 2026.
+
+Goal: [... 4191 chars omitted; call ReadTranscript(in="1
+
+[1182 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale; echo "=== status json routes ==="; $TS status --json 2>/dev/null | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+def show(n, label):
+    print(label, n.get("HostName"), n.get("DNSName"), n.get("TailscaleIPs"), "online=", n.get("Online"), "PrimaryRoutes=", n.get("PrimaryRoutes"), "AllowedIPs=", n.get("AllowedIPs"))
+show(d.get("Self",{}), "self")
+for p in (d.get("Peer") or {}).values():
+    if "grok-bot-vm" in (p.get("HostName") or "") or "studio" in (p.get("HostName") or "").lower() or (p.get("PrimaryRoutes")):
+        show(p, "peer")
+'; echo "=== debug prefs advertise? ==="; $TS debug prefs 2>/dev/null | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+for k in ("AdvertiseRoutes","ExitNodeID","ExitNodeIP","RouteAll"):
+    if k in d: print(k, d[k])
+' ; echo "=== ping gateway ==="; ping -c 1 -W 1000 192.168.1.1 2>&1 | tail -3; echo "=== studio route ==="; route -n get default 2>&1 | head -8; echo "=== chain ==="; cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && python3 realtime/chain_cli.py verify 2>&1 | tail -5; echo "=== ledger tip ==="; tail -1 realtime/ledger/cosmos_chain.jsonl | python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); print({k:d.get(k) for k in ("height","index","hash","type","kind") if k in d or True}); print(list(d)[:12])'
+description: Check advertised routes, gateway, and ledger validity
+
+[1183 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== status json routes ===
+self Edgar’s Mac Studio edgars-mac-studio.tail9ff217.ts.net. ['100.82.160.85', 'fd7a:115c:a1e0::82a:a056'] online= True PrimaryRoutes= None AllowedIPs= ['100.82.160.85/32', 'fd7a:115c:a1e0::82a:a056/128']
+peer grok-bot-vm-399293833 grok-bot-vm-399293833.tail9ff217.ts.net. ['100.121.226.123', 'fd7a:115c:a1e0::532a:e27c'] online= True PrimaryRoutes= None AllowedIPs= ['100.121.226.123/32', 'fd7a:115c:a1e0::532a:e27c/128']
+=== debug prefs advertise? ===
+AdvertiseRoutes ['192.168.1.0/24']
+ExitNodeID 
+ExitNodeIP 
+RouteAll True
+=== ping gateway ===
+--- 192.168.1.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 2.639/2.639/2.639/0.000 ms
+=== studio route ===
+   route to: default
+destination: default
+       mask: default
+    gateway: 192.168.1.1
+  interface: en1
+      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500         0 
+=== chain ===
+/Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/chain_cli.py': [Errno 2] No such file or directory
+=== ledger tip ===
+{'height': 186, 'index': None, 'hash': '7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add', 'type': None, 'kind': None}
+['actor', 'chain_id', 'files_touched', 'hash', 'height', 'host', 'prev_hash', 'schema', 'sentence', 'source_ref', 'source_type', 'timestamp_et']
+
+```
+
+Command completed in 181 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1184 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && ls realtime 2>&1 | head -40 && ls realtime/ledger 2>&1 | head && echo "=== find chain ===" && ls realtime/*/chain_cli.py chain_cli.py 2>/dev/null; ls docs/AGENT-INSTRUCTION-CARD.md docs/SOP-REALTIME-AGNG2.md docs/MODUS-OPERANDI.md 2>&1 | head && echo "=== tail ledger sentence ===" && tail -3 realtime/ledger/cosmos_chain.jsonl | python3 -c '
+import json,sys
+for line in sys.stdin:
+    d=json.loads(line)
+    print(d.get("height"), d.get("timestamp_et"), d.get("actor"), d.get("sentence"))
+' && echo "=== ingest ===" && ls realtime/ingest_event.py realtime/sync_service.py 2>&1 && echo "=== sop snippet ledger ===" && grep -n -i "ledger" docs/SOP-REALTIME-AGNG2.md | head -20
+description: Locate chain verifier and recent ledger entries
+
+[1185 tool] (tool result Shell, 2195 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+BACKEND-CONNECTION.json
+README.md
+__pycache__
+discernment_rules.json
+events
+heartbeat_emit.py
+ingest_event.py
+ledger
+state
+sync_service.py
+__pycache__
+chain_cli.py
+cosmos_chain.jsonl
+cosmos_export.json
+=== find chain ===
+realtime/ledger/chain_cli.py
+docs/AGENT-INSTRUCTION-CARD.md
+docs/MODUS-OPERANDI.md
+docs/SOP-REALTIME-AGNG2.md
+=== tail ledger sentence ===
+184 2026-12-09T08:06:11-05:00 agent Agent recorded the Dec 9 harness apply receipts for the box, Studio, Mini, and Air in the frontier stack updates.
+185 2026-12-09T08:06:11-05:00 agent Agent updated the frontier stack registry pins to Codex 0.177.0-alpha.2, Vibe 3.2.1, cursor-agent 2026.12.04-3564be9, and legacy Grok 1.0.109 alpha with Mini on stable 1.0.106.
+186 2026-12-09T08:06:39-05:00 agent Mirrored ledger height 185 to Air, Mini and box with SHA-256 parity.
+=== ingest ===
+realtime/ingest_event.py
+realtime/sync_service.py
+=== sop snippet ledger ===
+14:## 2. Ledger law (every real action, Edgar's or an agent's)
+16:- Append-only. Never edit, reorder or delete a line of `realtime/ledger/cosmos_chain.jsonl`.
+17:- `python3 realtime/ledger/chain_cli.py verify` must print `VALID` before and after every append.
+19:- Cosmos-style export: `python3 realtime/sync_service.py export` -> `realtime/ledger/cosmos_export.json`. This is a local chain, not broadcast to a public network.
+23:2. Copy `realtime/state/agng2-mirror-bundle.tgz` to each mirror; there run `python3 realtime/sync_service.py apply <bundle>`. Apply refuses any ledger that does not extend the local one.
+25:4. Log the sync: `--actor agent --type mirror_sync --sentence "Mirrored ledger height N to Air, Mini and box with SHA-256 parity"`.
+29:`python3 realtime/sync_service.py watch --interval 5` ingests any `realtime/inbox/*.json` event, appends the ledger, refreshes manifest/export, and pushes to local targets listed in `realtime/state/local_targets.json` (e.g. an iCloud folder). Processed events are moved to `realtime/inbox/proce
+
+[1186 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && python3 realtime/ledger/chain_cli.py verify 2>&1 | tail -8 && echo "=== chain help ===" && python3 realtime/ledger/chain_cli.py --help 2>&1 | head -40 && echo "=== ingest help ===" && python3 realtime/ingest_event.py --help 2>&1 | head -30 && echo "=== sync help ===" && python3 realtime/sync_service.py --help 2>&1 | head -30 && echo "=== card head ===" && sed -n '1,80p' docs/AGENT-INSTRUCTION-CARD.md
+description: Read ledger commands and instruction card
+
+[1187 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "status": "VALID",
+  "blocks": 187,
+  "tip_height": 186,
+  "tip_hash": "7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add",
+  "problems": []
+}
+=== chain help ===
+usage: chain_cli.py [-h] [--chain CHAIN]
+                    {init,append,verify,tip,show,export-cosmos} ...
+
+AGNG2 append-only action ledger (Cosmos-style, SHA-256 hash-chained).
+
+Zero dependencies. Python 3.9+.
+
+Every real action (Edgar's or an agent's) becomes ONE block holding ONE dated
+sentence. Blocks are never edited or removed; verification recomputes every
+hash and every prev_hash link from genesis (height 0).
+
+This is a local, append-only hash chain with a Cosmos-SDK-shaped export. It is
+NOT a running Cosmos validator and is NOT broadcast to any public chain.
+
+Usage:
+  chain_cli.py init                                   # create genesis if absent
+  chain_cli.py append --actor edgar --source-type text_message       --sentence "Edgar asked ..." [--files a b] [--source-ref t3669u]
+  chain_cli.py verify                                 # exit 0 = VALID
+  chain_cli.py tip                                    # latest height + hash
+  chain_cli.py show [--last N]
+  chain_cli.py export-cosmos [--out FILE]             # Cosmos-style blocks/txs JSON
+
+positional arguments:
+  {init,append,verify,tip,show,export-cosmos}
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --chain CHAIN
+=== ingest help ===
+usage: ingest_event.py [-h] [--actor {edgar,agent,system}] [--type TYPE]
+                       [--sentence SENTENCE] [--text TEXT]
+                       [--files [FILES ...]] [--ref REF] [--host HOST]
+                       [--discern-only]
+
+Ingest one incoming event into AGNG2 (zero dependencies, Python 3.9+).
+
+Every text message, call, voice memo, document, email or real action becomes:
+  1. one dated single-sentence block on realtime/ledger/cosmos_chain.jsonl,
+  2. one line on realti[... 2940 chars omitted; call ReadTranscript(in="1
+
+[1188 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && python3 - <<'PY'
+import json
+p="realtime/state/manifest.json"
+d=json.load(open(p))
+files=d.get("files") or d
+if isinstance(files, dict):
+    keys=list(files)
+else:
+    keys=files
+print(type(d), list(d)[:8] if isinstance(d, dict) else "list")
+text=json.dumps(d)
+print("VM-STARLINK" in text, "VOICE-MEMO" in text)
+PY
+echo "=== targets ==="
+cat realtime/state/local_targets.json 2>&1 | head -40
+echo "=== lock ==="
+ls -l realtime/ledger/.ledger.lock 2>&1
+echo "=== disk ==="
+df -h /System/Volumes/Data | tail -1
+echo "=== diff stat unrelated ==="
+git diff --stat | head -20
+echo "=== date ==="
+date
+
+description: Check mirror set, targets, and dirty files
+
+[1189 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+<class 'dict'> ['aggregate_sha256', 'files', 'generated_et', 'generated_utc', 'host', 'ledger', 'schema']
+False False
+=== targets ===
+cat: realtime/state/local_targets.json: No such file or directory
+=== lock ===
+-rw-r--r--@ 1 edgardelacruz  staff  0 Dec  4 20:15 realtime/ledger/.ledger.lock
+=== disk ===
+/dev/disk3s5   1.8Ti   1.8Ti    16Gi   100%     11M  167M    6%   /System/Volumes/Data
+=== diff stat unrelated ===
+ AGENTS.md                                          |    4 +
+ .../__pycache__/__init__.cpython-312.pyc           |  Bin 536 -> 536 bytes
+ .../__pycache__/catalysis.cpython-312.pyc          |  Bin 4559 -> 4559 bytes
+ config/frontier-stack.v1.json                      |   72 +-
+ docs/FRONTIER-STACK-UPDATES.md                     |    9 +
+ docs/operations/canons/CANONS.bind.json            |    7 +
+ docs/operations/canons/README.md                   |    2 +
+ .../cache/last_query_stamp                         |    2 +-
+ realtime/events/events.jsonl                       |   73 +
+ realtime/ledger/cosmos_chain.jsonl                 |   77 +
+ realtime/ledger/cosmos_export.json                 | 3611 ++++++++++++++++++++
+ realtime/state/agng2-mirror-bundle.tgz             |  Bin 57826 -> 114234 bytes
+ realtime/state/manifest.json                       |   30 +-
+ 13 files changed, 3860 insertions(+), 27 deletions(-)
+=== date ===
+Wed Dec  9 10:27:39 EST 2026
+
+```
+
+Command completed in 451 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1190 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && echo "=== committed ledger tip ===" && git show HEAD:realtime/ledger/cosmos_chain.jsonl | tail -1 | python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); print(d["height"], d["timestamp_et"], d["sentence"])' && echo "=== working ledger heights after commit ===" && python3 - <<'PY'
+import json,subprocess
+committed=subprocess.check_output(["git","show","HEAD:realtime/ledger/cosmos_chain.jsonl"], text=True).splitlines()
+work=open("realtime/ledger/cosmos_chain.jsonl").read().splitlines()
+print("committed lines", len(committed), "work lines", len(work))
+ch=json.loads(committed[-1])["height"]
+for line in work:
+    d=json.loads(line)
+    if d["height"]>ch:
+        print(d["height"], d["timestamp_et"], d.get("actor"), d.get("source_type"), d["sentence"][:220])
+PY
+echo "=== pointer committed? ==="
+git log -1 --format='%h' -- VM-STARLINK-LINK.md
+git diff -- VM-STARLINK-LINK.md | head
+
+description: See uncommitted ledger blocks before appending
+
+[1191 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== committed ledger tip ===
+109 2026-12-04T21:48:54-05:00 Agent mirrored the batch-1 zip locator commit ecd97f2 at ledger height 108 to the Air and box, both verified PARITY against the Studio manifest, with the locator and zip checksums also copied to their docs folders, and the Mini stayed pending.
+=== working ledger heights after commit ===
+committed lines 110 work lines 187
+110 2026-12-05T16:55:05-05:00 agent verification Agent anchored the agng-cerg-largest-local app chain agng-cerg-largest-local-ledger-1 at height 292 tip ca2d721c795199e2b770c9b43c399385b7880982ce779f6f9cc88a0a25f3d456 into the AGNG2 ledger for journal volume 0001 seal,
+111 2026-12-05T16:56:09-05:00 agent action On 2026-12-05, Claude Code created the agng-cerg-largest-local app as its own git tree with its own app chain and 10,000-word journal, linked it into Edgar's AI Applications, and completed the largest-local singularity r
+112 2026-12-05T16:56:12-05:00 agent verification Agent anchored the agng-cerg-largest-local app chain agng-cerg-largest-local-ledger-1 at height 622 tip 43ae45a0f7c83fec5c1dcb1b70a8a2c16ad9dae25e4d198efbd15609ec0c390d into the AGNG2 ledger for run terminal: singularity
+113 2026-12-05T21:55:17-05:00 agent action On 2026-12-06, Claude wrote a NON_CANONICAL owner-review generation on artificial superintelligence from the SOURCE topology in the agng-cerg-largest-local app, verified its 121 citations, narrated it locally, and built 
+114 2026-12-05T21:55:17-05:00 agent verification Agent anchored the agng-cerg-largest-local app chain agng-cerg-largest-local-ledger-1 at height 654 tip 2f825984188a88a822f9a0a2cc65c486379dd5231fe1dcf7000b0ac3241762e3 into the AGNG2 ledger for ASI generation terminal, 
+115 2026-12-06T08:24:29-05:00 agent verification Agent anchored the agng-cerg-largest-local app chain agng-cerg-largest-local-ledger-1 at height 796 tip e5a2d1004eccddfd4d679c1a431b23b8a0b4579dfcc152[... 2403 chars omitted; call ReadTranscript(in="1
+
+[1192 assistant] (tool call Shell, 2143 bytes, first 2 KB) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && python3 realtime/ledger/chain_cli.py verify && python3 - <<'PY'
+import fcntl, subprocess, os
+lock_path = "realtime/ledger/.ledger.lock"
+lock = open(lock_path, "a")
+fcntl.flock(lock, fcntl.LOCK_EX)
+try:
+    path = "VM-STARLINK-LINK.md"
+    text = open(path).read()
+    marker = "Correction, December 9, 2026, 10:27 AM ET"
+    if marker in text:
+        print("already appended")
+    else:
+        add = """
+## Correction, December 9, 2026, 10:27 AM ET
+
+Write-forward. The status line above is left as written.
+
+- Checked on the Mac Studio: Tailscale lists `grok-bot-vm-399293833` at `100.121.226.123`, and that node is online. The earlier line that Tailscale on the VM is logged out is stale.
+- The Studio's Tailscale preferences advertise `192.168.1.0/24`. The Studio has no primary route for that subnet, so the advertised route is not approved.
+- From the Studio, `192.168.1.1` answered ping. Reachability of `192.168.1.1` from the VM was not retested in this check.
+- The project stays IN PROGRESS. This correction does not mark it complete.
+"""
+        if not text.endswith("\n"):
+            text += "\n"
+        open(path, "w").write(text + add)
+        print("appended")
+finally:
+    fcntl.flock(lock, fcntl.LOCK_UN)
+    lock.close()
+PY
+python3 realtime/ingest_event.py --actor agent --type file_update --ref gbotar0-20261209-1027 --files VM-STARLINK-LINK.md --sentence "Agent appended a write-forward correction to VM-STARLINK-LINK.md: the Studio tailnet lists grok-bot-vm-399293833 at 100.121.226.123 online, the Studio advertises 192.168.1.0/24 without an approved primary route, and the project stays in progress." --host studio
+python3 realtime/ledger/chain_cli.py verify
+echo "=== file tail ==="
+tail -16 VM-STARLINK-LINK.md
+echo "=== tip ==="
+python3 realtime/ledger/chain_cli.py tip
+git diff --stat -- VM-STARLINK-LINK.md
+git status -sb -- VM-STARLINK-LINK.md AGENTS.md
+
+description: Append starlink correction and log led
+
+[1193 tool] (tool result Shell, 3020 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "status": "VALID",
+  "blocks": 187,
+  "tip_height": 186,
+  "tip_hash": "7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add",
+  "problems": []
+}
+appended
+{
+  "height": 187,
+  "hash": "84f0f5afdf1100eea658ca2894463c7400b0ea86e7ccce001b9c3f27d6a69880",
+  "sentence": "Agent appended a write-forward correction to VM-STARLINK-LINK.md: the Studio tailnet lists grok-bot-vm-399293833 at 100.121.226.123 online, the Studio advertises 192.168.1.0/24 without an approved primary route, and the project stays in progress."
+}
+{
+  "status": "VALID",
+  "blocks": 188,
+  "tip_height": 187,
+  "tip_hash": "84f0f5afdf1100eea658ca2894463c7400b0ea86e7ccce001b9c3f27d6a69880",
+  "problems": []
+}
+=== file tail ===
+Pointer to the standalone project connecting the GbotAR0 VM to Edgar's Starlink home network.
+
+- Project folder (Mac Studio): /Users/edgardelacruz/Desktop/vm-starlink-link
+- Git tree: /Users/edgardelacruz/Desktop/vm-starlink-link/.git
+- RCA and fix attempt: vm-starlink-link/README.md
+- Status page: vm-starlink-link/index.html (data in status.json)
+- Status (Dec 9, 2026): IN PROGRESS. Not complete. VM is not on Starlink; Tailscale client installed on the VM (userspace networking), logged out, awaiting Edgar's login approval.
+
+## Correction, December 9, 2026, 10:27 AM ET
+
+Write-forward. The status line above is left as written.
+
+- Checked on the Mac Studio: Tailscale lists `grok-bot-vm-399293833` at `100.121.226.123`, and that node is online. The earlier line that Tailscale on the VM is logged out is stale.
+- The Studio's Tailscale preferences advertise `192.168.1.0/24`. The Studio has no primary route for that subnet, so the advertised route is not approved.
+- From the Studio, `192.168.1.1` answered ping. Reachability of `192.168.1.1` from the VM was not retested in this check.
+- The project stays IN PROGRESS. This correction does not mark it complete.
+=== tip ===
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["VM-STARLINK
+
+[1194 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && git add -- VM-STARLINK-LINK.md && git diff --cached --name-only && git commit -m "Append write-forward correction to VM-STARLINK-LINK.md (VM tailnet node online; subnet route not approved)" -- VM-STARLINK-LINK.md && git log -1 --format='%h %ci %s' && git status -sb -- VM-STARLINK-LINK.md AGENTS.md && python3 realtime/sync_service.py bundle 2>&1 | tail -15 && ls -l realtime/state/agng2-mirror-bundle.tgz && python3 realtime/ledger/chain_cli.py verify | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["status"], d["tip_height"])'
+description: Commit pointer correction and build mirror bundle
+
+[1195 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+VM-STARLINK-LINK.md
+[cursor/agng3z-c0-g0-reoffer-claim-plan-8765 29b4ff35b] Append write-forward correction to VM-STARLINK-LINK.md (VM tailnet node online; subnet route not approved)
+ Committer: Edgar de la Cruz <edgardelacruz@Edgars-Mac-Studio.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 9 insertions(+)
+29b4ff35b 2026-12-09 10:27:57 -0500 Append write-forward correction to VM-STARLINK-LINK.md (VM tailnet node online; subnet route not approved)
+## cursor/agng3z-c0-g0-reoffer-claim-plan-8765...origin/cursor/agng3z-c0-g0-reoffer-claim-plan-8765 [ahead 3]
+ M AGENTS.md
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-mirror-bundle.tgz
+-rw-r--r--@ 1 edgardelacruz  staff  115014 Dec  9 10:27 realtime/state/agng2-mirror-bundle.tgz
+VALID 187
+
+```
+
+Command completed in 811 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1196 assistant] (tool call Shell) command: ls -ld /workspace/ag-ng-2 && cd /workspace/ag-ng-2 && git rev-parse --abbrev-ref HEAD && git log -1 --format='%h %s' && python3 realtime/ledger/chain_cli.py tip && ls VM-STARLINK-LINK.md 2>&1 && df -h /workspace | tail -1
+description: Check box AGNG2 mirror state
+
+[1196 assistant] (tool call Shell) machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+command: df -h /System/Volumes/Data | tail -1; ls -d ~/Desktop/openai-codex-execution-prompt-ag-ng-2 2>&1; if [ -d ~/Desktop/openai-codex-execution-prompt-ag-ng-2 ]; then cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && python3 realtime/ledger/chain_cli.py tip; ls VM-STARLINK-LINK.md 2>&1; fi
+description: Check Mini mirror and free space
+
+[1196 assistant] (tool call Shell) machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+command: hostname; df -h /System/Volumes/Data | tail -1; ls -d ~/Desktop/agng2/ag-ng-2 ~/Desktop/openai-codex-execution-prompt-ag-ng-2 2>&1
+description: Check whether Air mirror is reachable
+
+[1197 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 128
+
+Command output:
+
+```
+drwxr-xr-x 5 box box 4096 Dec  4 13:58 /workspace/ag-ng-2
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+```
+
+Command completed in 182 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1198 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+/dev/disk3s5   460Gi   390Gi    29Gi    94%    7.3M  307M    2%   /System/Volumes/Data
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":[],"hash":"7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add","height":186,"host":"studio","prev_hash":"ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4","schema":"agng2.ledger.block.v1","sentence":"Mirrored ledger height 185 to Air, Mini and box with SHA-256 parity.","source_ref":null,"source_type":"mirror_sync","timestamp_et":"2026-12-09T08:06:39-05:00","timestamp_utc":"2026-12-09T13:06:39Z"}
+ls: VM-STARLINK-LINK.md: No such file or directory
+
+```
+
+Command completed in 135 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1199 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+Edgars-MacBook-Air.local
+/dev/disk3s5   460Gi   357Gi    61Gi    86%    5.6M  644M    1%   /System/Volumes/Data
+ls: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2: No such file or directory
+/Users/edgardelacruz/Desktop/agng2/ag-ng-2
+
+```
+
+Command completed in 172 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1200 assistant] (tool call Shell) command: ls -la /workspace/ag-ng-2; echo "---"; ls /workspace/ag-ng-2/realtime/ledger 2>&1 | head; python3 /workspace/ag-ng-2/realtime/ledger/chain_cli.py tip 2>&1 | head -5; ls /workspace/mirrors 2>&1 | head
+description: Inspect box AGNG2 mirror contents
+
+[1200 assistant] (tool call GetDynamicTools/CopyToBox) toolName: CopyToBox
+
+[1200 assistant] (tool call Shell) machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+command: cd ~/Desktop/agng2/ag-ng-2 && python3 realtime/ledger/chain_cli.py tip && ls VM-STARLINK-LINK.md 2>&1 && git log -1 --format='%h %s' 2>&1 | head
+description: Check Air mirror ledger tip
+
+[1201 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 144
+drwxr-xr-x    5 box box   4096 Dec  4 13:58 .
+drwxr-xr-x. 323 box box 110592 Dec  9 10:18 ..
+-rw-r--r--    1 box box   2618 Dec  4 13:57 INDEX.md
+-rw-r--r--    1 box box   1613 Dec  4 13:57 START-HERE.md
+drwxr-xr-x    2 box box   4096 Dec  9 08:06 config
+drwxr-xr-x    2 box box   4096 Dec  9 08:06 docs
+drwxr-xr-x    5 box box   4096 Dec  4 14:00 realtime
+-rwxr-xr-x    1 box box   8024 Dec  4 13:58 run.exe
+---
+__pycache__
+chain_cli.py
+cosmos_chain.jsonl
+cosmos_export.json
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":[],"hash":"7228fc8878554fcc2591c0205f95515714a1f8743913030a3bd4603d1c362add","height":186,"host":"studio","prev_hash":"ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4","schema":"agng2.ledger.block.v1","sentence":"Mirrored ledger height 185 to Air, Mini and box with SHA-256 parity.","source_ref":null,"source_type":"mirror_sync","timestamp_et":"2026-12-09T08:06:39-05:00","timestamp_utc":"2026-12-09T13:06:39Z"}
+BOX_APPLY_RECEIPT.v1.json
+BOX_APPLY_RECEIPT.v1.json.sha256
+BOX_COPY_RECEIPT.IR.GBOTAR0.20260916T120000Z.v1.json
+BOX_COPY_RECEIPT.IR.GBOTAR0.20260916T120000Z.v1.json.sha256
+BOX_COPY_RECEIPT.v1.json
+BOX_COPY_RECEIPT.v1.json.sha256
+BOX_PREFLIGHT_RECEIPT.v1.json
+BOX_PREFLIGHT_RECEIPT.v1.json.sha256
+BOX_TRANSFER_RECEIPT.IR.GBOTAR0.20260916T115500Z.v1.json
+BOX_TRANSFER_RECEIPT.IR.GBOTAR0.20260916T115500Z.v1.json.sha256
+
+```
+
+Command completed in 245 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+

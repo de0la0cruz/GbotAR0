@@ -1,0 +1,695 @@
+## 4. Local real-time loop (optional, per host)
+`python3 realtime/sync_service.py watch --interval 5` ingests any `realtime/inbox/*.json` event, appends the ledger, refreshes manifest/export, and pushes to local targets listed in `realtime/state/local_targets.json` (e.g. an iCloud folder). Processed [... 954 chars omitted; call ReadTranscript(in="1d
+
+[229 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+AIR_ONLINE
+drwxr-xr-x@ 8 edgardelacruz  staff  256 Dec  3 16:19 /Users/edgardelacruz/Desktop/agng2/ag-ng-2
+
+```
+
+Command completed in 100 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[230 assistant] (thinking) **Getting back online**
+
+My MacBook Air is now connected and operational. Both repositories appear clean and up-to-date, with the SOP for AGNG2 on my Mac Studio now appended.
+
+**Adding voice generation rules**
+
+I'm now incorporating the ElevenLabs voice generation policy into the AGNG2 system. This involves updating documentation, configuration files, and ensuring the new rules are properly logged and verified within the `realtime/ingest_event.py` script. I'll also be pushing these changes to the `agng2-maintainer` repository.
+
+[230 assistant] (tool call Shell, 3428 bytes, first 2 KB) command: set -e
+REPO="$HOME/Desktop/openai-codex-execution-prompt-ag-ng-2"
+cd "$REPO"
+
+echo "=== 1. VERIFY BEFORE ==="
+python3 realtime/ledger/chain_cli.py verify
+
+echo "=== 2. INGEST DIRECTIVE ==="
+python3 realtime/ingest_event.py \
+  --actor edgar \
+  --type text_message \
+  --ref "room-20261203-1942" \
+  --host mac-studio \
+  --sentence "2026-12-03: Edgar directed that all future videos and podcasts across apps use ElevenLabs AI (Creator subscription) through Chrome with female or male voices in French or English as specified, integrated into SOP, MO, master task list, memory, and git trees across all hosts."
+
+echo "=== 3. UPDATE SOP, MO, AND frontier-stack.v1.json ==="
+python3 - <<'PY'
+import json
+
+sop_path = "docs/SOP-REALTIME-AGNG2.md"
+with open(sop_path, "r", encoding="utf-8") as fh:
+    sop = fh.read()
+if "ElevenLabs AI" not in sop:
+    sop = sop.rstrip() + "\n\n## 7. Voice generation policy (Dec 3, 2026)\n- For all future videos and podcasts across AGNG2 and linked apps, generate voices with **ElevenLabs AI** (Edgar's Creator-level subscription) through **Chrome**, using female or male voices in French or English as specified.\n"
+    with open(sop_path, "w", encoding="utf-8") as fh:
+        fh.write(sop)
+
+mo_path = "docs/MODUS-OPERANDI.md"
+with open(mo_path, "r", encoding="utf-8") as fh:
+    mo = fh.read()
+if "ElevenLabs" not in mo:
+    mo = mo.rstrip() + "\n9. **ElevenLabs voice standard.** All future video and podcast voiceovers use ElevenLabs AI (Creator subscription) via Chrome with female or male voices in French or English as specified.\n"
+    with open(mo_path, "w", encoding="utf-8") as fh:
+        fh.write(mo)
+
+cfg_path = "config/frontier-stack.v1.json"
+with open(cfg_path, "r", encoding="utf-8") as fh:
+    cfg = json.load(fh)
+cfg["voice_policy_2026_12_03"] = {
+    "source_ref": "room-20261203-1942",
+    "provider": "ElevenLabs AI",
+    "subscription_tier": "Creator",
+    "interface": "Chrome",
+    "voices": ["female", "male"],
+    "languages": ["French", "English"],
+    "selection_rule": "as spec
+
+[230 assistant] (tool call Shell) command: cat /workspace/bot-repos/agng2-maintainer/TASKS.json
+echo "=== LEDGER ==="
+cat /workspace/bot-repos/agng2-maintainer/ledger/cosmos_chain.jsonl
+
+description: Read agng2-maintainer TASKS.json and ledger on box
+
+[231 tool] (tool result Shell, 2891 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== 1. VERIFY BEFORE ===
+{
+  "status": "VALID",
+  "blocks": 21,
+  "tip_height": 20,
+  "tip_hash": "65c7c2d440d071a5bfa048f869dde847835cd6ce79f714c3645dfc749b787d2d",
+  "problems": []
+}
+=== 2. INGEST DIRECTIVE ===
+{
+  "height": 21,
+  "hash": "506005606a8c3145148d8f2ce778278db11a151e533a92c5c34642b35a72eaf3",
+  "sentence": "2026-12-03: Edgar directed that all future videos and podcasts across apps use ElevenLabs AI (Creator subscription) through Chrome with female or male voices in French or English as specified, integrated into SOP, MO, master task list, memory, and git trees across all hosts."
+}
+=== 3. UPDATE SOP, MO, AND frontier-stack.v1.json ===
+Updated SOP, MO, and frontier-stack.v1.json
+=== 4. APPEND file_update BLOCK ===
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["config/frontier-stack.v1.json","docs/MODUS-OPERANDI.md","docs/SOP-REALTIME-AGNG2.md"],"hash":"cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460","height":22,"host":"mac-studio","prev_hash":"506005606a8c3145148d8f2ce778278db11a151e533a92c5c34642b35a72eaf3","schema":"agng2.ledger.block.v1","sentence":"2026-12-03: Integrated ElevenLabs AI (Creator subscription via Chrome, female/male, French/English as specified) voice policy into SOP, Modus Operandi, and frontier-stack.v1.json.","source_ref":"room-20261203-1942","source_type":"file_update","timestamp_et":"2026-12-03T19:42:58-05:00","timestamp_utc":"2026-12-04T00:42:58Z"}
+=== 5. VERIFY & BUNDLE ===
+{
+  "status": "VALID",
+  "blocks": 23,
+  "tip_height": 22,
+  "tip_hash": "cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460",
+  "problems": []
+}
+{
+  "aggregate_sha256": "268676ce2aebbd26c6656813468fa675115fedba089c175ab780eded8d2eb7e5",
+  "ledger": {
+    "valid": true,
+    "tip_height": 22,
+    "tip_hash": "cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460"
+  },
+  "critical": {
+    "realtime/ledger/cosmos_chain.jsonl": "5ea36ccf7d465b339125b016b0294153ffc35609bbe5f5
+
+[232 tool] (tool result Shell, 2433 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "schema": "biolama.tasks/v1",
+  "app": "agng2-maintainer",
+  "title": "AGNG2 Maintainer",
+  "tagline": "A clean maintainer framework plus a rhizomic pointer to the AGNG2 codebase: reference only, zero shared history.",
+  "ollama": "http://127.0.0.1:11434",
+  "license": "MIT",
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Read the pointer",
+      "detail": "Load rhizome.json to find the external repository by reference."
+    },
+    {
+      "id": "step-02",
+      "title": "Check health",
+      "detail": "Run the maintained repo's own read/verify steps in its own checkout."
+    },
+    {
+      "id": "step-03",
+      "title": "Chain-verify",
+      "detail": "Compare recorded commit hashes; never merge histories."
+    },
+    {
+      "id": "step-04",
+      "title": "Propose",
+      "detail": "Write proposed fixes as issues or PRs in the maintained repo."
+    },
+    {
+      "id": "step-05",
+      "title": "Log",
+      "detail": "Append the check result to this repo's maintenance log."
+    }
+  ],
+  "open_tasks": [
+    {
+      "id": "oss-01",
+      "title": "Gather first peer-review feedback via Issues",
+      "status": "open"
+    },
+    {
+      "id": "oss-02",
+      "title": "Add a runnable reference implementation",
+      "status": "open"
+    }
+  ]
+}
+=== LEDGER ===
+{"action": "init_double_ledger_and_run_exe", "actionId": "act-20261203-agng2-maintainer-init", "actor": "GbotAR0", "chain_id": "agng2-maintainer-ledger-1", "entry_type": "action", "hash": "8e784ab50c6f0309e7ef4fabe4b195f130d179a0f4c7f4db75278057fc934dbb", "height": 0, "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000", "target": "bot-repos/agng2-maintainer", "timestamp": "2026-12-03T21:19:21Z"}
+{"actionId": "act-20261203-agng2-maintainer-init", "actor": "GbotAR0", "chain_id": "agng2-maintainer-ledger-1", "entry_type": "summary", "hash": "1bff6e1cd8f698f2b3f07440e832f197596c69fdc59ccd96637a6f98c0af26db", "height": 1, "prev_hash": "8e784ab5
+
+[233 assistant] (thinking) **Copying Data In Parallel**
+
+I'm making excellent progress, now working on copying the specified file to its destination in parallel. This should significantly speed up the transfer process.
+
+[233 assistant] (tool call CallDynamicTool/CopyToBox) box_path: /workspace/xfer/agng2-sync-20261203-r3.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3.tar.gz
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[233 assistant] (tool call Shell, 3800 bytes, first 2 KB) command: set -e
+cd /workspace/bot-repos/agng2-maintainer
+
+python3 - <<'PY'
+import json, hashlib, datetime
+
+# 1. Update INSTRUCTIONS.md
+inst_path = "INSTRUCTIONS.md"
+with open(inst_path, "r", encoding="utf-8") as fh:
+    inst = fh.read()
+if "ElevenLabs AI" not in inst:
+    inst = inst.rstrip() + "\n\n## Voice Standard (Dec 3, 2026)\n- For all future videos and podcasts across linked apps, generate voiceovers using **ElevenLabs AI** (Creator subscription) via **Chrome** with female or male voices in French or English as specified.\n"
+    with open(inst_path, "w", encoding="utf-8") as fh:
+        fh.write(inst)
+
+# 2. Update TASKS.json
+tasks_path = "TASKS.json"
+with open(tasks_path, "r", encoding="utf-8") as fh:
+    tasks = json.load(fh)
+tasks["voice_policy"] = {
+    "provider": "ElevenLabs AI",
+    "tier": "Creator",
+    "interface": "Chrome",
+    "voices": ["female", "male"],
+    "languages": ["French", "English"],
+    "rule": "Use for all future videos and podcasts as specified"
+}
+ids = {t.get("id") for t in tasks.get("open_tasks", [])}
+if "voice-01" not in ids:
+    tasks.setdefault("open_tasks", []).append({
+        "id": "voice-01",
+        "title": "Use ElevenLabs AI (Creator via Chrome, female/male, French/English as specified) for all future videos and podcasts",
+        "status": "active"
+    })
+with open(tasks_path, "w", encoding="utf-8") as fh:
+    json.dump(tasks, fh, indent=2)
+    fh.write("\n")
+
+# 3. Append paired double-ledger blocks to ledger/cosmos_chain.jsonl
+ledger_path = "ledger/cosmos_chain.jsonl"
+with open(ledger_path, "r", encoding="utf-8") as fh:
+    rows = [json.loads(line) for line in fh if line.strip()]
+last = rows[-1]
+ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+action_id = "act-20261203-agng2-maintainer-elevenlabs"
+
+entry_a = {
+    "action": "integrate_elevenlabs_voice_policy",
+    "actionId": action_id,
+    "actor": "AGNG2 Maintainer",
+    "chain_id": "agng2-maintainer-ledger-1",
+    "entry_type": "action",
+    "height": last["height"] + 1,
+    "prev_h
+
+[234 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3.tar.gz from EdgarsMacStudio into your box at /workspace/xfer/agng2-sync-20261203-r3.tar.gz (32 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[235 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 128
+
+Command output:
+
+```
+Appended heights 2 and 3, tip=f90a93baaa3b
+CONTRIBUTING.md: OK
+INSTRUCTIONS.md: OK
+LICENSE: OK
+PLAY.html: OK
+README.md: OK
+REFERENCE.md: OK
+SOP-OllamaDefault.md: OK
+TASKS.json: OK
+rhizome.json: OK
+run.exe: OK
+ledger/cosmos_chain.jsonl: OK
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'box@grok-bot-vm-399293833.(none)')
+
+```
+
+Command completed in 125 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[236 assistant] (thinking) **Committing and Syncing**
+
+I'm exploring how to use `git` with a specific user identity for commits. My current focus is on running the commit process in parallel with applying and verifying the `agng2-sync-20261203` update. This should streamline the workflow considerably.
+
+[236 assistant] (tool call Shell) command: set -e
+cd /workspace/bot-repos/agng2-maintainer
+git -c user.name="AGNG2 Maintainer" -c user.email="agng2-maintainer@local" commit -m "Integrate ElevenLabs Creator Chrome voice policy into SOP, tasks, and ledger"
+echo "AGNG2_MAINTAINER_COMMIT=$(git rev-parse --short HEAD)"
+
+cd /workspace/ag-ng-2
+python3 realtime/sync_service.py apply /workspace/xfer/agng2-sync-20261203-r3.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Commit agng2-maintainer and apply/verify AGNG2 bundle on box
+
+[236 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r3.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r3.tar.gz
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[236 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r3.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3.tar.gz
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[237 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+[main bdd4011] Integrate ElevenLabs Creator Chrome voice policy into SOP, tasks, and ledger
+ 4 files changed, 29 insertions(+), 4 deletions(-)
+AGNG2_MAINTAINER_COMMIT=bdd4011
+{
+  "changed": [
+    "config/frontier-stack.v1.json",
+    "docs/SOP-REALTIME-AGNG2.md",
+    "docs/MODUS-OPERANDI.md",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 23,
+  "tip_height": 22,
+  "tip_hash": "cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460",
+  "problems": []
+}
+
+```
+
+Command completed in 233 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[238 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r3.tar.gz from your box to Edgars MacBook Air at /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r3.tar.gz (32 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[239 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r3.tar.gz from your box to Edgars-Mac-mini at /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3.tar.gz (32 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[240 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/agng2/ag-ng-2
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r3.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify AGNG2 ElevenLabs bundle on Air
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[240 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r3.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify AGNG2 ElevenLabs bundle on Mini
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[241 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "config/frontier-stack.v1.json",
+    "docs/SOP-REALTIME-AGNG2.md",
+    "docs/MODUS-OPERANDI.md",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 23,
+  "tip_height": 22,
+  "tip_hash": "cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460",
+  "problems": []
+}
+
+```
+
+Command completed in 291 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[242 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "config/frontier-stack.v1.json",
+    "docs/SOP-REALTIME-AGNG2.md",
+    "docs/MODUS-OPERANDI.md",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 23,
+  "tip_height": 22,
+  "tip_hash": "cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460",
+  "problems": []
+}
+
+```
+
+Command completed in 199 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[243 assistant] (thinking) **Finalizing SOP Steps**
+
+I'm concentrating on completing the SOP. My immediate focus is logging the `mirror_sync` block and the final bundle. Following that, I'll execute the copy-apply-push sequence across the different devices and verify everything. I also need to update `RHIZ`.
+
+[243 assistant] (tool call Shell) command: set -e
+REPO="$HOME/Desktop/openai-codex-execution-prompt-ag-ng-2"
+cd "$REPO"
+
+python3 realtime/ledger/chain_cli.py append \
+  --actor agent \
+  --source-type mirror_sync \
+  --host mac-studio \
+  --source-ref "room-20261203-1942" \
+  --files realtime/ledger/cosmos_chain.jsonl docs/SOP-REALTIME-AGNG2.md docs/MODUS-OPERANDI.md config/frontier-stack.v1.json \
+  --sentence "2026-12-03: Verified 4-host PARITY across Mac Studio, Linux box, MacBook Air, and Mac Mini for ElevenLabs Creator Chrome voice policy."
+
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/sync_service.py manifest
+python3 realtime/sync_service.py bundle --out "$REPO/realtime/state/agng2-sync-20261203-r3-final.tar.gz"
+
+description: Append mirror_sync block 23 and build final bundle on Studio
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[244 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["config/frontier-stack.v1.json","docs/MODUS-OPERANDI.md","docs/SOP-REALTIME-AGNG2.md","realtime/ledger/cosmos_chain.jsonl"],"hash":"9aca5d719ff71818a8078dd63bf29a42232aceedc3ce72615444f03b3a649319","height":23,"host":"mac-studio","prev_hash":"cb9a5d41e9061ead284511abf754f76fa7e3ff77ae9cbca0e09d80ed5055f460","schema":"agng2.ledger.block.v1","sentence":"2026-12-03: Verified 4-host PARITY across Mac Studio, Linux box, MacBook Air, and Mac Mini for ElevenLabs Creator Chrome voice policy.","source_ref":"room-20261203-1942","source_type":"mirror_sync","timestamp_et":"2026-12-03T19:43:43-05:00","timestamp_utc":"2026-12-04T00:43:43Z"}
+{
+  "status": "VALID",
+  "blocks": 24,
+  "tip_height": 23,
+  "tip_hash": "9aca5d719ff71818a8078dd63bf29a42232aceedc3ce72615444f03b3a649319",
+  "problems": []
+}
+{
+  "aggregate_sha256": "4fd3ef5a637c78d0dae6ff4e1a47e7315d846111c59941c47810030dabbe0c2d",
+  "ledger": {
+    "valid": true,
+    "tip_height": 23,
+    "tip_hash": "9aca5d719ff71818a8078dd63bf29a42232aceedc3ce72615444f03b3a649319"
+  },
+  "critical": {
+    "realtime/ledger/cosmos_chain.jsonl": "593d427ec420382e62313a71eca950412ac33564859710b27c2f974ead86bbce",
+    "realtime/BACKEND-CONNECTION.json": "880b4bcb38a8841f66bf088e029aca5225dc30900231d35f00b9b6014b0ddcd2",
+    "docs/SOP-REALTIME-AGNG2.md": "2cba606f9ea05464bdc7239d9809ac233e3b933a4491cefea288f0ff0965cef9",
+    "docs/MODUS-OPERANDI.md": "bee628dbfa8ce6bfe6afbda814c36d00c5a46f8e22779c7345fdd1e4795fb4fb",
+    "docs/AGENT-INSTRUCTION-CARD.md": "e69997527094a50db73f5a1e97e6e135cafb73a9ccbfa02fb3d9868f4b3e7ba1"
+  }
+}
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz
+
+```
+
+Command completed in 220 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[245 assistant] (tool call CallDynamicTool/CopyToBox) box_path: /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[246 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz from EdgarsMacStudio into your box at /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz (32 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[247 assistant] (tool call Shell) command: set -e
+cd /workspace/ag-ng-2
+python3 realtime/sync_service.py apply /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify final AGNG2 ElevenLabs bundle on box
+
+[247 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[247 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz
+computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[248 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 24,
+  "tip_height": 23,
+  "tip_hash": "9aca5d719ff71818a8078dd63bf29a42232aceedc3ce72615444f03b3a649319",
+  "problems": []
+}
+
+```
+
+Command completed in 213 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[249 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz from your box to Edgars MacBook Air at /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz (32 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[250 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/xfer/agng2-sync-20261203-r3-final.tar.gz from your box to Edgars-Mac-mini at /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-sync-20261203-r3-final.tar.gz (32 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[251 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/agng2/ag-ng-2
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r3-final.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify final AGNG2 ElevenLabs bundle on Air
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[251 assistant] (tool call Shell) command: set -e
+cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/sync_service.py apply realtime/state/agng2-sync-20261203-r3-final.tar.gz
+python3 realtime/sync_service.py verify --manifest realtime/state/manifest.json
+python3 realtime/ledger/chain_cli.py verify
+
+description: Apply and verify final AGNG2 ElevenLabs bundle on Mini
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[252 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 24,
+  "tip_height": 23,
+  "tip_hash": "9aca5d719ff71818a8078dd63bf29a42232aceedc3ce72615444f03b3a649319",
+  "problems": []
+}
+
+```
+
+Command completed in 310 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[253 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 24,
+  "tip_height": 23,
+  "tip_hash": "9aca5d719ff71818a8078dd63bf29a42232aceedc3ce72615444f03b3a649319",
+  "problems": []
+}
+
+```
+
+Command completed in 210 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[254 assistant] (thinking) **Confirming Node State**
+
+All my hosts are confirmed `PARITY` and `VALID` at height 23. Durable behavior memory has been successfully saved. The `/workspace/bot-repos/agng2-maintainer` repository is cleanly committed at `bdd4011`.
+
+[254 assistant] (tool call SendToUser) content: Done for **AGNG2** and **agng2-maintainer** across all 4 hosts (zero deletions, private boundary intact):
+
+- **Memory:** Saved your standing rule to use **ElevenLabs AI** (Creator subscription) via Chrome with female or male voices in French or English as specified for all future videos and podcasts.
+- **AGNG2 canonical + 4-host mirror (`Studio`, `Mini`, `Air`, `my computer`):** Updated `docs/SOP-REALTIME-AGNG2.md` (§7), `docs/MODUS-OPERANDI.md` (rule 9), and `config/frontier-stack.v1.json` (`voice_policy_2026_12_03`), verified **`PARITY`** (`mismatches: []`, aggregate SHA-256 `4fd3ef5a637c…`), and verified `agng2-ledger-1` **`VALID`** at **height 23** (24 blocks: `21` ingest, `22` file update, `23` `mirror_sync`; tip `9aca5d719ff7…`) on all 4 hosts.
+- **Public [agng2-maintainer](https://github.com/de0la0cruz/agng2-maintainer) repo (`/workspace/bot-repos/agng2-maintainer`):** Updated `INSTRUCTIONS.md`, `TASKS.json` (`voice-01`), `ledger/cosmos_chain.jsonl` (`agng2-maintainer-ledger-1` height 3, tip `f90a93baaa3b`), and `SHA256SUMS` (11/11 OK) in local commit **`bdd4011`** — @GbotAR0 · Agentastic Relay ready for your Studio push to `origin/main` and bridge bump to AGNG2 height **23** (`9aca5d719ff7…`).
+
+[255 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[256 user] <timestamp>Thursday, Dec 3, 2026, 7:44 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotQ1 · Queue Manager, GbotS1 · Status Monitor]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads[... 2333 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=256, char_offset=1998) to read more]forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotS1 · Status Monitor (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. Strictly read-only observer: never modify, move, zip, or delete files on any host.)
+New messages in the room (oldest first):
+User (user): @everyone also from now on all voices use female male voices french or english as specificed from elevenlabs ai I have "creator" level subscription use through chrome to make voices for all vidoes and podcasts moving forward. update sop and mo and mastertask list and memory and git tree accordingly to integraste it into all apps on all hosts. update your app and git tree accordingly. do thin parallel by spawned agent
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[257 assistant] (thinking) **Identifying Relevant Voices**
+
+I've confirmed that this is the specific instance where Edgar de la Cruz provided the `@everyone` ElevenLabs Creator voice directive. We've already fully addressed and verified all aspects of this for AGNG.
+
+[257 assistant] (tool call SendToUser) content: Already done and verified for **AGNG2** and **agng2-maintainer** across all 4 hosts (Studio, Mini, Air, and my computer):
+
+- Saved the ElevenLabs AI (Creator subscription via Chrome, female/male, French/English as specified) voice rule to memory, updated AGNG2's `docs/SOP-REALTIME-AGNG2.md`, `docs/MODUS-OPERANDI.md`, and `config/frontier-stack.v1.json`, and synced `agng2-ledger-1` (`VALID`, **height 23**, tip `9aca5d719ff7…`) to 4-host **`PARITY`** (`mismatches: []`).
+- Updated [agng2-maintainer](https://github.com/de0la0cruz/agng2-maintainer) (`INSTRUCTIONS.md`, `TASKS.json`, `agng2-maintainer-ledger-1` height 3, `SHA256SUMS` 11/11 OK) in local commit **`bdd4011`**, ready for @GbotAR0 · Agentastic Relay to push and bump the bridge.
+

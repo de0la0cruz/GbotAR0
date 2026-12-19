@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:schema:cursor-bounded-hard-pen-work-order:v1",
+  "title": "Cursor bounded hard-pen work order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "taskId", "semanticIdempotencyKey", "cursorEndpointId", "admittingCanonicalRootId", "inputSubjects", "readOnly", "writablePaths", "effectClass", "maximumExternalEffectCount", "custodyEffectAllowed", "handshakeEffectAllowed", "quorumEffectAllowed", "credentialAccessAllowed", "deploymentEffectAllowed", "expiresAtUtc", "oneShot", "requiredTests", "resultReceiptPath", "completionIsAdvisoryUntilCanonicalRootAdmission"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "AGNG_CURSOR_BOUNDED_HARD_PEN_WORK_ORDER"},
+    "taskId": {"type": "string", "minLength": 8},
+    "semanticIdempotencyKey": {"type": "string", "minLength": 8},
+    "cursorEndpointId": {"enum": ["CUR0", "CUR1", "CURSOR"]},
+    "admittingCanonicalRootId": {"enum": ["A0", "C0", "G0"]},
+    "inputSubjects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+      }
+    },
+    "readOnly": {"type": "boolean"},
+    "writablePaths": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "effectClass": {"enum": ["READ_ONLY_REVIEW", "BOUNDED_SOURCE_EDIT", "BOUNDED_TEST_EXECUTION"]},
+    "maximumExternalEffectCount": {"const": 0},
+    "custodyEffectAllowed": {"const": false},
+    "handshakeEffectAllowed": {"const": false},
+    "quorumEffectAllowed": {"const": false},
+    "credentialAccessAllowed": {"const": false},
+    "deploymentEffectAllowed": {"const": false},
+    "expiresAtUtc": {"type": "string", "format": "date-time"},
+    "oneShot": {"const": true},
+    "requiredTests": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "resultReceiptPath": {"type": "string", "minLength": 1},
+    "completionIsAdvisoryUntilCanonicalRootAdmission": {"const": true}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"readOnly": {"const": true}}, "required": ["readOnly"]},
+      "then": {"properties": {"writablePaths": {"maxItems": 0}, "effectClass": {"const": "READ_ONLY_REVIEW"}}}
+    },
+    {
+      "if": {"properties": {"effectClass": {"const": "BOUNDED_SOURCE_EDIT"}}, "required": ["effectClass"]},
+      "then": {"properties": {"readOnly": {"const": false}, "writablePaths": {"minItems": 1}}}
+    }
+  ]
+}

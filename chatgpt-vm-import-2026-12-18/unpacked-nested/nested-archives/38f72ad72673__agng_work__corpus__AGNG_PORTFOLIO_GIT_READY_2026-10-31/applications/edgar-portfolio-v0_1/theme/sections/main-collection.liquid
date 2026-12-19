@@ -1,0 +1,8 @@
+<header class="hero"><div class="eyebrow">Art & editions</div><h1>{{ collection.title | default: 'A place for the work.' | escape }}</h1>{% if collection.description != blank %}<div class="lede">{{ collection.description }}</div>{% endif %}</header>
+{% paginate collection.products by 16 %}<div class="cards">{% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<div class="reading"><h2>The collection is taking shape.</h2><p>Works will appear here when they are ready.</p></div>{% endfor %}</div>{% render 'pagination', paginate: paginate %}{% endpaginate %}
+{% schema %}
+{
+  "name": "Art collection",
+  "settings": []
+}
+{% endschema %}

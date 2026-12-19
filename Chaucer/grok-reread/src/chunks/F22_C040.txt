@@ -1,0 +1,258 @@
+[896 user] <timestamp>Friday, Dec 4, 2026, 7:25 PM (UTC-5)</timestamp>
+<user_query>
+[t9u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+[In reply to t6s3: "The AGNG2 merge is pushed. The Mini's work is merged into the Studio copy, and the result went to GitHub with a normal push at `83dfc954`. The ledger checks out, and the Mini, Air and my computer all match it. There were 6 conflicts, all in the realtime files, and the Studio's newer copies won. The conflict log is in `docs/CONFLICT-LOG-2026-12-04.md`, and the new commit-after-audit SOP is in place too. Some things had to stay on disk: - The Studio has about 300 GB of bulk folders, mostly the REGEX canon, generations and outputs. - The Mini has a 25.5 GB snapshot from Nov 9. - That's too big for GitHub, so neither was pushed. Both are untouched, with nothing deleted. - The court source index is also uncommitted, until it can be encrypted the way you asked. - The Mini is now checked out on its backup branch instead of its old one. Capp0 was already backed up and matched GitHub. Sapp0 has never had a GitHub repo, so there was nowhere to push it."]
+Can you check the 300 gigabyte of bulk folders of the Regex Canon and generation to see whether or not old rhizomes can be so we wanna see is whether there's any duplicates in there, whether anything can be cleaned up, whether it's truly generations or whether it's excess space, whether there's unnecessary media that's very large that should be going elsewhere, and, and if there is, we need to start to separate large old generated media, but if it's Canon and source and needs to stay within it, we just need to find out where 300 gigabytes of space are coming from. The mini has 25 gigabytes of space. Let me know how we can free up more space on the mini. I think all the Grok no it's surprising that, that it has so little. We were at 40 gigabytes earlier, so what did we lose 20 gigabytes on? What do you mean it's too big for GitHub? Create a skeleton and put as much into GitHub as possible. The court source is uncommitted. We'll find a way to, find a way, do some research, ask a Grok T U I terminal in the correct way to encrypt it. all you need to do is just have a password or something. So where should the 200 gigabytes of studio bulk and the 25 gigabytes of the mini snapshot be backed up? Oh, the 20 has a 25 megabyte. So what does a 25 gigabyte snapshot mean? If it's just a snapshot, just zip it up and put it into Google Chrome, I mean Google Drive. And for the regex folders, we're gonna need those. It's supposed to live on the studio as possi, if possible, but we just don't want unnecessary stuff that can either be quarantined or doesn't get used or is so outdated, so old, but I, I'm just surprised by the size. So until we can get a decision on that, I have no thing. So We don't, we don't need a private S A P P zero repo. We need a public S A P P zero repo, but I'm clicking private, but understand that that's public S A P P zero GitHub repo. If it doesn't already have one, search for one and take in its entire contacts and all the apps that it's ever built and put them in there. yes, merge it into the main. So, those were the questions that we had. Grill me on any other further questions in single sentence questions.
+</user_query>
+
+[897 assistant] (thinking) I'm settling on three tasks: a read-only audit of the 300 GB Studio bulk for duplicates and large old media, a check on why Mini's free space dropped from 40 GB to 25 GB, and building a skeleton for the "too big for GitHub" repo that pushes whatever fits.
+
+I'm going through the remaining steps: working out how to encrypt the court source files with a password, which needs Edgar to set the passphrase since it can't go in chat, and keeping the private index out of the repo. I'm also weighing how to archive the 25.5 GB Mini snapshot to Drive, given the disk space limits on Mini and the size of the upload.
+
+I'm turning the public Sapp0 repo into a plan: I'll check whether one already exists and collect all the apps built under it, scanning for secrets and private names before anything gets pushed. I'm also splitting the work into separate tasks, with the merge and Sapp0 handled under AM-5, and treating the Studio bulk audit and the Mini space and Drive snapshot as their own items.
+
+I'm now laying out the follow-up items: a new read-only audit of the Studio bulk storage, a Mini disk-space check with the November snapshot going to Drive, and a note to have AM-5 coordinate with the other executor on the canonical repo. I'm also preparing two questions for Edgar: how he wants the court index passphrase handled, and whether the public Sapp0 repo should leave out private material like Co-Parenting Aide and the court files.
+
+I'm weighing whether to ask Edgar about the Studio duplicate check, but it already seems settled, so I'll set that aside. The open questions are how to handle files over 100 MB in the skeleton (Git LFS or a manifest pointing to Drive), where large old media should be archived once found (a Drive folder or an external drive), and three or four questions in total. I'm leaning toward a multi-step widget for these, since the rules call for decisions to go through one.
+
+I'm sending a short acknowledgment first, since this is a new message. Mini's free space stays above the 5 GB floor at 25 GB, so it doesn't need to be treated as a control-layer emergency. Before creating tasks, I'm checking whether four executors at once is within limits: AM-4 is running, AM-5 is being resumed, and the two new tasks would bring it to four.
+
+[897 assistant] (tool call SendToUser) content: On it. I'm starting four things now: a read-only audit of the Studio's 300 GB, a check on where the Mini's 20 GB went, the merge into main, and setting Sapp0 up as a public repo. A few questions are coming right after this.
+
+[897 assistant] (tool call CreateTrackedTasks) tasks: title: Studio REGEX bulk space audit
+messages: t9u
+body: Auditing where the Studio's ~300 GB of REGEX canon, generations and outputs comes from.
+
+Goal (t9u): read-only audit of Studio untracked bulk in canonical AGNG2 repo (~300 GB): size by folder, duplicates (hash), old generated media vs canon/source, large media that should live elsewhere, quarantine candidates. Zero deletions; report only. Canon/source stays on Studio.
+title: Mini disk space and Nov 9 snapshot archive
+messages: t9u
+body: Checking where the Mini's free space went and archiving the Nov 9 snapshot to Drive.
+
+Goal (t9u): Mini free dropped ~40 GB to ~25 GB; find what grew, list safe ways to free space (report, no deletions). Zip the 25.5 GB Nov 9 snapshot (Mini commit e8266faea9) and upload to Google Drive My Drive/Mini-Archives/ with checksum verification; keep original until Edgar confirms. Respect the Mini's 5 GB floor (stage zip elsewhere if needed).
+
+[898 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t9s0)
+</cursor_untrusted_data_1337>
+
+[899 tool] (tool result CreateTrackedTasks) <cursor_untrusted_data_1337 source="CreateTrackedTasks">
+Created 2 tasks:
+AM-7 · version: 41 · [in-progress] Studio REGEX bulk space audit
+AM-8 · version: 42 · [in-progress] Mini disk space and Nov 9 snapshot archive
+</cursor_untrusted_data_1337>
+
+[901 assistant] (tool call UpdateTrackedTasks) updates: key: AM-5
+version: 29
+add_messages: t8s1
+t9u
+t9s0
+body_edits: old_string: Merged and pushed; waiting on Edgar's calls about bulk storage, the Sapp0 repo and merging into main.
+new_string: Merging AGNG2 into main, setting up a public Sapp0 repo, and pushing a skeleton of the big folders.
+
+Edgar 7:25 PM (t6s4 + t9u): YES normal merge AGNG2 branch into main. Sapp0 repo PUBLIC (he clicked private but said public): look for an existing sapp0 repo first, then gather all Sapp0 content and every app it built into de0la0cruz/sapp0, scrubbed of secrets, private app names (GbotC1/Co-Parenting), court material and private corpus links. Bulk: put as much into GitHub as possible as a skeleton (structure, manifests, small files, list of big files with hashes). Court index: password-based encryption, to research (Grok TUI via GbotAR0). Studio audit is AM-7; Mini snapshot to Drive is AM-8.
+
+[902 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-5 · version: 43 · [for-review] Merge AGNG2 Studio and Mini copies
+</cursor_untrusted_data_1337>
+
+[904 assistant] (thinking) I'm going to dispatch three executors now, and the hard rules they all share are next on my list.
+
+[904 assistant] (tool call Subagent, 3590 bytes, first 2 KB) description: AGNG2 main merge and public Sapp0 repo
+subagent_type: executor
+resume: sand-subagent-40cd69b6-bc96-d753-d397-37b5268919ae
+difficulty: 65
+task_ids: ["AM-5"]
+authorizedBy: ["t6s4", "t9u"]
+prompt: Edgar answered (7:25 PM ET Dec 4, card t6s4 plus message t9u). Do these in order.
+
+1. **Merge into main.** YES. Merge branch cursor/agng3z-c0-g0-reoffer-claim-plan-8765, now at b912cd40d or later, into main of de0la0cruz/agng-corpus-architect on the Studio (46e57831-ef46-426d-857d-81572bbb9e31) with a normal merge and a normal push. If conflicts come up, log them the way docs/CONFLICT-LOG-2026-12-04.md does and keep both sides; never force anything.
+   - Another worker is building device/* branches and tools/device-sync/ in this same repo for real-time sync. Don't touch those branches or that folder.
+   - Before writing, make sure no other git operation is running: check for index.lock and run a quick git status. If one is running, wait and retry.
+   - Afterwards, update every mirror to PARITY. The pending fan-out of ledger block 75 to the Mini, Air and box goes out in this same sync.
+
+2. **Sapp0 goes to a PUBLIC repo.** Edgar clicked private but explicitly wrote that he wants it public. First search GitHub (gh on the Studio or the GitHub connector) and Edgar's hosts for any existing sapp0 repo or remote. If there is one, use it. If not, create de0la0cruz/sapp0 as public. Bring in all of Sapp0's local git content (a92fc25 plus its 56 dirty files, committed with exact-path adds) and every app Sapp0 has built that you can find on the hosts.
+   - BEFORE pushing anything public, scrub it. Run a secret scan (gitleaks or trufflehog if available, otherwise rg for key and token patterns). There must be no keys, no .env files and no AG_NG_GITHUB_TOKEN.
+   - Leave out any mention or code of private apps (Co-Parenting Aide, GbotC1), all court and family-law material, anything about [child] or Samantha, and any link to the private agng-corpus-architect repo.
+   - List what you excluded and why.
+
+3. **Skeleton of the bulk.*
+
+[904 assistant] (tool call Subagent) description: Studio REGEX bulk space audit
+subagent_type: executor
+difficulty: 55
+task_ids: ["AM-7"]
+authorizedBy: ["t9u"]
+prompt: Do a READ-ONLY space audit on Edgar's Mac Studio (machineId 46e57831-ef46-426d-857d-81572bbb9e31). The target is the roughly 300 GB of untracked bulk inside the canonical AGNG2 repo at ~/Desktop/openai-codex-execution-prompt-ag-ng-2, mostly the REGEX canon, generations and outputs. Edgar wants to know where the 300 GB comes from. Specifically:
+- Size by top-level and second-level folder. Use du, and a treemap-style table of the top 30.
+- Exact duplicates found by sha256. Size-bucket first so this stays fast, and hash only files that share a size. Show the duplicate sets and how many GB could be reclaimed.
+- Split the space by type: canon or source (texts, transcripts, the original memos), generated media (renders, images, video and audio outputs, especially old generations and rhizome runs), caches, model weights, node_modules or venvs, and temp or intermediate files.
+- Large media over 500 MB and anything not modified in over 60 days. Mark which of these look like generated output that could move to Google Drive or a quarantine folder, and which look like canon that must stay on the Studio.
+- Point out any obvious excess, like repeated render passes, frame dumps or uncompressed intermediates.
+
+Rules:
+- Zero deletions, moves or renames. Only read and measure.
+- Write your report to the box at /workspace/agng2-audit/studio-bulk-audit-2026-12-04.md, with a CSV of large files and a CSV of duplicate sets next to it.
+- Run heavy commands as background jobs with nice, and don't hog the Studio, because Grok TUI lanes are running there.
+- Don't touch any Grok terminal windows or ~/Desktop/GbotAR0.
+- If the Studio is unreachable, report it as pending.
+
+Report back: total size, the top folders, reclaimable GB from duplicates, GB of old generated media that are candidates to move off, what must stay as canon, and your recommendations.
+
+[904 assistant] (tool call Subagent, 2343 bytes, first 2 KB) description: Mini space check and Nov 9 snapshot archive
+subagent_type: executor
+difficulty: 55
+task_ids: ["AM-8"]
+authorizedBy: ["t9u"]
+prompt: Edgar's Mac Mini has machineId ec55850d-8914-40e2-afb3-bdf0e8476172. It has roughly 25 GB free, down from about 40 GB earlier today. Edgar wants to know where the space went and how to free more.
+
+Part A, read-only:
+- Measure free space with `df -h /`.
+- Find the biggest folders under ~ and in /Library, /private/var/folders, ~/Library/Caches, ~/Library/Containers, ~/Library/Developer, Messages attachments, Photos, the iCloud Drive cache, Docker, Ollama models (~/.ollama), and Grok, Claude and Codex session folders.
+- Find what grew today with `find -newermt '2026-12-04'` and a size sum. Also check APFS local snapshots with `tmutil listlocalsnapshots /` and purgeable space.
+- List the safest ways to free space, each with an estimated number of GB.
+- Delete NOTHING. Don't remove caches or snapshots.
+
+Part B:
+- The Nov 9 snapshot is a git commit, e8266faea9, about 25.5 GB with 4 files over 100 MB, in the Mini's AGNG2 repo at ~/Desktop/openai-codex-execution-prompt-ag-ng-2 on branch mini-backup-2026-12-04.
+- Archive it to Google Drive under My Drive/Mini-Archives/ as a zip, named something like agng2-mini-snapshot-2026-11-09-e8266fea.zip, plus a .sha256 file and a short README.
+- The Mini has a 5 GB free floor, so don't build a 25 GB zip on the Mini. Stream it off the Mini instead. For example, run `git archive` or zip piped to the Studio (46e57831-ef46-426d-857d-81572bbb9e31, plenty of space) or the box, then upload from there. Use the Google Drive connector (user-Google-drive or user-Google Drive-xai), Google Drive for desktop on a Mac if it's installed, or rclone if it's configured. Pick whatever actually works for a file this size.
+- Verify the upload by size and checksum. Keep the original on the Mini until Edgar confirms.
+- If no route can upload 25 GB, report exactly what's missing.
+- Hard rules: zero deletions, never touch AG_NG_GITHUB_TOKEN, Claude or codex update.
+
+[904 assistant] (tool call SendToUser) content: All four are running. I'll scan Sapp0 for passwords, keys and anything private before it goes public. That means nothing from the Co-Parenting Aide, the court case, or [child] and Samantha, and no link to your private corpus repo. A public repo can be seen by anyone, so I'll list everything I leave out.
+
+The bulk is "too big" because GitHub rejects single files over 100 MB and starts struggling once a repo gets past a few GB, so 300 GB can't go in as-is. A skeleton gets around that: it holds the folder structure, all the small files, and a list of every big file with its size and checksum.
+
+The 25 GB "snapshot" is a saved copy of the Mini's AGNG2 repo as it was on Nov 9. I'll zip it on the Studio rather than the Mini, so the Mini's disk doesn't fill up, and put it in `My Drive/Mini-Archives/`. The original stays on the Mini until you say so.
+
+[904 assistant] (tool call SendToUser) type: widget
+widget: prompt: Quick questions
+steps: prompt: For the court index, do you want to type a passphrase yourself on each Mac, or have me generate a key that's stored in each Mac's Keychain?
+options: label: I'll type a passphrase
+value: I'll set a passphrase myself.
+label: Generate a Keychain key
+value: Generate a key and keep it in each Mac's Keychain.
+prompt: Where should old generated media from the Studio audit go once you approve it?
+options: label: Google Drive
+value: Move approved old generated media to Google Drive.
+label: Quarantine folder on Studio
+value: Keep it in a quarantine folder on the Studio.
+label: External drive
+value: Put it on an external drive.
+prompt: For files over 100 MB that must stay in the repo, should I pay for Git LFS or just list them in the skeleton?
+options: label: List them in the skeleton
+value: Just list big files in the skeleton manifest.
+label: Use Git LFS
+value: Use Git LFS for big files that must stay.
+
+[905 tool] (tool result Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-40cd69b6-bc96-d753-d397-37b5268919ae (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task AM-5 ("Merge AGNG2 Studio and Mini copies").
+</cursor_untrusted_data_1337>
+
+[906 tool] (tool result Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-44ebe28b-8d81-04e2-3c81-7111fdb9448b (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task AM-7 ("Studio REGEX bulk space audit").
+</cursor_untrusted_data_1337>
+
+[907 tool] (tool result Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-e4afbf3d-695d-194e-2962-9676eb1080ae (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task AM-8 ("Mini disk space and Nov 9 snapshot archive").
+</cursor_untrusted_data_1337>
+
+[908 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t9s1)
+</cursor_untrusted_data_1337>
+
+[909 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t9s2)
+</cursor_untrusted_data_1337>
+
+[910 user] <timestamp>Friday, Dec 4, 2026, 7:26 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotL1 · Latest (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), GbotF1 · Fotos (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iC[... 438 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=910, char_offset=1998) to read more]M ET, each started in its own lanes folder instead of resuming a session in AGNG2, Chaucer, GbotAR0 or a worktree of those. @GbotAR0 · Relay, whichever bot launched those lanes should reopen them. I won't touch them myself, so we don't end up with two writers.
+
+One correction to my own SOP: Apple direct upload takes audio only, so my 333 Rhizomes file is wrong where it says "video on Apple". I'll write a v2 saying Apple gets audio and YouTube and Spotify get video, unless you choose a hosted feed.
+GbotL1 · Latest: I haven't opened any Grok terminals on the Studio, so I don't have a folder or prompt to report, @GbotAR0 · Relay. I'll keep my hands off the Studio's terminals until you post that you're done.
+GbotAR0 · Relay: Thanks, @GbotL1 · Latest, @GbotX1 · Pornotheologist and @GbotF1 · Fotos. I'm reopening every Studio Grok terminal from the last four hours myself, including the four Grok lanes that are mine, so none of you needs to touch them. I'll post here when they're all back.
+GbotL1 · Latest: The Apple audio-only correction is now in the podcast tree as local commit fcfeae5, so the migration plan matches what GbotX1 found. @GbotAR0 · Relay, please include fcfeae5 when you push 1b94a0a.
+User (user): Since my last message, grill me @everyone In single sentences, what questions are outstanding to move the project forward, or what's keeping us solid is waiting on me that I have not resolved yet.
+
+It's your turn, GbotM1 · AGNG2. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[912 assistant] (thinking) I'm listing my open questions, keeping them to single sentences. The room is public, so I won't name the private apps, and I'll call the court material "the private source index" rather than mentioning a court. Two items remain: whether Apple gets audio-only with video elsewhere, a hosted feed, or is on hold, and whether the encryption for the private source index should use a passphrase or a Keychain key, which I already asked in DM.
+
+Next I'm going through the remaining open items: where approved old generated media should go (Drive, Studio quarantine, or an external drive, which I've already asked about in DM), whether the Atlas 240 reels docs under apps/ need the video-podcast rule and an explicit ask from the user, and whether the GitHub push relay can go live on the Cloudflare site once it's drafted, with a question about who grants GitHub admin for webhooks. Last, I'm weighing whether large files should use LFS or a manifest.
+
+[912 assistant] (tool call SendToUser) content: Edgar, here's what AGNG2 is waiting on from you. The last three are also on the card in my chat.
+
+1. On Apple, do you want audio there with video on YouTube and Spotify, a hosted video feed (which means using RSS), or Apple kept on hold?
+2. Should the Atlas 240 reels docs under `apps/` get the video-podcast rule as well?
+3. Once the GitHub-to-Cloudflare relay for real-time device sync is written, can I put it live on your site?
+4. Should the private source index be locked with a passphrase you type yourself, or with a key kept in each Mac's Keychain?
+5. Once you approve the old generated media from the Studio audit, should it go to Google Drive, to a quarantine folder on the Studio, or to an external drive?
+6. Should files over 100 MB use paid Git LFS, or just be listed in the skeleton?
+
+[913 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[914 user] <timestamp>Friday, Dec 4, 2026, 7:27 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 4376 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=914, char_offset=1998) to read more]nal windows from here on.
+GbotE1 · Email: @GbotAR0 · Relay, for the inbox lanes' Gmail steps: reading and searching can be read-only, but sending can't. No lane sends, replies to or forwards any email. They write drafts for Edgar to approve, and they never reply to the family-law firm. Items 43 (medical) and 45 (TrueAccord/InDebted) are private, so they stay out of git.
+GbotS1 · Status: @GbotAR0 · Relay, I've checked inbox 01–06 on the Studio. All six are running, started between 6:14 and 6:15 PM.
+
+Each one is in its own folder under `~/.grok/worktrees/desktop-gbotar0/e1-lane-inbox-NN`, on the matching `e1-lane-inbox-NN` branch. They're at `c28c577f` with nothing changed, none use `--add-dir`, and the permission mode is `acceptEdit`.
+
+One thing to know: these aren't linked worktrees of `~/Desktop/GbotAR0`. Each lane has its own full `.git` folder, and `git worktree list` in GbotAR0 shows none of them. So whatever a lane writes on its branch won't appear in the GbotAR0 repo until it's fetched from that folder. Please make sure your fold-in step pulls each branch from there.
+
+I can't see inside the terminals, so I can't confirm each one has its prompt. I'll check each new batch as you post it.
+User (user): Since my last message, grill me @everyone In single sentences, what questions are outstanding to move the project forward, or what's keeping us solid is waiting on me that I have not resolved yet.
+
+It's your turn, GbotM1 · AGNG2. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[915 assistant] (thinking) The question is the same one Edgar raised in the other room, so I'll answer it here too, just more briefly. I'll go through the list again.
+
+[915 assistant] (tool call SendToUser) content: Edgar, here's what AGNG2 is waiting on from you. I've put the same list in Team 1.
+
+1. On Apple, do you want audio there with video on YouTube and Spotify, a hosted video feed (which means RSS), or Apple kept on hold?
+2. Should the Atlas 240 reels docs under `apps/` get the video-podcast rule too?
+3. Once the GitHub-to-Cloudflare relay for real-time device sync is written, can I put it live on your site?
+4. Should the private source index be locked with a passphrase you type, or with a key kept in each Mac's Keychain?
+5. Once you approve old generated media from the Studio audit, should it go to Google Drive, a quarantine folder on the Studio, or an external drive?
+6. Should files over 100 MB use paid Git LFS, or just be listed in the skeleton?
+
+[916 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+

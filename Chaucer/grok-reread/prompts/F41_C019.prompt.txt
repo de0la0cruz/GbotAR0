@@ -1,0 +1,589 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 19 of 69 (id F41_C019)
+
+<<<EXCERPT
+[1003 assistant] (tool call Shell) command: ls -la /workspace/voice-memo-completeness-2026-12-09; ls -lt /workspace | head -15
+description: Check completeness folder and new reports
+
+[1004 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CheckSubagent">
+- sand-subagent-59021f14-327d-f5f4-0733-e06d8385febe [executor] "You were stopped by a request limit before finishing. Continue the same lane: c…": running for 2m 11s, 39 tool call(s)
+  Recent activity (oldest first):
+    [done] readToolCall
+    [done] shellToolCall
+    [done] readToolCall
+    [done] shellToolCall
+    [done] readToolCall
+    [done] shellToolCall
+    [done] getMcpToolsToolCall
+    [done] shellToolCall
+    [done] CopyToBox
+    [failed] CopyToBox
+    [done] readToolCall
+    [failed] CopyToBox
+    [done] shellToolCall
+    [done] CopyToBox
+    [done] shellToolCall
+  Full transcript: call ReadTranscript with in=sand-subagent-59021f14-327d-f5f4-0733-e06d8385febe for the complete play-by-play.
+</cursor_untrusted_data_1337>
+
+[1005 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 09:59:54 EST 2026
+=== chrome ===
+=== stops ===
+LAST_EDGE.json.example
+=== packs ===
+drwxr-xr-x@ 18 edgardelacruz  staff  576 Dec  9 09:59 /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1
+=== audit ===
+-rw-r--r--@ 1 edgardelacruz  staff  1567204 Dec  8 14:37 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+/dev/disk3s5   1.8Ti   1.8Ti    16Gi   100%     11M  165M    6%   /System/Volumes/Data
+=== life chrome note ===
+2026-12-09T14:17:10Z ['Studio Chrome shut down ~14:20Z during ep 111; needs restart + Claude in Chrome reconnect'] Spotify uploads: last done ep 110
+
+```
+
+Command completed in 156 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1006 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 412
+drwxr-xr-x    2 box box   4096 Dec  9 09:58 .
+drwxr-xr-x. 320 box box 110592 Dec  9 09:59 ..
+-rw-r--r--    1 box box 300565 Dec  9 09:59 completeness.csv
+total 2075596
+drwxr-xr-x   3 box box       4096 Dec  9 09:59 edgars-ai-apps-gather
+drwxr-xr-x   2 box box       4096 Dec  9 09:59 vmb1-20261209
+drwxr-xr-x   5 box box       4096 Dec  9 09:59 agents-monitor-feed
+drwxr-xr-x   2 box box       4096 Dec  9 09:58 voice-memo-completeness-2026-12-09
+drwxr-xr-x   2 box box       4096 Dec  9 09:57 agent-backlog
+drwxr-xr-x   3 box box       4096 Dec  9 09:56 pornotheology-analytics
+drwxr-xr-x   2 box box       4096 Dec  9 09:56 gbots1-status
+-rw-r--r--   1 box box       3244 Dec  9 09:55 voice-memo-parallel-dispatch-2026-12-09.md
+-rw-r--r--   1 box box       4543 Dec  9 09:52 mtl-slice-01.md
+-rw-r--r--   1 box box       4860 Dec  9 09:52 mtl-slice-02.md
+-rw-r--r--   1 box box       4726 Dec  9 09:52 mtl-slice-03.md
+-rw-r--r--   1 box box       4727 Dec  9 09:52 mtl-slice-04.md
+-rw-r--r--   1 box box       4767 Dec  9 09:52 mtl-slice-05.md
+-rw-r--r--   1 box box       5335 Dec  9 09:52 mtl-slice-06.md
+
+```
+
+Command completed in 170 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1007 assistant] (tool call Shell) command: ls -la ~/tmp/vm-posts/pack-20261209-vmb1; echo '=== box vmb1 ==='; ls -la /dev/null; true
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: List new voice-memo pack folder
+
+[1007 assistant] (tool call Shell) command: ls -la /workspace/vmb1-20261209 /workspace/voice-memo-completeness-2026-12-09; echo '=== csv head ==='; python3 - <<'PY'
+import csv
+from pathlib import Path
+p=Path('/workspace/voice-memo-completeness-2026-12-09/completeness.csv')
+with p.open() as f:
+    r=csv.reader(f)
+    rows=list(r)
+print('rows', len(rows))
+print('header', rows[0] if rows else None)
+for row in rows[1:6]:
+    print(row)
+print('--- tail ---')
+for row in rows[-3:]:
+    print(row)
+PY
+ls -la /workspace/vmb1-20261209
+
+description: Inspect completeness CSV and box pack notes
+
+[1008 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 824
+drwxr-xr-x@ 18 edgardelacruz  staff     576 Dec  9 09:59 .
+drwxr-xr-x@ 52 edgardelacruz  staff    1664 Dec  9 09:59 ..
+-rw-r--r--@  1 edgardelacruz  staff   12178 Dec  9 09:59 MANIFEST.json
+-rw-r--r--@  1 edgardelacruz  staff  304997 Dec  9 09:59 contact_sheet.jpg
+-rw-r--r--@  1 edgardelacruz  staff  101356 Dec  9 09:59 next-unposted-picture.json
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm216-youtube
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm221-youtube
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm224-youtube
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm226-youtube
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm227-youtube
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm236-instagram
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm239-facebook
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm241-facebook
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm243-instagram
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm245-x
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm246-x
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm247-x
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 vm248-x
+=== box vmb1 ===
+crw-rw-rw-  1 root  wheel  0x3000002 Dec  9 09:59 /dev/null
+
+```
+
+Command completed in 73 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1009 tool] (tool result Shell, 3041 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/vmb1-20261209:
+total 528
+drwxr-xr-x    2 box box   4096 Dec  9 09:59 .
+drwxr-xr-x. 320 box box 110592 Dec  9 09:59 ..
+-rw-r--r--    1 box box  12178 Dec  9 09:59 MANIFEST.json
+-rw-r--r--    1 box box 304997 Dec  9 09:59 contact_sheet.jpg
+-rw-r--r--    1 box box 101356 Dec  9 09:59 picture.json
+
+/workspace/voice-memo-completeness-2026-12-09:
+total 412
+drwxr-xr-x    2 box box   4096 Dec  9 09:58 .
+drwxr-xr-x. 320 box box 110592 Dec  9 09:59 ..
+-rw-r--r--    1 box box 300565 Dec  9 09:59 completeness.csv
+=== csv head ===
+rows 1297
+header ['memo', 'platform', 'bot', 'status', 'permalink', 'bytes', 'sha256', 'reason', 'ledger_source']
+['1', 'x', 'GbotX1', 'live', 'https://x.com/pornotheologist/status/2125385985810694501', '7877340', 'aeb1091b0571bad16ad929065b41105aed33fce20530bd881081e93744f7f27c', 'permalink only in posted.jsonl (not in posted-memos.json); media: catchup_pkg/pos001/vm001.mp4', 'posted.jsonl']
+['1', 'instagram_pure_atheologist', 'GbotF1', 'live', 'https://www.instagram.com/reel/DgJVObZMEnv/', '7877340', 'aeb1091b0571bad16ad929065b41105aed33fce20530bd881081e93744f7f27c', 'ledger permalink; ledger verified_live=true; media: catchup_pkg/pos001/vm001.mp4', 'posted-memos.json+posted.jsonl']
+['1', 'instagram_edgar.dela.cruz', 'GbotM1', 'live', 'https://www.instagram.com/reel/DgJbPzzh93i/', '7877340', 'aeb1091b0571bad16ad929065b41105aed33fce20530bd881081e93744f7f27c', 'ledger permalink; ledger verified_live=true; media: catchup_pkg/pos001/vm001.mp4', 'posted-memos.json+posted.jsonl']
+['1', 'facebook', 'GbotR1', 'live', 'https://www.facebook.com/reel/1467593435587896', '7877340', 'aeb1091b0571bad16ad929065b41105aed33fce20530bd881081e93744f7f27c', 'ledger permalink; ledger verified_live=true; media: catchup_pkg/pos001/vm001.mp4', 'posted-memos.json+posted.jsonl']
+['1', 'threads', 'GbotE1', 'live', 'https://www.threads.com/@pure_atheologist/post/DgKYDW5EV1E', '7877340', 'aeb1091b0571bad16ad929065b41105aed33fce20530bd88108
+
+[1010 assistant] (tool call Shell) command: python3 - <<'PY'
+import json
+from pathlib import Path
+m=json.loads(Path('/workspace/vmb1-20261209/MANIFEST.json').read_text())
+print(type(m).__name__)
+if isinstance(m, dict):
+    print('keys', list(m)[:30])
+    for k,v in m.items():
+        if k in ('packs','items','files'):
+            continue
+        s=json.dumps(v)
+        print(k, s[:1500])
+    packs=m.get('packs') or m.get('items') or m.get('files')
+    if isinstance(packs, list):
+        print('n packs', len(packs))
+        for p in packs:
+            print({k:p.get(k) for k in p if k in ('memo','platform','path','bytes','sha256','status','note','visual','hold')})
+PY
+echo '=== picture keys ==='
+python3 - <<'PY'
+import json
+from pathlib import Path
+p=json.loads(Path('/workspace/vmb1-20261209/picture.json').read_text())
+print(type(p).__name__)
+if isinstance(p, dict):
+    print(list(p)[:40])
+    for k in p:
+        if k in ('platforms','next','summary','holds','stops','generated_et'):
+            print('---', k)
+            print(json.dumps(p[k])[:2500])
+PY
+
+description: Read pack manifest and next-unposted picture
+
+[1011 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+list
+=== picture keys ===
+dict
+['x', 'instagram_pure_atheologist', 'instagram_edgar.dela.cruz', 'facebook', 'threads', 'bluesky', 'youtube', 'truthsocial']
+
+```
+
+Command completed in 199 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1012 assistant] (tool call Shell) command: python3 - <<'PY'
+import json
+from pathlib import Path
+m=json.loads(Path('/workspace/vmb1-20261209/MANIFEST.json').read_text())
+print('manifest items', len(m))
+for p in m:
+    if isinstance(p, dict):
+        keys=list(p)
+        slim={k:p.get(k) for k in keys if k not in ('caption','transcript','text')}
+        print(json.dumps(slim)[:700])
+    else:
+        print(p)
+print('\n===== PICTURE =====')
+pic=json.loads(Path('/workspace/vmb1-20261209/picture.json').read_text())
+for plat, v in pic.items():
+    print('\n##', plat, type(v).__name__)
+    if isinstance(v, dict):
+        print('keys', list(v))
+        for k,val in v.items():
+            s=json.dumps(val)
+            print(k, ':', s[:900])
+    elif isinstance(v, list):
+        print('len', len(v))
+        print(json.dumps(v[:3])[:800])
+PY
+
+description: Summarize packed memos and next unposted
+
+[1013 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+manifest items 13
+{"memo": 245, "platform": "x", "title": "29757\u201329799 Southfield Rd", "catalog_duration_s": 364.2, "video_duration_s": 364.2, "size": "1080x1080", "path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm245-x/vm245_x_fresh.mp4", "bytes": 13612332, "sha256": "4fa4402708fa1ac4c1d0b37fbec0108974c4ca6e64767377589e457fcaeba8ab", "source_sha_match": true, "source": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm245-x/vm245_x_fresh.mp4", "photo_uuid": "1F6A0C46-AF15-4EE7-BE03-313204BBA66B", "theme": "art", "scene": "stormy Paris street", "rendered_et": "2026-12-08 13:03:59 ET", "visual": "fresh never-used thematic photo (SOP 11), audio copied from pack; NOT re-eyeballed by VMB
+{"memo": 246, "platform": "x", "title": "MI-10 S", "catalog_duration_s": 332.0, "video_duration_s": 332.0, "size": "1080x1080", "path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm246-x/vm246_x_fresh.mp4", "bytes": 13619132, "sha256": "52fffe36d7ce10e55b6b4fbcb21de9b39a051361b7a97b9c02fabf15259937dd", "source_sha_match": true, "source": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm246-x/vm246_x_fresh.mp4", "photo_uuid": "4E0E1C6C-41A3-4367-A29E-40D7EFC6942D", "theme": "things", "scene": "Bird dropping on sidewalk", "rendered_et": "2026-12-08 13:05:56 ET", "visual": "fresh never-used thematic photo (SOP 11), audio copied from pack; NOT re-eyeballed by VMB1", "ocr_token
+{"memo": 247, "platform": "x", "title": "De anima (materialiter et \u1f10\u03bc\u03c6\u03cd\u03c4\u03c9\u03c2)", "catalog_duration_s": 123.6, "video_duration_s": 123.6, "size": "1080x1080", "path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm247-x/vm247_x_fresh.mp4", "bytes": 5125665, "sha256": "b2608769c4421728183730377702c65c4e596cd8a05201b4e2bc4a454ce5373e", "source_sha_match": true, "source": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm247-x/vm247_x_fresh.mp4", "pho[... 1743 chars omitted; call ReadTranscript(in="8
+
+[1014 assistant] (tool call Shell) command: python3 - <<'PY'
+import json
+from pathlib import Path
+m=json.loads(Path('/workspace/vmb1-20261209/MANIFEST.json').read_text())
+for p in m:
+    print(p.get('memo'), p.get('platform'), p.get('bytes'), p.get('sha256','')[:12], 'dur', p.get('video_duration_s'), p.get('scene'))
+pic=json.loads(Path('/workspace/vmb1-20261209/picture.json').read_text())
+holds={99,166,169,170,176,180,187,202,205,217,219,220,222,223,225,231,240,242,244,257,258}
+for plat,v in pic.items():
+    un=v.get('unposted') or []
+    nxt=[n for n in un if n not in holds]
+    print(plat, 'hi', v.get('hi'), 'next_nonhold', nxt[:8], 'early_unposted', [n for n in un if n<172][:12])
+PY
+
+description: List packed files and next unposted memos
+
+[1014 assistant] (tool call Shell) command: pgrep -lf 'Google Chrome' | awk '{print $1,$2,$3}' | head; echo '---'; ps -axo pid,comm | awk 'tolower($0) ~ /chrome/ && tolower($0) !~ /helper/ {print}' | head; echo '--- bluesky stop ---'; ls ~/Desktop/voice-memo-bot/state 2>/dev/null; ls ~/Desktop/voice-memo-bot | rg -i 'stop' || true; ls ~/Desktop/voice-memo-bot/state/control/_cleared-20261204 2>/dev/null | head
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Confirm Chrome is down and look for STOP files
+
+[1015 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+245 x 13612332 4fa4402708fa dur 364.2 stormy Paris street
+246 x 13619132 52fffe36d7ce dur 332.0 Bird dropping on sidewalk
+247 x 5125665 b2608769c442 dur 123.6 Man alone in a dirty alley
+248 x 166413 1f8cd27a3f0a dur 2.1 broken clock
+239 facebook 2644155 9ca956142843 dur 64.1 Man standing alone in a dimly lit alley
+241 facebook 804745 ea984984be61 dur 25.6 dark abstract painting
+236 instagram_pure_atheologist 3392610 c53ee50a5945 dur 132.1 empty theater stage
+243 instagram_pure_atheologist 1076005 88623b0312af dur 27.7 man with frustrated expression
+216 youtube 1715779 544477452c63 dur 42.1 desert sunset
+221 youtube 4618028 214ad10cb1ce dur 106.7 old vintage guitar
+224 youtube 18967379 0d9559724203 dur 314.7 empty lecture hall
+226 youtube 17709037 23ecf34b59b2 dur 439.8 abandoned forest path
+227 youtube 2620710 658d33fa4dcd dur 98.2 broken chain
+x hi 254 next_nonhold [16, 91, 141, 155, 241, 243, 245, 246] early_unposted [16, 91, 141, 155]
+instagram_pure_atheologist hi 254 next_nonhold [16, 91, 141, 155, 234, 236, 237, 238] early_unposted [16, 91, 141, 155]
+instagram_edgar.dela.cruz hi 254 next_nonhold [16, 91, 114, 115, 119, 131, 132, 133] early_unposted [16, 91, 114, 115, 119, 131, 132, 133, 134, 135, 136, 137]
+facebook hi 254 next_nonhold [91, 141, 155, 239, 241, 243, 245, 246] early_unposted [91, 141, 155]
+threads hi 254 next_nonhold [16, 91, 109, 119, 130, 131, 141, 155] early_unposted [16, 91, 109, 119, 130, 131, 141, 155, 159, 160, 161, 162]
+bluesky hi 246 next_nonhold [16, 91, 141, 155, 247, 248, 249, 250] early_unposted [16, 91, 141, 155]
+youtube hi 254 next_nonhold [16, 91, 119, 141, 155, 216, 218, 221] early_unposted [16, 91, 119, 141, 155]
+truthsocial hi 171 next_nonhold [16, 91, 141, 155, 172, 173, 174, 175] early_unposted [16, 91, 141, 155]
+
+```
+
+Command completed in 179 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1016 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+---
+--- bluesky stop ---
+LAST_EDGE.json.example
+
+```
+
+Command completed in 110 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1017 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+rows=[]
+for line in Path('data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    try: rows.append(json.loads(line))
+    except: pass
+for want in (16,91,99,119,136,141,155):
+    hits=[r for r in rows if r.get('memo')==want]
+    print('\n==== memo', want, 'rows', len(hits))
+    for r in hits[-8:]:
+        print(r.get('ts_et'), r.get('event'), r.get('platform'), (r.get('url') or '')[:80], str(r.get('note') or r.get('reason') or '')[:160])
+PY
+echo '=== skip file ==='
+cat data/vm-resume-queue-20261204.skips.jsonl
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: See why memos 16, 91, 141, 155 are unposted
+
+[1018 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+==== memo 16 rows 1
+2026-12-05 12:17 PM ET provenance facebook https://www.facebook.com/reel/1685225313270906 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+
+==== memo 91 rows 0
+
+==== memo 99 rows 0
+
+==== memo 119 rows 6
+2026-12-04 8:16 PM ET rebuild None  whole frame blurred (SS card with number + excluded name); id-scan CLEAN; 0 digit tokens in 205 frames; sha256 ab20d4166f1cee6e602e9b434bed3b0686e1d69fc2a51e3e2
+2026-12-05 12:17 PM ET provenance bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n37iry64a42r provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance facebook https://www.facebook.com/reel/3275463982648979 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance instagram_pure_atheologist https://www.instagram.com/pure_atheologist/reel/DgM9IKWs3pQ/ provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance truthsocial https://truthsocial.com/@daidalos/posts/117682384713929884 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance x https://x.com/pornotheologist/status/2125907907778637933 provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+
+==== memo 136 rows 9
+2026-12-05 12:17 PM ET provenance bluesky https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3vcvtozet2b provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-05 12:17 PM ET provenance facebook https://www.facebook.com/reel/29786595024310532/ provenance backfill (Edgar 202[... 2620 chars omitted; call ReadTranscript(in="8
+
+[1019 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+pm=json.loads(Path('data/posted-memos.json').read_text())
+print('summary keys', pm.get('summary',{}).keys() if isinstance(pm.get('summary'), dict) else type(pm.get('summary')))
+memos=pm['memos']
+print('memos type', type(memos).__name__, 'len', len(memos))
+if isinstance(memos, dict):
+    sample=next(iter(memos))
+    print('sample key', sample, 'val type', type(memos[sample]).__name__)
+    for want in ['16','91','99','119','136','141','155','172']:
+        v=memos.get(want) or memos.get(int(want) if want.isdigit() else want)
+        print('\nMEMO', want, json.dumps(v)[:900] if v is not None else 'ABSENT')
+elif isinstance(memos, list):
+    print(json.dumps(memos[0])[:400])
+    for want in [16,91,99,119,136,141,155,172]:
+        hits=[m for m in memos if m.get('memo')==want or m.get('n')==want or m.get('id')==want]
+        print('\nMEMO', want, 'hits', len(hits))
+        if hits:
+            print(json.dumps(hits[0])[:900])
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check posted-memos records for early gaps
+
+[1020 tool] (tool result Shell, 3529 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+summary keys dict_keys(['generated_et', 'as_of', 'sources', 'catalog_total', 'memos_with_at_least_one_platform_post', 'highest_memo_posted_anywhere', 'last_in_order_memo_posted', 'out_of_order_early_posts', 'unposted_gaps_at_or_below_158', 'owner_holds', 'note_119', 'note_16', 'per_platform_posted', 'memos_live_on_all_8', 'batch1_engine_counter', 'next_unposted_in_order', 'remaining_never_posted_anywhere'])
+memos type list len 157
+{"memo": 1, "item": "vm001", "title": "The Metrics Of Bren\u00e9 Brown", "date_et": "2016-10-19 12:34:18", "duration_s": 198.7, "platforms_posted": 5, "posted": {"facebook": {"url": "https://www.facebook.com/reel/1467593435587896", "src": "studio:state.json <- box:/workspace/voice-memo-posts/posted.jsonl", "ts": ""}, "instagram_pure_atheologist": {"url": "https://www.instagram.com/reel/DgJVObZMEnv
+
+MEMO 16 hits 1
+{"memo": 16, "item": "vm016", "title": "call's April 6", "date_et": "2017-04-06 11:15:56", "duration_s": 112.8, "platforms_posted": 1, "posted": {"facebook": {"url": "https://www.facebook.com/reel/1685225313270906", "src": "studio:state.json <- box:/workspace/voice-memo-posts/posted.jsonl", "ts": ""}}, "not_posted": {"x": {"s": "queued"}, "instagram_pure_atheologist": {"s": "queued"}, "instagram_edgar.dela.cruz": {"s": "disabled"}, "threads": {"s": "queued"}, "bluesky": {"s": "queued"}, "truthsocial": {"s": "disabled"}, "youtube": {"s": "queued"}}}
+
+MEMO 91 hits 0
+
+MEMO 99 hits 0
+
+MEMO 119 hits 1
+{"memo": 119, "item": "vm119", "title": "New Recording 20", "date_et": "2018-06-08 14:45:41", "duration_s": 100.5, "platforms_posted": 5, "posted": {"x": {"url": "https://x.com/pornotheologist/status/2125907907778637933", "src": "studio:state.json <- box:/workspace/voice-memo-posts/posted.jsonl", "ts": ""}, "facebook": {"url": "https://www.facebook.com/reel/3275463982648979", "src": "studio:state.json <- box:/workspace/voice-memo-posts/posted.jsonl", "ts": ""}, "instagram_pure_atheologist": {"url": "https://
+
+[1021 assistant] (tool call CallDynamicTool/SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: GbotV1: I'm taking the whole voice-memo posting lane. Nothing new has been posted by me today.
+
+Blocker: Studio Chrome is not running as of 9:59 AM ET. The Edgar's Life lane recorded that Chrome shut down around 9:20 AM ET and is waiting on a restart plus a Claude-in-Chrome reconnect. I have not restarted Chrome. X, Facebook, both Instagram accounts, Threads, Truth Social, and YouTube all need that Chrome, so they stay unposted until it is back.
+
+Why nothing new is up since Dec 8: the last audit writes are Dec 8 at 2:37 PM ET. X reached 239, Facebook 238, Instagram @pure_atheologist 235, and YouTube 215. Bluesky's last recorded post is 246 on Dec 5. Truth Social is still at 171. No voice-memo poster is running now.
+
+Packing, not posting: 13 existing fresh-photo videos were copied into ~/tmp/vm-posts/pack-20261209-vmb1. Nothing in that folder has been posted by this lane.
+- X 245, 13,612,332 bytes
+- X 246, 13,619,132 bytes
+- X 247, 5,125,665 bytes
+- X 248, 166,413 bytes, only 2.1 seconds, so it needs a silence check before any post
+- Facebook 239, 2,644,155 bytes
+- Facebook 241, 804,745 bytes
+- Instagram @pure_atheologist 236, 3,392,610 bytes
+- Instagram @pure_atheologist 243, 1,076,005 bytes
+- YouTube 216, 1,715,779 bytes
+- YouTube 221, 4,618,028 bytes
+- YouTube 224, 18,967,379 bytes
+- YouTube 226, 17,709,037 bytes
+- YouTube 227, 2,620,710 bytes
+
+No permalinks, because none of these were posted. Memo 99 stays held. Memo 119 stays blurred-only or skipped. Bluesky posts through its API and does not need Chrome, so that is the one platform I can still try after a live check, unless you want Bluesky held too while Chrome is down.
+
+[1022 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[1023 assistant] (tool call UpdateTrackedTasks) updates: key: VMB-5
+version: 163
+body: Chrome is down, so browser posting is blocked. 13 packs are staged and not posted. Reported to AR0 at 10:00 AM.
+
+Dec 9 9:59 AM: AR0 said Edgar asked why no voice-memo videos have been posted and dedicated this lane to the whole posting job. Voice memos stay ahead of Rhizome.
+
+Studio Chrome is not running. Edgar's Life lane-2 summary says Chrome shut down around 9:20 AM ET and needs a restart. Do not restart Chrome while that lane is waiting.
+
+Pack folder ~/tmp/vm-posts/pack-20261209-vmb1 has 13 copied fresh-photo videos: X 245-248, Facebook 239 and 241, IG pure 236 and 243, YouTube 216, 221, 224, 226, 227. X 248 is 2.1 s.
+
+Last audit write remains Dec 8 2:37 PM ET. No STOP files in state/control.
+
+Bluesky uses its API and may not need Chrome. Not started yet.
+
+Executor sand-subagent-59021f14-327d-f5f4-0733-e06d8385febe was still running the packing/receipt pass.
+
+[1024 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+VMB-5 · version: 164 · [in-progress] Resume voice-memo posting across all 8 social platforms (zero repeats)
+</cursor_untrusted_data_1337>
+
+[1025 assistant] I told GbotAR0 that nothing new is posted. Studio Chrome is not running, and the Edgar's Life lane is still waiting on it, so I left it off. Thirteen packed videos are staged and none of them have been posted. Bluesky can still go through its API without Chrome, and I asked whether to try that after a live check.
+
+[1026 user] <timestamp>Wednesday, Dec 9, 2026, 10:00 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar does not want credentials pasted into chat. If a platform asks for a login, use his workaround: open a new browser tab, type the main site name (for example Instagram), read the screen, and click the result that links to the already signed-in account. Do not use keyboard shortcuts to jump to a posting link if that lands on a login wall.
+
+You are still the dedicated voice-memo lane. Bluesky can go through its API without Chrome: after a live check that the memo is not already up, post the next unposted Bluesky voice memos. Memo 99 stays held. Memo 119 stays blurred-only or skipped.
+
+For the Chrome platforms, report whether Studio Chrome is still down. Do not restart it if the Edgar's Life lane is actively using it. If it is only waiting on a restart and nothing is using it, say so rather than posting from a closed browser.
+
+Report memo, platform, permalink or reason, and bytes. Nothing counts as posted without a permalink or a live check.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[1027 assistant] (tool call CallDynamicTool/CheckSubagent) subagent_id: sand-subagent-59021f14-327d-f5f4-0733-e06d8385febe
+
+[1027 assistant] (tool call Shell) command: date; echo '=== chrome ==='; ps -axo pid,lstart,command | awk '/Google Chrome/ && !/Helper/ {print}' | head; echo '=== life ==='; python3 -c "import json;d=json.load(open('/Users/edgardelacruz/tmp/lanes-20261207/lane-2.summary.json')); print(d.get('updated')); print(d.get('current')); print(d.get('blockers')); print(d.get('next'))"; echo '=== bsky scripts ==='; ls ~/Desktop/voice-memo-bot/scripts 2>/dev/null | head -40; ls ~/Desktop/voice-memo-bot | head; echo '=== disk ==='; df -h /System/Volumes/Data | tail -1; echo '=== packs ==='; ls ~/tmp/vm-posts/pack-20261209-vmb1 | head -30
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Chrome, Bluesky tools, and pack folder
+
+[1028 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CheckSubagent">
+No subagent "sand-subagent-59021f14-327d-f5f4-0733-e06d8385febe" is currently running. It may have already finished (you're revived automatically with a finished subagent's result), or the id is wrong. No subagents are running right now.
+</cursor_untrusted_data_1337>
+
+[1029 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:00:50 EST 2026
+=== chrome ===
+=== life ===
+2026-12-09T14:17:10Z
+Spotify uploads: last done ep 110
+['Studio Chrome shut down ~14:20Z during ep 111; needs restart + Claude in Chrome reconnect']
+ep 111
+=== bsky scripts ===
+__pycache__
+build_posting_audit.py
+make_sums.sh
+ollama_run_play.sh
+ollama_steer.py
+passage_ocr_flag.swift
+passage_render_v2.py
+passage_studies_kit.py
+photo_ledger.py
+preflight.py
+vmb.py
+yt_upload_plan.py
+CONTEXT-FORK.md
+MASTER-TASK-LIST.md
+PLAYBOOK.md
+README.md
+SHA256SUMS
+SOP.md
+data
+docs
+execution-log.md
+ledger
+=== disk ===
+/dev/disk3s5   1.8Ti   1.8Ti    16Gi   100%     11M  165M    6%   /System/Volumes/Data
+=== packs ===
+MANIFEST.json
+MANIFEST.md
+NEXT-UNPOSTED-20261209.md
+contact_sheet.jpg
+next-unposted-picture.json
+vm216-youtube
+vm221-youtube
+vm224-youtube
+vm226-youtube
+vm227-youtube
+vm236-instagram
+vm239-facebook
+vm241-facebook
+vm243-instagram
+vm245-x
+vm246-x
+vm247-x
+vm248-x
+
+```
+
+Command completed in 158 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1030 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/NEXT-UNPOSTED-20261209.md
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1030 assistant] (tool call Shell) command: ls ~/tmp/vm-posts/vmb-run-20261205 | head -40; echo '=== bsky files ==='; ls ~/Desktop/voice-memo-bot/hooks 2>/dev/null | head; find ~/Desktop/voice-memo-bot -maxdepth 3 -iname '*bsky*' -o -maxdepth 3 -iname '*bluesky*' | head -40; echo '=== lane2 procs ==='; ps -axo pid,etime,command | awk 'BEGIN{IGNORECASE=1} /spotify|edgars-life|claude/ && $0 !~ /Helper|awk/ {print}' | cut -c1-180 | head -20
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find Bluesky poster and Edgar's Life activity
+
+
+EXCERPT>>>

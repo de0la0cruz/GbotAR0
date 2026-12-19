@@ -1,0 +1,80 @@
+{
+  "schema": "AGNG_C0_TO_A1_OFFER.v2",
+  "packet_id": "FILL_CREATE_ONCE",
+  "packet_type": "MO_PROJECTION",
+  "correlation_id": "FILL_UUID",
+  "semantic_idempotency_key": "sha256(MO_PROJECTION|workflow_sha256|projection_sha256|recipient_instance_epoch|controller_config_epoch_or_NONE)",
+  "issuer": {
+    "role": "C0_CODEX_MAIN_OPERATIVE_ROOT",
+    "instance_epoch": "FILL_EXACT"
+  },
+  "recipient": {
+    "role": "A1.UI_BUILDER",
+    "instance_epoch": "FILL_EXACT_CURRENT_OR_DO_NOT_DELIVER"
+  },
+  "workflow_sha256": "FILL_FINAL_WORKFLOW_SHA256",
+  "projection_sha256": "FILL_EXACT_MINIMAL_PROJECTION_SHA256",
+  "source_base_or_NONE": null,
+  "controlling_authority_digest_or_NONE": "NONE",
+  "controller_context_or_NONE": {
+    "controller_record_digest": "FILL_OR_NONE",
+    "controller_epoch": "FILL_OR_NONE",
+    "config_epoch_digest": "FILL_OR_NONE"
+  },
+  "acceptance_state": "PENDING_A1",
+  "purpose": "Offer a minimal non-authorizing modus-operandi projection for exact-byte adoption.",
+  "preconditions": [
+    "no equivalent current A1 adoption receipt",
+    "recipient instance epoch is exact and admitted",
+    "Branch B zero-session interval is not selected",
+    "delivery itself creates no role, pen, lease, custody, session exception, gate, or effect"
+  ],
+  "writable_scope": [],
+  "read_only_scope": [
+    "current A1 role/controller projection",
+    "current UI base and interface epoch",
+    "current Node-24 command closure",
+    "current provider-capability projection"
+  ],
+  "allowed_operations": [
+    "verify exact packet bytes and detached digest",
+    "compare current controller and role-instance epoch",
+    "emit receiver-owned PEACH acceptance or packet rejection",
+    "after transport acceptance, emit a separate MO adoption action receipt"
+  ],
+  "forbidden_operations": [
+    "source mutation",
+    "controller transfer",
+    "pen or lease creation",
+    "session creation or relaunch",
+    "Netlify CLI or API",
+    "credential access",
+    "deploy, rollback, Git push, or blockchain effect"
+  ],
+  "effect_budget": {
+    "source_mutations": 0,
+    "provider_mutations": 0,
+    "deploy_creations": 0,
+    "git_pushes": 0,
+    "blockchain_effects": 0
+  },
+  "terminal_predicate": "transport: VERIFIED_ACCEPTED or typed packet rejection; downstream: separate MO_ADOPTION receipt",
+  "receipt_schema": {
+    "transport_acceptance": "AGNG_A1_RECEIVER_PEACH_ACCEPTANCE_RECEIPT.v1",
+    "transport_rejection": "AGNG_A1_PACKET_REJECTION_RECEIPT.v1",
+    "downstream_action": "AGNG_A1_DOWNSTREAM_ACTION_RECEIPT.v1"
+  },
+  "receipt_destination": {
+    "durable_ledger": "FILL_CANONICAL_DURABLE_RECEIPT_PATH",
+    "optional_inbox_mirror": "FILL_OR_NONE"
+  },
+  "delivery_guard": {
+    "branch_b_selected": false,
+    "a1_delivery_session_authorized": true,
+    "recipient_instance_epoch_must_match": true,
+    "if_false": "DO_NOT_DELIVER_OR_WAKE; retain PENDING in durable sender outbox"
+  },
+  "created_at": "FILL_UTC",
+  "expires_at": "FILL_UTC",
+  "supersedes": []
+}

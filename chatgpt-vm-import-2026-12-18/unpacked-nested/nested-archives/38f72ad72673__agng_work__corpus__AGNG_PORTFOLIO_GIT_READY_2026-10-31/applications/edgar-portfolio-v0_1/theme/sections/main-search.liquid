@@ -1,0 +1,7 @@
+<header class="hero"><div class="eyebrow">Find something</div><h1>Search.</h1></header><form action="{{ routes.search_url }}" method="get" role="search"><label for="Search">Search the site</label><div class="search-row"><input id="Search" type="search" name="q" value="{{ search.terms | escape }}"><button type="submit">Search</button></div></form>{% if search.performed %}<p class="small">{{ search.results_count }} results</p>{% paginate search.results by 12 %}{% for item in search.results %}<article class="entry"><div class="tag">{{ item.object_type | escape }}</div><h2><a href="{{ item.url }}">{{ item.title | escape }}</a></h2><p>{{ item.content | default: item.description | strip_html | truncatewords: 28 | escape }}</p></article>{% else %}<p>No results. Try a different word.</p>{% endfor %}{% render 'pagination', paginate: paginate %}{% endpaginate %}{% endif %}
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

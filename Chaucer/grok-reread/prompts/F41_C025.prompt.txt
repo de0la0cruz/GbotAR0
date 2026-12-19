@@ -1,0 +1,566 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 25 of 69 (id F41_C025)
+
+<<<EXCERPT
+[1133 assistant] (tool call Shell) command: for u in \
+  'https://www.facebook.com/reel/1979712913441387' \
+  'https://www.facebook.com/reel/1459467499185589'; do
+  echo "===== $u ====="
+  curl -sI -L --max-time 25 -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' -o /tmp/fbhdr.txt -w 'http_code=%{http_code} final=%{url_effective} size=%{size_download}\n' "$u"
+  head -20 /tmp/fbhdr.txt
+done
+echo '=== body snippets ==='
+for u in \
+  'https://www.facebook.com/reel/1979712913441387' \
+  'https://www.facebook.com/reel/1459467499185589'; do
+  echo "===== BODY $u ====="
+  curl -sL --max-time 30 -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' "$u" -o /tmp/fbbody.html -w 'http_code=%{http_code} bytes=%{size_download}\n'
+  python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path("/tmp/fbbody.html").read_text(errors="replace")
+print("len", len(t))
+title=re.search(r"<title[^>]*>(.*?)</title>", t, re.I|re.S)
+print("title:", title.group(1)[:300] if title else None)
+for pat in ["og:title","og:description","og:url","og:video"]:
+    m=re.search(r'property="%s" content="([^"]*)"'%pat, t)
+    if not m:
+        m=re.search(r'content="([^"]*)" property="%s"'%pat, t)
+    print(pat, ":", (m.group(1)[:300] if m else None))
+# login wall?
+for s in ["login","Log in","checkpoint","content isn't available","isn't available"]:
+    if s.lower() in t.lower():
+        print("contains:", s)
+PY
+done
+
+description: Live-check Facebook 239 and 241 permalinks
+
+[1134 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:26:09 EST 2026
+=== live engine cleared ===
+total 24
+drwxr-xr-x@ 5 edgardelacruz  staff  160 Dec  9 10:12 .
+drwxr-xr-x@ 9 edgardelacruz  staff  288 Dec  9 10:12 ..
+-rw-r--r--@ 1 edgardelacruz  staff   80 Dec  5 21:41 STOP_bluesky
+-rw-r--r--@ 1 edgardelacruz  staff   72 Dec  4 21:29 STOP_threads
+-rw-r--r--@ 1 edgardelacruz  staff  268 Dec  5 07:13 STOP_truthsocial
+=== osascript / automation ===
+=== retry dir newest ===
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@ 1 edgardelacruz  staff       89 Dec  9 10:23 play.js
+-rw-r--r--@ 1 edgardelacruz  staff      423 Dec  9 10:23 v2.js
+-rw-r--r--@ 1 edgardelacruz  staff       68 Dec  9 10:23 nav2.js
+-rw-r--r--@ 1 edgardelacruz  staff      173 Dec  9 10:23 list.js
+-rw-r--r--@ 1 edgardelacruz  staff       56 Dec  9 10:22 nav.js
+=== audit mtime ===
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+=== pack facebook 243? ===
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook/:
+total 5272
+drwxr-xr-x@  5 edgardelacruz  staff      160 Dec  9 09:59 .
+drwxr-xr-x@ 20 edgardelacruz  staff      640 Dec  9 10:00 ..
+-rw-r--r--@  1 edgardelacruz  staff    47778 Dec  9 09:59 frame_mid.jpg
+-rw-r--r--@  1 edgardelacruz  staff  2644155 Dec  8 13:01 vm239_facebook_fresh.mp4
+-rw-r--r--@  1 edgardelacruz  staff      472 Dec  8 13:01 vm239_facebook_fresh.mp4.photo.json
+
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/:
+total 1648
+drwxr-xr-x@  5 edgardelacruz  staff     160 Dec  9 09:59 .
+drwxr-xr-x@ 20 edgardelacruz  staff     640 Dec  9 10:00 ..
+-rw-r--r--@  1 edgardelacruz  staff   31625 Dec  9 09:59 frame_mid.jpg
+-rw-r--r--@  1 edgardelacruz  staff  804745 Dec  8 13:02 vm241_facebook_fresh.mp4
+-rw-r--r--@  1 edgardelacruz [... 5330 chars omitted; call ReadTranscript(in="8
+
+[1135 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== https://www.facebook.com/reel/1979712913441387 =====
+http_code=400 final=https://www.facebook.com/reel/1979712913441387 size=0
+HTTP/2 400 
+pragma: no-cache
+cache-control: private, no-cache, no-store, must-revalidate
+expires: Sat, 01 Jan 2000 00:00:00 GMT
+content-security-policy: default-src blob: 'self' https://*.fbsbx.com *.facebook.com *.fbcdn.net *.facebook.net *.whatsapp.com *.whatsapp.net;script-src *.facebook.com *.fbcdn.net *.facebook.net 127.0.0.1:* 'nonce-uBuvlT1b' blob: 'self' connect.facebook.net 'wasm-unsafe-eval' https://accounts.google.com https://*.google-analytics.com *.google.com;style-src *.fbcdn.net data: *.facebook.com 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com;connect-src *.facebook.com facebook.com *.fbcdn.net *.facebook.net wss://*.facebook.com:* wss://*.whatsapp.com:* wss://*.fbcdn.net attachment.fbsbx.com ws://localhost:* blob: *.cdninstagram.com 'self' http://localhost:3103 wss://gateway.facebook.com wss://edge-chat.facebook.com wss://snaptu-d.facebook.com wss://kaios-d.facebook.com/ v.whatsapp.net *.fbsbx.com *.fb.com *.instagram.com *.ipification.com https://accounts.google.com https://*.google-analytics.com;font-src data: *.facebook.com *.fbcdn.net *.fbsbx.com https://fonts.gstatic.com;img-src *.fbcdn.net *.facebook.com data: https://*.fbsbx.com facebook.com *.cdninstagram.com fbsbx.com fbcdn.net connect.facebook.net blob: android-webview-video-poster: *.whatsapp.net *.fb.com *.oculuscdn.com *.tenor.co *.tenor.com *.giphy.com https://trustly.one/ https://*.trustly.one/ https://paywithmybank.com/ https://*.paywithmybank.com/ https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.google-analytics.com;media-src *.cdninstagram.com blob: *.fbcdn.net *.fbsbx.com www.facebook.com *.facebook.com data: *.tenor.co *.tenor.com https://*.giphy.com;child-src data: blob: 'self' https://*.fbsbx.com *.facebook.[... 6805 chars omitted; call ReadTranscript(in="8
+
+[1136 assistant] (tool call Shell) command: date
+echo '=== chrome helpers newest ==='
+ps -axo pid,lstart,command | awk '/Google Chrome Helper/ && !/awk/ {print $1, $2, $3, $4, $5, $6}' | sort -k2 | tail -8
+echo '=== newest retry ==='
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -5
+echo '=== audit ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+echo '=== lane3 proc ==='
+ps -axo pid,lstart,command | awk '/lane3_bsky_loop/ && !/awk/ {print}'
+echo '=== facebook 243 candidates ==='
+ls -la ~/tmp/vm-posts/fresh-photos/videos/ 2>/dev/null | awk '/243|facebook/ {print}' | head -5
+find ~/tmp/vm-posts -maxdepth 4 -iname '*243*' -print 2>/dev/null | head -40
+echo '=== manifest facebook ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"tmp/vm-posts/pack-20261209-vmb1/MANIFEST.json"
+d=json.loads(p.read_text())
+print(type(d), d.keys() if isinstance(d, dict) else len(d))
+print(json.dumps(d, ensure_ascii=False)[:2500])
+PY
+echo '=== chrome tabs via applescript read ==='
+osascript -e 'tell application "System Events" to (name of processes) contains "Google Chrome"' 
+# list window titles only, no navigation
+osascript <<'EOF'
+tell application "Google Chrome"
+  set out to ""
+  set wc to count of windows
+  set out to out & "windows=" & wc & linefeed
+  repeat with w in windows
+    set out to out & "WIN " & (id of w) & " | " & (name of w) & linefeed
+    repeat with t in tabs of w
+      set out to out & "  TAB " & (URL of t) & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+
+description: Check Chrome tabs and next Facebook pack
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1136 assistant] (tool call Read) path: /workspace/vmb1-20261209/MANIFEST.md
+
+[1137 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:26:22 EST 2026
+=== chrome helpers newest ===
+35293 Wed Dec 9 10:12:18 2026
+40627 Wed Dec 9 10:15:18 2026
+40659 Wed Dec 9 10:15:18 2026
+44558 Wed Dec 9 10:17:01 2026
+45387 Wed Dec 9 10:17:41 2026
+45409 Wed Dec 9 10:17:45 2026
+55364 Wed Dec 9 10:24:45 2026
+57595 Wed Dec 9 10:26:02 2026
+=== newest retry ===
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@ 1 edgardelacruz  staff       89 Dec  9 10:23 play.js
+-rw-r--r--@ 1 edgardelacruz  staff      423 Dec  9 10:23 v2.js
+=== audit ===
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+=== lane3 proc ===
+91925 Wed Dec  9 08:01:06 2026     /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python lane3_bsky_loop.py 60 180
+=== facebook 243 candidates ===
+drwxr-xr-x@   5 edgardelacruz  staff   160 Dec  6 09:47 vm196-facebook
+drwxr-xr-x@   5 edgardelacruz  staff   160 Dec  6 09:58 vm197-facebook
+drwxr-xr-x@   5 edgardelacruz  staff   160 Dec  6 10:06 vm198-facebook
+drwxr-xr-x@   5 edgardelacruz  staff   160 Dec  6 10:17 vm199-facebook
+drwxr-xr-x@   5 edgardelacruz  staff   160 Dec  6 10:29 vm200-facebook
+/Users/edgardelacruz/tmp/vm-posts/codex/held/scan-results/243.txt
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/past_frames/e424315290d100fb.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/past_frames/424387dbb3afdd82.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/past_frames/7ea9506d6e38243a.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4.photo.json
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4
+/[... 4426 chars omitted; call ReadTranscript(in="8
+
+[1138 tool] (tool result Read, 3597 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Pack manifest pack-20261209-vmb1 (VMB1, 2026-12-09)
+     2|
+     3|Copies of already-rendered fresh-photo videos (SOP 11) for slots that are the next unposted in order. Nothing re-rendered; originals untouched in ~/tmp/vm-posts/fresh-photos/videos. Not posted by this lane. Each frame is one mid-frame check; the posting lane must still eyeball and run its 5 checks.
+     4|
+     5|| memo | platform | bytes | sha256 | duration s | frame | theme | path |
+     6||---|---|---|---|---|---|---|---|
+     7|| 245 | x | 13612332 | 4fa4402708fa1ac4c1d0b37fbec0108974c4ca6e64767377589e457fcaeba8ab | 364.2 | 1080x1080 | art | ~/tmp/vm-posts/pack-20261209-vmb1/vm245-x/vm245_x_fresh.mp4 |
+     8|| 246 | x | 13619132 | 52fffe36d7ce10e55b6b4fbcb21de9b39a051361b7a97b9c02fabf15259937dd | 332.0 | 1080x1080 | things | ~/tmp/vm-posts/pack-20261209-vmb1/vm246-x/vm246_x_fresh.mp4 |
+     9|| 247 | x | 5125665 | b2608769c4421728183730377702c65c4e596cd8a05201b4e2bc4a454ce5373e | 123.6 | 1080x1080 | art | ~/tmp/vm-posts/pack-20261209-vmb1/vm247-x/vm247_x_fresh.mp4 |
+    10|| 248 | x | 166413 | 1f8cd27a3f0a9b01ef0651888f1e236a7c728e01fd7d7e8c7dc41c240ea48c52 | 2.1 | 1080x1080 | things | ~/tmp/vm-posts/pack-20261209-vmb1/vm248-x/vm248_x_fresh.mp4 |
+    11|| 239 | facebook | 2644155 | 9ca95614284398c6d6bc27fa1b9edd323f674b35bca26ee8e07b7a3ce22dde2b | 64.1 | 1080x1080 | art | ~/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook/vm239_facebook_fresh.mp4 |
+    12|| 241 | facebook | 804745 | ea984984be61c87215a1b13e1a338753ae63dc8f85baa32f240b1b9cfbdafa96 | 25.6 | 1080x1080 | art | ~/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/vm241_facebook_fresh.mp4 |
+    13|| 236 | instagram_pure_atheologist | 3392610 | c53ee50a5945e5927058c8215f570f2eca3ec01c6fb2b9c24b8326847f52c2ad | 132.1 | 1080x1080 | places | ~/tmp/vm-posts/pack-20261209-vmb1/vm236-instagram/vm236_instagram_fresh.mp4 |
+    14|| 243 | instagram_pure_atheologist | 1076005 | 88623b0312afb3b26320d707aa2f9df3771203dbdf7615644e64fb8e304027f9 | 27.
+
+[1139 assistant] (tool call Shell) command: date
+echo '=== helper 57595 ==='
+ps -p 57595 -o pid,lstart,command= | cut -c1-300
+echo '=== recent chrome helpers ==='
+ps -axo pid,lstart,command | awk '/Google Chrome Helper/ && !/awk/ {print}' | awk '{print $1, $2, $3, $4, $5}' | tail -6
+echo '=== retry mtimes again ==='
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -4
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+echo '=== vm243 videos ==='
+find ~/tmp/vm-posts -type d -name 'vm243*' -print 2>/dev/null
+find ~/tmp/vm-posts -type f -name 'vm243*' -print 2>/dev/null
+echo '=== facebook videos 242-250 ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/vm24*-facebook ~/tmp/vm-posts/fresh-photos/videos/vm25*-facebook 2>/dev/null
+echo '=== run100 driver notes ==='
+# how posting is invoked
+ls ~/tmp/vm-posts/vmb-run-20261205/*.command ~/Desktop/voice-memo-bot/*.command 2>/dev/null | head
+echo '=== photo json 243 ig ==='
+cat ~/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4.photo.json; echo
+ls -la ~/tmp/vm-posts/fresh-photos/videos/vm243-instagram/
+echo '=== queue/plan files ==='
+ls -la ~/tmp/vm-posts/fresh-photos/ | head -40
+
+description: Find memo 243 renders and Chrome activity
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1139 assistant] (tool call Shell) command: # public facebook via different user agents / mobile
+for ua in \
+  'facebookexternalhit/1.1' \
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'; do
+  echo "UA $ua"
+  curl -sL --max-time 25 -A "$ua" -o /tmp/fb2.html -w 'code=%{http_code} bytes=%{size_download} url=%{url_effective}\n' 'https://www.facebook.com/reel/1459467499185589'
+  python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path('/tmp/fb2.html').read_text(errors='replace')
+title=re.search(r'<title[^>]*>(.*?)</title>', t, re.I|re.S)
+print(' title', title.group(1)[:200] if title else None, 'len', len(t))
+for pat in ['og:title','og:description','og:url']:
+    m=re.search(r'property="%s"\s+content="([^"]*)"'%pat, t) or re.search(r'content="([^"]*)"\s+property="%s"'%pat, t)
+    print(' ', pat, m.group(1)[:250] if m else None)
+PY
+done
+# also try mbasic / watch
+curl -sL --max-time 20 -A 'facebookexternalhit/1.1' -o /tmp/fb3.html -w 'mbasic code=%{http_code} bytes=%{size_download}\n' 'https://m.facebook.com/reel/1459467499185589'
+python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path('/tmp/fb3.html').read_text(errors='replace')
+title=re.search(r'<title[^>]*>(.*?)</title>', t, re.I|re.S)
+print('m title', title.group(1)[:200] if title else None)
+print(t[:400].replace('\n',' ')[:400])
+PY
+
+description: Try alternate live checks of Facebook reel
+
+[1140 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:26:29 EST 2026
+=== helper 57595 ===
+  PID STARTED                      
+57595 Wed Dec  9 10:26:02 2026     /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.58/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer) --type=renderer --metrics-client-id=f2948570-47
+=== recent chrome helpers ===
+40659 Wed Dec 9 10:15:18
+44558 Wed Dec 9 10:17:01
+45387 Wed Dec 9 10:17:41
+45409 Wed Dec 9 10:17:45
+55364 Wed Dec 9 10:24:45
+57595 Wed Dec 9 10:26:02
+=== retry mtimes again ===
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@ 1 edgardelacruz  staff       89 Dec  9 10:23 play.js
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff  1650860 Dec  9 10:24 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+=== vm243 videos ===
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm243-instagram
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4.photo.json
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm243-instagram/vm243_instagram_fresh.mp4.photo.json
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm243-instagram/vm243_instagram_fresh.mp4
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4
+=== facebook videos 242-250 ===
+(eval):13: no matches found: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm25*-facebook
+=== run100 driver notes ===
+(eval):16: no matches found: /Users/edgardelacruz/Desktop/voice-memo-[... 2070 chars omitted; call ReadTranscript(in="8
+
+[1141 tool] (tool result Shell, 2546 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+UA facebookexternalhit/1.1
+code=200 bytes=484421 url=https://www.facebook.com/reel/1459467499185589
+ title Facebook len 484421
+  og:title Et quoi ? N&#039;y a-t-il de la l&#xe9;g&#xe8;ret&#xe9; ? Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon fr&#xe8;re, la vie n&#039;est trop dure.
+
+Voice memo, May 10, 2019. | AntiGod NotGod
+  og:description Et quoi ? N&#039;y a-t-il de la l&#xe9;g&#xe8;ret&#xe9; ? Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon fr&#xe8;re, la vie n&#039;est trop dure.
+
+Voice memo, May 10, 2019.
+  og:url https://www.facebook.com/edgar.delacruz.883432/videos/et-quoi-ny-a-t-il-de-la-l%C3%A9g%C3%A8ret%C3%A9-tout-est-profondement-grave-et-peut-il-y-avoir-/1459467499185589/
+UA Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1
+code=200 bytes=259738 url=https://www.facebook.com/edgar.delacruz.883432/videos/1459467499185589/?extid=reels&wtsid=rdr_0Xm8pCfpKE6bbPrzU&refsrc=deprecated&_rdr
+ title Et quoi ? N&#039;y a-t-il de la légèreté ? Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon frère, la vie n&#039;est trop dure.
+
+Voice memo, Ma len 257835
+  og:title Et quoi ? N&#039;y a-t-il de la l&#xe9;g&#xe8;ret&#xe9; ? Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon fr&#xe8;re, la vie n&#039;est trop dure.
+
+Voice memo, May 10, 2019. | AntiGod NotGod |
+  og:description Et quoi ? N&#039;y a-t-il de la l&#xe9;g&#xe8;ret&#xe9; ? Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon fr&#xe8;re, la vie n&#039;est trop dure.
+
+Voice memo, May 10, 2019.
+  og:url https://www.facebook.com/reel/1459467499185589/
+mbasic code=200 bytes=3762
+m title Error
+<?xml version="1.0" encoding
+
+[1142 assistant] (tool call Shell, 2959 bytes, first 2 KB) command: for id in 1979712913441387 1459467499185589; do
+  echo "===== $id ====="
+  curl -sL --max-time 25 -A 'facebookexternalhit/1.1' -o /tmp/fbx.html -w 'code=%{http_code} bytes=%{size_download}\n' "https://www.facebook.com/reel/$id"
+  python3 - << 'PY'
+from pathlib import Path
+import re, html
+t=Path('/tmp/fbx.html').read_text(errors='replace')
+def og(pat):
+    m=re.search(r'property="%s"\s+content="([^"]*)"'%pat, t) or re.search(r'content="([^"]*)"\s+property="%s"'%pat, t)
+    return html.unescape(m.group(1)) if m else None
+print('og:title:', (og('og:title') or '')[:400])
+print('og:url:', og('og:url'))
+print('og:type:', og('og:type'))
+# video?
+print('og:video', og('og:video') or og('og:video:url'))
+print('has video tag', '<video' in t)
+PY
+done
+echo '=== catalog 239 241 243 ==='
+python3 - << 'PY'
+import csv
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/ARCHIVE_CATALOG.csv"
+# find file
+cands=list(Path.home().joinpath("Desktop/voice-memo-bot").glob("**/ARCHIVE_CATALOG.csv"))
+print("catalogs", cands)
+p=cands[0]
+with p.open() as f:
+    r=csv.DictReader(f)
+    print("cols", r.fieldnames)
+    for row in r:
+        if row.get("position") in {"239","241","243","245","236","216","99","119"}:
+            print({k:row[k] for k in row})
+PY
+echo '=== next facebook missing detail ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+posted=defaultdict(dict)
+for line in p.open():
+    if not line.strip(): continue
+    r=json.loads(line)
+    if r.get("url") and r.get("memo") is not None and r.get("platform"):
+        try:
+            m=int(r["memo"])
+        except: continue
+        posted[r["platform"]][m]=r.get("url")
+holds={99,166,169,170,176,180,187,202,217,219,220,222,223,225,231,240,242,244,257,258}
+need_call={141,155}
+for plat in ["facebook","x","instagram_pure_atheologist","youtube","bluesky","threads","truthsocial","instagram_edgar.dela.cruz"]:
+    miss=[]
+    for m in range(109, 270):
+
+[1143 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== 1979712913441387 =====
+code=200 bytes=485221
+og:title: Ave Ave Material Shrink mine airy fire, stars aloft, jizz gilt pocket, a dark fabric space. Heave dry gaze, mort stare gauge, hunger the all potent avenir. you might can will trash is forlorn all hope thrust above in girdle waste coiffure silk vorent white and soft like hair on past sojourn fiddle simple joke art risk sought look young under crust run run suck heavenly up life again not depend sat
+og:url: https://www.facebook.com/edgar.delacruz.883432/videos/ave-ave-material-shrink-mine-airy-fire-stars-aloft-jizz-gilt-pocket-a-dark-fabri/1979712913441387/
+og:type: video.other
+og:video None
+has video tag False
+===== 1459467499185589 =====
+code=200 bytes=484497
+og:title: Et quoi ? N'y a-t-il de la légèreté ? Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon frère, la vie n'est trop dure.
+
+Voice memo, May 10, 2019. | AntiGod NotGod
+og:url: https://www.facebook.com/edgar.delacruz.883432/videos/et-quoi-ny-a-t-il-de-la-l%C3%A9g%C3%A8ret%C3%A9-tout-est-profondement-grave-et-peut-il-y-avoir-/1459467499185589/
+og:type: video.other
+og:video None
+has video tag False
+=== catalog 239 241 243 ===
+catalogs [PosixPath('/Users/edgardelacruz/Desktop/voice-memo-bot/.claude/worktrees/youthful-dhawan-da9d7b/data/ARCHIVE_CATALOG.csv'), PosixPath('/Users/edgardelacruz/Desktop/voice-memo-bot/.claude/worktrees/wizardly-jones-ea158f/data/ARCHIVE_CATALOG.csv'), PosixPath('/Users/edgardelacruz/Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv')]
+cols ['position', 'date_et', 'title', 'duration_s', 'uuid', 'folder', 'flags']
+{'position': '99', 'date_et': '2018-03-15 17:27:28', 'title': 'New Recording 16', 'duration_s': '1.0', 'uuid': 'FF7BA984-CCAC-4929-9826-5252268B9B26', 'folder': '', 'flags': '2'}
+{'position': '119', 'date_et': '2018-06-08 14:45:41', 'title': 'New Recording 20', 'duration_s': '100.5'[... 3070 chars omitted; call ReadTranscript(in="8
+
+[1144 assistant] (tool call Shell) command: python3 - << 'PY'
+from pathlib import Path
+import re, html, subprocess
+for id in ["1979712913441387","1459467499185589"]:
+    subprocess.check_call(["curl","-sL","--max-time","25","-A","facebookexternalhit/1.1","-o","/tmp/fbx.html",f"https://www.facebook.com/reel/{id}"])
+    t=Path('/tmp/fbx.html').read_text(errors='replace')
+    m=re.search(r'property="og:title"\s+content="([^"]*)"', t) or re.search(r'content="([^"]*)"\s+property="og:title"', t)
+    title=html.unescape(m.group(1)) if m else ""
+    print(id, "TITLE_END:", title[-180:].replace("\n"," | "))
+    print("  AntiGod" , "AntiGod NotGod" in title)
+    # duration?
+    for key in ["video:duration","duration"]:
+        mm=re.search(key+r'[^0-9]{0,20}(\d+)', t)
+        if mm:
+            print(" ", key, mm.group(1))
+PY
+echo '=== fb 243 renders ==='
+find ~/tmp/vm-posts -type d \( -name 'vm243-facebook' -o -name 'pos243' \) -print 2>/dev/null
+ls -d ~/tmp/vm-posts/codex-fb/batch/pos243 ~/tmp/vm-posts/fresh-photos/videos/vm243* 2>&1
+echo '=== youtube 16 on studio? ==='
+ls -la /workspace/youtube-vm-2026-12-09 2>&1 | head
+ls -la ~/Desktop/youtube-vm-2026-12-09 2>&1 | head
+echo '=== fresh_photo usage head ==='
+sed -n '1,80p' ~/tmp/vm-posts/fresh-photos/fresh_photo.py
+echo '=== audit still ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+date
+
+description: Confirm page name and Facebook 243 media
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1144 assistant] (tool call Shell) command: ls -la /workspace/youtube-vm-2026-12-09 2>&1 | head -30
+echo '--- backlog mtime ---'
+ls -la /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+echo '--- recent workspace dirs ---'
+ls -lt /workspace | head -25
+
+description: Check box for today's YouTube memo renders
+
+[1145 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1979712913441387 TITLE_END: ought look young under crust run run suck heavenly up life again not depend saturn hedon calumny ave ave material count chan bye bye eden |  | Voice memo, May 9, 2019. | AntiGod NotGod
+  AntiGod True
+  duration 200
+1459467499185589 TITLE_END: Tout est profondement grave. Et peut-il y avoir quelque chose de vif ? De vivre ? De rire ? Non, non, mon frère, la vie n'est trop dure. |  | Voice memo, May 10, 2019. | AntiGod NotGod
+  AntiGod True
+  duration 200
+=== fb 243 renders ===
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243
+ls: /Users/edgardelacruz/tmp/vm-posts/codex-fb/batch/pos243: No such file or directory
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram
+=== youtube 16 on studio? ===
+ls: /workspace/youtube-vm-2026-12-09: No such file or directory
+ls: /Users/edgardelacruz/Desktop/youtube-vm-2026-12-09: No such file or directory
+=== fresh_photo usage head ===
+#!/usr/bin/env python3
+"""fresh_photo.py — one new, never-used, thematic photo for every voice-memo post (Edgar 2026-12-06:
+"i have seen reused images ... chose as thematic an image : art people places things ... i should never see another repeat again").
+
+  fresh_photo.py plan                 -> pick a photo for every queued (memo, platform) slot (queue.json, rounds 7-20), write plan.json
+                                         and contact sheets (sheets/sheet_NN.jpg) for an eyeball check before anything is posted
+  fresh_photo.py reject UUID [why]    -> drop a planned photo after the eyeball check (rejected.tsv); `plan` refills its slot
+  fresh_photo.py render MEMO PID PACK_VIDEO -> render the post video (planned photo + the pack's own audio, copied), write a sidecar
+                                         PHOTO.json, append the photo to fresh_ledger.tsv and to the pool's photos_used_ledger.tsv;
+                                         prints the new video path. Called b[... 1801 chars omitted; call ReadTranscript(in="8
+
+[1146 tool] (tool result Shell, 2599 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 10648
+drwxr-xr-x    2 box box    4096 Dec  9 10:04 .
+drwxr-xr-x. 323 box box  110592 Dec  9 10:18 ..
+-rw-r--r--    1 box box  680358 Dec  9 10:03 77DAFE2F-F382-427C-A297-1AE173675A0B.jpg
+-rw-r--r--    1 box box  670283 Dec  9 10:03 91F93155-EDEB-451F-8704-B35C52493778.jpg
+-rw-r--r--    1 box box   96447 Dec  9 10:04 regular_frame.jpg
+-rw-r--r--    1 box box   53362 Dec  9 10:04 short_frame.jpg
+-rw-r--r--    1 box box     395 Dec  9 10:03 vm016-caption.txt
+-rw-r--r--    1 box box 4830993 Dec  9 10:03 vm016_youtube_regular.mp4
+-rw-r--r--    1 box box 4433713 Dec  9 10:04 vm016_youtube_short.mp4
+--- backlog mtime ---
+-rw-r--r-- 1 box box 3914 Dec  9 10:26 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+--- recent workspace dirs ---
+total 2075668
+drwxr-xr-x   2 box box       4096 Dec  9 10:26 gbots1-status
+drwxr-xr-x   5 box box       4096 Dec  9 10:24 agents-monitor-feed
+drwxr-xr-x  67 box box      20480 Dec  9 10:22 mirrors
+-rw-r--r--   1 box box       4558 Dec  9 10:18 vm-starlink-link-rca.md
+drwxr-xr-x   3 box box       4096 Dec  9 10:09 voice-memo-count-dashboard
+-rw-r--r--   1 box box       6432 Dec  9 10:09 voice-memo-count-dashboard.bundle
+drwxr-xr-x   2 box box       4096 Dec  9 10:06 vm-count-studio-copy
+drwxr-xr-x   2 box box       4096 Dec  9 10:04 vmb1-20261209
+drwxr-xr-x   2 box box       4096 Dec  9 10:04 youtube-vm-2026-12-09
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 pornotheology-analytics
+-rw-r--r--   1 box box      45044 Dec  9 10:02 edgars-ai-apps-audit-2026-12-09.md
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 edgars-ai-apps-gather
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 voice-memo-completeness-2026-12-09
+drwxr-xr-x   2 box box       4096 Dec  9 09:57 agent-backlog
+-rw-r--r--   1 box box       3244 Dec  9 09:55 voice-memo-parallel-dispatch-2026-12-09.md
+-rw-r--r--   1 box box       4543 Dec  9 09:52 mtl-slice-01.md
+-rw-r--r--   1 box box       4860 Dec  9 09:52 mtl-slice-02.md
+-rw-r--r--   1
+
+[1147 assistant] (tool call Read) path: /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+
+[1147 assistant] (tool call Shell) command: ls -lt /workspace/gbots1-status | head -20
+echo '=== completeness ==='
+ls -lt /workspace/voice-memo-completeness-2026-12-09 | head
+
+description: See status reports from other lanes
+
+[1148 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Parallel backlog — Dec 9, 2026, 10:25 AM ET
+     2|
+     3|Edgar, private chat and voice, 10:24 AM ET: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD. Do not wait for Edgar between cycles.
+     4|
+     5|## Specific task
+     6|
+     7|Voice-memo posting stays ahead of Rhizome posting. Rhizome stays queued.
+     8|
+     9|Studio ledger at 10:24 AM ET:
+    10|- Facebook memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387
+    11|- Facebook memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589
+    12|
+    13|Studio Chrome is in use by the Facebook posting lane. Other agents must not drive that Chrome.
+    14|
+    15|## First cycle, one task each
+    16|
+    17|| Agent | Task this cycle | Mode |
+    18||---|---|---|
+    19|| GbotV1 · Voice | Continue voice-memo posting on the Studio. Do not repost 239 or 241. | posting owner |
+    20|| GbotQ1 · Queue | Keep this backlog. When an agent reports finished, give it the next open item that does not conflict. Log steals. | queue |
+    21|| GbotS1 · Status | Read-only status of each agent's current task and the posting ledger. | status |
+    22|| GbotE1 · Email | Continue the Gmail and iCloud sweep. Do not post to Threads on this relay. | own lane |
+    23|| GbotL1 · Latest | Read-only check of whether voice-memo podcast shows exist on YouTube, Spotify, and Apple Podcasts. Do not create them while Chrome is posting. | read-only |
+    24|| GbotM1 · AGNG2 | Read-only AGNG-2 link check for the voice-memo and vm-starlink-link projects. Do not post Instagram. | read-only |
+    25|| GbotR1 · REGEX | RCA why only Facebook has new posts today. Do not drive Studio Chrome. | RCA |
+    26|| GbotF1 · Fotos | Read-only completenes[... 404 chars omitted; call ReadTranscript(in="8a
+
+[1149 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+
+EXCERPT>>>

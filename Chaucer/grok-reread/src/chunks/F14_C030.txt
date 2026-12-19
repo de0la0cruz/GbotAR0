@@ -1,0 +1,511 @@
+[3897 assistant] GbotAR0 now says not to post duplicate voice memos on Instagram @pure_atheologist, and that GbotV1 owns that lane. I never started those posts, so there's nothing to stop and nothing new to report. I'll stay quiet and keep the lane unposted.
+
+[3898 user] <timestamp>Wednesday, Dec 9, 2026, 10:25 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar asked at 10:24 AM ET to activate all agents in parallel, keep a backlog, and let a finished agent take the next item. RCA and WRITE_FORWARD.
+
+Your task this cycle is a read-only completeness check of the Studio posting ledger: which memos are posted, on which platforms, with byte counts where recorded. Do not post to Instagram from this message. Do not drive Studio Chrome.
+
+Backlog: /workspace/agent-backlog/parallel-backlog-2026-12-09.md. Report the counts.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[3899 assistant] (tool call Read) path: /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+
+[3899 assistant] (tool call GetDynamicTools/ListMachines) toolName: ListMachines
+
+[3900 tool] (tool result Read, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Parallel backlog — Dec 9, 2026, 10:25 AM ET
+     2|
+     3|Edgar, private chat and voice, 10:24 AM ET: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD. Do not wait for Edgar between cycles.
+     4|
+     5|## Specific task
+     6|
+     7|Voice-memo posting stays ahead of Rhizome posting. Rhizome stays queued.
+     8|
+     9|Studio ledger at 10:24 AM ET:
+    10|- Facebook memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387
+    11|- Facebook memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589
+    12|
+    13|Studio Chrome is in use by the Facebook posting lane. Other agents must not drive that Chrome.
+    14|
+    15|## First cycle, one task each
+    16|
+    17|| Agent | Task this cycle | Mode |
+    18||---|---|---|
+    19|| GbotV1 · Voice | Continue voice-memo posting on the Studio. Do not repost 239 or 241. | posting owner |
+    20|| GbotQ1 · Queue | Keep this backlog. When an agent reports finished, give it the next open item that does not conflict. Log steals. | queue |
+    21|| GbotS1 · Status | Read-only status of each agent's current task and the posting ledger. | status |
+    22|| GbotE1 · Email | Continue the Gmail and iCloud sweep. Do not post to Threads on this relay. | own lane |
+    23|| GbotL1 · Latest | Read-only check of whether voice-memo podcast shows exist on YouTube, Spotify, and Apple Podcasts. Do not create them while Chrome is posting. | read-only |
+    24|| GbotM1 · AGNG2 | Read-only AGNG-2 link check for the voice-memo and vm-starlink-link projects. Do not post Instagram. | read-only |
+    25|| GbotR1 · REGEX | RCA why only Facebook has new posts today. Do not drive Studio Chrome. | RCA |
+    26|| GbotF1 · Fotos | Read-only completenes[... 26 chars omitted; call ReadTranscript(in="d19
+
+[3901 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ListMachines","description":"List the user's registered machines with their machineId, label, kind (desktop, ios, or android), and current local-exec connection status. Pass a desktop's machineId to Shell, Read, or AwaitShell to use that machine instead of the box, or to CopyToBox and CopyFromBox for file transfers; a phone never takes those tools. A connected phone, or a connected desktop that offers an on-device tool such as location, lists deviceLocalTools, each on-device tool with its state: ready, needs_permission (the machine can still ask for the OS permission), denied (only the machine's Settings app can grant it), or unavailable. A call to a tool still missing its permission posts a permission card in the chat for the user to tap; a machine without deviceLocalTools offers none right now. Messages the user sends from their desktop app carry a \"[Sent from machine <machineId>]\" note naming the machine they are on; when they don't say which machine to use, default to the one their latest message was sent from.","inputSchema":{"type":"object","properties":{}}}
+</cursor_untrusted_data_1337>
+
+[3902 assistant] (tool call CallDynamicTool/ListMachines)
+
+[3902 assistant] (tool call Shell) command: ls -la /workspace/agent-backlog 2>/dev/null; echo '--- recent posted ---'; find /workspace -name 'posted.jsonl' -printf '%T+ %s %p\n' 2>/dev/null | sort -r | head -20; echo '--- studio ledger mentions ---'; find /workspace -iname '*studio*ledger*' -o -iname '*posting*ledger*' -printf '%T+ %p\n' 2>/dev/null | sort -r | head -30
+description: Find backlog notes and posting ledgers
+
+[3903 tool] (tool result CallDynamicTool, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListMachines">
+{
+  "machines": [
+    {
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "label": "Edgar’s Mac mini",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "ready"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes",
+          "state": "needs_permission"
+        }
+      ]
+    },
+    {
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "label": "Edgar’s Mac Studio",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes[... 1895 chars omitted; call ReadTranscript(in="d
+
+[3904 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 120
+drwxr-xr-x    2 box box   4096 Dec  9 09:57 .
+drwxr-xr-x. 323 box box 110592 Dec  9 10:18 ..
+-rw-r--r--    1 box box   3562 Dec  9 10:25 parallel-backlog-2026-12-09.md
+--- recent posted ---
+2026-12-04+13:52:45.5491145750 24468 /workspace/voice-memo-posts/studio_fb/posted.jsonl
+2026-12-04+13:52:34.7412469140 408289 /workspace/voice-memo-posts/posted.jsonl
+--- studio ledger mentions ---
+2026-12-04+13:58:51.8131817470 /workspace/edgars-ai-applications/apps/01-core-hubs/chaucer/total-archive/11-applications/in-app-replicas/les-bonheurs/drizzle/0002_les_bonheurs_posting_ledger.sql
+2026-12-04+13:58:51.8051818320 /workspace/chaucer-link-task/probe/total-archive/11-applications/in-app-replicas/les-bonheurs/drizzle/0002_les_bonheurs_posting_ledger.sql
+2026-12-04+13:58:51.8011818740 /workspace/chaucer/total-archive/11-applications/in-app-replicas/les-bonheurs/drizzle/0002_les_bonheurs_posting_ledger.sql
+
+```
+
+Command completed in 28634 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3906 assistant] (tool call Shell) command: mdfind -name posted.jsonl 2>/dev/null | head -40; echo '=== find candidates ==='; find "$HOME/tmp" "$HOME/Desktop" "$HOME/Documents" -name 'posted.jsonl' -o -name '*posting*ledger*' -o -name 'posted*.jsonl' 2>/dev/null | head -60; echo '=== recent voice memo dirs ==='; ls -dt "$HOME"/tmp/vm-posts* "$HOME"/tmp/*voice* "$HOME/Desktop"/*[Vv]oice* 2>/dev/null | head -30
+description: Locate Studio posting ledger read-only
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3907 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+The command did not complete in 30000ms and was sent to the background.
+Shell ID: 15310
+PID: 58119
+The output is being written to /Users/edgardelacruz/terminals/15310.txt. Don't mention Shell ID to the user.
+
+Output collected before backgrounding:
+
+```
+/Users/edgardelacruz/tmp/vm-posts/codex-fb/posted.jsonl
+/Users/edgardelacruz/tmp/vm-posts/codex-truth/posted.jsonl
+=== find candidates ===
+
+```
+</cursor_untrusted_data_1337>
+
+[3909 assistant] (tool call Shell) command: ls -la "$HOME/tmp/vm-posts" 2>/dev/null; echo '=== posted files ==='; ls -la "$HOME/tmp/vm-posts"/*/posted.jsonl "$HOME/tmp/vm-posts"/posted.jsonl 2>/dev/null; echo '=== mdfind more ==='; mdfind 'kMDItemFSName == "posted.jsonl"' 2>/dev/null | head -40
+description: List Studio vm-posts ledgers without iCloud scan
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3909 assistant] (tool call Read) path: /Users/edgardelacruz/terminals/15310.txt
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3910 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 2176
+drwxr-xr-x@  53 edgardelacruz  staff    1696 Dec  9 10:12 .
+drwxr-xr-x@  73 edgardelacruz  staff    2336 Dec  9 10:09 ..
+-rw-r--r--@   1 edgardelacruz  staff    6148 Dec  5 15:49 .DS_Store
+drwxr-xr-x@   9 edgardelacruz  staff     288 Nov 24 19:14 .venv
+drwxr-xr-x@   4 edgardelacruz  staff     128 Dec  4 20:41 agng-cache
+drwxr-xr-x@  12 edgardelacruz  staff     384 Nov 25 19:38 batch
+drwxr-xr-x@   3 edgardelacruz  staff      96 Dec  4 21:52 bsky-split-20261204
+drwxr-xr-x@  18 edgardelacruz  staff     576 Nov 24 19:57 canon
+-rw-r--r--@   1 edgardelacruz  staff  171008 Nov 24 20:12 canon_early.tar
+drwxr-xr-x@ 104 edgardelacruz  staff    3328 Nov 24 23:26 canon_pull
+-rw-r--r--@   1 edgardelacruz  staff  377344 Nov 24 23:27 canon_pull.tar
+drwxr-xr-x@   6 edgardelacruz  staff     192 Dec  4 20:41 codex
+drwxr-xr-x@ 900 edgardelacruz  staff   28800 Dec  5 12:28 codex-fb
+drwxr-xr-x@  41 edgardelacruz  staff    1312 Nov 26 08:11 codex-ig-edgar
+drwxr-xr-x@ 376 edgardelacruz  staff   12032 Dec  5 07:13 codex-truth
+-rw-r--r--@   1 edgardelacruz  staff    1079 Nov 24 19:39 copy.log
+-rw-r--r--@   1 edgardelacruz  staff     544 Nov 24 19:11 copy.sh
+-rw-r--r--@   1 edgardelacruz  staff       0 Nov 24 19:22 copy2.out
+-rw-r--r--@   1 edgardelacruz  staff     447 Nov 24 19:22 copy2.sh
+-rw-r--r--@   1 edgardelacruz  staff   13525 Nov 24 20:12 first100_index.tsv
+-rw-r--r--@   1 edgardelacruz  staff   18989 Nov 24 20:54 first100_plan.tsv
+drwxr-xr-x@  49 edgardelacruz  staff    1568 Dec  8 13:00 fresh-photos
+drwxr-xr-x@   8 edgardelacruz  staff     256 Nov 25 18:53 gate
+-rw-r--r--@   1 edgardelacruz  staff   21177 Nov 24 20:19 icloud_audio_sha.txt
+-rw-r--r--@   1 edgardelacruz  staff    6553 Nov 24 20:04 icloud_durations.tsv
+-rw-r--r--@   1 edgardelacruz  staff   25600 Nov 25 14:43 ig-caps-7393.tar
+drwxr-xr-x@   4 edgardelacruz  staff     128 Nov 25 14:47 ig-edgar-pos108
+-rw-r--r--@   1 edgardelacru[... 366 chars omitted; call ReadTranscript(in="d1
+
+[3911 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|---
+     2|pid: 58119
+     3|cwd: "/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+     4|command: "mdfind -name posted.jsonl 2>/dev/null | head -40; echo '=== find candidates ==='; find \"$HOME/tmp\" \"$HOME/Desktop\" \"$HOME/Documents\" -name 'posted.jsonl' -o -name '*posting*ledger*' -o -name 'posted*.jsonl' 2>/dev/null | head -60; echo '=== recent voice memo dirs ==='; ls -dt \"$HOME\"/tmp/vm-posts* \"$HOME\"/tmp/*voice* \"$HOME/Desktop\"/*[Vv]oice* 2>/dev/null | head -30"
+     5|title: "Locate Studio posting ledger read-only"
+     6|status: running  
+     7|started_at: 2026-12-09T15:26:14.443Z
+     8|running_for_ms: 30004    
+     9|---
+    10|/Users/edgardelacruz/tmp/vm-posts/codex-fb/posted.jsonl
+    11|/Users/edgardelacruz/tmp/vm-posts/codex-truth/posted.jsonl
+    12|=== find candidates ===
+    13|
+</cursor_untrusted_data_1337>
+
+[3912 assistant] (tool call Shell) command: kill 58119 2>/dev/null || true
+echo '=== retry ==='
+ls -la "$HOME/tmp/vm-posts/retry-20261209-gbot"
+echo '=== vmb-run ==='
+ls -la "$HOME/tmp/vm-posts/vmb-run-20261205"
+echo '=== pack ==='
+ls -la "$HOME/tmp/vm-posts/pack-20261209-vmb1"
+echo '=== jsonl recent under vm-posts depth 3 ==='
+find "$HOME/tmp/vm-posts" -maxdepth 3 \( -name '*.jsonl' -o -name '*ledger*' -o -name '*posted*' \) -mtime -6 -print 2>/dev/null | head -80
+
+description: Inspect today's Studio voice-memo posting folders
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3913 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== retry ===
+total 25880
+drwxr-xr-x@ 35 edgardelacruz  staff     1120 Dec  9 10:24 .
+drwxr-xr-x@ 53 edgardelacruz  staff     1696 Dec  9 10:12 ..
+-rw-r--r--@  1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@  1 edgardelacruz  staff      438 Dec  9 10:13 attach.js
+-rw-r--r--@  1 edgardelacruz  staff      438 Dec  9 10:16 attach241.js
+-rw-r--r--@  1 edgardelacruz  staff   400000 Dec  9 10:16 c_aa
+-rw-r--r--@  1 edgardelacruz  staff   400000 Dec  9 10:16 c_ab
+-rw-r--r--@  1 edgardelacruz  staff   272996 Dec  9 10:16 c_ac
+-rwxr-xr-x@  1 edgardelacruz  staff      418 Dec  9 10:13 clicktxt.sh
+-rw-r--r--@  1 edgardelacruz  staff        6 Dec  9 10:13 clipboard-backup.txt
+-rw-r--r--@  1 edgardelacruz  staff        6 Dec  9 10:16 clipboard-backup2.txt
+-rw-r--r--@  1 edgardelacruz  staff   400081 Dec  9 10:16 js_c_aa.js
+-rw-r--r--@  1 edgardelacruz  staff   400081 Dec  9 10:16 js_c_ab.js
+-rw-r--r--@  1 edgardelacruz  staff   273077 Dec  9 10:16 js_c_ac.js
+-rw-r--r--@  1 edgardelacruz  staff      173 Dec  9 10:23 list.js
+-rw-r--r--@  1 edgardelacruz  staff       56 Dec  9 10:22 nav.js
+-rw-r--r--@  1 edgardelacruz  staff       68 Dec  9 10:23 nav2.js
+-rw-r--r--@  1 edgardelacruz  staff       89 Dec  9 10:23 play.js
+-rw-r--r--@  1 edgardelacruz  staff      221 Dec  9 10:17 run.scpt
+-rw-r--r--@  1 edgardelacruz  staff  1145059 Dec  9 10:12 s1.png
+-rw-r--r--@  1 edgardelacruz  staff   670565 Dec  9 10:17 s10.png
+-rw-r--r--@  1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@  1 edgardelacruz  staff   666586 Dec  9 10:12 s2.png
+-rw-r--r--@  1 edgardelacruz  staff   955816 Dec  9 10:13 s3.png
+-rw-r--r--@  1 edgardelacruz  staff   991011 Dec  9 10:13 s4.png
+-rw-r--r--@  1 edgardelacruz  staff   904705 Dec  9 10:13 s5.png
+-rw-r--r--@  1 edgardelacruz  staff  1022896 Dec  9 10:14 s6.png
+-rw-r--r--@  1 edgardelacruz  staff  1041132 Dec  9 10:14 s7.png
+-rw-r--r--@  1 [... 3704 chars omitted; call ReadTranscript(in="d
+
+[3914 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/retry-20261209-gbot/RETRY-20261209.md
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3914 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/NEXT-UNPOSTED-20261209.md
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3914 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from collections import Counter, defaultdict
+p="/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+n=0
+keys=Counter()
+plats=Counter()
+statuses=Counter()
+samples=[]
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        n+=1
+        try:
+            o=json.loads(line)
+        except Exception as e:
+            print("bad", e)
+            continue
+        keys.update(o.keys())
+        plats[str(o.get("platform") or o.get("dest") or "")] += 1
+        statuses[str(o.get("status") or o.get("result") or "")] += 1
+        if len(samples)<2:
+            samples.append(o)
+print("lines", n)
+print("keys", keys)
+print("plats", plats)
+print("statuses", statuses)
+print("sample0", json.dumps(samples[0])[:1500] if samples else None)
+print("--- last line ---")
+PY
+tail -c 2500 "$HOME/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+echo
+ls -la "$HOME/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+stat -f '%Sm %z' "$HOME/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+
+description: Summarize Studio run100 posting ledger schema
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3915 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting retry, 2026-12-09 (GbotAR0 executor, Edgar's voice-call ask)
+     2|- Chrome running (pid 32002), Facebook signed in as AntiGod NotGod.
+     3|- FB 239: click 10:13 AM ET, https://www.facebook.com/reel/1979712913441387 , plays 64.0 s, caption+date verified, ledger 10:16 AM ET, commit 6fb9a8b pushed.
+     4|- FB 241: click 10:22 AM ET, https://www.facebook.com/reel/1459467499185589 , plays 25.6 s, caption+date verified, ledger 10:24 AM ET, commit 569e5c5 pushed.
+     5|- Driver: AppleScript execute javascript in Edgar's Chrome (file injected via DataTransfer), adapter label chrome_applescript_gbot.
+     6|- Note: live engine ~/Desktop/AGNG-Posting/state/control still has STOP_bluesky, STOP_threads, STOP_truthsocial (only the Edgar's AI Apps copy was cleared). Not touched.
+     7|
+</cursor_untrusted_data_1337>
+
+[3916 tool] (tool result Read, 3131 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# VMB1 voice-memo catalog-order picture, 2026-12-09 ~10:00 AM ET (read-only; not GREEN/LIVE)
+     2|
+     3|Sources: Studio data/vm-posting-audit.jsonl (last row Dec 8 2:37 PM ET), data/posted-memos.json. Posted = ledger row with a URL. Strict order from memo 109 plus 16, 91, 136. Excluded from "next": 99 (held), holds [166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 257, 258], and 119 (blurred rebuild only; never re-posted). 205 is Bluesky-only skipped (817 s > 600 s cap).
+     4|
+     5|STOP files: none found at the AGNG-Posting `state/control` for X/Facebook/IG/YouTube; STOP_bluesky, STOP_threads, STOP_truthsocial are active there; plain `STOP` files exist in ~/tmp/vm-posts/{codex-ig-edgar,codex-fb,codex-truth,vmb-run-20261205} (old drivers, not restarted).
+     6|
+     7|| Platform | Posted (ledger) | Highest memo | Next unposted, strict order | Gaps below highest |
+     8||---|---|---|---|---|
+     9|| x | 224 | 254 | [16, 91, 141, 155, 241, 243] | 14: [16, 91, 141, 155, 241, 243, 245, 246, 247, 248, 249, 250, 251, 253] |
+    10|| instagram_pure_atheologist | 217 | 254 | [16, 91, 141, 155, 234, 236] | 19: [16, 91, 141, 155, 234, 236, 237, 238, 239, 241, 243, 245, 246, 247, 248, 249, 250, 251, 253] |
+    11|| instagram_edgar.dela.cruz | 127 | 254 | [16, 91, 114, 115, 119, 131] | 109: [16, 91, 114, 115, 119, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165]... |
+    12|| facebook | 225 | 254 | [91, 141, 155, 239, 241, 243] | 14: [91, 141, 155, 239, 241, 243, 245, 246, 247, 248, 249, 250, 251, 253] |
+    13|| threads | 151 | 254 | [16, 91, 109, 119, 130, 131] | 85: [16, 91, 109, 119, 130, 131, 141, 155, 159, 160, 161, 162, 163, 164, 165, 167, 168, 171, 172, 173, 174, 175, 177, 178, 179, 181, 182, 183, 184, 185, 186, 188, 189, 190, 191, 192, 193, 194, 195, 196]... |
+    14|| bluesky | 174 | 246 | [16, 91
+
+[3917 tool] (tool result Shell, 3861 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+lines 2222
+keys Counter({'event': 2222, 'ts_et': 2222, 'platform': 2192, 'memo': 2190, 'url': 1666, 'note': 1506, 'video_path': 1504, 'posted_from': 1214, 'driver': 1213, 'video_source': 1213, 'posted_ts': 1058, 'run_id': 1057, 'ledger_src': 868, 'archive_copy_now': 845, 'archive_copy_source': 845, 'photo_uuid': 574, 'source_audio': 574, 'field': 290, 'was': 290, 'now': 290, 'row': 266, 'commit': 259, 'pushed': 259, 'video_bytes': 212, 'video_built_et': 212, 'video_evidence': 212, 'from': 161, 'to': 161, 'method': 161, 'batch': 161, 'verified': 161, 'why': 161, 'visibility': 156, 'limits': 16, 'memos': 8, 'count': 8, 'posted_utc': 1, 'caption_head': 1, 'duration_s': 1})
+plats Counter({'youtube': 416, 'facebook': 337, 'x': 333, 'instagram_pure_atheologist': 318, 'bluesky': 315, 'threads': 184, 'truthsocial': 148, 'instagram_edgar.dela.cruz': 141, '': 30})
+statuses Counter({'': 2222})
+sample0 {"event": "run_start", "memos": [159, 259], "count": 100, "ts_et": "10:31:20 AM ET"}
+--- last line ---
+sh video pack-20261209-vmb1 sha256 9ca95614...de2b; reel plays 64.0 s on live page; caption first/last words and 'Voice memo, May 9, 2019.' verified; exactly one reel for 239 in page Reels grid", "provenance": {"posted_from": "Mac Studio \u00b7 adapter chrome_applescript_gbot", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook/vm239_facebook_fresh.mp4", "video_source": "other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook", "video_bytes": 2644155, "video_built_et": "2026-12-08 1:01 PM ET", "photo_uuid": "21764531-CB3F-4B52-BC8C-2501AADB4655", "source_audio": "Voice Memos: 20190509 183450-D275D501.m4a", "photo_theme": "art", "photo_note": "fresh never-used thematic photo for this post (theme art); audio copied from the pack video"}}, "ts_et": "10:16:03 AM ET"}
+{"event": "synced", "memo": 239, "platform": "facebook", "commit": "6fb9a8b", "pushed": true, "ts_et": "10:16:14 AM ET"}
+{"event": "resul
+
+[3918 assistant] (tool call Shell) command: ls -ld "$HOME/Desktop/AGNG-Posting" "$HOME/Desktop/Edgar's AI Applications" 2>/dev/null
+echo '=== audit files ==='
+for d in "$HOME/Desktop/AGNG-Posting" "$HOME/Desktop/Edgar's AI Applications" "$HOME/tmp/vm-posts"; do
+  find "$d" -maxdepth 5 \( -name 'vm-posting-audit.jsonl' -o -name 'posted-memos.json' -o -name 'vm-posting-audit*' \) -print 2>/dev/null
+done
+echo '=== events ==='
+python3 - << 'PY'
+import json
+from collections import Counter
+p="/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+ev=Counter()
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        o=json.loads(line)
+        ev[o.get("event")] += 1
+print(ev)
+PY
+
+description: Find canonical Studio audit ledger and event types
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3919 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+drwxr-xr-x@ 28 edgardelacruz  staff   896 Dec  7 13:56 /Users/edgardelacruz/Desktop/AGNG-Posting
+drwxr-xr-x@ 41 edgardelacruz  staff  1312 Dec  8 17:34 /Users/edgardelacruz/Desktop/Edgar's AI Applications
+=== audit files ===
+/Users/edgardelacruz/Desktop/Edgar's AI Applications/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/bot-voice-memo-bot/data/posted-memos.json
+/Users/edgardelacruz/Desktop/Edgar's AI Applications/apps/03-extraneous-desktop-and-icloud-apps/voice-memo-bot-desktop/data/posted-memos.json
+=== events ===
+Counter({'provenance': 1057, 'provenance_correction': 290, 'result': 266, 'synced': 259, 'visibility_change': 161, 'posted': 156, 'bsky_quota_wait': 15, 'run_start': 8, 'run_end': 6, 'youtube_superseded_upload': 1, 'observed_external_post': 1, 'note': 1, 'bsky_quota_restored': 1})
+
+```
+
+Command completed in 882 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3920 assistant] (tool call Shell) command: ls -la "$HOME/Desktop/Edgar's AI Applications/Chaucer/voice-memo-audit/" | head -40
+echo '=== posted-memos ==='
+ls -la "$HOME/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/bot-voice-memo-bot/data/posted-memos.json" "$HOME/Desktop/Edgar's AI Applications/apps/03-extraneous-desktop-and-icloud-apps/voice-memo-bot-desktop/data/posted-memos.json"
+echo '=== agng posting data ==='
+ls -la "$HOME/Desktop/AGNG-Posting" | head -40
+find "$HOME/Desktop/AGNG-Posting" -maxdepth 3 \( -name '*audit*' -o -name 'posted*' -o -name '*ledger*' \) -print 2>/dev/null | head -40
+echo '=== bot voice data ==='
+ls -la "$HOME/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/bot-voice-memo-bot/data" 2>/dev/null | head -40
+
+description: Compare Studio audit ledger locations and dates
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3921 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 3256
+drwxr-xr-x@ 32 edgardelacruz  staff     1024 Dec  5 06:53 .
+drwxr-xr-x@ 75 edgardelacruz  staff     2400 Dec  8 09:03 ..
+-rw-r--r--@  1 edgardelacruz  staff     1890 Dec  4 20:25 VM-POSTING-AUDIT.20261204T2027ET.md
+-rw-r--r--@  1 edgardelacruz  staff    18995 Dec  5 06:34 VM-POSTING-AUDIT.md
+-rw-r--r--@  1 edgardelacruz  staff      445 Dec  5 03:31 audit_watch.sh.orig-reconstructed-20261205
+-rwxr-xr-x@  1 edgardelacruz  staff      564 Dec  5 06:53 audit_watch_v2.sh
+-rwxr-xr-x@  1 edgardelacruz  staff      382 Dec  5 05:37 bsky_loop2.sh
+-rwxr-xr-x@  1 edgardelacruz  staff      382 Dec  5 06:07 bsky_loop3.sh
+-rwxr-xr-x@  1 edgardelacruz  staff      382 Dec  5 06:49 bsky_loop4.sh
+-rwxr-xr-x@  1 edgardelacruz  staff      382 Dec  5 06:52 bsky_loop5.sh
+-rwxr-xr-x@  1 edgardelacruz  staff     8605 Dec  5 06:49 chrome_pid8670_v1.py
+-rwxr-xr-x@  1 edgardelacruz  staff    10705 Dec  5 06:52 chrome_pid8670_v2.py
+drwxr-xr-x@  6 edgardelacruz  staff      192 Dec  5 06:52 hooks
+drwxr-xr-x@  6 edgardelacruz  staff      192 Dec  5 05:29 ig2
+drwxr-xr-x@ 29 edgardelacruz  staff      928 Dec  5 05:37 nudity-check-20261205
+-rw-r--r--@  1 edgardelacruz  staff      985 Dec  5 05:37 post_one_v2.py
+-rw-r--r--@  1 edgardelacruz  staff     1005 Dec  5 06:07 post_one_v3.py
+-rwxr-xr-x@  1 edgardelacruz  staff     3857 Dec  5 06:49 post_one_v4.py
+-rwxr-xr-x@  1 edgardelacruz  staff     3907 Dec  5 06:52 post_one_v5.py
+-rw-r--r--@  1 edgardelacruz  staff     2837 Dec  5 06:49 precheck_v2.py
+-rw-r--r--@  1 edgardelacruz  staff     2899 Dec  5 06:52 precheck_v3.py
+drwxr-xr-x@  6 edgardelacruz  staff      192 Dec  5 06:07 safe-packs-20261205
+-rwxr-xr-x@  1 edgardelacruz  staff     2170 Dec  5 05:37 seq_memo4.sh
+-rwxr-xr-x@  1 edgardelacruz  staff     2319 Dec  5 06:07 seq_memo5.sh
+-rwxr-xr-x@  1 edgardelacruz  staff     2909 Dec  5 06:49 seq_memo6.sh
+-rwxr-xr-x@  1 edgardelacruz  staff     2928 Dec  5 06:52[... 1662 chars omitted; call ReadTranscript(in="d
+
+[3922 assistant] (tool call Shell) command: mdfind 'kMDItemFSName == "vm-posting-audit.jsonl"' 2>/dev/null
+echo '=== git in retry commits? ==='
+# locate repos that have those commits without broad scan
+for d in "$HOME/Desktop/AGNG-Posting" "$HOME/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/bot-voice-memo-bot" "$HOME/tmp/vm-posts/vmb-run-20261205"; do
+  if [ -d "$d/.git" ]; then echo "REPO $d"; git -C "$d" log -3 --oneline --date=iso --format='%h %ad %s' 2>/dev/null; fi
+done
+echo '=== find audit under known apps depth ==='
+find "$HOME/Desktop/Edgar's AI Applications" -maxdepth 6 -name 'vm-posting-audit.jsonl' -print 2>/dev/null
+find "$HOME/Desktop/AGNG-Posting" -maxdepth 4 -name 'vm-posting-audit.jsonl' -print 2>/dev/null
+ls -la "$HOME/Desktop/AGNG-Posting/data" "$HOME/Desktop/AGNG-Posting/state" 2>/dev/null | head -50
+
+description: Find current vm-posting-audit ledger copies
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3923 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/Users/edgardelacruz/Desktop/Edgar's AI Apps/voice-memo-bot-edgars-life-wt/data/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/Edgar's AI Apps/voice-memo-bot/data/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/Edgar's AI Apps/bot-repos/voice-memo-bot/data/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/Edgar's AI Apps/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/Edgar's AI Applications/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+/Users/edgardelacruz/Desktop/voice-memo-bot-edgars-life-wt/data/vm-posting-audit.jsonl
+=== git in retry commits? ===
+REPO /Users/edgardelacruz/Desktop/AGNG-Posting
+daee3a2 2026-12-05 13:21:16 -0500 config: YouTube visibility public (Edgar 2026-12-05; voice-memo-bot SOP.md §10)
+9981982 2026-12-04 14:29:18 -0500 play: read full JSON responses (large state bodies were cut at 400 KB); Studio rerun (pass)
+fae7e7b 2026-12-04 14:25:01 -0500 play: Studio rerun result (qwen2.5:7b-instruct, pass; test fact only)
+REPO /Users/edgardelacruz/Desktop/Edgar's AI Applications/apps/02-independent-bot-apps/bot-voice-memo-bot
+c145392 2026-12-03 21:57:14 -0500 voice-memo-bot: add Edgar's Life YouTube manual-upload SOP and planner (2026-12-03, write-forward)
+0af7e04 2026-12-03 21:31:57 -0500 voice-memo-bot: Cloudflare rhizome control-room MO (2026-12-03) — add SOP §9, docs/MODUS-OPERANDI.md, MASTER-TASK-LIST.md (VMB-CF-01..04), registry-entry.json, heartbeat templates; append CONTEXT-FORK/PLAYBOOK/README; regen SHA256SUMS (write-forward)
+0729d05 2026-12-03 20:00:45 -0500 docs: record verified Creator plan and refreshable credit snapshot
+=== find audit under known apps depth ===
+/Users/edgardelacruz/Desktop/Edgar's AI Applications/Chaucer/voice-memo-audit/vm-posting-audit.jsonl
+/Users/edga[... 374 chars omitted; call ReadTranscript(in="d1
+

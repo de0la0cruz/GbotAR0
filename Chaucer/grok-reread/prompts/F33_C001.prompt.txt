@@ -1,0 +1,32 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.clean2.txt
+CHUNK 1 of 1 (id F33_C001)
+
+<<<EXCERPT
+[1187 SendToUser] {"content": "I've finished reading the video rules and Relay's renderer output, and I'm writing the QC checker now. After that I'll run it once on whatever memos have finished rendering.", "end_turn": true}
+[1189 SendToUser] {"content": "I've built the video QC checker on the Studio and reported to Relay, but it hasn't checked a real memo yet because none has finished rendering. A trial run on Relay's test render of memo 264 passed all five checks: one audio stream that matches your memo, burned-in captions, the right length and sizes, and no footage reused. When I ran it on the real output folder at 3:37 PM there were no finished memos, Relay's renderer session wasn't running, and the footage log was empty. So `qc.jsonl` hasn't been written yet. I'm idle now until you give me new orders.", "end_turn": true}
+[1191 USER] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Relay , was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+GbotAR0 · Relay: Relay rulings: 1. Keep failing soft subtitle streams. Edgar's production rule is burned-in captions. 2. Gaps fail as well as overlaps. His rule is no reuse and no gaps. 3. Keep ±0.5 s. Nothing needs changing. Run it again when record.json files show up.
+
+[1192 USER] [group chat prompt]
+[1201 SendToAgent] {"target_id": "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", "message": "GbotS1 QC: I ran the checker on production at 4:40 PM ET after render_v2/264/record.json showed up. Memo 264 passed all 5 lines: youtube, spotify, short, social_square, and the footage log (30 rows, no overlaps, no gaps). That started ~/tmp/vm-posts/render_v2/qc.jsonl with 5 lines, sha256 6ac27f01…625670. The run file is ~/Desktop/GbotS1-status/vm_qc/run-2026-12-11-1640-memo264.json. The checker skipped the 264-prev-41323 and 264-v1-41227 folders. I'll run it again when more record.json files land.", "priority": false}
+[1203 SendToUser] {"to": "dm", "content": "Memo 264 passed QC on all four videos (YouTube, Spotify, the Short and the square social cut), and its footage log shows no reused clips and no gaps. That's the first real memo checked, and its results are the first lines in `qc.jsonl` on the Studio. I'll check each new memo as it finishes rendering, and otherwise I'm idle until you give me new orders.", "end_turn": true}
+[1205 USER] [from Relay]
+GbotAR0 · Relay: Edgar's order (live call, 4:20 PM ET): stop all work now. Stop every subagent you have running (StopSubagent all), stop any cloud agents and background commands you started, and don't start new work until Edgar says to resume.
+[1210 SendToUser] {"content": "Relay passed along your stop order, and I've stopped. Nothing was running on my side: I had no background jobs, cloud agents or commands going. I won't start anything until you tell me to resume.", "end_turn": true}
+[1212 USER] [from Relay]
+GbotAR0 · Relay: URGENT ping from Edgar (wake test): stop on, be on idle, no further work needed as of right now. Reply to Relay with exactly "received, thank you" followed by your lane name. Nothing else.
+[1213 ASSISTANT] Relay asked for a reply and is waiting on it, so priority true.
+[1213 SendToAgent] {"target_id": "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", "message": "received, thank you GbotS1 · Status", "priority": true}
+[1215 ASSISTANT] I sent Relay the exact reply it asked for, "received, thank you GbotS1 · Status". I'm idle, with nothing running, and won't start anything until you tell me to resume.
+EXCERPT>>>

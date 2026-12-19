@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agng.local/schemas/sector13/graph-input-bundle.schema.json",
+  "title": "Sector 13 RASe Graph Input Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","documentClass","protocol","sourceSnapshotSha256","raSeRuntimeIdentitySha256","frozenAtUtc","waves","feeds","nodes","edges"],
+  "properties": {
+    "schemaVersion": {"const":"1.0"},
+    "documentClass": {"const":"SECTOR13_RASE_GRAPH_INPUT_BUNDLE"},
+    "protocol": {"const":"AGNG-SECTOR13-G-RAG-OP/1.0.0"},
+    "sourceSnapshotSha256": {"$ref":"#/$defs/sha256"},
+    "raSeRuntimeIdentitySha256": {"$ref":"#/$defs/sha256"},
+    "frozenAtUtc": {"type":"string","format":"date-time"},
+    "waves": {"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["waveId","manifestSha256","artifactCount","status"],"properties":{"waveId":{"$ref":"#/$defs/id"},"manifestSha256":{"$ref":"#/$defs/sha256"},"artifactCount":{"type":"integer","minimum":0},"status":{"const":"GREEN"}}}},
+    "feeds": {"type":"object","additionalProperties":false,"required":["tier1a","tier1b","tier2","tier3","tier4"],"properties":{"tier1a":{"$ref":"#/$defs/feed"},"tier1b":{"$ref":"#/$defs/feed"},"tier2":{"$ref":"#/$defs/feed"},"tier3":{"$ref":"#/$defs/feed"},"tier4":{"$ref":"#/$defs/feed"}}},
+    "nodes": {"type":"array","items":{"$ref":"#/$defs/node"}},
+    "edges": {"type":"array","items":{"$ref":"#/$defs/edge"}}
+  },
+  "$defs": {
+    "sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "id": {"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$"},
+    "feed": {"type":"object","required":["label","evidenceClass","bindingSha256","artifactIds"],"properties":{"label":{"type":"string"},"evidenceClass":{"type":"string"},"bindingSha256":{"$ref":"#/$defs/sha256"},"artifactIds":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/id"}},"authorityClass":{"type":"string"}}},
+    "citation": {"type":"object","required":["type","sha256"],"properties":{"type":{"enum":["REGISTRY","SOURCE","ARTIFACT"]},"sha256":{"$ref":"#/$defs/sha256"},"jsonPointer":{"type":"string"},"revisionId":{"type":"string"},"sourcePath":{"type":"string"},"startLine":{"type":"integer"},"endLine":{"type":"integer"},"startOffset":{"type":"integer"},"endOffset":{"type":"integer"},"artifactId":{"type":"string"},"relativePath":{"type":"string"}}},
+    "node": {"type":"object","additionalProperties":false,"required":["id","kind","evidenceClass","citation"],"properties":{"id":{"$ref":"#/$defs/id"},"kind":{"type":"string"},"evidenceClass":{"type":"string"},"citation":{"$ref":"#/$defs/citation"},"attributes":{"type":"object"}}},
+    "edge": {"type":"object","additionalProperties":false,"required":["id","type","from","to","evidenceClass","attributes"],"properties":{"id":{"$ref":"#/$defs/id"},"type":{"type":"string"},"from":{"$ref":"#/$defs/id"},"to":{"$ref":"#/$defs/id"},"evidenceClass":{"type":"string"},"attributes":{"type":"object"}}}
+  }
+}

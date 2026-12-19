@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:schema:triad-pair-currentness-bundle:v1",
+  "title": "Canonical triad pair dual-end currentness bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "pairId", "partyRootIds", "handshakeSubjectSha256", "custodySubjectSha256", "endpointReadbackSha256", "epoch", "fence", "revision", "highWater", "canonicalVerifierRootId", "canonicalVerifierAttestationSha256", "verdict", "counts"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "AGNG_TRIAD_PAIR_CURRENTNESS_BUNDLE"},
+    "pairId": {"enum": ["A0-C0", "A0-G0", "C0-G0"]},
+    "partyRootIds": {"type": "array", "minItems": 2, "maxItems": 2},
+    "handshakeSubjectSha256": {"$ref": "#/$defs/sha256"},
+    "custodySubjectSha256": {"$ref": "#/$defs/sha256"},
+    "endpointReadbackSha256": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/sha256"},
+      "minProperties": 2,
+      "maxProperties": 2
+    },
+    "epoch": {"type": "integer", "minimum": 1},
+    "fence": {"type": "integer", "minimum": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "highWater": {"type": "integer", "minimum": 1},
+    "canonicalVerifierRootId": {"enum": ["A0", "C0", "G0"]},
+    "canonicalVerifierAttestationSha256": {"$ref": "#/$defs/sha256"},
+    "verdict": {"const": "VERIFIED_CURRENT_MATCH"},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partyRootCount", "endpointReadbackCount", "handshakeSubjectCount", "custodySubjectCount", "cursorPartyCount", "cursorVerifierCount"],
+      "properties": {
+        "partyRootCount": {"const": 2},
+        "endpointReadbackCount": {"const": 2},
+        "handshakeSubjectCount": {"const": 1},
+        "custodySubjectCount": {"const": 1},
+        "cursorPartyCount": {"const": 0},
+        "cursorVerifierCount": {"const": 0}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"pairId": {"const": "A0-C0"}}, "required": ["pairId"]}, "then": {"properties": {"partyRootIds": {"const": ["A0", "C0"]}, "canonicalVerifierRootId": {"const": "G0"}, "endpointReadbackSha256": {"required": ["A0", "C0"]}}}},
+    {"if": {"properties": {"pairId": {"const": "A0-G0"}}, "required": ["pairId"]}, "then": {"properties": {"partyRootIds": {"const": ["A0", "G0"]}, "canonicalVerifierRootId": {"const": "C0"}, "endpointReadbackSha256": {"required": ["A0", "G0"]}}}},
+    {"if": {"properties": {"pairId": {"const": "C0-G0"}}, "required": ["pairId"]}, "then": {"properties": {"partyRootIds": {"const": ["C0", "G0"]}, "canonicalVerifierRootId": {"const": "A0"}, "endpointReadbackSha256": {"required": ["C0", "G0"]}}}}
+  ],
+  "$defs": {"sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

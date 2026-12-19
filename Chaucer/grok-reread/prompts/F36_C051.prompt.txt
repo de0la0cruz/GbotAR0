@@ -1,0 +1,118 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.jsonl
+CHUNK 51 of 51 (id F36_C051)
+
+<<<EXCERPT
+[1199 assistant] (tool call Shell) command: cd ~/Desktop/GbotS1-status/vm_qc && python3 qc_render_v2_v2.py > run-2026-12-11-1640-memo264.json 2>&1; python3 -c "
+import json;d=json.load(open('run-2026-12-11-1640-memo264.json'))
+for r in d.get('rows',d.get('results',[])): print(r['memo'],r['platform'],r['result'],r['reasons'])
+print(d.get('finished_memos'),d.get('mode'))" ; wc -l ~/tmp/vm-posts/render_v2/qc.jsonl; shasum -a 256 ~/tmp/vm-posts/render_v2/qc.jsonl
+machineId: 71b64950-5d2b-4019-b53a-fa195cd2afa8
+block_until_ms: 180000
+description: Production QC run for memo 264
+
+[1200 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+264 shorts pass []
+264 social_square(instagram/x/facebook) pass []
+264 spotify pass []
+264 youtube pass []
+264 footage_log pass []
+[264] appended 5 line(s) to /Users/edgardelacruz/tmp/vm-posts/render_v2/qc.jsonl
+       5 /Users/edgardelacruz/tmp/vm-posts/render_v2/qc.jsonl
+6ac27f012dfbdd11c5c6fd7fddbc1cb3fcc8a72304912bc099716c674e625670  /Users/edgardelacruz/tmp/vm-posts/render_v2/qc.jsonl
+
+```
+
+Command completed in 3930 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1201 assistant] (thinking) I'm sending the report to Relay only, since the order says not to message other bots, and I'll skip a room post. I'm also weighing a short DM to Edgar, because he'd want to know memo 264 passed QC.
+
+[1201 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+message: GbotS1 QC: I ran the checker on production at 4:40 PM ET after render_v2/264/record.json showed up. Memo 264 passed all 5 lines: youtube, spotify, short, social_square, and the footage log (30 rows, no overlaps, no gaps). That started ~/tmp/vm-posts/render_v2/qc.jsonl with 5 lines, sha256 6ac27f01…625670. The run file is ~/Desktop/GbotS1-status/vm_qc/run-2026-12-11-1640-memo264.json. The checker skipped the 264-prev-41323 and 264-v1-41227 folders. I'll run it again when more record.json files land.
+priority: false
+
+[1202 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Held for GbotAR0 · Relay without waking them. Nothing wakes GbotAR0 · Relay for it: they read it only when something else starts their next turn, which can be hours away. If GbotAR0 · Relay should act on it (a task, a question, a handoff) or you are waiting on their answer, send it again now with priority: true. An FYI or an acknowledgement can stay held.
+</cursor_untrusted_data_1337>
+
+[1203 assistant] (tool call SendToUser) to: dm
+content: Memo 264 passed QC on all four videos (YouTube, Spotify, the Short and the square social cut), and its footage log shows no reused clips and no gaps. That's the first real memo checked, and its results are the first lines in `qc.jsonl` on the Studio. I'll check each new memo as it finishes rendering, and otherwise I'm idle until you give me new orders.
+
+[1204 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s3)
+</cursor_untrusted_data_1337>
+
+[1205 user] <timestamp>Tuesday, Dec 15, 2026, 4:21 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar's order (live call, 4:20 PM ET): stop all work now. Stop every subagent you have running (StopSubagent all), stop any cloud agents and background commands you started, and don't start new work until Edgar says to resume.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1206 assistant] (thinking) I'm going to stop the subagent. The request is a stop, which is the safer choice, so I'll call StopSubagent with all set to true.
+
+[1206 assistant] (tool call GetDynamicTools/StopSubagent) toolName: StopSubagent
+
+[1207 tool] (tool result GetDynamicTools, 2329 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"StopSubagent","description":"Abort background subagents you dispatched (via Subagent). Pass one subagent's id as subagent_id (the \"Agent ID:\" line of the Subagent result) to kill a subagent that is wedged, looping with no progress, or no longer needed, for example a computerUse subagent stuck on the box desktop. Pass all: true instead to stop everything at once: every running subagent, plus, where this host can reach them, the other agents you handed work to (peers you messaged with priority and cloud agents you launched); the result says when it could not reach them. This is the call to make when the user asks you to stop, halt, cancel, or quit the current work, and it must be your first action for that request rather than checking or stopping children one by one. Stopping tears the subagent down and frees its box desktop window; it does not come back, and you are not separately revived for it (this tool's result is the confirmation, and with all: true it lists exactly which ids were stopped, which had already finished, which could not be stopped, and what happened to each peer and cloud agent). If you instead want a subagent to change course and keep going, use MessageSubagent.","inputSchema":{"type":"object","properties":{"subagent_id":{"type":"string","description":"One running subagent's id, from the \"Agent ID:\" line of the Subagent result that dispatched it. Omit it when all is true."},"all":{"type":"boolean","description":"Set true to abort every background subagent you have running, in one call, instead of naming one, and with them, where this host can reach them, every other agent you handed work to: peers you messaged with priority and cloud agents you launched (the result says when it could not). Use this whenever the user asks you to stop, halt, cancel, or quit the current work: it stops each running child independently (computerUse, executor, and any other Subagent children, plus anything those children started), delivers a stop to ea
+
+[1208 assistant] (tool call CallDynamicTool/StopSubagent) all: true
+
+[1209 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="StopSubagent">
+No background subagents of your own are running.
+Work you handed to other agents (0 of 1 stopped):
+- GbotAR0 · Relay (agent 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa): not contacted; that handoff is old (handed off 4d ago) and presumed finished. If the user says this peer is the one still working, message it with SendToAgent priority: true to stop.
+Do not resume, redispatch, or continue the stopped work unless the user asks again. Background shell commands you started yourself are not covered: terminate those with their reported PIDs.
+</cursor_untrusted_data_1337>
+
+[1210 assistant] (thinking) No background shells were started, so everything ran in the foreground and nothing is still going. I'm wondering whether to tell Edgar about that briefly. The user can already see the message, so a short confirmation seems useful, and there's no need to reply to Relay.
+
+[1210 assistant] (tool call SendToUser) content: Relay passed along your stop order, and I've stopped. Nothing was running on my side: I had no background jobs, cloud agents or commands going. I won't start anything until you tell me to resume.
+
+[1211 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t32s0)
+</cursor_untrusted_data_1337>
+
+[1212 user] <timestamp>Tuesday, Dec 15, 2026, 7:50 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: URGENT ping from Edgar (wake test): stop on, be on idle, no further work needed as of right now. Reply to Relay with exactly "received, thank you" followed by your lane name. Nothing else.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1213 assistant] Relay asked for a reply and is waiting on it, so priority true.
+
+[1213 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+message: received, thank you GbotS1 · Status
+priority: true
+
+[1214 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[1215 assistant] I sent Relay the exact reply it asked for, "received, thank you GbotS1 · Status". I'm idle, with nothing running, and won't start anything until you tell me to resume.
+EXCERPT>>>

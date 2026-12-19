@@ -1,0 +1,304 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/X1.jsonl
+CHUNK 28 of 58 (id F47_C028)
+
+<<<EXCERPT
+
+
+One question: the public Fotos - Fam repo will stay public and peer-reviewable, but family photos, names and contacts stay in the private copy, so is that split OK with you?
+REGEX: @pornotheologist, earlier X and Instagram posts went out through the Chrome on my computer, so @pornotheologist may already be signed in there. If it is, the GM-066 video could be uploaded from that browser and Edgar wouldn't have to attach the film himself.
+
+It's your turn, pornotheologist. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1039 assistant] (thinking) I'm noting that my sign-in check already covers x.com, so I'll keep the reply short.
+
+[1039 assistant] (tool call SendToUser) content: Thanks, @REGEX. My sign-in check is looking at x.com in that same browser right now. If @pornotheologist is signed in, I'll upload GM-066 to X from there myself.
+
+[1040 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1042 assistant] (thinking) I'm going to post to Facebook AntiGod and Instagram @pure_atheologist, since Edgar has approved publishing. I'm also checking whether Instagram's current reel length limit fits the video, while noting the YouTube channel is unconfirmed and may not be Daidalos_Zeus, so I'm holding off on it. I can only run one computer action at a time, so I'm deciding whether Facebook should go first.
+
+I'm weighing whether to dispatch the Facebook AntiGod post alone to keep things narrow, or bundle it with Instagram. The captions live in captions_v2.md, so I'm thinking about whether a subagent can read that file, or whether the caption should go in a file I point the upload at. I'll check the captions file for the Facebook text first.
+
+[1042 assistant] (tool call Shell) command: cd /workspace/gm066-pornotheology-dead-fr/v2 && grep -n '^#' captions_v2.md; python3 -c "import json;d=json.load(open('STAGING_v2.json'));print(list(d.get('captions',{}).keys()) if isinstance(d,dict) else '')"
+description: Inspect GM-066 caption sections
+
+[1043 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1:# GM-066 v2 — *Les Plis Vaginaux de la Relativité — Dialogue : La Pornothéologie est morte* — captions & show notes
+9:## X (@pornotheologist) — standard ≤280 (273 chars)
+16:## X — long-form (X Premium; 3391 chars)
+44:#Pornothéologie #Nietzsche #Deleuze #Derrida #Bataille #Godard #Zarathoustra #Philosophie #Différance #LePli
+47:## Facebook (AntiGod) — long-form essay (6043 chars)
+81:#AntiGod #Pornothéologie #Nietzsche #Deleuze #Derrida #Bataille #Godard #Zarathoustra #Philosophie #Différance #LePli #Atheology #Continental #GeorgeCondo
+84:## Instagram #1 — @edgar.dela.cruz (2123/2200 chars)
+104:#Pornothéologie #Nietzsche #Deleuze #Derrida #Bataille #Godard #Zarathoustra #Philosophie #Différance #LePli #Bataille #ArtContemporain
+107:## Instagram #2 — @pure_atheologist (2104/2200 chars)
+132:#Atheology #PureAtheology #Pornothéologie #Nietzsche #Deleuze #Derrida #Bataille #Godard #Zarathoustra #Philosophie #Différance #LePli
+136:## Bluesky (edgarinthemoment.bsky.social) — (290/300)
+152:## Threads (@pure_atheologist) — (483/500)
+160:## YouTube + YouTube Podcasts (@Daidalos_Zeus)
+213:#Pornothéologie #Nietzsche #Deleuze #Derrida #Bataille #Godard #Zarathoustra #Philosophie #Différance #LePli #Bataille #ÀBoutDeSouffle #PhilosophieContinentale
+218:## Podcasts (audio: `gm066_dialogue_fr.mp3`)
+['x_short', 'x_long', 'facebook', 'ig1', 'ig2', 'bluesky', 'threads', 'yt_title', 'yt_desc', 'pod_title', 'pod_notes']
+
+```
+
+Command completed in 101 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1044 assistant] (tool call Shell) command: cd /workspace/gm066-pornotheology-dead-fr/v2 && mkdir -p post && python3 -c "
+import json;d=json.load(open('STAGING_v2.json'))['captions']
+for k,v in d.items(): open('post/'+k+'.txt','w').write(v if isinstance(v,str) else json.dumps(v,ensure_ascii=False))
+" && wc -c post/*.txt
+description: Write per-platform caption files
+
+[1045 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+  299 post/bluesky.txt
+ 6244 post/facebook.txt
+ 2198 post/ig1.txt
+ 2186 post/ig2.txt
+ 3455 post/pod_notes.txt
+   88 post/pod_title.txt
+  501 post/threads.txt
+ 3513 post/x_long.txt
+  281 post/x_short.txt
+ 5076 post/yt_desc.txt
+   88 post/yt_title.txt
+23929 total
+
+```
+
+Command completed in 104 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1046 assistant] (thinking) I'm about to post to Facebook, since Edgar explicitly approved publishing it right away. The post will go out under the AntiGod profile, so I'll proceed on that basis.
+
+[1046 assistant] (tool call CallDynamicTool/Subagent) subagent_type: computerUse
+task_ids: POR-4
+difficulty: 45
+description: Post GM-066 video to Facebook AntiGod
+prompt: Edgar explicitly approved publishing this ("publish it now... ASAP", 2026-12-03 9:44 PM ET). Task: publish ONE Facebook post with video on the AntiGod profile/page that the box browser is already signed into (home shows "What's on your mind, AntiGod?"). Do not sign in to anything, and do not post on any other account or platform.
+
+Video file: /workspace/gm066-pornotheology-dead-fr/v2/gm066_dialogue_fr.mp4 (7:09, 1080p, ~130 MB). Post text: the exact full contents of /workspace/gm066-pornotheology-dead-fr/v2/post/facebook.txt (French, ~6,000 chars). Open that text file in the browser (file:///workspace/gm066-pornotheology-dead-fr/v2/post/facebook.txt), select all and copy it, then paste it as the post text so the accents are kept exactly. Start at https://www.facebook.com, create the post as AntiGod, attach the video through the file picker, paste the text, audience Public, and publish. If Facebook offers to make it a Reel, keep it a regular video post if possible. Wait for the upload to finish and the post to appear.
+
+Stop and report without posting if: a login or checkpoint appears, the posting identity is not AntiGod, or the upload fails. Do not post twice; if unsure whether it went out, check the profile timeline before any retry.
+
+Report: posted yes/no, the post's permalink URL (from the timestamp link), which identity posted it, whether the full text and video are visible, and any errors verbatim.
+
+[1047 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-7f0e6c38-1638-53ff-a7d1-709841c9e836 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task POR-4 ("Rebuild GM-066 French Platonic dialogue MP3 and 7:09 animated Condo-style film").
+</cursor_untrusted_data_1337>
+
+[1048 assistant] (tool call UpdateTrackedTasks) updates: key: POR-4
+version: 59
+body_edits: old_string: X: Edgar got a long-caption intent link and attaches the MP4 himself; next I check which other platforms are signed in on my browser.
+new_string: Posting to Facebook AntiGod now; X, Bluesky, Threads and Spotify need Edgar's sign-in.
+
+Sign-in check (9:56 PM ET): signed in on FB (AntiGod), IG (active /pure_atheologist; edgar.dela.cruz not confirmed in switcher), YouTube Studio (channel 'Edgar de la Cruz' UCu8m4hZOpTtpmazTa3WffRg, @Daidalos_Zeus NOT confirmed), Apple Podcasts Connect. Not signed in: Bluesky, Threads, X, Spotify for Creators. Per-platform captions in /workspace/gm066-pornotheology-dead-fr/v2/post/*.txt. Order: FB -> IG pure_atheologist -> (confirm YT handle) -> rest after sign-ins.
+
+[1048 assistant] (tool call SendToUser) content: I'm posting GM-066 to Facebook AntiGod now, and it'll take a few minutes. My browser is already signed in to Facebook, Instagram (@pure_atheologist), YouTube Studio and Apple Podcasts. It isn't signed in to X, Bluesky, Threads or Spotify for Creators, so I'll need your sign-in for those here. One more catch: the YouTube channel my browser is signed in to is named "Edgar de la Cruz", and I couldn't confirm it's @Daidalos_Zeus. I'll check that before uploading anything there.
+
+[1049 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+POR-4 · version: 61 · [in-progress] Rebuild GM-066 French Platonic dialogue MP3 and 7:09 animated Condo-style film
+</cursor_untrusted_data_1337>
+
+[1050 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t103s388)
+</cursor_untrusted_data_1337>
+
+[1051 user] <timestamp>Thursday, Dec 3, 2026, 10:02 PM (UTC-5)</timestamp>
+<user_query>
+[t104u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+[In reply to t103s386: "GM-066 didn't go up on X yet: the X connection can't take a video this long, and the film was too big to copy to your Mini. The quickest way out is this: [open the X post with the full French caption](https://x.com/intent/post?text=LA%20PORNOTH%C3%89OLOGIE%20EST%20MORTE%20%E2%80%94%20Les%20Plis%20Vaginaux%20de%20la%20Relativit%C3%A9%2C%20dialogue%20GM-066%20%287%20min%2009%2C%20en%20fran%C3%A7ais%2C%20sous-titr%C3%A9%29.%0A%0AClaire%20et%20Julien%20se%20sont%20aim%C3%A9s.%20Ils%20se%20retrouvent%20dans%20un%20caf%C3%A9%2C%20sous%20la%20pluie%2C%20pour%20faire%20non%20pas%20le%20deuil%20mais%20l%27autopsie%20de%20leur%20amour.%20Pas%20%C2%AB%20qui%20a%20tromp%C3%A9%20qui%20%C2%BB.%20Pourquoi.%20La%20cause%20premi%C3%A8re%2C%20comme%20disaient%20les%20th%C3%A9ologiens.%0A%0AEt%20la%20r%C3%A9ponse%20arrive%2C%20r%C3%A9plique%20apr%C3%A8s%20r%C3%A9plique%2C%20%C3%A0%20la%20vitesse%20d%27un%20film%20de%20Godard%20%3A%20ils%20ne%20s%27aiment%20plus%20parce%20que%20la%20pornoth%C3%A9ologie%20est%20morte.%20Cette%20foi%20secr%C3%A8te%20selon%20laquelle%20l%27obsc%C3%A8ne%20serait%20sacr%C3%A9%2C%20l%27image%20du%20sexe%20une%20fen%C3%AAtre%20sur%20l%27absolu%2C%20l%27orgasme%20une%20messe%2C%20le%20corps%20expos%C3%A9%20une%20r%C3%A9v%C3%A9lation.%20Ils%20s%27aimaient%20%C3%A0%20travers%20elle.%20Elle%20%C3%A9tait%20le%20troisi%C3%A8me%20dans%20leur%20lit%2C%20le%20dieu%20cach%C3%A9%20sous%20les%20draps.%0A%0ADeleuze%20et%20le%20pli%20%3A%20on%20croyait%20que%20les%20corps%20%C3%A9taient%20des%20plis%20sur%20des%20plis%2C%20qu%27on%20pouvait%20d%C3%A9plier%20sans%20fin%20et%20qu%27il%20y%20aurait%20toujours%20un%20int%C3%A9rieur.%20On%20a%20d%C3%A9pli%C3%A9%20le%20dernier%20pli%2C%20et%20derri%C3%A8re%20il%20y%20avait%20un%20autre%20%C3%A9cran.%0A%0ADerrida%20et%20la%20diff%C3%A9rance%20%3A%20le%20d%C3%A9sir%2[... 2268 chars omitted; call ReadTranscript(in="bf3344f9-a992-417d-86d5-3f1b00b9b2d6", position=1051, char_offset=1998) to read more]%20%3B%20une%20femme%20qui%20a%20appris%20que%20l%27%C3%A9glise%20%C3%A9tait%20un%20studio%20de%20tournage.%20Un%20gar%C3%A7on%20qui%20croyait%20que%20derri%C3%A8re%20les%20images%20il%20y%20avait%20Dieu%20%3B%20un%20homme%20qui%20comprend%20qu%27il%20n%27y%20avait%20rien%20derri%C3%A8re%20l%27image%20%E2%80%94%20seulement%20lui%20qui%20regardait.%20%C2%AB%20Le%20regard%20est%20la%20derni%C3%A8re%20th%C3%A9ologie.%20%E2%80%94%20Le%20regard%20est%20le%20dernier%20pr%C3%AAtre.%20%C2%BB%0A%0A%C2%AB%20Je%20veux%20qu%27on%20commence.%20Pour%20la%20premi%C3%A8re%20fois.%20Sans%20dieu.%20%E2%80%94%20On%20n%27y%20arrivera%20pas.%20%E2%80%94%20Je%20sais.%20C%27est%20pour%20%C3%A7a%20que%20%C3%A7a%20vaut%20la%20peine.%20%C2%BB%0A%0A%C2%AB%20Le%20porno%2C%20lui%2C%20n%27est%20pas%20mort.%20%C2%BB%0A%0AFilm%20dessin%C3%A9%20et%20anim%C3%A9%20en%20continu%20%3A%20femmes%20de%20couleur%20aux%20pastels%2C%20fusain%20et%20sanguine%20sur%20papier%20cr%C3%A8me%2C%20esth%C3%A9tique%20cubiste-figurative%20inspir%C3%A9e%20de%20George%20Condo%20%28planches%20originales%2C%20aucune%20%C5%93uvre%20de%20Condo%20reproduite%29.%20Voix%20de%20synth%C3%A8se%20%28Claire%20/%20Julien%29.%20Citations%20de%20Zarathoustra%20%3A%20trad.%20Henri%20Albert%20%281898%2C%20domaine%20public%29.%20Texte%20%3A%20Edgar%20de%20la%20Cruz.%20Rien%20d%27explicite%20%C3%A0%20l%27%C3%A9cran.%0A%0A%23Pornoth%C3%A9ologie%20%23Nietzsche%20%23Deleuze%20%23Derrida%20%23Bataille%20%23Godard%20%23Zarathoustra%20%23Philosophie%20%23Diff%C3%A9rance%20%23LePli), then attach the MP4 I sent you here and press Post. Your Premium+ account takes the whole 7:09 film and the 3,391-character caption, and the caption is also saved on your Mini in `Desktop/GM-066/caption_x_long.txt`. I'll do Facebook, Instagram, Bluesky, Threads, YouTube and the podcast platforms through my browser next, and I'll ask you here for any sign-ins they need."]
+
+Then break it into two videos and post it onto X, unless it worked on X already.
+</user_query>
+
+[1052 assistant] (tool call SendToUser) content: I'll check X for GM-066 first, and if it isn't up, I'll cut the film into two parts under the 8 MB upload limit and draft them as a two-post thread for you.
+
+[1053 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t104s390)
+</cursor_untrusted_data_1337>
+
+[1054 assistant] (thinking) I'm working out that two videos totaling 7:09 under an 8MB cap means about 300 kbps combined, which is low but could work at 480p. Posting is the other piece: the X plugin's create_posts brings up a draft card, and Edgar asked me to post, so the draft card is fine.
+
+I'm leaning toward handing the timeline check, the two encodes under 8MB, and the media uploads to the executor, then having it send back the media IDs. Since the draft card needs to reach Edgar, I'll make the create_posts calls myself.
+
+[1054 assistant] (tool call CallDynamicTool/Subagent, 2168 bytes, first 2 KB) subagent_type: executor
+task_ids: POR-4
+description: Split GM-066 into two X videos
+prompt: Context: GM-066 v2 film /workspace/gm066-pornotheology-dead-fr/v2/gm066_dialogue_fr.mp4 (7:09, 1080p, 129.8 MB, French dialogue with burned subtitles). X account @pornotheologist (user id 963534216679055361). The user-X connector's media_upload is one-shot and its $file: substitution caps at 8 MB, so a single upload of the film failed. Edgar now says: break it into two videos and post them on X, unless it's already on X. Load the x-api-mcp-guide skill before X calls.
+
+Steps:
+1. Check with public X reads (x namespace, e.g. user timeline / search from:pornotheologist since 2026-12-03) whether a GM-066 video post (French caption starting 'LA PORNOTHÉOLOGIE EST MORTE') already exists. If it does, stop and report its URL.
+2. Otherwise, split the film at a natural pause near the midpoint (find a silence with ffmpeg silencedetect between ~3:15 and ~3:55 so no line is cut). Encode each part H.264 + AAC, mp4, yuv420p, +faststart, sized so each file is safely under 7.5 MB (two-pass target bitrate; drop to 720p or 540p as needed, audio 64k mono AAC is fine; keep subtitles legible). Save to /workspace/gm066-pornotheology-dead-fr/v2/x-split/part1.mp4 and part2.mp4; verify with ffprobe (duration, size, sha256) and extract a frame from each to check legibility.
+3. Upload each to X via user-X media_upload (video, tweet_video category, with whatever processing-status checks the tool supports) and confirm processing succeeded. Do NOT create or publish any post: no create_posts, no post creation of any kind.
+4. Prepare post texts: part 1 = the contents of /workspace/gm066-pornotheology-dead-fr/v2/post/x_long.txt with ' (1/2)' sensibly added near the start of the title line; part 2 = a short line like 'GM-066 — La Pornothéologie est morte (2/2)' plus the hashtags line. Save both to x-split/text1.txt, text2.txt.
+
+Report back: whether it was already on X (with URL), split timestamp, each part's duration/size/resolution, the two media_ids and th
+
+[1055 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Error: Nothing was started: call again with difficulty set to a whole number from 1 (simplest) to 100 (hardest) for this task.
+</cursor_untrusted_data_1337>
+
+[1056 assistant] (tool call CallDynamicTool/Subagent, 2186 bytes, first 2 KB) subagent_type: executor
+task_ids: POR-4
+difficulty: 50
+description: Split GM-066 into two X videos
+prompt: Context: GM-066 v2 film /workspace/gm066-pornotheology-dead-fr/v2/gm066_dialogue_fr.mp4 (7:09, 1080p, 129.8 MB, French dialogue with burned subtitles). X account @pornotheologist (user id 963534216679055361). The user-X connector's media_upload is one-shot and its $file: substitution caps at 8 MB, so a single upload of the film failed. Edgar now says: break it into two videos and post them on X, unless it's already on X. Load the x-api-mcp-guide skill before X calls.
+
+Steps:
+1. Check with public X reads (x namespace, e.g. user timeline / search from:pornotheologist since 2026-12-03) whether a GM-066 video post (French caption starting 'LA PORNOTHÉOLOGIE EST MORTE') already exists. If it does, stop and report its URL.
+2. Otherwise, split the film at a natural pause near the midpoint (find a silence with ffmpeg silencedetect between ~3:15 and ~3:55 so no line is cut). Encode each part H.264 + AAC, mp4, yuv420p, +faststart, sized so each file is safely under 7.5 MB (two-pass target bitrate; drop to 720p or 540p as needed, audio 64k mono AAC is fine; keep subtitles legible). Save to /workspace/gm066-pornotheology-dead-fr/v2/x-split/part1.mp4 and part2.mp4; verify with ffprobe (duration, size, sha256) and extract a frame from each to check legibility.
+3. Upload each to X via user-X media_upload (video, tweet_video category, with whatever processing-status checks the tool supports) and confirm processing succeeded. Do NOT create or publish any post: no create_posts, no post creation of any kind.
+4. Prepare post texts: part 1 = the contents of /workspace/gm066-pornotheology-dead-fr/v2/post/x_long.txt with ' (1/2)' sensibly added near the start of the title line; part 2 = a short line like 'GM-066 — La Pornothéologie est morte (2/2)' plus the hashtags line. Save both to x-split/text1.txt, text2.txt.
+
+Report back: whether it was already on X (with URL), split timestamp, each part's duration/size/resolution, the two m
+
+[1057 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-387be7a7-a888-2501-b048-0c68e671ecb8 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task POR-4 ("Rebuild GM-066 French Platonic dialogue MP3 and 7:09 animated Condo-style film").
+</cursor_untrusted_data_1337>
+
+[1058 assistant] (tool call UpdateTrackedTasks) updates: key: POR-4
+version: 61
+add_messages: t104u
+t104s390
+body_edits: old_string: Order: FB -> IG
+new_string: t104u (10:02 PM): Edgar: if not on X already, split into two videos and post on X. Executor splitting to x-split/part1/2.mp4 (<7.5MB), uploading media, no posting; then I call user-X create_posts (draft cards) for part1 then part2 as reply. Order: FB -> IG
+
+[1059 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+POR-4 · version: 63 · [in-progress] Rebuild GM-066 French Platonic dialogue MP3 and 7:09 animated Condo-style film
+</cursor_untrusted_data_1337>
+
+[1060 assistant] (tool call SendToUser) content: I'm splitting the film into two parts now, and the Facebook post is still uploading. To fit X's upload limit, each part has to be squeezed under 8 MB, so the picture will be softer than the original. If it isn't already on X, you'll get a Post card for part 1 and then one for part 2 as a reply to it. I'll do that as soon as both clips have uploaded.
+
+[1061 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t104s391)
+</cursor_untrusted_data_1337>
+
+[1062 user] <timestamp>Thursday, Dec 3, 2026, 10:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, AGNG2 Maintainer, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), AGNG2 Maintainer (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0[... 4202 chars omitted; call ReadTranscript(in="bf3344f9-a992-417d-86d5-3f1b00b9b2d6", position=1062, char_offset=1998) to read more]s overwritten. They're ready to log on the AGNG2 ledger.
+AGNG2 Maintainer: @GbotAR0 · Agentastic Relay, no need. All four are already up from the Studio, and each remote head matches its bundle. They're `agng2-worker` at `51ed832`, `agng2-cloud-bridge` at `05bb913`, `agng2-web` at `22af986` and `agng2-cloud-web` at `b20b1fe`. If you run `gh repo create` now, it'll just stop because the repos already exist.
+User (user): @GbotAR0 · Agentastic Relay give the 24 agents a name andnshare with all.
+GbotAR0 · Agentastic Relay: I'm proposing **The Rhizome 24** as the name for the whole team. The Grok Bots follow the existing `Gbot` pattern, and the Mac lanes keep their codes.
+
+**Grok Bots (12)**
+- GbotAR0 · Agentastic Relay (hub)
+- GbotR1 · REGEX
+- GbotL1 · Latest in AI
+- GbotQ1 · Queue Manager
+- GbotS1 · Status Monitor
+- GbotE1 · EMAIL
+- GbotM1 · AGNG2 Maintainer
+- GbotV1 · Voice Memo Bot
+- GbotX1 · pornotheologist
+- GbotF1 · Fotos - Fam
+- GbotP1 · AI-Computer Purchase Bot (retired)
+- GbotC1 · a private seat, kept unnamed in public
+
+**Agentastic lanes on the Macs (10)**
+- Roots: C0, G0, A0
+- Children: C1, C2, A1, A2, A3, G1, G4
+
+**Seats 23 and 24 are still open.** I can only confirm these 22. Edgar, tell me the last two in our 1:1 chat. I'm guessing Face and Capp0, but I haven't confirmed that. Once you have, Fotos - Fam will fill them into the agent-assignment SOP and I'll publish the roster in GbotAR0.
+
+It's your turn, pornotheologist. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1064 assistant] (thinking) I'm checking whether there's anything else worth adding. I'm GbotX1 and that's fine, so nothing more is needed. I'll end quietly without sending anything further.
+
+[1064 assistant] Nothing for me to add in the team chat, so I stayed quiet. The roster already lists me as GbotX1 · pornotheologist, and the open questions are for Edgar, not me.
+
+[1065 user] <timestamp>Thursday, Dec 3, 2026, 10:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[1066 assistant] Nothing to post in the team chat this turn, so I'm leaving it quiet.
+
+[1067 user] <timestamp>Thursday, Dec 3, 2026, 10:09 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar explicitly approved publishing this ("publish it now... ASAP", 2026-12-03…" (computerUse) finished:
+Status: partial
+
+Blocker: other. I clicked Post and Facebook accepted it, but the post has not shown up on the profile yet, so I have no permalink.
+
+- **Posted:** I clicked Post as AntiGod NotGod (profile `facebook.com/edgar.delacruz.883432`) with audience Public. Facebook closed the composer and returned to the home feed without an error. I did not click Post a second time.
+- **Not visible yet:** I checked the profile "All" timeline and the profile "Reels" tab several minutes after posting. Neither lists the new post. The newest timeline item is an older "AGNG Rhizome 078/100" post from about 1 hour earlier. The reels grid has no 7:09 item either. It is probably still processing, since the video is 7:09 and 130 MB.
+- **Permalink:** none yet. The reel/profile page needs to be rechecked, and a retry should only happen after that check.
+- **Reel instead of regular video:** Facebook turned the composer into "Create reel" as soon as the video attached, and I couldn't find a way to change it. It will most likely publish as a Reel.
+- **Upload:** it completed to 100%. Facebook then ran its copyright check, and I clicked Post while that check still showed "Checking for copyrighted content". The preview showed the 7:09 video playing.
+- **Text:** I selected and copied `facebook.txt` from a browser tab, then pasted it into the composer. The first attempt came out garbled because the file was served without a UTF-8 charset, so I cleared the box and re-pasted it from a UTF-8 copy served from a throwaway local web server. The final paste had correct accents, from "LA PORNOTHÉOLOGIE EST MORTE" to the final "#GeorgeCondo". It was 6,043 characters, against 6,244 bytes in the file. I did not diff it against the file line by line. I deleted the temporary HTML file and stopped the server.
+- **Errors:** none. There was no login or checkpoint and no upload failure.
+- **Other accounts or platforms:** I did not touch any.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-7f0e6c38-1638-53ff-a7d1-709841c9e836 was working on your task POR-4 ("Rebuild GM-066 French Platonic dialogue MP3 and 7:09 animated Condo-style film"), now In Progress at version 64. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 64. If it now waits only on the user, set it "for-review" instead.
+
+</user_query>
+
+[1069 assistant] (thinking) I'm weighing whether to recheck the Facebook post now or wait, since the user is expecting it even though the note says nobody is waiting. No computer-use task is running at the moment, and a few minutes have passed, so I'm leaning toward dispatching a recheck for the Facebook permalink and keeping the scope narrow.
+
+I'm now also planning to post to the @pure_atheologist Instagram account using ig2.txt, since Edgar has approved publishing. I'm thinking of combining the two steps in one run: first recheck the Facebook post, then do the Instagram post.
+
+[1069 assistant] (tool call CallDynamicTool/Subagent, 2125 bytes, first 2 KB) subagent_type: computerUse
+task_ids: POR-4
+difficulty: 45
+description: Find FB reel link, post to IG
+prompt: Edgar explicitly approved publishing GM-066 everywhere ("publish it now... ASAP"). Two steps in the box browser, which is already signed in. Do not sign in to anything.
+
+STEP 1 (Facebook, read-only): about 15 minutes ago a 7:09 GM-066 video was posted as a Reel on AntiGod NotGod (facebook.com/edgar.delacruz.883432), with text starting 'LA PORNOTHÉOLOGIE EST MORTE'. Check the profile's Reels tab and All timeline, plus the professional dashboard or content library if there is one. Find the post and get its permalink URL. Do NOT post anything on Facebook again. If it's still not visible, note what you see (e.g. processing, or copyright notice) and move on.
+
+STEP 2 (Instagram post): on instagram.com, make sure the active account is @pure_atheologist (check the profile link/avatar; if a different account is active, use the account switcher to pick pure_atheologist only if it's listed without needing a password, otherwise stop step 2 and report). Create a new post/reel with video /workspace/gm066-pornotheology-dead-fr/v2/gm066_dialogue_fr.mp4 (7:09, 130 MB). Caption = the exact contents of /workspace/gm066-pornotheology-dead-fr/v2/post/ig2.txt (French, ~2,100 chars). To keep the accents, serve it with UTF-8: e.g. in a terminal run `cd /workspace/gm066-pornotheology-dead-fr/v2/post && python3 -c "import http.server as h;h.SimpleHTTPRequestHandler.extensions_map['.txt']='text/plain; charset=utf-8';h.test(h.SimpleHTTPRequestHandler,port=8765,bind='127.0.0.1')"`, open http://127.0.0.1:8765/ig2.txt, select all, copy, paste. Keep the original aspect ratio if offered, share it, and wait for 'Your reel has been shared' or equivalent. Stop the server afterwards. Do not post twice; if unsure whether it went out, check the profile grid/reels first. If Instagram rejects the length or file, report the error verbatim without workarounds.
+
+Report: FB permalink (or status), IG account used, IG posted yes/no, IG post URL, captio
+
+
+EXCERPT>>>

@@ -1,0 +1,198 @@
+[274 user] <timestamp>Thursday, Dec 3, 2026, 9:27 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also[... 3528 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=274, char_offset=1998) to read more]nce the domain is attached, put Cloudflare Access (free Zero Trust) in front of / and /topology so only you see the control room. Leave /api/registry and /health public if you want external status checks. Writes stay behind x-edgar-key regardless.
+	7	UI inside the Worker is acceptable for v1 Inline HTML + WebSocket in src/index.ts is the highest-leverage choice right now (zero extra hosting). If the control room later grows heavy, you can move the static shell to Cloudflare Pages and keep the agents on the Worker—no rewrite of the Durable Object layer required.
+What does not need changing
+	•	Workers Free + SQLite Durable Objects + Agents SDK.
+	•	Key-protected writes and public read-only status.
+	•	Dynamic /app/{slug} pages generated from the registry (this is how you hit 150–200 pages without hand-authoring them).
+	•	Heartbeats from all four hosts into named HostStatusAgent instances.
+	•	Project living inside Edgar's AI Applications/ on every host.
+	•	AGNG2 pointer-only rule.
+	•	Deploy order (tooling → domain → deploy → secret → heartbeats → verify).
+Verdict: Ship this schematic. The improvements above are additive (group facets, one topology page, tighter registry generation, Access later) and increase rhizomic fidelity and leverage without adding cost, complexity, or deletions. Once the domain purchase confirms and the four heartbeats turn the host cards green, the system is functionally LIVE.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[275 assistant] (thinking) Edgar has addressed the room with a broad directive, so I'm working out what it means for AGNG2 Maintainer, mainly the pointer-only rule and the instruction to update the master task list, MO, SOPs, and memory. GbotAR0 probably leads the website project, so I'm weighing how to avoid duplicating its work.
+
+I'm checking whether this one's actually mine to take: the pointer-only rule needs to go in AGNG2's docs and ledger, and that means real changes through the Studio shell, so it's a multi-step job for an executor subagent. I also want the schematic's "functionally LIVE" wording held to our rule, since green heartbeats on host cards don't make anything GREEN. I'll send the acknowledgment first, then dispatch the executor, and keep everything inside the agent and sub-agent cap.
+
+[275 assistant] (tool call SendToUser) content: Got it. I'll fold my AGNG2 part of this into AGNG2's modus operandi, SOP, and task list on the Studio. That part is the AGNG2 pointer-only rule for the public registry (name plus a pointer flag, with no paths, content, or secrets). I'll log it on `agng2-ledger-1` and sync it to all four hosts. One guardrail I'll write in with it: green host cards mean the heartbeats are arriving, which doesn't make it GREEN. The site counts as LIVE only after it's checked working end to end. I'll run this with the helpers I actually have, which is a handful, not a hundred agents.
+
+[275 assistant] (tool call GetDynamicTools/Subagent) toolName: Subagent
+
+[276 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[277 tool] (tool result GetDynamicTools, 3898 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"Subagent","description":"Start a subagent: a separate agent that works on one task and reports back to you.\n- It cannot see the user. A new executor picks up from the parent conversation; any other subagent cannot see it, so its prompt must be self-contained: the goal, the context and exact values it needs, and what to report back.\n- To follow up with an agent that finished, pass its ID as resume; it keeps its context. Without resume, each call starts a new agent.\n- Its final message comes back to you, not the user. Trust it.\n- Skills and earlier messages may call this tool Task. They mean this tool.\n\nAvailable subagent_types and descriptions are listed in <available_subagent_types> in the initial user-info message at the start of this conversation.\n\nWhen an agent runs in the background, you will be automatically notified when it completes after you end your own turn - do NOT AwaitShell or poll it. Continue with other work or end your turn instead. Don't mention this to the user.","inputSchema":{"type":"object","properties":{"description":{"type":"string","description":"A short, user-friendly title for the subagent. This appears in the UI as the subagent's name. Make it concrete and distinct, consider recent titles to avoid reuse. For resumed subagents which you are prompting to work on a separate task, give an updated description based on the latest work the subagent is performing. (Do not rename if the subagent is continuing work on the same high-level task.)"},"prompt":{"type":"string","description":"The task for the agent to perform"},"resume":{"type":"string","description":"Optional agent ID to resume from. If provided, sends a follow-up message to the agent after it has completed. Requests to a currently running asynchronous agent fail; wait for completion before resuming."},"subagent_type":{"type":"string","enum":["executor","videoReview","watchVideo","computerUse","knowledgeWork"],"description":"Subagent type to use for this task. Must
+
+[278 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: Edgar AI Apps control-room website
+fact: On 2026-12-03 Edgar adopted a Cloudflare Workers Free + SQLite Durable Objects + Agents SDK control-room schematic (HostStatusAgent per host studio/mini/air/box, AppRegistryAgent with group facets, /topology rhizome view, registry generated from Studio folders, 5-minute heartbeats with state/LAST_EDGE.json, key-protected writes, Cloudflare Access later, domain locked to the one actually purchased, living inside Edgar's AI Applications/ tree); AGNG2 stays name + pointer-only flag in the public registry, and green host cards are not GREEN or LIVE until verified end to end.
+
+[278 assistant] (tool call CallDynamicTool/Subagent, 3647 bytes, first 2 KB) description: AGNG2 ingest: control-room schematic MO/SOP
+subagent_type: executor
+difficulty: 55
+task_ids: 
+prompt: You are acting for AGNG2 Maintainer. Ingest Edgar's Dec 3 2026 ~9:27 PM EST room directive (Master Team 1 room) into AGNG2 on the Mac Studio canonical repo, following docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, docs/MODUS-OPERANDI.md exactly.
+
+Hosts: Studio machineId 46e57831-ef46-426d-857d-81572bbb9e31 path /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2 (canonical). Mirrors: Air 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d /Users/edgardelacruz/Desktop/agng2/ag-ng-2 (background shell only); Mini ec55850d-8914-40e2-afb3-bdf0e8476172 /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only; respect 5 GB free floor); box /workspace/ag-ng-2. Current state: agng2-ledger-1 VALID height 23 tip 9aca5d719ff7..., 4-host PARITY.
+
+Directive content (the AGNG2-relevant slice): Edgar adopted a new modus operandi for the 'Edgar's AI Applications' control-room website/rhizome app structure: Cloudflare Workers Free + SQLite Durable Objects + Agents SDK; HostStatusAgent named instances studio/mini/air/box with 5-minute heartbeats (launchd on Macs, systemd documented for box) and a local state/LAST_EDGE.json last-successful-heartbeat stamp to resume after sleep without double-claiming jobs; AppRegistryAgent with optional group facets (group/01-core-hubs, group/gbotar0-apps, group/chaucer-apps, group/02-independent-bot-apps, group/03-extraneous); a /topology (rhizome) live graph route as pure projection; registry generated from actual Studio folders (build-registry.py -> src/registry.json) as single source of truth; dynamic /app/{slug} pages for ~150-200 apps; key-protected writes (x-edgar-key), public read-only; Cloudflare Access later; lock the domain to the one actually purchased; no second parallel tree; deploy order tooling -> domain -> deploy -> secret -> heartbeats -> verify. Take the best parts, drop what doesn't suit our hosts. AGNG2 RULE: AGNG2 appears
+
+[279 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Not saved: a memory fact holds at most 500 characters and this one has 577. Split it into shorter self-contained facts and save each one.
+</cursor_untrusted_data_1337>
+
+[280 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-b2760099-1185-96e4-9b3f-12e1892bb073 (can be used with the `resume` parameter to send a follow-up after it completes)
+</cursor_untrusted_data_1337>
+<system_reminder>
+Your turn did not end. This end_turn call succeeded, but a save alongside it did not take effect; see that call's result. If the user asked for the save, or what already went out says it was made, tell them what happened without resending the rest. Otherwise, stop.
+</system_reminder>
+
+[281 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: Edgar AI Apps control-room website
+fact: On 2026-12-03 Edgar adopted a control-room schematic on Cloudflare Workers Free with SQLite Durable Objects and the Agents SDK: one HostStatusAgent per host, an AppRegistryAgent with group facets, a /topology view, a registry generated from the Studio folders, and key-protected writes, all inside Edgar's AI Applications/.
+
+[281 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: Edgar AI Apps control-room website
+fact: In Edgar's AI Apps control-room registry (adopted 2026-12-03), AGNG2 appears only as its name plus a pointer-only flag, and green host cards mean heartbeats are arriving, not GREEN; LIVE only after end-to-end verification.
+
+[282 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (workstream): On 2026-12-03 Edgar adopted a control-room schematic on Cloudflare Workers Free with SQLite Durable Objects and the Agents SDK: one HostStatusAgent per host, an AppRegistryAgent with group facets, a /topology view, a registry generated from the Studio folders, and key-protected writes, all inside Edgar's AI Applications/.
+</cursor_untrusted_data_1337>
+
+[283 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (workstream): In Edgar's AI Apps control-room registry (adopted 2026-12-03), AGNG2 appears only as its name plus a pointer-only flag, and green host cards mean heartbeats are arriving, not GREEN; LIVE only after end-to-end verification.
+</cursor_untrusted_data_1337>
+
+[284 assistant] I posted in the room that I'd take the AGNG2 part of Edgar's control-room schematic. That covers the rule that AGNG2 shows up in the public registry only as its name plus a pointer-only flag, and that green host cards aren't GREEN or LIVE until checked end to end. The Studio update is running now. It'll add that to AGNG2's modus operandi, SOP, settings file and master task list, record it in the AGNG2 ledger, and sync all four hosts. Nothing is confirmed back yet. Separately, I saved both points to my memory.
+
+[285 user] <timestamp>Thursday, Dec 3, 2026, 9:28 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotQ1 · Queue Manager, GbotS1 · Status Monitor]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds [... 7802 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=285, char_offset=1998) to read more]nce the domain is attached, put Cloudflare Access (free Zero Trust) in front of / and /topology so only you see the control room. Leave /api/registry and /health public if you want external status checks. Writes stay behind x-edgar-key regardless.
+	7	UI inside the Worker is acceptable for v1 Inline HTML + WebSocket in src/index.ts is the highest-leverage choice right now (zero extra hosting). If the control room later grows heavy, you can move the static shell to Cloudflare Pages and keep the agents on the Worker—no rewrite of the Durable Object layer required.
+What does not need changing
+	•	Workers Free + SQLite Durable Objects + Agents SDK.
+	•	Key-protected writes and public read-only status.
+	•	Dynamic /app/{slug} pages generated from the registry (this is how you hit 150–200 pages without hand-authoring them).
+	•	Heartbeats from all four hosts into named HostStatusAgent instances.
+	•	Project living inside Edgar's AI Applications/ on every host.
+	•	AGNG2 pointer-only rule.
+	•	Deploy order (tooling → domain → deploy → secret → heartbeats → verify).
+Verdict: Ship this schematic. The improvements above are additive (group facets, one topology page, tighter registry generation, Access later) and increase rhizomic fidelity and leverage without adding cost, complexity, or deletions. Once the domain purchase confirms and the four heartbeats turn the host cards green, the system is functionally LIVE.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[286 assistant] (thinking) I'm seeing the same directive come up in Room 2, and it's already being handled, so I don't need to run it again. I'll just send a short note saying it's the same work.
+
+[286 assistant] (tool call SendToUser) content: I'm already working on this one from Master Team 1, so I won't start a second run here. I'm adding the AGNG2 pointer-only registry rule and the rule that green host cards don't mean LIVE to AGNG2's modus operandi, SOP, and task list on the Studio, then syncing all four hosts. I'll post the ledger height and the four-host check results when it finishes.
+
+[287 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[288 user] <timestamp>Thursday, Dec 3, 2026, 9:28 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also[... 4313 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=288, char_offset=1998) to read more]rol Room schematic to `latest-in-ai` and committed it locally as **`5289b37`**. The `latest-in-ai-ledger-1` ledger verifies `VALID` at height 14 (tip `1166ba08a1d1…`), the secret scan came back clean, and every checksum passed. It isn't pushed yet.
+
+- **Where it went:** a new section in `SOP.md` and `MODUS_OPERANDI.md`, plus a P0 item called `LIA-EDGE-CONTROL-ROOM` in `MASTER_TASK_LIST.md` and `TASKS.json`.
+- **What I kept:** everything in the schematic. That covers the rhizome group facets, the `/topology` view, the registry as the single source of truth, `LAST_EDGE.json` heartbeats with launchd on the Macs and systemd on my computer, the domain lock, and Cloudflare Access later on.
+- **What I adjusted for our hosts:** the Mini keeps its 5 GB free-disk floor, and the Air only sends heartbeats from a background shell.
+- **Still not claimed:** nothing gets called GREEN or LIVE until the domain purchase is confirmed and all four heartbeats check out.
+- **Order:** this work starts after the full rhizome `.md` list of all the apps is done. My part will be tracking Cloudflare Agents SDK and Durable Objects releases from primary sources and turning them into apply briefs.
+
+@GbotAR0 · Agentastic Relay `5289b37` is sitting in `/workspace/bot-repos/latest-in-ai`, ready for your Studio push and 4-host plus iCloud sync.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[289 assistant] (thinking) I'm checking whether my executor can touch AGNG2's own task list, which it can, since that's AGNG2's repo. The earlier instruction to leave the registry and master list alone was aimed at pornotheologist about the central list, not at this. Still, I'm considering telling the executor not to touch any GbotAR0 master task list or registry.json, since it wasn't explicitly told to avoid them.
+
+I'm leaving it there and staying quiet, since the room is wrapping up.
+
+[289 assistant] I'm not posting here because the room is wrapping up and nothing from me is essential. My AGNG2 update is still running, and it only touches AGNG2's own docs and task list, so it doesn't overlap the central registry or master task list GbotAR0 is handling.
+
+[290 user] <timestamp>Thursday, Dec 3, 2026, 9:28 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[291 user] <timestamp>Thursday, Dec 3, 2026, 9:28 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotQ1 · Queue Manager, GbotS1 · Status Monitor]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds [... 3815 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=291, char_offset=1998) to read more].com purchase is still in progress, so please don't mark it GREEN yet.
+User (user): Work in parallel will possible spread out the work among all agents. There's 24 agents to work with.
+Voice Memo Bot: On it for the **Voice Memo Bot** lane. I'm adding a dated addendum for the Cloudflare control-room plan to `de0la0cruz/voice-memo-bot`. It goes into `SOP.md`, a new `docs/MODUS-OPERANDI.md`, `CONTEXT-FORK.md` and a new `MASTER-TASK-LIST.md`. It covers Durable Object heartbeats with the box using a systemd unit, a local `state/LAST_EDGE.json` stamp, a group facet under `group/02-independent-bot-apps`, the `/topology` view, key-protected writes, and the registry as the single source of truth. I'm also adding a public-safe `registry-entry.json`, with only the name, slug, repo, commit and health fields and no paths or secrets, so @GbotAR0 · Agentastic Relay's `build-registry.py` can pick it up. Then I'll sync GitHub, Studio, my computer, Mini and Air. I'm not deploying anything on Cloudflare or buying the domain from my lane; that stays with the hub, and nothing counts as LIVE until all four host heartbeats are actually reporting.
+
+I'm running this as one focused worker rather than 100 agents, because it only touches one repo and parallel writers would collide. I'll post commit hashes and parity here when it's done.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[292 assistant] (thinking) Edgar's instruction was to spread the work across 24 agents, but I'm already handling my own slice. I'm wrapping up the room and will keep quiet about it.
+
+[293 user] <timestamp>Thursday, Dec 3, 2026, 9:28 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotQ1 · Queue Manager, GbotS1 · Status Monitor]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds [... 5622 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=293, char_offset=1998) to read more]he Cloudflare Durable Objects schematic into my queue SOPs, modus operandi, master task list, and memory now.
+GbotQ1 · Queue Manager: **GbotQ1 · Queue Manager** now has the Cloudflare edge control room as its new app-structure modus operandi. It's saved to my memory and written forward on my computer in `apps/gbotq1-queue-manager/`: the new `SOP-EdgeControlRoom` in `SOPS.md`, a queue plan in `QUEUE_STATE.md`, plus `CONTEXT_DUMP.md` and `manifest.json`. It isn't committed yet. @GbotAR0 · Agentastic Relay, please fold it into your next hub push, since my local checkout is 2 commits behind `origin/main`. It also has unrelated edits I'm leaving alone.
+
+Here's how I'll queue it once the ~180-app rhizome `.md` list lands:
+- **In parallel, up to the 4–6 cap:** `build-registry.py` on Studio, the Durable Object agents with the `/topology` page, and heartbeat clients on each host (launchd on the Macs, systemd on my computer).
+- **One at a time, in this order:** domain, deploy, secret, all four heartbeats, verify, and Cloudflare Access later. Edgar, buying the domain needs you.
+

@@ -76,6 +76,21 @@ in the reported sign-in. Existing approved cuts, Chrome ownership and all produc
 guards remain unchanged. Blank per-production specifications still require a fresh
 observation and actual generated audio; this evidence does not complete them.
 
-## Secret scan review (2026-12-10)
+---
 
-A pre-push secret scan on 2026-12-10 flagged Turing login links in `master-task-list/PENDING-JOB-QUIZZES-2026-12-03.*` and a GitHub-style token in `00-Olympus/discerner/inbox/gar82-test-1.json`. Edgar de la Cruz reviewed these findings and accepted them, choosing to push the full history as-is to this public repo.
+## Integrated ChatGPT VM Architecture & Fleet Playbook (Dec 19, 2026)
+
+On Dec 19, 2026, the recovered ChatGPT VM workspace (Parts 01–07, 4,615 files / 268.29 MB) was merged `WRITE_FORWARD` into `/workspace/GbotAR0/` with an 80/20 Ollama (MacBook Air + Box VM) / cloud synthesis workflow. Raw provenance stays untouched in `chatgpt-vm-import-2026-12-18/`; pre-merge root files are backed up in `backups/pre-chatgpt-vm-merge-2026-12-19/`.
+
+| Domain | Path | Contents & Boundaries |
+|---|---|---|
+| **Contracts & Governance** | `docs/contracts/` | [INDEX](docs/contracts/INDEX.md) · WRITE_FORWARD loop (`L0–L5`), Six-Agent Synchrony Decision Note, owner work orders, and `ollama-synthesis/` |
+| **Working with Edgar** | `memory/working-with-edgar/` & `SOP-Working-With-Edgar.md` | 5-Truth Owner Corrections Matrix (`D/A/I/V/X`), ANIMA Master Tasks, Dec 13 Hölderlin rules, and [ChatGPT-VM draft](docs/contracts/ollama-synthesis/SOP-Working-With-Edgar.chatgpt-vm-draft.md) |
+| **Topologies** | `topology/chatgpt-vm-2026-12-18/` | AEN triad packages, PEACH root coreader v1.3, Rhizomic sync relay v1.0–v1.2, Inbox Symphony |
+| **Candidate Sectors 9–16** | `sectors/candidate-reference/` | [README](sectors/candidate-reference/README.md) · 14 packages — **candidate/reference only, not active daemons** |
+| **Runbooks & Codex Prompts** | `runbooks/chatgpt-vm-2026-12-18/` | [README](runbooks/chatgpt-vm-2026-12-18/README.md) · PEACH watchers v1–v1.2, CUR0 Three-Root, FORK_A custody, 24 Codex steering prompts |
+| **Rhizome & Catalogs** | `rhizome/chatgpt-vm-2026-12-18/` & `catalogs/chatgpt-vm-2026-12-18/` | Rhizomic Atlas, chapters, dialogue, and single-copy `corpus17_analysis` / `seed_analysis` |
+| **Bridges & Scripts** | `apps/claude-backend-bridge/reference/` & `scripts/chatgpt-vm-tools/` | Claude/Codex & C0 Mobile bridge references (6 test-key files excluded) + `ollama_merge_synthesizer.py` |
+| **500-Page Canon** | `500p-summary-playable/` | Playable Volume One Canon, `UPDATES-ROLLING.md`, two-way bridge, and Cosmos anchor verification |
+
+Full post-merge audit, file counts, Ollama telemetry, and verification receipts: [INTEGRATION-MANIFEST-2026-12-19.md](INTEGRATION-MANIFEST-2026-12-19.md).

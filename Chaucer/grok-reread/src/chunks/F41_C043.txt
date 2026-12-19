@@ -1,0 +1,1102 @@
+[1631 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+sleep 6
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203929 | head -40
+echo "===== files ====="
+osascript "$OUT/peek.scpt" "$OUT/ytfiles.js" 1819203929
+date
+
+description: Inspect the new YouTube Studio upload page
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1632 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D
+Channel content - YouTube Studio
+dialogs=0
+
+221=false 218b=true
+TEXT
+Channel content
+Skip navigation
+Ask Studio
+Create
+Your channel
+Edgar de la Cruz
+Dashboard
+Content
+Insights
+Community
+Languages
+Content detection
+Earn
+Customization
+Audio library
+Settings
+Send feedback
+Channel content
+Videos
+Shorts
+Live
+Posts
+Playlists
+Podcasts
+Courses
+Promotions
+Collaborations
+Ideas
+Video
+Notices
+Visibility
+Date
+Views
+Comments
+===== files =====
+inputs=
+dialogs=2
+  /    /    /  /  Close / 
+---
+ /    /    /      /      /        /        /      /  /    /  / 
+Wed Dec  9 10:58:28 EST 2026
+
+```
+
+Command completed in 7147 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1633 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203929 | head -50
+cat > "$OUT/create.js" << 'EOF'
+(function(){
+  var btns=Array.from(document.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>x.offsetParent).map(x=>(x.innerText||x.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ')).filter(Boolean);
+  var create=Array.from(document.querySelectorAll('button,[role=button],ytcp-button')).find(x=>x.offsetParent && ((x.innerText||'').trim()==='Create' || (x.getAttribute('aria-label')||'')==='Create'));
+  if(create) create.click();
+  return 'clickedCreate='+!!create+'\nbuttons='+btns.slice(0,25).join(' | ');
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/create.js" 1819203929
+sleep 2
+cat > "$OUT/menu.js" << 'EOF'
+(function(){
+  var items=Array.from(document.querySelectorAll('tp-yt-paper-item, [role=menuitem], ytcp-text-menu tp-yt-paper-item')).map(x=>(x.innerText||'').trim().replace(/\s+/g,' ')+' off='+!!x.offsetParent);
+  return items.join('\n');
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/menu.js" 1819203929
+date
+
+description: Open YouTube Create menu for memo 221 upload
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1634 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D
+Channel content - YouTube Studio
+dialogs=0
+
+221=false 218b=true
+TEXT
+Channel content
+Skip navigation
+Ask Studio
+Create
+Your channel
+Edgar de la Cruz
+Dashboard
+Content
+Insights
+Community
+Languages
+Content detection
+Earn
+Customization
+Audio library
+Settings
+Send feedback
+Channel content
+Videos
+Shorts
+Live
+Posts
+Playlists
+Podcasts
+Courses
+Promotions
+Collaborations
+Ideas
+Video
+Notices
+Visibility
+Date
+Views
+Comments
+5:08
+Planet Rock Madison Heights 2 — Voice Memo 218
+En cuanto a la paz que se debe a otro, no hay. En cuanto a la paz que se debe uno a uno mismo, hay. Y se debe a uno mismo la paz. Pero, ¿qué es lo que hay que hace que no haya ya paz y que se necesite, se requiera la paz? un estado de cambio continuo y absolutamente inallevado nunca jamás posible completamente llegar al fin de lo que uno requiere por ejemplo si la requisición fuera impuesta mortalmente Es decir, a menos que lo mortal, que llegue antes de lo próximo No fuera deber, sería un hacer
+—
+Public
+Dec 9, 2026
+Published
+0
+0
+0:42
+clickedCreate=true
+buttons=Expand menu | Skip navigation | Skip navigation | Search | Help | Notifications | Ask Studio | Create | Create | Account | Settings | Send feedback | Date | Views | 30 | 30 | Navigate to the first page | Navigate to the previous page | Navigate to the next page
+Dashboard off=true
+Content off=true
+Insights off=true
+Community off=true
+Languages off=true
+Content detection off=true
+Earn off=true
+Customization off=true
+Audio library off=true
+Upload videos off=true
+Go live off=true
+Create post off=true
+New playlist off=true
+New podcast off=true
+New course off=true
+Wed Dec  9 10:58:38 EST 2026
+
+```
+
+Command completed in 7676 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1635 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+osascript "$OUT/peek.scpt" "$OUT/clickupload.js" 1819203929
+sleep 3
+osascript "$OUT/peek.scpt" "$OUT/ytfiles.js" 1819203929
+date
+
+description: Open the YouTube upload dialog for memo 221
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1636 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked TP-YT-PAPER-ITEM candidates=TP-YT-PAPER-ITEM role=menuitem off=true | TP-YT-PAPER-ITEM-BODY role= off=true | DIV role= off=true | DIV role= off=true | DIV role= off=true | YT-FORMATTED-STRING role= off=true
+inputs=accept= hidden=false display=none id=
+dialogs=5
+  /    /    /  /  Close / 
+---
+ /    /    /      /      /        /        /      /  /    /  / 
+---
+ /    /    /      /        /      /      /        /          /            /              /              /                /                  /                  /                    /                  /                /                /                  /                    /                      /                        /                       Upload videos /                        /                      /                    /                  /        
+---
+Upload videos /  / Drag and drop video files to upload /  / Select files /  / By submitting your videos to YouTube, you acknowledge that you agree to YouTube's Terms of Service and Community Guidelines. /  / Please ensure your videos don’t violate anyone else’s privacy or copyright. Learn more
+---
+Upload videos /  / Drag and drop video files to upload /  / Select files /  / By submitting your videos to YouTube, you acknowledge that you agree to YouTube's Terms of Service and Community Guidelines. /  / Please ensure your videos don’t violate anyone else’s privacy or copyright. Learn more
+Wed Dec  9 10:58:45 EST 2026
+
+```
+
+Command completed in 4150 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1637 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+for i in $(seq 0 17); do
+  osascript "$OUT/peek.scpt" "$OUT/chunk$i.js" 1819203929 >/dev/null
+done
+osascript "$OUT/peek.scpt" "$OUT/attach.js" 1819203929
+sleep 6
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203929 | head -40
+date
+
+description: Attach memo 221 video to the YouTube upload
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1638 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+size=4618028 files=1
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=false
+buttons=
+
+  
+  
+    
+    
+      
+      
+    
+
+  
+
+
+====
+2 visible=false
+buttons=
+
+  
+  
+    
+      
+    
+    
+      
+        
+          
+            
+            
+              
+                
+Wed Dec  9 10:59:03 EST 2026
+
+```
+
+Command completed in 16317 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1639 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+cp -n ~/tmp/vm-posts/vmb1-yt218-20261209/ytdlg.js "$OUT/ytdlg.js"
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203929 | head -50
+echo "===== studio ====="
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203929 | head -20
+date
+
+description: Check whether memo 221 upload dialog opened
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1640 tool] (tool result Shell, 2806 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+vm221 youtube fresh
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Details
+Reuse details
+Title (required)
+vm221 youtube fresh
+A/B Testing
+19/100
+Description
+Thumbnail
+Set a thumbnail that stands out and draws viewers' attention. Learn more
+Upload file
+Select from video
+Experiments
+Playlists
+Add your video to one or more playlists to organize your content for viewers. Learn more
+Select
+Audience
+Is this video made for kids? (required)
+Regardless of your location, you're legally required to comply with the Children's Online Privacy Protection Act (COPPA) and/or other laws. You're required to tell us whether your videos are made for kids. What's content made for kids?
+Features like personalized ads and notifications won’t be available on videos made for kids. Videos that are set as made for kids by you are more likely to be recommended alongside other kids’ videos. Learn more
+Yes, it's made for kids
+.
+Features like personalized ads and notifications won’t be available on videos made for kids. Videos that are set as made for kids by you are more likely to be recommended alongside other kids’ videos. Learn more
+No, it's not made for kids
+Age restriction
+Show more
+Paid promotion, collaboration, and more
+Processing will begin shortly
+Video link
+https://youtu.be/WSjJZefUbKQ
+Filename
+vm221_youtube_fresh.mp4
+Upload complete ... Processing will begin shortly
+Next
+FIELDS
+0 tag=DIV type= aria=Add a title that describes your video (type @ to mention a channel) val=vm221 youtube fresh
+1 tag=DIV type= aria=Tell viewers about your video (type @ to mention a channel) val=
+2 tag=INPUT type=file aria= val=
+RADIOS
+Yes, it's made for kids . Features like personalized ads and notifications won’t be available on videos made for kids. Videos that are set as made for kids by you are more likely to be recommended alongside other kids’ videos. Learn more checked=false
+No, it's not made for kids checked=false
+Yes, restrict my video to viewers over
+
+[1641 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+python3 - << 'PY'
+import json
+from pathlib import Path
+new=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209"
+src=(Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/fill.js").read_text()
+title=(new/"title.txt").read_text().strip()
+desc=(new/"desc.txt").read_text().strip()
+# replace title and desc assignments
+import re
+src2=re.sub(r'var title=.*?;\n', 'var title='+json.dumps(title)+';\n', src, count=1)
+src2=re.sub(r'var desc=.*?;\n', 'var desc='+json.dumps(desc)+';\n', src2, count=1)
+dst=new/"fill.js"
+if dst.exists():
+    raise SystemExit("fill exists")
+dst.write_text(src2)
+print(title)
+print("desc chars", len(desc))
+print(src2[:180])
+PY
+osascript "$OUT/peek.scpt" "$OUT/fill.js" 1819203929
+sleep 2
+python3 - << 'PY'
+from pathlib import Path
+p=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209/ytcheck.js"
+if not p.exists():
+    t=(Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/ytcheck.js").read_text()
+    t=t.replace("Voice Memo 218","Voice Memo 221").replace("En cuanto a la paz","El miembro loco").replace("Voice memo, March 12, 2019","Voice memo, March 15, 2019")
+    p.write_text(t)
+print("check ready")
+PY
+osascript "$OUT/peek.scpt" "$OUT/ytcheck.js" 1819203929
+date
+
+description: Fill YouTube title and description for memo 221
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1642 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/sre_parse.py", line 1039, in parse_template
+    this = chr(ESCAPES[this][1])
+KeyError: '\\u'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/re.py", line 210, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/re.py", line 327, in _subx
+    template = _compile_repl(template, pattern)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/re.py", line 318, in _compile_repl
+    return sre_parse.parse_template(repl, pattern)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/sre_parse.py", line 1042, in parse_template
+    raise s.error('bad escape %s' % this, len(this))
+re.error: bad escape \u at position 19 (line 1, column 20)
+/Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/peek.scpt:72:107: execution error: Can’t make file "Macintosh HD:Users:edgardelacruz:tmp:vm-posts:vmb1-yt221-20261209:fill.js" into type file. (-1700)
+check ready
+title=[vm221 youtube fresh] titleCount=0
+descLen=0 start=0 date=0
+Processing video... | Processing up to HD ... 3 minutes left
+link=https://youtu.be/WSjJZefUbKQ
+Wed Dec  9 10:59:16 EST 2026
+
+```
+
+Command completed in 2777 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1643 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+python3 - << 'PY'
+import json
+from pathlib import Path
+new=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209"
+src=(Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/fill.js").read_text()
+title=(new/"title.txt").read_text().strip()
+desc=(new/"desc.txt").read_text().strip()
+lines=src.splitlines(True)
+out=[]
+for line in lines:
+    if line.startswith("var title="):
+        out.append("var title="+json.dumps(title, ensure_ascii=False)+";\n")
+    elif line.startswith("var desc="):
+        out.append("var desc="+json.dumps(desc, ensure_ascii=False)+";\n")
+    else:
+        out.append(line)
+dst=new/"fill.js"
+if dst.exists():
+    raise SystemExit("fill exists")
+dst.write_text("".join(out))
+print("wrote", dst)
+print([ln[:80] for ln in dst.read_text().splitlines() if ln.startswith("var title=") or ln.startswith("var desc=")])
+PY
+osascript "$OUT/peek.scpt" "$OUT/fill.js" 1819203929
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytcheck.js" 1819203929
+date
+
+description: Write and apply memo 221 YouTube title and description
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1644 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+wrote /Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/fill.js
+['var title="Home 25 — Voice Memo 221";', 'var desc="El miembro loco, el miembro loco, historia de don Juan de la pierna ma']
+Add a title that describes your video (type @ to mention a channel) => [Home 25 — Voice Memo 221]
+Tell viewers about your video (type @ to mention a channel) => [El miembro loco, el miembro loco, historia de don Juan de la pierna manca, prodigios de un amante de cuerno hueco, un malentendido a noche nublada, manos grises borrachonas para una híbrida mula bisnieta de mi rey España, franco paterno cínico y hagas profundas al vientre subrayado bajo una especie de amor eterno el tatuaje que Dios impone la personalidad afolado de una hija de Porto nacido en tiempos de revuelco terremoto y aurora líquida boreal de trece días. Afinidades fuertes electivas por curvas y como prendido detrás de esas delfines físico-quiméricas. La madrigal resplandeciente pureza, belleza de luz, azul rosada flor de jerez y cejas de amaranto. Mi bicho muy limpio, mi pedacito húmedo, hamaca de pelo sol dorado u otra con mil trenzas y bilinas guardando charón el lobo de Edés. Bueno lloro de humo, ojos de llano, pero bella, antes, después, en cinta, vieja
+
+Voice memo, March 15, 2019.
+]
+kidsClicked=true checked=true
+title=[Home 25 — Voice Memo 221] titleCount=1
+descLen=907 start=1 date=1
+Processing video... | Processing up to HD ... 3 minutes left
+link=https://youtu.be/WSjJZefUbKQ
+Wed Dec  9 10:59:24 EST 2026
+
+```
+
+Command completed in 3172 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1645 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203929
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203929 | head -18
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203929
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203929 | head -22
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203929
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203929 | head -30
+date
+
+description: Advance memo 221 through YouTube upload steps
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1646 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked next 2
+Home 25 — Voice Memo 221
+Saving...
+Details
+Video elements
+Initial check
+Visibility
+Video elements
+Use cards and an end screen to show viewers related videos, websites, and calls to action. Learn more
+Subtitles
+Reach a broader audience by adding subtitles to your video
+Add
+End screen
+Promote related content at the end of your video
+Import from video
+Add
+Cards
+Promote related content during your video
+Add
+clicked next 2
+Home 25 — Voice Memo 221
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Initial check
+We’ll check for issues that could restrict your video’s visibility. Learn more
+Copyright
+Checking if your video contains any copyrighted content
+ 
+10 minutes left
+Community Guidelines
+Checking for early issues with some of our policies
+ 
+5 minutes left
+Send feedback
+Checking 1% ... 10 minutes left
+Back
+Next
+FIELDS
+
+clicked next 2
+Home 25 — Voice Memo 221
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Set as instant Premiere
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Wed Dec  9 10:59:36 EST 2026
+
+```
+
+Command completed in 9217 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1647 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+python3 - << 'PY'
+import json
+from pathlib import Path
+for line in (Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl").read_text().splitlines():
+    o=json.loads(line)
+    if o.get("memo")==221 and o.get("platform")=="youtube" and (o.get("url") or "").startswith("http"):
+        print("ALREADY", o.get("url"))
+        break
+else:
+    print("221 youtube absent")
+PY
+osascript "$OUT/peek.scpt" "$OUT/public.js" 1819203929
+sleep 1
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203929 | head -40
+date
+
+description: Set memo 221 YouTube visibility to Public
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1648 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+221 youtube absent
+clicked public checked=true
+Home 25 — Voice Memo 221
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+We recommend keeping this video private and not sharing it until checks are complete.
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Set as instant Premiere
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Do kids appear in this video?
+Make sure you follow our policies to protect minors from harm, exploitation, bullying, and violations of labor law. Learn more
+Looking for overall content guidance?
+Our Community Guidelines can help you avoid trouble and ensure that YouTube remains a safe and vibrant community. Learn more
+ 
+0:00 / 1:47
+Home 25 — Voice Memo 221
+Video link
+https://youtu.be/WSjJZefUbKQ
+Wed Dec  9 10:59:41 EST 2026
+
+```
+
+Command completed in 2179 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1649 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+osascript "$OUT/peek.scpt" "$OUT/publish.js" 1819203929
+sleep 3
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203929
+date
+
+description: Publish memo 221 on YouTube
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1650 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked publish 2 Wed Dec 09 2026 10:59:43 GMT-0500 (Eastern Standard Time)
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=false
+buttons=
+
+  
+  
+    
+    
+      
+      
+    
+
+  
+
+
+====
+2 visible=false
+buttons=
+
+  
+  
+    
+      
+    
+    
+      
+        
+          
+            
+            
+              
+                
+                
+                  
+                
+              
+              
+                
+                  
+                    
+                      
+                      Upload videos
+                      
+                    
+                  
+                
+                
+              
+
+              
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+                  
+                
+                
+                  
+                    
+                      
+                        
+                        Go live
+                        
+                      
+                    
+                  
+                  
+                
+
+                
+              
+            
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+      
+====
+3 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | When you set your video as an instant Premiere, you and your viewers can watch it together, at the same time. | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+Home 25 — Voice Memo 221
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+We recommen[... 733 chars omitted; call ReadTranscript(in="8a
+
+[1651 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+cat > "$OUT/anywaystate.js" << 'EOF'
+(function(){
+  var c=Array.from(document.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>((x.innerText||'').trim()==='Publish anyway'));
+  return c.map(function(x){var r=x.getBoundingClientRect(); return 'off='+!!x.offsetParent+' w='+Math.round(r.width)+' h='+Math.round(r.height)+' text='+(x.innerText||'').trim();}).join('\n') || 'none';
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/anywaystate.js" 1819203929
+date
+
+description: Check whether Publish anyway is clickable for memo 221
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1652 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+off=true w=129 h=36 text=Publish anyway
+off=true w=129 h=36 text=Publish anyway
+Wed Dec  9 10:59:50 EST 2026
+
+```
+
+Command completed in 591 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1653 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+osascript "$OUT/peek.scpt" "$OUT/anyway.js" 1819203929
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203929 | python3 -c '
+import sys
+t=sys.stdin.read()
+print(t[:2500])
+'
+date
+
+description: Confirm Publish anyway for YouTube memo 221
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1654 tool] (tool result Shell, 2817 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked publish anyway 2 Wed Dec 09 2026 10:59:52 GMT-0500 (Eastern Standard Time)
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=false
+buttons=
+
+  
+  
+    
+    
+      
+      
+    
+
+  
+
+
+====
+2 visible=false
+buttons=
+
+  
+  
+    
+      
+    
+    
+      
+        
+          
+            
+            
+              
+                
+                
+                  
+                
+              
+              
+                
+                  
+                    
+                      
+                      Upload videos
+                      
+                    
+                  
+                
+                
+              
+
+              
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+                  
+                
+                
+                  
+                    
+                      
+                        
+                        Go live
+                        
+                      
+                    
+                  
+                  
+                
+
+                
+              
+            
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+      
+====
+3 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+Home 25 — Voice Memo 221
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+
+[1655 assistant] (tool call Shell) command: curl -s "https://www.youtube.com/oembed?url=https://youtu.be/WSjJZefUbKQ&format=json" -w "\nhttp %{http_code}\n"
+echo "===== watch ====="
+curl -sL -A "Mozilla/5.0" "https://www.youtube.com/watch?v=WSjJZefUbKQ" -o /tmp/yt221.html -w "http %{http_code}\n"
+python3 - << 'PY'
+from pathlib import Path
+import re
+t=Path("/tmp/yt221.html").read_text(errors="replace")
+for key in ["playabilityStatus","status","lengthSeconds","isPrivate","isUnlisted"]:
+    pass
+m=re.search(r'"playabilityStatus":\{"status":"([^"]+)"', t)
+print("playability", m.group(1) if m else "missing")
+m=re.search(r'"lengthSeconds":"([^"]+)"', t)
+print("length", m.group(1) if m else "missing")
+m=re.search(r'"isPrivate":(true|false)', t)
+print("private", m.group(1) if m else "missing")
+m=re.search(r'"isUnlisted":(true|false)', t)
+print("unlisted", m.group(1) if m else "missing")
+m=re.search(r'"title":"([^"]*Voice Memo 221[^"]*)"', t)
+print("title", m.group(1) if m else "title missing")
+print("date", "Voice memo, March 15, 2019" in t)
+PY
+OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203929 | head -8
+date
+
+description: Check whether YouTube memo 221 is publicly published
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1656 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{"title":"Home 25 \u2014 Voice Memo 221","author_name":"Edgar de la Cruz","author_url":"https://www.youtube.com/@Daidalos_Zeus","type":"video","height":113,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https://www.youtube.com/","thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https://i.ytimg.com/vi/WSjJZefUbKQ/hqdefault.jpg","html":"\u003ciframe width=\u0022200\u0022 height=\u0022113\u0022 src=\u0022https://www.youtube.com/embed/WSjJZefUbKQ?feature=oembed\u0022 frameborder=\u00220\u0022 allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 allowfullscreen title=\u0022Home 25 \u2014 Voice Memo 221\u0022\u003e\u003c/iframe\u003e"}
+http 200
+===== watch =====
+http 200
+playability OK
+length 107
+private false
+unlisted false
+title Home 25 — Voice Memo 221
+date True
+Home 25 — Voice Memo 221
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Wed Dec  9 11:00:02 EST 2026
+
+```
+
+Command completed in 1764 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1657 assistant] (tool call Shell, 3370 bytes, first 2 KB) command: python3 - << 'PY'
+import json
+from pathlib import Path
+home=Path.home()
+audit=home/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+rows=[json.loads(l) for l in audit.read_text().splitlines() if l.strip()]
+if any(o.get("memo")==221 and o.get("platform")=="youtube" and str(o.get("url") or "").startswith("http") for o in rows):
+    raise SystemExit("already recorded")
+rec={
+  "ts_et":"2026-12-09 11:00 AM ET",
+  "event":"posted",
+  "memo":221,
+  "platform":"youtube",
+  "url":"https://youtu.be/WSjJZefUbKQ",
+  "run_id":"20261209T105952-vm221-youtube",
+  "driver":"chrome_applescript_gbot",
+  "title":"Home 25 — Voice Memo 221",
+  "note":"published 2026-12-09 10:59:52 AM ET via Publish anyway in YouTube Studio, Edgar's Google Chrome Default profile; packed fresh YouTube render sha256 214ad10cb1ce1f09d4836eb8327e2f13c3098eadfb8b3a2bf8cc25b8b1286906; oembed title Home 25 — Voice Memo 221, author Edgar de la Cruz, @Daidalos_Zeus; watch page playability OK, lengthSeconds 107, isPrivate false, isUnlisted false; description contains Voice memo, March 15, 2019.",
+  "posted_from":"Mac Studio · adapter chrome_applescript_gbot · YouTube Studio",
+  "video_path":"/Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/vm221_youtube_fresh.mp4",
+  "video_source":"other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube",
+  "video_bytes":4618028,
+  "photo_uuid":"C368C656-5CF7-4FAE-A6F0-765FB719546C",
+  "source_audio":"Voice Memos: 20190315 203727-D36D4DD4.m4a",
+  "photo_theme":"things",
+  "photo_note":"fresh photo rendered 2026-12-08 for this YouTube post and not previously posted"
+}
+with audit.open("a") as f:
+    f.write(json.dumps(rec, ensure_ascii=False)+"\n")
+md=home/"Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md"
+with md.open("a") as f:
+    f.write("- 2026-12-09 11:00 AM ET · memo 221 · youtube · https://youtu.be/WSjJZefUbKQ · posted from: Mac Studio · adapter chrome_applescript_gbot · YouTube Studio · video: /Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/vm221_youtube_fresh.mp4 (other: /Users/
+
+[1658 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+appended
+ data/vm-posting-audit.jsonl | 1 +
+ docs/VM-POSTING-AUDIT.md    | 1 +
+ 2 files changed, 2 insertions(+)
+[main 03a94b9] post: vm221 youtube live (append-only)
+ Committer: Edgar de la Cruz <edgardelacruz@Edgars-Mac-Studio.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+

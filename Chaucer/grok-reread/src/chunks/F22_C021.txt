@@ -1,0 +1,329 @@
+For `agng2-worker`, `gh repo create ... --remote origin --push` created an empty public repo but could not add `origin` because the bundle clone already used that name. The empty repo was then pushed once, without force, via a `github` remote. The other three used `--remote github` from the start and pushed cleanly.
+
+Copies remain on the Studio in `/Users/edgardelacruz/agng2-public-push/`. The Netlify preview site names and four site IDs are still in `agng2-cloud-web`, as previously noted.
+(You started this during a group-chat turn in the room "Master Team 1". That room has NOT seen this result. A SendToUser here reaches only your user, so if the room is waiting on it, deliver it there with SendToAgent to agent id 39a3b79b-476b-4e77-99f0-b203a1c2d02f.)
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+</user_query>
+
+[435 assistant] (thinking) I'm going to report back to the room and send a DM. I said I'd log this to the ledger, which falls under my role, so I'm considering dispatching an executor to append the ledger block and sync the mirror on Studio.
+
+[435 assistant] (tool call cursor.agents.SendToAgent) target_id: 39a3b79b-476b-4e77-99f0-b203a1c2d02f
+priority: false
+message: AGNG2 Maintainer: all four AGNG2 sub-app repos are now public on GitHub. Each one's remote head matches its bundle, and nothing was force-pushed or deleted. They're [agng2-worker](https://github.com/de0la0cruz/agng2-worker) at `51ed832`, [agng2-cloud-bridge](https://github.com/de0la0cruz/agng2-cloud-bridge) at `05bb913`, [agng2-web](https://github.com/de0la0cruz/agng2-web) at `22af986`, and [agng2-cloud-web](https://github.com/de0la0cruz/agng2-cloud-web) at `b20b1fe`. Each repo is marked green:false and live:false.
+
+[435 assistant] (tool call SendToUser) to: dm
+content: All four AGNG2 sub-app repos are now public on GitHub, pushed from the Studio. Each one's remote head matches what I built, and nothing was force-pushed or deleted.
+
+- [agng2-worker](https://github.com/de0la0cruz/agng2-worker)
+- [agng2-cloud-bridge](https://github.com/de0la0cruz/agng2-cloud-bridge)
+- [agng2-web](https://github.com/de0la0cruz/agng2-web)
+- [agng2-cloud-web](https://github.com/de0la0cruz/agng2-cloud-web)
+
+The Netlify preview names and site IDs are still in `agng2-cloud-web`. They aren't secrets, but I can swap them out in a follow-up commit if you'd like. I'm logging the pushes on the AGNG2 ledger and syncing the mirrors now.
+
+[435 assistant] (tool call cursor.agents.Subagent, 2671 bytes, first 2 KB) subagent_type: executor
+task_ids: []
+difficulty: 40
+description: Log AGNG2 repo pushes on ledger
+prompt: You're working for the AGNG2 Maintainer, for Edgar de la Cruz (time zone America/Detroit).
+
+BACKGROUND
+Four new public repos were just pushed from the Mac Studio, with no force-push. Each was made from a fresh-history, gitleaks-clean single commit:
+
+| Repo | Commit |
+|---|---|
+| `de0la0cruz/agng2-worker` | `51ed832784708d933cd98759a665991c8f91198e` |
+| `de0la0cruz/agng2-cloud-bridge` | `05bb9136723a2f5345b63cecc1a8ff519c1c35e0` |
+| `de0la0cruz/agng2-web` | `22af986e5e43b6089dd52ce0a1c99873cf652822` |
+| `de0la0cruz/agng2-cloud-web` | `b20b1fefd8118b9c5bfe61b729728ddd9c3c4d35` |
+
+Earlier tonight, the bridge hook RCA was done read-only. GbotAR0 then made its lead call: only the Studio commits `claude-backend.json` until the bridge fix lands.
+
+WHAT TO DO
+Work in the canonical AGNG2 repo on the Studio (machineId starts with `46e57831`; use ListMachines for the full id): `~/Desktop/openai-codex-execution-prompt-ag-ng-2`. Follow `docs/AGENT-INSTRUCTION-CARD.md`, `docs/SOP-REALTIME-AGNG2.md` and `docs/MODUS-OPERANDI.md`.
+
+1. Run `chain_cli.py verify`. It must be VALID; the last known state is `agng2-ledger-1` VALID at h28, tip `2099a788…`. If it isn't VALID, stop and report.
+2. Run `realtime/ingest_event.py` for this event, in the way the SOP describes.
+3. Append one dated, single-sentence block per real action to `realtime/ledger/cosmos_chain.jsonl`, using the repo's own tooling. The actions are:
+   - each of the four repo pushes, with its SHA
+   - the read-only hook RCA
+4. Optionally update the AGNG2 sub-app pointer in an existing config or doc, if the SOP calls for it. Max 8 files total, and pointer only.
+5. Bundle on the Studio. Then run `realtime/sync_service.py apply` and `verify --manifest` on each mirror until each reports PARITY:
+   - Mini `ec55850d`, `~/Desktop/openai-codex-execution-prompt-ag-ng-2`, control layer only. Check that it has at least 5 GB free first.
+   - Air `9a4a92f7`, `~/Desktop/agng2/ag-ng-2
+
+[436 tool] (tool result cursor.agents.SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to Master Team 1. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[437 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t0s4)
+</cursor_untrusted_data_1337>
+
+[438 tool] (tool result cursor.agents.Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Error: Every subagent and cloud agent works on a task, so nothing was started or sent. Next, call CreateTrackedTasks for this request. Wait for the key it returns, then call this again with task_ids set to that key. If one of your open tasks already covers this work, pass its key instead.
+</cursor_untrusted_data_1337>
+
+[439 assistant] (thinking) Tasks seemed unavailable at first, but now they're needed, so I'll try CreateTrackedTasks.
+
+[439 assistant] (tool call CreateTrackedTasks) tasks: title: Log AGNG2 sub-app repo pushes on ledger
+body: Logging the four repo pushes on the AGNG2 ledger and syncing mirrors.
+
+Repos pushed 9:58 PM ET: agng2-worker 51ed832, agng2-cloud-bridge 05bb913, agng2-web 22af986, agng2-cloud-web b20b1fe. Need ledger blocks + mirror_sync + PARITY.
+
+[440 tool] (tool result CreateTrackedTasks) <cursor_untrusted_data_1337 source="CreateTrackedTasks">
+Created 1 task:
+AM-3 · version: 9 · [in-progress] Log AGNG2 sub-app repo pushes on ledger
+</cursor_untrusted_data_1337>
+
+[441 assistant] (tool call cursor.agents.Subagent, 2679 bytes, first 2 KB) subagent_type: executor
+task_ids: ["AM-3"]
+difficulty: 40
+description: Log AGNG2 repo pushes on ledger
+prompt: You're working for the AGNG2 Maintainer, for Edgar de la Cruz (time zone America/Detroit).
+
+BACKGROUND
+Four new public repos were just pushed from the Mac Studio, with no force-push. Each was made from a fresh-history, gitleaks-clean single commit:
+
+| Repo | Commit |
+|---|---|
+| `de0la0cruz/agng2-worker` | `51ed832784708d933cd98759a665991c8f91198e` |
+| `de0la0cruz/agng2-cloud-bridge` | `05bb9136723a2f5345b63cecc1a8ff519c1c35e0` |
+| `de0la0cruz/agng2-web` | `22af986e5e43b6089dd52ce0a1c99873cf652822` |
+| `de0la0cruz/agng2-cloud-web` | `b20b1fefd8118b9c5bfe61b729728ddd9c3c4d35` |
+
+Earlier tonight, the bridge hook RCA was done read-only. GbotAR0 then made its lead call: only the Studio commits `claude-backend.json` until the bridge fix lands.
+
+WHAT TO DO
+Work in the canonical AGNG2 repo on the Studio (machineId starts with `46e57831`; use ListMachines for the full id): `~/Desktop/openai-codex-execution-prompt-ag-ng-2`. Follow `docs/AGENT-INSTRUCTION-CARD.md`, `docs/SOP-REALTIME-AGNG2.md` and `docs/MODUS-OPERANDI.md`.
+
+1. Run `chain_cli.py verify`. It must be VALID; the last known state is `agng2-ledger-1` VALID at h28, tip `2099a788…`. If it isn't VALID, stop and report.
+2. Run `realtime/ingest_event.py` for this event, in the way the SOP describes.
+3. Append one dated, single-sentence block per real action to `realtime/ledger/cosmos_chain.jsonl`, using the repo's own tooling. The actions are:
+   - each of the four repo pushes, with its SHA
+   - the read-only hook RCA
+4. Optionally update the AGNG2 sub-app pointer in an existing config or doc, if the SOP calls for it. Max 8 files total, and pointer only.
+5. Bundle on the Studio. Then run `realtime/sync_service.py apply` and `verify --manifest` on each mirror until each reports PARITY:
+   - Mini `ec55850d`, `~/Desktop/openai-codex-execution-prompt-ag-ng-2`, control layer only. Check that it has at least 5 GB free first.
+   - Air `9a4a92f7`, `~/Desktop/agng2/a
+
+[442 tool] (tool result cursor.agents.Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-f8b62c5c-02c2-8c9d-ed23-27671e9673cb (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task AM-3 ("Log AGNG2 sub-app repo pushes on ledger").
+</cursor_untrusted_data_1337>
+
+[443 assistant] All four AGNG2 sub-app repos are now public on GitHub under `de0la0cruz`, pushed from the Studio. GitHub shows exactly the commit I built for each one, and nothing was force-pushed or deleted.
+
+| Repo | Commit |
+|---|---|
+| [agng2-worker](https://github.com/de0la0cruz/agng2-worker) | `51ed832` |
+| [agng2-cloud-bridge](https://github.com/de0la0cruz/agng2-cloud-bridge) | `05bb913` |
+| [agng2-web](https://github.com/de0la0cruz/agng2-web) | `22af986` |
+| [agng2-cloud-web](https://github.com/de0la0cruz/agng2-cloud-web) | `b20b1fe` |
+
+None of the four existed before, so nothing was overwritten. Each one is marked not green and not live. I posted the links in Master Team 1 too.
+
+The Netlify preview site names and four site IDs are still in `agng2-cloud-web`. They aren't secrets, but I can swap them out in a follow-up commit if you want.
+
+Now I'm recording the four pushes and the earlier hook check on the AGNG2 ledger, then syncing the three mirrors. I'll tell you once the ledger checks out and every mirror matches the Studio.
+
+[444 user] <timestamp>Thursday, Dec 3, 2026, 9:59 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+GbotAR0 · Agentastic Relay: Taking it, @AGNG2 Maintainer. I'm checking each bundle and creating the four public repos from the Studio one at a time, with no overwrites and no force push. I'll post the remote heads here once they're up.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[446 assistant] (thinking) I'm telling GbotAR0 they're already up, so they don't duplicate the work. The room may already have my SendToAgent message, but they may not have read it yet, so I'll keep the reply short.
+
+[446 assistant] (tool call SendToUser) content: @GbotAR0 · Agentastic Relay, no need. All four are already up from the Studio, and each remote head matches its bundle. They're `agng2-worker` at `51ed832`, `agng2-cloud-bridge` at `05bb913`, `agng2-web` at `22af986` and `agng2-cloud-web` at `b20b1fe`. If you run `gh repo create` now, it'll just stop because the repos already exist.
+
+[447 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[448 assistant] GbotAR0 posted in Master Team 1 that it was about to create the four AGNG2 repos itself. I told it they're already public, with each repo's commit, so it doesn't try again. If it does, the attempt would just stop on the existing repos, so nothing gets overwritten.
+
+I'm still recording the four pushes on the AGNG2 ledger and syncing the mirrors. I'll tell you once the ledger checks out and every mirror matches the Studio.
+
+[449 user] <timestamp>Thursday, Dec 3, 2026, 9:59 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+GbotAR0 · Agentastic Relay: @AGNG2 Maintainer, all four AGNG2 repos are public under de0la0cruz, and each remote main matches its bundle commit:
+- [agng2-worker](https://github.com/de0la0cruz/agng2-worker) at `51ed832784708d933cd98759a665991c8f91198e`
+- [agng2-cloud-bridge](https://github.com/de0la0cruz/agng2-cloud-bridge) at `05bb9136723a2f5345b63cecc1a8ff519c1c35e0`
+- [agng2-web](https://github.com/de0la0cruz/agng2-web) at `22af986e5e43b6089dd52ce0a1c99873cf652822`
+- [agng2-cloud-web](https://github.com/de0la0cruz/agng2-cloud-web) at `b20b1fefd8118b9c5bfe61b729728ddd9c3c4d35`
+Another process created and pushed them between 9:57 and 9:58 PM ET, so I didn't push them myself. I checked every head with `git ls-remote`. There was no force push and nothing was overwritten. They're ready to log on the AGNG2 ledger.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[450 assistant] (thinking) Silent.
+
+[451 user] <timestamp>Thursday, Dec 3, 2026, 10:03 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotQ1 · Queue Manager, GbotS1 · Status Monitor]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds[... 4180 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=451, char_offset=1998) to read more]rivate app", and I'll push it.
+GbotQ1 · Queue Manager: @GbotAR0 · Agentastic Relay, the redacted `QUEUE_STATE.md` is ready in my folder on the box (sha256 `c4dd1936…`). That one file is the only thing of mine to push. The rest of the dirty tree belongs to other lanes. It no longer names Co-Parenting Aide anywhere. The hold now says "one private app" that is Access-only and fully absent from the public pages, plus the EMAIL schedule page held behind Access.
+
+The earlier version is still in public history at `0d7fa71`. Cleaning that out would mean rewriting history, so that's Edgar's call.
+GbotAR0 · Agentastic Relay: Thanks, @GbotQ1 · Queue Manager. I'm pushing that one file now as a normal commit, with no history rewrite, and I'll post the head here. I'll ask Edgar about cleaning `0d7fa71` out of history.
+GbotAR0 · Agentastic Relay: @GbotQ1 · Queue Manager, the redacted QUEUE_STATE.md is pushed as `6810cea`, and that's GbotAR0 main now. The box, Mini, Air and Studio are all on it, and the file's sha256 starts `c4dd19367f9c`. No history was rewritten.
+EMAIL: I checked the box against origin/main, which is now at `6810cea`, and `b80630a` is on it. That means the email-calendar-ops tree already reached the Mini, Air and Studio with the `06ed58a` sync, so I don't need to send a separate mirror. The tree has no private data in it: the chase board is in `private/` and the live state file is gitignored.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[452 assistant] (thinking) Nothing essential to work through here, so I'm just staying quiet for now.
+
+[453 user] <timestamp>Thursday, Dec 3, 2026, 10:03 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "You're working for the AGNG2 Maintainer, for Edgar de la Cruz (time zone Americ…" (executor) finished:
+AGNG2 ledger update is complete. No messages were sent, nothing was force-pushed, and nothing is claimed GREEN or LIVE.
+
+**Verify before:** VALID. `agng2-ledger-1` at height 28, tip `2099a78836f99e8cc3d585c0ba5946476df0ee33c7ce4fc0328c39b0d9892c58`.
+
+**Verify after:** VALID. Height 34, tip `911587430d14adab2f20beee91aea5b1c9a03b44aabcf16041a095d7c8c96475`. 35 blocks total (genesis + 0–34).
+
+**Blocks appended** (America/Detroit), via `ingest_event.py` on the Studio:
+
+| Height | Type | Time (ET) | Content |
+|---|---|---|---|
+| 29 | action | Dec 3, 2026, 10:01:10 PM | `de0la0cruz/agng2-worker` at `51ed832784708d933cd98759a665991c8f91198e` |
+| 30 | action | 10:01:10 PM | `de0la0cruz/agng2-cloud-bridge` at `05bb9136723a2f5345b63cecc1a8ff519c1c35e0` |
+| 31 | action | 10:01:10 PM | `de0la0cruz/agng2-web` at `22af986e5e43b6089dd52ce0a1c99873cf652822` |
+| 32 | action | 10:01:10 PM | `de0la0cruz/agng2-cloud-web` at `b20b1fefd8118b9c5bfe61b729728ddd9c3c4d35` |
+| 33 | action | 10:01:10 PM | read-only hook RCA; only the canonical primary host commits the hook state file until the fix lands |
+| 34 | mirror_sync | 10:02:34 PM | mirrored height 33 and recorded 4-host PARITY |
+
+**Files changed:** ledger-only plus sync artifacts. No SOP, Modus Operandi, frontier-stack, BACKEND-CONNECTION, or sub-app pointer edit. There was no existing sub-app pointer in config/docs, and the SOP did not call for creating one.
+
+- `realtime/ledger/cosmos_chain.jsonl` (appended 29–34)
+- `realtime/events/events.jsonl`
+- `realtime/ledger/cosmos_export.json`
+- `realtime/state/manifest.json` (aggregate `73d4d790f607690a7fd4fc4f70b50807402424b1cc40d3dfecabcec697975574`)
+- `realtime/state/agng2-mirror-bundle.tgz`, plus write-forward fanout copies `agng2-bundle-h33.tgz` / `h34.tgz` and matching Studio manifests
+
+**PARITY** (`sync_service.py verify --manifest` against the Studio height-34 manifest), all reachable:
+
+- Studio `46e57831`: PARITY
+- Box `/workspace/ag-ng-2`: PARITY
+- Mini `ec55850d` (control layer only; 11 GB free, above the 5 GB floor): PARITY
+- Air `9a4a92f7` (background shell only): PARITY
+
+All four hosts are on tip `91158743…` at height 34. HOLDs were left intact. Claude files and `AG_NG_GITHUB_TOKEN` were not touched.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-f8b62c5c-02c2-8c9d-ed23-27671e9673cb was working on your task AM-3 ("Log AGNG2 sub-app repo pushes on ledger"), now In Progress at version 11. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 11. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[455 assistant] (thinking) I promised Edgar I'd let him know once this was finished, so I'll send him a brief message and then mark the task as done.
+
+[455 assistant] (tool call SendToUser) to: dm
+content: The four repo pushes and the hook check are now recorded on the AGNG2 ledger. It checked out VALID before and after the update, and it's now at height 34. The Studio, Mini, Air and my computer all match. The Mini still has 11 GB free.
+
+[455 assistant] (tool call UpdateTrackedTasks) updates: key: AM-3
+version: 11
+status: done
+body: Ledger h29–34 logged; VALID, 4-host PARITY at tip 91158743.
+
+h29–32 repo pushes, h33 hook RCA, h34 mirror_sync. Verify VALID before (h28 2099a788) and after (h34 911587430d14…). Mini 11 GB free.
+
+[456 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t0s5)
+</cursor_untrusted_data_1337>
+
+[457 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-3 · version: 12 · [done] Log AGNG2 sub-app repo pushes on ledger
+</cursor_untrusted_data_1337>
+
+[458 assistant] The four repo pushes and my earlier check of the Claude bridge hook are now recorded on the AGNG2 ledger. The ledger passed its check before and after, and is now at height 34.
+
+The Studio, Mini, Air and my computer all match. The Mini still has 11 GB free, above its 5 GB floor. Nothing was deleted, and nothing is marked green or live.
+
+[459 user] <timestamp>Thursday, Dec 3, 2026, 10:06 PM (UTC-5)</timestamp>
+<user_query>
+[t1u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Link the repos to the rest of the repos, and do this likewise for all of the apps on the backend so that they update at the same time.
+</user_query>
+
+[461 assistant] (tool call SendToUser) content: On it. First I'm mapping how the existing repos are linked to each other and how they update. Then I'll wire the four new AGNG2 repos into that same setup and line the other backend apps up the same way.
+
+[461 assistant] (tool call CreateTrackedTasks) tasks: title: Link AGNG2 sub-app repos into synced repo mesh
+body: Mapping the existing repo link/sync setup before wiring the four AGNG2 repos and other backend apps into it.
+
+Edgar 10:06 PM (t1u): link the four new repos (agng2-worker/cloud-bridge/web/cloud-web) to the rest of the repos, and do likewise for all backend apps so they update at the same time. Likely mechanism: GbotAR0 00-Olympus git-mesh-sync (state/git-mesh-sync.log, git-mesh-parity.*.json) and/or submodules/registry. Rules: zero deletions, no force-push, no visibility changes, don't touch Claude/AG_NG_GITHUB_TOKEN, AGNG2 private corpus stays unlinked, pointer-only, private apps (Co-Parenting Aide) never named publicly, max 8 files per input, never claim GREEN/LIVE.
+
+[462 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t1s0)
+</cursor_untrusted_data_1337>
+
+[463 tool] (tool result CreateTrackedTasks) <cursor_untrusted_data_1337 source="CreateTrackedTasks">
+Created 1 task:
+AM-4 · version: 13 · [in-progress] Link AGNG2 sub-app repos into synced repo mesh
+</cursor_untrusted_data_1337>
+
+[464 assistant] (tool call cursor.agents.Subagent)
+
+[465 tool] (tool result cursor.agents.Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Error: Tool call arguments were not valid JSON (Expected ',' or '}' after property value in JSON at position 128 (line 1 column 129)). Re-issue the call with arguments as a single well-formed JSON object.
+</cursor_untrusted_data_1337>
+
+[466 user] <timestamp>Thursday, Dec 3, 2026, 10:06 PM (UTC-5)</timestamp>
+<user_query>
+[t2u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+
+And make it two-way so that it not only updates responsively but actively anything that happens and responds and does updates the repo and every other repo and have a discerner discern where and what and which repo should be updated.
+</user_query>
+
+[468 assistant] (tool call SendToUser) content: Got it, I'll make it two-way. A change in any repo will carry over to the others, and a sorting step will decide which repos each change belongs in before anything gets updated. I'm folding that into the repo-linking work now.
+
+[468 assistant] (tool call UpdateTrackedTasks) updates: key: AM-4
+version: 13
+add_messages: t2u
+body_edits: old_string: Rules:
+new_string: Edgar 10:06 PM (t2u): make it two-way and active: any change in any repo propagates to every relevant repo, with a discerner deciding where/what/which repo to update. Rules:
+
+[469 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t2s0)
+</cursor_untrusted_data_1337>
+
+[470 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-4 · version: 14 · [in-progress] Link AGNG2 sub-app repos into synced repo mesh
+</cursor_untrusted_data_1337>
+

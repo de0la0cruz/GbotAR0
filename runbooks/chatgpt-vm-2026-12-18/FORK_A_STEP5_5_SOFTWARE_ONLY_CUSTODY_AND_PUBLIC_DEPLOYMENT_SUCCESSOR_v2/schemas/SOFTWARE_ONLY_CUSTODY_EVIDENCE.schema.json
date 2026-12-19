@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:fork-a:software-only-custody-evidence:v2",
+  "title": "Fork A software-only production custody evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documentClass",
+    "status",
+    "manifestSha256",
+    "custodyMode",
+    "softwareOnly",
+    "keyBackedRoleCount",
+    "addressMatchCount",
+    "validChallengeSignatureCount",
+    "dedicatedHardwareSignerCount",
+    "hardwareCeremonyRequired",
+    "onChainMultisig",
+    "chainSignatureThreshold",
+    "policyApprovalThreshold",
+    "policyQuorumTested",
+    "recoveryTested",
+    "unattendedRestartTested",
+    "singleWriterTested",
+    "denialAndReplayTestsPassed",
+    "addressesMatchAcceptedGenesis",
+    "modulePrivateKeyCount",
+    "secretExportCount",
+    "hardwareEquivalenceClaim",
+    "hostCompromiseRiskAcknowledged",
+    "lineageRepeatCount",
+    "lineageCurrent",
+    "implementationExecutionId",
+    "auditExecutionId",
+    "independentAuditMismatchCount",
+    "prohibitedHardwareDependencyCount"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "2.0.0"},
+    "documentClass": {"const": "FORK_A_SOFTWARE_ONLY_PRODUCTION_CUSTODY_EVIDENCE"},
+    "status": {"const": "OWNER_ACCEPTED_SOFTWARE_ONLY_PRODUCTION_CUSTODY_GREEN"},
+    "manifestSha256": {"$ref": "#/$defs/sha256"},
+    "custodyMode": {
+      "enum": [
+        "SOFTWARE_ENCRYPTED_SINGLE_CHAIN_KEY_WITH_POLICY_APPROVAL_QUORUM",
+        "SOFTWARE_ONLY_ON_CHAIN_MULTISIG"
+      ]
+    },
+    "softwareOnly": {"const": true},
+    "keyBackedRoleCount": {"const": 5},
+    "addressMatchCount": {"const": 5},
+    "validChallengeSignatureCount": {"const": 5},
+    "dedicatedHardwareSignerCount": {"const": 0},
+    "hardwareCeremonyRequired": {"const": false},
+    "onChainMultisig": {"type": "boolean"},
+    "chainSignatureThreshold": {"type": "integer", "minimum": 1},
+    "policyApprovalThreshold": {"type": "integer", "minimum": 2},
+    "policyQuorumTested": {"const": true},
+    "recoveryTested": {"const": true},
+    "unattendedRestartTested": {"const": true},
+    "singleWriterTested": {"const": true},
+    "denialAndReplayTestsPassed": {"const": true},
+    "addressesMatchAcceptedGenesis": {"const": true},
+    "modulePrivateKeyCount": {"const": 0},
+    "secretExportCount": {"const": 0},
+    "hardwareEquivalenceClaim": {"const": false},
+    "hostCompromiseRiskAcknowledged": {"const": true},
+    "lineageRepeatCount": {"type": "integer", "minimum": 0},
+    "lineageCurrent": {"const": true},
+    "implementationExecutionId": {"type": "string", "minLength": 1},
+    "auditExecutionId": {"type": "string", "minLength": 1},
+    "independentAuditMismatchCount": {"const": 0},
+    "prohibitedHardwareDependencyCount": {"const": 0}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"custodyMode": {"const": "SOFTWARE_ENCRYPTED_SINGLE_CHAIN_KEY_WITH_POLICY_APPROVAL_QUORUM"}}},
+      "then": {"properties": {"onChainMultisig": {"const": false}, "chainSignatureThreshold": {"const": 1}}}
+    },
+    {
+      "if": {"properties": {"custodyMode": {"const": "SOFTWARE_ONLY_ON_CHAIN_MULTISIG"}}},
+      "then": {"properties": {"onChainMultisig": {"const": true}, "chainSignatureThreshold": {"minimum": 2}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

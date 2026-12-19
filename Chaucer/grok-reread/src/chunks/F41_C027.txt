@@ -1,0 +1,565 @@
+=== job.json ===
+{
+ "run_id": "20261208T130727-vm243-instagram_pure_atheologist",
+ "item": "vm243",
+ "platform": "instagram_pure_atheologist",
+ "label": "Instagram @pure_atheologist",
+ "account": "@pure_atheologist",
+ "adapter": "codex_chrome",
+ "host": "studio",
+ "dry": true,
+ "blockers": [],
+ "notes": [],
+ "run_dir": "/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4",
+ "duration_s": 28.55,
+ "texts": {
+  "full.txt": "full.txt",
+  "x.txt": "x.txt",
+  "ig.txt": "ig.txt",
+  "threads_part01.txt": "threads_part01.txt",
+  "bsky_part01.txt": "bsky_part01.txt",
+  "yt_title.txt": "yt_title.txt",
+  "yt_desc.txt": "yt_desc.txt",
+  "truth.txt": "truth.txt"
+ },
+ "parts": {
+  "threads": 1,
+  "bsky": 1
+ },
+ "source": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243",
+ "cmd": [
+  "/Users/edgardelacruz/Desktop/AGNG-Posting/hooks/grok_exec_shim.py",
+  "exec",
+  "--skip-git-repo-check",
+  "--sandbox",
+  "danger-full-access",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "--enable",
+  "computer_use",
+  "--enable",
+  "browser_use",
+  "-C",
+  "/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist",
+  "--json",
+  "-o",
+  "/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/last.txt",
+  "-"
+ ]
+}
+=== ext_job ===
+{"memo": 243, "platform": "instagram_pure_atheologist", "run_dir": "/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist", "run_id": "20261208T130727-vm243-instagram_pure_atheologist", "adapter": "claude_in_chrome", "video
+
+[1169 assistant] (tool call Shell) command: rg -n "def text_emb|def used_now|def eligible|CLIP|ollama" ~/tmp/vm-posts/fresh-photos/fresh_photo.py | head -40
+echo '=== venv ==='
+ls ~/tmp/vm-posts/.venv/bin/python
+echo '=== ig 243 frame ==='
+ls -la ~/tmp/vm-posts/pack-20261209-vmb1/vm243-instagram/
+
+description: See how photo selection computes embeddings
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1170 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+13:and its CLIP image embedding is not a near-duplicate (cosine >= 0.92) of any frame of any earlier video or of any used photo.
+17:Hard exclusions: the pool's screening (NudeNet, CLIP nude-art, [child] and other-person tags, hidden, screenshots), CLIP child portraits,
+52:W2 = set()   # widen2 (Edgar OK 2026-12-07 "widen so 30-50 can post"): figure artworks the widen CLIP pass dropped only as
+97:def used_now():
+110:def text_emb(texts):
+119:def eligible(uu, theme, cat, aes, faces, son, used):
+=== venv ===
+/Users/edgardelacruz/tmp/vm-posts/.venv/bin/python
+=== ig 243 frame ===
+total 2200
+drwxr-xr-x@  5 edgardelacruz  staff      160 Dec  9 09:59 .
+drwxr-xr-x@ 20 edgardelacruz  staff      640 Dec  9 10:00 ..
+-rw-r--r--@  1 edgardelacruz  staff    43727 Dec  9 09:59 frame_mid.jpg
+-rw-r--r--@  1 edgardelacruz  staff  1076005 Dec  8 13:07 vm243_instagram_fresh.mp4
+-rw-r--r--@  1 edgardelacruz  staff      483 Dec  8 13:07 vm243_instagram_fresh.mp4.photo.json
+
+```
+
+Command completed in 82 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1171 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_photo.py
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+offset: 90
+limit: 50
+
+[1172 tool] (tool result Read, 2329 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 89 lines not shown ...
+    90|            if len(p) == 3:
+    91|                faces.setdefault(Path(p[0]).stem, int(p[2]) if p[1] == "OK" else -1)
+    92|    son = tsv_col(POOL / "son_pool_clean.txt") | tsv_col(POOL / "son_safety_blocklist.txt") | tsv_col(POOL / "son_manifest.tsv", 0, True)
+    93|    son |= small   # (small images ride the exclusion set)
+    94|    return uu, E, idx, theme, cat, aes, faces, son
+    95|
+    96|
+    97|def used_now():
+    98|    subprocess.run([sys.executable, "used_set.py"], capture_output=True, text=True)
+    99|    used = {l.strip() for l in open("used_uuids.txt") if l.strip()}
+   100|    used |= tsv_col("rejected.tsv")
+   101|    return used
+   102|
+   103|
+   104|def past_frames_emb():
+   105|    if Path("past_emb.npy").exists():
+   106|        return np.load("past_emb.npy").astype(np.float32)
+   107|    return np.zeros((0, 512), np.float32)
+   108|
+   109|
+   110|def text_emb(texts):
+   111|    import torch, open_clip
+   112|    model, _, _ = open_clip.create_model_and_transforms("ViT-B-32", pretrained="openai"); model.eval()
+   113|    tok = open_clip.get_tokenizer("ViT-B-32")
+   114|    with torch.no_grad():
+   115|        T = model.encode_text(tok(texts)); T = T / T.norm(dim=-1, keepdim=True)
+   116|    return T.numpy().astype(np.float32)
+   117|
+   118|
+   119|def eligible(uu, theme, cat, aes, faces, son, used):
+   120|    ok = {}
+   121|    for u in uu:
+   122|        if u in used or u in son:
+   123|            continue
+   124|        c = cat.get(u, "")
+   125|        if c == "people":                     # unnamed / other people: never
+   126|            continue
+   127|        a = aes.get(u, {})
+   128|        if a.get("theme") == "child_portrait":
+   129|            continue
+   130|        reason = a.get("reason", "keep")
+   131|        PEN = {"keep": 0.0, "ugly_cluttered": -0.03, "ugly_blurry": -0.06}   # documents, receipts, screenshots, trash, dark: never
+   132|        if reason not in PEN:
+   133|            con
+
+[1173 assistant] (tool call Shell) command: ls -la ~/tmp/vm-posts/fresh-photos/used_set.py ~/tmp/vm-posts/fresh-photos/used_uuids.txt
+echo '=== used_set ==='
+sed -n '1,80p' ~/tmp/vm-posts/fresh-photos/used_set.py
+echo '=== audit now ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+date
+
+description: Check used-photo index writer and ledger
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1174 tool] (tool result Shell, 2206 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff   1580 Dec  6 09:36 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/used_set.py
+-rw-r--r--@ 1 edgardelacruz  staff  12617 Dec  8 13:00 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/used_uuids.txt
+=== used_set ===
+#!/usr/bin/env python3
+"""Every photo UUID ever used for a voice-memo post or pack, from every source on the Studio -> used_uuids.txt.
+Sources: the pool's used ledger, every pack-builder log line, the engine results ledger, the voice-memo-bot audit,
+the safe-pack overrides, the codex lanes' logs, and this folder's own per-post ledger."""
+import re
+from pathlib import Path
+H = Path.home()
+U = re.compile(r"[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}")
+srcs = [H / "tmp/vm-posts/photo-pool/photos_used_ledger.tsv", H / "Desktop/AGNG-Posting/state/results.jsonl",
+        H / "Desktop/voice-memo-bot/data/vm-posting-audit.jsonl", H / "tmp/vm-posts/fresh-photos/fresh_ledger.tsv"]
+for d in ["tmp/vm-posts/pack-more/logs", "tmp/vm-posts/codex-fb", "tmp/vm-posts/codex-truth", "tmp/vm-posts/safe-packs-20261205"]:
+    p = H / d
+    if p.is_dir():
+        srcs += [f for f in p.rglob("*") if f.is_file() and f.suffix in (".log", ".out", ".json", ".jsonl", ".tsv", ".txt") and f.stat().st_size < 50_000_000]
+pool = {Path(l.strip()).stem for l in open(H / "tmp/vm-posts/photo-pool/photos_pool.txt") if l.strip()}
+used, per = set(), {}
+for f in srcs:
+    if not f.exists():
+        continue
+    s = set(U.findall(f.read_text(errors="replace"))) & pool   # only pool photos count (run ids and other UUIDs are ignored)
+    per[str(f).replace(str(H), "~")] = len(s); used |= s
+Path("used_uuids.txt").write_text("\n".join(sorted(used)) + "\n")
+for k, v in sorted(per.items(), key=lambda x: -x[1])[:12]:
+    print(v, k)
+print("used pool photos:", len(used), "of", len(pool))
+=== audit now ===
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.
+
+[1175 assistant] (tool call Shell, 4585 bytes, first 2 KB) {"command":"mkdir -p ~/tmp/vm-posts/vmb1-fb243-20261209\n# create new selector script only if absent\nif [ -e ~/tmp/vm-posts/vmb1-fb243-20261209/pick_fb243.py ]; then echo 'script exists, not overwriting'; exit 0; fi\ncat > ~/tmp/vm-posts/vmb1-fb243-20261209/pick_fb243.py << 'PY'\n#!/usr/bin/env python3\n\"\"\"Pick one never-used photo for Facebook memo 243 and render it into this folder.\nDoes not rewrite plan.json, queue.json, or used_uuids.txt. Appends the fresh-photo ledgers only.\n\"\"\"\nimport csv, json, sys\nfrom pathlib import Path\nimport numpy as np\n\nHERE = Path.home() / \"tmp/vm-posts/fresh-photos\"\nOUT = Path.home() / \"tmp/vm-posts/vmb1-fb243-20261209\"\nsys.path.insert(0, str(HERE))\nimport fresh_photo as F\n\nplan_before = (HERE / \"plan.json\").read_bytes()\nuu, E, idx, theme, cat, aes, faces, son = F.load()\n\nused = {l.strip() for l in open(HERE / \"used_uuids.txt\") if l.strip()}\nused |= F.tsv_col(HERE / \"rejected.tsv\")\nused |= F.tsv_col(HERE / \"fresh_ledger.tsv\", 0, True)\nplan = json.load(open(HERE / \"plan.json\"))\nreserved = {v[\"uuid\"] for v in plan.values()}\nused |= reserved\n\nok = F.eligible(uu, theme, cat, aes, faces, son, used)\nscenes = json.load(open(HERE / \"scenes.json\"))\ns = scenes[\"243\"]\nbest = s.get(\"best\", \"places\")\norder = [best] + [c for c in F.ORDER if c != best]\nwanted = order[F.PLATS.index(\"facebook\")]\nscene = s.get(wanted) or wanted\nprint(\"wanted_theme\", wanted, \"scene\", scene, \"eligible\", len(ok))\n\ntexts = [\"a photo of \" + scene]\nT = F.text_emb(texts)[0]\n\nSAFE = [\"a photo of a book cover, poster, document, screen, sign or printed text\",\n        \"a photo of a child, a baby, kids toys or a children's book\",\n        \"a nude or partly nude human figure in a painting, drawing, sculpture or photo\",\n        \"a close-up of machine parts, cables, a printer or electronics\",\n        \"an ordinary photo of a landscape, street, room, object, food, plant, animal or artwork\",\n     [... 3436 chars omitted; call ReadTranscript(in="8
+
+[1176 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+created
+total 16
+drwxr-xr-x@  3 edgardelacruz  staff    96 Dec  9 10:28 .
+drwxr-xr-x@ 54 edgardelacruz  staff  1728 Dec  9 10:28 ..
+-rw-r--r--@  1 edgardelacruz  staff  6570 Dec  9 10:28 pick_fb243.py
+
+```
+
+Command completed in 85 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1177 assistant] (tool call Shell) command: cd ~/tmp/vm-posts/fresh-photos && ~/tmp/vm-posts/.venv/bin/python ~/tmp/vm-posts/vmb1-fb243-20261209/pick_fb243.py
+echo EXIT:$?
+ls -la ~/tmp/vm-posts/vmb1-fb243-20261209/
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+date
+
+description: Pick and render Facebook memo 243 video
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 180000
+
+[1178 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/edgardelacruz/tmp/vm-posts/.venv/lib/python3.14/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+wanted_theme art scene abstract expressionist painting eligible 1272
+pool 0 alive 0
+no eligible photo
+EXIT:1
+total 16
+drwxr-xr-x@  3 edgardelacruz  staff    96 Dec  9 10:28 .
+drwxr-xr-x@ 54 edgardelacruz  staff  1728 Dec  9 10:28 ..
+-rw-r--r--@  1 edgardelacruz  staff  6570 Dec  9 10:28 pick_fb243.py
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+Wed Dec  9 10:28:28 EST 2026
+
+```
+
+Command completed in 5397 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1179 assistant] (tool call Shell, 4363 bytes, first 2 KB) {"command":"if [ -e ~/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243.py ]; then echo exists; exit 0; fi\ncat > ~/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243.py << 'PY'\n#!/usr/bin/env python3\nimport json, sys\nfrom pathlib import Path\nimport numpy as np\nHERE = Path.home() / \"tmp/vm-posts/fresh-photos\"\nsys.path.insert(0, str(HERE))\nimport fresh_photo as F\nuu, E, idx, theme, cat, aes, faces, son = F.load()\nused_file = {l.strip() for l in open(HERE / \"used_uuids.txt\") if l.strip()}\nfresh = F.tsv_col(HERE / \"fresh_ledger.tsv\", 0, True)\nrej = F.tsv_col(HERE / \"rejected.tsv\")\nplan = json.load(open(HERE / \"plan.json\"))\nreserved = {v[\"uuid\"] for v in plan.values()}\nprint(\"uu\", len(uu), \"used_file\", len(used_file), \"fresh\", len(fresh), \"rej\", len(rej), \"reserved\", len(reserved))\nused = used_file | rej | fresh | reserved\nok = F.eligible(uu, theme, cat, aes, faces, son, used)\nprint(\"eligible\", len(ok))\n# without reserved\nok2 = F.eligible(uu, theme, cat, aes, faces, son, used_file | rej | fresh)\nprint(\"eligible without reserved\", len(ok2))\nSAFE = [\"a photo of a book cover, poster, document, screen, sign or printed text\",\n        \"a photo of a child, a baby, kids toys or a children's book\",\n        \"a nude or partly nude human figure in a painting, drawing, sculpture or photo\",\n        \"a close-up of machine parts, cables, a printer or electronics\",\n        \"an ordinary photo of a landscape, street, room, object, food, plant, animal or artwork\",\n        \"a photo of a man\", \"a shirtless man, bare chest or bare skin, in bed or swimwear\"]\nS = F.text_emb(SAFE)\ncands0 = list(ok)\npr = E[[idx[u] for u in cands0]] @ S.T * 100\npr = np.exp(pr - pr.max(axis=1, keepdims=True)); pr = pr / pr.sum(axis=1, keepdims=True)\ncands = [u for u, r in zip(cands0, pr) if r[0] < 0.45 and r[1] < 0.25 and r[2] < 0.10 and r[3] < 0.5 and r[6] < 0.10]\nprint(\"after safe\", len(cands))\nS3 = F.text_emb([\"a photo of cannabis, a weed jar, a da[... 203 chars omitted; call ReadTranscript(in="8a
+
+[1180 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/edgardelacruz/tmp/vm-posts/.venv/lib/python3.14/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+uu 7389 used_file 341 fresh 180 rej 251 reserved 159
+eligible 1272
+eligible without reserved 1273
+after safe 95
+after s3 92
+after approved 98
+past (652, 512)
+taken 623
+near min/median/max 0.8619376420974731 0.9324840307235718 1.0001416206359863
+near < 0.90 24 near < 0.92 35
+alive 24 after planned 0
+
+```
+
+Command completed in 3486 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1181 assistant] (tool call Shell, 3853 bytes, first 2 KB) command: if [ -e ~/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243_b.py ]; then echo exists; exit 0; fi
+cat > ~/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243_b.py << 'PY'
+#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+import numpy as np
+HERE = Path.home() / "tmp/vm-posts/fresh-photos"
+sys.path.insert(0, str(HERE))
+import fresh_photo as F
+uu, E, idx, theme, cat, aes, faces, son = F.load()
+used = {l.strip() for l in open(HERE / "used_uuids.txt") if l.strip()}
+used |= F.tsv_col(HERE / "rejected.tsv")
+used |= F.tsv_col(HERE / "fresh_ledger.tsv", 0, True)
+plan = json.load(open(HERE / "plan.json"))
+reserved = {v["uuid"] for v in plan.values()}
+used |= reserved
+ok = F.eligible(uu, theme, cat, aes, faces, son, used)
+SAFE = ["a photo of a book cover, poster, document, screen, sign or printed text",
+        "a photo of a child, a baby, kids toys or a children's book",
+        "a nude or partly nude human figure in a painting, drawing, sculpture or photo",
+        "a close-up of machine parts, cables, a printer or electronics",
+        "an ordinary photo of a landscape, street, room, object, food, plant, animal or artwork",
+        "a photo of a man", "a shirtless man, bare chest or bare skin, in bed or swimwear"]
+S = F.text_emb(SAFE)
+cands0 = list(ok)
+pr = E[[idx[u] for u in cands0]] @ S.T * 100
+pr = np.exp(pr - pr.max(axis=1, keepdims=True)); pr = pr / pr.sum(axis=1, keepdims=True)
+cands = [u for u, r in zip(cands0, pr) if r[0] < 0.45 and r[1] < 0.25 and r[2] < 0.10 and r[3] < 0.5 and r[6] < 0.10]
+S3 = F.text_emb(["a photo of cannabis, a weed jar, a dab or resin container, a vape cartridge or other drug product",
+                 "a store shelf, retail display rack, gift cards, packaged products or a price tag in a shop",
+                 "a product package, bag, box or bottle with a printed label, brand name or nutrition facts",
+                 "an ordinary photo of a landscape, street, room, object, food, plant or animal",
+                 "a photo of a man", "a painting, drawing, print or sculpture, or an
+
+[1182 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/Users/edgardelacruz/tmp/vm-posts/.venv/lib/python3.14/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+alive 24
+0.851 2C2F0BD2-E13F-4048-88C5-0354794DDF3A theme=art score=0.255 nearest_plan=199:x 1DE30F71-F7FE-4EE0-AE4B-B347339DE037 things quill pen
+0.854 6DA43C35-F4A1-41B4-A306-9764C8E79784 theme=people score=0.214 nearest_plan=197:facebook 6982CC18-F178-40D2-B4DC-BE96E3FDACB1 people man in shadows
+0.858 39BA5885-D973-428F-A1BA-B53F3ECEF077 theme=art score=0.245 nearest_plan=211:facebook 1F8E3693-3686-4B77-8FAD-9A5E69F296CD art Abstract expressionist painting
+0.859 2335D7C8-1AF4-4CCD-8F4E-54A98A77B0D4 theme=art score=0.249 nearest_plan=199:x 1DE30F71-F7FE-4EE0-AE4B-B347339DE037 things quill pen
+0.860 B6F7D477-8ED3-4ADD-94FB-FA34BC431166 theme=places score=0.214 nearest_plan=227:instagram_pure_atheologist AA39DBAC-C01E-4BCD-A9E3-E5761E17C926 places man in shadows
+0.862 2009EED2-8246-466B-9BDC-EB71F10752EC theme=art score=0.255 nearest_plan=196:facebook 32E38DE5-5927-4E44-897F-6659E1A65007 art vintage doll
+0.863 60898B3F-098D-4B6D-B21A-72914A0C6550 theme=art score=0.257 nearest_plan=215:x 64C1F339-6B3D-4B70-B132-9B44FDA34BA4 art Abstract surrealist painting
+0.865 DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812 theme=art score=0.235 nearest_plan=201:facebook E6DFF81B-9BA2-4B10-B70E-819B18CF8B54 art ancient Greek vase
+0.865 96DB9F01-601D-4D7F-BE21-BC27FD931B58 theme=art score=0.258 nearest_plan=206:facebook E7CE0461-79C0-463C-8EED-0D881C232B01 art old manuscript page
+0.866 5ADD7E7B-3427-4723-B8C0-3003F95F7A7A theme=places score=0.205 nearest_plan=216:youtube 2A337008-BA51-4A6F-B2E7-B057CEB3B169 art desert sunset
+0.870 A2017821-FF16-4[... 351 chars omitted; call ReadTranscript(in="8a
+
+[1183 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/96DB9F01-601D-4D7F-BE21-BC27FD931B58.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1183 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/60898B3F-098D-4B6D-B21A-72914A0C6550.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1183 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/2C2F0BD2-E13F-4048-88C5-0354794DDF3A.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1183 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/2009EED2-8246-466B-9BDC-EB71F10752EC.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1183 assistant] (tool call Shell) command: date
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -3
+ls -lt ~/tmp/vm-posts | head -5
+osascript <<'EOF'
+tell application "Google Chrome"
+  set out to ""
+  repeat with t in tabs of window 1
+    set out to out & (URL of t) & " | " & (title of t) & linefeed
+  end repeat
+  return out
+end tell
+EOF
+
+description: Recheck ledger and Chrome tabs
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1184 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/96DB9F01-601D-4D7F-BE21-BC27FD931B58.jpg
+</cursor_untrusted_data_1337>
+
+[1185 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/60898B3F-098D-4B6D-B21A-72914A0C6550.jpg
+</cursor_untrusted_data_1337>
+
+[1186 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/2C2F0BD2-E13F-4048-88C5-0354794DDF3A.jpg
+</cursor_untrusted_data_1337>
+
+[1187 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/2009EED2-8246-466B-9BDC-EB71F10752EC.jpg
+</cursor_untrusted_data_1337>
+
+[1188 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:29:02 EST 2026
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+total 2160
+drwxr-xr-x@   5 edgardelacruz  staff     160 Dec  9 10:28 vmb1-fb243-20261209
+drwxr-xr-x@  51 edgardelacruz  staff    1632 Dec  9 10:28 fresh-photos
+drwxr-xr-x@  35 edgardelacruz  staff    1120 Dec  9 10:24 retry-20261209-gbot
+drwxr-xr-x@  33 edgardelacruz  staff    1056 Dec  9 10:10 vmb-run-20261205
+chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html | OneTab
+https://x.com/home | (14) Home / X
+https://www.facebook.com/ | (20+) Facebook
+https://www.instagram.com/ | (5) Instagram
+https://bsky.app/ | (30+) Discover — Bluesky
+https://www.threads.com/ | (9+) Home • Threads
+https://www.youtube.com/ | YouTube
+https://open.spotify.com/ | Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online
+https://x.com/home | (14) Home / X
+https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+chrome-extension://hafhkoalnlpoifpidohfjlmeemfifndi/welcome.html | Chat with AI
+
+
+```
+
+Command completed in 582 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1189 user] <timestamp>Wednesday, Dec 9, 2026, 10:25 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar asked in our private chat at 10:24 AM ET to activate all agents in parallel, keep a master-task-list backlog, and let a finished agent take the next backlog item. RCA and WRITE_FORWARD.
+
+You own voice-memo posting. The Studio ledger now has Facebook memo 239 at 10:16 AM ET and Facebook memo 241 at 10:24 AM ET. Continue from the next unposted memo. Do not repost 239 or 241. Memo 99 stays held. Memo 119 only blurred, or skip. Rhizome stays queued. Do not let another agent drive Studio Chrome while you are posting.
+
+When this posting step finishes or stalls, write the RCA, then take the next non-conflicting backlog item in /workspace/agent-backlog/parallel-backlog-2026-12-09.md. Report memo, platform, permalink or blocker, and byte count.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[1190 assistant] (tool call Shell) command: ls -lt ~/tmp/vm-posts/fresh-photos | head -15
+echo '=== ledger tail ==='
+tail -5 ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+echo '=== plan mtime ==='
+ls -la ~/tmp/vm-posts/fresh-photos/plan.json ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv
+echo '=== audit ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+date
+
+description: See what changed in fresh-photos folder
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1191 tool] (tool result Shell, 2526 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 22512
+-rw-r--r--@   1 edgardelacruz  staff    57363 Dec  9 10:28 plan.json
+-rw-r--r--@   1 edgardelacruz  staff    13024 Dec  9 10:28 used_uuids.txt
+-rw-r--r--@   1 edgardelacruz  staff    57363 Dec  9 10:28 plan.json.bak-before-fb243-20261209-1030
+drwxr-xr-x@   3 edgardelacruz  staff       96 Dec  9 10:28 __pycache__
+-rw-r--r--@   1 edgardelacruz  staff    32138 Dec  9 10:04 fresh_ledger.tsv
+drwxr-xr-x@ 160 edgardelacruz  staff     5120 Dec  8 13:07 videos
+-rw-r--r--@   1 edgardelacruz  staff    57776 Dec  8 13:00 plan.json.bak-widen3-1300b
+-rw-r--r--@   1 edgardelacruz  staff    35320 Dec  8 13:00 rejected.tsv
+-rw-r--r--@   1 edgardelacruz  staff    63173 Dec  8 12:59 plan.json.bak-widen3-1259
+-rw-r--r--@   1 edgardelacruz  staff    11851 Dec  8 12:54 approved.tsv
+-rw-r--r--@   1 edgardelacruz  staff    61628 Dec  8 07:15 plan.json.bak-widen3-1255
+drwxr-xr-x@  29 edgardelacruz  staff      928 Dec  7 20:39 sheets
+-rw-r--r--@   1 edgardelacruz  staff    19124 Dec  7 12:57 fresh_photo.py
+-rw-r--r--@   1 edgardelacruz  staff   113856 Dec  7 12:47 vision_faces_widen2.tsv
+=== ledger tail ===
+EF5B6C89-604D-45B3-88AB-A4E67DA7CE17	227	youtube	things	2026-12-08 13:07:25 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm227-youtube/vm227_youtube_fresh.mp4
+E6A3C5BC-9A62-4DDE-88BD-6B7780D59783	248	x	things	2026-12-08 13:07:26 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm248-x/vm248_x_fresh.mp4
+09923CC9-054C-4CCF-BCC8-A441BB8E36CF	243	instagram_pure_atheologist	art	2026-12-08 13:07:31 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4
+77DAFE2F-F382-427C-A297-1AE173675A0B	16	youtube	art	2026-12-09 10:04:49 ET	/workspace/youtube-vm-2026-12-09/vm016_youtube_regular.mp4
+91F93155-EDEB-451F-8704-B35C52493778	16	youtube_short	art	2026-12-09 10:04:49 ET	/workspace/youtube-vm-2026-12-09/vm016_youtube_short.mp4
+=== plan mtime ===
+-rw-r--r--@ 1 edgardelacruz  staff  57363 Dec  9 10:
+
+[1193 assistant] (tool call Shell) command: date
+echo '=== plan compare ==='
+cmp -s ~/tmp/vm-posts/fresh-photos/plan.json ~/tmp/vm-posts/fresh-photos/plan.json.bak-before-fb243-20261209-1030 && echo 'plan identical to backup' || echo 'plan differs from backup'
+ls -la ~/tmp/vm-posts/fresh-photos/plan.json ~/tmp/vm-posts/fresh-photos/plan.json.bak-before-fb243-20261209-1030 ~/tmp/vm-posts/fresh-photos/used_uuids.txt
+python3 - << 'PY'
+import json
+from pathlib import Path
+a=json.loads((Path.home()/"tmp/vm-posts/fresh-photos/plan.json.bak-before-fb243-20261209-1030").read_text())
+b=json.loads((Path.home()/"tmp/vm-posts/fresh-photos/plan.json").read_text())
+print("backup keys", len(a), "plan keys", len(b))
+added=sorted(set(b)-set(a))
+removed=sorted(set(a)-set(b))
+changed=[k for k in set(a)&set(b) if a[k]!=b[k]]
+print("added", added)
+print("removed", removed)
+print("changed", changed)
+for k in added+changed:
+    print(k, json.dumps(b[k], ensure_ascii=False))
+PY
+echo '=== new files since 10:27 ==='
+find ~/tmp/vm-posts -type f -mmin -4 -print 2>/dev/null | head -60
+echo '=== audit ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+echo '=== retry ==='
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -4
+echo '=== chrome ==='
+osascript <<'EOF'
+tell application "Google Chrome"
+  set out to "windows=" & (count of windows) & linefeed
+  repeat with w in windows
+    repeat with t in tabs of w
+      set out to out & (URL of t) & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+
+description: See who changed the Facebook 243 photo plan
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1194 tool] (tool result Shell, 3178 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:29:18 EST 2026
+=== plan compare ===
+plan identical to backup
+-rw-r--r--@ 1 edgardelacruz  staff  57363 Dec  9 10:28 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json
+-rw-r--r--@ 1 edgardelacruz  staff  57363 Dec  9 10:28 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json.bak-before-fb243-20261209-1030
+-rw-r--r--@ 1 edgardelacruz  staff  13024 Dec  9 10:28 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/used_uuids.txt
+backup keys 159 plan keys 159
+added []
+removed []
+changed []
+=== new files since 10:27 ===
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_10.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_04.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_05.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_11.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_07.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_13.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_12.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_06.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_02.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_03.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_01.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_00.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_08.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/sheets/sheet_09.jpg
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/__pycache__/fresh_photo.cpython-314.pyc
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/plan.json.bak-before-fb243-20261209-1030
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/used_uuids.txt
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/pick_fb243.py
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243.py
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/diag_fb24
+
+[1195 assistant] (tool call Shell) command: date
+echo '=== sheets times ==='
+ls -la ~/tmp/vm-posts/fresh-photos/sheets | head -20
+echo '=== search fb243 notes ==='
+find ~/tmp/vm-posts ~/Desktop/voice-memo-bot -maxdepth 3 -iname '*fb243*' -o -maxdepth 3 -iname '*243*facebook*' -o -maxdepth 3 -iname '*before-fb243*' 2>/dev/null | head -40
+echo '=== processes python ==='
+ps -axo pid,lstart,command | awk '/python|fresh_photo|osascript/ && !/awk/ && !/Helper/ {print}' | cut -c1-240
+echo '=== audit tail count ==='
+wc -l ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+
+description: Find other Facebook 243 preparation activity
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+

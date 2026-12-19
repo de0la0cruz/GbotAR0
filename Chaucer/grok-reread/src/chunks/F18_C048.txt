@@ -1,0 +1,683 @@
+```
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:1631:{"event": "result", "memo": 162, "platform": "youtube", "row": {"item": "vm162", "platform": "youtube", "account": "@Daidalos_Zeus", "ts": "2026-12-05T17:51:45+00:00", "ts_et": "Sat Dec 05, 12:51 PM ET", "host": "studio", "run_id": "20261205T125009-vm162-youtube", "adapter": "youtube_studio_ext", "status": "POSTED", "permalink": "https://youtu.be/bt7gDDaxIJ0", "note": "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S \u2014 Voice Memo 162'; description verbatim + date (1,483 chars); not made for kids; Private like the channel's prior voice memos; regular video (5:43), filed under Videos not Shorts", "provenance": {"posted_from": "Mac Studio \u00b7 Claude Code (Opus 5.5) session \u00b7 Claude in Chrome extension \u00b7 YouTube Studio upload in Edgar's Google Chrome (Default profile)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos162/vm162.mp4", "video_source": "pack-more archive built by the Codex pack builder (aesthetic workers, logs/pack.log), Studio ~/tmp/vm-posts/pack-more/batch", "video_bytes": 22509070, "video_built_et": "2026-11-25 4:52 PM ET", "photo_uuid": "42179C52-557F-4539-9BBE-7B01C40EDF59", "source_audio": "Voice Memos: 20181001 192729-28965A91.m4a"}}, "ts_et": "12:51:45 PM ET"}
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:1639:{"event": "result", "memo": 163, "platform": "youtube", "row": {"item": "vm163", "platform": "youtube", "account": "@Daidalos_Zeus", "ts": "2026-12-05T18:01:19+00:00", "ts_et": "Sat Dec 05, 1:01 PM ET", "host": "studio", "run_id": "20261205T125339-vm163-youtube", "adapter": "youtube_studio_ext", "status": "POSTED", "permalink": "https://youtu.be/AUbsvYsR5Ok", "note": "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'Woodward Ave \u2014 Voice Memo 163'; description verbatim + date (1,799 [... 449 chars omitted; call ReadTranscript(in="10
+
+[2785 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+QUERY Voice Memo 16 hits 4
+  Home 16 — Voice Memo 197
+  La tierna. larmes froides.\n\nVoice memo, January 18, 2019.
+  Malone — Voice Memo 143
+  Home 8 — Voice Memo 184
+QUERY Voice Memo 216 hits 1
+  Voice Memo 216
+QUERY Voice Memo 166 hits 1
+  Voice Memo 166
+QUERY Voice Memo 91 hits 1
+  Voice Memo 91
+
+```
+
+Command completed in 1601 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2786 assistant] (tool call Shell) command: python3 << 'PY'
+import urllib.parse, urllib.request, re, json
+
+def fetch(url):
+    req=urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+    return urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
+
+for q in ["Voice Memo 16", "Voice Memo 216", "Voice Memo 166", "Voice Memo 91", "Voice Memo 141", "Voice Memo 155", "Voice Memo 169"]:
+    url="https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/search?query="+urllib.parse.quote(q)
+    html=fetch(url)
+    # find videoRenderer blocks
+    ids=re.findall(r'"videoId":"([\w-]{11})"', html)
+    titles=re.findall(r'"title":\{"runs":\[\{"text":"(.*?)"\}\]', html)
+    print("\nQUERY", q)
+    print(" videoIds", len(set(ids)), "titles", titles[:8])
+    # look specifically around exact title
+    for target in [q, q.replace("Voice Memo ", "Voice Memo 0")]:
+        pass
+    idx=html.find('"'+q+'"')
+    print(" exact quoted title idx", idx)
+    # accessibility labels
+    labels=re.findall(r'"label":"([^"]*Voice Memo[^"]*)"', html)
+    print(" labels", labels[:8])
+    # simpleText titles
+    simples=re.findall(r'"simpleText":"([^"]*Voice Memo[^"]*)"', html)
+    print(" simple", simples[:8])
+PY
+
+description: Extract video IDs for gap memo titles
+
+[2787 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+QUERY Voice Memo 16
+ videoIds 4 titles ['Home 16 — Voice Memo 197', 'Malone — Voice Memo 143', 'Home 8 — Voice Memo 184', 'Weekly AI Updates — Romantic-Heroic Dispatches | Ep 1, Dec 1, 2026 | Russian, English subs', 'Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions']
+ exact quoted title idx 935521
+ labels ['Home 16 — Voice Memo 197 34 seconds', 'Malone — Voice Memo 143 2 minutes, 42 seconds', 'Home 8 — Voice Memo 184 5 minutes, 15 seconds']
+ simple []
+
+QUERY Voice Memo 216
+ videoIds 0 titles ['Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions', 'Spherical Videos']
+ exact quoted title idx 933604
+ labels []
+ simple []
+
+QUERY Voice Memo 166
+ videoIds 0 titles ['Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions', 'Spherical Videos']
+ exact quoted title idx 939860
+ labels []
+ simple []
+
+QUERY Voice Memo 91
+ videoIds 0 titles ['Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions', 'Spherical Videos']
+ exact quoted title idx 938334
+ labels []
+ simple []
+
+QUERY Voice Memo 141
+ videoIds 0 titles ['Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions', 'Spherical Videos']
+ exact quoted title idx 937954
+ labels []
+ simple []
+
+QUERY Voice Memo 155
+ videoIds 0 titles ['Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions', 'Spherical Videos']
+ exact quoted title idx 942798
+ labels []
+ simple []
+
+QUERY Voice Memo 169
+ videoIds 0 titles ['Keyboard shortcuts', 'Playback', 'General', 'Subtitles and closed captions', 'Spherical Videos']
+ exact quoted title idx 940201
+ labels []
+ simple []
+
+```
+
+Command completed in 2184 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2789 assistant] (tool call Shell) command: sed -n '1,220p' /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+echo '======= SOP head ======='
+sed -n '1,120p' /workspace/voice-memo-bot/docs/SOP-YOUTUBE-MANUAL-UPLOAD.md
+echo '======= recent youtube files studio ======='
+
+description: Read voice memo brief and YouTube SOP
+
+[2789 assistant] (tool call Shell) command: echo '=== newest posting state ==='
+ls -lt ~/Desktop/AGNG-Posting/state | head -20
+echo '=== stop files ==='
+ls -lt ~/tmp/vm-posts/vmb-run-20261205/STOP* ~/tmp/vm-posts/*STOP* ~/Desktop/AGNG-Posting/*STOP* 2>/dev/null
+find ~/tmp/vm-posts ~/Desktop/AGNG-Posting -maxdepth 3 -iname '*STOP*' -mtime -10 2>/dev/null | head
+echo '=== processes ==='
+ps aux | rg -i 'ext_post|youtube|codex_chrome' | rg -v rg | head
+echo '=== private list ==='
+ls -lt ~/tmp/vm-posts/vmb-run-20261205/youtube | head -30
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Studio posting state, STOP files, processes
+
+[2790 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+# Voice-memo posting ahead of Rhizome — Dec 9, 2026, 9:54 AM ET
+
+Edgar ordered voice-memo posting ahead of Rhizome posting. Rhizome posting stays queued behind it. Do not start or resume Rhizome posts.
+
+Each named bot works voice-memo posting at the same time as its own lane. No bot waits on another to start.
+
+## Lanes
+
+| Bot | Lane |
+|---|---|
+| GbotV1 · Voice | Catalog-order voice-memo pack and the next unposted memos, plus assembling the combined receipt from every lane's report |
+| GbotX1 · Pornotheologist | X @pornotheologist |
+| GbotF1 · Fotos | Instagram @pure_atheologist |
+| GbotM1 · AGNG2 | Instagram @edgar.dela.cruz |
+| GbotR1 · REGEX | Facebook AntiGod NotGod page |
+| GbotE1 · Email | Threads |
+| GbotQ1 · Queue | Bluesky edgarinthemoment |
+| GbotL1 · Latest (also named Latest in AI) | YouTube: each voice memo as its own video plus a Short |
+| GbotS1 · Status | Truth Social @daidalos |
+| Co-parenting aide lane | Completeness cross-check and byte counts of the media each lane posts. Start from the existing ledgers now; do not wait for the posting lanes to finish |
+
+Latest in AI and GbotL1 are the same bot. One lane, not two.
+
+## Rules that still bind
+
+- Check the live posted ledger before posting. Do not repost a memo already live on that platform.
+- Strict catalog order from the next unposted memo on that platform.
+- Memo 99 stays held. Memo 119 only in its blurred version, or skip it. The unblurred material shows a Social Security card and a child's name. Do not take down older 119 posts.
+- Memos 16, 91, and 136 are included. Memo 136 caption: "Tell me everything will be alright".
+- No nudity in visuals. Do not show [child], Samantha, Christine Stevens, Judge Tricia Dare, or Joy Dominick.
+- Captions are verbatim. No hashtags. Anonymize [child], Samantha, Christine Stevens, and Judge Tricia Dare.
+- Truth Social: first part only, cut with "et cetera", no reply threads.
+- One lane[... 4358 chars omitted; call ReadTranscript(in="1
+
+[2791 tool] (tool result Shell, 2398 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== newest posting state ===
+total 6128
+-rw-r--r--@   1 edgardelacruz  staff   413103 Dec  8 14:37 results.jsonl
+drwxr-xr-x@ 545 edgardelacruz  staff    17440 Dec  8 13:07 runs
+-rw-r--r--@   1 edgardelacruz  staff    39479 Dec  5 21:41 actions_local.jsonl
+drwxr-xr-x@  11 edgardelacruz  staff      352 Dec  5 21:41 control
+-rw-r--r--@   1 edgardelacruz  staff    32668 Dec  5 21:41 claims.jsonl
+-rw-r--r--@   1 edgardelacruz  staff      401 Dec  5 21:39 schedule_state.json
+-rw-r--r--@   1 edgardelacruz  staff  1189556 Dec  5 12:38 provenance.jsonl
+-rw-r--r--@   1 edgardelacruz  staff    10545 Dec  5 12:28 jobs.jsonl
+-rw-r--r--@   1 edgardelacruz  staff      695 Dec  3 08:45 settings.json
+-rw-r--r--@   1 edgardelacruz  staff    17869 Dec  3 08:43 dryrun.jsonl
+-rw-r--r--@   1 edgardelacruz  staff      113 Dec  3 08:42 state_digest.json
+-rw-r--r--@   1 edgardelacruz  staff    51316 Dec  3 08:42 actions.jsonl
+-rw-r--r--@   1 edgardelacruz  staff  1290919 Dec  3 08:42 state.json
+-rw-r--r--@   1 edgardelacruz  staff      102 Dec  3 08:42 heartbeat.json
+-rw-r--r--@   1 edgardelacruz  staff     1362 Dec  3 08:42 placement.json
+drwxr-xr-x@   6 edgardelacruz  staff      192 Dec  3 08:42 backup-pre-resume-20261203T0842
+-rw-r--r--@   1 edgardelacruz  staff      423 Dec  1 00:36 dispatch_status.json
+-rw-r--r--@   1 edgardelacruz  staff      408 Nov 26 14:14 placement_last.json
+-rw-r--r--@   1 edgardelacruz  staff    23349 Nov 26 14:14 placement_log.jsonl
+=== stop files ===
+(eval):4: no matches found: /Users/edgardelacruz/tmp/vm-posts/*STOP*
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/STOP
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/STOP.used-20261205T103510
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/control/STOP_truthsocial
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/control/STOP_bluesky
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/control/STOP_threads
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/control/_archived-STOP_face
+
+[2792 assistant] (tool call Shell) command: echo '=== private ==='
+cat ~/tmp/vm-posts/vmb-run-20261205/youtube/found_private_20261205.txt
+echo
+echo '=== public set sample keys ==='
+python3 - << 'PY'
+import json,os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/youtube/public_set_20261205.json")
+d=json.load(open(p))
+print(type(d), list(d)[:8] if isinstance(d, dict) else len(d))
+if isinstance(d, dict):
+    for k,v in d.items():
+        if isinstance(v, (list, dict)):
+            print(k, type(v).__name__, len(v))
+        else:
+            print(k, v)
+PY
+echo '=== control ==='
+ls -la ~/Desktop/AGNG-Posting/state/control
+echo '=== posted memos youtube ==='
+python3 - << 'PY'
+import json,os
+for p in [
+ os.path.expanduser("~/Desktop/AGNG-Posting/data/posted-memos.json"),
+ "/Users/edgardelacruz/Desktop/voice-memo-bot/data/posted-memos.json",
+]:
+    print(p, os.path.exists(p), os.path.getmtime(p) if os.path.exists(p) else "")
+PY
+ls -lt ~/Desktop/AGNG-Posting/data | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read private YouTube list and hold controls
+
+[2792 assistant] (tool call Shell) command: ls -lt /workspace/voice-memo-bot/data/posted-memos.json /workspace/AGNG-Posting/data/posted-memos.json 2>&1
+echo '=== box posted ledger youtube ==='
+python3 - << 'PY'
+import json, os
+for p in ["/workspace/voice-memo-posts/posted.jsonl", "/workspace/voice-memo-bot/data/posted-memos.json"]:
+    print("FILE", p, os.path.exists(p), os.path.getsize(p) if os.path.exists(p) else "")
+PY
+echo '=== other lane receipts today ==='
+ls -lt /workspace | head -30
+find /workspace -maxdepth 3 -iname '*receipt*' -mtime -1 2>/dev/null | head
+find /workspace -maxdepth 3 -iname '*youtube*' -mtime -1 2>/dev/null | head
+
+description: Check box ledgers and newer lane receipts
+
+[2793 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== private ===
+254:I43LO4zF-5I,252:GC8-AdNa51s,195:gT8z39jz3WU,158:B336OVtjfJQ,157:QQcZgn9NjL0,156:yttB3tC4d0o,154:vnx1JelBgJE,153:fyHW_XfaTT4,152:FOHJfabQWWg,151:bEmxapP81zw,150:-rdK52YVGhQ,149:15LD5tMr608,148:9rQ0zJtQdYA,147:MlgLpdjwt30,146:yOjUPo-ObJY,145:cgvOf2L_nZQ,144:jYs1vrOsiQE,143:4XFGujaYx90,142:Gii1yXRcOJk,140:p-IG4XERwAU,139:rCy_i9SiWaw,138:i9VV6YIn3-E,137:uBL6hW4gdAY,136:mTBHQO8qmNc,135:vGoLv19faI0,134:GVzQa-QcEH0,133:esNAu1DK0dQ,132:dHKIyh5mUrc,131:Co4xoEaS7Hc,130:RwvLi2ndslg,129:FYPlWvbwbwM,128:Ac8jE1ruPBc,127:hCjAM4mDW6c,126:2uyVxd-f_GM,125:cBMoaFLTwCA,124:LSsSPYKkRfM,123:32o2YSTUN1k,122:NqKyWJ38uxg,121:8T1qif8zFFM,120:8gEJ8G7I46I,118:vA--drJ7ZPM,117:ZHhdTCICk9w,116:2Q5a-7mxqYo,115:X4SBc8UNDTU,114:AUyYKDDMPNs,113:uPbD709TsMo,112:AMa798IGW-8,111:jOf0sTf4uTk,110:nr9Yfo5PBWo,109:tKmhflSlKCM,108:B4aFQaJrvVU,107:nsU3BoFQWV8,106:itLpeGx8WN8,105:rE6K4RrPpog,104:26aVUZ77YrE,103:p8ZiBhqQBMI,102:AhNPogF_N4s,101:KcTNZ4et01A,100:-XbQg_3-4RQ,98:qDxePMUYGBo,97:2SXLR-fBuSE,96:pMsqoQqdhmY,95:TrBmfbD4qVE,94:Zdof9tZJ7L0,93:1QKHPnrRJUc,92:KR2i09-6bUc,90:uzsUkqvk6BE,89:ak4lwTuWOVQ,88:C2VgefF3zMo,87:9WKVRTsusxI,86:n2_OegN4U7Y,85:3hdcIYynp6o,84:zpYrzoOrn6k,83:u0JeGvbqjxk,82:o5vgJcKZaDo,81:6bzKe9CcKDA,80:XXRrIsaq2Lk,79:G_1Hm_QcTm4,78:hk2fz5pXXHg,77:uZE87acgg6M,76:0zc0blaYHZQ,75:3IDobn0c6CM,74:jR9FfaiWKYs,73:0dHYntyLhdY,72:cgQt7j6G4Tc,71:nu3obeuy1HM,70:xneku7EihSQ,69:KRFwyndbVz4,68:2pvhAalrYyk,67:xPxpa3-4bZQ,66:EZ5QU95sGaA,65:ljxEy-ZFfXk,64:_n47LG8CyyU,63:H6SUAPUQJQc,62:3cshmKeQmuk,61:ijIVO1u5m0g,60:rZDyeoUKOyE,59:_IOFiPmCIuQ,58:WgF_wtsSnrc,57:AJWs6fBUhoM,56:o6iRttnlChY,55:Jy2pPl7gvag,54:_I65HtA0WbQ,53:BLdRg9G8FFk,52:MzneNH4Pkog,51:yvcV9vAJsQA,50:Kg0UA0AqQIE,49:h7_sOfoZTyw,48:5H8tzNfkw-g,47:G9_9ah8yC_4,46:ENc_FsBscIo,45:MgteWxQKrRs,44:X-Wu8U3sJuU,43:bruz-UXghk0,42:FoBynYVFDws,41:7CtKsxV7z8o,40:6u5XCOc3nkQ,39:oRVj0CrEXLs,38:KNajBub1SNg,37:Gs7wJswlK3I,36:RLqpBUhFjus,35:SJ7UzDDP6l4,34:8AV_tmUC0o0[... 2239 chars omitted; call ReadTranscript(in="1
+
+[2794 tool] (tool result Shell, 2753 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ls: cannot access '/workspace/AGNG-Posting/data/posted-memos.json': No such file or directory
+-rw-r--r-- 1 box box 217725 Dec  4 13:58 /workspace/voice-memo-bot/data/posted-memos.json
+=== box posted ledger youtube ===
+FILE /workspace/voice-memo-posts/posted.jsonl True 408289
+FILE /workspace/voice-memo-bot/data/posted-memos.json True 217725
+=== other lane receipts today ===
+total 2075592
+drwxr-xr-x   2 box box       4096 Dec  9 09:58 voice-memo-completeness-2026-12-09
+drwxr-xr-x   3 box box       4096 Dec  9 09:57 edgars-ai-apps-gather
+drwxr-xr-x   2 box box       4096 Dec  9 09:57 agent-backlog
+drwxr-xr-x   3 box box       4096 Dec  9 09:56 pornotheology-analytics
+drwxr-xr-x   2 box box       4096 Dec  9 09:56 gbots1-status
+-rw-r--r--   1 box box       3244 Dec  9 09:55 voice-memo-parallel-dispatch-2026-12-09.md
+drwxr-xr-x   5 box box       4096 Dec  9 09:53 agents-monitor-feed
+-rw-r--r--   1 box box       4543 Dec  9 09:52 mtl-slice-01.md
+-rw-r--r--   1 box box       4860 Dec  9 09:52 mtl-slice-02.md
+-rw-r--r--   1 box box       4726 Dec  9 09:52 mtl-slice-03.md
+-rw-r--r--   1 box box       4727 Dec  9 09:52 mtl-slice-04.md
+-rw-r--r--   1 box box       4767 Dec  9 09:52 mtl-slice-05.md
+-rw-r--r--   1 box box       5335 Dec  9 09:52 mtl-slice-06.md
+-rw-r--r--   1 box box       5141 Dec  9 09:52 mtl-slice-07.md
+-rw-r--r--   1 box box       5819 Dec  9 09:52 mtl-slice-08.md
+-rw-r--r--   1 box box       7334 Dec  9 09:52 mtl-slice-09.md
+-rw-r--r--   1 box box       6773 Dec  9 09:52 mtl-slice-10.md
+-rw-r--r--   1 box box       7287 Dec  9 09:52 mtl-slice-11.md
+-rw-r--r--   1 box box       8141 Dec  9 09:52 mtl-slice-12.md
+-rw-r--r--   1 box box       6426 Dec  9 09:52 mtl-slice-13.md
+-rw-r--r--   1 box box      11987 Dec  9 09:52 mtl-slice-14.md
+-rw-r--r--   1 box box      14021 Dec  9 09:52 mtl-slice-15.md
+-rw-r--r--   1 box box       9647 Dec  9 09:52 mtl-slice-16.md
+-rw-r--r--   1 box box      17738 Dec  9 09:52 mtl-chat-part-1.md
+-rw-
+
+[2795 assistant] (tool call Shell) command: ls -la /workspace/voice-memo-completeness-2026-12-09
+echo '======= files ======='
+find /workspace/voice-memo-completeness-2026-12-09 -type f -printf '%T+%s %p\n' | sort
+
+description: List completeness cross-check files
+
+[2795 assistant] (tool call Shell) command: python3 - << 'PY'
+import json, os
+p=os.path.expanduser("~/Desktop/voice-memo-bot/data/posted-memos.json")
+print(p, os.path.getsize(p))
+d=json.load(open(p))
+print(type(d))
+if isinstance(d, dict):
+    print(list(d)[:20])
+PY
+date -r ~/Desktop/voice-memo-bot/data/posted-memos.json
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect Studio posted-memos ledger structure
+
+[2796 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 392
+drwxr-xr-x    2 box box   4096 Dec  9 09:58 .
+drwxr-xr-x. 319 box box 110592 Dec  9 09:57 ..
+-rw-r--r--    1 box box 282105 Dec  9 09:58 completeness.csv
+======= files =======
+2026-12-09+09:58:32.8606720820282105 /workspace/voice-memo-completeness-2026-12-09/completeness.csv
+
+```
+
+Command completed in 171 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2797 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/Users/edgardelacruz/Desktop/voice-memo-bot/data/posted-memos.json 217725
+<class 'dict'>
+['summary', 'memos']
+Thu Dec  3 08:03:23 EST 2026
+
+```
+
+Command completed in 111 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2798 assistant] (tool call Shell) command: python3 << 'PY'
+import csv
+p="/workspace/voice-memo-completeness-2026-12-09/completeness.csv"
+with open(p, newline='') as f:
+    r=csv.reader(f)
+    header=next(r)
+    print("COLS", header)
+    rows=list(r)
+print("rows", len(rows))
+print("sample", rows[0][:len(header)])
+# find youtube columns
+yi=[i for i,h in enumerate(header) if 'you' in h.lower() or 'short' in h.lower()]
+print("yt cols", [(i, header[i]) for i in yi])
+PY
+
+description: Inspect completeness CSV columns for YouTube
+
+[2799 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+COLS ['memo', 'platform', 'bot', 'status', 'permalink', 'bytes', 'sha256', 'reason', 'ledger_source']
+rows 1280
+sample ['1', 'x', 'GbotX1', 'live', 'https://x.com/pornotheologist/status/2125385985810694501', '7877340', 'aeb1091b0571bad16ad929065b41105aed33fce20530bd881081e93744f7f27c', 'permalink only in posted.jsonl (not in posted-memos.json); media: catchup_pkg/pos001/vm001.mp4', 'posted.jsonl']
+yt cols []
+
+```
+
+Command completed in 188 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2800 assistant] (tool call Shell) command: python3 << 'PY'
+import csv
+from collections import Counter, defaultdict
+p="/workspace/voice-memo-completeness-2026-12-09/completeness.csv"
+rows=list(csv.DictReader(open(p)))
+print(Counter(r["platform"] for r in rows))
+print(Counter((r["platform"], r["status"]) for r in rows if r["platform"].lower().startswith("you") or "short" in r["platform"].lower()))
+yt=[r for r in rows if "you" in r["platform"].lower()]
+print("yt rows", len(yt))
+# missing
+miss=[r for r in yt if r["status"] not in ("live","posted","POSTED")]
+print("nonlive", Counter(r["status"] for r in yt))
+for r in yt:
+    m=int(r["memo"]) if r["memo"].isdigit() else -1
+    if m in (16,91,99,119,141,155,166,169,170,176,180,187,202) or m>=216:
+        print(r["memo"], r["status"], r["permalink"], r["bytes"], r["reason"][:180], "|", r["ledger_source"])
+PY
+
+description: Read YouTube rows in completeness ledger
+
+[2801 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Counter({'x': 160, 'instagram_pure_atheologist': 160, 'instagram_edgar.dela.cruz': 160, 'facebook': 160, 'threads': 160, 'bluesky': 160, 'youtube': 160, 'truthsocial': 160})
+Counter({('youtube', 'skipped'): 106, ('youtube', 'not posted'): 53, ('youtube', 'held'): 1})
+yt rows 160
+nonlive Counter({'skipped': 106, 'not posted': 53, 'held': 1})
+16 not posted  5453532 queued in ledger, not yet reached; 16 included per brief; media: youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4 | posted-memos.json
+91 not posted   no ledger entry; 91 un-held 2026-11-25 (logs/STOP note) and included in 2026-12-09 brief; not yet reached; media not on box (lives on Mini/Studio) | none
+99 held   memo 99 held by owner (dispatch brief 2026-12-09) | none
+119 skipped   skipped: owner hold; 119 only blurred or skip (unblurred shows SSN card + child name); media bytes intentionally not recorded for 119 | posted-memos.json
+252 not posted   queued in ledger, not yet reached; media not on box (lives on Mini/Studio) | posted-memos.json
+254 not posted   queued in ledger, not yet reached; media not on box (lives on Mini/Studio) | posted-memos.json
+
+```
+
+Command completed in 181 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2802 assistant] (tool call Shell) command: python3 << 'PY'
+import csv
+from collections import Counter
+rows=list(csv.DictReader(open("/workspace/voice-memo-completeness-2026-12-09/completeness.csv")))
+yt=[r for r in rows if r["platform"]=="youtube"]
+print("memo range", min(int(r["memo"]) for r in yt), max(int(r["memo"]) for r in yt))
+print(Counter(r["status"] for r in yt))
+print("--- not posted ---")
+for r in yt:
+    if r["status"]!="skipped":
+        print(r["memo"], r["status"], "|", r["reason"][:220])
+print("--- skipped reasons ---")
+print(Counter(r["reason"].split(";")[0][:80] for r in yt if r["status"]=="skipped"))
+PY
+
+description: Summarize YouTube status reasons in completeness file
+
+[2803 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+memo range 1 254
+Counter({'skipped': 106, 'not posted': 53, 'held': 1})
+--- not posted ---
+16 not posted | queued in ledger, not yet reached; 16 included per brief; media: youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4
+91 not posted | no ledger entry; 91 un-held 2026-11-25 (logs/STOP note) and included in 2026-12-09 brief; not yet reached; media not on box (lives on Mini/Studio)
+99 held | memo 99 held by owner (dispatch brief 2026-12-09)
+109 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+110 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+111 not posted | queued in ledger, not yet reached; media: youtube_backlog/0111 - 2018-05-05 - New Recording 19.mp4
+112 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+113 not posted | queued in ledger, not yet reached; media: youtube_backlog/0113 - 2018-05-19 - Jigsaw falling into place.mp4
+114 not posted | queued in ledger, not yet reached; media: mini_batch/pos114/vm114.mp4
+115 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+116 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+117 not posted | queued in ledger, not yet reached; media: youtube_backlog/0117 - 2018-06-08 - Canto 13 Pound Apricot.mp4
+118 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+120 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+121 not posted | queued in ledger, not yet reached; media: youtube_backlog/0121 - 2018-06-12 - Los Tios Mis Indios (sin dios!).mp4
+122 not posted | queued in ledger, not yet reached; media not on box (lives on Mini/Studio)
+123 not posted | queued in ledger, not yet reached; media: youtube_backlog/0123 - 2018-06-26 - the same.mp4
+124 not posted | queued in ledger, not yet r[... 1731 chars omitted; call ReadTranscript(in="1
+
+[2804 assistant] (tool call Shell) command: python3 << 'PY'
+import urllib.parse, urllib.request, re
+def fetch(url):
+    req=urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+    return urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
+for q in ["call's April 6", "debriefing after today's sales call", "Sweat and the Present", "Woodward Ave 2"]:
+    url="https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/search?query="+urllib.parse.quote(q)
+    html=fetch(url)
+    labels=re.findall(r'"label":"([^"]{0,160})"', html)
+    ids=sorted(set(re.findall(r'"videoId":"([\w-]{11})"', html)))
+    print("QUERY", q, "ids", ids[:8])
+    for t in labels[:8]:
+        print(" ", t)
+PY
+echo '=== box youtube backlog 16 ==='
+find /workspace -maxdepth 4 -iname '*0016*' -o -maxdepth 4 -iname '*vm016*' 2>/dev/null | head -20
+ls /workspace/voice-memo-posts 2>/dev/null | head
+
+description: Check if memo 16 is public under its catalog title
+
+[2804 assistant] (tool call Shell) command: echo '=== pack 16 files ==='
+ls -la ~/tmp/vm-posts/pack-more/batch/pos016/
+echo '=== youtube fresh 16? ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/*016* ~/tmp/vm-posts/fresh-photos/videos/*16-* 2>/dev/null
+echo '=== chrome posting? ==='
+ps aux | rg -i 'claude|codex|chrome' | rg -i 'youtube|vm-post|ext_post' | rg -v rg | head
+echo '=== holds notes ==='
+rg -n -i '166 held|memo 16|vm16 ' ~/tmp/vm-posts/vmb-run-20261205/*.md ~/Desktop/AGNG-Posting/*.md 2>/dev/null | head
+ls ~/tmp/vm-posts/yt-regular-20261205 2>/dev/null | head
+echo '=== shorts existing ==='
+ls ~/tmp/vm-posts/yt-shorts-20261204 2>/dev/null | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Locate memo 16 files and any active poster
+
+[2805 tool] (tool result Shell, 3423 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+QUERY call's April 6 ids []
+  Description. More about this channel...tap for more.
+  Close
+  Close
+  Clear search query
+  Settings
+  Comma
+  Period
+  Less than or SHIFT + comma
+QUERY debriefing after today's sales call ids []
+  Description. More about this channel...tap for more.
+  Close
+  Close
+  Clear search query
+  Settings
+  Comma
+  Period
+  Less than or SHIFT + comma
+QUERY Sweat and the Present ids []
+  Description. More about this channel...tap for more.
+  Close
+  Close
+  Clear search query
+  Settings
+  Comma
+  Period
+  Less than or SHIFT + comma
+QUERY Woodward Ave 2 ids ['AUbsvYsR5Ok', 'Nh-TnS2qTjg']
+  Woodward Ave 3 — Voice Memo 188 1 minute, 40 seconds
+  1 minute, 40 seconds
+  1 view
+  Action menu
+  Go to channel Edgar de la Cruz
+  1 minute, 40 seconds
+  Watch later
+  Added
+=== box youtube backlog 16 ===
+/workspace/mirrors/shards/shard-0016
+/workspace/GbotAR0/master-task-list/chaucer-source-excerpt/master-task-list.md.lines-0001-0016.verbatim.txt
+/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4
+/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.txt
+/workspace/voice-memo-posts/mini_batch/pos016/vm016.mp4
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/fbs__dimensionvaluetype__300163a0d73b.txt
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/converters__fairseq__71d8f200163f.txt
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/00__00162710583d5d6b89e81c6e9f03dc1d4b417c1ecb9c715363d3c63a6f03__00162710583d.txt
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/35__3577f400a953436e7ba62fef14dd3d8001681124b6de3c20207b8408d602__3577f400a953.txt
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/9e__9ede620037990edc06201ad4e680569a1a0e86d57531f7a00016b2794e7c__9ede62003799.txt
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/agng-spark-mc0-resume-1000001-20261108t2__continuation-after-0001600-20261109t074319z__6985712b2485.txt
+/workspace/regex-canon-txt/CANON_TXT.20261125.v1/b
+
+[2806 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== pack 16 files ===
+total 10704
+drwxr-xr-x@   9 edgardelacruz  staff      288 Nov 25 21:14 .
+drwxr-xr-x@ 182 edgardelacruz  staff     5824 Dec  5 11:02 ..
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 caption.txt
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 fb.txt
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 ig.txt
+-rw-r--r--@   1 edgardelacruz  staff       90 Nov 25 21:14 part01.txt
+-rw-r--r--@   1 edgardelacruz  staff      306 Nov 25 21:14 part02.txt
+-rw-r--r--@   1 edgardelacruz  staff  5453532 Nov 25 21:14 vm016.mp4
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 x.txt
+=== youtube fresh 16? ===
+(eval):4: no matches found: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/*016*
+=== chrome posting? ===
+=== holds notes ===
+(eval):8: no matches found: /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/*.md
+pos160
+pos164
+pos167
+pos171
+pos173
+=== shorts existing ===
+mk.sh
+pos109
+pos110
+pos111
+pos112
+pos113
+
+```
+
+Command completed in 163 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2807 assistant] (tool call Shell) command: echo '=== box backlog caption ==='
+cat "/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.txt"
+echo
+ls -l "/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4" /workspace/voice-memo-posts/mini_batch/pos016/vm016.mp4
+sha256sum "/workspace/voice-memo-posts/youtube_backlog/0016 - 2017-04-06 - call's April 6.mp4" /workspace/voice-memo-posts/mini_batch/pos016/vm016.mp4
+echo '=== lanes note youtube ==='
+rg -n -i 'youtube|short' /workspace/voice-memo-posts/LANES.md | head -40
+echo '=== fresh photo policy ==='
+rg -n -i 'fresh' /workspace/voice-memo-parallel-dispatch-2026-12-09.md || true
+
+description: Compare memo 16 media and lane notes
+
+[2807 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")
+# last youtube posted rows
+rows=[]
+for line in open(p):
+    if '"youtube"' not in line:
+        continue
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    row=r.get("row") if isinstance(r.get("row"), dict) else r
+    st=str(row.get("status") or "")
+    if st.lower()=="posted" or r.get("event") in ("posted",):
+        memo=r.get("memo")
+        rows.append((row.get("ts_et") or r.get("ts_et"), memo, row.get("permalink") or r.get("url"), (row.get("note") or "")[:220]))
+print("posted-like", len(rows))
+for x in rows[-8:]:
+    print(x)
+print("--- shorts mentions ---")
+n=0
+for line in open(p):
+    if "short" in line.lower() and "youtube" in line.lower():
+        n+=1
+print("lines", n)
+PY
+echo '=== visibility sample ==='
+python3 << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")
+for line in open(p):
+    if "visibility_change" in line and "youtube" in line:
+        print(line[:500])
+        break
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: See last YouTube uploads and Short handling
+
+[2808 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== box backlog caption ===
+a debriefing after today's sales call attempt., the calls. At
+
+Voice memo, April 6, 2017.
+

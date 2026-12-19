@@ -1,0 +1,85 @@
+{
+  "schema": "AGNG_C0_TO_A1_OFFER.v2",
+  "packet_id": "FILL_CREATE_ONCE",
+  "packet_type": "SAFETY_FENCE_ALERT",
+  "correlation_id": "FILL_UUID",
+  "semantic_idempotency_key": "sha256(SAFETY_FENCE_ALERT|hazard_event_id|hazard_scope_digest|recipient_instance_epoch|controller_config_epoch)",
+  "issuer": {
+    "role": "C0_CODEX_MAIN_OPERATIVE_ROOT",
+    "instance_epoch": "FILL_EXACT"
+  },
+  "recipient": {
+    "role": "A1.UI_BUILDER",
+    "instance_epoch": "FILL_EXACT_CURRENT_OR_DO_NOT_DELIVER"
+  },
+  "workflow_sha256": "FILL_FINAL_WORKFLOW_SHA256",
+  "controlling_authority_digest_or_NONE": "FILL_EXACT_SAFETY_OR_CONTROL_AUTHORITY_DIGEST_OR_NONE",
+  "controller_context_or_NONE": {
+    "controller_record_digest": "FILL_OR_NONE",
+    "controller_epoch": "FILL_OR_NONE",
+    "config_epoch_digest": "FILL_OR_NONE"
+  },
+  "acceptance_state": "PENDING_A1",
+  "purpose": "Offer an exact safety hold to an already-authorized current A1 route; non-A1 containment never waits for delivery.",
+  "source_base_or_NONE": null,
+  "hazard": {
+    "event_id": "FILL_EXACT",
+    "class": "FILL",
+    "sanitized_event_ids": [],
+    "observed_at": "FILL_UTC",
+    "affected_scope": [],
+    "scope_digest": "FILL_EXACT"
+  },
+  "preconditions": [
+    "recipient route and instance epoch are exact",
+    "Branch B zero-session interval is not selected",
+    "non-A1 control plane has already performed immediate authorized containment",
+    "packet expiry does not clear the hazard"
+  ],
+  "writable_scope": [],
+  "read_only_scope": [
+    "sanitized hazard evidence",
+    "current A1 controller/source/process disposition for the affected scope"
+  ],
+  "allowed_operations": [
+    "stop optional local execution in the affected cone",
+    "preserve evidence",
+    "return current controller/source/process disposition",
+    "emit a separate safety-hold receipt"
+  ],
+  "forbidden_operations": [
+    "provider mutation or credential access",
+    "deploy or rollback",
+    "source rollback or deletion",
+    "controller transfer",
+    "blockchain effect"
+  ],
+  "effect_budget": {
+    "source_mutations": 0,
+    "provider_mutations": 0,
+    "deploy_creations": 0,
+    "git_pushes": 0,
+    "blockchain_effects": 0
+  },
+  "terminal_predicate": "transport accepted or rejected; downstream safety hold separately acknowledged; hazard clears only by exact current-state reconciliation and clearance event",
+  "receipt_schema": {
+    "transport_acceptance": "AGNG_A1_RECEIVER_PEACH_ACCEPTANCE_RECEIPT.v1",
+    "transport_rejection": "AGNG_A1_PACKET_REJECTION_RECEIPT.v1",
+    "downstream_action": "AGNG_A1_DOWNSTREAM_ACTION_RECEIPT.v1"
+  },
+  "receipt_destination": {
+    "durable_ledger": "FILL_CANONICAL_DURABLE_RECEIPT_PATH",
+    "optional_inbox_mirror": "FILL_OR_NONE"
+  },
+  "delivery_guard": {
+    "branch_b_selected": false,
+    "a1_delivery_session_authorized": true,
+    "recipient_instance_epoch_must_match": true,
+    "if_false": "DO_NOT_DELIVER_OR_WAKE; queue only the hazard record, not this old-epoch packet; non-A1 containment remains active"
+  },
+  "queued_hazard_state_if_not_delivered": "DURABLE_UNCLEARED_HAZARD_WITHOUT_RECIPIENT_EPOCH_REUSE",
+  "expiry_does_not_clear_hazard": true,
+  "created_at": "FILL_UTC",
+  "expires_at": "FILL_UTC",
+  "supersedes": []
+}

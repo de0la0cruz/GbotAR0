@@ -1,0 +1,6 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:agng:rhizomic:relay-delivery-attempt:v1.1","type":"object","additionalProperties":false,
+  "required":["schemaVersion","documentClass","status","attemptId","coordinationKey","intentPath","intentSha256","intentSemanticIdempotencyKey","strategyEpoch","strategyAttemptOrdinal","totalAttemptOrdinal","createdAtUtc","nextAttemptAtUtc","secretMaterialIncluded"],
+  "properties":{"schemaVersion":{"const":"1.1.0"},"documentClass":{"const":"RHIZOMIC_RELAY_DELIVERY_ATTEMPT"},"status":{"const":"PREPARED_FOR_PEACH_PUBLICATION"},"attemptId":{"type":"string","minLength":8},"coordinationKey":{"$ref":"#/$defs/sha"},"intentPath":{"type":"string","pattern":"^/"},"intentSha256":{"$ref":"#/$defs/sha"},"intentSemanticIdempotencyKey":{"$ref":"#/$defs/sha"},"strategyEpoch":{"type":"integer","minimum":0},"strategyAttemptOrdinal":{"type":"integer","minimum":1},"totalAttemptOrdinal":{"type":"integer","minimum":1},"createdAtUtc":{"type":"string","format":"date-time"},"nextAttemptAtUtc":{"type":"string","format":"date-time"},"secretMaterialIncluded":{"const":false}},
+  "$defs":{"sha":{"type":"string","pattern":"^[0-9a-f]{64}$"}}
+}

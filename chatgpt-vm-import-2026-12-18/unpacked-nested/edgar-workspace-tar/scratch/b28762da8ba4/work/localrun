@@ -1,0 +1,7 @@
+source work/olenv
+export OLLAMA_HOST=127.0.0.1:11712
+ollama serve >work/olserver.log 2>&1 & service=$!
+trap 'kill "$service" 2>/dev/null || true' EXIT
+sleep 2
+timeout 120 ollama pull all-minilm >work/ops.log 2>&1 && python3 work/embed.py
+tail -c 450 work/ops.log

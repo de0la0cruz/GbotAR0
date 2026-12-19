@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.1.0",
+  "documentClass": "RHIZOMIC_SYNC_MACHINE_ORDER",
+  "status": "OWNER_AUTHORIZED_COORDINATION_ORDER",
+  "packageId": "AGNG_RHIZOMIC_CRITICAL_PATH_SYNC_RELAY_V1_1",
+  "supersedesPackageId": "AGNG_RHIZOMIC_CRITICAL_PATH_SYNC_RELAY_V1_0",
+  "predecessorArchiveSha256": "04adcb5d5e836dafd30b1d87efc72ab7c04d2b9399c667c43d80bace8ee9a7d8",
+  "eligibleEndpoints": ["A0", "C0", "G0", "A1"],
+  "canonicalRoots": ["A0", "C0", "G0"],
+  "a1AccountableRoot": "A0",
+  "cursorRequiredDependencyCount": 0,
+  "mapRelativePath": "maps/CURRENT_SYSTEM_CRITICAL_PATH_MAP.v1.json",
+  "stateProgression": ["PUBLISHED","TRANSPORT_VERIFIED","ROOT_AWARE","ACTION_STARTED_OR_EXACT_BLOCKER","CONTRIBUTION_COMMITTED","JOIN_READY","CONSUMER_ACTION_STARTED","INTEGRATED","TERMINAL"],
+  "semanticReceiptPredicate": "ACTION_STARTED_OR_BLOCKED_RCA_OPENED_OR_NOT_APPLICABLE_PROVED_WITH_EXACT_DIGEST_BOUND_EVENT",
+  "joinKinds": ["SINGLE","ALL_OF","INCREMENTAL_ALL_OF"],
+  "firstContributorDuty": "NOTIFY_MISSING_COMPLEMENTS_AND_OFFER_LAWFUL_PREWORK",
+  "lastContributorDuty": "REQUIRE_CONSUMER_ACTION_STARTED_EVIDENCE",
+  "consumerDuty": "PREWORK_IF_ALLOWED_THEN_INTEGRATE_ONLY_WHEN_EXACT_JOIN_READY",
+  "retryLaw": {
+    "maximumAttemptsOrNull": null,
+    "initialIntervalSeconds": 15,
+    "backoffCoefficient": 2,
+    "maximumIntervalSeconds": 900,
+    "jitterFraction": 0.2,
+    "absurdityAttemptThreshold": 7,
+    "absurdityNoProgressSeconds": 1800,
+    "onAbsurdity": "OPEN_RCA_CHANGE_STRATEGY_INCREMENT_EPOCH_CONTINUE",
+    "sameStrategyHotLoopForbidden": true
+  },
+  "nonRetryableClasses": ["AUTHORITY_DENIED_OR_ABSENT","DIGEST_MISMATCH","EXPIRED_FENCE","RECUSAL_OR_SELF_VERIFICATION","SECRET_EXPOSURE","UNKNOWN_EXTERNAL_EFFECT","IDEMPOTENCY_CONFLICT","DISPROVED_PREREQUISITE"],
+  "safeEdgeLaw": "PEACH_TO_CANONICAL_INCOMING_THEN_ROOT_COREADER_PRESENTS_AT_NEXT_SAFE_EDGE",
+  "deliveryAndSettlementLaw": {
+    "logicalIntentCardinality": "ONE_CREATE_ONCE_PER_COORDINATION_KEY_AND_STRATEGY_EPOCH",
+    "physicalAttemptCardinality": "ONE_CREATE_ONCE_PER_DUE_DELIVERY_ATTEMPT",
+    "sameStrategyRedelivery": "BYTE_IDENTICAL_PEACH_MESSAGE_SEMANTICS",
+    "resultTransport": "RESULT_OR_REPLY_REFERENCE_READY_LAST",
+    "admission": "VERIFY_PEACH_ROUTE_GATE_PACKET_CAUSED_BY_INTENT_EVENT_AND_EVIDENCE_THEN_COPY_EXACT_BYTES",
+    "settlement": "ONLY_EXACT_TARGET_EVENT_IN_REQUIRED_DOMAIN_AT_OR_AFTER_INTENT_CREATION",
+    "transportCountsAsSemanticReceipt": false,
+    "multipleRcaEpochsRequiredWhenUnchangedFailurePersists": true
+  },
+  "runtimeCommands": [
+    "compile-state.mjs",
+    "settle-intents.mjs",
+    "plan-relays.mjs",
+    "relay-cycle.mjs --commit --publish",
+    "publish-reference.mjs --event EVENT --intent INTENT",
+    "admit-event-from-peach.mjs --message INCOMING_RESULT",
+    "health.mjs"
+  ],
+  "messageSuppliedCommandAllowed": false,
+  "coordinationAuthorityCreatesSubstantiveAuthority": false,
+  "chainLedgerBacklogUntilLive": true,
+  "currentFirstActions": {
+    "A0": ["MONITOR_AND_PROMPT_G0_SUCCESSOR_HEAD","MONITOR_AND_PROMPT_C0_W5_REPAIR","STAND_READY_C0_G0_VERIFY_AND_W5_RECHECK","OVERSEE_A1_DELEGATION"],
+    "C0": ["START_W5_LIVENESS_REPAIR","PREPARE_SUCCESSOR_FENCE_PARTY_ROWS","PREPARE_A0_G0_VERIFIER_SEAT"],
+    "G0": ["START_OWNER_ARCHIVE_BOUND_SUCCESSOR_HEAD","PREPARE_PAIR_ASSEMBLY","PREPARE_A0_C0_VERIFIER_SEAT"],
+    "A1": ["VERIFY_OWNER_REPORTED_PERMISSIONS","START_A1_03_BUILD","CONTINUE_A1_T1_AND_A1_T2"]
+  },
+  "productionEffectAuthorizedByThisOrder": false,
+  "secretMaterialIncluded": false
+}

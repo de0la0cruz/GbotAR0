@@ -1,0 +1,11 @@
+<aside class="rail"><a class="wordmark" href="{{ routes.root_url }}">{{ settings.display_name | escape }}<span class="surname">{{ settings.surname | escape }}</span></a><p class="brand-note">Philosophy. Art.<br>Work in progress.</p><nav class="nav" aria-label="Main navigation">
+{% if settings.navigation != blank %}{% for link in settings.navigation.links %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}
+{% else %}<a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>Journal</a>{% if settings.reading_blog != blank %}<a href="{{ settings.reading_blog.url }}">Archive</a>{% endif %}<a href="{{ routes.all_products_collection_url }}">Art</a>{% if settings.projects_page != blank %}<a href="{{ settings.projects_page.url }}">Projects</a>{% endif %}{% if settings.about_page != blank %}<a href="{{ settings.about_page.url }}">About</a>{% endif %}{% endif %}
+{% if settings.enable_sales %}<a href="{{ routes.cart_url }}">Cart{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>{% endif %}
+</nav><div class="rail-bottom"><span class="system-name">• AntiGod_:_NotGod •</span>{% if settings.reading_blog != blank %}<a href="{{ settings.reading_blog.url | append: '.atom' }}">Subscribe by RSS ↗</a>{% endif %}<span>Independent thinking.<br>A place to return to.</span></div></aside>
+{% schema %}
+{
+  "name": "Edgar navigation",
+  "settings": []
+}
+{% endschema %}

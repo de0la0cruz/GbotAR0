@@ -1,0 +1,876 @@
+```
+total 20
+-rw-r--r-- 1 box box 2633 Dec  9 10:26 status-board-2026-12-09-1026.md
+-rw-r--r-- 1 box box 2019 Dec  9 10:02 truthsocial-lane-check-2026-12-09.md
+-rw-r--r-- 1 box box 1753 Dec  9 09:53 status-board-2026-12-09-0955.md
+-rw-r--r-- 1 box box  993 Dec  5 06:42 studio-grok-tui-inventory-2026-12-05-0631-note.md
+-rw-r--r-- 1 box box 4030 Dec  5 06:30 studio-grok-tui-inventory-2026-12-04-1805.md
+=== completeness ===
+total 1232
+-rw-r--r-- 1 box box 1225823 Dec  9 10:26 completeness.csv
+drwxr-xr-x 2 box box    4096 Dec  9 10:26 src
+-rw-r--r-- 1 box box   26842 Dec  9 10:08 COMPLETENESS.md
+
+```
+
+Command completed in 239 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1150 assistant] (tool call Read) path: /workspace/gbots1-status/status-board-2026-12-09-1026.md
+
+[1150 assistant] (tool call Shell, 2112 bytes, first 2 KB) command: date
+echo '=== retry newest ==='
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -6
+echo '=== audit ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+echo '=== new dirs under tmp vm-posts ==='
+ls -lt ~/tmp/vm-posts | head -8
+echo '=== osascript ==='
+ps -axo pid,lstart,command | awk '/osascript/ && !/awk/ {print}'
+echo '=== chrome helpers last ==='
+ps -axo pid,lstart,command | awk '/Google Chrome Helper \(Aperitif Renderer\)/ && !/awk/ {print $1,$3,$4,$5}' | tail -5
+echo '=== plan has facebook 243? ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+plan=json.loads((Path.home()/"tmp/vm-posts/fresh-photos/plan.json").read_text())
+print(type(plan))
+if isinstance(plan, dict):
+    print(plan.keys())
+    items=plan.get("slots") or plan.get("plan") or plan.get("items") or []
+    if not items:
+        # maybe dict keyed
+        print("dict len", len(plan))
+        # search string
+        s=json.dumps(plan)
+        print("mentions 243", s.count("243"))
+elif isinstance(plan, list):
+    items=plan
+    print("list", len(items))
+else:
+    items=[]
+hits=[]
+def walk(o):
+    if isinstance(o, dict):
+        memo=o.get("memo") or o.get("position")
+        plat=o.get("platform")
+        if str(memo) in {"243","241","245","236","216","234"}:
+            hits.append({k:o.get(k) for k in list(o)[:12]})
+        for v in o.values():
+            walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            walk(v)
+walk(plan)
+print("hits", len(hits))
+for h in hits:
+    print(h)
+PY
+echo '=== ledger facebook 243? ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+for line in (Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl").open():
+    r=json.loads(line)
+    if r.get("memo") in (243,"243") and r.get("platform")=="facebook":
+        print(r.get("ts_et"), r.get("event"), r.get("url"))
+print("done scan")
+PY
+
+description: Check if Facebook lane continued and 243 plan
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1151 tool] (tool result Read, 3057 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# GbotS1 status board — Wed Dec 9, 2026, 10:26 AM ET
+     2|
+     3|Read-only check. GbotS1 posted nothing and did not drive Studio Chrome.
+     4|
+     5|## Studio ledger
+     6|
+     7|Source: Mac Studio ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl, last written 10:24:02 AM ET, 2,134 rows. AGNG-Posting state/results.jsonl has the same two new rows.
+     8|
+     9|Today, both Facebook, AntiGod NotGod, adapter chrome_applescript_gbot, Mac Studio:
+    10|- Memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387, video_bytes 2,644,155. File on disk matches that size.
+    11|- Memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589, video_bytes 804,745. File on disk matches that size.
+    12|
+    13|Memo 240 is held (Dec 5, 11:26 AM ET): [child]-tagged still, not posted.
+    14|
+    15|The ledger names the adapter, not the bot. It does not say which agent posted.
+    16|
+    17|Last posted event per platform:
+    18|- Facebook: memo 241, Dec 9 10:24 AM ET
+    19|- X: memo 239, Dec 8 2:37 PM ET
+    20|- Instagram @pure_atheologist: memo 235, Dec 8 2:35 PM ET
+    21|- YouTube: memo 215, Dec 8 2:37 PM ET
+    22|- Bluesky: memo 246, Dec 5 9:39 PM ET
+    23|- Truth Social: memo 171, Dec 5 6:19 AM ET, https://truthsocial.com/@daidalos/posts/117733422315125142
+    24|- Instagram @edgar.dela.cruz: no event named posted; last URL row is memo 130, Dec 5 12:27 PM ET
+    25|- Threads: no event named posted; last URL row is memo 158, Dec 5 12:27 PM ET
+    26|
+    27|Studio Chrome process started 10:10 AM ET. Studio data volume about 16 GiB free.
+    28|
+    29|STOP_bluesky, STOP_threads, and STOP_truthsocial are in AGNG-Posting/state/control/cleared-2026-12-09 (folder time 10:12 AM ET). They are no longer in the control folder itself.
+    30|
+    31|## Assignments
+    32|
+    33|From /workspace/agent-backlog/parallel-backlog-2026-12-09.md, 10:25 AM ET. These are assignments in that file, not proof each agent is running:
+    34|
+    35|- GbotV1:
+
+[1152 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:27:04 EST 2026
+=== retry newest ===
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@ 1 edgardelacruz  staff       89 Dec  9 10:23 play.js
+-rw-r--r--@ 1 edgardelacruz  staff      423 Dec  9 10:23 v2.js
+-rw-r--r--@ 1 edgardelacruz  staff       68 Dec  9 10:23 nav2.js
+=== audit ===
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+=== new dirs under tmp vm-posts ===
+total 2160
+drwxr-xr-x@  35 edgardelacruz  staff    1120 Dec  9 10:24 retry-20261209-gbot
+drwxr-xr-x@  33 edgardelacruz  staff    1056 Dec  9 10:10 vmb-run-20261205
+drwxr-xr-x@  20 edgardelacruz  staff     640 Dec  9 10:00 pack-20261209-vmb1
+drwxr-xr-x@  49 edgardelacruz  staff    1568 Dec  8 13:00 fresh-photos
+drwxr-xr-x@ 153 edgardelacruz  staff    4896 Dec  8 12:55 photo-pool
+drwxr-xr-x@   7 edgardelacruz  staff     224 Dec  6 09:06 yt-regular-20261205
+drwxr-xr-x@ 900 edgardelacruz  staff   28800 Dec  5 12:28 codex-fb
+=== osascript ===
+=== chrome helpers last ===
+44558 Dec 9 10:17:01
+45387 Dec 9 10:17:41
+45409 Dec 9 10:17:45
+55364 Dec 9 10:24:45
+59569 Dec 9 10:27:02
+=== plan has facebook 243? ===
+<class 'dict'>
+dict_keys(['194:x', '196:x', '194:instagram_pure_atheologist', '196:instagram_pure_atheologist', '174:youtube', '197:x', '197:facebook', '197:instagram_pure_atheologist', '196:facebook', '189:instagram_pure_atheologist', '175:youtube', '190:youtube', '190:instagram_pure_atheologist', '177:youtube', '198:x', '199:x', '201:x', '203:x', '204:x', '205:x', '206:x', '207:x', '208:x', '198:facebook', '199:facebook', '200:facebook', '201:facebook', '203:facebook', '204:facebook', '205:facebook', '206:facebook', '208:facebook', '209:facebook', '191:instagram_pure_atheologist', '201:instagram_pure_atheologist', '179:youtube'[... 4425 chars omitted; call ReadTranscript(in="8
+
+[1153 assistant] (tool call Shell) command: date
+echo '=== chrome tabs ==='
+osascript <<'EOF'
+tell application "Google Chrome"
+  set out to ""
+  repeat with w in windows
+    repeat with t in tabs of w
+      set out to out & (URL of t) & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+echo '=== newest helpers ==='
+ps -axo pid,lstart,command | awk '/Google Chrome Helper \(Aperitif Renderer\)/ && !/awk/ {print $1,$3,$4,$5}' | tail -4
+echo '=== retry ==='
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -3
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+echo '=== lane3 ==='
+ps -p 91925 -o pid,lstart,command= 2>&1 | cut -c1-200
+cat ~/tmp/lanes-20261207/lane-3.summary.json
+echo
+echo '=== render function signature ==='
+rg -n "def render|plan.json|overwrite|exists" ~/tmp/vm-posts/fresh-photos/fresh_photo.py | head -40
+echo '=== memo 16 ledger ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+posted=defaultdict(set)
+for line in (Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl").open():
+    r=json.loads(line)
+    if r.get("url") and r.get("memo") is not None:
+        try: m=int(r["memo"])
+        except: continue
+        posted[r.get("platform")].add(m)
+for plat,s in posted.items():
+    print(plat, "16" if 16 in s else "-", "91" if 91 in s else "-", "136" if 136 in s else "-")
+PY
+echo '=== facebook 236 video? ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/vm236-facebook ~/tmp/vm-posts/fresh-photos/videos/vm234-facebook 2>&1
+ls ~/tmp/vm-posts/fresh-photos/videos | awk '/facebook/ {print}' | tail -20
+
+description: Recheck Chrome tabs and render options
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1153 assistant] (tool call Shell) command: curl -s --max-time 25 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=edgarinthemoment.bsky.social&limit=30&filter=posts_with_media' -o /tmp/bsky.json -w 'code=%{http_code} bytes=%{size_download}\n'
+python3 - << 'PY'
+import json
+from pathlib import Path
+d=json.loads(Path('/tmp/bsky.json').read_text())
+feed=d.get('feed',[])
+print('items', len(feed))
+for it in feed:
+    p=it.get('post',{})
+    rec=p.get('record',{})
+    text=(rec.get('text') or '').replace('\n',' ')
+    created=rec.get('createdAt')
+    uri=p.get('uri','')
+    rkey=uri.rsplit('/',1)[-1]
+    print(created, rkey, text[:140])
+PY
+
+description: Check latest public Bluesky media posts
+
+[1154 tool] (tool result Shell, 3962 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:27:16 EST 2026
+=== chrome tabs ===
+chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html | OneTab
+https://x.com/home | (14) Home / X
+https://www.facebook.com/ | (20+) Facebook
+https://www.instagram.com/ | (5) Instagram
+https://bsky.app/ | (30+) Discover — Bluesky
+https://www.threads.com/ | (9+) Home • Threads
+https://www.youtube.com/ | YouTube
+https://open.spotify.com/ | Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online
+https://x.com/home | (14) Home / X
+https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+chrome-extension://hafhkoalnlpoifpidohfjlmeemfifndi/welcome.html | Chat with AI
+
+=== newest helpers ===
+45387 Dec 9 10:17:41
+45409 Dec 9 10:17:45
+55364 Dec 9 10:24:45
+59569 Dec 9 10:27:02
+=== retry ===
+total 25880
+-rw-r--r--@ 1 edgardelacruz  staff      768 Dec  9 10:24 RETRY-20261209.md
+-rw-r--r--@ 1 edgardelacruz  staff   679899 Dec  9 10:23 s11.png
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+=== lane3 ===
+  PID STARTED                      
+91925 Wed Dec  9 08:01:06 2026     /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python lane3_bsky_loop.py 60 180
+{
+  "updated": "2026-12-09T15:23:44Z",
+  "posted_this_run": {
+    "x": 60,
+    "bluesky": 164,
+    "facebook": 81,
+    "instagram": 81
+  },
+  "ledger_totals": {
+    "bluesky": 166,
+    "facebook": 83,
+    "instagram": 83,
+    "x": 61
+  },
+  "unresolved": [
+    {
+      "source_id": "P0028",
+      "platform": "facebook",
+      "state": "ATTEMPTED"
+    },
+    {
+      "source_id": "P0028",
+      "platform": "instagram",
+      "state": "ATTEMPTED"
+    }
+  ],
+  "current": "2026-12-08 done: X 30, IG 30, FB 30 (IG crosspost), Bluesky 60 recorded since 05:00Z; 0 open rows; all lane-3 locks released.",
+  "next": {
+    "bluesky": "A0056",
+    "x": "P0011",
+    "facebook": "M0029",
+
+[1155 tool] (tool result Shell, 4124 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+code=200 bytes=63454
+items 30
+2026-12-09T14:58:47.952Z 3n4amt5fios24 Curb, My New Celsius ☕🇫🇷 — Episode 11 — The Florist — The ping moved among the roses, but the case left ten minutes ago in the wedding flowe
+2026-12-09T14:26:05.983Z 3n4akyocycs25 SOAP OPERA 📱🌙 — Episode 14 — "It's Wednesday morning — you were on that AI all night again, please sleep!" — Edgar Delacruz
+2026-12-08T19:12:02.189Z 3n46kj2c2r22z A stage without a rail · 009/333  When the stage meets the crowd, philosophy lands in somebody’s hands.  Full essay: youtu.be/0On-H5JMRIE  A
+2026-12-08T18:35:35.441Z 3n46ihuttnc2x A borrowed constellation · 008/333  Can a character give you a home without asking anyone to stay forever?  Full essay: youtu.be/naMwX8tc2fM
+2026-12-08T17:56:34.700Z 3n46gc4k6os2k The space before the downbeat · 007/333  Before the famous voice enters, who has already made the music possible?  Full essay: youtu.be/Dp9m
+2026-12-08T17:20:29.889Z 3n46eblzbk22i A note after the anthem · 006/333  Can a bent note change a nation—and still leave room for the person who wants to go home?  Full essay: yo
+2026-12-08T17:03:42.670Z 3n46ddlhfac2p 005/333 · What Is Atheology: 333 Rhizomes of a Philosophy  Who gets to change the route when someone needs another way through?  Full essay:
+2026-12-08T13:08:20.519Z 3n45w6pjl4s2m ENTROPY — Episode 14 — Order Descends. Dawn over Detroit: Order comes itself, descending from the split sky while three spirals hang frozen.
+2026-12-08T12:56:16.923Z 3n45vj5h6fs2n Curb, My New Celsius ☕🇫🇷 — Episode 10 — The Lost Property Office — The hunt crosses the delivery yard; the ring case was logged at lost prop
+2026-12-08T12:28:34.760Z 3n45txmbxes2f A garment's outline · 002/333  An outfit can reveal a silhouette. Can it reveal a person’s intentions?  Full essay: youtu.be/9vXDfQdXk6w  AI
+2026-12-08T12:17:26.996Z 3n45tdphh322z The seam in the sample · 001/333  Can a sample bring back a r[... 1609 chars omitted; call ReadTranscript(in="8a01d3a
+
+[1156 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_photo.py
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+offset: 140
+limit: 190
+
+[1156 assistant] (tool call Shell) command: echo '=== fb videos after 241 ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/*facebook 2>/dev/null | awk -F/ '{print $NF}' | sort
+echo '=== x videos ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/*-x 2>/dev/null | awk -F/ '{print $NF}' | sort | tail -20
+echo '=== ig videos ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/*instagram 2>/dev/null | awk -F/ '{print $NF}' | sort | tail -20
+echo '=== yt videos ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/*youtube 2>/dev/null | awk -F/ '{print $NF}' | sort | tail -20
+echo '=== pack source 243 ==='
+ls -la ~/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4
+ffprobe -v error -show_entries format=duration,size -of default=nw=1 ~/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4
+echo '=== disk ==='
+df -h /System/Volumes/Data | tail -1
+date
+
+description: List existing platform renders and disk space
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1157 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 139 lines not shown ...
+   140|                continue
+   141|            ok[u] = "people"
+   142|        else:
+   143|            if f != 0 or t.get("people", 0) >= 0.35:
+   144|                continue
+   145|            th = max(("art", "places", "things"), key=lambda k: t.get(k, 0))
+   146|            ok[u] = th
+   147|        ok[u] = (ok[u], PEN[reason])
+   148|    return ok
+   149|
+   150|
+   151|def plan():
+   152|    uu, E, idx, theme, cat, aes, faces, son = load()
+   153|    used = used_now()
+   154|    old = json.load(open("plan.json")) if Path("plan.json").exists() else {}
+   155|    rejected = tsv_col("rejected.tsv")
+   156|    keep = {k: v for k, v in old.items() if v["uuid"] not in rejected}
+   157|    reserved = {v["uuid"] for v in keep.values()}
+   158|    ok = eligible(uu, theme, cat, aes, faces, son, used | reserved)
+   159|    q = json.load(open("queue.json")); scenes = {}
+   160|    for f in ("scenes_fast.json", "scenes.json"):   # the 70B scenes win over the faster model's
+   161|        if Path(f).exists():
+   162|            scenes.update(json.load(open(f)))
+   163|    slots = []            # queue.json holds exactly the memos to plan (rounds 21-50 from 2026-12-07)
+   164|    for r in range(max(len(q[pid]) for pid in PLATS)):   # round order: every round gets its four photos before the next round
+   165|        for pid in PLATS:
+   166|            if r < len(q[pid]):
+   167|                slots.append((q[pid][r], pid))
+   168|    texts, keys = [], []
+   169|    for m, pid in slots:
+   170|        if str(m) not in scenes or "%d:%s" % (m, pid) in keep:
+   171|            continue                                   # no scene yet: planned on a later run
+   172|        s = scenes.get(str(m), {})
+   173|        best = s.get("best", "places")
+   174|        order = [best] + [c for c in ORDER if c != best]
+   175|        th = order[PLATS.index(pid)]
+   176|        texts.append("a photo of " + (s.get(t[... 9758 chars omitted; call ReadTranscript(in="8
+
+[1158 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== fb videos after 241 ===
+vm196-facebook
+vm197-facebook
+vm198-facebook
+vm199-facebook
+vm200-facebook
+vm201-facebook
+vm203-facebook
+vm204-facebook
+vm205-facebook
+vm206-facebook
+vm207-facebook
+vm208-facebook
+vm209-facebook
+vm210-facebook
+vm211-facebook
+vm212-facebook
+vm213-facebook
+vm214-facebook
+vm215-facebook
+vm216-facebook
+vm218-facebook
+vm221-facebook
+vm224-facebook
+vm226-facebook
+vm227-facebook
+vm228-facebook
+vm229-facebook
+vm230-facebook
+vm232-facebook
+vm233-facebook
+vm234-facebook
+vm235-facebook
+vm236-facebook
+vm237-facebook
+vm238-facebook
+vm239-facebook
+vm241-facebook
+=== x videos ===
+vm218-x
+vm221-x
+vm224-x
+vm226-x
+vm227-x
+vm228-x
+vm229-x
+vm230-x
+vm232-x
+vm233-x
+vm234-x
+vm235-x
+vm236-x
+vm237-x
+vm238-x
+vm239-x
+vm245-x
+vm246-x
+vm247-x
+vm248-x
+=== ig videos ===
+vm209-instagram
+vm211-instagram
+vm212-instagram
+vm213-instagram
+vm214-instagram
+vm215-instagram
+vm216-instagram
+vm218-instagram
+vm221-instagram
+vm224-instagram
+vm226-instagram
+vm227-instagram
+vm228-instagram
+vm229-instagram
+vm230-instagram
+vm232-instagram
+vm233-instagram
+vm235-instagram
+vm236-instagram
+vm243-instagram
+=== yt videos ===
+vm200-youtube
+vm201-youtube
+vm203-youtube
+vm204-youtube
+vm205-youtube
+vm206-youtube
+vm207-youtube
+vm208-youtube
+vm209-youtube
+vm210-youtube
+vm211-youtube
+vm212-youtube
+vm213-youtube
+vm214-youtube
+vm215-youtube
+vm216-youtube
+vm221-youtube
+vm224-youtube
+vm226-youtube
+vm227-youtube
+=== pack source 243 ===
+-rw-r--r--@ 1 edgardelacruz  staff  2286565 Nov 25 16:59 /Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/vm243.mp4
+duration=28.550000
+size=2286565
+=== disk ===
+/dev/disk3s5   1.8Ti   1.8Ti    16Gi   100%     11M  167M    6%   /System/Volumes/Data
+Wed Dec  9 10:27:22 EST 2026
+
+```
+
+Command completed in 200 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1159 assistant] (tool call Shell) command: echo '=== queue ==='
+cat ~/tmp/vm-posts/fresh-photos/queue.json
+echo
+echo '=== renderer parents ==='
+ps -axo pid,ppid,lstart,command | awk '/Google Chrome Helper \(Aperitif Renderer\)/ && !/awk/ {print $1,$2,$4,$5,$6}' | tail -6
+echo '=== attach scripts ==='
+echo '--- attach.js ---'; cat ~/tmp/vm-posts/retry-20261209-gbot/attach.js
+echo '--- run.scpt ---'; cat ~/tmp/vm-posts/retry-20261209-gbot/run.scpt
+echo '--- clicktxt ---'; cat ~/tmp/vm-posts/retry-20261209-gbot/clicktxt.sh
+echo '=== ext_post header ==='
+sed -n '1,60p' ~/tmp/vm-posts/vmb-run-20261205/ext_post.py
+echo '=== audit mtime ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl ~/tmp/vm-posts/retry-20261209-gbot/RETRY-20261209.md
+date
+
+description: Inspect queue, Chrome renderer, and post scripts
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1160 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== queue ===
+{
+ "x": [
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  218,
+  221,
+  224,
+  226,
+  227,
+  228,
+  229,
+  230,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  241,
+  243,
+  245,
+  246,
+  247,
+  248
+ ],
+ "facebook": [
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  218,
+  221,
+  224,
+  226,
+  227,
+  228,
+  229,
+  230,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  241,
+  243,
+  245,
+  246,
+  247,
+  248,
+  249
+ ],
+ "instagram_pure_atheologist": [
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  218,
+  221,
+  224,
+  226,
+  227,
+  228,
+  229,
+  230,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  241,
+  243
+ ],
+ "youtube": [
+  191,
+  192,
+  193,
+  194,
+  196,
+  197,
+  198,
+  199,
+  200,
+  201,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  218,
+  221,
+  224,
+  226,
+  227,
+  228,
+  229
+ ]
+}
+=== renderer parents ===
+40659 32002 Dec 9 10:15:18
+44558 32002 Dec 9 10:17:01
+45387 32002 Dec 9 10:17:41
+45409 32002 Dec 9 10:17:45
+55364 32002 Dec 9 10:24:45
+59569 32002 Dec 9 10:27:02
+=== attach scripts ===
+--- attach.js ---
+(function(){var b=atob(window.__vmb.join(''));var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var f=new File([u],'vm239_facebook_fresh.mp4',{type:'video/mp4',lastModified:Date.now()});
+var inp=document.querySelector('input[type=file]');var dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;
+inp.dispatchEvent(new Event('change',{bubbles:true}));return 'size='+f.size+' files='+inp.files.length;})()
+--- run.scpt ---
+on run argv
+set p to item 1 of argv
+set js to read (POSIX file p) as «class utf8»
+tell application "Google Chrome"
+set t to (first tab of window 1 whose id is 1819203880)
+return execute t javascript js
+end tell
+end run
+--- clicktxt ---
+#!/bin/bash
+# usage: clicktxt.sh "Label"
+cat > /tmp/gb[... 2275 chars omitted; call ReadTranscript(in="8
+
+[1161 assistant] (tool call Shell) command: echo '=== caption files 243 ==='
+find ~/tmp/vm-posts -type d -name 'pos243' -print 2>/dev/null
+find ~/tmp/vm-posts -type d -name '*243*' -print 2>/dev/null | awk '!/photo-pool/ && !/past_frames/'
+echo '=== facebook captions near ==='
+ls ~/tmp/vm-posts/fresh-photos/videos/vm241-facebook/ ~/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/
+echo '=== engine packs ==='
+ls -d ~/Desktop/AGNG-Posting/* 2>/dev/null | head
+find ~/Desktop/AGNG-Posting -maxdepth 3 -type d -name 'pos243' -print 2>/dev/null | head
+echo '=== scenes 243 ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+for name in ["scenes.json","scenes_fast.json"]:
+    p=Path.home()/"tmp/vm-posts/fresh-photos"/name
+    if not p.exists():
+        print(name, "missing"); continue
+    d=json.loads(p.read_text())
+    print(name, "243", d.get("243"))
+PY
+echo '=== plan keys around facebook 243 ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=json.loads((Path.home()/"tmp/vm-posts/fresh-photos/plan.json").read_text())
+for k in sorted(p, key=lambda s: (int(s.split(':')[0]), s)):
+    m=int(k.split(':')[0])
+    if m>=240:
+        v=p[k]
+        print(k, v.get('theme'), v.get('uuid'), v.get('scene'))
+PY
+date
+
+description: Find memo 243 caption and photo plan
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1162 tool] (tool result Shell, 2216 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== caption files 243 ===
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm243-instagram
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243
+=== facebook captions near ===
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm241-facebook/:
+photo.jpg
+vm241_facebook_fresh.mp4
+vm241_facebook_fresh.mp4.photo.json
+
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/:
+frame_mid.jpg
+vm241_facebook_fresh.mp4
+vm241_facebook_fresh.mp4.photo.json
+=== engine packs ===
+/Users/edgardelacruz/Desktop/AGNG-Posting/README.md
+/Users/edgardelacruz/Desktop/AGNG-Posting/agng_core.py
+/Users/edgardelacruz/Desktop/AGNG-Posting/agng_core.py.bak-vm-include-20261125-211551
+/Users/edgardelacruz/Desktop/AGNG-Posting/agng_dispatch.py
+/Users/edgardelacruz/Desktop/AGNG-Posting/agng_dispatch.py.orig-20261205T1211-bsky401
+/Users/edgardelacruz/Desktop/AGNG-Posting/agng_placement.py
+/Users/edgardelacruz/Desktop/AGNG-Posting/app.py
+/Users/edgardelacruz/Desktop/AGNG-Posting/config
+/Users/edgardelacruz/Desktop/AGNG-Posting/continuations
+/Users/edgardelacruz/Desktop/AGNG-Posting/data
+=== scenes 243 ===
+scenes.json 243 {'best': 'things', 'art': 'abstract expressionist painting', 'people': 'man with frustrated expression', 'places': 'dark highway at night', 'things': 'cracked smartphone screen', 'model': 'llama3.3:70b-32k'}
+scenes_fast.json missing
+=== plan keys around facebook 243 ===
+241:facebook art 44E07929-97F9-4155-9331-D0BB3A01EE5A dark abstract painting
+243:instagram_pure_atheologist art 09923CC9-054C-4CCF-BCC8-A441BB8E36CF man with frustrated expression
+245:x art 1F6A0C46-AF15-4EE7-BE03-313204BBA66B stormy Paris street
+246:x things 4E0E1C6C-41A3-4367-A29E-40D7EFC6942D Bird dropping on sidewalk
+247:x art 6B78D318-345D-47CE-B181-0B8093E54D03 Man alone in a dirty alley
+248:x things E6A3C5BC-9A62-4DDE-88BD-6B7780D5978
+
+[1163 assistant] (tool call Shell) command: echo '=== pos243 captions ==='
+for f in ~/tmp/vm-posts/pack-more/batch/pos243/*; do echo "-- $f"; cat "$f"; echo; done
+echo '=== find full.txt 243 ==='
+find ~/tmp/vm-posts ~/Desktop/voice-memo-bot -name 'full.txt' -path '*243*' -print 2>/dev/null | head
+find ~/Desktop/AGNG-Posting -name 'full.txt' -path '*243*' -print 2>/dev/null | head
+echo '=== transcripts ==='
+ls ~/Desktop/voice-memo-bot/data | head -40
+
+description: Read memo 243 caption sources
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1164 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Error: Command failed to spawn: cannot decode field agent.v1.ShellStreamStdout.data from JSON: string: invalid UTF8
+</cursor_untrusted_data_1337>
+
+[1165 assistant] (tool call Shell) command: python3 - << 'PY'
+from pathlib import Path
+d=Path.home()/"tmp/vm-posts/pack-more/batch/pos243"
+for f in sorted(d.iterdir()):
+    print("--", f.name, f.stat().st_size)
+    if f.suffix.lower() in {".txt", ".json", ".md"}:
+        b=f.read_bytes()
+        print(b.decode("utf-8", errors="replace"))
+PY
+echo '=== search captions ==='
+python3 - << 'PY'
+import os
+roots=[Path for Path in []]
+from pathlib import Path
+hits=[]
+for root in [Path.home()/"tmp/vm-posts", Path.home()/"Desktop/voice-memo-bot", Path.home()/"Desktop/AGNG-Posting"]:
+    for dirpath, dirnames, filenames in os.walk(root):
+        # skip huge pools
+        if "photo-pool" in dirpath or "past_frames" in dirpath or ".git" in dirpath or "node_modules" in dirpath:
+            dirnames[:] = []
+            continue
+        if "243" in dirpath:
+            for fn in filenames:
+                if fn.endswith((".txt",".json",".md")):
+                    hits.append(os.path.join(dirpath, fn))
+print("hits", len(hits))
+for h in hits[:40]:
+    print(h)
+PY
+
+description: Read memo 243 captions safely
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1166 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-- ig.txt 228
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+
+-- part01.txt 228
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+
+-- vm243.mp4 2286565
+-- x.txt 228
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+
+=== search captions ===
+hits 64
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4.photo.json
+/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm243-instagram/vm243_instagram_fresh.mp4.photo.json
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/x.txt
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/ig.txt
+/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos243/part01.txt
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/ext_job.json
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/truth.txt
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/prompt.txt
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/x.txt
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/yt_desc.txt
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist/bsky_part01.txt
+/Users/edgardelacruz/Desktop/AGNG-Posting/stat[... 844 chars omitted; call ReadTranscript(in="8a
+
+[1167 assistant] (tool call Shell) command: python3 - << 'PY'
+from pathlib import Path
+base=Path.home()/"Desktop/AGNG-Posting/state/runs/20261208T130727-vm243-instagram_pure_atheologist"
+print("=== full.txt ===")
+print((base/"full.txt").read_text(errors="replace"))
+print("=== job.json ===")
+print((base/"job.json").read_text(errors="replace")[:1500])
+print("=== ext_job ===")
+print((base/"ext_job.json").read_text(errors="replace")[:1500])
+PY
+echo '=== ledger 243 ==='
+python3 - << 'PY'
+import json
+from pathlib import Path
+for line in (Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl").open():
+    r=json.loads(line)
+    if r.get("memo") in (243,"243"):
+        print(r.get("ts_et"), r.get("event"), r.get("platform"), r.get("url"), r.get("video_bytes"))
+PY
+echo '=== chrome / audit now ==='
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+ls -lt ~/tmp/vm-posts/retry-20261209-gbot | head -3
+date
+
+description: Check memo 243 caption and posting status
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1168 tool] (tool result Shell, 2748 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== full.txt ===
+You need to be stupid! You don't understand! Otherwise, you are not stupid! Like a scary screen of the day, or a scary screen of the day, or a scary screen of the day! You could not be driving slower.
+
+Voice memo, May 20, 2019.
+

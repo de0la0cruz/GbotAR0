@@ -1,0 +1,106 @@
+AGNG MAGIC / TET HOLO ARCHIVE — v0.2.0
+2026-10-29 · Private local prototype · Owner review only
+
+WHAT IS IN THIS PACKAGE
+A versioned extension of the earlier Holo Archive, not a replacement controller.
+The encrypted vault preserves all 65 inherited files byte-for-byte and adds four
+files: the supplied X1 transcription, a bounded research note, and nine original
+starter essays in readable and structured forms. The original Mini corpus was
+not accessed. No million/billion essay job has been created. No model weights
+are bundled, downloaded, trained or installed.
+
+START READING
+Extract the ZIP. On a Mac with Python 3, in the extracted directory run:
+  python3 launch_local.py
+The launcher binds only 127.0.0.1 and opens the app. Control-C stops the launcher.
+Or open index.html directly in a compatible current browser; local-model mode
+requires the loopback launcher, and some file previews do not run JavaScript.
+
+Use the EXISTING AGNG_HoloArchive_RECOVERY_KEY.txt from the earlier package,
+first line only. This revision deliberately retains compatibility with that key.
+The key is not included here. Missing key: reading the encrypted snapshot is
+blocked, but Explore a sample is available. No password reset bypass exists.
+
+Unlock, choose Magic, and read the nine essays. Source-label buttons open the
+original Tree3 or X1 text. Play orbit animates a visual metaphor, not a brain.
+Notes/imports/generated drafts remain in browser memory. Export encrypted copy
+before closing. A lock does not make unsaved work durable. Use Custody -> Export
+with new passphrase before long-term storage; the earlier key was delivered in
+the same chat, not through an independent secure channel. Older copies keep
+using their older key. Keep recovery material outside the ZIP and iCloud package.
+
+OPTIONAL LOCAL MODEL — DISABLED BY DEFAULT
+This adapter targets an ALREADY INSTALLED local llama3.3:70b model through
+Ollama at 127.0.0.1:11434. The current model registry reports approximately
+43 GB of quantized weights (70.6B, Q4_K_M). Runtime requires additional memory.
+Reported 94 GB hardware has not been verified. Exact chip, memory pressure,
+context length and local performance must be checked on the Studio.
+
+Do not treat model inference as training a new 70/80B model. It is not training.
+Read the model license and official installation documentation before choosing
+to download its large weights. This package does not perform that download.
+
+Before enabling inference, independently verify:
+- Ollama is installed, local model weights are present and its digest is known.
+- The daemon is in local-only mode, with cloud features disabled. Official docs:
+  https://docs.ollama.com/faq
+  OLLAMA_NO_CLOUD=1 is the documented environment setting. An environment
+  variable in the app shell does not reconfigure an already-running daemon.
+- The daemon listens only on loopback; no cloud forwarding or external plug-ins.
+- You accept local processing of the exact displayed source packet.
+- There is adequate free memory/disk and a bounded resource allocation.
+
+For a separate foreground daemon, after existing services are understood:
+  OLLAMA_NO_CLOUD=1 OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NUM_PARALLEL=1 OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+Do not start a conflicting second daemon or expose a network-wide host.
+Use ollama list and ollama ps to inspect local weights and memory placement.
+
+Then explicitly start:
+  python3 launch_local.py --enable-local-model --local-only-confirmed
+The confirmation flag is your assertion of the above checks, not a proof supplied
+by the app. A loopback server can itself be misconfigured; inspect it first.
+
+In Magic: Check local adapter -> edit question -> Preview source packet ->
+consent to local processing -> Generate one draft. The X1 journal is excluded
+from inference unless its checkbox is selected. No other archive content is
+sent automatically. The adapter allows one active request, three attempts per
+server process, 8,192 context tokens and 1,024 output tokens per request. There
+is a 600-second absolute cap and a 60-second socket inactivity timeout. Requests
+are not queued. There is no automatic retry, provider fallback or continuation.
+
+Stop closes the adapter request and discards any arriving response. Local runtime
+compute may take time to settle; the app does not certify idleness. Confirm in
+the runtime. Lock cancels pending generation and clears visible source/output
+panels. This is not forensic memory erasure. Ctrl-C ends the local launcher.
+
+Drafts can contain errors or invented references. Label checks are mechanical,
+not semantic acceptance. Keep draft in encrypted workspace and then export.
+No live model output is automatically canonical or inserted into provider rotation.
+
+SOURCE/PRIVACY BOUNDARY
+No cloud AI, remote fonts, analytics, blockchain, wallet, quantum hardware, private
+person lookup or hidden desktop access is supplied. Satoshi is an essay-record
+label only. T3 is a project label, not an executable TREE(3) count. The app never
+reads other files unless selected by you. HoloGod and HoloBrain are UI names.
+No consciousness capture, upload, clinical treatment, or supernatural access.
+
+DELIVERY
+No Studio installation, Mini copy, iCloud upload/sync, SC0 injection, S13/S26
+execution, GitTree push, or canon admission has occurred. Copy the extracted app
+to a NEW versioned folder outside SOURCE only after confirming its destination.
+The ZIP can be placed in an authorized iCloud Documents folder, but placement
+and remote synchronization need separate checks. The recovery key must remain
+separate. Use the supplied file manifest and independent destination readback.
+
+TESTS
+See TEST_REPORT.json for exact scopes. This environment blocks normal browser
+navigation. A DOM harness is not a normal Studio/Safari acceptance run. Node
+WebCrypto tests, HTTP adapter tests with a mock local runtime, and UI harness
+checks are distinct. No actual 70B generation or hardware fit test occurred.
+This is not independently security-audited software.
+
+OFFICIAL REFERENCES (checked 2026-10-29)
+https://ollama.com/library/llama3.3:70b
+https://docs.ollama.com/api/generate
+https://docs.ollama.com/faq
+https://pubmed.ncbi.nlm.nih.gov/18693130/ (abstract only)

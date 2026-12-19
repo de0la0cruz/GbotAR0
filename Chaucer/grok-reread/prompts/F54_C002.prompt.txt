@@ -1,0 +1,228 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/relay.jsonl
+CHUNK 2 of 2 (id F54_C002)
+
+<<<EXCERPT
+[22 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+{"label":"agent \"GbotE1 · Email\" (1054bab7-d3b2-4d5e-a8e5-4d160be697b5)","projection":"full","messages":[{"role":"tool","content":[{"type":"tool_result","tool_use_id":"toolu_01Bp8eKeh3Qmi8dbNbr4K1kX","name":"UpdateRoutine","result":"<cursor_untrusted_data_redacted source=\"UpdateRoutine\">\nPaused routine \"Zoom-link watcher for interviews\" (id zoom-link-watcher-for-interviews).\nReason recorded: user_asked. Note for the owner: Edgar said on his 7:52 PM call (relayed) that he doesn't want this watcher. It's paused, not deleted.\n</cursor_untrusted_data_redacted>"}],"position":1508},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_012J5qVRxqqov2XjoUzgALHz","name":"SendToAgent","input":{"target_id":"3995d7b1-122f-4cc4-bf5c-62affc0f9dfa","priority":true,"message":"GbotE1 · Email: the Zoom-link interview watcher is paused, not deleted, so nothing is running."}}],"position":1509},{"role":"tool","content":[{"type":"tool_result","tool_use_id":"toolu_012J5qVRxqqov2XjoUzgALHz","name":"SendToAgent","result":"<cursor_untrusted_data_redacted source=\"SendToAgent\">\nSent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.\n</cursor_untrusted_data_redacted>"}],"position":1510},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01CyP6FN79rRLX5GisfbKfmg","name":"SendToUser","input":{"content":"I've paused the Zoom-link interview watcher. It's not deleted, so I can turn it back on if you ever want it. Nothing else is running on my side.","end_turn":true}}],"position":1511},{"role":"tool","content":[{"type":"tool_result","tool_use_id":"toolu_01CyP6FN79rRLX5GisfbKfmg","name":"SendToUser","result":"<cursor_untrusted_data_redacted source=\"SendToUser\">\nMessage sent to user. (id: t47s404)\n</cursor_untrusted_data_redacted>"}],"position":1512}],"first":1508,"end":1513,"total":1513,"hasMore":true,"nextBefore":1508}
+[cells[10]]
+</cursor_untrusted_data_1337>
+
+[23 tool] (tool result TS, 4085 bytes, first 2 KB) <cursor_untrusted_data_1337 source="TS">
+===== Capp0 Cursor audit watch routine
+- 2026-11-20 2026-11-19 9:14 PM ET Capp0+Cursor audit watch (capp0-cursor-audit-watch / de285b41): Mini reachable via ec55850d (Edgars-Mac-mini.local; ListMachines Mini+Studio connected=true at start and at close; hostname unknown3249AD9DABCF 21:10:02 EST, also 21:10:42 / 21:10:51 / 21:10:52 / 21:11:49 / 21:11:50 / 21:13:07 / 21:13:51 and 21:14:06 EST, LocalHostName Edgars-Mac-mini; ComputerName Edgar’s Mac mini; HostName not set). Scheduled look after the 21:05:22 digest. Routine fired 9:07:58 PM ET (2026-1
+- 2026-11-19 2026-11-19 6:28 PM ET Capp0+Cursor audit watch (capp0-cursor-audit-watch / de285b41): Mini reachable via ec55850d (Edgars-Mac-mini.local; ListMachines Mini+Studio connected=true at start and at close; hostname unknown3249AD9DABCF 18:24:48 EST, also 18:25:02 / 18:25:13 / 18:25:43 / 18:25:47 / 18:25:57 / 18:26:38 / 18:26:57 / 18:27:25 / 18:28:39 and 18:28:49 EST, LocalHostName Edgars-Mac-mini; ComputerName Edgar’s Mac mini; HostName not set). Scheduled look after the 18:17:13 digest. Routine fired
+- 2026-11-19 2026-11-19 5:06 PM ET Capp0+Cursor audit watch (capp0-cursor-audit-watch / de285b41): Mini reachable via ec55850d (Edgars-Mac-mini.local; ListMachines Mini+Studio connected=true at start and at close; hostname unknown3249AD9DABCF 17:01:19 EST, also 17:01:42 / 17:02:04 / 17:02:12 / 17:02:33 / 17:03:26 / 17:03:44 / 17:04:12 and 17:06:39 EST, LocalHostName Edgars-Mac-mini; ComputerName Edgar’s Mac mini; HostName not set). Scheduled look after the 16:58:34 digest. Routine fired 5:00:49 PM ET (2026-1
+- 2026-11-19 2026-11-19 3:09 PM ET Capp0+Cursor audit watch (capp0-cursor-audit-watch / de285b41): Mini reachable via ec55850d (Edgars-Mac-mini.local; ListMachines Mini+Studio connected=true at start and at close; hostname unknown3249AD9DABCF 15:07:08 EST, also 15:07:41 / 15:07:53 / 15:07:54 / 15:08:07 / 15:08:09 / 15:08:10 / 15:08:42 / 15:08:53 and 15:09:15 EST, LocalHostN[... 3384 chars omitted; call ReadTranscript(posit
+
+[24 assistant] (tool call TS) code: import { shell } from "bot/box";
+const r = await shell({ command: "cd /home/box/sand-data/agents/3995d7b1-122f-4cc4-bf5c-62affc0f9dfa; sqlite3 store.db '.tables' 2>&1; find / -xdev \\( -path /proc -o -path /sys \\) -prune -o -type d \\( -iname '*automation*' -o -iname '*routine*' \\) -print 2>/dev/null | grep -v managed-skills | head -30" });
+console.log(r.stdout);
+
+[25 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+--: line 1: sqlite3: command not found
+/usr/local/go/src/runtime/testdata/testgoroutineleakprofile
+/usr/local/go/src/cmd/vendor/golang.org/x/tools/go/analysis/passes/testinggoroutine
+/usr/local/lib/python3.13/dist-packages/numpy/f2py/tests/src/routines
+/usr/lib/python3/dist-packages/numpy/f2py/tests/src/routines
+[kept] r
+[cells[12]]
+</cursor_untrusted_data_1337>
+
+[26 assistant] (tool call TS) code: import { shell } from "bot/box";
+const r = await shell({ command: "cd /home/box/sand-data/agents/3995d7b1-122f-4cc4-bf5c-62affc0f9dfa; python3 - <<'PY'\nimport sqlite3\nfor db in ['store.db','conversation-blobs.db']:\n    c=sqlite3.connect(f'file:{db}?mode=ro',uri=True)\n    print(db,[r[0] for r in c.execute(\"select name from sqlite_master where type='table'\")])\nPY\nls /workspace | grep -i -E 'routine|handover|paus' ; ls /cursor/stores/store-eca8aed8-4663-4e39-8279-63a95a7d3a60 -R | head -30" });
+console.log(r.stdout);
+
+[27 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+store.db ['kv', 'blobs', 'transcript_entries', 'automation_completion_inbox']
+conversation-blobs.db ['blobs']
+relay-routines-20261215.txt
+/cursor/stores/store-eca8aed8-4663-4e39-8279-63a95a7d3a60:
+front-run-chase
+grok-bot
+pending-overrides
+
+/cursor/stores/store-eca8aed8-4663-4e39-8279-63a95a7d3a60/front-run-chase:
+CHASE_JOURNAL.jsonl
+LAST_CHASE_BOX_POINTER.json
+LAST_CHASE_BOX_POINTER.json.sha256
+LAST_CHASE_DIGEST
+LAST_CHASE_DIGEST.RECONNECT_HEALTHY_SILENCE_UNCHANGED_MATCH.20261104T202025Z.v1.json
+LAST_CHASE_DIGEST.RECONNECT_HEALTHY_SILENCE_UNCHANGED_MATCH.20261106T200031Z.v1.json
+LAST_CHASE_DIGEST.RECONNECT_HEALTHY_SILENCE_UNCHANGED_MATCH.20261106T200031Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20261106T192833Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20261106T192833Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261016T113200Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261016T113200Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261016T133720Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261016T133720Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261016T142605Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261016T142605Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261017T002101Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261017T174258Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261017T174258Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261017T205747Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261019T004944Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261105T035716Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261105T035716Z.v1.json.sha256
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261105T194623Z.v1.json
+LAST_CHASE_DIGEST.SILENCE_UNCHANGED_MATCH.20261105T194623Z.v1.json.sha256
+[kept] r
+[cells[13]]
+</cursor_untrusted_data_1337>
+
+[28 assistant] (tool call TS) code: import { shell } from "bot/box";
+const r = await shell({ command: "cd /home/box/sand-data/agents/3995d7b1-122f-4cc4-bf5c-62affc0f9dfa; python3 - <<'PY'\nimport sqlite3\nc=sqlite3.connect('file:store.db?mode=ro',uri=True)\nprint(c.execute(\"select sql from sqlite_master where name='transcript_entries'\").fetchone())\nprint(c.execute(\"select count(*) from transcript_entries\").fetchone())\nfor row in c.execute(\"select key from kv limit 50\"): print(row)\nPY" });
+console.log(r.stdout);
+
+[29 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+('CREATE TABLE transcript_entries (\n  seq INTEGER PRIMARY KEY,\n  id TEXT NOT NULL UNIQUE,\n  entry TEXT NOT NULL\n) STRICT',)
+(10801,)
+('agentProfilePromptSnapshot',)
+('conversationPartners',)
+('hiddenEntryRepairVersion',)
+('lastTurnSettlement',)
+('memoryPromptSnapshot',)
+('metadata',)
+('origin',)
+('promptPrefixSnapshot',)
+('promptSectionSnapshots',)
+('requestIds',)
+('staleRootCleanupVersion',)
+('unreadState',)
+[kept] r
+[cells[14]]
+</cursor_untrusted_data_1337>
+
+[30 assistant] (tool call TS) code: import { shell } from "bot/box";
+const r = await shell({ command: "mkdir -p /workspace/handover-20261216 && cd /workspace/handover-20261216 && python3 - <<'PY'\nimport sqlite3\nc=sqlite3.connect('file:/home/box/sand-data/agents/3995d7b1-122f-4cc4-bf5c-62affc0f9dfa/store.db?mode=ro',uri=True)\nrows=c.execute(\"select seq, entry from transcript_entries order by seq\").fetchall()\nprint(len(rows))\nhits=[(s,e) for s,e in rows if 'ListRoutines' in e]\nprint('list hits', len(hits))\ncr=[(s,e) for s,e in rows if 'CreateRoutine' in e or '\"prompt\"' in e and 'routine' in e.lower()]\nprint('create', len(cr))\nprint(rows[-1][1][:300])\nPY" });
+console.log(r.stdout);
+
+[31 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+10801
+list hits 0
+create 2
+{"kind":"send-message","id":"t2191s1","message":{"type":"text","content":"Face · MATCH Owner YES stamped `1d464d1d…` (`OWNER_DECISION_B6_ONLY_CONTEXT_CONTRACT_SUCCESSOR.20260914T235004Z`) · IR.C0.`235004Z` body `54c4cc3a…` on pane `5EEDAC42…` — **queued** (C0 mid-tool; submit after next tool / esc)
+[kept] r
+[cells[15]]
+</cursor_untrusted_data_1337>
+
+[32 assistant] (tool call TS) code: import { searchTranscripts } from "bot/memory";
+try { const r = await searchTranscripts({ query: "bluesky crosspost watch", limit: 3 }); console.log(JSON.stringify(r).slice(0,1500)); } catch (e) { console.log("ERR", String(e)); }
+
+[32 assistant] (tool call TS) code: import { readTranscript } from "bot/memory";
+const r = await readTranscript({ limit: 3 });
+console.log(r.label, (r as any).total, r.first, r.end);
+
+[33 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+ERR ToolError: This session has no record of what was said to read.
+[cells[16]]
+</cursor_untrusted_data_1337>
+
+[34 tool] (tool result TS, 2977 bytes, first 2 KB) <cursor_untrusted_data_1337 source="TS">
+[stderr]
+The cell did not run. Fix these type errors first:
+cell:3:42 - error TS2339: Property 'first' does not exist on type 'ReadTranscriptOutput'.
+  Property 'first' does not exist on type '{ label: string; position: number; speaker?: string | undefined; text: string; charStart: number; charEnd: number; totalChars: number; hasMore: boolean; nextCharOffset?: number | undefined; }'.
+cell:3:51 - error TS2339: Property 'end' does not exist on type 'ReadTranscriptOutput'.
+  Property 'end' does not exist on type '{ label: string; position: number; speaker?: string | undefined; text: string; charStart: number; charEnd: number; totalChars: number; hasMore: boolean; nextCharOffset?: number | undefined; }'.
+
+What these errors involve:
+if ("first" in r) { /* here r has first */ }
+if ("end" in r) { /* here r has end */ }
+// bot/memory
+export type ReadTranscriptOutput = {
+  /** Which transcript was read. */
+  label: string;
+  /** full includes reasoning and tool calls; messages and spoken include only what was said. */
+  projection: "full" | "messages" | "spoken";
+  /** Messages in this window, oldest first. */
+  messages: {
+    role: string;
+    position?: number;
+    speaker?: string;
+    speakerId?: string;
+    speakerPlatformId?: string;
+    content: ({
+      type: "text";
+      text: string;
+    } | {
+      type: "thinking";
+      thinking: string;
+    } | {
+      type: "tool_use";
+      id?: string;
+      name: string;
+      input: unknown;
+    } | {
+      type: "tool_result";
+      tool_use_id?: string;
+      name: string;
+      result: unknown;
+    })[];
+  }[];
+  /** First message position in this window. */
+  first: number;
+  /** Exclusive end position of this window. */
+  end: number;
+  /** Total messages in the transcript, when known. */
+  total?: number;
+  /** Whether older messages remain before this page. */
+  hasMore: boolean;
+  /** Set when older messages remain; pass as before to page older. */
+  nextBefore?: number;
+  /** Pass as around (with the same in and limit)
+
+[35 assistant] (tool call TS) code: import { readTranscript } from "bot/memory";
+const r = await readTranscript({ in: "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", limit: 400 });
+if (!("messages" in r)) throw new Error("x");
+console.log(r.label, r.total, r.first, r.end);
+const names = new Map<string, number>();
+const texts: string[] = [];
+for (const m of r.messages) for (const c of m.content) {
+  if (c.type === "tool_use") names.set(c.name, (names.get(c.name) ?? 0) + 1);
+  let s = JSON.stringify(c);
+  texts.push(s);
+}
+console.log([...names.entries()]);
+const all = texts.join("\n");
+await import("fs"); // just check?
+
+[36 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+[stderr]
+The cell did not run. Fix these type errors first:
+cell:14:14 - error TS2591: Cannot find module 'fs'. This run can import: bot/box, bot/decision, bot/display, bot/email, bot/files, bot/http, bot/lsp, bot/media, bot/memory, bot/pages, bot/support, bot/travel, bot/web, connectors/cursor-github, connectors/cursor-origin, connectors/user-agentmail, connectors/user-aikido, connectors/user-apify, connectors/user-aws-knowledge-mcp-server, connectors/user-buffer, connectors/user-canva, connectors/user-canva-xai, connectors/user-cloudflare, connectors/user-coinbase-xai, connectors/user-composio, connectors/user-context, connectors/user-context7, connectors/user-ddg-search, connectors/user-dropbox, connectors/user-finance-xai, connectors/user-firebase, connectors/user-github-xai, connectors/user-gmail-xai, connectors/user-google-drive, connectors/user-google-drive-xai, connectors/user-notion, connectors/user-notion-xai, connectors/user-opensearch-mcp-server, connectors/user-supabase, connectors/user-vercel, connectors/user-x, connectors/user-x-ads-xai, connectors/x.
+</cursor_untrusted_data_1337>
+
+[37 assistant] (tool call TS) code: import { readTranscript } from "bot/memory";
+import { writeFile } from "bot/box";
+const r = await readTranscript({ in: "3995d7b1-122f-4cc4-bf5c-62affc0f9dfa", limit: 400 });
+if (!("messages" in r)) throw new Error("x");
+console.log(r.label, r.total, r.first, r.end);
+const names = new Map<string, number>();
+const out: string[] = [];
+for (const m of r.messages) for (const c of m.content) {
+  if (c.type === "tool_use") names.set(c.name, (names.get(c.name) ?? 0) + 1);
+  out.push(`[${m.position} ${m.role}] ` + JSON.stringify(c));
+}
+await writeFile({ path: "/workspace/handover-20261216/relay-tail.jsonl", contents: out.join("\n") });
+console.log([...names.entries()]);
+
+[38 tool] (tool result TS) <cursor_untrusted_data_1337 source="TS">
+[stderr]
+Error: Invalid arguments:
+limit: Too big: expected number to be <=200
+    at async cell:///cells/17.js:3:11
+[cells[17]]
+</cursor_untrusted_data_1337>
+EXCERPT>>>

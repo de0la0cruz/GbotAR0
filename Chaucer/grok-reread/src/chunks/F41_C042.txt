@@ -1,0 +1,747 @@
+[1608 assistant] (tool call Shell, 4572 bytes, first 2 KB) {"command":"python3 - << 'PY'\nimport json\nfrom pathlib import Path\nfrom datetime import datetime\nhome=Path.home()\naudit=home/\"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl\"\nrows=[json.loads(l) for l in audit.read_text().splitlines() if l.strip()]\nif any(o.get(\"memo\")==246 and o.get(\"platform\")==\"facebook\" and o.get(\"url\") for o in rows):\n    raise SystemExit(\"already recorded, not appending\")\nrec={\n  \"ts_et\":\"2026-12-09 10:57 AM ET\",\n  \"event\":\"posted\",\n  \"memo\":246,\n  \"platform\":\"facebook\",\n  \"url\":\"https://www.facebook.com/reel/1222932273609161\",\n  \"run_id\":\"20261209T105412-vm246-facebook\",\n  \"driver\":\"chrome_applescript_gbot\",\n  \"note\":\"posted 2026-12-09 10:54:12 AM ET click via AppleScript-driven Edgar's Google Chrome (Default profile, AntiGod NotGod); fresh Facebook render in vmb1-fb246-20261209 sha256 597b8687bc860c2e13473d52e80757e17113e8963493a8f4c8eb49058e0d6497; public og:title is the memo 246 caption and includes 'Voice memo, May 23, 2019.' and the ending 'when it is sung'; page metadata playable duration 331.968 s matches the render; AntiGod NotGod on the reel page; newest tile on the AntiGod reels grid is reel 1222932273609161 ahead of memo 245\",\n  \"posted_from\":\"Mac Studio · adapter chrome_applescript_gbot\",\n  \"video_path\":\"/Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209/vm246_facebook_fresh.mp4\",\n  \"video_source\":\"other: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209\",\n  \"video_bytes\":12146443,\n  \"photo_uuid\":\"DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812\",\n  \"source_audio\":\"Voice Memos: 20190523 192955-1739A748.m4a\",\n  \"photo_theme\":\"art\",\n  \"photo_note\":\"fresh never-used thematic photo for this post (theme art); Picasso landscape; audio copied from the pack video\"\n}\nwith audit.open(\"a\") as f:\n    f.write(json.dumps(rec, ensure_ascii=False)+\"\\n\")\nmd=home/\"Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md\"\nline=\"- 2026-12-09 10:57 AM [... 232 chars omitted; call ReadTranscript(in="8a
+
+[1609 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+appended
+20190523 192955-1739A748.m4a
+ data/vm-posting-audit.jsonl | 1 +
+ docs/VM-POSTING-AUDIT.md    | 1 +
+ 2 files changed, 2 insertions(+)
+[main 871465f] post: vm246 facebook live (append-only)
+ Committer: Edgar de la Cruz <edgardelacruz@Edgars-Mac-Studio.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 2 insertions(+)
+To https://github.com/de0la0cruz/voice-memo-bot.git
+ ! [rejected]        HEAD -> main (fetch first)
+error: failed to push some refs to 'https://github.com/de0la0cruz/voice-memo-bot.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+Wed Dec  9 10:57:29 EST 2026
+
+```
+
+Command completed in 801 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1610 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot
+git fetch origin
+git merge --no-edit origin/main
+git push origin HEAD
+git log -3 --oneline
+git status --short
+date
+
+description: Merge remote audit updates and push memo 246 receipt
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1611 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+From https://github.com/de0la0cruz/voice-memo-bot
+   abba68f..93a1d55  main       -> origin/main
+Merge made by the 'ort' strategy.
+ ledger/cosmos_chain.jsonl | 2 ++
+ 1 file changed, 2 insertions(+)
+To https://github.com/de0la0cruz/voice-memo-bot.git
+   93a1d55..0ad1965  HEAD -> main
+0ad1965 Merge remote-tracking branch 'origin/main'
+871465f post: vm246 facebook live (append-only)
+93a1d55 cosmos: real-time ledger entry (cosmos_rt, 2026-12-09 10:53 ET) [Edgar 2026-12-04 8:19 PM ET]
+ M data/podcast-upload-status.json
+ M data/vm-photo-ledger.jsonl
+ M docs/VM-PHOTO-LEDGER.md
+ M ledger/ollama-steer.jsonl
+?? out-review/
+Wed Dec  9 10:57:33 EST 2026
+
+```
+
+Command completed in 2566 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1612 assistant] (tool call Shell, 2193 bytes, first 2 KB) command: python3 - << 'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+holds={99,166,169,170,176,180,187,202,217,219,220,222,223,225,231,240,242,244,257,258,119}
+by=defaultdict(set)
+latest=[]
+for line in p.read_text().splitlines():
+    if not line.strip():
+        continue
+    o=json.loads(line)
+    m=o.get("memo")
+    plat=o.get("platform")
+    url=o.get("url") or o.get("permalink")
+    if isinstance(m,int) and plat and isinstance(url,str) and url.startswith("http"):
+        by[plat].add(m)
+    if str(o.get("ts_et","")).startswith("2026-12-09"):
+        latest.append((o.get("ts_et"), m, plat, o.get("event"), url))
+print("today rows:")
+for r in latest:
+    print(r)
+plats=["facebook","youtube","bluesky","instagram_pure_atheologist","instagram_edgar.dela.cruz","threads","truthsocial","x"]
+for plat in sorted(by):
+    missing=[]
+    for m in range(109, 320):
+        if m in holds: continue
+        if m not in by[plat]:
+            missing.append(m)
+        if len(missing)>=8: break
+    print(plat, "count", len(by[plat]), "next", missing)
+print("246 platforms", [plat for plat,s in by.items() if 246 in s])
+print("247 platforms", [plat for plat,s in by.items() if 247 in s])
+print("221 platforms", [plat for plat,s in by.items() if 221 in s])
+PY
+echo "=== packs ==="
+ls -la ~/tmp/vm-posts/pack-20261209-vmb1/ | head -40
+echo "=== 247 sources ==="
+ls -la ~/tmp/vm-posts/pack-more/batch/pos247/ 2>/dev/null | head
+echo "=== stops ==="
+ls ~/Desktop/AGNG-Posting/state/control/ 2>/dev/null
+ls ~/Desktop/"Edgar's AI Apps"/AGNG-Posting/state/control/ 2>/dev/null
+echo "=== chrome drivers ==="
+ps -ax -o pid,etime,command | python3 -c '
+import sys
+for l in sys.stdin:
+    if any(k in l.lower() for k in ["chrome_applescript","fbpost","post_fb","vm-posts","lane3","osascript"]) and "Helper" not in l:
+        print(l[:220].rstrip())
+'
+date
+
+description: Find next unposted memos and check posting processes
+machineId: 46e57831-ef46-426d-857d-81572bb
+
+[1613 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+today rows:
+('2026-12-09 10:16 AM ET', 239, 'facebook', 'posted', 'https://www.facebook.com/reel/1979712913441387')
+('2026-12-09 10:24 AM ET', 241, 'facebook', 'posted', 'https://www.facebook.com/reel/1459467499185589')
+('2026-12-09 10:34 AM ET', 243, 'facebook', 'posted', 'https://www.facebook.com/reel/2826543657782882')
+('2026-12-09 10:37 AM ET', 216, 'youtube', 'posted', 'https://youtu.be/KNlHGDPU9MI')
+('2026-12-09 10:45 AM ET', 245, 'facebook', 'posted', 'https://www.facebook.com/reel/1100559236350822')
+('2026-12-09 10:51 AM ET', 218, 'youtube', 'posted', 'https://youtu.be/UJJFKOv_9cs')
+('2026-12-09 10:57 AM ET', 246, 'facebook', 'posted', 'https://www.facebook.com/reel/1222932273609161')
+bluesky count 175 next [141, 155, 205, 247, 248, 249, 250, 251]
+facebook count 230 next [141, 155, 247, 248, 249, 250, 251, 253]
+instagram_edgar.dela.cruz count 127 next [114, 115, 131, 132, 133, 134, 135, 136]
+instagram_pure_atheologist count 217 next [141, 155, 234, 236, 237, 238, 239, 241]
+threads count 151 next [109, 130, 131, 141, 155, 159, 160, 161]
+truthsocial count 105 next [141, 155, 172, 173, 174, 175, 177, 178]
+x count 224 next [141, 155, 241, 243, 245, 246, 247, 248]
+youtube count 206 next [141, 155, 221, 224, 226, 227, 228, 229]
+246 platforms ['bluesky', 'facebook']
+247 platforms []
+221 platforms ['bluesky', 'x', 'instagram_pure_atheologist', 'facebook']
+=== packs ===
+total 840
+drwxr-xr-x@ 20 edgardelacruz  staff     640 Dec  9 10:00 .
+drwxr-xr-x@ 58 edgardelacruz  staff    1856 Dec  9 10:51 ..
+-rw-r--r--@  1 edgardelacruz  staff   12178 Dec  9 09:59 MANIFEST.json
+-rw-r--r--@  1 edgardelacruz  staff    3370 Dec  9 10:00 MANIFEST.md
+-rw-r--r--@  1 edgardelacruz  staff    2925 Dec  9 10:00 NEXT-UNPOSTED-20261209.md
+-rw-r--r--@  1 edgardelacruz  staff  304997 Dec  9 09:59 contact_sheet.jpg
+-rw-r--r--@  1 edgardelacruz  staff  101356 Dec  9 09:59 next-unposted-picture.json
+drwxr-xr-x@  5 e[... 127 chars omitted; call ReadTranscript(in="8a
+
+[1614 assistant] (tool call Shell) command: ls -la ~/tmp/vm-posts/vmb1-fb246-20261209/diag_fb246.py ~/tmp/vm-posts/fresh-photos/fresh_photo.py 2>&1 | head
+echo "=== diag head ==="
+sed -n '1,80p' ~/tmp/vm-posts/vmb1-fb246-20261209/diag_fb246.py
+echo "=== youtube 221 pack ==="
+ls -la ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/
+echo "=== pos221 ==="
+ls -la ~/tmp/vm-posts/pack-more/batch/pos221/ 2>/dev/null
+echo "=== catalog 221 247 ==="
+python3 - << 'PY'
+import csv
+from pathlib import Path
+rows=list(csv.DictReader((Path.home()/"Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv").open()))
+for row in rows:
+    if row["position"] in ("221","247","248"):
+        print(row)
+PY
+date
+
+description: Inspect fresh-render method and next memo sources
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1615 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff  19124 Dec  7 12:57 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_photo.py
+-rw-r--r--@ 1 edgardelacruz  staff   3295 Dec  9 10:51 /Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209/diag_fb246.py
+=== diag head ===
+#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+import numpy as np
+HERE = Path.home() / "tmp/vm-posts/fresh-photos"
+sys.path.insert(0, str(HERE))
+import fresh_photo as F
+uu, E, idx, theme, cat, aes, faces, son = F.load()
+used = {l.strip() for l in open(HERE / "used_uuids.txt") if l.strip()}
+used |= F.tsv_col(HERE / "rejected.tsv")
+used |= F.tsv_col(HERE / "fresh_ledger.tsv", 0, True)
+plan = json.load(open(HERE / "plan.json"))
+reserved = {v["uuid"] for v in plan.values()}
+used |= reserved
+ok = F.eligible(uu, theme, cat, aes, faces, son, used)
+SAFE = ["a photo of a book cover, poster, document, screen, sign or printed text",
+        "a photo of a child, a baby, kids toys or a children's book",
+        "a nude or partly nude human figure in a painting, drawing, sculpture or photo",
+        "a close-up of machine parts, cables, a printer or electronics",
+        "an ordinary photo of a landscape, street, room, object, food, plant, animal or artwork",
+        "a photo of a man", "a shirtless man, bare chest or bare skin, in bed or swimwear"]
+S = F.text_emb(SAFE)
+cands0 = list(ok)
+pr = E[[idx[u] for u in cands0]] @ S.T * 100
+pr = np.exp(pr - pr.max(axis=1, keepdims=True)); pr = pr / pr.sum(axis=1, keepdims=True)
+cands = [u for u, r in zip(cands0, pr) if r[0] < 0.45 and r[1] < 0.25 and r[2] < 0.10 and r[3] < 0.5 and r[6] < 0.10]
+S3 = F.text_emb(["a photo of cannabis, a weed jar, a dab or resin container, a vape cartridge or other drug product",
+                 "a store shelf, retail display rack, gift cards, packaged products or a price tag in a shop",
+                 "a product package, bag, box or bottle with a printed [... 1251 chars omitted; call ReadTranscript(in="8
+
+[1616 assistant] (tool call Shell) command: echo "=== 221 photo json ==="
+cat ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/vm221_youtube_fresh.mp4.photo.json
+echo
+ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_type -of default=nw=1 ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/vm221_youtube_fresh.mp4
+echo "=== yt218 folder ==="
+ls ~/tmp/vm-posts/vmb1-yt218-20261209/
+echo "=== x221 text ==="
+head -c 400 ~/tmp/vm-posts/pack-more/batch/pos221/x.txt; echo
+echo "=== x247 ==="
+cat ~/tmp/vm-posts/pack-more/batch/pos247/x.txt
+echo
+echo "=== length flags 247 ==="
+cat ~/tmp/vm-posts/pack-more/batch/pos247/LENGTH_FLAGS.txt
+
+description: Inspect YouTube 221 pack and memo 247 caption
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1617 tool] (tool result Shell, 3202 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== 221 photo json ===
+{
+ "memo": 221,
+ "platform": "youtube",
+ "photo_uuid": "C368C656-5CF7-4FAE-A6F0-765FB719546C",
+ "theme": "things",
+ "scene": "old vintage guitar",
+ "audio_from": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos221/vm221.mp4",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm221-youtube/vm221_youtube_fresh.mp4",
+ "rendered_et": "2026-12-08 13:02:54 ET",
+ "rule": "fresh never-used thematic photo per post (Edgar 2026-12-06)"
+}
+codec_type=video
+width=1920
+height=1080
+codec_type=audio
+duration=106.700000
+size=4618028
+=== yt218 folder ===
+anyway.js
+anywaystate.js
+attach.js
+chunk0.js
+chunk1.js
+chunk10.js
+chunk11.js
+chunk12.js
+chunk13.js
+chunk14.js
+chunk15.js
+chunk16.js
+chunk17.js
+chunk18.js
+chunk19.js
+chunk2.js
+chunk20.js
+chunk21.js
+chunk22.js
+chunk23.js
+chunk24.js
+chunk25.js
+chunk26.js
+chunk27.js
+chunk28.js
+chunk29.js
+chunk3.js
+chunk30.js
+chunk31.js
+chunk32.js
+chunk33.js
+chunk34.js
+chunk35.js
+chunk36.js
+chunk37.js
+chunk38.js
+chunk39.js
+chunk4.js
+chunk40.js
+chunk41.js
+chunk42.js
+chunk43.js
+chunk44.js
+chunk45.js
+chunk46.js
+chunk47.js
+chunk48.js
+chunk49.js
+chunk5.js
+chunk50.js
+chunk51.js
+chunk52.js
+chunk53.js
+chunk54.js
+chunk55.js
+chunk56.js
+chunk6.js
+chunk7.js
+chunk8.js
+chunk9.js
+clickupload.js
+closedlg.js
+desc.txt
+diag_yt218.py
+dlg.js
+fill.js
+frame_mid.jpg
+next.js
+peek.scpt
+photo.jpg
+public.js
+publish.js
+saveclose.js
+studio.js
+title.txt
+up.js
+vm218_youtube_fresh.mp4
+vm218_youtube_fresh.mp4.photo.json
+ytcheck.js
+ytdlg.js
+ytfiles.js
+ytupload.js
+=== x221 text ===
+El miembro loco, el miembro loco, historia de don Juan de la pierna manca, prodigios de un amante de cuerno hueco, un malentendido a noche nublada, manos grises borrachonas para una híbrida mula bisnieta de mi rey España, franco paterno cínico y hagas profundas al vientre subrayado bajo una especie de amor eterno el tatuaje que Dios impone la personalidad afolado de una hija de Porto nacido en 
+=== x247 ===
+May we wonder what we were once.
+
+[1618 assistant] (tool call Shell) command: UUID=C368C656-5CF7-4FAE-A6F0-765FB719546C
+echo "=== fresh ledger ==="
+grep -n "$UUID" ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv || true
+echo "=== used ledger ==="
+grep -n "$UUID" ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv || true
+echo "=== used uuids ==="
+grep -n "$UUID" ~/tmp/vm-posts/fresh-photos/used_uuids.txt || true
+echo "=== audit ==="
+grep -n "$UUID" ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl || true
+echo "=== plan ==="
+python3 - << 'PY'
+import json
+from pathlib import Path
+plan=json.load(open(Path.home()/"tmp/vm-posts/fresh-photos/plan.json"))
+u="C368C656-5CF7-4FAE-A6F0-765FB719546C"
+for k,v in plan.items():
+    if v.get("uuid")==u:
+        print(k, v)
+print("plan keys sample", list(plan)[:3], "n", len(plan))
+PY
+echo "=== 221 youtube audit ==="
+python3 - << 'PY'
+import json
+from pathlib import Path
+for line in (Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl").read_text().splitlines():
+    o=json.loads(line)
+    if o.get("memo")==221:
+        print(o.get("ts_et"), o.get("platform"), o.get("event"), o.get("url"))
+PY
+
+description: Check whether the YouTube 221 photo was already used
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1618 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/frame_mid.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1619 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== fresh ledger ===
+179:C368C656-5CF7-4FAE-A6F0-765FB719546C	221	youtube	things	2026-12-08 13:02:54 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm221-youtube/vm221_youtube_fresh.mp4
+=== used ledger ===
+354:221	C368C656-5CF7-4FAE-A6F0-765FB719546C	/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/C368C656-5CF7-4FAE-A6F0-765FB719546C.jpg	2026-12-08 13:02:54 ET	fresh per-post pick platform=youtube theme=things (never reuse)
+=== used uuids ===
+=== audit ===
+=== plan ===
+221:youtube {'memo': 221, 'platform': 'youtube', 'theme': 'things', 'wanted_theme': 'things', 'scene': 'old vintage guitar', 'uuid': 'C368C656-5CF7-4FAE-A6F0-765FB719546C', 'score': 0.164, 'jpeg': '/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/C368C656-5CF7-4FAE-A6F0-765FB719546C.jpg', 'planned_et': '2026-12-07 13:00:43 ET', 'src': 'widen2'}
+plan keys sample ['194:x', '196:x', '194:instagram_pure_atheologist'] n 159
+=== 221 youtube audit ===
+2026-12-05 12:04 PM ET bluesky posted https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wrypoaal2u
+2026-12-05 12:17 PM ET bluesky provenance https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wrypoaal2u
+2026-12-07 1:15 PM ET facebook posted https://www.facebook.com/reel/1672680000990798
+2026-12-07 1:26 PM ET x posted https://x.com/pornotheologist/status/2130005313872863248
+2026-12-08 7:14 AM ET instagram_pure_atheologist posted https://www.instagram.com/reel/Dgr-mGlMf-y/
+
+```
+
+Command completed in 127 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1620 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/frame_mid.jpg
+</cursor_untrusted_data_1337>
+
+[1621 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+for f in clickupload.js attach.js fill.js next.js public.js publish.js anyway.js studio.js ytdlg.js ytcheck.js dlg.js up.js ytfiles.js; do
+  echo "===== $f ====="
+  cat "$OUT/$f"
+done
+echo "===== title ====="
+cat "$OUT/title.txt"
+echo "===== desc head ====="
+head -c 300 "$OUT/desc.txt"; echo
+echo "===== peek.scpt ====="
+cat "$OUT/peek.scpt"
+ffmpeg -i ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/vm221_youtube_fresh.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+
+description: Read YouTube upload scripts and check memo 221 audio
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1622 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== clickupload.js =====
+(function(){
+  var els=Array.from(document.querySelectorAll('*')).filter(function(x){
+    var t=(x.innerText||'').trim();
+    return t==='Upload videos' && x.children.length<4;
+  });
+  var info=els.map(function(x){return x.tagName+' role='+(x.getAttribute('role')||'')+' off='+!!x.offsetParent;});
+  var target=els.find(x=>x.offsetParent) || els[0];
+  if(!target) return 'none '+info.join(' | ');
+  target.click();
+  return 'clicked '+target.tagName+' candidates='+info.join(' | ');
+})()
+===== attach.js =====
+(function(){
+var b=atob(window.__vmb.join(''));
+var u=new Uint8Array(b.length);
+for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var f=new File([u],'vm218_youtube_fresh.mp4',{type:'video/mp4',lastModified:Date.now()});
+var inp=document.querySelector('input[type=file]');
+if(!inp) return 'no file input';
+var dt=new DataTransfer();
+dt.items.add(f);
+inp.files=dt.files;
+inp.dispatchEvent(new Event('change',{bubbles:true}));
+return 'size='+f.size+' files='+inp.files.length;
+})()
+===== fill.js =====
+(function(){
+var title="Planet Rock Madison Heights 2 \u2014 Voice Memo 218";
+var desc="En cuanto a la paz que se debe a otro, no hay. En cuanto a la paz que se debe uno a uno mismo, hay. Y se debe a uno mismo la paz. Pero, \u00bfqu\u00e9 es lo que hay que hace que no haya ya paz y que se necesite, se requiera la paz? un estado de cambio continuo y absolutamente inallevado nunca jam\u00e1s posible completamente llegar al fin de lo que uno requiere por ejemplo si la requisici\u00f3n fuera impuesta mortalmente Es decir, a menos que lo mortal, que llegue antes de lo pr\u00f3ximo No fuera deber, ser\u00eda un hacer, algo dame que hacer Pero como es deber impuesto mortalmente, es decir, es lo que define la mortalidad \u00bfY c\u00f3mo puede uno entonces poder hablar as\u00ed de la mortalidad como si uno fuera lo que es fuera de lo mortal y impone eso? \u00bfC\u00f3mo puede uno[... 7871 chars omitted; call ReadTranscript(in="8
+
+[1623 assistant] (tool call Shell) command: NEW=~/tmp/vm-posts/vmb1-yt221-20261209
+if [ -e "$NEW" ]; then echo "folder exists"; ls -la "$NEW"; else mkdir "$NEW"; echo created; fi
+cp -n ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/vm221_youtube_fresh.mp4 "$NEW/"
+cp -n ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/vm221_youtube_fresh.mp4.photo.json "$NEW/"
+cp -n ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/frame_mid.jpg "$NEW/"
+cp -n ~/tmp/vm-posts/vmb1-yt218-20261209/peek.scpt "$NEW/"
+for f in clickupload.js next.js public.js publish.js anyway.js dlg.js ytfiles.js; do cp -n ~/tmp/vm-posts/vmb1-yt218-20261209/$f "$NEW/"; done
+cp -n ~/tmp/vm-posts/pack-more/batch/pos221/x.txt "$NEW/desc.txt"
+printf '%s\n' 'Home 25 — Voice Memo 221' > "$NEW/title.txt"
+# attach script with 221 filename, new file
+python3 - << 'PY'
+from pathlib import Path
+src=Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/attach.js"
+dst=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209/attach.js"
+if dst.exists():
+    print("attach exists")
+else:
+    dst.write_text(src.read_text().replace("vm218_youtube_fresh.mp4","vm221_youtube_fresh.mp4"))
+    print("attach written")
+PY
+# chunk video
+python3 - << 'PY'
+import base64
+from pathlib import Path
+new=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209"
+vid=(new/"vm221_youtube_fresh.mp4").read_bytes()
+b64=base64.b64encode(vid).decode()
+# match previous chunk size
+prev=Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/chunk0.js"
+print("prev chunk0 bytes", prev.stat().st_size)
+print(prev.read_text()[:80])
+PY
+wc -c "$NEW/desc.txt"
+cat "$NEW/desc.txt"
+echo
+shasum -a 256 "$NEW/vm221_youtube_fresh.mp4"
+ls -l "$NEW/vm221_youtube_fresh.mp4"
+
+description: Create write-forward folder for YouTube memo 221
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1624 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+created
+attach written
+prev chunk0 bytes 350087
+window.__vmb=window.__vmb||[];window.__vmb=[];window.__vmb.push('AAAAIGZ0eXBpc29
+     919 /Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/desc.txt
+El miembro loco, el miembro loco, historia de don Juan de la pierna manca, prodigios de un amante de cuerno hueco, un malentendido a noche nublada, manos grises borrachonas para una híbrida mula bisnieta de mi rey España, franco paterno cínico y hagas profundas al vientre subrayado bajo una especie de amor eterno el tatuaje que Dios impone la personalidad afolado de una hija de Porto nacido en tiempos de revuelco terremoto y aurora líquida boreal de trece días. Afinidades fuertes electivas por curvas y como prendido detrás de esas delfines físico-quiméricas. La madrigal resplandeciente pureza, belleza de luz, azul rosada flor de jerez y cejas de amaranto. Mi bicho muy limpio, mi pedacito húmedo, hamaca de pelo sol dorado u otra con mil trenzas y bilinas guardando charón el lobo de Edés. Bueno lloro de humo, ojos de llano, pero bella, antes, después, en cinta, vieja
+
+Voice memo, March 15, 2019.
+
+214ad10cb1ce1f09d4836eb8327e2f13c3098eadfb8b3a2bf8cc25b8b1286906  /Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/vm221_youtube_fresh.mp4
+-rw-r--r--@ 1 edgardelacruz  staff  4618028 Dec  9 10:58 /Users/edgardelacruz/tmp/vm-posts/vmb1-yt221-20261209/vm221_youtube_fresh.mp4
+
+```
+
+Command completed in 195 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1625 assistant] (tool call Shell) command: python3 - << 'PY'
+import base64
+from pathlib import Path
+new=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209"
+vid=(new/"vm221_youtube_fresh.mp4").read_bytes()
+b64=base64.b64encode(vid).decode()
+# previous chunk0 file ~350087 includes wrapper. payload length:
+prev=(Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/chunk0.js").read_text()
+# extract quoted payload length
+import re
+m=re.search(r"push\('([^']*)'\)", prev)
+print("prev payload", len(m.group(1)) if m else None, "b64", len(b64))
+size=len(m.group(1)) if m else 350000
+n=0
+for i in range(0,len(b64), size):
+    part=b64[i:i+size]
+    if n==0:
+        js="window.__vmb=window.__vmb||[];window.__vmb=[];window.__vmb.push('%s')\n"%part
+    else:
+        js="window.__vmb.push('%s')\n"%part
+    p=new/("chunk%d.js"%n)
+    if p.exists():
+        raise SystemExit("chunk exists "+str(p))
+    p.write_text(js)
+    n+=1
+print("chunks", n)
+PY
+# studio state
+OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+cp -n ~/tmp/vm-posts/vmb1-yt218-20261209/studio.js "$OUT/studio218.js"
+python3 - << 'PY'
+from pathlib import Path
+p=Path.home()/"tmp/vm-posts/vmb1-yt221-20261209/studio.js"
+if not p.exists():
+    t=(Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/studio.js").read_text()
+    t=t.replace('218=','221=').replace("Voice Memo 218","Voice Memo 221").replace('216=','218b=').replace("Voice Memo 216","Voice Memo 218")
+    p.write_text(t)
+print("studio js ready")
+PY
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203917
+echo "===== other studio tab ====="
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203901 | head -25
+date
+
+description: Chunk memo 221 video and inspect YouTube Studio
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1626 tool] (tool result Shell, 3230 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+prev payload 350000 b64 6157372
+chunks 18
+studio js ready
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload?d=ud&filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D
+Channel content - YouTube Studio
+dialogs=1
+Planet Rock Madison Heights 2 — Voice Memo 218
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Schedule
+
+Select a dat
+221=false 218b=true
+TEXT
+All changes saved.
+Skip navigation
+Ask Studio
+Create
+Your channel
+Edgar de la Cruz
+Dashboard
+Content
+Insights
+Community
+Languages
+Content detection
+Earn
+Customization
+Audio library
+Settings
+Send feedback
+Channel content
+Videos
+Shorts
+Live
+Posts
+Playlists
+Podcasts
+Courses
+Promotions
+Collaborations
+Ideas
+Video
+Notices
+Visibility
+Date
+Views
+Comments
+0:42
+De Anima (materialiter) — Voice Memo 216
+resplandeciente pureza belleza de luz azul rosada flor de jerez con cejas de amaranto El picho, el limpio, el pedacito, húmedo, la magia, el cuero azul dorado, otra con muy tensas y linas guardando charones, el lobo de Arez. Bueno, lloro de humo, ojos de llama, pero ella, antes, después, en cinco días. Voice memo, March 11, 2019.
+—
+Public
+Dec 9, 2026
+Published
+0
+0
+3:01
+Curb, My New Celsius ☕🇫🇷 — Episode 11 — The Florist
+Curb, My New Celsius ☕🇫🇷 — Episode 11 Edgar: Three paving stones from lost property, and we have arrived at a florist smelling entirely of roses. Francesca: Florist report. Forty buckets, one bell, and six Britons trying not to apologise to the flowers. Kyle: I apologised to a rose. It had a thorn and a very strong sense of boundaries. Brittany: One does not simply barge into a florist, darling. One enters as if the lilies had invited one personall
+
+[1627 assistant] (tool call Shell) command: curl -s "https://www.youtube.com/oembed?url=https://youtu.be/UJJFKOv_9cs&format=json"
+echo
+curl -s "https://www.youtube.com/oembed?url=https://youtu.be/KNlHGDPU9MI&format=json"
+echo
+# search channel content via studio javascript for 218 and 221
+OUT=~/tmp/vm-posts/vmb1-yt221-20261209
+cat > "$OUT/findyt.js" << 'EOF'
+(function(){
+  var b=document.body.innerText||"";
+  var links=Array.from(document.querySelectorAll('a[href*="/video/"]')).map(a=>(a.innerText||"").replace(/\s+/g," ").slice(0,80)+" || "+a.href);
+  return "221="+(b.indexOf("Voice Memo 221")>=0)+" 218="+(b.indexOf("Voice Memo 218")>=0)+" 216="+(b.indexOf("Voice Memo 216")>=0)+"\n"+links.slice(0,15).join("\n");
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/findyt.js" 1819203917
+date
+
+description: Confirm YouTube 218 is still public and 221 is absent
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1628 tool] (tool result Shell, 3030 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{"title":"Planet Rock Madison Heights 2 \u2014 Voice Memo 218","author_name":"Edgar de la Cruz","author_url":"https://www.youtube.com/@Daidalos_Zeus","type":"video","height":113,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https://www.youtube.com/","thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https://i.ytimg.com/vi/UJJFKOv_9cs/hqdefault.jpg","html":"\u003ciframe width=\u0022200\u0022 height=\u0022113\u0022 src=\u0022https://www.youtube.com/embed/UJJFKOv_9cs?feature=oembed\u0022 frameborder=\u00220\u0022 allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 allowfullscreen title=\u0022Planet Rock Madison Heights 2 \u2014 Voice Memo 218\u0022\u003e\u003c/iframe\u003e"}
+{"title":"De Anima (materialiter) \u2014 Voice Memo 216","author_name":"Edgar de la Cruz","author_url":"https://www.youtube.com/@Daidalos_Zeus","type":"video","height":113,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https://www.youtube.com/","thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https://i.ytimg.com/vi/KNlHGDPU9MI/hqdefault.jpg","html":"\u003ciframe width=\u0022200\u0022 height=\u0022113\u0022 src=\u0022https://www.youtube.com/embed/KNlHGDPU9MI?feature=oembed\u0022 frameborder=\u00220\u0022 allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 allowfullscreen title=\u0022De Anima (materialiter) \u2014 Voice Memo 216\u0022\u003e\u003c/iframe\u003e"}
+221=false 218=true 216=true
+0:42 || https://studio.youtube.com/video/KNlHGDPU9MI/edit
+De Anima (materialiter) — Voice Memo 216 || https://studio.youtube.com/video/KNlHGDPU9MI/edit
+0 || https://studio.youtube.com/video/KNlHGDPU9MI/comments
+3:01 || https://studio.youtube.com/video/At73_IFhRW0/edit
+Cu
+
+[1629 assistant] (tool call Shell) command: osascript << 'EOF'
+tell application "Google Chrome"
+  set w to window 1
+  set t to make new tab at end of tabs of w with properties {URL:"https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload"}
+  return (id of t as text) & " " & (URL of t)
+end tell
+EOF
+date
+
+description: Open a fresh YouTube Studio tab for memo 221
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1630 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1819203929 https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload
+Wed Dec  9 10:58:16 EST 2026
+
+```
+
+Command completed in 278 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+

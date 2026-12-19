@@ -1,0 +1,6 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:agng:rhizomic:remote-event-admission-receipt:v1.1","type":"object","additionalProperties":false,
+  "required":["schemaVersion","documentClass","status","receiverEndpoint","senderEndpoint","messageSha256","packetManifestSha256","eventSha256","admittedEventPath","correlationId","intentSha256","admittedAtUtc","semanticEffectCount","secretMaterialIncluded"],
+  "properties":{"schemaVersion":{"const":"1.1.0"},"documentClass":{"const":"RHIZOMIC_REMOTE_EVENT_ADMISSION_RECEIPT"},"status":{"const":"REMOTE_EVENT_EXACT_BYTES_ADMITTED"},"receiverEndpoint":{"$ref":"#/$defs/id"},"senderEndpoint":{"$ref":"#/$defs/id"},"messageSha256":{"$ref":"#/$defs/sha"},"packetManifestSha256":{"$ref":"#/$defs/sha"},"eventSha256":{"$ref":"#/$defs/sha"},"admittedEventPath":{"type":"string","pattern":"^/"},"correlationId":{"type":"string","pattern":"^[0-9a-f]{32}$"},"intentSha256":{"$ref":"#/$defs/sha"},"admittedAtUtc":{"type":"string","format":"date-time"},"semanticEffectCount":{"const":1},"secretMaterialIncluded":{"const":false}},
+  "$defs":{"sha":{"type":"string","pattern":"^[0-9a-f]{64}$"},"id":{"type":"string","pattern":"^[A-Z][A-Z0-9_]{1,127}$"}}
+}

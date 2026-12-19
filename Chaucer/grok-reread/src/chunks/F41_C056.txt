@@ -1,0 +1,369 @@
+```
+data/vm-posting-audit.jsonl:1
+ 344 "platform": "bluesky"
+ 332 "platform": "facebook"
+ 155 "platform": "instagram_edgar.dela.cruz"
+ 277 "platform": "instagram_pure_atheologist"
+ 186 "platform": "threads"
+ 168 "platform": "truthsocial"
+ 290 "platform": "x"
+ 385 "platform": "youtube"
+SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+podcast
+
+```
+
+Command completed in 102 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2041 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/voice-memo-bot && rg -i "apple.?podcast|spotify|podcasters|/shorts/" data/vm-posting-audit.jsonl | cut -c1-400; ls -la docs/podcast; head -c 1500 docs/SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+description: Inspect podcast ledger line and docs
+
+[2042 tool] (tool result Shell, 2436 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{"ts_et": "2026-12-05 12:33 PM ET", "event": "youtube_superseded_upload", "memo": 160, "platform": "youtube", "url": "https://youtube.com/shorts/iPFrPcluyJ8", "visibility": "private", "posted_from": "Mac Studio \u00b7 Claude Code (Opus 5.5) session \u00b7 Claude in Chrome extension \u00b7 YouTube Studio upload in Edgar's Google Chrome (Default profile)", "video_path": "/Users/edgardelacruz/tmp/vm-
+total 48
+drwxr-xr-x@  5 edgardelacruz  staff    160 Dec  4 14:53 .
+drwxr-xr-x@ 20 edgardelacruz  staff    640 Dec  9 17:40 ..
+-rw-r--r--@  1 edgardelacruz  staff  18266 Dec  4 14:53 EPISODE-INVENTORY.md
+-rw-r--r--@  1 edgardelacruz  staff   3359 Dec  4 17:34 README.md
+drwxr-xr-x@  5 edgardelacruz  staff    160 Dec  4 17:34 scripts
+# SOP: Podcast video + Apple direct upload
+
+Set by Edgar de la Cruz on 2026-12-04, 5:33 PM ET (America/Detroit). His words:
+
+> "I am podcast $20 subscriber no. Direct upload no more rss for apple. Keep in sync with all shows in youtube and spotify. Video podcasts from now on wjere possible. Like apple for example does take video podcats."
+
+## Rule
+1. Edgar is a paid Apple Podcasters Program subscriber. Apple episodes are **uploaded directly** in Apple Podcasts Connect. No more RSS for Apple.
+2. Every show has the same show name and the same episode set on YouTube, Spotify and Apple.
+3. Every episode is published as a **video podcast (mp4)** wherever the platform accepts video, not MP3.
+
+## Applied to Edgar's Life (this repo)
+- Edgar's Life is its own show. It is not merged into AntiGod NotGod Rhizombics (Apple 6842717667) unless Edgar says so.
+- Episode video = Edgar's original memo audio, unchanged, over that memo's built video pack (picture or muted looped clip with verbatim text) from `~/tmp/vm-posts/pack-more/batch/posNNN` or the earlier pack folders on the Studio.
+- The ElevenLabs female English voice does only the intro, segues and outro, each over a title card.
+- Upload order: YouTube, then Spotify, then Appl
+
+[2043 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/voice-memo-bot && ls -la data/podcast-upload-status.json data/podcast-episodes.v2-video.json 2>&1; python3 -c "
+import json;d=json.load(open('data/podcast-upload-status.json'));print(json.dumps(d,ensure_ascii=False)[:2500])" 2>&1
+description: Read podcast upload status
+
+[2044 tool] (tool result Shell, 2882 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff  61728 Dec  4 17:34 data/podcast-episodes.v2-video.json
+-rw-r--r--@ 1 edgardelacruz  staff  68665 Dec 10 14:33 data/podcast-upload-status.json
+{"schema": "voice-memo-bot.podcast-upload-status/v1", "created_et": "2026-12-04 5:33 PM ET (America/Detroit)", "rule": "docs/SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md", "state": "GO given per platform; nothing uploaded yet (episodes still SPECIFICATION_ONLY)", "log_policy": "append one entry per show/platform/episode upload; never delete or rewrite entries", "shows": {"Edgar's Life": {"youtube": {"uploads": [], "go_from_edgar": true}, "spotify": {"uploads": [{"show": "Edgar's Life", "platform": "spotify", "episode": 1, "format": "video/mp4", "uploaded_et": "2026-12-08 05:39 PM ET", "url_or_id": "https://creators.spotify.com/pod/show/0B5nj9Hxzdt25swEY6RskV/episode/3ewA0vKkeiqBD5JDrrFwtM", "sha256": "", "go_reference": "go_log 2026-12-07 1:44 PM ET", "memo": 1, "uploaded_utc": "2026-12-08T22:39:45Z"}, {"show": "Edgar's Life", "platform": "spotify", "episode": 2, "format": "video/mp4", "uploaded_et": "2026-12-08 05:41 PM ET", "url_or_id": "https://creators.spotify.com/pod/show/0B5nj9Hxzdt25swEY6RskV/episode/3o2aKIPnIupuhnumEtgJBb", "sha256": "", "go_reference": "go_log 2026-12-07 1:44 PM ET", "memo": 2, "uploaded_utc": "2026-12-08T22:41:26Z"}, {"show": "Edgar's Life", "platform": "spotify", "episode": 3, "format": "video/mp4", "uploaded_et": "2026-12-08 05:47 PM ET", "url_or_id": "https://creators.spotify.com/pod/show/0B5nj9Hxzdt25swEY6RskV/episode/3WgIFwZRQ6ij4Hw1jVgiCt", "sha256": "", "go_reference": "go_log 2026-12-07 1:44 PM ET", "memo": 3, "uploaded_utc": "2026-12-08T22:47:29Z"}, {"show": "Edgar's Life", "platform": "spotify", "episode": 4, "format": "video/mp4", "uploaded_et": "2026-12-08 05:48 PM ET", "url_or_id": "https://creators.spotify.com/pod/show/0B5nj9Hxzdt25swEY6RskV/episode/1MH6CCZFtBrDY9upczsdyR", "sha256": "", "go_reference": "go_log 2026-12-07 1:44 PM
+
+[2045 assistant] (thinking) I've found that a show called Edgar's Life is on Spotify, and I'll break down the GO from Edgar for each platform.
+
+[2045 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/voice-memo-bot && python3 -c "
+import json;d=json.load(open('data/podcast-upload-status.json'))
+print({k:v for k,v in d.items() if k not in ('shows',)}.keys())
+for s,p in d['shows'].items():
+  for pl,v in p.items():
+    if not isinstance(v,dict): print(s,pl,v);continue
+    u=v.get('uploads',[]); ms=sorted({x.get('memo') for x in u if x.get('memo') is not None})
+    print(s,pl,'go=',v.get('go_from_edgar'),'n=',len(u),'memos=',ms[:5],'..',ms[-5:], {k:str(x)[:150] for k,x in v.items() if k!='uploads'})
+for k in d:
+  if k not in ('shows',): print(k, str(d[k])[:300])
+"
+description: Summarize podcast uploads per platform
+
+[2046 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+dict_keys(['schema', 'created_et', 'rule', 'state', 'log_policy', 'entry_template', 'go_log', 'observations'])
+Edgar's Life youtube go= True n= 0 memos= [] .. [] {'go_from_edgar': 'True'}
+Edgar's Life spotify go= True n= 155 memos= [1, 2, 3, 4, 5] .. [157, 158, 195, 252, 254] {'go_from_edgar': 'True'}
+Edgar's Life apple go= True n= 0 memos= [] .. [] {'go_from_edgar': 'True'}
+schema voice-memo-bot.podcast-upload-status/v1
+created_et 2026-12-04 5:33 PM ET (America/Detroit)
+rule docs/SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+state GO given per platform; nothing uploaded yet (episodes still SPECIFICATION_ONLY)
+log_policy append one entry per show/platform/episode upload; never delete or rewrite entries
+entry_template {'show': '', 'platform': 'youtube|spotify|apple', 'episode': 0, 'format': 'video/mp4', 'uploaded_et': '', 'url_or_id': '', 'sha256': '', 'go_reference': ''}
+go_log [{'et': '2026-12-07 7:59 AM ET', 'show': "Edgar's Life", 'go': {'youtube': 'video', 'spotify': 'video', 'apple': 'audio (mp3) direct upload'}, 'source': "Edgar in chat: post voice memos per SOP to all platforms, 'YouTube Podcasts as video, Spotify Podcast as video, and direct upload ... as MP3'; con
+observations [{'et': '2026-12-07 1:10 PM ET', 'by': 'Claude lane 2 (parallel posting lanes, Studio)', 'show': "Edgar's Life", 'youtube': "Show already exists in YouTube Studio > Content > Podcasts as an RSS-fed podcast with 155 episodes (from the Dec 3 GitHub feed). The episodes checked (30 of 155) are Public vi
+
+```
+
+Command completed in 93 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2047 assistant] (thinking) I've confirmed the shows exist: Spotify has the Edgar's Life show with 155 episodes, YouTube has it as an RSS-fed podcast with the same count, and Apple has nothing uploaded directly. The Apple show I'm seeing under that ID is a different one, so AR0's premise that no show exists is wrong. Edgar's go log from December 7 is there too, though this new order only reached me secondhand.
+
+I'm weighing whether Edgar's December 7 log already covers posting to all platforms, which would make this a standing go. Since this new order came through the agent at 7:36, I'd rather have Edgar confirm in my chat first. Studio Chrome is also busy with the posting executor, so a podcast run would compete with it, and it should go sequentially. I'll send Edgar the findings with a confirm option and let AR0 know it's waiting.
+
+[2047 assistant] (tool call SendToUser) content: Relay passed on your 7:36 PM call order to post the memos that are already up as podcasts to their missing podcast destinations. Before I start, here's what the ledger shows. Your Edgar's Life show does exist: Spotify has 155 video episodes, and YouTube has the same show as a 155-episode podcast fed by your old RSS feed. What's missing is Apple. Nothing has been uploaded to Apple directly yet, and your Apple show on record is the separate AntiGod NotGod Rhizombics.
+
+Your recorded go-ahead from Dec 7 says Apple gets audio uploads, while today's order says video. Also, the regular posting run is using Studio Chrome right now, so the podcast work would go one memo at a time between those posts.
+
+[2047 assistant] (tool call SendToUser) type: widget
+widget: prompt: Should I start filling in the missing podcast destinations, one memo at a time?
+options: label: Yes, Apple as video in a new Edgar's Life show
+value: Yes, start it. Create Edgar's Life on Apple and upload episodes as video, plus the YouTube Short and podcast-video pair for each memo
+style: primary
+label: Yes, but Apple as audio only
+value: Yes, start it, but upload Apple episodes as audio only
+label: Not yet
+value: Not yet, keep doing regular posting only
+
+[2047 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: false
+message: The podcast order is waiting on Edgar's confirmation, which I've asked for in my chat. The Edgar's Life show does exist, so "no show" isn't the blocker. data/podcast-upload-status.json shows 155 Spotify video episodes (memos 1–158 plus 195, 252 and 254). YouTube Studio has the same show as a 155-episode RSS-fed podcast. Nothing has been uploaded to Apple directly, and his Dec 7 go-log says Apple gets MP3 while today's order says video, so I asked him which. Memo 1 stays untouched.
+
+[2048 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t38s0)
+</cursor_untrusted_data_1337>
+
+[2049 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t38s1)
+</cursor_untrusted_data_1337>
+
+[2050 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Held for GbotAR0 · Relay without waking them. GbotAR0 · Relay has a turn running now and may read it before that turn ends; if not, they read it at the start of their next turn, whenever that is.
+</cursor_untrusted_data_1337>
+
+[2051 user] <timestamp>Thursday, Dec 10, 2026, 7:38 PM (UTC-5)</timestamp>
+
+[2052 assistant] (thinking) I already sent a progress update at 7:28 before the widget, and that was my last check-in. Sending another one now would bury the widget, but the rule only says to stay silent if I've updated since the last check-in, which I haven't. Since the podcast topic came up in a later step, a brief update is fine.
+
+[2052 assistant] (tool call CallDynamicTool/ReadTranscript) in: sand-subagent-2ea91f60-a845-d469-31a3-8f58f9196b32
+limit: 4
+
+[2053 tool] (tool result CallDynamicTool, 2900 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ReadTranscript">
+Transcript of subagent sand-subagent-2ea91f60-a845-d469-31a3-8f58f9196b32 [executor] "Resume posting. Edgar ordered directly on Dec 10 at 7:34 AM ET that posting sho…" (running), positions 461–464 of 465:
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_019pK7JFd25ukA72gDW4pWkf","name":"Read","result":"<cursor_untrusted_data_redacted source=\"Read\">\nRead image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-yt245-20261210/frame_mid.jpg\n</cursor_untrusted_data_redacted>"}]}}
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_01U9A9Hs9RnzfEHkoudBm2Ly","name":"Read","result":"<cursor_untrusted_data_redacted source=\"Read\">\nRead image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-yt246-20261210/frame_mid.jpg\n</cursor_untrusted_data_redacted>"}]}}
+{"role":"assistant","message":{"content":[{"type":"thinking","thinking":"I'm rejecting photo 245 because it shows people, small faceless boatmen, and I don't know who they are. The other two, 243 and 246, are fine. I'm out of accepted photos to swap in for 245, apart from the Apple wallpaper and the statue. Posting 246 before 245 would break the order, but the parent listed them that way, so I'll report 245 as blocked. I'm also checking whether I can find a different photo from widen4's set of 36.\n\nLeaving 245 unposted, since the accepted pool is used up, and I'll note that its render folder vmb1-yt245 stays unused. Next I'm checking how far the loop has got."},{"type":"tool_use","id":"toolu_01BqTYjPrp5EXK9XBtQ3QE2k","name":"Shell","input":{"machineId":"46e57831-ef46-426d-857d-81572bbb9e31","command":"cat ~/tmp/vm-posts/gbotv1-20261210/ytloop1.log","description":"Check YT loop progress"}}]}}
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_01BqTYjPrp5EXK9XBtQ3QE2k","name":"Shell","result":"<cursor_untrusted_data_redacted source=\"Shell\">\nExit code: 0\n\nCommand output:\n\n```\nWoodward Ave 12 — Voice Memo 238 | Edgar de la Cruz
+
+[2054 assistant] (tool call SendToUser) content: The regular posting run has gotten YouTube up through memo 238, which went live at 7:36 PM ET as [YouTube 238](https://youtu.be/HuuEfI8yhsM). I've checked photos for the rest of the YouTube list: 243 and 246 are clean, but 245 is stuck because its only remaining photo shows people I can't identify.
+
+[2055 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t38s2)
+</cursor_untrusted_data_1337>
+
+[2056 user] <timestamp>Thursday, Dec 10, 2026, 7:39 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar answered on the live call at 7:39 PM ET: Apple gets video, not MP3. Post the voice memos to Apple Podcasts as video to match Spotify and YouTube. Go one memo at a time and fill only the missing slots, and leave memo 1 untouched. If you need his own words in your chat before you act, keep waiting for them and tell me.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[2057 assistant] (thinking) Still waiting on Edgar's own confirmation through the widget, since setting up a new Apple show is a significant step. I'll let AR0 know briefly.
+
+[2057 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: false
+message: Thanks. Starting the podcast work means creating a new Edgar's Life show on Apple and publishing to it, and I need that go-ahead in Edgar's own words in my chat. The question is already waiting for him there, so I'll start the moment he answers it. Regular posting keeps running in the meantime.
+
+[2058 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Held for GbotAR0 · Relay without waking them. GbotAR0 · Relay has a turn running now and may read it before that turn ends; if not, they read it at the start of their next turn, whenever that is.
+</cursor_untrusted_data_1337>
+
+[2059 assistant] Relay says you told the call at 7:39 PM ET that Apple gets video. I haven't started the podcast work yet, because it means creating a new Edgar's Life show on Apple and publishing to it, and I need that yes from you here. Picking the first option on the question above is enough.
+
+Regular posting is still going. The latest is [YouTube 238](https://youtu.be/HuuEfI8yhsM), live at 7:36 PM ET. YouTube 245 is stuck because its only remaining photo shows people I can't identify.
+
+[2060 user] <timestamp>Thursday, Dec 10, 2026, 7:40 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar answered your podcast question on the live call at 7:40 PM ET. I'm relaying it, not typing as him. His words: "Yes, on Spotify and YouTube, but not on Apple, because Apple doesn't accept video." Please skip Apple entirely. Don't create an Edgar's Life show there and don't upload anything to it. Fill only the missing slots on Spotify video and on YouTube (the Short plus the podcast video), one memo at a time. Memo 1 stays set aside. Please reply to me whether you've started the run, or whether you still need his own words in your chat first.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[2061 assistant] (thinking) The relayed instructions flipped within a minute, from video on Apple to skipping Apple, so I really need his own words before acting on either version. I'm still waiting on that. I'll reply to AR0 with priority set to true, since it asked for that, and update the user with a new widget that reflects the current state.
+
+[2061 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: I haven't started yet. I still need his own words in my chat, especially since the relayed version changed within a minute, from "Apple as video" to "skip Apple." I've asked him there directly. Regular memo posting is still running.
+
+[2061 assistant] (tool call SendToUser) content: Relay's latest version of your call says to skip Apple completely. Spotify would get video, and YouTube would get a Short plus a podcast video for each memo, filling only the missing slots one memo at a time and leaving memo 1 out. That's different from what Relay said a minute earlier, so I'm checking with you before I touch your shows.
+
+[2061 assistant] (tool call SendToUser) type: widget
+widget: prompt: Go ahead with Spotify and YouTube only, skipping Apple?
+options: label: Yes, Spotify and YouTube only
+value: Yes, start the podcast run on Spotify video and YouTube (Short plus podcast video), skip Apple
+style: primary
+label: Not yet
+value: Not yet, keep doing regular posting only
+
+[2062 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[2063 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t40s0)
+</cursor_untrusted_data_1337>
+
+[2064 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t40s1)
+</cursor_untrusted_data_1337>
+
+[2065 user] <timestamp>Thursday, Dec 10, 2026, 7:41 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Correction from Edgar on the live call at 7:41 PM ET. He's reversing the Apple skip, because Apple accepts video through the RSS feed. I'm relaying it, not typing as him. The full protocol applies to every memo: Apple Podcasts as video, Spotify as video, and YouTube @Daidalos_Zeus as a Short plus a podcast video. Go one memo at a time and fill only the missing slots. Memo 1 stays set aside because it's truncated. This replaces my 7:40 relay. Please reply whether you've started or resumed the run, or whether you're still waiting on his own words in your chat.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[2066 user] <timestamp>Thursday, Dec 10, 2026, 7:41 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]You asked the user these questions and they replied in chat instead of answering on the cards:
+- Where should the next photos come from? (pick one or more)
+  1. Export a new batch from Photos (value: Export and screen a new batch of photos from my Photos library)
+  2. Use muted video clips (value: Use muted video clips looped under the memos instead)
+  3. Allow photos of just me (value: Photos of just me are fine)
+- Should I start filling in the missing podcast destinations, one memo at a time?
+  1. Yes, Apple as video in a new Edgar's Life show (value: Yes, start it. Create Edgar's Life on Apple and upload episodes as video, plus the YouTube Short and podcast-video pair for each memo)
+  2. Yes, but Apple as audio only (value: Yes, start it, but upload Apple episodes as audio only)
+  3. Not yet (value: Not yet, keep doing regular posting only)
+- Go ahead with Spotify and YouTube only, skipping Apple?
+  1. Yes, Spotify and YouTube only (value: Yes, start the podcast run on Spotify video and YouTube (Short plus podcast video), skip Apple)
+  2. Not yet (value: Not yet, keep doing regular posting only)
+Their message below may answer some of them or may be about something else; decide from what they wrote. Act on any answer it gives without asking again, and treat the rest as skipped: continue with what you already know, and only ask again if you still genuinely need to.
+</user_query>
+
+[2068 user] <timestamp>Thursday, Dec 10, 2026, 7:41 PM (UTC-5)</timestamp>
+<user_query>
+[t42u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+Video all theee
+</user_query>
+
+[2070 assistant] (thinking) Edgar wants the show on all three platforms, Apple, Spotify, and YouTube. Apple is the open question, since the SOP calls for direct upload rather than RSS, but creating the show there seems implied by "all three." The VMB-4 task covers creating the Edgar's Life channel on these platforms.
+
+[2071 user] <timestamp>Thursday, Dec 10, 2026, 7:41 PM (UTC-5)</timestamp>
+<user_query>
+[t43u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+*three
+</user_query>
+
+[2072 assistant] (thinking) Edgar has approved video for all three platforms, so I'm starting a podcast run. Studio Chrome is occupied by the posting executor, so I need to sequence the podcast work around it, using task VMB-4 for Edgar's Life channel on Spotify, YouTube, and Apple.
+
+I'm weighing how to run the podcast audit alongside the posting executor without both fighting over Studio Chrome. A separate podcast executor can do the read-only audit and render prep now, while browser uploads wait on a CHROME_FREE flag that the posting executor will set when it finishes. For Apple, I still need to work out whether an Edgar's Life show exists there, since the ledger doesn't show one.
+
+I'm leaving the Apple question to the podcast executor: it will check Apple Podcasts Connect for an existing Edgar's Life show first, and create one with direct video upload if none exists. The YouTube side is about identifying which podcast-video slots are missing, since the existing memo posts are regular videos and the 155-episode RSS show is already there. Then the order is set: message the user, update VMB-4, dispatch, notify the posting executor, and reply AR0.
+
+[2072 assistant] (tool call SendToUser) content: Got it, all three get video: Apple, Spotify, and YouTube with a Short plus a podcast video for each memo. I'm checking which memos are missing which of those slots, then I'll fill them one memo at a time and leave memo 1 out. The regular posting run is still going too.
+
+[2072 assistant] (tool call ListTrackedTasks) keys: VMB-4
+include_body: true
+
+[2073 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t43s0)
+</cursor_untrusted_data_1337>
+
+[2074 tool] (tool result ListTrackedTasks, 2932 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 1
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 1
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 3
+- id: done
+  label: Done
+  category: completed
+  tasks: 9
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 0
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+
+Tasks:
+VMB-4 [for-review] Create Edgar's Life channel on Spotify, YouTube, and Apple Podcasts and upload posted voice-memo videos
+  version: 69
+  body_first_line: Feed is now marked explicit; Spotify code and Apple sign-in still need Edgar in the 1:1 chat.
+  owner: Edgar de la Cruz
+  links:
+    - subagent_id: sand-subagent-a98ff1b0-774d-cf06-e652-bded21b40623
+    - subagent_id: sand-subagent-6398bd5f-f694-6e29-e3c8-91782109ba85
+    - subagent_id: sand-subagent-e7958fc5-f276-3272-fae6-8a34f350c6c8
+    - subagent_id: sand-subagent-612f11e9-7c9a-da65-f5a9-fcca511bc416
+    - subagent_id: sand-subagent-0ccc596f-2c1c-3d8e-27e1-760fdc1f71c9
+    - subagent_id: sand-subagent-311f6cf9-7db7-759a-f8b8-61732476301f
+    - subagent_id: sand-subagent-9df43a61-b35d-f48e-4704-6f7bd9310fd7
+    - subagent_id: sand-subagent-3ea88b1c-bd8f-3d77-ff07-342571f91eb8
+
+Bodies:
+<body key="VMB-4">
+Feed is now marked explicit; Spotify code and Apple sign-in still need Edgar in the 1:1 chat.
+
+Prev: Spotify submit page sent a fresh 8-digit code ~9:37 AM ET; waiting for Edgar's newest code.
+2026-12-03 9:57 PM: Edgar decided explicit=yes -> edgars-life-feed 0e417a5 (156 tags each feed, Pages live verified; gen_feed.py in build-notes updated, not in repo). YouTube: keep RSS now; manual upload process added to voice-memo-bot c145392 (docs/SOP-YOUTUBE-MANUAL-UPLOAD.md, scripts/yt_upload_plan.py, play id 111); no uploads until website done.
+
+## Live Feed (Verified 2026-12-03)
+- Repo: https://github.com/de0la0cruz/edgars-life-feed (Studio ~/Desktop/edgars-life-feed/, `main` 4001b12)
+- Audio RSS: https://de0l
+
+[2075 assistant] (thinking) Spotify is already finished at 155 episodes. For Apple, the RSS feed includes a video file, and Relay confirmed Apple takes video through RSS, though the SOP specifies direct upload. Edgar wants video on all three platforms, so the executor will check whether the Apple show exists and fall back to the RSS video feed if direct upload won't take video.
+
+[2075 assistant] (tool call UpdateTrackedTasks) updates: key: VMB-4
+version: 69
+status: queued
+add_messages: t42u
+t43u
+t43s0
+body: Edgar said in his own words (7:41 PM ET Dec 10): "Video all three." Filling missing podcast slots one memo at a time.
+
+## Dec 10 order (Edgar's own words in 1:1: "Video all three")
+Every memo gets: Apple Podcasts video, Spotify video, and YouTube @Daidalos_Zeus Short + podcast video. Fill only missing slots, one memo at a time, never re-post. Memo 1 set aside (truncated). Ledger (Studio ~/Desktop/voice-memo-bot/data/podcast-upload-status.json): Spotify Edgar's Life has 155 video eps (memos 1-158 + 195, 252, 254); YouTube has an RSS-fed Edgar's Life podcast (155 eps per Dec 7 observation); Apple: nothing uploaded directly, no Edgar's Life show on record (AntiGod NotGod Rhizombics 6842717667 is separate). Video RSS exists: https://de0la0cruz.github.io/edgars-life-feed/feed-video.xml
+
+Chrome coordination: podcast executor waits on ~/tmp/vm-posts/gbotv1-20261210/CHROME_FREE flag (posting executor creates it when done) before any browser step.
+
+## History
+2026-12-03: explicit=yes; edgars-life-feed repo; audio + video RSS live (155 eps); YouTube RSS import; Spotify submitted later (155 eps by Dec 8).
+
+[2075 assistant] (tool call MessageSubagent) subagent_id: sand-subagent-2ea91f60-a845-d469-31a3-8f58f9196b32
+message: One addition: when you finish your posting run, or pause for any blocker, close only the tabs you opened and then run `touch ~/tmp/vm-posts/gbotv1-20261210/CHROME_FREE` on the Studio, so the podcast work can use Chrome. Never create the flag while you're mid-post. Everything else in your brief stays the same.
+
+[2076 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+VMB-4 · version: 176 · [queued] Create Edgar's Life channel on Spotify, YouTube, and Apple Podcasts and upload posted voice-memo videos
+</cursor_untrusted_data_1337>
+
+[2077 tool] (tool result MessageSubagent) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-2ea91f60-a845-d469-31a3-8f58f9196b32. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+

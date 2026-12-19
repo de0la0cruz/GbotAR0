@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:rhizomic:relay-config:v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","documentClass","status","endpointId","accountableRootId","mapPath","expectedMapSha256","stateRoot","eventRoot","intentRoot","dispatchRoot","admissionReceiptRoot","ledgerPath","rootCoreaderIntegration","peachV12Integration","packageBinding","retryPolicy","secretMaterialIncluded"],
+  "properties": {
+    "schemaVersion": {"const": "1.1.0"},
+    "documentClass": {"const": "RHIZOMIC_RELAY_CONFIG"},
+    "status": {"enum": ["DRAFT_DORMANT","TEST_ONLY","ACTIVE_CURRENT"]},
+    "endpointId": {"enum": ["A0","A1","C0","G0"]},
+    "accountableRootId": {"enum": ["A0","C0","G0"]},
+    "mapPath": {"type": "string","pattern": "^/"},
+    "expectedMapSha256": {"$ref": "#/$defs/sha"},
+    "stateRoot": {"type": "string","pattern": "^/"},
+    "eventRoot": {"type": "string","pattern": "^/"},
+    "intentRoot": {"type": "string","pattern": "^/"},
+    "dispatchRoot": {"type": "string","pattern": "^/"},
+    "admissionReceiptRoot": {"type": "string","pattern": "^/"},
+    "ledgerPath": {"type": "string","pattern": "^/"},
+    "rootCoreaderIntegration": {"type":"object","additionalProperties":false,"required":["required","safeEdgePresentationRequired","packagePathOrNull"],"properties":{"required":{"const":true},"safeEdgePresentationRequired":{"const":true},"packagePathOrNull":{"type":["string","null"]}}},
+    "peachV12Integration": {"type":"object","additionalProperties":false,"required":["required","canonicalIncomingOnly","emitterPathOrNull","senderConfigPathOrNull"],"properties":{"required":{"const":true},"canonicalIncomingOnly":{"const":true},"emitterPathOrNull":{"type":["string","null"]},"senderConfigPathOrNull":{"type":["string","null"]}}},
+    "packageBinding": {
+      "type": "object","additionalProperties": false,
+      "required": ["packageRoot","manifestRelativePath","expectedManifestSha256","entrypointRelativePath","expectedEntrypointSha256","authorityRelativePath","expectedAuthoritySha256","dispatchTrustRootId","dispatchTrustRootAbsolutePath"],
+      "properties": {
+        "packageRoot": {"type":"string","pattern":"^/"},
+        "manifestRelativePath": {"const":"PACKAGE_MANIFEST.v1.1.json"},
+        "expectedManifestSha256": {"$ref":"#/$defs/sha"},
+        "entrypointRelativePath": {"const":"execution/PASTE_THIS_TO_A0_C0_G0_OR_A1.v1.1.md"},
+        "expectedEntrypointSha256": {"$ref":"#/$defs/sha"},
+        "authorityRelativePath": {"const":"OWNER_EXECUTIVE_RHIZOMIC_AUTONOMY_AUTHORIZATION.v1.md"},
+        "expectedAuthoritySha256": {"$ref":"#/$defs/sha"},
+        "dispatchTrustRootId": {"type":"string","pattern":"^[A-Z][A-Z0-9_]{1,63}$"},
+        "dispatchTrustRootAbsolutePath": {"type":"string","pattern":"^/"}
+      }
+    },
+    "retryPolicy": {"type":"object","additionalProperties":false,"required":["maximumAttemptsOrNull","initialIntervalSeconds","backoffCoefficient","maximumIntervalSeconds","jitterFraction","absurdityAttemptThreshold","absurdityNoProgressSeconds"],"properties":{"maximumAttemptsOrNull":{"type":"null"},"initialIntervalSeconds":{"type":"integer","minimum":1},"backoffCoefficient":{"type":"number","minimum":1},"maximumIntervalSeconds":{"type":"integer","minimum":1},"jitterFraction":{"type":"number","minimum":0,"maximum":1},"absurdityAttemptThreshold":{"type":"integer","minimum":2},"absurdityNoProgressSeconds":{"type":"integer","minimum":60}}},
+    "secretMaterialIncluded": {"const": false}
+  },
+  "$defs": {"sha":{"type":"string","pattern":"^[0-9a-f]{64}$"}}
+}

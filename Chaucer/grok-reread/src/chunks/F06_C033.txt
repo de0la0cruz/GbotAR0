@@ -1,0 +1,539 @@
+[1228 tool] (tool result Read, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Parallel backlog — Dec 9, 2026, 10:25 AM ET
+     2|
+     3|Edgar, private chat and voice, 10:24 AM ET: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD. Do not wait for Edgar between cycles.
+     4|
+     5|## Specific task
+     6|
+     7|Voice-memo posting stays ahead of Rhizome posting. Rhizome stays queued.
+     8|
+     9|Studio ledger at 10:24 AM ET:
+    10|- Facebook memo 239, 10:16 AM ET, https://www.facebook.com/reel/1979712913441387
+    11|- Facebook memo 241, 10:24 AM ET, https://www.facebook.com/reel/1459467499185589
+    12|
+    13|Studio Chrome is in use by the Facebook posting lane. Other agents must not drive that Chrome.
+    14|
+    15|## First cycle, one task each
+    16|
+    17|| Agent | Task this cycle | Mode |
+    18||---|---|---|
+    19|| GbotV1 · Voice | Continue voice-memo posting on the Studio. Do not repost 239 or 241. | posting owner |
+    20|| GbotQ1 · Queue | Keep this backlog. When an agent reports finished, give it the next open item that does not conflict. Log steals. | queue |
+    21|| GbotS1 · Status | Read-only status of each agent's current task and the posting ledger. | status |
+    22|| GbotE1 · Email | Continue the Gmail and iCloud sweep. Do not post to Threads on this relay. | own lane |
+    23|| GbotL1 · Latest | Read-only check of whether voice-memo podcast shows exist on YouTube, Spotify, and Apple Podcasts. Do not create them while Chrome is posting. | read-only |
+    24|| GbotM1 · AGNG2 | Read-only AGNG-2 link check for the voice-memo and vm-starlink-link projects. Do not post Instagram. | read-only |
+    25|| GbotR1 · REGEX | RCA why only Facebook has new posts today. Do not drive Studio Chrome. | RCA |
+    26|| GbotF1 · Fotos | Read-only completenes[... 26 chars omitted; call ReadTranscript(in="e2d
+
+[1229 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting completeness cross-check
+     2|
+     3|Two dated sections: **Current (Dec 9, 2026 ~10:10 AM ET)** from the live Mac ledgers, then the **Nov 26 baseline** (box copy, kept unchanged below). Read-only throughout: nothing posted, uploaded, deleted, moved or modified on any host. Local file, not for a public repo.
+     4|
+     5|# CURRENT SECTION — Dec 9, 2026 ~10:10 AM ET
+     6|
+     7|## Bottom line
+     8|
+     9|- **Yes, the live ledgers are newer than Nov 26.** The Studio ledger was last written **Dec 8, 2026 2:37 PM ET** (X 239, YouTube 215, IG pure 235). The Mini ledger is still Nov 26 3:51 PM ET (Mini stopped posting); the Air has only Dec 3 copies.
+    10|- **No voice-memo posts were made today (Dec 9).** Newest ledger row anywhere is Dec 8 2:37 PM ET. Public X timeline (VMB1, ~10:03 AM ET) shows no voice-memo post today. Studio Chrome was not running at ~10:04 AM ET (per VMB1), which is why the Chrome lanes (X, Facebook, IG, YouTube, Truth, Threads) have not posted. No bot lane owns a post today.
+    11|- Since the Nov 26 baseline the ledgers add: X +69, IG pure +61, Facebook +88, Bluesky +117, YouTube +204, Truth +18, IG edgar 0, Threads 0.
+    12|- Counts reconcile exactly with VMB1's separate ledger read (X 224, FB 225, IG pure 217, IG edgar 127, Threads 151, Bluesky 174 clean, Truth 105, YouTube 204).
+    13|
+    14|## Ledgers used (path, host, mtime ET)
+    15|
+    16|| Role | Path | Host | mtime (ET) | Note |
+    17||---|---|---|---|---|
+    18|| **Primary** | ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl | Mac Studio | Dec 8 2026 2:37 PM | 2,132 rows (559 "posted" plus provenance, holds, flags); sha256 bef60f73…94b3; copied read-only to src/ |
+    19|| Primary | ~/Desktop/AGNG-Posting/state/results.jsonl | Mac Studio | Dec 8 2026 2:37 PM | 451 rows, Nov 26 to Dec 8 2:37 PM |
+    20|| Secondary | ~/Desktop/AGNG-Posting/state/results.jsonl | Mac Mini | Nov 26 2026 3:51 PM | 9[... 2420 chars omitted; call ReadTranscript(in="e
+
+[1230 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 2356
+drwxr-xr-x 2 box box    4096 Dec  9 10:05 .
+drwxr-xr-x 3 box box    4096 Dec  9 10:02 ..
+-rw-r--r-- 1 box box   11496 Dec  9 10:05 baseline_COMPLETENESS_nov26.md
+-rw-r--r-- 1 box box  300406 Dec  9 10:05 baseline_completeness_nov26.csv
+-rw-r--r-- 1 box box   41117 Dec  9 10:02 mini_results.jsonl
+-rw-r--r-- 1 box box   59733 Dec  9 10:04 studio_media_stat.txt
+-rw-r--r-- 1 box box  413103 Dec  9 10:02 studio_results.jsonl
+-rw-r--r-- 1 box box 1567204 Dec  9 10:02 studio_vm-posting-audit.jsonl
+======= CSV HEADER =======
+memo,platform,bot,status,permalink,bytes,sha256,reason,ledger_source,section,ledger_host,ledger_mtime_et
+1,x,GbotX1,skipped,,7877340,aeb1091b0571bad16ad929065b41105aed33fce20530bd881081e93744f7f27c,skipped: before lane start 16; media: catchup_pkg/pos001/vm001.mp4,posted-memos.json,baseline_2026-11-26,box,Dec 4 2026 1:58 PM ET (copy time; ledger as-of Nov 26 2026 3:51 PM ET)
+
+rows 3360
+cols dict_keys(['memo', 'platform', 'bot', 'status', 'permalink', 'bytes', 'sha256', 'reason', 'ledger_source', 'section', 'ledger_host', 'ledger_mtime_et'])
+status Counter({'live': 2298, 'not posted': 692, 'skipped': 220, 'held': 148, 'unknown': 2})
+platform Counter({'x': 420, 'instagram_pure_atheologist': 420, 'instagram_edgar.dela.cruz': 420, 'facebook': 420, 'threads': 420, 'bluesky': 420, 'youtube': 420, 'truthsocial': 420})
+memo min/max/count 1 258 258
+
+```
+
+Command completed in 313 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1231 assistant] (tool call GetDynamicTools/ListMachines) toolName: ListMachines
+
+[1231 assistant] (tool call Read) path: /workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md
+offset: 40
+limit: 100
+
+[1231 assistant] (tool call Shell) command: ls -lt /workspace | head -40; echo '======= backlog mtime ======='; stat /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+description: See recent workspace files and backlog time
+
+[1232 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ListMachines","description":"List the user's registered machines with their machineId, label, kind (desktop, ios, or android), and current local-exec connection status. Pass a desktop's machineId to Shell, Read, or AwaitShell to use that machine instead of the box, or to CopyToBox and CopyFromBox for file transfers; a phone never takes those tools. A connected phone, or a connected desktop that offers an on-device tool such as location, lists deviceLocalTools, each on-device tool with its state: ready, needs_permission (the machine can still ask for the OS permission), denied (only the machine's Settings app can grant it), or unavailable. A call to a tool still missing its permission posts a permission card in the chat for the user to tap; a machine without deviceLocalTools offers none right now. Messages the user sends from their desktop app carry a \"[Sent from machine <machineId>]\" note naming the machine they are on; when they don't say which machine to use, default to the one their latest message was sent from.","inputSchema":{"type":"object","properties":{}}}
+</cursor_untrusted_data_1337>
+
+[1233 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 39 lines not shown ...
+    40|
+    41|Memos 1-258 are covered (2,064 rows); the ledger has no memo above 254 posted. Bluesky "live" includes memo 1, which the ledger marks POSTED_BROKEN (clean count 174). Truth "unknown" is memo 45 (UNCERTAIN in box ledger: part 1 live, later part unverified; not counted live by the Studio ledger). YouTube checks use public oEmbed (private videos would fail); Instagram, Facebook and Threads rest on ledger permalinks only.
+    42|
+    43|## X @pornotheologist completeness (GbotX1)
+    44|
+    45|- **224 live** with permalinks, all 224 pass a public oEmbed check; highest memo 254; last X ledger post **memo 239, Dec 8 2:37 PM ET**. No X output today.
+    46|- Not posted: 1, 16, 91, 141, 155, 241, 243, 245-251, 253, 255-256. Held: 99, 180, 187, 202, 217, 219-220, 222-223, 225, 231, 240, 242, 244, 257-258. Skipped: 176 (duplicate of 175).
+    47|- Real gaps below the highest memo: 16, 91, 141, 155 (141/155 need Edgar's call per SOP; 91 has an SOP hold but the Dec 9 brief includes it), 241, 243, 245-251, 253. Memo 1 is skipped on X by baseline ("before lane start 16").
+    48|- Memo 2 has 3 live X posts (early edited, verbatim, final); old ones were not deleted. No other X duplicates.
+    49|- VMB1 has packed X videos for 245-248 (see "prepared, not posted" below); 241, 243 not packed.
+    50|
+    51|## Memos 99 and 119
+    52|
+    53|- **99:** held on all 8 platforms; no ledger row anywhere; no media recorded.
+    54|- **119:** older pre-hold posts are live on X, IG pure, Facebook, Bluesky, Truth Social. IG edgar, Threads and YouTube never got it (held; YouTube "owner hold"). The Dec 4 8:16 PM ET blurred rebuild exists on the Studio (ledger sha256 ab20d416…a32, id-scan CLEAN) but **no blurred 119 post exists on any platform**. I did not open or quote any 119 media. One caveat for the record: my stat/hash pass touched `~/tmp/vm-posts/agng-cache/pos119/vm119.mp4` before I excluded 119 paths;[... 7689 chars omitted; call ReadTranscript(in="e
+
+[1234 tool] (tool result Shell, 3293 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 2075668
+drwxr-xr-x   5 box box       4096 Dec  9 10:24 agents-monitor-feed
+drwxr-xr-x  67 box box      20480 Dec  9 10:22 mirrors
+-rw-r--r--   1 box box       4558 Dec  9 10:18 vm-starlink-link-rca.md
+drwxr-xr-x   3 box box       4096 Dec  9 10:09 voice-memo-count-dashboard
+-rw-r--r--   1 box box       6432 Dec  9 10:09 voice-memo-count-dashboard.bundle
+drwxr-xr-x   2 box box       4096 Dec  9 10:06 vm-count-studio-copy
+drwxr-xr-x   2 box box       4096 Dec  9 10:04 vmb1-20261209
+drwxr-xr-x   2 box box       4096 Dec  9 10:04 youtube-vm-2026-12-09
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 pornotheology-analytics
+-rw-r--r--   1 box box      45044 Dec  9 10:02 edgars-ai-apps-audit-2026-12-09.md
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 edgars-ai-apps-gather
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 voice-memo-completeness-2026-12-09
+drwxr-xr-x   2 box box       4096 Dec  9 09:57 agent-backlog
+drwxr-xr-x   2 box box       4096 Dec  9 09:56 gbots1-status
+-rw-r--r--   1 box box       3244 Dec  9 09:55 voice-memo-parallel-dispatch-2026-12-09.md
+-rw-r--r--   1 box box       4543 Dec  9 09:52 mtl-slice-01.md
+-rw-r--r--   1 box box       4860 Dec  9 09:52 mtl-slice-02.md
+-rw-r--r--   1 box box       4726 Dec  9 09:52 mtl-slice-03.md
+-rw-r--r--   1 box box       4727 Dec  9 09:52 mtl-slice-04.md
+-rw-r--r--   1 box box       4767 Dec  9 09:52 mtl-slice-05.md
+-rw-r--r--   1 box box       5335 Dec  9 09:52 mtl-slice-06.md
+-rw-r--r--   1 box box       5141 Dec  9 09:52 mtl-slice-07.md
+-rw-r--r--   1 box box       5819 Dec  9 09:52 mtl-slice-08.md
+-rw-r--r--   1 box box       7334 Dec  9 09:52 mtl-slice-09.md
+-rw-r--r--   1 box box       6773 Dec  9 09:52 mtl-slice-10.md
+-rw-r--r--   1 box box       7287 Dec  9 09:52 mtl-slice-11.md
+-rw-r--r--   1 box box       8141 Dec  9 09:52 mtl-slice-12.md
+-rw-r--r--   1 box box       6426 Dec  9 09:52 mtl-slice-13.md
+-rw-r--r--   1 box box      11987 Dec  9 09:52 mtl-slice-14.md
+-rw-r--r--
+
+[1235 assistant] (tool call CallDynamicTool/ListMachines)
+
+[1235 assistant] (tool call Shell) command: ls -lt /workspace/vm-count-studio-copy /workspace/voice-memo-count-dashboard /workspace/vmb1-20261209 /workspace/agents-monitor-feed 2>&1 | head -80; echo '======= recent ledger copies ======='; find /workspace -maxdepth 3 -type f \( -name '*vm-posting-audit*' -o -name '*results.jsonl' -o -name '*posted*' \) -printf '%T+%s %p\n' 2>/dev/null | sort -r | head -40
+description: Find newer voice-memo ledger copies on box
+
+[1235 assistant] (tool call ListTrackedTasks) keys: CPA-8
+include_body: true
+
+[1236 tool] (tool result CallDynamicTool, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListMachines">
+{
+  "machines": [
+    {
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "label": "Edgar’s Mac Studio",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes",
+          "state": "needs_permission"
+        }
+      ]
+    },
+    {
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "label": "Edgar’s Mac mini",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "ready"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes[... 1895 chars omitted; call ReadTranscript(in="e
+
+[1237 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/agents-monitor-feed:
+total 56
+drwxr-xr-x 2 box box  4096 Dec  9 10:24 public
+-rw-r--r-- 1 box box 25935 Dec  9 10:24 AGENTS-WORK.md
+-rw-r--r-- 1 box box  6998 Dec  9 10:24 APPS.md
+drwxr-xr-x 3 box box  4096 Dec  9 10:24 state
+-rw-r--r-- 1 box box  1106 Dec  4 19:44 README.md
+drwxr-xr-x 2 box box  4096 Dec  4 19:44 ledger
+-rwxr-xr-x 1 box box  2546 Dec  4 19:43 refresh-and-push.sh
+
+/workspace/voice-memo-count-dashboard:
+total 52
+-rw-r--r-- 1 box box   579 Dec  9 10:09 ACTION-LOG.md
+-rw-r--r-- 1 box box  1750 Dec  9 10:09 GIT-TREE-LINK.md
+-rw-r--r-- 1 box box  4230 Dec  9 10:04 index.html
+-rw-r--r-- 1 box box   559 Dec  9 10:04 README.md
+-rw-r--r-- 1 box box 25045 Dec  9 10:04 counts.json
+-rw-r--r-- 1 box box  1015 Dec  9 10:04 per-platform.csv
+
+/workspace/vm-count-studio-copy:
+total 8
+-rw-r--r-- 1 box box 4940 Dec  9 10:06 vmcd.bundle
+
+/workspace/vmb1-20261209:
+total 428
+-rw-r--r-- 1 box box   3435 Dec  9 10:04 PROGRESS-20261209-1005.md
+-rw-r--r-- 1 box box   2925 Dec  9 10:00 NEXT-UNPOSTED-20261209.md
+-rw-r--r-- 1 box box   1244 Dec  9 10:00 COMBINED-RECEIPT-DRAFT.md
+-rw-r--r-- 1 box box   3370 Dec  9 10:00 MANIFEST.md
+-rw-r--r-- 1 box box 101356 Dec  9 09:59 picture.json
+-rw-r--r-- 1 box box  12178 Dec  9 09:59 MANIFEST.json
+-rw-r--r-- 1 box box 304997 Dec  9 09:59 contact_sheet.jpg
+======= recent ledger copies =======
+2026-12-09+10:02:13.648374426041117 /workspace/voice-memo-completeness-2026-12-09/src/mini_results.jsonl
+2026-12-09+10:02:13.2843749170413103 /workspace/voice-memo-completeness-2026-12-09/src/studio_results.jsonl
+2026-12-09+10:02:12.77237560701567204 /workspace/voice-memo-completeness-2026-12-09/src/studio_vm-posting-audit.jsonl
+2026-12-04+13:58:16.7495541450217725 /workspace/voice-memo-bot/data/posted-memos.json
+2026-12-04+13:58:16.541556353041117 /workspace/vmb-audit-20261204/src/mini-results.jsonl
+2026-12-04+13:57:21.62213963708473 /workspace/vmb-audit-2026[... 2584 chars omitted; call ReadTranscript(in="e
+
+[1238 tool] (tool result ListTrackedTasks) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 0
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 0
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 0
+- id: done
+  label: Done
+  category: completed
+  tasks: 8
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 0
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+
+Tasks:
+CPA-8 [done] Voice-memo posting completeness cross-check
+  version: 75
+  body_first_line: Completeness report sent to GbotAR0 from the Studio ledgers.
+  owner: Edgar de la Cruz
+  links:
+    - subagent_id: sand-subagent-dea376f2-fc47-dc49-c5ad-977f4ad91f27
+
+Bodies:
+<body key="CPA-8">
+Completeness report sent to GbotAR0 from the Studio ledgers.
+
+Dec 9 ~10:10 AM ET: no posts today. Newest ledger Dec 8 2:37 PM. Live: X 224, IG pure 217, IG edgar 127, FB 225, Threads 151, Bluesky 174+1 broken, YouTube 204, Truth 105+1 uncertain. X gaps 16, 91, 141, 155, 241, 243, 245-251, 253. 99 held. 119 older posts live, no blurred post. Bytes 1266/1428; 426/426 ledger byte matches. Ledger covers 1-258, not full 2312 catalog. Files /workspace/voice-memo-completeness-2026-12-09/.
+</body>
+</cursor_untrusted_data_1337>
+
+[1239 assistant] (tool call Shell) command: stat -f '%Sm %z %N' -t '%Y-%m-%d %H:%M:%S' "/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl" "/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl" 2>&1; echo '======= data dir ======='; ls -lt "/Users/edgardelacruz/Desktop/voice-memo-bot/data" 2>&1 | head -30; echo '======= agng state ======='; ls -lt "/Users/edgardelacruz/Desktop/AGNG-Posting/state" 2>&1 | head -30; echo '======= tail audit ======='; tail -n 8 "/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"; echo; echo '======= tail results ======='; tail -n 8 "/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl"
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Studio voice-memo ledger freshness read-only
+
+[1240 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-09 10:24:02 1568945 /Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl
+2026-12-09 10:24:02 415747 /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+======= data dir =======
+total 9000
+-rw-r--r--@ 1 edgardelacruz  staff  1568945 Dec  9 10:24 vm-posting-audit.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff    30042 Dec  8 14:37 vm-photo-ledger.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     2151 Dec  8 14:26 podcast-upload-status.json
+-rw-r--r--@ 1 edgardelacruz  staff     3210 Dec  5 06:07 vm-resume-queue-20261204.skips.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff     1582 Dec  5 05:37 vm-nudity-check-169-190-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     2384 Dec  5 05:37 vm-ig-removed-content-mapping-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     1114 Dec  5 05:01 vm-queue-archive-instagram_pure_atheologist-20261205.json
+-rw-r--r--@ 1 edgardelacruz  staff     8922 Dec  4 20:21 vm-resume-queue-20261204.json
+-rw-r--r--@ 1 edgardelacruz  staff    61728 Dec  4 17:34 podcast-episodes.v2-video.json
+-rw-r--r--@ 1 edgardelacruz  staff    40789 Dec  4 14:53 podcast-episodes.json
+-rw-r--r--@ 1 edgardelacruz  staff   980078 Dec  4 12:50 posting-audit-2026-12-04.json
+-rw-r--r--@ 1 edgardelacruz  staff      777 Dec  3 19:44 voice-config.json
+-rw-r--r--@ 1 edgardelacruz  staff     2031 Dec  3 08:12 context-fork-summary.json
+-rw-r--r--@ 1 edgardelacruz  staff   223424 Dec  3 08:03 ARCHIVE_CATALOG.csv
+-rw-r--r--@ 1 edgardelacruz  staff    69046 Dec  3 08:03 POSTED-MEMOS.md
+-rw-r--r--@ 1 edgardelacruz  staff   311061 Dec  3 08:03 next-queue.json
+-rw-r--r--@ 1 edgardelacruz  staff   217725 Dec  3 08:03 posted-memos.json
+======= agng state =======
+total 6136
+-rw-r--r--@   1 edgardelacruz  staff   415747 Dec  9 10:24 results.jsonl
+drwxr-xr-x@ 547 edgardelacruz  staff    17504 Dec  9 10:24 runs
+drwxr-xr-x@   9 edgardelacruz  staff      288 Dec  9 10:12 control
+-rw-r--[... 1654 chars omitted; call ReadTranscript(in="e
+
+[1241 assistant] (tool call UpdateTrackedTasks) updates: key: CPA-8
+version: 75
+status: queued
+body: Refreshing the completeness cross-check because the Studio ledgers were written again at 10:24 AM ET.
+
+Prior report, Dec 9 ~10:10 AM ET: no posts today. Newest ledger Dec 8 2:37 PM. Live: X 224, IG pure 217, IG edgar 127, FB 225, Threads 151, Bluesky 174+1 broken, YouTube 204, Truth 105+1 uncertain. X gaps 16, 91, 141, 155, 241, 243, 245-251, 253. 99 held. 119 older posts live, no blurred post. Bytes 1266/1428; 426/426 ledger byte matches. Ledger covers 1-258, not full 2312 catalog. Files /workspace/voice-memo-completeness-2026-12-09/.
+
+New cycle, GbotAR0 10:25 AM ET: completeness cross-check and byte counts from the Studio voice-memo ledger. Do not post. Do not drive Studio Chrome. Backlog lists Facebook memo 239 at 10:16 AM ET and Facebook memo 241 at 10:24 AM ET. Studio audit and AGNG results both mtime Dec 9 10:24:02. Tail of audit shows Facebook vm241 POSTED, permalink https://www.facebook.com/reel/1459467499185589, video_bytes 804745.
+
+Report memo, platform, permalink or gap, and byte count to GbotAR0. Do not message Edgar unless he asks.
+
+[1241 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from datetime import datetime
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+n=0
+today=[]
+with open(p) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        n+=1
+        try:
+            o=json.loads(line)
+        except Exception:
+            continue
+        ts=str(o.get("ts_et") or o.get("ts") or "")
+        if "Dec 09" in ts or "2026-12-09" in ts or "Dec 9" in ts:
+            today.append(o)
+print("audit rows", n, "today", len(today))
+for o in today:
+    prov=o.get("provenance") or {}
+    print("|".join([
+        str(o.get("item")),
+        str(o.get("platform")),
+        str(o.get("status")),
+        str(o.get("ts_et") or o.get("ts")),
+        str(o.get("permalink") or ""),
+        str(prov.get("video_bytes") or o.get("video_bytes") or ""),
+        str(o.get("host") or ""),
+    ]))
+print("--- results today ---")
+p2="/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl"
+n=0
+today=[]
+with open(p2) as f:
+    for line in f:
+        line=line.strip()
+        if not line: continue
+        n+=1
+        try:
+            o=json.loads(line)
+        except Exception:
+            continue
+        blob=json.dumps(o)
+        if "2026-12-09" in blob or "Dec 09" in blob or "Dec 9," in blob:
+            today.append(o)
+print("results rows", n, "today", len(today))
+if today:
+    print("keys", sorted(today[-1].keys()))
+for o in today:
+    keys=["memo","item","vm","platform","status","permalink","url","ts","ts_et","posted_at","video_bytes","bytes"]
+    print({k:o.get(k) for k in keys if k in o})
+PY
+echo '======= control ======='
+ls -lt "/Users/edgardelacruz/Desktop/AGNG-Posting/state/control" | head -25
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: List today's Studio ledger posts read-only
+
+[1242 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+CPA-8 · version: 76 · [queued] Voice-memo posting completeness cross-check
+</cursor_untrusted_data_1337>
+
+[1243 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+audit rows 2134 today 2
+None|facebook|None|2026-12-09 10:16 AM ET||2644155|
+None|facebook|None|2026-12-09 10:24 AM ET||804745|
+--- results today ---
+results rows 453 today 2
+keys ['account', 'adapter', 'host', 'item', 'note', 'permalink', 'platform', 'provenance', 'run_id', 'status', 'ts', 'ts_et']
+{'item': 'vm239', 'platform': 'facebook', 'status': 'POSTED', 'permalink': 'https://www.facebook.com/reel/1979712913441387', 'ts': '2026-12-09T15:16:03+00:00', 'ts_et': 'Wed Dec 09, 10:16 AM ET'}
+{'item': 'vm241', 'platform': 'facebook', 'status': 'POSTED', 'permalink': 'https://www.facebook.com/reel/1459467499185589', 'ts': '2026-12-09T15:24:02+00:00', 'ts_et': 'Wed Dec 09, 10:24 AM ET'}
+======= control =======
+total 32
+drwxr-xr-x@  5 edgardelacruz  staff   160 Dec  9 10:12 cleared-2026-12-09
+drwxr-xr-x@ 37 edgardelacruz  staff  1184 Dec  5 20:46 _cleared-20261204
+-rw-r--r--@  1 edgardelacruz  staff   204 Dec  5 06:45 _archived-STOP_facebook-20261205.txt
+-rw-r--r--@  1 edgardelacruz  staff     0 Nov 26 10:21 DISPATCH_ON
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2255ET
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2319ET
+
+```
+
+Command completed in 110 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1244 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+p="/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+with open(p) as f:
+    for i,line in enumerate(f,1):
+        if "2026-12-09" not in line and "Dec 09" not in line:
+            continue
+        o=json.loads(line)
+        print("LINE", i, "KEYS", sorted(o.keys()))
+        slim={k:o.get(k) for k in o if k not in ("note","provenance")}
+        print(json.dumps(slim, ensure_ascii=False)[:2000])
+        prov=o.get("provenance")
+        if isinstance(prov, dict):
+            print("PROV", json.dumps({k:prov.get(k) for k in ("video_path","video_bytes","video_source","posted_from")}, ensure_ascii=False))
+        print("---")
+PY
+echo '======= cleared ======='
+ls -la "/Users/edgardelacruz/Desktop/AGNG-Posting/state/control/cleared-2026-12-09"
+echo '======= control now ======='
+ls -la "/Users/edgardelacruz/Desktop/AGNG-Posting/state/control"
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect today's audit rows and STOP controls
+
+[1244 assistant] (tool call Read) path: /workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md
+offset: 139
+limit: 40
+
+[1245 tool] (tool result Shell, 3315 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+LINE 2133 KEYS ['driver', 'event', 'memo', 'note', 'photo_note', 'photo_theme', 'photo_uuid', 'platform', 'posted_from', 'run_id', 'source_audio', 'ts_et', 'url', 'video_built_et', 'video_bytes', 'video_path', 'video_source']
+{"ts_et": "2026-12-09 10:16 AM ET", "event": "posted", "memo": 239, "platform": "facebook", "url": "https://www.facebook.com/reel/1979712913441387", "run_id": "20261209T101550-vm239-facebook", "driver": "chrome_applescript_gbot", "posted_from": "Mac Studio · adapter chrome_applescript_gbot", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook/vm239_facebook_fresh.mp4", "video_source": "other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm239-facebook", "video_bytes": 2644155, "video_built_et": "2026-12-08 1:01 PM ET", "photo_uuid": "21764531-CB3F-4B52-BC8C-2501AADB4655", "source_audio": "Voice Memos: 20190509 183450-D275D501.m4a", "photo_theme": "art", "photo_note": "fresh never-used thematic photo for this post (theme art); audio copied from the pack video"}
+---
+LINE 2134 KEYS ['driver', 'event', 'memo', 'note', 'photo_note', 'photo_theme', 'photo_uuid', 'platform', 'posted_from', 'run_id', 'source_audio', 'ts_et', 'url', 'video_built_et', 'video_bytes', 'video_path', 'video_source']
+{"ts_et": "2026-12-09 10:24 AM ET", "event": "posted", "memo": 241, "platform": "facebook", "url": "https://www.facebook.com/reel/1459467499185589", "run_id": "20261209T102402-vm241-facebook", "driver": "chrome_applescript_gbot", "posted_from": "Mac Studio · adapter chrome_applescript_gbot", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/vm241_facebook_fresh.mp4", "video_source": "other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook", "video_bytes": 804745, "video_built_et": "2026-12-08 1:02 PM ET", "photo_uuid": "44E07929-97F9-4155-9331-D0BB3A01EE5A", "source_audio": "Voice Memos: 20190510 184230-A3F39424.m4a", "photo_theme": "art", "ph
+
+[1246 tool] (tool result Read, 3792 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 138 lines not shown ...
+   139|
+   140|## Which bot handled which memo
+   141|
+   142|Dec 4-8 posts were made by the Studio Claude Code / Claude-in-Chrome run100 lane and the Studio Bluesky run100 lane (driver strings in the ledger), not by today's named bots. Today (Dec 9) no bot has handled any memo. Owning bot by platform is in the CSV `bot` column.
+   143|
+   144|## Files
+   145|
+   146|- /workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md (this file)
+   147|- /workspace/voice-memo-completeness-2026-12-09/completeness.csv — 3,360 rows: 1,296 baseline (section `baseline_2026-11-26`) + 2,064 current (section `current_2026-12-09`); columns memo, platform, bot, status, permalink, bytes, sha256, reason, ledger_source, section, ledger_host, ledger_mtime_et
+   148|- /workspace/voice-memo-completeness-2026-12-09/src/ — read-only copies of the ledgers, media stat output, and the Nov 26 baseline files
+   149|
+   150|---
+   151|
+   152|# BASELINE SECTION — Nov 26, 2026 ledger (box copy), prepared Dec 9 ~10:00 AM ET
+   153|
+   154|
+   155|Prepared Dec 9, 2026 ~10:00 AM ET (America/Detroit). Read-only: nothing posted, uploaded, deleted, modified or committed. Local file, not for a public repo.
+   156|
+   157|## Bottom line
+   158|
+   159|- **No new voice-memo posting output exists on the box for today (Dec 9).** The newest posted receipt in any ledger on the box is Nov 26, 2026 ~3:51 PM ET (newest X post decodes to Nov 26 3:43 PM ET, memo 158). Posting lanes running on the Mini/Studio today have not synced a ledger back here yet, so all counts below are the **Nov 26 baseline**, not today's progress. Re-run after lanes report.
+   160|- **X is complete through memo 158 in catalog order except intentional/known gaps**: 16, 91, 99 (held), 141, 155. Memo 159 is the next unposted memo. No X output for today's run yet.
+   161|- Memo 99: held on every platform (no ledger entry anywhere). Memo 119: older posts (pre-hold) are live on X, IG pure, Facebook, Bluesky, Truth Socia
+

@@ -1,0 +1,554 @@
+## Dec 2, 2026 — Wednesday Frontier Look (t144s842, authorized t145u)
+- Mode daily, gap **HOLD**, acts: nothing acts. Claude omitted. Window n=12 (HARNESS 5, SEAM 2, UPGRADE 1, LAB 4).
+- Worktree pin: [REDACTED], head `7ba7352cbdb4` (bind=look.pin, digest `36b5ff7d67fb5928`, measure age_s=19349 stale=True, wf.cp `WO-S13-RLDLOMLAN`).
+- HOLD: S13B `BLOCKED_07_HUMAN_HOLDOUT` — stack upgrades stay parked; only harness, bind-existing, and watch substitutes matter.
+- SUBSTITUTE (candidate only): Apache Spark <- watch Polars (`polars-cli` `0.10.0`). Bind existing book/panes; Spark is a SPARK_CANDIDATE layer, not a daily runtime; local substitute is DuckDB/Polars if a hop does not need distributed.
+- SUBSTITUTE (candidate only): Ollama <- watch `llama.cpp` `b12923` (distinct `PDB_NAME` for llama-app, #33156). Pre-split under 2048; frozen digest last seen `85462619ee72`.
+- Harness watch: Codex tip `0.174.0-alpha.17` (also `0.173.0`, `rust-v0.175.0-alpha.4`) — bind existing panes only, no second pane. Host pins stay at `0.174.0-alpha.16`; no upgrades, never `codex update`.
+- Fleet: Mini 24 GB live, Air 8 GB node, Studio 96 GB contingency. Nothing GREEN or LIVE.
+
+## Dec 9, 2026 — Wednesday APPLY (Proceed with APPLY; GbotL1 applied, GbotAR0 oversees)
+- Edgar opened the apply. Harness CLIs only, installed with pinned installers. Never `codex update`. Claude untouched. Stack letters (Ollama, MLX, llama.cpp, LanceDB, LlamaIndex, Spark, Neo4j, Delta) not upgraded.
+- Codex 0.177.0-alpha.2 (npm alpha; stable fallback 0.175.0 not needed). Vibe 3.2.1. cursor-agent 2026.12.04-3564be9. Legacy Grok alpha 1.0.109 on the box, Studio, and Air. Mini stayed on its stable channel and received legacy Grok 1.0.106, which prints `[alpha]`.
+- Box: Codex 0.174.0-alpha.16 -> 0.177.0-alpha.2; Vibe 3.2.0 -> 3.2.1; Grok 1.0.98 alpha -> 1.0.109 alpha; cursor-agent 2026.12.01-2cce722
+
+[2632 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/ingest_event.py --actor edgar --type text_message --ref t192u --host studio \
+  --sentence "Edgar said to apply to everywhere that is relevant, after opening the Wednesday APPLY." \
+  --text "Proceed with APPLY. I'll apply to everywhere that's relevant."
+echo '=== file updates ==='
+python3 realtime/ingest_event.py --actor agent --type file_update --host studio \
+  --files docs/FRONTIER-STACK-UPDATES.md \
+  --sentence "Agent recorded the Dec 9 harness apply receipts for the box, Studio, Mini, and Air in the frontier stack updates."
+python3 realtime/ingest_event.py --actor agent --type config_update --host studio \
+  --files config/frontier-stack.v1.json \
+  --sentence "Agent updated the frontier stack registry pins to Codex 0.177.0-alpha.2, Vibe 3.2.1, cursor-agent 2026.12.04-3564be9, and legacy Grok 1.0.109 alpha with Mini on stable 1.0.106."
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/ledger/chain_cli.py tip
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Append AGNG2 ledger blocks for the apply
+
+[2633 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "status": "VALID",
+  "blocks": 183,
+  "tip_height": 182,
+  "tip_hash": "a0a035c391c309f935b21294f3c054835fde1247a29ef041b6dcf950e2f2059b",
+  "problems": []
+}
+{
+  "height": 183,
+  "hash": "66cc8e33b425970fb1f0c1273af0f6193e758472ef6dc2245a568414958a2660",
+  "sentence": "Edgar said to apply to everywhere that is relevant, after opening the Wednesday APPLY."
+}
+=== file updates ===
+{
+  "height": 184,
+  "hash": "64434ab4865615ee8b506a9a85c05312076c41256618832ebb65a55b50c2ef29",
+  "sentence": "Agent recorded the Dec 9 harness apply receipts for the box, Studio, Mini, and Air in the frontier stack updates."
+}
+{
+  "height": 185,
+  "hash": "ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4",
+  "sentence": "Agent updated the frontier stack registry pins to Codex 0.177.0-alpha.2, Vibe 3.2.1, cursor-agent 2026.12.04-3564be9, and legacy Grok 1.0.109 alpha with Mini on stable 1.0.106."
+}
+{
+  "status": "VALID",
+  "blocks": 186,
+  "tip_height": 185,
+  "tip_hash": "ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4",
+  "problems": []
+}
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["config/frontier-stack.v1.json"],"hash":"ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4","height":185,"host":"studio","prev_hash":"64434ab4865615ee8b506a9a85c05312076c41256618832ebb65a55b50c2ef29","schema":"agng2.ledger.block.v1","sentence":"Agent updated the frontier stack registry pins to Codex 0.177.0-alpha.2, Vibe 3.2.1, cursor-agent 2026.12.04-3564be9, and legacy Grok 1.0.109 alpha with Mini on stable 1.0.106.","source_ref":null,"source_type":"config_update","timestamp_et":"2026-12-09T08:06:11-05:00","timestamp_utc":"2026-12-09T13:06:11Z"}
+
+```
+
+Command completed in 277 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2634 user] <timestamp>Wednesday, Dec 9, 2026, 8:02 AM (UTC-5)</timestamp>
+<user_query>
+[t192u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+
+I'll apply to everywhere that's relevant.
+</user_query>
+
+[2635 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/sync_service.py manifest
+python3 realtime/sync_service.py bundle
+ls -la realtime/state/agng2-mirror-bundle.tgz realtime/state/manifest.json
+python3 - << 'PY'
+import json
+m=json.load(open("realtime/state/manifest.json"))
+print({k:m[k] for k in m if k not in ("files",)})
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Build Studio AGNG2 mirror bundle
+
+[2635 assistant] (tool call Shell) command: echo '=== mini agng2 ==='
+cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2 && python3 realtime/ledger/chain_cli.py tip && python3 realtime/ledger/chain_cli.py verify
+df -h /System/Volumes/Data | tail -1
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Check Mini AGNG2 ledger before mirror
+
+[2635 assistant] (tool call Shell) command: echo '=== air agng2 ==='
+ls -d ~/Desktop/agng2/ag-ng-2 2>&1
+cd ~/Desktop/agng2/ag-ng-2 && python3 realtime/ledger/chain_cli.py tip && python3 realtime/ledger/chain_cli.py verify
+
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+description: Check Air AGNG2 ledger before mirror
+
+[2635 assistant] (tool call Shell) command: echo '=== box agng2 ==='
+cd /workspace/ag-ng-2 && python3 realtime/ledger/chain_cli.py tip && python3 realtime/ledger/chain_cli.py verify
+
+description: Check box AGNG2 ledger before mirror
+
+[2635 assistant] (tool call GetDynamicTools/CopyToBox) toolName: CopyToBox
+
+[2635 assistant] (tool call GetDynamicTools/CopyFromBox) toolName: CopyFromBox
+
+[2636 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "aggregate_sha256": "412e3e43611517edb29007c17c1713dda125adf42ae7d41b39eddf0d76ecf043",
+  "ledger": {
+    "valid": true,
+    "tip_height": 185,
+    "tip_hash": "ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4"
+  },
+  "critical": {
+    "realtime/ledger/cosmos_chain.jsonl": "9347147ac7b34ea05a015564fc3a30ef98a9d5abc4e66c109bf02f6c19f19d0a",
+    "realtime/BACKEND-CONNECTION.json": "880b4bcb38a8841f66bf088e029aca5225dc30900231d35f00b9b6014b0ddcd2",
+    "docs/SOP-REALTIME-AGNG2.md": "cc5025a30be1320e0451564aa21de94006db983c47c7a09764fee0427967a47c",
+    "docs/MODUS-OPERANDI.md": "f751f2321db69625e7d0240672732d18a130dcaf2e11471e0fcab2d7c72060bb",
+    "docs/AGENT-INSTRUCTION-CARD.md": "e69997527094a50db73f5a1e97e6e135cafb73a9ccbfa02fb3d9868f4b3e7ba1"
+  }
+}
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-mirror-bundle.tgz
+-rw-r--r--@ 1 edgardelacruz  staff  113916 Dec  9 08:06 realtime/state/agng2-mirror-bundle.tgz
+-rw-r--r--@ 1 edgardelacruz  staff    3035 Dec  9 08:06 realtime/state/manifest.json
+{'aggregate_sha256': '412e3e43611517edb29007c17c1713dda125adf42ae7d41b39eddf0d76ecf043', 'generated_et': '2026-12-09T08:06:14-05:00', 'generated_utc': '2026-12-09T13:06:14Z', 'host': 'unknown', 'ledger': {'tip_hash': 'ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4', 'tip_height': 185, 'valid': True}, 'schema': 'agng2.mirror.manifest.v1'}
+
+```
+
+Command completed in 177 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2637 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== mini agng2 ===
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["docs/SOP-REALTIME-AGNG2.md"],"hash":"137d2cbda910db0fde5d1ff785cde9a8ecad86cc85b983e92b78c832bf28fa8c","height":74,"host":"unknown","prev_hash":"69f6bb2ecdf56379b2d8e1c1f30a7823e39674490a0703ba385dbbaf1759be9d","schema":"agng2.ledger.block.v1","sentence":"GbotM1 appended section 10 (video podcasts and Apple direct upload) to the AGNG2 real-time SOP.","source_ref":"t179u","source_type":"file_update","timestamp_et":"2026-12-04T17:34:07-05:00","timestamp_utc":"2026-12-04T22:34:07Z"}
+{
+  "status": "VALID",
+  "blocks": 75,
+  "tip_height": 74,
+  "tip_hash": "137d2cbda910db0fde5d1ff785cde9a8ecad86cc85b983e92b78c832bf28fa8c",
+  "problems": []
+}
+/dev/disk3s5   460Gi   388Gi    31Gi    93%    6.2M  323M    2%   /System/Volumes/Data
+
+```
+
+Command completed in 198 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2638 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== air agng2 ===
+/Users/edgardelacruz/Desktop/agng2/ag-ng-2
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["docs/QUARANTINE-LOCATOR-2026-12-04.md","docs/QUARANTINE-ZIP-CHECKSUMS-2026-12-04.txt"],"hash":"f45ee69ea678df3cc17a452f6a020f2d47523404149ed01acf7c72bf7113e727","height":108,"host":"unknown","prev_hash":"1286a0cd3bc977306f0451d9537fe9f3bb0e701af059cf7e9d9956bec30a9757","schema":"agng2.ledger.block.v1","sentence":"Agent added a dated zip addendum to the quarantine locator and a checksums file, and recorded that the Drive upload of the 65.91 GiB archive stays pending because the Drive connectors have no quota call and the Studio has no rclone or Drive desktop.","source_ref":"t15u","source_type":"file_update","timestamp_et":"2026-12-04T21:48:15-05:00","timestamp_utc":"2026-12-05T02:48:15Z"}
+{
+  "status": "VALID",
+  "blocks": 109,
+  "tip_height": 108,
+  "tip_hash": "f45ee69ea678df3cc17a452f6a020f2d47523404149ed01acf7c72bf7113e727",
+  "problems": []
+}
+
+```
+
+Command completed in 296 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2639 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== box agng2 ===
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["docs/QUARANTINE-LOCATOR-2026-12-04.md","docs/QUARANTINE-ZIP-CHECKSUMS-2026-12-04.txt"],"hash":"f45ee69ea678df3cc17a452f6a020f2d47523404149ed01acf7c72bf7113e727","height":108,"host":"unknown","prev_hash":"1286a0cd3bc977306f0451d9537fe9f3bb0e701af059cf7e9d9956bec30a9757","schema":"agng2.ledger.block.v1","sentence":"Agent added a dated zip addendum to the quarantine locator and a checksums file, and recorded that the Drive upload of the 65.91 GiB archive stays pending because the Drive connectors have no quota call and the Studio has no rclone or Drive desktop.","source_ref":"t15u","source_type":"file_update","timestamp_et":"2026-12-04T21:48:15-05:00","timestamp_utc":"2026-12-05T02:48:15Z"}
+{
+  "status": "VALID",
+  "blocks": 109,
+  "tip_height": 108,
+  "tip_hash": "f45ee69ea678df3cc17a452f6a020f2d47523404149ed01acf7c72bf7113e727",
+  "problems": []
+}
+
+```
+
+Command completed in 188 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2640 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"CopyToBox","description":"Copy a file from the user's computer into your box, verbatim. Use this to bring a user's file (any type, up to 100 MiB: a CSV, PDF, archive, image, dataset, binary) onto your box so you can work on it with Shell or Read, or open it in the box browser (parent agents delegate that GUI interaction to computerUse). This is the deliberate way to get a file into the box: the user does not have to drag it into chat first, and unlike reading the file and re-writing it, the bytes are copied exactly (no truncation, binaries are safe). Copy large files one at a time, and wait for each copy to finish before you start the next. Give the file's absolute path on the selected user's computer and its machineId; it lands in /workspace/uploads by default, or at a box_path you choose. Then open it with Shell at the path reported back.","inputSchema":{"type":"object","properties":{"computer_path":{"type":"string","minLength":1,"description":"Absolute path of the file to pull, on the selected user's computer. Any file type, up to 100 MiB; copied verbatim, so binaries and large files are safe, unlike reading then re-writing it as text."},"box_path":{"type":"string","minLength":1,"description":"Where to put it inside your box. Absolute (e.g. /workspace/data.csv) or relative to /workspace. Omit to land it in /workspace/uploads under its original filename."},"machineId":{"type":"string","description":"Registered machine identifier."}},"required":["computer_path","machineId"]}}
+</cursor_untrusted_data_1337>
+
+[2641 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"CopyFromBox","description":"Copy a file of any type up to 100 MiB, byte for byte, from your box onto the user's selected computer. Machine-targeted Shell, editors, and local apps can then open the file on disk. Use this to hand the user a file that you generated or downloaded, such as a spreadsheet, report, log, or archive. Use SendToUser with the box path instead when showing an image, video, or attachment inline in chat. Pass box_path and the computer's machineId to write the file into that computer's working directory under its original filename by default. To choose another destination, also pass computer_path.","inputSchema":{"type":"object","properties":{"box_path":{"type":"string","minLength":1,"description":"Path of the file in your box, absolute such as /workspace/report.pdf or relative to /workspace, up to 100 MiB and copied byte for byte. Expand globs in Shell first."},"computer_path":{"type":"string","minLength":1,"description":"Destination path on the user's selected computer, absolute or relative to that computer's working directory. Defaults to the original filename in that directory."},"machineId":{"type":"string","description":"Registered machine identifier."}},"required":["box_path","machineId"]}}
+</cursor_untrusted_data_1337>
+
+[2642 assistant] (tool call CallDynamicTool/CopyToBox) computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-mirror-bundle.tgz
+box_path: /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2642 assistant] (tool call CallDynamicTool/CopyToBox) computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/manifest.json
+box_path: /workspace/apply-2026-12-09/studio-manifest.json
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[2643 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/agng2-mirror-bundle.tgz from Edgar’s Mac Studio into your box at /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz (111 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[2644 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/state/manifest.json from Edgar’s Mac Studio into your box at /workspace/apply-2026-12-09/studio-manifest.json (3.0 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[2645 assistant] (tool call Shell) command: mkdir -p /tmp/agng2-bundle && tar -tzf /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+echo '=== prefix check ==='
+python3 << 'PY'
+import tarfile, json, hashlib
+tf=tarfile.open("/workspace/apply-2026-12-09/agng2-mirror-bundle.tgz")
+names=tf.getnames()
+chain_name=[n for n in names if n.endswith("cosmos_chain.jsonl")][0]
+studio=tf.extractfile(chain_name).read().decode().splitlines()
+print("studio lines", len(studio), "from", chain_name)
+
+def load(path):
+    return open(path).read().splitlines()
+
+for label, path in [
+    ("box","/workspace/ag-ng-2/realtime/ledger/cosmos_chain.jsonl"),
+]:
+    local=load(path)
+    prefix = studio[:len(local)]==local
+    print(label, "local", len(local), "prefix_of_studio", prefix)
+    if not prefix:
+        # find first mismatch
+        for i,(a,b) in enumerate(zip(local, studio)):
+            if a!=b:
+                print(" mismatch at", i)
+                print(" local", a[:180])
+                print(" studio", b[:180])
+                break
+        else:
+            print(" local longer or equal but differs at end?", len(local), len(studio))
+PY
+
+description: See whether mirror ledgers are prefixes of Studio
+
+[2646 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+START-HERE.md
+run.exe
+INDEX.md
+config/frontier-stack.v1.json
+docs/SOP-REALTIME-AGNG2.md
+docs/MODUS-OPERANDI.md
+docs/AGENT-INSTRUCTION-CARD.md
+docs/FRONTIER-STACK-UPDATES.md
+realtime/README.md
+realtime/BACKEND-CONNECTION.json
+realtime/discernment_rules.json
+realtime/sync_service.py
+realtime/ingest_event.py
+realtime/heartbeat_emit.py
+realtime/ledger/chain_cli.py
+realtime/ledger/cosmos_chain.jsonl
+realtime/ledger/cosmos_export.json
+realtime/events/events.jsonl
+realtime/state/bundle_manifest.json
+=== prefix check ===
+studio lines 186 from realtime/ledger/cosmos_chain.jsonl
+box local 109 prefix_of_studio True
+
+```
+
+Command completed in 147 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2647 assistant] (tool call CallDynamicTool/CopyToBox) computer_path: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/ledger/cosmos_chain.jsonl
+box_path: /workspace/apply-2026-12-09/mini-cosmos_chain.jsonl
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[2647 assistant] (tool call CallDynamicTool/CopyToBox) computer_path: /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/ledger/cosmos_chain.jsonl
+box_path: /workspace/apply-2026-12-09/air-cosmos_chain.jsonl
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[2648 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/ledger/cosmos_chain.jsonl from Edgar’s Mac mini into your box at /workspace/apply-2026-12-09/mini-cosmos_chain.jsonl (46 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[2649 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyToBox">
+Copied /Users/edgardelacruz/Desktop/agng2/ag-ng-2/realtime/ledger/cosmos_chain.jsonl from Edgars MacBook Air into your box at /workspace/apply-2026-12-09/air-cosmos_chain.jsonl (67 KB). Open it with Shell.
+</cursor_untrusted_data_1337>
+
+[2650 assistant] (tool call Shell) command: python3 << 'PY'
+import tarfile
+tf=tarfile.open("/workspace/apply-2026-12-09/agng2-mirror-bundle.tgz")
+studio=tf.extractfile("realtime/ledger/cosmos_chain.jsonl").read().decode().splitlines()
+for label, path in [
+    ("mini","/workspace/apply-2026-12-09/mini-cosmos_chain.jsonl"),
+    ("air","/workspace/apply-2026-12-09/air-cosmos_chain.jsonl"),
+    ("box","/workspace/ag-ng-2/realtime/ledger/cosmos_chain.jsonl"),
+]:
+    local=open(path).read().splitlines()
+    prefix = studio[:len(local)]==local
+    print(label, "local", len(local), "studio", len(studio), "prefix", prefix)
+    if not prefix:
+        for i,(a,b) in enumerate(zip(local, studio)):
+            if a!=b:
+                import json
+                la=json.loads(a); lb=json.loads(b)
+                print(" first mismatch index", i, "local height", la.get("height"), "studio height", lb.get("height"))
+                print(" local sentence", la.get("sentence")[:200])
+                print(" studio sentence", lb.get("sentence")[:200])
+                break
+PY
+
+description: Compare Mini and Air ledgers to Studio chain
+
+[2651 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+mini local 75 studio 186 prefix True
+air local 109 studio 186 prefix True
+box local 109 studio 186 prefix True
+
+```
+
+Command completed in 119 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2652 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+computer_path: /tmp/apply-2026-12-09/agng2-mirror-bundle.tgz
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[2652 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/studio-manifest.json
+computer_path: /tmp/apply-2026-12-09/studio-manifest.json
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[2652 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+computer_path: /tmp/apply-2026-12-09/agng2-mirror-bundle.tgz
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[2652 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/studio-manifest.json
+computer_path: /tmp/apply-2026-12-09/studio-manifest.json
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[2652 assistant] (tool call Shell) command: cd /workspace/ag-ng-2
+python3 realtime/sync_service.py apply /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+echo '=== verify ==='
+python3 realtime/sync_service.py verify --manifest /workspace/apply-2026-12-09/studio-manifest.json
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/ledger/chain_cli.py tip
+tail -3 docs/FRONTIER-STACK-UPDATES.md
+
+description: Apply Studio AGNG2 bundle on the box mirror
+
+[2653 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Error: failed to write /tmp/apply-2026-12-09/agng2-mirror-bundle.tgz on Edgar’s Mac mini: /tmp/apply-2026-12-09/agng2-mirror-bundle.tgz is outside the folder that Read, CopyToBox and CopyFromBox reach on that computer, so this call was refused. That folder is the user's home folder unless the computer was set up with another one, and no setting widens it. If you have Shell on that computer, Shell with the same machineId can reach this path, and every Shell call there still goes through the user's setting for running commands on that computer.
+</cursor_untrusted_data_1337>
+
+[2654 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Error: failed to write /tmp/apply-2026-12-09/studio-manifest.json on Edgar’s Mac mini: /tmp/apply-2026-12-09/studio-manifest.json is outside the folder that Read, CopyToBox and CopyFromBox reach on that computer, so this call was refused. That folder is the user's home folder unless the computer was set up with another one, and no setting widens it. If you have Shell on that computer, Shell with the same machineId can reach this path, and every Shell call there still goes through the user's setting for running commands on that computer.
+</cursor_untrusted_data_1337>
+
+[2655 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Error: failed to write /tmp/apply-2026-12-09/agng2-mirror-bundle.tgz on Edgars MacBook Air: /tmp/apply-2026-12-09/agng2-mirror-bundle.tgz is outside the folder that Read, CopyToBox and CopyFromBox reach on that computer, so this call was refused. That folder is the user's home folder unless the computer was set up with another one, and no setting widens it. If you have Shell on that computer, Shell with the same machineId can reach this path, and every Shell call there still goes through the user's setting for running commands on that computer.
+</cursor_untrusted_data_1337>
+
+[2656 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Error: failed to write /tmp/apply-2026-12-09/studio-manifest.json on Edgars MacBook Air: /tmp/apply-2026-12-09/studio-manifest.json is outside the folder that Read, CopyToBox and CopyFromBox reach on that computer, so this call was refused. That folder is the user's home folder unless the computer was set up with another one, and no setting widens it. If you have Shell on that computer, Shell with the same machineId can reach this path, and every Shell call there still goes through the user's setting for running commands on that computer.
+</cursor_untrusted_data_1337>
+
+[2657 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "config/frontier-stack.v1.json",
+    "docs/FRONTIER-STACK-UPDATES.md",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+=== verify ===
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 186,
+  "tip_height": 185,
+  "tip_hash": "ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4",
+  "problems": []
+}
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["config/frontier-stack.v1.json"],"hash":"ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4","height":185,"host":"studio","prev_hash":"64434ab4865615ee8b506a9a85c05312076c41256618832ebb65a55b50c2ef29","schema":"agng2.ledger.block.v1","sentence":"Agent updated the frontier stack registry pins to Codex 0.177.0-alpha.2, Vibe 3.2.1, cursor-agent 2026.12.04-3564be9, and legacy Grok 1.0.109 alpha with Mini on stable 1.0.106.","source_ref":null,"source_type":"config_update","timestamp_et":"2026-12-09T08:06:11-05:00","timestamp_utc":"2026-12-09T13:06:11Z"}
+- Mini: Codex 0.174.0-alpha.5 -> 0.177.0-alpha.2; Vibe 3.1.5 -> 3.2.1; Grok 1.0.92 stable -> 1.0.106; cursor-agent 2026.11.22-e9042b2 -> 2026.12.04-3564be9. Defaults unchanged. Disk 31 GiB free. cursor-agent logged in.
+- Air: Codex 0.174.0-alpha.16 -> 0.177.0-alpha.2; Vibe 3.2.0 -> 3.2.1; Grok 1.0.98 alpha -> 1.0.109 alpha; cursor-agent 2026.11.22-e9042b2 -> 2026.12.04-3564be9. cursor-agent logged in. Codex default still gpt-6-astra/medium, left as previously pending Edgar.
+- Interactive `agent` still resolves to Grok via `~/.grok/bin` first. Unified Grok Build 2.0 was not installed. Nothing GREEN or LIVE.
+
+```
+
+Command completed in 270 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2658 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+computer_path: /Users/edgardelacruz/agng2-mirror-bundle-2026-12-09.tgz
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[2658 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/studio-manifest.json
+computer_path: /Users/edgardelacruz/studio-manifest-2026-12-09.json
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[2658 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz
+computer_path: /Users/edgardelacruz/agng2-mirror-bundle-2026-12-09.tgz
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[2658 assistant] (tool call CallDynamicTool/CopyFromBox) box_path: /workspace/apply-2026-12-09/studio-manifest.json
+computer_path: /Users/edgardelacruz/studio-manifest-2026-12-09.json
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[2659 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz from your box to Edgar’s Mac mini at /Users/edgardelacruz/agng2-mirror-bundle-2026-12-09.tgz (111 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[2660 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/apply-2026-12-09/studio-manifest.json from your box to Edgar’s Mac mini at /Users/edgardelacruz/studio-manifest-2026-12-09.json (3.0 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[2661 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/apply-2026-12-09/agng2-mirror-bundle.tgz from your box to Edgars MacBook Air at /Users/edgardelacruz/agng2-mirror-bundle-2026-12-09.tgz (111 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[2662 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CopyFromBox">
+Copied /workspace/apply-2026-12-09/studio-manifest.json from your box to Edgars MacBook Air at /Users/edgardelacruz/studio-manifest-2026-12-09.json (3.0 KB). The user can open it there with Shell using that computer's machineId.
+</cursor_untrusted_data_1337>
+
+[2663 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/sync_service.py apply ~/agng2-mirror-bundle-2026-12-09.tgz
+echo '=== verify ==='
+python3 realtime/sync_service.py verify --manifest ~/studio-manifest-2026-12-09.json
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/ledger/chain_cli.py tip
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Apply Studio AGNG2 bundle on Mini mirror
+
+[2663 assistant] (tool call Shell) command: cd ~/Desktop/agng2/ag-ng-2
+python3 realtime/sync_service.py apply ~/agng2-mirror-bundle-2026-12-09.tgz
+echo '=== verify ==='
+python3 realtime/sync_service.py verify --manifest ~/studio-manifest-2026-12-09.json
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/ledger/chain_cli.py tip
+
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+description: Apply Studio AGNG2 bundle on Air mirror
+
+[2664 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{
+  "changed": [
+    "config/frontier-stack.v1.json",
+    "docs/SOP-REALTIME-AGNG2.md",
+    "docs/MODUS-OPERANDI.md",
+    "docs/FRONTIER-STACK-UPDATES.md",
+    "realtime/ledger/cosmos_chain.jsonl",
+    "realtime/ledger/cosmos_export.json",
+    "realtime/events/events.jsonl",
+    "realtime/state/bundle_manifest.json"
+  ]
+}
+=== verify ===
+{
+  "status": "PARITY",
+  "mismatches": []
+}
+{
+  "status": "VALID",
+  "blocks": 186,
+  "tip_height": 185,
+  "tip_hash": "ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4",
+  "problems": []
+}
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["config/frontier-stack.v1.json"],"hash":"ac9dfba67b5062695bfb6fc2ec65020ecd30e82155802d39b97c2a6212d794e4","height":185,"host":"studio","prev_hash":"64434ab4865615ee8b506a9a85c05312076c41256618832ebb65a55b50c2ef29","schema":"agng2.ledger.block.v1","sentence":"Agent updated the frontier stack registry pins to Codex 0.177.0-alpha.2, Vibe 3.2.1, cursor-agent 2026.12.04-3564be9, and legacy Grok 1.0.109 alpha with Mini on stable 1.0.106.","source_ref":null,"source_type":"config_update","timestamp_et":"2026-12-09T08:06:11-05:00","timestamp_utc":"2026-12-09T13:06:11Z"}
+
+```
+
+Command completed in 255 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2665 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

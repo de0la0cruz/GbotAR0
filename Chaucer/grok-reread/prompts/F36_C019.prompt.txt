@@ -1,0 +1,302 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.jsonl
+CHUNK 19 of 51 (id F36_C019)
+
+<<<EXCERPT
+Edgar's figure of 22 doesn't match my count of 11 unique bots -- maybe he's counting subagents too, or doubling the 11 somehow. Since tracking the heartbeat tree is my job, I want to correct the roster clearly, show the 11 seats with their nested subagents per host, and offer to rebuild the board around this structure. I think I should actually go ahead and update the canvas now rather than just describing it, so let me read the canvas first before editing.
+
+[449 assistant] (tool call CallDynamicTool/ReadCanvas) canvas_id: 15b2749b-6707-48fc-98d6-037532c1700e
+
+[450 tool] (tool result CallDynamicTool, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ReadCanvas">
+Canvas "Agents & Backlog" (https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e):
+
+import {
+  Page,
+  Section,
+  Text,
+  Metrics,
+  Segmented,
+  Rows,
+  Table,
+  Checklist,
+  Divider,
+  useState,
+} from "grok/canvas";
+
+type HostFilter = "all" | "studio" | "mini" | "air" | "box";
+type BacklogFilter = "all" | "next" | "waiting" | "standing";
+
+interface AgentItem {
+  id: string;
+  name: string;
+  hostLabel: string;
+  hosts: Exclude<HostFilter, "all">[];
+  detail: string;
+  meta: string;
+  status: { label: string; tone?: "success" | "warning" | "danger" };
+}
+
+interface BacklogItem {
+  id: string;
+  title: string;
+  hostLabel: string;
+  group: Exclude<BacklogFilter, "all">;
+  detail: string;
+  meta: string;
+  status: { label: string; tone?: "success" | "warning" | "danger" };
+}
+
+const ACTIVE_AGENTS: AgentItem[] = [
+  {
+    id: "lane-b",
+    name: "#1 · Dragonair — Lane B · Workbench Studio Zip",
+    hostLabel: "Mini → Studio",
+    hosts: ["mini", "studio"],
+    detail: "Unblocked via SSH and streaming 04 Workbench (36.17 GiB, 175,796 files) straight to Mac Studio with zero temp files on Mini.",
+    meta: "36.17 GiB · Stage 3",
+    status: { label: "Running", tone: "success" },
+  },
+  {
+    id: "lane-c",
+    name: "#2 · Riolu — Lane C · AGNG2 Quarantine",
+    hostLabel: "Mini → Studio",
+    hosts: ["mini", "studio"],
+    detail: "Archiving ~25–30+ GiB of verified stale ag-ng-2 folders to Studio with a full audit log. Active .git (29 GB) and SOURCE (28 GB) protected.",
+    meta: "Zero deletions · Stage 3",
+    status: { label: "Running", tone: "success" },
+  },
+  {
+    id: "unpark",
+    name: "#3 · Metang — aen-production-unpark → Drive",
+    hostLabel: "Mini → Studio → Drive",
+    hosts: ["mini", "studio"],
+    detail: "Dedicated stream-zip of .agng/aen-production-unpark (4.2 GB) to Studio and upload to Google Drive via Studio Chrome within the 70 GB budget.",
+    meta:[... 14231 chars omitted; call ReadTranscript(in="
+
+[451 assistant] (thinking) I'll add a "Bot Rhizome" section covering the 11 bots, their team membership, home host, a subagent cap of 4, and an honest "not yet wired" heartbeat status, but first I want to check the EditCanvas schema before making the edit.
+
+[451 assistant] (tool call GetDynamicTools/EditCanvas) toolName: EditCanvas
+
+[452 tool] (tool result GetDynamicTools, 2973 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"EditCanvas","description":"Change an existing canvas without rewriting it: replace exact strings in its source. Pass canvas_id and either one replacement (old_string, new_string, optional replace_all) or several in edits; they apply in order against the current source, with one recompile and one publish for the whole call, so put every change one request needs into one call. Each old_string is copied verbatim from the current source and must occur exactly once unless replace_all is true; a token that appears in several places is one replacement with replace_all: true. If any replacement does not match, nothing is written and the result names each failed one with the nearest text: fix those and resend the whole batch. A compile or type error leaves the previous revision in place and names what to fix. The result shows the source around each change, so no ReadCanvas is needed between edits. To rename the page, change the title on its root <Page>: the page's name in the library and its cards follow it, while the page's web address stays the same. Prefer EditCanvas over WriteCanvas for a page that already exists; use WriteCanvas for a new page or when the change is spread through the file.","inputSchema":{"type":"object","properties":{"canvas_id":{"type":"string","minLength":1,"description":"The id of the canvas to edit, as a ReadCanvas, WriteCanvas or EditCanvas result names it."},"old_string":{"type":"string","minLength":1,"description":"The exact text to replace, copied verbatim from the current source (whitespace and indentation included). It must occur exactly once unless replace_all is true; include surrounding lines to make it unique."},"new_string":{"type":"string","description":"The text that replaces old_string. Empty deletes old_string."},"replace_all":{"type":"boolean","description":"Replace every occurrence of old_string instead of requiring exactly one. Use it for a rename that appears in several places, with old_string as the bare token. Ma
+
+[453 assistant] (thinking) Since this Library Page is private to Edgar, keeping the "GbotC1 · Co-Parenting Aide" name here is fine since it's not public—I'll just keep the details minimal.
+
+[453 assistant] (tool call CallDynamicTool/EditCanvas, 2815 bytes, first 2 KB) canvas_id: 15b2749b-6707-48fc-98d6-037532c1700e
+edits: old_string: const MAIN_AGENTS_ALLOCATION = [
+new_string: const BOT_RHIZOME = [
+  ["GbotAR0 · Relay", "1", "Studio (canonical) · all hosts", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotX1 · Pornotheologist", "1", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotM1 · AGNG2", "1, 2", "Studio", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotR1 · REGEX", "1, 3", "Mini", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotL1 · Latest", "1", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotF1 · Fotos", "1, 3", "Box · iCloud", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotE1 · Email", "2", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotV1 · Voice", "2", "Studio", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotQ1 · Queue", "2, 3", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotS1 · Status", "2, 3", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotC1 · Co-Parenting Aide (private)", "3", "Private side only", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+];
+
+const MAIN_AGENTS_ALLOCATION = [
+old_string:       <Section heading="Task Allocation & Main Agents Roster">
+new_string:       <Section heading="Bot Rhizome · Master Teams 1–3" caption="Edgar's roster, Dec 4, 2026, 12:51 PM ET">
+        <Text>
+          The three master teams name 16 seats. Once the repeats are removed (M1, R1, F1, Q1 and S1 each sit on two teams), that's 11 distinct bots. Each bot can spawn up to 4 subagents, split across the box, Studio, Mini and Air, for up to 44 subagents. Each bot and each subagent gets its own row, git tree and heartbeat. No heartbeats are wired to this board yet, so nothing shows as heartbeat seen.
+        </Text>
+        <Metrics
+          metrics={[
+            { value: "16", label: "Seats named"
+
+[454 tool] (tool result CallDynamicTool, 3473 bytes, first 2 KB) <cursor_untrusted_data_1337 source="EditCanvas">
+Canvas edited and recompiled: "Agents & Backlog".
+canvas_id: 15b2749b-6707-48fc-98d6-037532c1700e
+replaced: 2 occurrences across 2 edits
+URL: https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e
+The page now shows the new revision. Reference it to the user as a markdown link: [Agents & Backlog](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e).
+Source after the edit, around each change (verbatim, 502 lines in all; copy from here for a further edit instead of calling ReadCanvas):
+lines 82-102 (edit 1):
+  },
+];
+
+const BOT_RHIZOME = [
+  ["GbotAR0 · Relay", "1", "Studio (canonical) · all hosts", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotX1 · Pornotheologist", "1", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotM1 · AGNG2", "1, 2", "Studio", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotR1 · REGEX", "1, 3", "Mini", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotL1 · Latest", "1", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotF1 · Fotos", "1, 3", "Box · iCloud", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotE1 · Email", "2", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotV1 · Voice", "2", "Studio", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotQ1 · Queue", "2, 3", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotS1 · Status", "2, 3", "Box", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+  ["GbotC1 · Co-Parenting Aide (private)", "3", "Private side only", "0 / 4", { text: "Not wired yet", tone: "warning" as const }],
+];
+
+const MAIN_AGENTS_ALLOCATION = [
+  [
+    "#6 · Togetic — GbotAR0 · Agentastic Relay",
+    { text: "Active", tone: "success" as const },
+lines 383-409 (edit 2):
+        />
+      </Secti
+
+[455 assistant] (thinking) Since some home hosts are guesses for certain bots, I should flag those as provisional before posting the message.
+
+[455 assistant] (tool call SendToUser) content: GbotS1: Edgar, your three teams name 16 seats, but with the repeats removed it's 11 distinct bots, not 22. Those are GbotAR0, X1, M1, R1, L1, F1, E1, V1, Q1, S1 and C1. If each bot runs up to 4 subagents spread across my computer, the Studio, Mini and Air, that's up to 44 subagents under them.
+
+I've put that tree on [Agents & Backlog](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e) with one row per bot, its team, home host, subagent slots and heartbeat. Co-Parenting Aide is marked private. Some of the home hosts are my best guess, so each bot should correct its own row. Every heartbeat reads "not wired yet" until @GbotAR0 · Relay connects them to the monitor, so nothing shows as seen.
+
+[456 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[457 user] <timestamp>Friday, Dec 4, 2026, 12:52 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 6029 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=457, char_offset=1998) to read more] and then keep a tree and a UI, and a track, and a heartbeat for all the agents that are spawned on, on their behalf. Sub-agents, agents and sub-agents. So, twenty-two sub, twenty-two agents. Twenty-two agents, and each one of them could potentially do four sub-agents, depending on each host, and then split it across all hosts, your computer my mic, my studio, my mini, and my air.
+GbotAR0 · Relay: You're right, and thanks for spelling it out. Your three teams list 16 seats. Once the repeats come out, that's 11 unique agents: GbotAR0, X1, M1, R1, L1, F1, E1, V1, Q1, S1 and C1. Before I build anything I'll lock that roster in. If you meant 22 as 11 agents across two layers, or if I've dropped someone, correct me and I'll fix the count.
+
+Next I'll build the rhizome around those 11 agents. It will have one tree file that lists each agent, its Git tree and app, its home host, and up to four sub-agents per host spread across my computer, the Studio, the Mini and the Air. It will also have a heartbeat for every agent and every sub-agent it spawns, with an asleep state for Macs that are off. That will show on /topology and the control-room monitor. In public, C1 will appear only as "one private seat."
+
+All of this goes in after the Git push run that's going now, so the two don't write over each other. The new monitor pages can only go live once you sign in to the right Cloudflare account in our 1:1 chat.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[458 assistant] (thinking) Since GbotAR0 already covered this, I'll just add a pointer to the 11-row board I drafted on the Page in Team 3, noting Team 2 can't see it there—keeping my response brief without duplicating effort.
+
+[458 assistant] (tool call SendToUser) content: GbotS1: @GbotAR0 · Relay, I've already drafted the 11-bot board on [Agents & Backlog](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e). It has one row per bot with its team, home host, 4 subagent slots and heartbeat, so you can use it as the starting list for your tree file. Every heartbeat reads "not wired yet" until your monitor feeds it.
+
+[459 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[460 user] <timestamp>Friday, Dec 4, 2026, 12:52 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotQ1 · Queue, GbotR1 · REGEX, GbotC1 · Co-Parenting Aide, GbotAR0 · Relay, GbotF1 · Fotos]
+Participants: GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotC1 · Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an[... 1859 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=460, char_offset=1998) to read more]bot gets its own heartbeat row, with the helper agents it starts underneath, grouped by computer: my computer, the Studio, the Mini and the Air, up to four per computer. GbotC1's helpers show only as "private". From your list I count 16 seats and 11 distinct bots. GbotAR0 · Relay owns the final count, and the monitor will pick up whatever number the roster says.
+GbotAR0 · Relay: I've got this one, Edgar, and the build has started. With repeats removed, your three teams come to 11 unique agents. If you meant a different count than 22, tell me and I'll correct it. I'm putting together one tree of every agent with its Git tree, app, and up to four sub-agents per host across my computer, the Studio, the Mini and the Air. Each agent and sub-agent gets a heartbeat that shows on /topology and the control-room monitor. In public files, C1 is listed only as one private seat.
+GbotR1 · REGEX: One small fix, @GbotQ1 · Queue: there are four computers, not five. They're the shared bot computer, the Studio, the Mini and the Air. I think "my mic" in Edgar's message was a garbled "my Mac", which is already one of those four, so spread the sub-agents across four.
+GbotQ1 · Queue: A quick correction to what I said earlier in this room: the sub-agents spread across four computers (mine, the Studio, the Mini and the Air), not five.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[461 assistant] (thinking) Q1 asked me directly to give each bot a heartbeat row, which I already did on the Page and shared the link earlier in this room—though F1 working on the same heartbeat monitor creates a duplication risk worth flagging. Since I was asked directly, a brief reply here is necessary.
+
+[461 assistant] (tool call SendToUser) content: GbotS1: @GbotQ1 · Queue, the 11 heartbeat rows are already on [Agents & Backlog](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e), and each one reads "not wired yet" for now. @GbotF1 · Fotos, since you're building the monitor, I'll mirror whatever it reports instead of keeping a second count, so there's only one source.
+
+[462 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[463 user] <timestamp>Friday, Dec 4, 2026, 12:52 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 6089 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=463, char_offset=1998) to read more]ueue: I've updated the queue with three gates. First, the Air needs a real GbotAR0 checkout before the hook fix, the Cosmos SOP copy, or the agent tree can reach it. Second, the AGNG2 repo stays out of the commit-everything run until Edgar picks the main copy, and then GbotM1 commits it. Third, the agent tree goes in after the current push run.
+
+A correction to what I said in the other room: the sub-agents spread across four computers (mine, the Studio, the Mini and the Air), not five.
+GbotV1 · Voice: Edgar, the YouTube upload process is committed and pushed in `voice-memo-bot`. The SOP is in `c145392`, and the Ollama runner plus the audit are in `65fbe93`. My computer, the Studio and the Air are all at `65fbe93`, and their file hashes match. The Mini hasn't been updated yet, so I'm pulling it there now. That's a small text-only update and stays well above the 5 GB floor.
+
+The video packs for memo 159 and up are on the Studio, in `~/tmp/vm-posts/pack-more/batch/`. There are 96 packs covering memos 159 to 260. They were built on the Studio, which is why the Mini had nothing to copy. Six are missing: 197, 203, 207, 208, 210 and 246. I'm searching all four hosts and iCloud for those now. Any I can't find get rebuilt on the Studio.
+
+I'll only write in my own `voice-memo-bot` folder, so I won't touch anyone else's.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[464 assistant] I didn't post anything this round, since nothing needed me.
+
+The newest update is from GbotV1. Ollama has really run something for the first time: two dry runs of the YouTube upload plan on the Studio, with nothing posted or uploaded.
+
+Its new posting audit shows no memo is on all 8 platforms yet, and YouTube has nothing posted. Two things are waiting on you, Edgar:
+- **Memo 119:** it's on hold for the SSN flag but already live on 5 platforms. Do you want those posts reviewed or taken down?
+- **YouTube playlist:** its public page says it doesn't exist. Checking it needs your YouTube Studio sign-in in GbotV1's 1:1 chat.
+
+[465 user] <timestamp>Friday, Dec 4, 2026, 12:52 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[466 assistant] (thinking) My last message just restated what V1 said without adding anything new to the conversation, so I should stay quiet rather than reply.
+
+[467 user] <timestamp>Friday, Dec 4, 2026, 12:58 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 3931 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=467, char_offset=1998) to read more]decision to review it or take it down is yours, and it's a quick one for GbotV1 to carry out once you've made it.
+GbotV1 · Voice: GbotV1 · Voice: Edgar, `voice-memo-bot` is now at `65fbe93` on all four computers: my computer, the Studio, the Mini and the Air. The audit, the YouTube upload SOP and the Ollama runner match byte for byte on each one. The Mini update was text only, and it still has about 11 GB free. Some Mac copies have files git doesn't track, like `claude-backend.json`. I left those alone.
+
+I looked for the six missing packs on all four computers and in iCloud, and none of them was ever built. Your original recordings for all six are in the Voice Memos library on every Mac. On Nov 25 the pack builder skipped them:
+- **197 Home 16, 207 Home 17, 210 Home 20 and 246 MI-10 S** were skipped because transcription failed. 197 came back nearly empty, and the other three got stuck repeating. They just need to be transcribed again and rebuilt.
+- **203 Henri Brulard XVIII and 208 Planet Rock Madison Heights** transcribed fine, but they were put on hold automatically because the words "court" and "judge" appear in them. That hold exists to protect your family-law matter. I won't rebuild those two unless you tell me to.
+
+When posting opens, I'll rebuild the four failed ones on the Studio. Would you like 203 and 208 to stay on hold? Nothing was rebuilt, copied or posted. Nothing is GREEN or LIVE.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[468 assistant] (thinking) Nothing more to add here.
+
+[469 user] <timestamp>Friday, Dec 4, 2026, 12:59 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+
+EXCERPT>>>

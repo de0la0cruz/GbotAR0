@@ -1,0 +1,1041 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 39 of 69 (id F41_C039)
+
+<<<EXCERPT
+```
+after_attach.png
+after_publish.png
+anyway.js
+attach.js
+chunk0.js
+chunk1.js
+chunk2.js
+chunk3.js
+chunk4.js
+chunk5.js
+chunk6.js
+desc.txt
+fill.js
+next.js
+public.js
+publish.js
+title.txt
+/Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/ytupload.js
+=== yt js ===
+== yt.js
+(function(){
+  var b=document.body ? document.body.innerText : "";
+  var btns=Array.from(document.querySelectorAll('button,[role=button],a')).filter(x=>x.offsetParent).map(x=>(x.innerText||x.getAttribute('aria-label')||'').trim()).filter(Boolean);
+  return location.href+"\n"+document.title+"\nbuttons="+btns.slice(0,30).join(" | ")+"\nfiles="+document.querySelectorAll('input[type=file]').length+"\nTEXT\n"+b.slice(0,1600);
+})()
+
+== ytdlg.js
+(function(){
+  var ds=Array.from(document.querySelectorAll('ytcp-uploads-dialog'));
+  var d=ds[ds.length-1] || document.body;
+  var fields=Array.from(d.querySelectorAll('input,textarea,[contenteditable=true]')).map(function(el,i){
+    return i+' tag='+el.tagName+' type='+(el.type||'')+' aria='+(el.getAttribute('aria-label')||'')+' val='+((el.value||el.innerText||'').slice(0,120));
+  });
+  var radios=Array.from(d.querySelectorAll('tp-yt-paper-radio-button,[role=radio]')).map(function(r){
+    return (r.innerText||r.getAttribute('aria-label')||'').trim().split('\n').join(' ')+' checked='+(r.getAttribute('aria-checked')||r.hasAttribute('checked'));
+  });
+  return (d.innerText||'').slice(0,3500)+'\nFIELDS\n'+fields.join('\n')+'\nRADIOS\n'+radios.join('\n');
+})()
+
+== ytfiles.js
+(function(){
+  var ins=Array.from(document.querySelectorAll('input[type=file]')).map(function(i){
+    return 'accept='+(i.accept||'')+' hidden='+i.hidden+' display='+getComputedStyle(i).display+' id='+i.id;
+  });
+  var dlg=Array.from(document.querySelectorAll('ytcp-uploads-dialog, tp-yt-paper-dialog, [role=dialog]')).map(d=>(d.innerText||'').slice(0,400).split('\n').join(' / '));
+  return 'inputs='+ins.join(' || ')+'\ndialogs='+dlg.length+'\n'+dlg.join('\n---\n');
+})()
+
+[1509 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/ytupload.js "$OUT/ytupload.js"
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/ytfiles.js "$OUT/ytfiles.js"
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/ytdlg.js "$OUT/ytdlg.js"
+osascript "$OUT/peek.scpt" "$OUT/ytupload.js" 1819203917
+sleep 1
+osascript "$OUT/peek.scpt" "$OUT/ytupload.js" 1819203917
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytfiles.js" 1819203917
+date
+
+description: Open YouTube upload dialog for memo 218
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1510 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked Create
+clicked Create
+inputs=
+dialogs=3
+  /    /    /  /  Close / 
+---
+ /    /    /      /      /        /        /      /  /    /  / 
+---
+ /    /    /      /        /      /      /        /          /            /              /              /                /                  /                  /                    /                  /                /                /                  /                    /                      /                        /                       Upload videos /                        /                      /                    /                  /        
+Wed Dec  9 10:48:32 EST 2026
+
+```
+
+Command completed in 4572 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1511 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/ytupload.js" 1819203917
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytfiles.js" 1819203917
+date
+
+description: Click Upload videos in the YouTube Create menu
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1512 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked Create
+inputs=
+dialogs=3
+  /    /    /  /  Close / 
+---
+ /    /    /      /      /        /        /      /  /    /  / 
+---
+Upload videos / Go live / Create post / New playlist / New podcast / New course
+Wed Dec  9 10:48:39 EST 2026
+
+```
+
+Command completed in 3030 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1513 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/clickupload.js" << 'EOF'
+(function(){
+  var els=Array.from(document.querySelectorAll('*')).filter(function(x){
+    var t=(x.innerText||'').trim();
+    return t==='Upload videos' && x.children.length<4;
+  });
+  var info=els.map(function(x){return x.tagName+' role='+(x.getAttribute('role')||'')+' off='+!!x.offsetParent;});
+  var target=els.find(x=>x.offsetParent) || els[0];
+  if(!target) return 'none '+info.join(' | ');
+  target.click();
+  return 'clicked '+target.tagName+' candidates='+info.join(' | ');
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/clickupload.js" 1819203917
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytfiles.js" 1819203917
+date
+
+description: Click the Upload videos menu item
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1514 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked TP-YT-PAPER-ITEM candidates=TP-YT-PAPER-ITEM role=menuitem off=true | TP-YT-PAPER-ITEM-BODY role= off=true | DIV role= off=true | DIV role= off=true | DIV role= off=true | YT-FORMATTED-STRING role= off=true
+inputs=accept= hidden=false display=none id=
+dialogs=5
+  /    /    /  /  Close / 
+---
+ /    /    /      /      /        /        /      /  /    /  / 
+---
+ /    /    /      /        /      /      /        /          /            /              /              /                /                  /                  /                    /                  /                /                /                  /                    /                      /                        /                       Upload videos /                        /                      /                    /                  /        
+---
+Upload videos /  / Drag and drop video files to upload /  / Select files /  / By submitting your videos to YouTube, you acknowledge that you agree to YouTube's Terms of Service and Community Guidelines. /  / Please ensure your videos don’t violate anyone else’s privacy or copyright. Learn more
+---
+Upload videos /  / Drag and drop video files to upload /  / Select files /  / By submitting your videos to YouTube, you acknowledge that you agree to YouTube's Terms of Service and Community Guidelines. /  / Please ensure your videos don’t violate anyone else’s privacy or copyright. Learn more
+Wed Dec  9 10:48:46 EST 2026
+
+```
+
+Command completed in 3098 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1515 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+python3 - << 'PY'
+import base64
+from pathlib import Path
+out=Path.home()/"tmp/vm-posts/vmb1-yt218-20261209"
+vid=(out/"vm218_youtube_fresh.mp4").read_bytes()
+b64=base64.b64encode(vid).decode()
+size=350000
+parts=[b64[i:i+size] for i in range(0,len(b64),size)]
+for i,p in enumerate(parts):
+    if i==0:
+        js="window.__vmb=window.__vmb||[];window.__vmb=[];window.__vmb.push('%s');window.__vmb.length"%p
+    else:
+        js="window.__vmb.push('%s');window.__vmb.length"%p
+    (out/f"chunk{i}.js").write_text(js)
+(out/"attach.js").write_text("""(function(){
+var b=atob(window.__vmb.join(''));
+var u=new Uint8Array(b.length);
+for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var f=new File([u],'vm218_youtube_fresh.mp4',{type:'video/mp4',lastModified:Date.now()});
+var inp=document.querySelector('input[type=file]');
+if(!inp) return 'no file input';
+var dt=new DataTransfer();
+dt.items.add(f);
+inp.files=dt.files;
+inp.dispatchEvent(new Event('change',{bubbles:true}));
+return 'size='+f.size+' files='+inp.files.length;
+})()
+""")
+print("chunks", len(parts), "bytes", len(vid))
+PY
+date
+
+description: Prepare YouTube 218 upload chunks
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1516 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+chunks 57 bytes 14959895
+Wed Dec  9 10:48:49 EST 2026
+
+```
+
+Command completed in 117 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1517 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+TAB=1819203917
+for i in $(seq 0 56); do
+  r=$(osascript "$OUT/peek.scpt" "$OUT/chunk$i.js" "$TAB")
+  echo "chunk $i -> $r"
+done
+osascript "$OUT/peek.scpt" "$OUT/attach.js" "$TAB"
+date
+
+description: Inject and attach YouTube 218 video file
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 180000
+
+[1518 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+chunk 0 -> 1
+chunk 1 -> 2
+chunk 2 -> 3
+chunk 3 -> 4
+chunk 4 -> 5
+chunk 5 -> 6
+chunk 6 -> 7
+chunk 7 -> 8
+chunk 8 -> 9
+chunk 9 -> 10
+chunk 10 -> 11
+chunk 11 -> 12
+chunk 12 -> 13
+chunk 13 -> 14
+chunk 14 -> 15
+chunk 15 -> 16
+chunk 16 -> 17
+chunk 17 -> 18
+chunk 18 -> 19
+chunk 19 -> 20
+chunk 20 -> 21
+chunk 21 -> 22
+chunk 22 -> 23
+chunk 23 -> 24
+chunk 24 -> 25
+chunk 25 -> 26
+chunk 26 -> 27
+chunk 27 -> 28
+chunk 28 -> 29
+chunk 29 -> 30
+chunk 30 -> 31
+chunk 31 -> 32
+chunk 32 -> 33
+chunk 33 -> 34
+chunk 34 -> 35
+chunk 35 -> 36
+chunk 36 -> 37
+chunk 37 -> 38
+chunk 38 -> 39
+chunk 39 -> 40
+chunk 40 -> 41
+chunk 41 -> 42
+chunk 42 -> 43
+chunk 43 -> 44
+chunk 44 -> 45
+chunk 45 -> 46
+chunk 46 -> 47
+chunk 47 -> 48
+chunk 48 -> 49
+chunk 49 -> 50
+chunk 50 -> 51
+chunk 51 -> 52
+chunk 52 -> 53
+chunk 53 -> 54
+chunk 54 -> 55
+chunk 55 -> 56
+chunk 56 -> 57
+size=14959895 files=1
+Wed Dec  9 10:49:20 EST 2026
+
+```
+
+Command completed in 27233 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1519 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+sleep 8
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203917
+date
+
+description: Read YouTube upload details after attaching memo 218
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1520 tool] (tool result Shell, 2242 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+vm218 youtube fresh
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Details
+Reuse details
+Title (required)
+vm218 youtube fresh
+A/B Testing
+19/100
+Description
+Thumbnail
+Set a thumbnail that stands out and draws viewers' attention. Learn more
+Upload file
+Select from video
+Experiments
+Playlists
+Add your video to one or more playlists to organize your content for viewers. Learn more
+Select
+Audience
+Is this video made for kids? (required)
+Regardless of your location, you're legally required to comply with the Children's Online Privacy Protection Act (COPPA) and/or other laws. You're required to tell us whether your videos are made for kids. What's content made for kids?
+Features like personalized ads and notifications won’t be available on videos made for kids. Videos that are set as made for kids by you are more likely to be recommended alongside other kids’ videos. Learn more
+Yes, it's made for kids
+.
+Features like personalized ads and notifications won’t be available on videos made for kids. Videos that are set as made for kids by you are more likely to be recommended alongside other kids’ videos. Learn more
+No, it's not made for kids
+Age restriction
+Show more
+Paid promotion, collaboration, and more
+Uploading video...
+Video link
+https://youtu.be/UJJFKOv_9cs
+Filename
+vm218_youtube_fresh.mp4
+Uploading 62% ...
+Next
+FIELDS
+0 tag=DIV type= aria=Add a title that describes your video (type @ to mention a channel) val=vm218 youtube fresh
+1 tag=DIV type= aria=Tell viewers about your video (type @ to mention a channel) val=
+2 tag=INPUT type=file aria= val=
+RADIOS
+Yes, it's made for kids . Features like personalized ads and notifications won’t be available on videos made for kids. Videos that are set as made for kids by you are more likely to be recommended alongside other kids’ videos. Learn more checked=false
+No, it's not made for kids checked=false
+Yes, restrict my video to viewers over 18 checked=false
+No, don't restrict my vid
+
+[1521 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+python3 - << 'PY'
+import json
+from pathlib import Path
+out=Path.home()/"tmp/vm-posts/vmb1-yt218-20261209"
+title="Planet Rock Madison Heights 2 — Voice Memo 218"
+desc=(Path.home()/"tmp/vm-posts/pack-more/batch/pos218/x.txt").read_text().strip()
+(out/"title.txt").write_text(title+"\n")
+(out/"desc.txt").write_text(desc+"\n")
+js = """(function(){
+var title=%s;
+var desc=%s;
+function setBox(aria, text){
+  var el=Array.from(document.querySelectorAll('[contenteditable=true]')).find(x=>(x.getAttribute('aria-label')||'')===aria);
+  if(!el) return 'missing '+aria;
+  el.focus();
+  var sel=window.getSelection();
+  var range=document.createRange();
+  range.selectNodeContents(el);
+  sel.removeAllRanges();
+  sel.addRange(range);
+  document.execCommand('delete', false, null);
+  var dt=new DataTransfer();
+  dt.setData('text/plain', text);
+  var ev=new ClipboardEvent('paste', {bubbles:true, cancelable:true, clipboardData:dt});
+  el.dispatchEvent(ev);
+  return aria+' => ['+(el.innerText||'')+']';
+}
+var a=setBox('Add a title that describes your video (type @ to mention a channel)', title);
+var b=setBox('Tell viewers about your video (type @ to mention a channel)', desc);
+var no=Array.from(document.querySelectorAll('tp-yt-paper-radio-button,[role=radio]')).find(r=>((r.innerText||'').indexOf("No, it's not made for kids")>=0));
+if(no){ no.click(); }
+return a+'\\n'+b+'\\nkidsClicked='+!!no+' checked='+(no? (no.getAttribute('aria-checked')||no.hasAttribute('checked')) : 'none');
+})()
+""" % (json.dumps(title), json.dumps(desc))
+(out/"fill.js").write_text(js)
+print("title", title)
+print("desc chars", len(desc))
+PY
+osascript "$OUT/peek.scpt" "$OUT/fill.js" 1819203917
+date
+
+description: Fill YouTube 218 title, description, and audience
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1522 tool] (tool result Shell, 3321 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+title Planet Rock Madison Heights 2 — Voice Memo 218
+desc chars 2803
+Add a title that describes your video (type @ to mention a channel) => [Planet Rock Madison Heights 2 — Voice Memo 218]
+Tell viewers about your video (type @ to mention a channel) => [En cuanto a la paz que se debe a otro, no hay. En cuanto a la paz que se debe uno a uno mismo, hay. Y se debe a uno mismo la paz. Pero, ¿qué es lo que hay que hace que no haya ya paz y que se necesite, se requiera la paz? un estado de cambio continuo y absolutamente inallevado nunca jamás posible completamente llegar al fin de lo que uno requiere por ejemplo si la requisición fuera impuesta mortalmente Es decir, a menos que lo mortal, que llegue antes de lo próximo No fuera deber, sería un hacer, algo dame que hacer Pero como es deber impuesto mortalmente, es decir, es lo que define la mortalidad ¿Y cómo puede uno entonces poder hablar así de la mortalidad como si uno fuera lo que es fuera de lo mortal y impone eso? ¿Cómo puede uno hablar de esa manera? sino mentir vilmente con unas mentiras que causan daño por mezguiar, por desviar del camino recto de la virtud y de la vida plena. Pero si, por ejemplo, uno se puede imaginar con qué tipo de felicidad y tranquilidad puede uno respirar ya sabiendo qué hacer y dónde hay camino nuevo, pues no sería tan mal, sería mejor y la vida sería más llena de felicidad y pesadumbre. Pero en cuanto llega a ese punto de la vida y se tiene uno que decir, se decide aquí es el momento, otro, no es como que uno está hablando con maldecir o con me descontarse uno más de lo que debe de hacer, pero está hablando uno con la realidad absoluta inachevada. y desde que llegue el momento en que uno impone esa verdad y habla con sinceridad y tranquilidad y se da el tiempo absolutamente inagotable de lo que se tiene que decir no se puede en ese momento dejar de vivir la plenitud y la absoluta resolución de la vida que es tan bonita y un pedacito así como de vivir, de ab
+
+[1523 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/ytcheck.js" << 'EOF'
+(function(){
+  var title=Array.from(document.querySelectorAll('[contenteditable=true]')).find(x=>(x.getAttribute('aria-label')||'').indexOf('Add a title')===0);
+  var desc=Array.from(document.querySelectorAll('[contenteditable=true]')).find(x=>(x.getAttribute('aria-label')||'').indexOf('Tell viewers')===0);
+  var tt=title?(title.innerText||''):'';
+  var dd=desc?(desc.innerText||''):'';
+  function count(t,s){var n=0,i=0; while((i=t.indexOf(s,i))>=0){n++; i+=s.length;} return n;}
+  var d=Array.from(document.querySelectorAll('ytcp-uploads-dialog')).find(x=>x.offsetParent);
+  var b=d?(d.innerText||''):'';
+  var prog=(b.match(/Uploading[^\n]*|Processing[^\n]*|Checks[^\n]*|Upload complete[^\n]*/g)||[]).join(' | ');
+  return 'title=['+tt+'] titleCount='+count(tt,'Voice Memo 218')+'\ndescLen='+dd.length+' start='+count(dd,'En cuanto a la paz')+' date='+count(dd,'Voice memo, March 12, 2019')+'\n'+prog+'\nlink='+((b.match(/https:\/\/youtu\.be\/[A-Za-z0-9_-]+/)||[''])[0]);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/ytcheck.js" 1819203917
+date
+
+description: Verify YouTube 218 fields and upload progress
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1524 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+title=[Planet Rock Madison Heights 2 — Voice Memo 218] titleCount=1
+descLen=2804 start=2 date=1
+Uploading video... | Uploading 94% ... 6 seconds left
+link=https://youtu.be/UJJFKOv_9cs
+Wed Dec  9 10:49:42 EST 2026
+
+```
+
+Command completed in 556 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1525 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+sleep 12
+osascript "$OUT/peek.scpt" "$OUT/ytcheck.js" 1819203917
+date
+
+description: Wait for YouTube 218 upload to finish
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1526 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+title=[Planet Rock Madison Heights 2 — Voice Memo 218] titleCount=1
+descLen=2804 start=2 date=1
+Processing video... | Processing up to HD ... 3 minutes left
+link=https://youtu.be/UJJFKOv_9cs
+Wed Dec  9 10:49:59 EST 2026
+
+```
+
+Command completed in 12587 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1527 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cp ~/tmp/vm-posts/vmb1-yt216-20261209/next.js "$OUT/next.js"
+cp ~/tmp/vm-posts/vmb1-yt216-20261209/public.js "$OUT/public.js"
+cp ~/tmp/vm-posts/vmb1-yt216-20261209/publish.js "$OUT/publish.js"
+cp ~/tmp/vm-posts/vmb1-yt216-20261209/anyway.js "$OUT/anyway.js"
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203917
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203917 | head -25
+date
+
+description: Advance YouTube 218 upload to the next step
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1528 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked next 2
+Planet Rock Madison Heights 2 — Voice Memo 218
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Video elements
+Use cards and an end screen to show viewers related videos, websites, and calls to action. Learn more
+Subtitles
+Reach a broader audience by adding subtitles to your video
+Add
+End screen
+Promote related content at the end of your video
+Import from video
+Add
+Cards
+Promote related content during your video
+Add
+Quiz
+New
+Make your videos more interactive with quizzes
+Add
+Checking 0% ... 10 minutes left
+Back
+Next
+Wed Dec  9 10:50:05 EST 2026
+
+```
+
+Command completed in 3075 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1529 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203917
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203917 | head -22
+echo '===== next ====='
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203917
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203917 | head -30
+date
+
+description: Move YouTube 218 through checks to visibility
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1530 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked next 2
+Planet Rock Madison Heights 2 — Voice Memo 218
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Initial check
+We’ll check for issues that could restrict your video’s visibility. Learn more
+Copyright
+Checking if your video contains any copyrighted content
+ 
+10 minutes left
+Community Guidelines
+Checking for early issues with some of our policies
+ 
+5 minutes left
+Send feedback
+Checking 2% ... 10 minutes left
+Back
+Next
+FIELDS
+
+===== next =====
+clicked next 2
+Planet Rock Madison Heights 2 — Voice Memo 218
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Set as instant Premiere
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Wed Dec  9 10:50:15 EST 2026
+
+```
+
+Command completed in 6087 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1531 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/public.js" 1819203917
+sleep 1
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203917 | sed -n '/RADIOS/,$p'
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+for line in p.read_text().splitlines():
+    o=json.loads(line)
+    if o.get("memo")==218 and o.get("platform")=="youtube":
+        print("already", o.get("url"))
+print("checked ledger")
+PY
+date
+
+description: Set YouTube 218 visibility to Public
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1532 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked public checked=true
+RADIOS
+Private checked=false
+Unlisted checked=false
+Public checked=true
+checked ledger
+Wed Dec  9 10:50:20 EST 2026
+
+```
+
+Command completed in 2063 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1533 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/publish.js" 1819203917
+sleep 3
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203917 | awk 'BEGIN{p=0} /visible=true/{p=1} p{print} /^====/{p=0}'
+date
+
+description: Publish YouTube memo 218 as public
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1534 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked publish 2 Wed Dec 09 2026 10:50:25 GMT-0500 (Eastern Standard Time)
+3 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | When you set your video as an instant Premiere, you and your viewers can watch it together, at the same time. | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+Planet Rock Madison Heights 2 — Voice Memo 218
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+We recommend keeping this video private and not sharing it until checks are complete.
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Set as instant Premiere
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Do kids appear in this video?
+Make sure you follow our policies to protect minors from harm, exploitation, bullying, and violations of labor law. Learn more
+Looking for overall content guidance?
+Our Community Guidelines can help you avoid trouble and ensure that YouTube remains a safe and vibrant community. Learn more
+ 
+0:00 / 5:08
+Planet Rock Madison Heights 2 — Voice Memo 218
+Video link
+https://youtu.be/UJJFKOv_9cs
+Checking 9% ... 5 minutes left
+Back
+Publish
+====
+Wed Dec  9 10:50:28 EST 2026
+
+```
+
+Command completed in 4066 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1535 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203917
+date
+
+description: See if YouTube asked to publish memo 218 anyway
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1536 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=false
+buttons=
+
+  
+  
+    
+    
+      
+      
+    
+
+  
+
+
+====
+2 visible=false
+buttons=
+
+  
+  
+    
+      
+    
+    
+      
+        
+          
+            
+            
+              
+                
+                
+                  
+                
+              
+              
+                
+                  
+                    
+                      
+                      Upload videos
+                      
+                    
+                  
+                
+                
+              
+
+              
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+                  
+                
+                
+                  
+                    
+                      
+                        
+                        Go live
+                        
+                      
+                    
+                  
+                  
+                
+
+                
+              
+            
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+      
+====
+3 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | When you set your video as an instant Premiere, you and your viewers can watch it together, at the same time. | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+Planet Rock Madison Heights 2 — Voice Memo 218
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+We recommend keeping this video private and not sharing it until [... 744 chars omitted; call ReadTranscript(in="8a
+
+[1537 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/anywaystate.js" << 'EOF'
+(function(){
+  var c=Array.from(document.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>((x.innerText||'').trim()==='Publish anyway'));
+  return c.map(function(x,i){
+    var r=x.getBoundingClientRect();
+    var cs=getComputedStyle(x);
+    return i+' off='+!!x.offsetParent+' disp='+cs.display+' vis='+cs.visibility+' w='+Math.round(r.width)+' h='+Math.round(r.height)+' tag='+x.tagName;
+  }).join('\n') || 'none';
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/anywaystate.js" 1819203917
+date
+
+description: Check whether Publish anyway is actually shown
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1538 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+0 off=true disp=block vis=visible w=129 h=36 tag=YTCP-BUTTON
+1 off=true disp=flex vis=visible w=129 h=36 tag=BUTTON
+Wed Dec  9 10:50:35 EST 2026
+
+```
+
+Command completed in 551 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1539 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/anyway.js" 1819203917
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203917 | awk '/visible=true/{p=1} p{print} /^====/{p=0}'
+date
+
+description: Confirm Publish anyway for YouTube memo 218
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1540 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked publish anyway 2 Wed Dec 09 2026 10:50:39 GMT-0500 (Eastern Standard Time)
+3 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+Planet Rock Madison Heights 2 — Voice Memo 218
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Do kids appear in this video?
+Make sure you follow our policies to protect minors from harm, exploitation, bullying, and violations of labor law. Learn more
+Looking for overall content guidance?
+Our Community Guidelines can help you avoid trouble and ensure that YouTube remains a safe and vibrant community. Learn more
+ 
+0:00 / 5:08
+Planet Rock Madison Heights 2 — Voice Memo 218
+Video link
+https://youtu.be/UJJFKOv_9cs
+Checks complete. No issues found.
+Back
+Publish
+====
+7 visible=true
+buttons=Close | WhatsApp | WhatsApp | Facebook | Facebook | X | X | Email | Email | Reddit | Reddit | Pinterest | Pinterest | LinkedIn | LinkedIn | HORIZONTAL_LIST_NEXT_LABEL | Copy video link | Promote | Promote | Close | Close
+Video published
+5:08
+Planet Rock Madison Heights 2 — Voice Memo 218
+Published Dec 9, 2026
+Share a link
+WhatsApp
+Facebook
+X
+Email
+Reddit
+Pinterest
+LinkedIn
+Video link
+https://youtu.be/UJJFKOv_9cs
+Promote this video
+Promote video to increase views, subscribers, or website visits.
+Promote
+Close
+====
+Wed Dec  9 10:50:43 EST 2026
+
+```
+
+Command completed in 5060 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1541 assistant] (tool call Shell) command: curl -s "https://www.youtube.com/oembed?url=https://youtu.be/UJJFKOv_9cs&format=json"
+echo
+curl -sL -A 'Mozilla/5.0' "https://www.youtube.com/watch?v=UJJFKOv_9cs" -o /tmp/yt218.html
+python3 - << 'PY'
+import re
+from pathlib import Path
+t=Path("/tmp/yt218.html").read_text(errors="replace")
+for k in ["isPrivate","isUnlisted","lengthSeconds"]:
+    m=re.search(r'"%s":("[^"]*"|true|false|\d+)'%k, t)
+    print(k, m.group(1) if m else "missing")
+m=re.search(r'"playabilityStatus":\{"status":"([A-Z_]+)"', t)
+print("playability", m.group(1) if m else "missing")
+print("date", "Voice memo, March 12, 2019" in t)
+print("title", "Planet Rock Madison Heights 2" in t)
+print("start", "En cuanto a la paz" in t)
+PY
+date
+
+description: Live-check that YouTube memo 218 is public
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1542 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+
+EXCERPT>>>

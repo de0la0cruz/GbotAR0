@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1760px;
+    background: #0b0f17;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 36px 40px 40px 40px;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid #1f2a3c; padding-bottom: 18px; margin-bottom: 22px;
+  }
+  .title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+  .subtitle { font-size: 14px; color: #8b9bb4; margin-top: 6px; white-space: nowrap; }
+  .badge-row { display: flex; gap: 10px; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    background: #141d2e; border: 1px solid #263652; color: #9ec5ff; white-space: nowrap;
+  }
+  .badge.green { background: #0f241c; border-color: #1f5c41; color: #5ee6a8; }
+  .badge.amber { background: #261d0f; border-color: #63491c; color: #f6c465; }
+
+  .top-anchor {
+    background: linear-gradient(135deg, #111a2b 0%, #16233a 100%);
+    border: 1px solid #2c4369; border-radius: 14px;
+    padding: 18px 22px; margin-bottom: 22px;
+    display: grid; grid-template-columns: 1.25fr 1.15fr 1fr; gap: 18px;
+  }
+  .anchor-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #7db4ff; margin-bottom: 6px; }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px; color: #dbeafe; background: rgba(7, 11, 18, 0.55);
+    padding: 4px 8px; border-radius: 6px; display: inline-block; margin: 2px 0;
+  }
+  .meta { font-size: 12px; color: #9aaac2; margin-top: 4px; line-height: 1.5; }
+  .meta b { color: #dbeafe; }
+
+  .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; }
+  .panel { background: #101622; border: 1px solid #1e2a3d; border-radius: 14px; padding: 20px 22px; }
+  .panel-title {
+    font-size: 16px; font-weight: 700; color: #ffffff;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #1d283a;
+  }
+  .panel-sub { font-size: 12px; font-weight: 500; color: #8b9bb4; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #7d8ea8; padding: 6px 8px 10px 8px; border-bottom: 1px solid #1f2b3f;
+  }
+  td { padding: 8px 8px; border-bottom: 1px solid #172030; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .name { font-weight: 600; color: #f1f5f9; white-space: nowrap; }
+  .role { font-size: 11.5px; color: #8b9bb4; }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; color: #93c5fd; line-height: 1.45; white-space: nowrap; }
+  .path .lnk { color: #7ee0c0; }
+  .path .lbl { color: #6b7c95; font-family: -apple-system, sans-serif; font-size: 10.5px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.ok { background: #102a1f; color: #4ade80; border: 1px solid #1e5b3f; }
+  .pill.part { background: #29200e; color: #fbbf24; border: 1px solid #6b4e16; }
+  .pill.wait { background: #251526; color: #e879f9; border: 1px solid #5e2763; }
+  tr.c1 td { background: rgba(74, 222, 128, 0.06); }
+  .star { color: #4ade80; font-weight: 700; }
+
+  .legend { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 12px; color: #9aaac2; }
+  .footer { margin-top: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #7d8ea8; }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">GbotAR0 Fleet Playable Folder Map — Updated Dec 19, 2026</div>
+      <div class="subtitle">Canonical layout (Edgar, Dec 19): primary <b style="color:#dbeafe">/workspace/&lt;agent&gt;/</b> + symlinks in <b style="color:#dbeafe">apps/</b> · Verified 8:15 AM ET</div>
+    </div>
+    <div class="badge-row">
+      <div class="badge green">5 / 10 Agents Complete</div>
+      <div class="badge green">9/9 Relay Children Complete</div>
+      <div class="badge">Canon Git 3784da3 → c7fd659 → 20797a8</div>
+      <div class="badge amber">Cosmos gbotar0-500p-canon-1 VALID</div>
+    </div>
+  </div>
+
+  <div class="top-anchor">
+    <div class="anchor-box">
+      <h3>Canonical Layout · Dec 19 Decision</h3>
+      <div class="mono">Primary: /workspace/&lt;agent&gt;/</div><br/>
+      <div class="mono">Link: /workspace/GbotAR0/apps/&lt;agent-slug&gt; → /workspace/&lt;agent&gt;/</div>
+      <div class="meta">10 clean slug symlinks added under <b>apps/</b>. Each of the 5 existing real app folders got <b>primary-workspace →</b> its primary home. <b>15 symlinks, 0 broken.</b> Nothing deleted or moved.</div>
+    </div>
+    <div class="anchor-box">
+      <h3>Directive A · Playable Activity-Log SOP</h3>
+      <div class="mono">/workspace/GbotAR0/SOP-Agent-and-Subagent-<wbr>Activity-Logs-and-Reflections.md</div>
+      <div class="meta">Every agent &amp; child keeps 4 playable files: <b>SKILL.md</b>, <b>sessions/</b> log, <b>reflections-edgar.md</b>, <b>reflections-system.md</b>.</div>
+    </div>
+    <div class="anchor-box">
+      <h3>Directive B · 500p Volume One Canon + Cosmos</h3>
+      <div class="mono">/workspace/GbotAR0/500p-summary-playable/</div>
+      <div class="meta">Git: 3784da3 genesis · c7fd659 sync (44 files) · 20797a8 sync (8 files, Dec 18 5:09 PM ET). Cosmos <b>gbotar0-500p-canon-1</b>, 7 entries, parent anchor seq 95: <b>VALID</b>. Bridge: bin/canon-bridge.py · bin/sync-activity-logs.py.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Edgar's Children — All 10 Other Active Top-Level Agents</span>
+        <span class="panel-sub">5 sub-agent slots each</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Agent</th><th>Primary Home (canonical)</th><th>Symlink(s) under /workspace/GbotAR0/apps/</th><th>Status · Dec 19</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="name">GbotL1 · Latest</div><div class="role">Frontier AI Tracker</div></td><td class="path">/workspace/Latest-in-AI/</td><td class="path lnk">gbotl1-latest →</td><td><span class="pill ok">Complete · 4/4 · A &amp; B saved</span></td></tr>
+          <tr><td><div class="name">GbotM1 · AGNG2</div><div class="role">AGNG2 Maintainer</div></td><td class="path">/workspace/GbotM1/</td><td class="path lnk">gbotm1-agng2 →</td><td><span class="pill ok">Complete · 4/4 · A &amp; B saved</span></td></tr>
+          <tr><td><div class="name">GbotV1 · Voice</div><div class="role">Voice-Memo Posting</div></td><td class="path">/workspace/gbotv1-voice/</td><td class="path lnk">gbotv1-voice →</td><td><span class="pill ok">Complete · 4/4 · A &amp; B saved</span></td></tr>
+          <tr><td><div class="name">GbotX1 · Pornotheologist</div><div class="role">X Social Lane</div></td><td class="path">/workspace/gbotx1-pornotheologist/</td><td class="path lnk">gbotx1-pornotheologist →</td><td><span class="pill ok">Complete · 4/4 · A &amp; B saved</span></td></tr>
+          <tr class="c1"><td><div class="name">GbotC1 · Co-Parenting <span class="star">★</span></div><div class="role">Co-Parenting Aide</div></td><td class="path">/workspace/GbotC1/<br/><span class="lbl">SKILL.md · reflections ×2 · sessions/ 12-18 ×2 + </span><span class="path lnk">2026-12-19-0746</span></td><td class="path lnk">gbotc1-coparenting →</td><td><span class="pill ok">Complete · 4/4 · B saved Dec 19</span><div class="role" style="margin-top:4px">Edgar confirmed directly · Directive B in durable memory</div></td></tr>
+          <tr><td><div class="name">GbotF1 · Fotos</div><div class="role">Family Photo/Art SOP</div></td><td class="path">/workspace/fotos-fam-app/<br/><span class="lbl">PLAYABLE-EDGAR-INSTRUCTION.md</span></td><td class="path lnk">gbotf1-fotos →<br/>fotos-fam/primary-workspace →<br/><span class="lbl">fotos-fam/daily-logs/ 12-17, 12-18</span></td><td><span class="pill part">Active Playable · SOP 4 files pending</span></td></tr>
+          <tr><td><div class="name">GbotE1 · Email</div><div class="role">Email Lane</div></td><td class="path">/workspace/gbote1-email/</td><td class="path lnk">gbote1-email →<br/>email-calendar-ops/primary-workspace →</td><td><span class="pill wait">Receipt OK · 0/4 · Holding</span></td></tr>
+          <tr><td><div class="name">GbotQ1 · Queue</div><div class="role">Task-Queue Manager</div></td><td class="path">/workspace/gbotq1-queue/</td><td class="path lnk">gbotq1-queue →<br/>gbotq1-queue-manager/primary-workspace →</td><td><span class="pill wait">Receipt OK · 0/4 · Holding</span></td></tr>
+          <tr><td><div class="name">GbotR1 · REGEX</div><div class="role">REGEX Lane</div></td><td class="path">/workspace/gbotr1-regex/<br/><span class="lbl">new primary home, created Dec 19 (empty)</span></td><td class="path lnk">gbotr1-regex →<br/>regex/primary-workspace →</td><td><span class="pill wait">Receipt OK · 0/4 · Holding</span></td></tr>
+          <tr><td><div class="name">GbotS1 · Status</div><div class="role">Status Monitor</div></td><td class="path">/workspace/gbots1-status/</td><td class="path lnk">gbots1-status →<br/>gbot-s1-status-monitor/primary-workspace →</td><td><span class="pill wait">Receipt OK · 0/4 · Holding</span></td></tr>
+          <tr><td><div class="name">GbotAR0 · Relay (Root)</div><div class="role">Executive Relay</div></td><td class="path">/workspace/GbotAR0/</td><td class="path lnk">apps/ (symlink hub)</td><td><span class="pill ok">Root · Children · 500p Hub</span></td></tr>
+        </tbody>
+      </table>
+      <div class="legend">
+        <span class="pill ok">5 Complete</span><span>L1, M1, V1, X1, C1 — all 4 playable files + Directive A &amp; B saved</span>
+        <span class="pill part">1 Active Playable</span><span>F1</span>
+        <span class="pill wait">4 Holding on Edgar's Direct Paste</span><span>E1, Q1, R1, S1 — receipt confirmed, waiting on Edgar's direct word in their own chats</span>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-title">
+          <span>GbotAR0's Children (Relay's 9)</span>
+          <span class="panel-sub">/workspace/GbotAR0/subagents/</span>
+        </div>
+        <table>
+          <thead><tr><th>Child</th><th>Folder</th><th>Files</th></tr></thead>
+          <tbody>
+            <tr><td><div class="name">Synthrix (s1)</div></td><td class="path">s1-master-synthesis/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Studion (s2)</div></td><td class="path">s2-studio-audit/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Minivolt (s3)</div></td><td class="path">s3-mini-audit/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Boxara (s4)</div></td><td class="path">s4-box-audit/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Prodflare (s5)</div></td><td class="path">s5-p1-productions/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Appex (s6)</div></td><td class="path">s6-p2-applications/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Miscowl (s7)</div></td><td class="path">s7-p3-miscellaneous/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Caldrake (s8)</div></td><td class="path">s8-p4-jobs-meetings/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+            <tr><td><div class="name">Fleetwing (s9)</div></td><td class="path">s9-all-bots/</td><td><span class="pill ok">4/4 + 500p · Closed</span></td></tr>
+          </tbody>
+        </table>
+        <div class="meta" style="margin-top:10px">All 9 have SKILL.md, sessions logs, reflections-edgar.md, reflections-system.md and CANON-500P-INSTRUCTION.md.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>500-Page Volume One Canon</span>
+          <span class="panel-sub">Git repo + Cosmos anchor</span>
+        </div>
+        <div class="mono">/workspace/GbotAR0/500p-summary-playable/</div>
+        <div class="meta">
+          COMBINED-500P-SUMMARY-2026-12-18.md · PLAYABLE-OLLAMA-INSTRUCTION.md · UPDATES-ROLLING.md<br/>
+          Git genesis <b>3784da3</b> → <b>c7fd659</b> (44 files) → <b>20797a8</b> (8 files)<br/>
+          Cosmos ledger: <span class="path">cosmos/chain.jsonl</span> · chain <b>gbotar0-500p-canon-1</b> · verified <b>VALID</b><br/>
+          Rolling daily sync: chosen by Edgar Dec 19; not started from this map.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Standing Rule: Minimize total agents · Never launch a new agent/child — play the folder first and reuse the existing expert.</span>
+    <span>Saved to: /workspace/GbotAR0/cards-export/08-fleet-folder-map-2026-12-19.png &amp; iCloud Drive/GbotAR0/ · Previous: 07-fleet-folder-map-2026-12-18 (kept)</span>
+  </div>
+</body>
+</html>

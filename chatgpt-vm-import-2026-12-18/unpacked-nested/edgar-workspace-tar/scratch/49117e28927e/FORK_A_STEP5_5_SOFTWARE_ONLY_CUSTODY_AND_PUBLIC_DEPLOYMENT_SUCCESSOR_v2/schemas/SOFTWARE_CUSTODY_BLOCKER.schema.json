@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:fork-a:software-custody-blocker:v2",
+  "title": "Fork A software custody blocker or repair record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "status", "waveId", "blockerClass", "hardwareWalletRequired", "safeWorkComplete", "resumePredicate", "recordedAtUtc"],
+  "properties": {
+    "schemaVersion": {"const": "2.0.0"},
+    "documentClass": {"const": "FORK_A_SOFTWARE_CUSTODY_BLOCKER_OR_REPAIR"},
+    "status": {"enum": ["REPAIR_IN_PROGRESS", "TRUE_EXTERNAL_BLOCKER", "QUARANTINED_UNKNOWN_OUTCOME"]},
+    "waveId": {"type": "string", "pattern": "^W(?:[0-9]|1[01])_"},
+    "blockerClass": {
+      "enum": [
+        "PROHIBITED_HARDWARE_DEPENDENCY_FOUND",
+        "SOFTWARE_KEY_MATERIAL_UNAVAILABLE_REQUIRES_REPLACEMENT_AND_LINEAGE_REPEAT",
+        "PROVIDER_OAUTH_MFA_CAPTCHA_OR_TERMS_REQUIRES_OWNER_IDENTITY",
+        "UNAPPROVED_PAID_PURCHASE",
+        "INDEPENDENT_VALIDATOR_OPERATOR_ACCEPTANCE",
+        "UNKNOWN_TRANSACTION_OUTCOME",
+        "EVIDENCE_OR_AUDIT_MISMATCH"
+      ]
+    },
+    "hardwareWalletRequired": {"const": false},
+    "safeWorkComplete": {"type": "boolean"},
+    "resumePredicate": {"type": "string", "minLength": 1},
+    "recordedAtUtc": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"blockerClass": {"const": "PROHIBITED_HARDWARE_DEPENDENCY_FOUND"}}},
+      "then": {"properties": {"status": {"const": "REPAIR_IN_PROGRESS"}, "safeWorkComplete": {"const": false}}}
+    }
+  ]
+}

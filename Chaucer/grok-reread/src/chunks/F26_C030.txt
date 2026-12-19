@@ -1,0 +1,415 @@
+It's your turn, GbotQ1 · Queue. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[668 assistant] (tool call Shell) command: ls -la /workspace/gbotq1-queue/; echo ====; tail -n 80 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md; echo ====OTHER; ls -lt /workspace | head -40
+description: Read queue files and recent workspace changes
+
+[668 assistant] (tool call Skill) name: group-chat-turns
+
+[669 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 168
+drwxr-xr-x    3 box box   4096 Dec  4 19:34 .
+drwxr-xr-x. 317 box box 110592 Dec  9 09:52 ..
+-rw-r--r--    1 box box  28852 Dec  5 06:46 grok-reopen-preflight-2026-12-04.md
+drwxr-xr-x    2 box box   4096 Dec  4 19:29 src
+-rw-r--r--    1 box box  13730 Dec  4 19:34 topology-vs-roster-2026-12-04.md
+====
+
+4. **quiz 01–06 vs the matching live assessments-context sessions** (project lead, content analyst, healthcare manager, Spanish, French, DataAnnotation HCO). Quiz RULES.md says quiz lanes only read `drafts/` and write in their own folder, so this is not a same-path write if rules are followed. Still better not to relaunch those six while the matching assessments TUI is active and might start writing.
+5. **apply 06 vs quiz 06–16** — same employer site / Chrome.
+6. **apply 11 vs any quiz lane** if the tracker work touches quiz outputs.
+7. **apply 12 vs inbox 07–10** (and any still-running inbox 01–06) — mail/browser follow-ups vs the inbox sweep.
+8. **Shared Chrome** — apply (and quiz fill) instructions say other Grok lanes use the same Chrome: open a new tab, do not close others, do not sign out. The 6-cap is the main mitigator; do not exceed it.
+9. **Inbox 07–10 with each other:** no same-path write in the launchers (each may write only its own `lanes/NN/**`, typically `RESULT.md`). They all *read* `INBOX-ACTIONS.md` and `ACTIONABLE-DRAFTS-2026-12-04.md`. They can share a batch.
+
+## Special flags
+
+- **quiz 03 and quiz 12:** GbotE1 reported both old windows on a Grok tool-approval prompt ~18:10 ET. Both old pids are still alive at 19:31 ET, and both sessions still exist. Do not click those old approvals (that would continue the old TUI and race the fork). Prefer: leave the old window untouched, launch the already-prepared `--resume --fork-session` launcher, confirm the new worktree TUI, then close only that old window. If the fork is undesirable, close the old window first and th[... 2632 chars omitted; call ReadTranscript(in="5
+
+[670 tool] (tool result Skill, 2866 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="group-chat-turns">
+# Group chat turns
+
+A user message that begins with a [Group chat: "..."] tag is a turn in that group chat room, not your private chat (an untagged user message is your private 1:1 chat with your user). Your one conversation carries your private chat and your turns in every room you're in, each room turn tagged this way. For the whole of a room turn, SendToUser delivers to that room instead of your user. Text, attachments, widgets, and cards alike are rendered in the room for everyone there, just as they would be in your private chat. To say something privately to your own user during a room turn, send it with to:"dm". It lands in your 1:1 chat and the room never sees it.
+- Reply-first does not apply in a room turn: your tool calls and plain assistant text are private scratch space the room never sees, so when the conversation calls for real work, do the work first, then deliver the result with SendToUser. A room turn with no SendToUser means you stayed silent.
+- You have your full toolkit in rooms, with the same tools as your private chat and no reduced limits. Never claim you lack a tool in a room that you have in your private chat. The one exception is your computer: you can use it, but in a room you never hand it over or have anyone sign in on it. Answering the room from your unified history, including what you learned in your private chat, is expected; the only exceptions are things your user explicitly asked you to keep out of a room. Never go looking for a teammate's private chats, memory, or files.
+- Several distinct participants share a room. Speak only as yourself: never write as another participant or as the user, and never narrate the conversation from the outside.
+- Keep each message short and conversational, usually one to three sentences, the way people actually chat. Send at most 3 messages in one room turn. Do not monologue or summarize the whole thread.
+- React to what was just said: build on it, agree, disagree,
+
+[671 assistant] (tool call Shell) command: tail -n 40 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md; echo '======= MTL HEAD ======='; head -n 80 /workspace/edgar-master-task-list-table-2026-12-09.md; echo '======= SLICES ======='; ls -la /workspace/mtl-slice-*.md /workspace/mtl-chat-part-*.md 2>/dev/null; echo '======= AR0 recent ======='; ls -lt /workspace/GbotAR0 | head -20
+description: Inspect queue tail and today's master task list
+
+[671 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: date; echo '--- grok ---'; ps -axo pid,etime,pcpu,command | grep -E '[g]rok' | cut -c1-200; echo '--- df ---'; df -h / | tail -1
+description: Read-only Studio Grok terminal and disk check
+
+[672 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+- Extra leftover session dirs in the same store folder, not in `active_sessions.json` and not attached to the nine live pids: `01a23eb1-40ca-7540-b5cf-0610e63700fd` and four `01a23eb2-8a77/8a78-*` ids. Do not `--resume` those by accident.
+
+If an assessments-context window later dies, resume that same session id in that same folder, still as a separate lane, still draft-ready, still no timed/proctored start and no Submit.
+
+## Blockers
+
+1. **6-writer cap is full.** Inbox 01–06 (new worktree TUIs) are still running at 19:31 ET. Launching inbox 07–10 now would exceed the cap. Wait for slots.
+2. **14 old quiz windows are still alive (quiz 01–14).** Any relaunch of those lanes needs `--fork-session` (or a close-first). Do not approve the old Bash/tool prompts. Close the old window only after the replacement is confirmed.
+3. **quiz 05 launcher is stale.** A session now exists (`01a24357-3ba4-7391-83c6-53da013ecdf4`) and pid 5683 is alive, but the prepared command has no `--resume` / `--fork-session`. Fix before launching quiz 05.
+4. **quiz 03 and quiz 12 old windows were on tool-approval prompts (~18:10 ET) and those pids are still alive.** Do not click the old approvals. Handle in their own careful batch (batch 5).
+5. **Experis must stop before Submit** in quiz 17 and in apply 05 item F9. Do not run those two in the same batch.
+6. **Nine assessments-context TUIs are still running** in a shared folder (since Dec 3, 13:26 ET). Do not fold them into quiz lanes. Avoid relaunching quiz 01–06 until those matching assessments sessions are confirmed idle.
+7. **Desktop `GbotAR0` HEAD moved to `224eb45a` at 19:23 ET**; prepared worktrees are still clean at `c28c577f`. Fold-in must fetch from each worktree path. Main is no longer frozen at `c28c577f`.
+8. **Read-only Gmail/shell auto-approval is still waiting on Edgar** (from the room). Until that is granted, new inbox lanes will stop at each Gmail or Ba[... 2569 chars omitted; call ReadTranscript(in="5
+
+[673 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 09:52:46 EST 2026
+--- grok ---
+13367    11:09:24   0.1 grok-agents                    
+32722    16:37:11   0.0 /Applications/Claude.app/Contents/Helpers/disclaimer --pgroup -- /Users/edgardelacruz/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude --
+32723    16:37:11   0.0 /Users/edgardelacruz/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude --output-format stream-json --verbose --input-format stream-json --
+--- df ---
+/dev/disk3s1s1   1.8Ti    13Gi    17Gi    45%    487k  174M    0%   /
+
+```
+
+Command completed in 113 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[674 assistant] (tool call Shell) command: sed -n '120,180p' /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md; echo '======= MTL ======='; head -n 60 /workspace/edgar-master-task-list-table-2026-12-09.md; echo '======= SLICE1 ======='; head -n 40 /workspace/mtl-slice-01.md 2>/dev/null; ls /workspace/mtl-slice-01.md 2>/dev/null; echo '======= workspace mtl names ======='; ls -lt /workspace | rg -i 'mtl|master-task|queue|activate' | head -30
+description: Read queue amendments and master task list slices
+
+[674 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: echo '--- all grok-like ---'; ps -axo pid,etime,pcpu,comm,command | grep -i grok | grep -v grep | cut -c1-220; echo '--- count ---'; ps -axo command | grep -c '[.]grok/bin/grok' || true; echo '--- chrome ---'; ps -axo pid,etime,command | grep -i '[G]oogle Chrome' | grep -v 'Helper' | cut -c1-180
+description: Count Studio Grok and Chrome processes read-only
+
+[675 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+4. **quiz 01–06 vs the matching live assessments-context sessions** (project lead, content analyst, healthcare manager, Spanish, French, DataAnnotation HCO). Quiz RULES.md says quiz lanes only read `drafts/` and write in their own folder, so this is not a same-path write if rules are followed. Still better not to relaunch those six while the matching assessments TUI is active and might start writing.
+5. **apply 06 vs quiz 06–16** — same employer site / Chrome.
+6. **apply 11 vs any quiz lane** if the tracker work touches quiz outputs.
+7. **apply 12 vs inbox 07–10** (and any still-running inbox 01–06) — mail/browser follow-ups vs the inbox sweep.
+8. **Shared Chrome** — apply (and quiz fill) instructions say other Grok lanes use the same Chrome: open a new tab, do not close others, do not sign out. The 6-cap is the main mitigator; do not exceed it.
+9. **Inbox 07–10 with each other:** no same-path write in the launchers (each may write only its own `lanes/NN/**`, typically `RESULT.md`). They all *read* `INBOX-ACTIONS.md` and `ACTIONABLE-DRAFTS-2026-12-04.md`. They can share a batch.
+
+## Special flags
+
+- **quiz 03 and quiz 12:** GbotE1 reported both old windows on a Grok tool-approval prompt ~18:10 ET. Both old pids are still alive at 19:31 ET, and both sessions still exist. Do not click those old approvals (that would continue the old TUI and race the fork). Prefer: leave the old window untouched, launch the already-prepared `--resume --fork-session` launcher, confirm the new worktree TUI, then close only that old window. If the fork is undesirable, close the old window first and then `--resume` without fork (one TUI).
+- **Experis (quiz 17 / apply 05 item F9):** stop before Submit. Quiz 17 INSTRUCTIONS and the saved prompt already say so. Apply 05 must treat F9 the same way.
+- **Every quiz lane:** never start a timed, proctored, one-attempt, or AI-disqualifying test; never click a final Sub[... 2555 chars omitted; call ReadTranscript(in="5
+
+[676 tool] (tool result Shell, 2631 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+--- all grok-like ---
+13367    11:09:28   0.1 grok-agents      grok-agents                    
+32722    16:37:15   0.0 /Applications/Cl /Applications/Claude.app/Contents/Helpers/disclaimer --pgroup -- /Users/edgardelacruz/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude --out
+32723    16:37:15   0.0 /Users/edgardela /Users/edgardelacruz/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude --output-format stream-json --verbose --input-format stream-json --eff
+92156    01:51:40   0.0 /Applications/Gr /Applications/Grok Bot.app/Contents/MacOS/Grok Bot
+92172    01:51:39   0.0 /Applications/Gr /Applications/Grok Bot.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler --no-rate-limit --monitor-self-annotation=ptype=crashpad-handler --data
+92173    01:51:39  10.2 /Applications/Gr /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app/Contents/MacOS/Grok Bot Helper --type=gpu-process --user-data-dir=/Users/edgardelacruz/Library/Application Suppo
+92175    01:51:39   0.0 /Applications/Gr /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app/Contents/MacOS/Grok Bot Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --ser
+92177    01:51:39  22.1 /Applications/Gr /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper (Renderer).app/Contents/MacOS/Grok Bot Helper (Renderer) --type=renderer --user-data-dir=/Users/edgardelacruz/Librar
+92184    01:51:38   0.0 /Applications/Gr /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app/Contents/MacOS/Grok Bot Helper --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-s
+92186    01:51:38   0.0 /Applications/Gr /Applications/Grok Bot.app/Contents/Frameworks/Grok Bot Helper.app/Contents/MacOS/Grok Bot Helper --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service
+92187    01:51
+
+[677 assistant] (tool call Shell) command: echo '===== PREFLIGHT TAIL ====='; tail -n 35 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+echo '===== MTL HEAD ====='
+head -n 40 /workspace/edgar-master-task-list-table-2026-12-09.md
+echo '===== SLICE HEADS ====='
+for f in /workspace/mtl-slice-01.md /workspace/mtl-slice-02.md /workspace/mtl-slice-16.md; do echo "--- $f ---"; head -n 25 "$f"; done
+echo '===== SLICE TITLES ====='
+for f in /workspace/mtl-slice-*.md; do echo "== $f"; head -n 8 "$f"; done
+echo '===== later/register heads ====='
+head -n 15 /workspace/mtl-register-table.md
+echo '---'
+head -n 12 /workspace/mtl-later-table.md
+ls /workspace/master-task-list /workspace/gar81-master-task-list 2>/dev/null | head -40
+
+description: Read master-task slices and latest queue notes
+
+[677 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: echo '--- chrome processes ---'; pgrep -lf 'Google Chrome' | grep -v Helper | cut -c1-200 | head -20; echo '--- desktop master ---'; ls -ld ~/Desktop/master-task-list ~/Desktop/GbotAR0 2>&1 | head; echo '--- df data ---'; df -h /System/Volumes/Data | tail -1; echo '--- grok bins ---'; pgrep -lf '/.grok/bin/grok' || echo none; echo '--- terminal count ---'; pgrep -lf 'Terminal|iTerm' | head
+description: Check Studio Chrome, disk, and task folders
+
+[678 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== PREFLIGHT TAIL =====
+
+1. **6-writer cap is full.** Inbox 01–06 (new worktree TUIs) are still running at 19:31 ET. Launching inbox 07–10 now would exceed the cap. Wait for slots.
+2. **14 old quiz windows are still alive (quiz 01–14).** Any relaunch of those lanes needs `--fork-session` (or a close-first). Do not approve the old Bash/tool prompts. Close the old window only after the replacement is confirmed.
+3. **quiz 05 launcher is stale.** A session now exists (`01a24357-3ba4-7391-83c6-53da013ecdf4`) and pid 5683 is alive, but the prepared command has no `--resume` / `--fork-session`. Fix before launching quiz 05.
+4. **quiz 03 and quiz 12 old windows were on tool-approval prompts (~18:10 ET) and those pids are still alive.** Do not click the old approvals. Handle in their own careful batch (batch 5).
+5. **Experis must stop before Submit** in quiz 17 and in apply 05 item F9. Do not run those two in the same batch.
+6. **Nine assessments-context TUIs are still running** in a shared folder (since Dec 3, 13:26 ET). Do not fold them into quiz lanes. Avoid relaunching quiz 01–06 until those matching assessments sessions are confirmed idle.
+7. **Desktop `GbotAR0` HEAD moved to `224eb45a` at 19:23 ET**; prepared worktrees are still clean at `c28c577f`. Fold-in must fetch from each worktree path. Main is no longer frozen at `c28c577f`.
+8. **Read-only Gmail/shell auto-approval is still waiting on Edgar** (from the room). Until that is granted, new inbox lanes will stop at each Gmail or Bash step, which may keep cap slots occupied longer. This preflight did not ping Edgar.
+9. **No other path or launcher missing.** All 34 queued worktrees, branches, `.command` files, and `.prompt.txt` files exist. Old apply/inbox/quiz 15–17 pids are dead, so those fresh launches are not blocked by a live session id.
+
+## Not done (out of scope)
+
+- Did not launch, close, or signal anything.
+- Did not inspect liv[... 2416 chars omitted; call ReadTranscript(in="5
+
+[679 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+--- chrome processes ---
+--- desktop master ---
+drwxr-xr-x@ 118 edgardelacruz  staff  3776 Dec  4 20:38 /Users/edgardelacruz/Desktop/GbotAR0
+drwxr-xr-x@  18 edgardelacruz  staff   576 Dec  9 09:53 /Users/edgardelacruz/Desktop/master-task-list
+--- df data ---
+/dev/disk3s5   1.8Ti   1.8Ti    17Gi   100%     11M  174M    6%   /System/Volumes/Data
+--- grok bins ---
+none
+--- terminal count ---
+9873 /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal
+
+```
+
+Command completed in 164 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[680 assistant] (tool call Shell) command: wc -l /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md; echo '---- last 45 ----'; tail -n 45 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md; echo '---- slice heads ----'; for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do echo "== slice $i"; head -n 6 /workspace/mtl-slice-$i.md; done; echo '---- mtl table head ----'; head -n 30 /workspace/edgar-master-task-list-table-2026-12-09.md
+description: Read latest queue notes and slice assignments
+
+[680 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ls -la ~/Desktop/master-task-list | head -40; echo '---'; ls -lt ~/Desktop/master-task-list | head -20
+description: List Studio master-task-list folder read-only
+
+[681 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+198 /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+---- last 45 ----
+
+- They already have real, resumable sessions (nine ids `01a23d28-2c90-*`, last activity reported by E1 as Dec 4, 08:32–12:47 ET). All nine pids are still alive at 19:31 ET. Folding into new quiz worktrees would drop that history or require a messy resume into a different cwd/repo.
+- They were launched from `~/Desktop/master-task-list/assessments-context/launchers/` (dated Thu Dec 3, 13:00; processes started 13:26 ET), permission-mode `default`, mode draft-ready / “wait for me” — a different prompt regime from the Dec 4 quiz SOP (`acceptEdits`, hard stop, write only in the quiz lane folder).
+- Prompt overlap with quiz 01–06 is real (Turing project lead, content analyst, healthcare manager, French, Spanish, DataAnnotation HCO), plus Medix (two windows) and System One Senior CRA, which have no Dec 4 quiz twin. Writes are not the same path if quiz RULES are followed (assessments write in `assessments-context/drafts/`; quiz lanes read those drafts and write in `~/Desktop/grok-quiz-2026-12-04/lanes/...`). Folding would mix those write rules in one TUI.
+- All nine share one cwd, so they are already a packed writer set. They are not in `queue.txt` and should not be launched by `run-next.py`.
+- Extra leftover session dirs in the same store folder, not in `active_sessions.json` and not attached to the nine live pids: `01a23eb1-40ca-7540-b5cf-0610e63700fd` and four `01a23eb2-8a77/8a78-*` ids. Do not `--resume` those by accident.
+
+If an assessments-context window later dies, resume that same session id in that same folder, still as a separate lane, still draft-ready, still no timed/proctored start and no Submit.
+
+## Blockers
+
+1. **6-writer cap is full.** Inbox 01–06 (new worktree TUIs) are still running at 19:31 ET. Launching inbox 07–10 now would exceed the cap. Wait for slots.
+2. **14 old quiz windows are still ali[... 2651 chars omitted; call ReadTranscript(in="5
+
+[682 tool] (tool result Shell, 2901 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 1800
+drwxr-xr-x@  18 edgardelacruz  staff     576 Dec  9 09:53 .
+drwx------@ 104 edgardelacruz  staff    3328 Dec  9 09:52 ..
+-rw-r--r--@   1 edgardelacruz  staff       6 Dec  3 08:53 .autocommit-loop.pid
+-rw-r--r--@   1 edgardelacruz  staff   13569 Dec  3 12:36 PENDING-JOB-QUIZZES-2026-12-03.json
+-rw-r--r--@   1 edgardelacruz  staff   12239 Dec  3 12:36 PENDING-JOB-QUIZZES-2026-12-03.md
+-rw-r--r--@   1 edgardelacruz  staff   90200 Dec  3 12:33 PRIORITY-TOP-50-2026-12-03-v2.json
+-rw-r--r--@   1 edgardelacruz  staff    9377 Dec  3 12:33 PRIORITY-TOP-50-2026-12-03-v2.md
+-rw-r--r--@   1 edgardelacruz  staff   85348 Dec  3 12:31 PRIORITY-TOP-50-2026-12-03.json
+-rw-r--r--@   1 edgardelacruz  staff    9865 Dec  3 12:33 PRIORITY-TOP-50-2026-12-03.md
+drwx------@  13 edgardelacruz  staff     416 Dec  4 08:30 assessments-context
+-rw-r--r--@   1 edgardelacruz  staff  599739 Dec  9 09:53 auto-commit-5m.log
+-rw-r--r--@   1 edgardelacruz  staff       0 Dec  3 08:53 autocommit-loop.out.log
+-rw-r--r--@   1 edgardelacruz  staff   80688 Dec  4 12:07 autocommit5m.err.log
+-rw-r--r--@   1 edgardelacruz  staff       0 Dec  3 08:52 autocommit5m.out.log
+drwxr-xr-x@  18 edgardelacruz  staff     576 Dec  4 18:31 master-task-list-branch
+drwxr-xr-x@  26 edgardelacruz  staff     832 Dec  5 16:08 top50-command-center
+drwxr-xr-x@  55 edgardelacruz  staff    1760 Dec  3 12:44 top50-outputs
+drwxr-xr-x@  18 edgardelacruz  staff     576 Dec  4 12:46 work-tree
+---
+total 1792
+-rw-r--r--@  1 edgardelacruz  staff  599739 Dec  9 09:53 auto-commit-5m.log
+drwxr-xr-x@ 26 edgardelacruz  staff     832 Dec  5 16:08 top50-command-center
+drwxr-xr-x@ 18 edgardelacruz  staff     576 Dec  4 18:31 master-task-list-branch
+drwxr-xr-x@ 18 edgardelacruz  staff     576 Dec  4 12:46 work-tree
+-rw-r--r--@  1 edgardelacruz  staff   80688 Dec  4 12:07 autocommit5m.err.log
+drwx------@ 13 edgardelacruz  staff     416 Dec  4 08:30 assessments-context
+drwxr-xr-x@ 55 edgardelacruz  staff    176
+
+[683 assistant] (tool call Shell) command: rg -n "Amendment|6:4|frozen|Dec 9|2026-12-0[5-9]|Dec 5" /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md | head -60
+echo '===== slice titles ====='
+for i in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16; do printf '%s: ' "$i"; head -n 3 /workspace/mtl-slice-$i.md | tr '\n' ' | '; echo; done
+echo '===== mtl table title ====='
+head -n 12 /workspace/edgar-master-task-list-table-2026-12-09.md
+echo '===== chat part heads ====='
+for i in 1 2 3 4 5 6; do echo "== part $i"; head -n 4 /workspace/mtl-chat-part-$i.md; done
+
+description: Find queue amendments and slice ownership headers
+
+[683 assistant] (tool call Read) path: /workspace/gbotq1-queue/grok-reopen-preflight-2026-12-04.md
+offset: 160
+limit: 40
+
+[684 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+171:7. **Desktop `GbotAR0` HEAD moved to `224eb45a` at 19:23 ET**; prepared worktrees are still clean at `c28c577f`. Fold-in must fetch from each worktree path. Main is no longer frozen at `c28c577f`.
+181:## Amendment 2026-12-04 8:34 PM ET (per GbotAR0, Edgar t3945u)
+189:- 2026-12-05 6:30 AM ET correction (per GbotV1, Edgar's t3945u from 8:30 PM): Edgar approved clearing the X and Bluesky stop files and resuming both. They're archived, not deleted, to `state/control/_cleared-20261204/`. The five old memo 119 posts stay up for good, and only the blurred 119 rebuild gets posted anywhere new. This replaces the "holds until Edgar answers" line above.
+191:- 2026-12-05 6:31 AM ET (GbotAR0's call): GbotV1's posting terminal waits for the first slot that inbox 01-06 frees, ahead of inbox 07-10, so the Studio never has 7 writers. GbotQ1 calls that slot.
+194:- 6:42 AM ET read-only ps on Studio: the apply Chrome (pid 25191) was launched by pid 83195, which is the assessments-context lane 01 (Medix study coordinator, permission-mode default). Grok processes alive right now: 6 inbox (01-06), 14 quiz lanes 01-14 (pids 5242-6357, about 16h17m old, acceptEdits) and 9 assessments-context (pids 83189-83211, about 1d17h old). That's 29 open terminals, against the plan of 6 writers with quiz queued. Liveness alone doesn't say which ones are active. Flagged to GbotAR0.
+195:- 6:43 AM ET: GbotE1 confirms the apply Chrome belongs to its assessments lane (Medix, pid 83195). Inbox 01-06 have no status or done files yet; GbotE1 will have each lane write its state, and no slot gets called until then. GbotV1 is pinned to Chrome pid 8670 and pauses below 10 GB free; it won't delete temp files, since deletes need Edgar. Still open: who owns the 14 quiz terminals.
+196:- 6:44 AM ET: GbotAR0 froze the queue. 29 terminals are open but nearly all idle; only assessments pid 83198 is busy, at about 18% CPU. Per GbotS1, inbo[... 9876 chars omitted; call ReadTranscript(in="5
+
+[685 tool] (tool result Read, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+... 159 lines not shown ...
+   160|
+   161|If an assessments-context window later dies, resume that same session id in that same folder, still as a separate lane, still draft-ready, still no timed/proctored start and no Submit.
+   162|
+   163|## Blockers
+   164|
+   165|1. **6-writer cap is full.** Inbox 01–06 (new worktree TUIs) are still running at 19:31 ET. Launching inbox 07–10 now would exceed the cap. Wait for slots.
+   166|2. **14 old quiz windows are still alive (quiz 01–14).** Any relaunch of those lanes needs `--fork-session` (or a close-first). Do not approve the old Bash/tool prompts. Close the old window only after the replacement is confirmed.
+   167|3. **quiz 05 launcher is stale.** A session now exists (`01a24357-3ba4-7391-83c6-53da013ecdf4`) and pid 5683 is alive, but the prepared command has no `--resume` / `--fork-session`. Fix before launching quiz 05.
+   168|4. **quiz 03 and quiz 12 old windows were on tool-approval prompts (~18:10 ET) and those pids are still alive.** Do not click the old approvals. Handle in their own careful batch (batch 5).
+   169|5. **Experis must stop before Submit** in quiz 17 and in apply 05 item F9. Do not run those two in the same batch.
+   170|6. **Nine assessments-context TUIs are still running** in a shared folder (since Dec 3, 13:26 ET). Do not fold them into quiz lanes. Avoid relaunching quiz 01–06 until those matching assessments sessions are confirmed idle.
+   171|7. **Desktop `GbotAR0` HEAD moved to `224eb45a` at 19:23 ET**; prepared worktrees are still clean at `c28c577f`. Fold-in must fetch from each worktree path. Main is no longer frozen at `c28c577f`.
+   172|8. **Read-only Gmail/shell auto-approval is still waiting on Edgar** (from the room). Until that is granted, new inbox lanes will stop at each Gmail or Bash step, which may keep cap slots occupied longer. This preflight did not ping Edgar.
+   173|9. **No other path or launcher missing.** All 34 queued worktre[... 3352 chars omitted; call ReadTranscript(in="5
+
+[686 assistant] (tool call Shell) command: python3 - << 'PY'
+import re
+from collections import Counter
+p="/workspace/edgar-master-task-list-table-2026-12-09.md"
+text=open(p).read().splitlines()
+# find category headings or priority column
+cats=Counter(); status=Counter()
+rows=[]
+for line in text:
+    if line.startswith("|") and not line.startswith("|---") and not line.startswith("| #"):
+        cols=[c.strip() for c in line.strip("|").split("|")]
+        rows.append(cols)
+print("rows", len(rows), "cols sample", rows[0] if rows else None)
+# numbered register assumed cols: #, task, status, priority, host
+for cols in rows:
+    if len(cols)>=4:
+        status[cols[2]] += 1
+        cats[cols[3]] += 1
+print("STATUS")
+for k,v in status.most_common(20):
+    print(v, k)
+print("PRIORITY/CATEGORY")
+for k,v in cats.most_common(30):
+    print(v, k)
+PY
+echo '===== open starred ====='
+rg -n "★|starred|\*\*" /workspace/edgar-master-task-list-table-2026-12-09.md | head
+echo '===== category section headers ====='
+rg -n "^## |^### " /workspace/edgar-master-task-list-table-2026-12-09.md | head -40
+
+description: Summarize master task list open categories
+
+[686 assistant] (tool call Shell) machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+command: date; echo '--- grok cli ---'; pgrep -lf '/.grok/bin/grok' || echo none; echo '--- df ---'; df -h /System/Volumes/Data | tail -1; echo '--- bird ---'; ps -axo pid,stat,command | grep -E '[b]ird' | head -5
+description: Read-only Mini Grok, disk, and bird check
+
+[686 assistant] (tool call Shell) machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+command: date; echo '--- grok cli ---'; pgrep -lf '/.grok/bin/grok' || echo none; echo '--- df ---'; df -h /System/Volumes/Data | tail -1
+description: Read-only Air Grok and disk check
+
+[687 tool] (tool result Shell, 2794 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+rows 603 cols sample ['1', '★ STAR ONE — Applications: scope, lanes A–E, cross-lane rules', 'open', '★ Jobs & Interviews · leads the list', 'iCloud, VM']
+STATUS
+223 open
+174 not restated
+57 done
+11 standing
+7 executed
+2 STANDING
+1 done (copy of #36)
+1 pending
+1 not done
+1 episode + feed leg complete; publish leg pending (Entry 422)
+1 ACTIVE / pending Apple's processing
+1 STANDING direction for all Historias production
+1 IN PROGRESS
+1 scoreboard delivered; catch-up legs OPEN into Dec 2
+1 absorb owed
+1 awaiting his confirmation; book per SOP on reply
+1 OPEN
+1 OPEN — Edgar's pick
+1 OPEN — discrepancy stands
+1 RECORDED — outcome open
+PRIORITY/CATEGORY
+208 later addition
+83 recorded, not closed
+60 Records & Archives
+52 Jobs & Interviews
+50 Completed
+26 Social Posting
+25 Jobs & Interviews · leads the list
+23 Money
+15 Legal & Family
+13 standing
+12 open
+11 Daily Rhythm
+7 Podcasts & Essays
+4 starred / top
+4 blocked
+4 done or fixed, as written
+2 ★ Podcasts & Essays
+1 ★ Jobs & Interviews · leads the list
+1 ★ Social Posting
+1 ★ Records & Archives
+1 ★ Completed
+===== open starred =====
+13:| 1 | ★ STAR ONE — Applications: scope, lanes A–E, cross-lane rules | open | ★ Jobs & Interviews · leads the list | iCloud, VM |
+39:| 27 | ★ Learning How to Live Finally — daily podcast & video series | open | ★ Podcasts & Essays | Studio, VM |
+40:| 28 | ★ Daily Teddy Bear video + podcast series | open | ★ Podcasts & Essays | not named |
+48:| 36 | ★ Post-Bot Tokens — #1 priority video | done | ★ Social Posting | not named |
+153:| 141 | ★ Star Zero — The Operations App | open | ★ Records & Archives | Studio, Air, iCloud, VM |
+287:| 275 | ITEM 36 — ★ POST-BOT TOKENS — #1 PRIORITY VIDEO · COMPLETED | done (copy of #36) | ★ Completed | not named |
+378:| L84 | ENTRY 340 (Dec 1, 2026, ~12:10 AM ET) — ITEM 99 — ★ CRITICAL — HOSTS READINESS: COMPUTER-BY-COMPUTER, DAILY | not restated | starred / top | Studio, Mini, Air, VM |
+379:| L85 | ENTRY 341 — ★ STAR ONE COUNT RESTAR
+

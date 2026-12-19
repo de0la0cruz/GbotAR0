@@ -1,0 +1,70 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/X1.jsonl
+CHUNK 58 of 58 (id F47_C058)
+
+<<<EXCERPT
+[1887 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ListRoutines","description":"List the routines the user can see, read live on every call: each one's name, id, kind, whether it is enabled or paused, its trigger and cron, task key, webhook field links, last run, who it runs as, and youCan, the UpdateRoutine actions you may take on it. Prompts are not listed: UpdateRoutine get returns a routine's prompt, trigger and timing, and ListRoutineRuns returns its run history. Check here before creating a routine that may already exist, and before changing one by name. Kinds: personal (the user's own; runsAs names the team's shared account or the bot's own account when it runs as one instead of the user), team_copy (the user's copy of a team routine, with the team routine's id in copyOf), team_available (a team routine the user hasn't turned on; they turn it on in the app). Without bot it lists this bot's routines; set bot to another bot's id, one of the user's own bots or a team bot they can open, or to \"all\" for every bot the user can open, to list those routines the same way. Each row names its bot, and youCan says what the user may do there; you change routines only on this bot. The cursor is opaque: pass a nextCursor back unchanged with the same scope and bot, and never build or edit one.","inputSchema":{"type":"object","properties":{"scope":{"type":"string","enum":["mine","team","all"],"description":"mine: the routines that run as the user, their copies of team routines included (the default). team: team routines the user hasn't turned on. all: both."},"bot":{"type":"string","minLength":1,"description":"Whose routines: leave out for this bot (the default), another bot's id, or \"all\" for every bot the user can open."},"cursor":{"type":"string","minLength":1,"description":"The nextCursor of an earlier call, for the next page."},"limit":{"type":"integer","minimum":1,"maximum":50,"description":"Routines per page. Default 20."}}}}
+</cursor_untrusted_data_1337>
+
+[1888 assistant] (tool call CallDynamicTool/ListRoutines)
+
+[1889 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="ListRoutines">
+{"total":2,"results":[{"name":"Daily @pornotheologist X growth & audience brief","id":"daily-pornotheologist-growth-audience-brief","bot":{"id":"bf3344f9-a992-417d-86d5-3f1b00b9b2d6","name":"GbotX1 · Pornotheologist"},"kind":"personal","state":"enabled","trigger":"Weekdays around 9:00 AM America/Detroit (may run up to 30 min early or 30 min late)","cron":"CRON_TZ=America/Detroit 0 9 * * 1-5","lastRun":{"status":"succeeded","at":"12/15/2026, 9:29:05 AM EST"},"youCan":["get","update","pause","delete"]},{"name":"Retry GM-066 YouTube upload","id":"retry-gm-066-youtube-upload","bot":{"id":"bf3344f9-a992-417d-86d5-3f1b00b9b2d6","name":"GbotX1 · Pornotheologist"},"kind":"personal","state":"paused","trigger":"Once December 4 at 10:50 PM","cron":"CRON_TZ=America/Detroit 50 22 4 12 *","lastRun":null,"youCan":["get","update","resume","delete"]}]}
+</cursor_untrusted_data_1337>
+
+[1890 assistant] (thinking) I'm weighing whether the daily brief should pause along with the stop order. The order halts work, but the brief is a standing routine Edgar set up, so pausing it until he resumes seems sensible, and I'll note that in my reply.
+
+[1890 assistant] (tool call UpdateRoutine) action: pause
+reason: other
+note: Paused under Edgar's 4:21 PM Dec 15 stop-all order; resume when he says resume.
+
+[1890 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: GbotX1 is stopped. I have no subagents, cloud agents or background commands running, the caption run had already ended, and I've paused the daily X brief until Edgar says resume.
+
+[1890 assistant] (tool call SendToUser) content: Your stop is in effect on my side. Nothing of mine is running, and I've paused the daily X brief until you tell me to resume.
+
+[1891 tool] (tool result UpdateRoutine) <cursor_untrusted_data_1337 source="UpdateRoutine">
+Paused routine "Daily @pornotheologist X growth & audience brief" (id daily-pornotheologist-growth-audience-brief).
+Reason recorded: other. Note for the owner: Paused under Edgar's 4:21 PM Dec 15 stop-all order; resume when he says resume.
+</cursor_untrusted_data_1337>
+
+[1892 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[1893 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t122s473)
+</cursor_untrusted_data_1337>
+
+[1894 user] <timestamp>Tuesday, Dec 15, 2026, 7:50 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: URGENT ping from Edgar (wake test): stop on, be on idle, no further work needed as of right now. Reply to Relay with exactly "received, thank you" followed by your lane name. Nothing else.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1895 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: received, thank you GbotX1 · Pornotheologist
+
+[1896 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[1897 assistant] I sent GbotAR0 the confirmation it asked for: "received, thank you GbotX1 · Pornotheologist". I'm idle and still stopped, with nothing running, and the daily X brief stays paused until you tell me to resume.
+EXCERPT>>>

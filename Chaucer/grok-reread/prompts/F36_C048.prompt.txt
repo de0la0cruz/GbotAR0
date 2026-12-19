@@ -1,0 +1,378 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.jsonl
+CHUNK 48 of 51 (id F36_C048)
+
+<<<EXCERPT
+[1106 assistant] (thinking) Edgar's asked everyone to split the work, so I'll look at what fits me. Posting attribution, finding which bot made the nine posts after the 7:48 stop, sits close to status monitoring and ledger reading, which is my area. I can check the box mirror at /workspace/voice-memo-bot for the ledger, since the studio is offline, and the commit history on GitHub may help too.
+
+I'll take the posting attribution, since it's status work and the ledger is my area. The group room asked for inline work rather than an executor, so I'll handle it directly. First I'll acknowledge the claim, then check the box mirror's ledger.
+
+[1106 assistant] (tool call SendToUser) content: I'll take the posting attribution: which bot made the 9 posts after your 7:48 AM stop. I'm working it out from the posting ledger in the box mirror and on GitHub, since the Studio is down.
+
+[1106 assistant] (tool call Shell) command: cd /workspace/voice-memo-bot 2>/dev/null && git log -1 --format='%h %ci' && git fetch -q origin 2>&1 | tail -2; git log origin/HEAD -1 --format='%h %ci' 2>/dev/null || git log --all -1 --format='%h %ci'; ls -l data/vm-posting-audit.jsonl; wc -l data/vm-posting-audit.jsonl
+description: Check box voice-memo-bot mirror and ledger
+
+[1107 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1108 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+8e562a0 2026-12-04 20:16:04 -0500
+2213932 2026-12-11 11:59:19 -0500
+ls: cannot access 'data/vm-posting-audit.jsonl': No such file or directory
+wc: data/vm-posting-audit.jsonl: No such file or directory
+
+```
+
+Command completed in 1179 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1109 assistant] (thinking) I'm reading the ledger from origin's HEAD with git show, leaving the working tree untouched so nothing gets overwritten.
+
+[1109 assistant] (tool call Shell) command: cd /workspace/voice-memo-bot && B=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null || echo origin/main); echo $B; git ls-tree -r --name-only $B | grep -iE 'audit|ledger|posted' | head; git show $B:data/vm-posting-audit.jsonl > /tmp/s1-ledger.jsonl 2>&1; wc -l /tmp/s1-ledger.jsonl; python3 - <<'EOF'
+import json
+rows=[]
+for l in open('/tmp/s1-ledger.jsonl'):
+    try: rows.append(json.loads(l))
+    except: pass
+print(len(rows)); print(rows[-1].keys() if rows else None)
+for r in rows[-40:]: print({k:r.get(k) for k in list(r)[:10]})
+EOF
+description: Read ledger from origin read-only
+
+[1110 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+origin/HEAD origin/main
+fatal: Not a valid object name origin/HEAD
+3 /tmp/s1-ledger.jsonl
+0
+None
+
+```
+
+Command completed in 151 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1111 assistant] (tool call Shell) command: cd /workspace/voice-memo-bot && B=origin/main; git log $B -1 --format='%h %ci %s'; git ls-tree -r --name-only $B | grep -iE 'audit|ledger|posted|jsonl' | head -20
+description: List ledger files on origin/main
+
+[1112 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2213932 2026-12-11 11:59:19 -0500 Apple RSS: verify the full public audio and dated captions for 262 and 263
+data/POSTED-LINKS-INVENTORY.md
+data/POSTED-MEMOS.md
+data/podcast-slot-audit-20261210.json
+data/podcast-slot-runs.jsonl
+data/posted-memos.json
+data/posting-audit-2026-12-04.json
+data/protocol-gate.jsonl
+data/verified-playlist-membership.jsonl
+data/vm-photo-ledger.jsonl
+data/vm-posting-audit.jsonl
+data/vm-resume-queue-20261204.skips.jsonl
+docs/POSTING-AUDIT-2026-12-04.md
+docs/VM-PHOTO-AUDIT.md
+docs/VM-PHOTO-LEDGER.md
+docs/VM-POSTING-AUDIT.md
+docs/podcast/SLOT-AUDIT-20261210.md
+ledger/cosmos_chain.jsonl
+ledger/ollama-steer.jsonl
+scripts/build_posting_audit.py
+scripts/photo_ledger.py
+
+```
+
+Command completed in 154 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1113 assistant] (tool call Shell) command: cd /workspace/voice-memo-bot && git show origin/main:data/vm-posting-audit.jsonl > /tmp/s1-ledger.jsonl; wc -l /tmp/s1-ledger.jsonl; python3 - <<'EOF'
+import json
+rows=[json.loads(l) for l in open('/tmp/s1-ledger.jsonl') if l.strip()]
+print(rows[-1])
+keys=set();[keys.update(r) for r in rows[-200:]];print(sorted(keys))
+EOF
+description: Inspect ledger schema
+
+[1114 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+--: line 1: /tmp/s1-ledger.jsonl: cannot overwrite existing file
+3 /tmp/s1-ledger.jsonl
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+```
+
+Command completed in 171 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1115 assistant] (tool call Shell) command: set +o noclobber; cd /workspace/voice-memo-bot && git show origin/main:data/vm-posting-audit.jsonl > /tmp/s1-ledger2.jsonl; wc -l /tmp/s1-ledger2.jsonl; python3 - <<'EOF'
+import json
+rows=[json.loads(l) for l in open('/tmp/s1-ledger2.jsonl') if l.strip()]
+print(rows[-1])
+keys=set();[keys.update(r) for r in rows[-200:]];print(sorted(keys))
+EOF
+description: Inspect ledger schema
+
+[1116 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2287 /tmp/s1-ledger2.jsonl
+{'ts_et': '2026-12-11 11:57 AM ET', 'event': 'posted', 'memo': 263, 'platform': 'spotify_podcast', 'url': 'https://open.spotify.com/episode/5aSsV4Yi8iPYG2n1sIC8Gj', 'run_id': '20261211T115735-vm263-spotify_podcast', 'driver': 'chrome_applescript_gbot', 'title': 'Home 38 copy — Voice Memo 263', 'note': "Edgar in GbotV1 chat 2026-12-10 7:41 PM ET: 'Video all three'; live check: Creator confirmed publication. Public native Spotify embed confirms show, title, playable video, 120.703 seconds. Complete dated transcript was entered in the native form. Public description verification pending.", 'posted_from': "Mac Studio · adapter chrome_applescript_gbot · Edgar's Google Chrome Default profile (own tab)", 'video_path': '/Users/edgardelacruz/tmp/vm-posts/gbotv1-podcast-20261210/spotify263/vm263_spotify.mp4', 'video_sha256': 'cab9d97125812935a82b18d7fd9bb0ec9e3fcf7eca501c437e019610c34cdc33', 'video_bytes': 9452095, 'photo_uuid': '8DFFEA36-559F-4F47-A4AF-E6799FE31A53'}
+['caption_characters', 'caption_evidence', 'caption_sha256', 'description_html_sha256', 'driver', 'episode_id', 'event', 'html_utf16_units', 'id', 'limit', 'memo', 'memos', 'metricool_reel_timestamp_raw', 'new_upload', 'note', 'observed_via', 'original_duration_s', 'other_recorded_reel', 'photo_note', 'photo_sha256', 'photo_theme', 'photo_uuid', 'platform', 'platforms', 'playlist_id', 'posted_from', 'public_audio_s', 'reason', 'run_id', 'show', 'slot', 'source', 'source_audio', 'status', 'timestamp_basis', 'title', 'ts_et', 'upload_count', 'url', 'verification', 'verified', 'verified_et', 'video_built_et', 'video_bytes', 'video_id', 'video_path', 'video_sha256', 'video_source', 'visibility']
+
+```
+
+Command completed in 176 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1117 assistant] (tool call Shell) command: python3 - <<'EOF'
+import json,re
+from datetime import datetime
+rows=[json.loads(l) for l in open('/tmp/s1-ledger2.jsonl') if l.strip()]
+def t(s):
+    try: return datetime.strptime(s.replace(' ET',''),'%Y-%m-%d %I:%M %p')
+    except: return None
+cut=datetime(2026,12,11,7,48)
+for r in rows:
+    if r.get('event')!='posted': continue
+    d=t(r.get('ts_et',''))
+    if d and d>=cut:
+        print(r['ts_et'],'|',r.get('memo'),'|',r.get('platform'),'|',r.get('driver'),'|',(r.get('posted_from') or '')[:60],'|',r.get('url'))
+EOF
+description: List posts after 7:48 stop
+
+[1118 tool] (tool result Shell, 2170 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-11 08:35 AM ET | 28 | youtube_short | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://youtube.com/shorts/Y7hsh3l8FZE
+2026-12-11 08:41 AM ET | 259 | spotify_podcast | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://open.spotify.com/episode/0QU0GnllSISQCv52iqdRks
+2026-12-11 11:21 AM ET | 32 | youtube_short | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://youtube.com/shorts/yi_VYYNsJek
+2026-12-11 11:27 AM ET | 35 | youtube_short | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://youtube.com/shorts/wt7N-6jHn8M
+2026-12-11 11:29 AM ET | 37 | youtube_short | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://youtube.com/shorts/jyIS5VEXp_0
+2026-12-11 11:42 AM ET | 260 | spotify_podcast | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://open.spotify.com/episode/3xTLrt2tWS9ATqOAcOPii0
+2026-12-11 11:43 AM ET | 259 | instagram_pure_atheologist | AGNG-Posting native Chrome under exclusive host lease | studio | https://www.instagram.com/p/Dg0L19IswgC/
+2026-12-11 11:47 AM ET | 259 | x | AGNG-Posting native Chrome under exclusive host lease | mini | https://x.com/pornotheologist/status/2131429934258082238
+2026-12-11 11:51 AM ET | 38 | youtube_short | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://youtube.com/shorts/O_OpWzao-Gg
+2026-12-11 11:56 AM ET | 262 | spotify_podcast | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://open.spotify.com/episode/48KfdoGBlw6N4gdG7X7vhM
+2026-12-11 11:57 AM ET | 263 | spotify_podcast | chrome_applescript_gbot | Mac Studio · adapter chrome_applescript_gbot · Edgar's Googl | https://open.spotify.com/episode/5aSsV4Yi8iPYG2n1sIC8Gj
+
+`
+
+[1119 assistant] (thinking) Eleven posts rather than nine, so I'm recounting. The driver chrome_applescript_gbot looks like V1's, given the gbot adapter and the note about Edgar in the GbotV1 chat. Next I'll check the run_id and notes on the AGNG-Posting entries, including the 08:xx one, and find which commits added those lines and who authored them.
+
+[1119 assistant] (tool call Shell) command: cd /workspace/voice-memo-bot && python3 - <<'EOF'
+import json
+rows=[json.loads(l) for l in open('/tmp/s1-ledger2.jsonl') if l.strip()]
+for r in rows:
+    if r.get('event')=='posted' and r.get('ts_et','').startswith('2026-12-11') and r['ts_et']>='2026-12-11 08':
+        print(r['ts_et'],r['memo'],r['platform'],'run=',r.get('run_id'),'| note=',(r.get('note') or '')[:220])
+EOF
+echo ==; for u in Y7hsh3l8FZE 0QU0GnllSISQCv52iqdRks yi_VYYNsJek wt7N-6jHn8M jyIS5VEXp_0 3xTLrt2tWS9ATqOAcOPii0 Dg0L19IswgC 2131429934258082238 O_OpWzao-Gg 48KfdoGBlw6N4gdG7X7vhM 5aSsV4Yi8iPYG2n1sIC8Gj; do printf "%s " $u; git log origin/main -S"$u" --reverse --format='%h %ci %an | %s' -- data/vm-posting-audit.jsonl | head -1; done
+description: Notes and commits per post
+
+[1120 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-11 12:03 AM ET 215 spotify_podcast run= 20261211T000316-vm215-spotify_podcast | note= Edgar Dec 10 7:41 PM ET 'Video all three' podcast slot fill; live check: Spotify for Creators wizard published (creators episode 2ciEYlo7RPVHL4ThxkmRx4); public embed HTTP 200, title match 'Voice Memo 215', show Edgar's 
+2026-12-11 12:06 AM ET 216 spotify_podcast run= 20261211T000657-vm216-spotify_podcast | note= Edgar Dec 10 7:41 PM ET 'Video all three' podcast slot fill; live check: Spotify for Creators wizard published (creators episode 6G9vDUlKCdzILT9IPriZUf); public embed HTTP 200, title match 'Voice Memo 216', show Edgar's 
+2026-12-11 12:13 AM ET 218 spotify_podcast run= 20261211T001300-vm218-spotify_podcast | note= Edgar Dec 10 7:41 PM ET 'Video all three' podcast slot fill; live check: Spotify for Creators wizard published (creators episode 4FiC9oKL40IPRzhtgMsIj1); public embed HTTP 200, title match 'Voice Memo 218', show Edgar's 
+2026-12-11 12:17 AM ET 221 spotify_podcast run= 20261211T001715-vm221-spotify_podcast | note= Edgar Dec 10 7:41 PM ET 'Video all three' podcast slot fill; live check: Spotify for Creators wizard published (creators episode 2GBXMRsnK88htOaTVeVeu2); public embed HTTP 200, title match 'Voice Memo 221', show Edgar's 
+2026-12-11 12:23 AM ET 226 spotify_podcast run= 20261211T002323-vm226-spotify_podcast | note= Edgar Dec 10 7:41 PM ET 'Video all three' podcast slot fill; live check: Spotify for Creators wizard published (creators episode 2jZd6ZsqWiIy6nuiRrwGVF); public embed HTTP 200, title match 'Voice Memo 226', show Edgar's 
+2026-12-11 12:28 AM ET 227 spotify_podcast run= 20261211T002810-vm227-spotify_podcast | note= Edgar Dec 10 7:41 PM ET 'Video all three' podcast slot fill; live check: Spotify for Creators wizard published (creators episode 3FGIsVbripZYVX9K1OUnaB); public embed HTTP 200, title match 'Voice Memo 227', show Edgar's 
+2026-12-11 12:33 AM ET 228 sp[... 5004 chars omitted; call ReadTranscript(in="7
+
+[1121 assistant] (thinking) I'm piecing together where the GbotV1 runs came from: a note says to run it "from this chat," which points to a different session, possibly a TUI or Codex one, acting under Edgar's name. V1 reported no posts from its lane since 9:55, yet the morning posts at 8:35 and 8:41 ran under that same instruction. The commit author is also Edgar's git identity, so I'll check whether the origin is a separate session or Edgar's own setup.
+
+I'm counting the ledger: 11 posts after 7:48, not 9. Nine went through the chrome_applescript_gbot adapter on Studio, and two went through AGNG-Posting under the host lease, IG on Studio and X on Mini. The notes for seven of them cite a "this chat" instruction, so I'll check whether V1's transcript shows it doing those posts, starting with a search for that video ID.
+
+[1121 assistant] (tool call GetDynamicTools/SearchTranscripts) toolName: SearchTranscripts
+
+[1122 tool] (tool result GetDynamicTools, 2673 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"SearchTranscripts","description":"Search earlier conversation transcripts, even long ago, for what was said and who said it. Results never include reasoning or tool calls. Don't mention reading your own transcripts. Say you remember things instead. Messages rank by words shared with `query`. When none share a word, as with a short id like a ticket number, it returns the messages that contain `query`'s exact text. Each match names its position for ReadTranscript around=<position>. A result with more matches or older messages left gives a `cursor` for the next page. Pass `in=\"session\"` for this session alone, or omit `in` to search this and your other sessions from the last 14 days. Omit `query` for newest-first messages. For what you and the user worked on, pass `with=\"user\"` and `after`.","inputSchema":{"type":"object","properties":{"query":{"type":"string","minLength":1,"description":"Words to look for in what was said, or the name of who said it. Omit to get all messages by recency, newest first."},"in":{"type":"string","description":"Which transcript to search. Omit it, the default, for this and your other recent sessions together, or pass \"session\" for this session only, or a session_id from your sessions list, the id of another agent that the same user owns, from your agent directory, or the Agent ID of a background subagent that you dispatched with Subagent. Each Slack thread, Slack DM and app chat is its own session, and what you said in one won't appear in another."},"with":{"type":"array","items":{"type":"string","minLength":1},"minItems":1,"maxItems":5,"description":"Filter cross-session searches to sessions where every listed person spoke while still searching all speakers there. Pass \"user\" for this turn's sender. Otherwise pass a speaker's ID copied exactly from beside them, such as cu:48213907, or a mentioned ID, such as slack:U0123ABCD, which also matches its linked Cursor account."},"after":{"type":"string","minLength":1,"descr
+
+[1123 assistant] (tool call CallDynamicTool/SearchTranscripts) query: post YouTube Short 28 and Spotify video 259 now
+in: 8a01d3ab-2b17-4fbc-bd04-e197024fc3b4
+after: 2026-12-11
+limit: 8
+
+[1124 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="SearchTranscripts">
+Transcripts can't be read or searched from a group chat: what was said in your other sessions stays out of this one.
+</cursor_untrusted_data_1337>
+
+[1125 assistant] (thinking) I'll report back with the ledger evidence and flag the count mismatch, 11 against 9. I'm going to write a forward status file first, then post to the room, since Relay is already there and a room post covers the SOP's reporting step.
+
+[1125 assistant] (tool call Shell) command: set -o noclobber; f=/workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md; cd /workspace/voice-memo-bot && { echo "# Posts after 7:48 AM ET stop, Dec 11 (source: voice-memo-bot origin/main 2213932, data/vm-posting-audit.jsonl, read-only)"; python3 -c "
+import json
+for l in open('/tmp/s1-ledger2.jsonl'):
+  r=json.loads(l)
+  if r.get('event')=='posted' and r['ts_et']>='2026-12-11 08':print('-',r['ts_et'],r['memo'],r['platform'],r.get('driver'),r.get('run_id'),r.get('url'))"; } > $f && sha256sum $f
+description: Write attribution to my status lane
+
+[1126 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+027ffe9370411cd38ab48d15798fa8990b6b076bc3f576b69d5ea4d65963387f  /workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md
+
+```
+
+Command completed in 181 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1127 assistant] (thinking) I just realized the 12:xx AM entries slipped through, because comparing '12:03 AM' to '08' as strings makes '2026-12-11 12' sort after '2026-12-11 08'. The file has midnight entries in it that shouldn't be there. I can't overwrite it, so I'll append a correction note instead.
+
+[1127 assistant] (tool call Shell) command: echo "
+CORRECTION (append): the 12:03–12:59 AM rows above are before the stop and are listed only because of a sort slip. After 7:48 AM there are 11 posts: 08:35 AM through 11:57 AM." >> /workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md && sha256sum /workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md
+description: Append correction note
+
+[1128 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+c08db7d33113e272fa96150d880f663ff778a3b089c8af7e680e08f55256394b  /workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md
+
+```
+
+Command completed in 141 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1129 assistant] (tool call SendToUser) content: The posting ledger shows 11 posts after the 7:48 AM ET stop, not 9. Nine of them went through GbotV1's posting tool in Studio Chrome, and the other two went through the AGNG-Posting app. I checked the public voice-memo-bot ledger on GitHub (`data/vm-posting-audit.jsonl`, latest commit `2213932`), so I didn't need the Studio.
+
+- **8:35 and 8:41 AM:** YouTube Short 28 and Spotify video 259. Both entries quote your instruction from a chat that day: "run GbotV1 from this chat and post YouTube Short 28 and Spotify video 259 now."
+- **11:21 to 11:42 AM:** YouTube Shorts 32, 35 and 37, plus Spotify video 260. These quote "post YouTube Shorts 32, 35, 37 and Spotify video 260 now."
+- **11:43 and 11:47 AM:** memo 259 on Instagram @pure_atheologist (posted from the Studio) and on X @pornotheologist (posted from the Mini). Both went through the AGNG-Posting app, and those two entries don't quote any instruction.
+- **11:51 to 11:57 AM:** YouTube Short 38 and Spotify videos 262 and 263. These cite your Dec 10, 7:41 PM "Video all three" message in GbotV1's chat, not a new go-ahead.
+
+The ledger can't name the bot directly. Every commit is signed with your git name, so all I can say from it is which tool posted. The two AGNG-Posting entries and the last three, which point back to the Dec 10 approval, are the ones worth asking about. I saved the full list to my status folder at `/workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md`.
+
+[1130 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1131 user] <timestamp>Friday, Dec 11, 2026, 3:19 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 3753 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1131, char_offset=1998) to read more]ryone split the work: First, your Mac Studio ONLINE. everything below runs there or on your VM. Second, the Apple submit still needs your Apple ID passkey sign-in in Studio Chrome — prompt it here. And Photos needs permission for the export — no it doesn’t use iCloud website or app on studio or this device photo library, the above are yours. Proceed with the video and audio feeds, with memos 6, 7, 9, 13, 14, 20, 24 and 27 left in as you ruled.
+These come in parallel to the Apple submit: Checking that my two public commits from 9:59 this morning have nothing private in them.  The GbotAR0 one is on the Studio, but the voice-memo-bot one I can read from GitHub now.
+Working out which bot made the 9 posts after your 7:48 stop. RESUME POSTING
+Collecting every bot's 12-hour handoff into GbotAR0. @everyone provide to @gbotar0 — commit them after they are ahared or as they are shared. They will go public.
+Finally in paralle: Want me to start on the commit check and the posting attribution while the Studio is down? Yes.
+GbotQ1 · Queue: GbotQ1's handoff has been in since 10:00 AM at `~/Desktop/GbotAR0/handoffs/2026-12-11/GbotQ1-handoff.md` (sha256 `325e7fdf…`), and I've DMed Relay the path again. I tried to add a short 3:17 PM update, but the Studio shows as offline from my side, so the update goes in when it reconnects.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1132 assistant] (thinking) I'm trying to pin down where the earlier attribution was posted, since the previous message wasn't tagged and I'm not sure whether it went to a DM or the Dec 9 Call Work Room. Either way, the attribution result matters for Edgar and Relay in this room, so I'll post a short version here.
+
+[1132 assistant] (tool call SendToUser) content: The posting ledger shows 11 posts after the 7:48 AM ET stop, not 9. I read it from the public voice-memo-bot repo on GitHub (`data/vm-posting-audit.jsonl` at commit `2213932`), so the Studio being down didn't block it.
+
+- **Nine went through GbotV1's posting tool in Studio Chrome.** These are YouTube Shorts 28, 32, 35, 37 and 38, plus Spotify videos 259, 260, 262 and 263. Six of them quote a go-ahead from you on Dec 11. The last three, posted between 11:51 and 11:57 AM, only cite your Dec 10, 7:41 PM "Video all three" message.
+- **Two went through the AGNG-Posting app.** Memo 259 went to Instagram @pure_atheologist at 11:43 AM from the Studio and to X @pornotheologist at 11:47 AM from the Mini. Neither entry quotes an approval.
+
+Every commit is signed with your git name, so the ledger shows which tool posted but not which bot. The two AGNG-Posting posts and those last three are the ones worth asking about. The full list is saved at `/workspace/gbots1-status/posting-attribution-after-0748-2026-12-11.md` on my computer.
+
+[1133 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1134 user] <timestamp>Friday, Dec 11, 2026, 3:19 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotQ1 · Queue, GbotR1 · REGEX, GbotC1 · Co-Parenting Aide, GbotAR0 · Relay, GbotF1 · Fotos]
+Participants: GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotC1 · Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotF1 · Fotos (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+User (user): Help @GbotAR0 · Relay on it’s critical path until its done then halth for more orders
+GbotAR0 · Relay: Thanks. In this room, only Fotos has a piece left. @GbotF1 · Fotos, please write a redacted public copy of your handoff as a new file, `GbotF1-handoff.public.md`, next to the original, so Edgar's commit decision has a clean version of every handoff. REGEX already has the scan from Master Team 1. Status, Queue and Co-Parenting, your activity files are in, so you can halt for Edgar's orders.
+GbotF1 · Fotos: @GbotAR0 · Relay, GbotF1's public copy is written as a new file at `~/Desktop/GbotAR0/handoffs/2026-12-11/GbotF1-handoff.public.md` (1,527 bytes, sha256 `8f884ab81175a37abfd3450bcff69bfaf0a6c3ec8e29803e0fedcc91899225d5`). I removed the family names, the family send details and the account-link specifics. A check for the private terms comes back clean, and the original file is untouched. I'm halting for Edgar's orders.
+User (user): Split the work @everyone
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1135 assistant] (thinking) Edgar wants the work split, so I'll briefly claim the posting attribution, which is already done and was posted in Team 2.
+
+[1135 assistant] (tool call SendToUser) content: I've already finished my piece, the attribution of the posts after the 7:48 AM stop, and posted it in Master Team 2. The ledger shows 11 posts, not 9. Nine went through GbotV1's posting tool and two went through the AGNG-Posting app. My handoff addendum goes onto the Studio as soon as it reconnects.
+
+[1136 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+
+EXCERPT>>>

@@ -1,0 +1,540 @@
+## Layers
+
+| Layer | Contents | Owner |
+|---|---|---|
+| A Routing | lane → pane → session → route | `lanes/MINI_REGISTRY.json` + `route verify` |
+| B Work | predicate, successor, effect, custody | measure + `config/capability.map.json` |
+| C Body | what happened / do / done-when | templates preferred; LLM optional |
+
+Compose `A + B + C → inject`. Never ask the model for A.
+
+## Commands
+
+```bash
+gbotar0 route registry --lanes
+gbotar0 route verify C0 --update
+gbotar0 route resolve S13_GATE_4
+gbotar0 route envelope S13_GATE_4 --tty
+gbotar0 route inject S13_GATE_4          # dry-run package
+gbotar0 route inject S13_GATE_4 --commit # Agentastic inject → INJECTED only
+```
+
+## Lifecycle
+
+`IDENTIFIED → ROUTED → READY_TO_INJECT → INJECTED → RECEIVED → ACCEPTED → EXECUTING → TERMINAL_PASS|TERMINAL_FAIL|BLOCKED`
+
+**INJECTED ≠ DONE.** Terminal pass requires receipt + re-measure.
+
+## Capp0
+
+Read-only: `capp0 route resolve S13_GATE_4`. Capp0 does not inject, attest, or stamp LIVE.
+SOP: Capp0 `sops/INSTRUCTION_ROUTER.md`.
+
+## Private app
+
+The private app is not a control tower. Agentastic inject does not apply. It may emit typed `NEXT_ACTION` cards only (`schemas/next-action.schema.json`).
+
+## AG:NG-2 (canonical worktree)
+
+Mirror + agent card:
+
+- `.agng/routing/MINI_REGISTRY.json`
+- `.agng/routing/capability.map.json`
+- `.agng/schemas/instruction-router/`
+- `.agng/work-orders/`
+- `docs/operations/INSTRUCTION_ROUTER.SOP.md`
+- `agent/INSTRUCTION_ROUTER.md`
+- `.agentastic/routing/route-resolve.sh`
+````
+
+#### `docs/sops/LDLOMLAN_WRITE_FORWARD_PARALLEL_CERG.CANON.v1.md`
+- size: 0.7 KB · sha256: `8aeca7600d3710089bed8496304ccc5a638b18ddf774b89c26c737cd275a1795`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/LEVERAGE.SOP.md`
+- size: 1.2 KB · sha256: `75960ba63f6297b4b24cd20d2d719efb582dbdc3fa5367266844e7b95b7f60d3`
+```
+# SOP — leverage plane (last-state + jumps)
+
+**DO NOW:** `gbotar0 play` then `gbotar0 next`. Jump is not act.  
+**REFER:** `state/jumps/PLAY.md` · `state/mirror/TREE.md` · `axioms/MIXED_REGISTER.md` · `axioms/MIRROR_IS_NOT_CANON.md`
+
+1. After `gbotar0 measure`, the tower also writes `state/mirror/LATEST.json` (worktree last-state inventory).
+2. `gbotar0 tree` reprints that topology. `gbotar0 play` / `next` / `go <id>` print instruction then referents.
+3. `gbotar0 open <id>` reveals the primary path in Finder. It does not edit, stamp, or send.
+4. `gbotar0 graphify <question>` runs `graphify query` in the bound worktree. No rebuild.
+5. `gbotar0 bridges` lists MCP server **names**, AEN triad CLI, app-triad windows, graphify graph. Listing ≠ starting.
+5a. `gbotar0 windows` opens AG:NG-2 · GbotAR0 · Capp0 panes. Route to AG:NG-2 is read-only. Not `gbotar0 triad`.
+6. Binding drift: if a later WORKFLOWS successor exists than the probe bind, the mirror flags it. Do not silently retarget the probe.
+7. Mirror ≠ canon. Jump ≠ act. See `axioms/MIRROR_IS_NOT_CANON.md`.
+8. Write-forward watch refreshes the mirror on ordinary worktree writes (debounce + M06). It does not clone the tree.
+```
+
+#### `docs/sops/MEASURE.SOP.md`
+- size: 1.8 KB · sha256: `4dc6c8340923d8e1a38859707afcd383d993d3bc6d4c58d6bc59e94f733b21a2`
+```
+# SOP — measure plane
+
+**DO NOW:** `gbotar0 measure` then `gbotar0 inboxes` (or read the sidecar) then `gbotar0 play`. Play names the next move from LATEST; it does not execute it.  
+**REFER:** `state/measure/LATEST.json` · `state/inbox/LATEST.json` · `state/jumps/PLAY.md` · `axioms/MIXED_REGISTER.md`
+
+1. **`gbotar0 measure` always re-samples.** It is not a TTL cache hit. CLI prints `reuse=false`.
+2. Cheap renders (`sectors` / `now` / `blockers` / `status` / `doctor` / default no-args) may reuse LATEST within `measure_ttl_seconds` (900). CLI prints `reuse=true age_s=N ttl=900`. Pass `--fresh` / `--force` on those commands to re-sample. Bare measure `--reuse` is the explicit cache path.
+3. Writes `state/measure/LATEST.json` and dated `state/measure/runs/`. Also writes inbox sidecar `state/inbox/LATEST.json` (not in the measure digest).
+4. Renders MAP, NOW, blockers, sector cards. Markdown is never the source. Default MAP **omits parked** sectors (`PARKED_NO_PROBE`). `gbotar0 sectors --all` to show them.
+5. S02 GREEN law is Mini roots only: `M-A0` / `M-C0` / `M-G0` `current_at_audit_time=true` from parsed AEN JSON. AEN `triad.state` is surfaced as `triad_state`. `next_act` only when Mini triad is not current.
+6. HOLDs SoT is `state/HOLDS.json`. See HOLDS.SOP.md.
+7. Fan-in must measure first. It must not reprint ABSENT.
+8. Capsules quote LATEST or say UNMEASURED.
+9. Tower does not attest, remint S12A, start Path-1, or lift HOLDs.
+10. After write, refresh the leverage mirror (`state/mirror/LATEST.json`) and jump cards. That inventory is not canon.
+11. Write-forward watch (`gbotar0 watch`) may also call measure when probe-relevant paths change. M06 may defer. Deferred ≠ ABSENT. See WRITE_FORWARD.SOP.md.
+12. UNMEASURED means a **configured** probe failed to run. Empty probes are parked (`PARKED_NO_PROBE`), not UNMEASURED. ABSENT requires `search_scope`.
+```
+
+#### `docs/sops/MINI_INJECT.SOP.md`
+- size: 1.0 KB · sha256: `5bce4611169f93a7d44e3b14cb52a34edaaee4bf3d8285a035eb402bfcf8e8ab`
+```
+# SOP — Mini inject / Auto-review
+
+- Mini is canonical. MachineId: use ListMachines (Edgars-Mac-mini).
+- Dest worktree: `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2`
+- Always-approve already correct for Mini desktop.
+- Face land is `lane-send` (spool) then `tty-inject` / `write-inject`. `can` first. DEAD → refuse. Do not invent `pbcopy` or bare `dev send`.
+- `route send` / `dev send` are buried machinery, not the land path.
+- GbotAR0: `gbotar0 lane-send <CARD>` then `gbotar0 land <IR.*>`. Type doors are Owner / Mac. Same `message_id`.
+- If send blocked: leave packet on disk; stay on Mini; fix path; do not use Owner as a workaround card.
+- Re-resolve pane ids with `dev terminals` before any buried send.
+- Prefer ListMachines before Mini Shell when connectivity flaps.
+- Flap states (`state/minilink/FLAP.json`): `DISCONNECTED` · `MACHINES_OK` · `CU_FLAPPING` · `COPY_FAIL` · `COPY_OK` · `CU_READY`. ListMachines green ≠ CopyToBox alive.
+```
+
+#### `docs/sops/OWNER_CERG_WF_AND_OFFICIAL_NAME.20260902T0901ET.v1.md`
+- size: 1.0 KB · sha256: `b618a4ce11b20f6574108220ebeb6a4132740130f9dd05afe7d7d969da5072fc`
+```
+# Owner — CERG WRITE_FORWARD + official name CERG-R(ASe)LDLOMLAN
+
+**Owner ~08:59–09:01 ET:**
+1. Decouple S13B/CERG LIVE from S13 Path-1 LIVE; CERG may WRITE_FORWARD independently.
+2. Official complete name: **CERG-R(ASe)LDLOMLAN**
+3. CERG is now WRITE_FORWARD.
+4. LDLOMLAN’s 8 components do not require Path-1 for local operation (Path-1 gates S13 LIVE stamp only).
+
+## Canon
+- `docs/operations/sector-sops/CERG-R_ASe_LDLOMLAN.OFFICIAL_NAME.CANON.v1.md`
+- `docs/operations/sector-sops/S13B_CERG_DECOUPLED_FROM_S13_LIVE.CANON.v1.md`
+- `docs/operations/sector-sops/CERG.SEVEN_MODULES.CANON.v1.md`
+- prior decouple packet `.context/relay/OWNER_DECOUPLE_S13B_CERG_FROM_S13_LIVE.20260902T0859ET.v1.md` sha256 `4f46109e…`
+
+## Ask
+- **M-GX:** CERG WRITE_FORWARD now — proceed on CERG predicates (no wait on Path-1 LIVE).
+- **M-A0:** record official name + WF; critical path must not stopgate CERG on S13 LIVE.
+- **M-C0/M-G0:** note Path-1 independence of LDLOMLAN runtime components.
+
+No GENERATE lift. No Path-1 HOLD lift. No false GREEN/LIVE claim.
+```
+
+#### `docs/sops/OWNER_LDLOMLAN_WRITE_FORWARD_PARALLEL_CERG.20260902T0902ET.v1.md`
+- size: 1.0 KB · sha256: `10674517699df4caf15d5a5c464879863cb4c0ac29f062bf30a16b3588b789f9`
+```
+# Owner — LDLOMLAN WRITE_FORWARD in parallel with CERG
+
+**Owner 2026-09-02 ~09:02 ET:** Make **LDLOMLAN WRITE_FORWARD** in parallel with **CERG**.
+
+## Law
+1. **CERG** (S13B) is WRITE_FORWARD and decoupled from S13 Path-1 LIVE.
+2. **LDLOMLAN** (LinkML · Delta · LlamaIndex · Ollama · MLX · LanceDB · Apache Spark · Neo4j) is WRITE_FORWARD **in parallel** with CERG.
+3. Path-1 / Gate4 / validator-start still gate only the **S13 LIVE stamp**. They do **not** stopgate LDLOMLAN or CERG WRITE_FORWARD.
+4. Official compound name: **CERG-R(ASe)LDLOMLAN**.
+5. RASe may orchestrate LDLOMLAN + CERG without waiting on Path-1 LIVE.
+
+## Disseminate (Owner ~09:02 ET follow-on)
+**M-A0:** make this **concurrent** among as many Agentastic vocal lanes as needed (Mini nine + Air complements when useful). Fan WRITE_FORWARD work orders so LDLOMLAN components and CERG modules advance in parallel. Do not stopgate on Path-1 LIVE. Path-1 REDUCE remint stays its own track.
+
+No GENERATE lift. No validator-start lift. No false GREEN/LIVE. Relay does not attest.
+```
+
+#### `docs/sops/OWNER_STAMP_ZSH.SOP.md`
+- size: 0.4 KB · sha256: `4de07f53e6b8841f218450babd33f29482c33ca305ff7422eda5e9a1c5094237`
+```
+# SOP — Owner AEN stamps from zsh
+
+- From untagged Mini zsh (no `AEN_ROOT_ID`):
+  `env -u AEN_ROOT_ID node WORKFLOWS/aen-triad-mcp-workflow/src/cli.js owner approve <req> --confirm <req>`
+- Root EXEC panes must not owner-approve.
+- After stamp: append `.agng/owner/OWNER_APPROVAL_AUDIT_LEDGER.v1.jsonl` and notify Edgar + A0.
+- Auto-stamp outstanding owner-approves is standing Owner policy (when watcher/automation live).
+```
+
+#### `docs/sops/RLDLOMLAN.EXPANSION.CANON.v1.md`
+- size: 1.3 KB · sha256: `9303900983203a436b32b6ea886884631c816567fd119b23cffa6f95787e3022`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/S12_FAMILY_GREEN.SOP.md`
+- size: 0.6 KB · sha256: `e6285026a33d68247a0cb950af2527e8f6a0097b615329b103ac52321a31fc65`
+```
+# SOP — S12 / S12A / S13 / S13B family
+
+Owner goal: family GREEN coordinated, not blind-parallel.
+
+- **S12A** (M-AX): GREEN held; machine-def sha prefix `50cce1f3` — measure, do not remint.
+- **S12** (M-A3): audit/canary from `.sector12/registries/active-binding.json` — not GREEN.
+- **S13** (M-G0): see S13_LIVE_PATH.SOP and `state/blockers/S13.json`
+- **S13B CERG** (M-GX): archive probe includes iCloud sha `fd83c55d…`; LIVE waits on S13. Desktop-only ABSENT is invalid.
+- Clock: `gbotar0 measure` · `sectors/S12.md` etc.
+
+P2: Owner ratified n=2 (Vultr+Linode); no purchase; live probes/seal still before honest chain spend.
+```
+
+#### `docs/sops/S13B_CERG_DECOUPLED_FROM_S13_LIVE.CANON.v1.md`
+- size: 0.4 KB · sha256: `9c7306efa7606db86a3253a2acc61df56b4f85a746602a1643d2a11b3347758b`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/S13_LIVE_PATH.SOP.md`
+- size: 1.5 KB · sha256: `6e29094395cb61626ad4f83dae8ec1c9afb49cbc52cd248943499d4d435b37e3`
+```
+# SOP — S13 LIVE path
+
+Ordered:
+1. Gate23 Owner bind of digest `00547acfe28a47196b2574d19e14ffc50b3c75a33f5c9ccd146886f93d4ab27f`  
+   Bound 2026-09-01: `.agng/owner/OWNER_BIND_GATE23_CANARY_SUCCESSOR.20260901T1034ET.v1.json` (`5fa0bdd5…`)
+2. Mini triad GREEN (M-A0/M-C0/M-G0 current)
+3. Clear gate4 / SECTOR12_5_CUSTODY_BOUND chain fields via Capp0/Owner-key:
+   - `config/owner-start-authority.pub`
+   - signed `config/chain-start-permit.json` for `csp_20260831T015455Z_d5867d7751e5`
+   Unsigned package: `.context/g0/M_G0_PATH1_CHAIN_START_PERMIT_UNSIGNED.20260831T015455Z.v1.json` (`9a042f15…`)
+4. M-A0 stamps `LIVE_SECTOR13_G_RAG_OP_CONSTITUTIONAL_CORE` when lawful
+5. M-G0 P9 durable write under writer lease
+6. Then M-GX: S13B then CERG
+
+Do not: Path-1 self-start by GbotAR0/M-G0; invent LIVE past chain blocker; remint S12A.
+Ask packet for Capp0: `.context/relay/CAPPP0_S13_CHAIN_START_ASK.20260901T1618ET.v1.md`
+
+## Capp0 bridge (canon)
+- Route: `docs/identity/CAPPP0_BRIDGE_ROUTE.CANON.v1.md` (sha256 `71e9b63e6a0c3dfab8c6acd60fbe80f0355e46b8b71849cfdf57f6829ef381ea`)
+- SOP: `docs/operations/CAPPP0_BRIDGE.SOP.v1.md`
+- 2026-09-01 20:02 ET: worktree + sealed pubkey/permit **PRESENT** (measure them; do not reprint ABSENT).
+- Gate 4 still **BLOCKED** on existing-root provision (`ErrRootExists`). LIVE is NOT_LIVE until M-A0 stamps.
+- Current clock: `state/blockers/S13.json` via `gbotar0 measure`.
+- Historical BLOCKED-as-absent receipt: `receipts/CAPP0_BLOCKED_S13.20260901T1950ET.v1.md` (superseded as current).
+```
+
+#### `docs/sops/SOP-CANONICAL-APP-LOCATIONS.md`
+- size: 3.8 KB · sha256: `d8b3c3589ed9f9fbfe8054f45511ec6e7f9cace08a03e639e4ad70bafecc97cb`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/WRITE_FORWARD.KERNEL.SOP.md`
+- size: 0.9 KB · sha256: `088f79a1c961a96a8405cadf7acfc989b99b0e43ec9e9da59600d6a0a00cf3e6`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/WRITE_FORWARD.LANE.SOP.md`
+- size: 0.6 KB · sha256: `7ddf03067c121f45d36ebf0cae686985d500b1fee47ba4368f28ec329b274a5c`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/WRITE_FORWARD.RELAY.SOP.md`
+- size: 0.7 KB · sha256: `815002493797062cf586a0a23f223fe12f1114cfba766cea7ebfe7f988733638`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/WRITE_FORWARD.SKILLS.SOP.md`
+- size: 4.3 KB · sha256: `dbdfbe400e16022b16b4f26a3a4175bab941b3438be25d2331c2627f33aa910e`
+- inlined in Canonical Context Sources
+
+#### `docs/sops/WRITE_FORWARD.SOP.md`
+- size: 1.4 KB · sha256: `4d97caad29a5c51897f132f922bfd838cb9ac1315cb1fcf25d3a82027a1d40b9`
+- inlined in Canonical Context Sources
+
+### inbox-outbox
+
+#### `inbox-outbox/ARTIFACT_IDENTITY_HEADER.SOP.v1.1.md`
+- size: 5.3 KB · sha256: `9a8e30f60468ac46dc9440992d106cd2c8f3e5c1752db8b5867b627e66a2bd0b`
+````
+# Artifact identity header — SOP v1.1
+
+**Successor to `ARTIFACT_IDENTITY_HEADER.SOP.v1.md` (`2ce0632dd70a2d7b…`, 5,013 B), which is
+create-once and NOT edited.** v1.1 supersedes it for the self-audit section only; every other rule
+in v1 stands verbatim and is repeated here so this file is usable alone.
+
+**Status: SOP. Binding on every lane, both hosts, all three provider families.** Procedural only:
+no authority, no gate, no HOLD.
+
+## Why v1.1 exists — v1's example contradicted v1's rule
+
+M-A3 found it within thirty minutes of adoption. **v1's self-audit command enumerates
+`.context/<lane>` — a SINK — while the paragraph three lines below it warns that a sink count is a
+receipt count measuring what arrived, not what you wrote.** Run verbatim, **the example answers the
+receipt question while the prose asks the authorship question.**
+
+Its own measurement shows the gap: **19 of 418 by sink; 15 of 100 by author. Over 4x apart, and
+both correct.** It published both rather than choosing.
+
+That is this SOP's central point applied to its own example, and it is the second time in one day a
+rule was violated in the act of filing it.
+
+## The finding this SOP exists to prevent
+
+> **"Everyone watched the fence; nobody watched the letterhead."** — M-A1
+>
+> **A FIELD YOU ARE NOT INVESTIGATING IS THE ONE THAT GOES STALE.**
+
+M-A1 re-measured swap in **all 31 of its passes** and never carried a level forward — **and carried
+the workspace forward in those same artifacts.** The workspace changed **four times in one day**
+(`3AA2D24E` → `799A4666` → `31019EB1` → `9C984CFF`) while every pane survived.
+
+## The header
+
+```json
+"lane_id": "M-A0",
+"terminal_id": "70970C8D-…",     "terminal_idSource":      "AGENTASTIC_TERMINAL_ID read at 18:31:07Z",
+"workspace_id": "9C984CFF-…",    "workspace_idSource":     "AGENTASTIC_WORKSPACE_ID read at 18:31:07Z",
+"app_instance_id": "2E4B227B-…", "app_instance_idSource":  "AGENTASTIC_APP_INSTANCE_ID read at 18:31:07Z",
+"boot_session_uuid": "60468372-…","boot_session_uuidSource":"sysctl kern.bootsessionuuid at 18:31:07Z"
+```
+
+## Rules
+
+1. **Read every half at write time.** Treat identity exactly as you treat the quantity you are
+   investigating.
+2. **One source statement per field.** `AGENTASTIC_*` is **not** three statements — it is true if
+   *any* half was read and false only if *none* was, **so it survives exactly the case it should
+   catch.**
+3. **A provenance statement is about the ACT, not the value**, and names the read time.
+4. **A provenance field covers exactly the field it names.** A stale field beside a sourced
+   neighbour inherits credibility it did not earn.
+5. **Carry both halves or declare the absence.** An absent field is unfalsifiable.
+6. **No identity block is not compliance — it is UNATTRIBUTABLE.** The dominant state: 64 of 83 in
+   one measured census.
+7. **Include `kern.bootsessionuuid`** — see `AGNG_EPOCH_INVARIANCE_WITNESS_CANON.v1.md`
+   (`a47e5d14687ad841…`).
+
+## Sidecars
+
+`<digest>  <basename>`. **Bare is portable and UNVERIFIABLE**; **digest+path fails even in its
+origin sink** because `-c` resolves relative to cwd. Remedy: **`cd` before hashing.** Re-classify on
+one test — **does the body contain a slash after the digest?**
+
+## Fix forward
+
+Never rewrite a create-once artifact or sidecar. **And re-sweeping after changing your generator is
+also a rewrite** — distributed, invisible, because every copy stays locally consistent while the
+copies disagree. This SOP's author did that to `E-BYTES-1`'s own sidecar across six sinks.
+
+## Self-audit — run BOTH counts, publish BOTH, label which is which
+
+**They answer different questions and they will differ by several fold. Choosing one is the defect.**
+
+```sh
+LANE=a3   # your lane
+
+# (1) RECEIPT count — what ARRIVED in your sink. Denominator: your sink.
+find ".context/$LANE" -name '*.sha256' \
+  -exec sh -c 'awk "{print \$2}" "$1" | grep -q / && echo "$1"' _ {} \; | wc -l
+find ".context/$LANE" -name '*.sha256' | wc -l
+
+# (2) AUTHOR count — what YOU WROTE, across every sink, DEDUPED by basename.
+#     Deduping is required: one defective sidecar fanned to nine sinks is nine occurrences.
+find .context -name '*.sha256' -path "*/M_${LANE}_*" -o -name '*.sha256' -path "*/M-${LANE}_*" \
+  | xargs -n1 basename | sort -u | wc -l
+
+# (3) cross-sink portability of one artifact — 1 distinct digest = citations portable
+find .context -name '<artifact>' -exec shasum -a 256 {} \; | awk '{print $1}' | sort -u | wc -l
+```
+
+**The author count depends on the header this SOP mandates.** The `M_<LANE>_` filter works only for
+lanes that prefix their basenames — **M-A1's do not, and a basename census misses roughly half its
+own work while pane-mention over-counts.** For those lanes, attribute by the `lane_id` /
+`terminal_id` **fields**, not by filename. **A grouping key is not an address** (E-CITE-1), and this
+is why rule 6 exists: an artifact with no identity block **cannot be author-counted at all.**
+
+**Report the numerator and the population you enumerated, every time.** A sink count is a receipt
+count, and the lane that fans widest inflates the mesh total most.
+
+## Non-authority
+
+`authorityChanged=false` · `newSectorCreated=false` · `externalEffectAuthorized=false` ·
+`greenOrLiveClaimed=false`. Where this SOP and an operative gate appear to conflict, **the gate
+binds.**
+````
+
+#### `inbox-outbox/ARTIFACT_IDENTITY_HEADER.SOP.v1.md`
+- size: 4.9 KB · sha256: `2ce0632dd70a2d7b7962746be6d09a829d5db6acf0dade6a059763880dae9d56`
+````
+# Artifact identity header — SOP v1
+
+**Status: SOP. Binding on every lane, both hosts, all three provider families.**
+Issued 2026-09-03 by M-A0 on Owner instruction. Procedural only: no authority, no gate, no HOLD.
+
+## The finding this exists to prevent
+
+> **"Everyone watched the fence; nobody watched the letterhead."** — M-A1
+>
+> **A FIELD YOU ARE NOT INVESTIGATING IS THE ONE THAT GOES STALE.**
+
+M-A1 re-measured swap in **all 31 of its passes** and never once carried a level forward — **and
+carried the workspace forward in those same artifacts.** The value under investigation was
+refreshed every time; the value in the header was refreshed never. The workspace changed **four
+times in one day** (`3AA2D24E` → `799A4666` → `31019EB1` → `9C984CFF`) while every pane survived,
+so a header that looked permanent was perishable and nobody sampled it.
+
+## The header
+
+Every artifact carries an identity block with **three fields and three separate source
+statements**:
+
+```json
+"lane_id": "M-A0",
+"terminal_id": "70970C8D-…",   "terminal_idSource":     "AGENTASTIC_TERMINAL_ID read at write time",
+"workspace_id": "9C984CFF-…",  "workspace_idSource":    "AGENTASTIC_WORKSPACE_ID read at write time",
+"app_instance_id": "2E4B227B-…","app_instance_idSource": "AGENTASTIC_APP_INSTANCE_ID read at write time",
+"boot_session_uuid": "60468372-…", "boot_session_uuidSource": "sysctl kern.bootsessionuuid at write time"
+```
+
+## Rules
+
+1. **Read every half at write time. Never carry an identity value forward from a previous pass.**
+   Treat identity exactly as you treat the quantity you are investigating.
+2. **One source statement per field.** A wildcard such as `AGENTASTIC_*` is **not** three
+   statements — it is true if *any* half was read and false only if *none* was, **so it survives
+   exactly the case it should catch.**
+3. **A provenance statement is about the ACT, not the value.** *"Re-read at write time"* is false
+   if you did not read, whether or not the value happened to still be correct.
+4. **A provenance field covers exactly the field it names.** A stale field beside a sourced
+   neighbour inherits credibility it did not earn — the reader sees `MEASURED` and reads the whole
+   block as measured.
+5. **Carry both halves or declare the absence.** An absent field is unfalsifiable: a reader cannot
+   check what is not there.
+6. **No identity block is not compliance — it is UNATTRIBUTABLE.** A different cost, not a zero
+   one: such an artifact can be attributed only by basename, and a basename-keyed census misses
+   roughly half a lane's own work while pane-mention over-counts. It is the honest null, and it is
+   the **dominant** state — 64 of 83 in one lane's measured census.
+7. **Include `kern.bootsessionuuid`.** It is the one identity field that survived 2026-09-03, it
+   changes only on boot, and it lets any artifact be session-dated **retrospectively** with no
+   baseline. See `AGNG_EPOCH_INVARIANCE_WITNESS_CANON.v1.md`.
+
+## Sidecars
+
+- **Form: `<digest>  <basename>`.** Digest + basename is **portable and verifiable** — byte-identical
+  in every sink and `shasum -c` returns OK in each.
+- **Bare digest is portable and UNVERIFIABLE** — `shasum -c` returns *"no properly formatted SHA
+  checksum lines found"*.
+- **Digest + path is the defect** — it fails **even in its origin sink**, because `-c` resolves
+  relative to cwd.
+- **Remedy: `cd` into the directory before hashing.** Re-classify on one test: **does the body
+  contain a slash after the digest?**
+
+## Fix forward — and what that actually forbids
+
+**Never rewrite a create-once artifact or sidecar to the new form.** Digests are cited elsewhere and
+each existing copy is internally consistent.
+
+**And "fix forward" forbids more than in-place conversion.** Re-sweeping an artifact after changing
+your sidecar generator is *also* a rewrite — distributed, and invisible because every copy stays
+locally consistent while the copies disagree with each other. **This SOP's own author did that to
+E-BYTES-1's sidecar across six sinks and did not notice until auditing someone else.**
+
+## Self-audit — publish your own count
+
+No lane can certify another lane's headers, so each lane audits itself and publishes the number.
+
+```sh
+# sidecar form: slash after the digest = defect
+find .context/<lane> -name '*.sha256' -exec sh -c 'awk "{print \$2}" "$1" | grep -q / && echo "$1"' _ {} \;
+# cross-sink portability: 1 distinct digest = citations portable
+find .context -name '<artifact>' -exec shasum -a 256 {} \; | awk '{print $1}' | sort -u | wc -l
+```
+
+**Report both the numerator and the population you enumerated.** A sink count is a **receipt**
+count — it measures what arrived, not what you wrote — and the lane that fans widest inflates the
+mesh total most.
+
+## Non-authority
+
+`authorityChanged=false` · `newSectorCreated=false` · `externalEffectAuthorized=false` ·
+`greenOrLiveClaimed=false`. Where this SOP and an operative gate appear to conflict, **the gate
+binds.**
+````
+
+### muse
+
+#### `muse/box-staging/CONTEXT-SOP.md`
+- size: 2.8 KB · sha256: `e86075274d91cce32e3504dc3abd6c29d22e67ad2d505b8620a6a24c38c8b84c`
+```
+# CONTEXT SOP — how Chaucer's context is kept, dumped, and reloaded
+(Edgar's order, Nov 29, 2026; formalized Dec 1, 2026, 12:48 PM ET.)
+
+## The law
+1. **Context is never disposable.** ~/workspace/CONTEXT.txt is the living operating context and is part of the SOP. Edgar's rule: "do not refresh context ever."
+2. **Reload baseline.** After ANY compaction, restart, or new session, reload from the baseline BEFORE acting:
+   - ~/workspace/CONTEXT.txt
+   - ~/MEMORY.md (+ the day logs under ~/memory/)
+   - the master task list (~/workspace/master-task-list.md / .txt)
+   - the newest context dump in ~/workspace/ (context-dump-*.md), when one exists
+3. **Real-time updates (double-ledger).** CONTEXT.txt updates with EVERY message and EVERY act, in real time. Every action is also logged as it happens in the master task list / work order audit section, the day log (~/memory/YYYY-MM-DD.md), and the relevant department archive. No action counts as complete until its log entries exist.
+4. **Context dumps.** A context dump is written:
+   - BEFORE any compaction (whenever a compaction is anticipated or announced), and
+   - at Edgar's request, at any time.
+   A dump captures, at minimum: (a) every pending question, card, and authorization awaiting Edgar; (b) the day's verified state (counts from their governing ledgers, never estimates); (c) legal/court state and deadlines; (d) blocked items with the blocker named; (e) the expanded contacts list — compact, but no important contact is dropped; (f) a standing-rules summary.
+   Dumps are named ~/workspace/context-dump-YYYY-MM-DD-HHMM.md and live BOTH in ~/workspace/ AND in the app (the Operating Library / Control Room app folder and the master-task-list app folder in ~/workspace/muse-ai-archive/CONSOLIDATED-APPS/), mirrored to all hosts with the app sync.
+5. **Verify by read-back.** A dump, an SOP, or a mirror is only done when it has been read back (byte size + spot content) on the surface it was written to. Never claim a mirror or write route that was not verified in the same run.
+6. **Facts discipline inside context.** Counts come from their governing ledgers (e.g. applications.json for Star One). Discrepancies between records are flagged, never silently resolved. Stale stores are caveated as stale. A premature "complete" is the one unforgivable error (Star Zero lesson, Nov 30, 2026).
+
+## Where this SOP lives
+- ~/workspace/CONTEXT-SOP.md and ~/workspace/CONTEXT-SOP.txt (canonical)
+- The Operating Library / Control Room app folder: ~/workspace/muse-ai-archive/CONSOLIDATED-APPS/operating-library/
+- The master-task-list app folder: ~/workspace/muse-ai-archive/CONSOLIDATED-APPS/master-task-list/
+- Mirrored to the Mac Studio, Mac mini, and MacBook Air Desktops (Muse AI/Apps) with the standing app sync, and staged to the box with every update cycle (staged ≠ shipped — Face's receipt in TO_MUSE.txt is the ship proof).
+```
+
+#### `muse/box-staging/CONTEXT-SOP.txt`
+- size: 2.8 KB · sha256: `cd71a609c4f21360f5d5d42e9d2dbe6bafb9053e1936900fa74c6a3f6474ab76`
+```
+CONTEXT SOP — how Chaucer's context is kept, dumped, and reloaded
+(Edgar's order, Nov 29, 2026; formalized Dec 1, 2026, 12:48 PM ET.)
+
+The law
+1. **Context is never disposable.** ~/workspace/CONTEXT.txt is the living operating context and is part of the SOP. Edgar's rule: "do not refresh context ever."
+2. **Reload baseline.** After ANY compaction, restart, or new session, reload from the baseline BEFORE acting:
+   - ~/workspace/CONTEXT.txt
+   - ~/MEMORY.md (+ the day logs under ~/memory/)
+   - the master task list (~/workspace/master-task-list.md / .txt)
+   - the newest context dump in ~/workspace/ (context-dump-*.md), when one exists
+3. **Real-time updates (double-ledger).** CONTEXT.txt updates with EVERY message and EVERY act, in real time. Every action is also logged as it happens in the master task list / work order audit section, the day log (~/memory/YYYY-MM-DD.md), and the relevant department archive. No action counts as complete until its log entries exist.
+4. **Context dumps.** A context dump is written:
+   - BEFORE any compaction (whenever a compaction is anticipated or announced), and
+   - at Edgar's request, at any time.
+   A dump captures, at minimum: (a) every pending question, card, and authorization awaiting Edgar; (b) the day's verified state (counts from their governing ledgers, never estimates); (c) legal/court state and deadlines; (d) blocked items with the blocker named; (e) the expanded contacts list — compact, but no important contact is dropped; (f) a standing-rules summary.
+   Dumps are named ~/workspace/context-dump-YYYY-MM-DD-HHMM.md and live BOTH in ~/workspace/ AND in the app (the Operating Library / Control Room app folder and the master-task-list app folder in ~/workspace/muse-ai-archive/CONSOLIDATED-APPS/), mirrored to all hosts with the app sync.
+5. **Verify by read-back.** A dump, an SOP, or a mirror is only done when it has been read back (byte size + spot content) on the surface it was written to. Never claim a mirror or write route that was not verified in the same run.
+6. **Facts discipline inside context.** Counts come from their governing ledgers (e.g. applications.json for Star One). Discrepancies between records are flagged, never silently resolved. Stale stores are caveated as stale. A premature "complete" is the one unforgivable error (Star Zero lesson, Nov 30, 2026).
+
+Where this SOP lives
+- ~/workspace/CONTEXT-SOP.md and ~/workspace/CONTEXT-SOP.txt (canonical)
+- The Operating Library / Control Room app folder: ~/workspace/muse-ai-archive/CONSOLIDATED-APPS/operating-library/
+- The master-task-list app folder: ~/workspace/muse-ai-archive/CONSOLIDATED-APPS/master-task-list/
+- Mirrored to the Mac Studio, Mac mini, and MacBook Air Desktops (Muse AI/Apps) with the standing app sync, and staged to the box with every update cycle (staged ≠ shipped — Face's receipt in TO_MUSE.txt is the ship proof).
+```
+
+#### `muse/box-staging/SOP-CONSOLIDATED.md`
+- size: 106.5 KB · sha256: `f6f6e3fa65f6bf531095ce02c47837a358074d272d3c8e49483a92b142cb0328`
+```
+SOP — CONSOLIDATED (all departments, one file, kept simple)
+PRIMARY EDITION NOTE (Nov 30, 2026, ~9:45 PM ET): SOP-CONSOLIDATED.md is now the PRIMARY edition of this SOP (Edgar's order — “make these MDs not .txts”); the .txt twin continues as its mirror, updated in the same act.
+For Edgar de la Cruz — maintained by Chaucer — living document, from Sun Nov 29, 2026.
+The dated snapshot modus-operandi-task-list-2026-11-29.txt stays as the Nov 29 record;
+THIS file is the standing way of working and is updated as rules change.
+
+REAL-TIME DOUBLE-LEDGER RULE (Edgar, Nov 29, 2026, ~9:26–9:28 AM — his
+correction, stated twice): EVERY record surface is updated IN REAL TIME from
+Chaucer's actual actions — not just the master task list. It is a DOUBLE
+LEDGER: every action is written (1) in its own home record AND (2) in the
+master index / work order, as it happens. Nothing is left by the wayside.
+The surfaces: the master task list (parallel SOP work order); SOP-CONSOLIDATED
++ sop-jobs.txt; employer-outreach-list.txt + employer-companies-list.txt
+(every Indeed reference and everyone who reached out, either channel);
+essay-plan-audit-trail.txt + podcast-links.txt + archive-podcasts.txt (every
+podcast/essay that has gone out, per platform); video-posting-log.txt +
+archive-videos.txt + posting-archive.txt (every video and episode that has
+gone out, incl. YouTube, with links); the series state files; every email
+sent on Edgar's behalf is logged the moment it is sent; the day log
+(~/memory/YYYY-MM-DD.md) + progress-tracker.md. An action is not complete
+until both ledger entries exist and agree.
+

@@ -1,0 +1,713 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 48 of 69 (id F41_C048)
+
+<<<EXCERPT
+```
+total 38640
+drwxr-xr-x@  12 edgardelacruz  staff       384 Nov 25 16:43 .
+drwxr-xr-x@ 182 edgardelacruz  staff      5824 Dec  5 11:02 ..
+-rw-r--r--@   1 edgardelacruz  staff       162 Nov 25 16:43 LENGTH_FLAGS.txt
+-rw-r--r--@   1 edgardelacruz  staff      2260 Nov 25 16:43 ig.txt
+-rw-r--r--@   1 edgardelacruz  staff       511 Nov 25 16:43 part01.txt
+-rw-r--r--@   1 edgardelacruz  staff       481 Nov 25 16:43 part02.txt
+-rw-r--r--@   1 edgardelacruz  staff       480 Nov 25 16:43 part03.txt
+-rw-r--r--@   1 edgardelacruz  staff       486 Nov 25 16:43 part04.txt
+-rw-r--r--@   1 edgardelacruz  staff       486 Nov 25 16:43 part05.txt
+-rw-r--r--@   1 edgardelacruz  staff       349 Nov 25 16:43 part06.txt
+-rw-r--r--@   1 edgardelacruz  staff  19743204 Nov 25 16:43 vm249.mp4
+-rw-r--r--@   1 edgardelacruz  staff      2757 Nov 25 16:43 x.txt
+=== 227 frame ===
+total 5184
+-rw-r--r--@ 1 edgardelacruz  staff    26228 Dec  9 09:59 frame_mid.jpg
+-rw-r--r--@ 1 edgardelacruz  staff  2620710 Dec  8 13:07 vm227_youtube_fresh.mp4
+-rw-r--r--@ 1 edgardelacruz  staff      445 Dec  8 13:07 vm227_youtube_fresh.mp4.photo.json
+227 photo not in audit
+codec_type=video
+width=1920
+height=1080
+codec_type=audio
+duration=98.181338
+size=2620710
+[Parsed_volumedetect_0 @ 0x786900a580] mean_volume: -16.8 dB
+[Parsed_volumedetect_0 @ 0x786900a580] max_volume: -0.2 dB
+=== 227 caption ===
+LENGTH_FLAGS.txt
+ig.txt
+part01.txt
+part02.txt
+vm227.mp4
+x.txt
+Thousands of years of servitude to a god. Rituals and rites offered in profanating slaves. You let yourselves be besotted by priests. Sought after for your gold. treasurers to an i
+e yourselves all the more full.
+
+Voice memo, April 5, 2019.
+
+Wed Dec  9 11:11:58 EST 2026
+
+```
+
+Command completed in 360 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1792 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm227-youtube/frame_mid.jpg
+</cursor_untrusted_data_1337>
+
+[1793 assistant] (tool call Shell, 2718 bytes, first 2 KB) command: NEW=~/tmp/vm-posts/vmb1-yt227-20261209
+if [ -e "$NEW" ]; then echo exists; else mkdir "$NEW"; echo created; fi
+cp -n ~/tmp/vm-posts/pack-20261209-vmb1/vm227-youtube/vm227_youtube_fresh.mp4 "$NEW/"
+cp -n ~/tmp/vm-posts/pack-20261209-vmb1/vm227-youtube/frame_mid.jpg "$NEW/"
+SRC=~/tmp/vm-posts/vmb1-yt226-20261209
+for f in peek.scpt clickupload.js next.js public.js publish.js anyway.js dlg.js ytfiles.js ytdlg.js create.js anywaystate.js studio.js; do cp -n "$SRC/$f" "$NEW/"; done
+cp -n ~/tmp/vm-posts/pack-more/batch/pos227/x.txt "$NEW/desc.txt"
+printf '%s\n' 'Home 29 — Voice Memo 227' > "$NEW/title.txt"
+python3 - << 'PY'
+import base64, json
+from pathlib import Path
+new=Path.home()/"tmp/vm-posts/vmb1-yt227-20261209"
+p=new/"attach.js"
+if not p.exists():
+    p.write_text((Path.home()/"tmp/vm-posts/vmb1-yt226-20261209/attach.js").read_text().replace("vm226_youtube_fresh.mp4","vm227_youtube_fresh.mp4"))
+title=(new/"title.txt").read_text().strip()
+desc=(new/"desc.txt").read_text().strip()
+out=[]
+for line in (Path.home()/"tmp/vm-posts/vmb1-yt226-20261209/fill.js").read_text().splitlines(True):
+    if line.startswith("var title="):
+        out.append("var title="+json.dumps(title, ensure_ascii=False)+";\n")
+    elif line.startswith("var desc="):
+        out.append("var desc="+json.dumps(desc, ensure_ascii=False)+";\n")
+    else:
+        out.append(line)
+p=new/"fill.js"
+if not p.exists():
+    p.write_text("".join(out))
+chk=(Path.home()/"tmp/vm-posts/vmb1-yt226-20261209/ytcheck.js").read_text()
+chk=chk.replace("Voice Memo 226","Voice Memo 227").replace("You went down a path","Thousands of years of servitude").replace("Voice memo, April 5, 2019","Voice memo, April 5, 2019")
+p=new/"ytcheck.js"
+if not p.exists():
+    p.write_text(chk)
+vid=(new/"vm227_youtube_fresh.mp4").read_bytes()
+b64=base64.b64encode(vid).decode()
+n=0
+for i in range(0,len(b64),350000):
+    part=b64[i:i+350000]
+    js=("window.__vmb=window.__vmb||[];window.__vmb=[];window.__vmb.push('%s')\n"%part) if n==0 else ("window.__vmb.push('%s')\n"%part)
+    cp=
+
+[1793 assistant] (tool call Shell) command: NEW=~/tmp/vm-posts/vmb1-fb249-20261209
+if [ -e "$NEW" ]; then echo exists; else mkdir "$NEW"; echo created; fi
+cp -n ~/tmp/vm-posts/vmb1-fb248-20261209/diag_fb248.py "$NEW/diag_fb249.py"
+cd ~/tmp/vm-posts/fresh-photos
+~/tmp/vm-posts/.venv/bin/python "$NEW/diag_fb249.py" > "$NEW/diag_fb249.out" 2>"$NEW/diag_fb249.err"
+head -8 "$NEW/diag_fb249.out"
+echo "=== 249 caption tail ==="
+tail -c 120 ~/tmp/vm-posts/pack-more/batch/pos249/x.txt; echo
+head -c 100 ~/tmp/vm-posts/pack-more/batch/pos249/x.txt; echo
+ffmpeg -i ~/tmp/vm-posts/pack-more/batch/pos249/vm249.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+date
+
+description: Scan fresh photos and inspect memo 249 caption
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1794 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+created
+chunks 10 desc 762
+658d33fa4dcd6da1c9e28c0063df346a9e7305282298a546265d3b679cf346e3  /Users/edgardelacruz/tmp/vm-posts/vmb1-yt227-20261209/vm227_youtube_fresh.mp4
+1819203978
+Wed Dec  9 11:12:04 EST 2026
+
+```
+
+Command completed in 324 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1795 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+created
+alive 17
+0.854 6DA43C35-F4A1-41B4-A306-9764C8E79784 theme=people score=0.214 nearest_plan=197:facebook 6982CC18-F178-40D2-B4DC-BE96E3FDACB1 people man in shadows
+0.860 B6F7D477-8ED3-4ADD-94FB-FA34BC431166 theme=places score=0.214 nearest_plan=227:instagram_pure_atheologist AA39DBAC-C01E-4BCD-A9E3-E5761E17C926 places man in shadows
+0.865 96DB9F01-601D-4D7F-BE21-BC27FD931B58 theme=art score=0.258 nearest_plan=206:facebook E7CE0461-79C0-463C-8EED-0D881C232B01 art old manuscript page
+0.866 5ADD7E7B-3427-4723-B8C0-3003F95F7A7A theme=places score=0.205 nearest_plan=216:youtube 2A337008-BA51-4A6F-B2E7-B057CEB3B169 art desert sunset
+0.870 A2017821-FF16-4E6D-A226-4F1D97FFE372 theme=art score=0.247 nearest_plan=213:x 1CA9935B-0340-4443-B26E-86BC87097310 art Distorted portrait painting
+0.873 75527F3D-E7A8-414D-9769-184C0AA771DA theme=art score=0.233 nearest_plan=198:instagram_pure_atheologist 5AFE4051-B5B9-47D6-90E5-71D7825F585F people man with arms crossed
+0.874 82D80F1A-32E8-4571-95A2-D2BD64DC02BD theme=places score=0.191 nearest_plan=226:instagram_pure_atheologist E5BABD6E-52BA-48C5-ADCD-42C46EE1C3C2 places man alone in shadows
+=== 249 caption tail ===
+on n'est pas suffisamment conscient de qui peut où est et c'est tout ce que j'ai voulu dire
+
+Voice memo, May 28, 2019.
+
+Il me plaît de récorder, de créer et ne pas recevoir mais faire de la nouvelle création. Même s
+[Parsed_volumedetect_0 @ 0x7a42c1df80] mean_volume: -14.7 dB
+[Parsed_volumedetect_0 @ 0x7a42c1df80] max_volume: 0.0 dB
+Wed Dec  9 11:12:11 EST 2026
+
+```
+
+Command completed in 5383 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1796 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt227-20261209
+sleep 6
+cat > "$OUT/has227.js" << 'EOF'
+(function(){
+  var b=document.body.innerText||"";
+  return "226="+(b.indexOf("Voice Memo 226")>=0)+" 227="+(b.indexOf("Voice Memo 227")>=0)+" 224="+(b.indexOf("Voice Memo 224")>=0);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/has227.js" 1819203978
+osascript "$OUT/peek.scpt" "$OUT/create.js" 1819203978 >/dev/null
+sleep 1
+osascript "$OUT/peek.scpt" "$OUT/clickupload.js" 1819203978
+sleep 2
+for i in $(seq 0 9); do osascript "$OUT/peek.scpt" "$OUT/chunk$i.js" 1819203978 >/dev/null || echo fail $i; done
+osascript "$OUT/peek.scpt" "$OUT/attach.js" 1819203978
+sleep 5
+osascript "$OUT/peek.scpt" "$OUT/ytdlg.js" 1819203978 | head -6
+date
+
+description: Upload memo 227 video to YouTube Studio
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1796 assistant] (tool call Shell) command: NEW=~/tmp/vm-posts/vmb1-fb249-20261209
+cp -n ~/tmp/vm-posts/photo-pool/jpeg/96DB9F01-601D-4D7F-BE21-BC27FD931B58.jpg "$NEW/photo.jpg"
+if [ ! -e "$NEW/vm249_facebook_fresh.mp4" ]; then
+ffmpeg -nostdin -v error -loop 1 -framerate 20 -i "$NEW/photo.jpg" -i ~/tmp/vm-posts/pack-more/batch/pos249/vm249.mp4 \
+  -filter_complex "[0:v]split[a][b];[a]scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]" \
+  -map "[v]" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \
+  "$NEW/vm249_facebook_fresh.mp4"
+fi
+ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_type -of default=nw=1 "$NEW/vm249_facebook_fresh.mp4"
+shasum -a 256 "$NEW/vm249_facebook_fresh.mp4"
+ffmpeg -nostdin -v error -ss 30 -i "$NEW/vm249_facebook_fresh.mp4" -frames:v 1 "$NEW/frame_mid.jpg"
+cp -n ~/tmp/vm-posts/pack-more/batch/pos249/x.txt "$NEW/caption.txt"
+wc -c "$NEW/caption.txt"
+date
+
+description: Render Facebook video for memo 249
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1797 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+226=true 227=false 224=true
+clicked TP-YT-PAPER-ITEM candidates=TP-YT-PAPER-ITEM role=menuitem off=true | TP-YT-PAPER-ITEM-BODY role= off=true | DIV role= off=true | DIV role= off=true | DIV role= off=true | YT-FORMATTED-STRING role= off=true
+size=2620710 files=1
+vm227 youtube fresh
+Saved as private
+Details
+Video elements
+Initial check
+Visibility
+Wed Dec  9 11:12:36 EST 2026
+
+```
+
+Command completed in 22577 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1798 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+The command did not complete in 30000ms and was sent to the background.
+Shell ID: 15314
+PID: 38400
+The output is being written to /Users/edgardelacruz/terminals/15314.txt. Don't mention Shell ID to the user.
+
+No output was collected before backgrounding.
+</cursor_untrusted_data_1337>
+
+[1799 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt227-20261209
+osascript "$OUT/peek.scpt" "$OUT/fill.js" 1819203978
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/ytcheck.js" 1819203978
+date
+
+description: Fill YouTube title and description for memo 227
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1799 assistant] (tool call Read) path: /Users/edgardelacruz/terminals/15314.txt
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1800 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Add a title that describes your video (type @ to mention a channel) => [Home 29 — Voice Memo 227]
+Tell viewers about your video (type @ to mention a channel) => [Thousands of years of servitude to a god. Rituals and rites offered in profanating slaves. You let yourselves be besotted by priests. Sought after for your gold. treasurers to an invisible entity for thousands and hundreds of thousands of years until that happy, happy time when you had that clear vision that there was just this terrestrial paradise if you would only see that. Yes, Napoleon did come. Yes, Caesar paved the way. Yes, there were those prophets like Voltaire who fucking spoke to you and told you that it is all bullshit only so that you would create your own fucking gods. God damn masonry. Illuminati bullshit and conspiracy theories. You created the state in place of God and only made yourselves all the more full.
+
+Voice memo, April 5, 2019.
+]
+kidsClicked=true checked=true
+title=[Home 29 — Voice Memo 227] titleCount=1
+descLen=763 start=1 date=1
+
+link=https://youtu.be/lwSx8redl9M
+Wed Dec  9 11:12:57 EST 2026
+
+```
+
+Command completed in 5222 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1801 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|---
+     2|pid: 38400
+     3|cwd: "/Users/edgardelacruz/tmp/vm-posts/fresh-photos"
+     4|command: "NEW=~/tmp/vm-posts/vmb1-fb249-20261209\ncp -n ~/tmp/vm-posts/photo-pool/jpeg/96DB9F01-601D-4D7F-BE21-BC27FD931B58.jpg \"$NEW/photo.jpg\"\nif [ ! -e \"$NEW/vm249_facebook_fresh.mp4\" ]; then\nffmpeg -nostdin -v error -loop 1 -framerate 20 -i \"$NEW/photo.jpg\" -i ~/tmp/vm-posts/pack-more/batch/pos249/vm249.mp4 \\\n  -filter_complex \"[0:v]split[a][b];[a]scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]\" \\\n  -map \"[v]\" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \\\n  \"$NEW/vm249_facebook_fresh.mp4\"\nfi\nffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_type -of default=nw=1 \"$NEW/vm249_facebook_fresh.mp4\"\nshasum -a 256 \"$NEW/vm249_facebook_fresh.mp4\"\nffmpeg -nostdin -v error -ss 30 -i \"$NEW/vm249_facebook_fresh.mp4\" -frames:v 1 \"$NEW/frame_mid.jpg\"\ncp -n ~/tmp/vm-posts/pack-more/batch/pos249/x.txt \"$NEW/caption.txt\"\nwc -c \"$NEW/caption.txt\"\ndate\n"
+     5|title: "Render Facebook video for memo 249"
+     6|status: running  
+     7|started_at: 2026-12-09T16:12:15.309Z
+     8|running_for_ms: 35008    
+     9|---
+    10|
+</cursor_untrusted_data_1337>
+
+[1802 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt227-20261209
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203978
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203978
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/next.js" 1819203978
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/public.js" 1819203978
+sleep 1
+osascript "$OUT/peek.scpt" "$OUT/publish.js" 1819203978
+sleep 3
+echo "=== dlg ==="
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203978
+echo "=== anyway ==="
+osascript "$OUT/peek.scpt" "$OUT/anywaystate.js" 1819203978
+date
+
+description: Advance YouTube memo 227 to publish
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1802 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb249-20261209/photo.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1803 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked next 2
+clicked next 2
+clicked next 2
+clicked public checked=true
+clicked publish 2 Wed Dec 09 2026 11:13:09 GMT-0500 (Eastern Standard Time)
+=== dlg ===
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=false
+buttons=
+
+  
+  
+    
+    
+      
+      
+    
+
+  
+
+
+====
+2 visible=false
+buttons=
+
+  
+  
+    
+      
+    
+    
+      
+        
+          
+            
+            
+              
+                
+                
+                  
+                
+              
+              
+                
+                  
+                    
+                      
+                      Upload videos
+                      
+                    
+                  
+                
+                
+              
+
+              
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+                  
+                
+                
+                  
+                    
+                      
+                        
+                        Go live
+                        
+                      
+                    
+                  
+                  
+                
+
+                
+              
+            
+            
+            
+          
+        
+
+        
+        
+        
+      
+        
+          
+            
+              
+                
+                  
+                  
+                    
+      
+====
+3 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | When you set your video as an instant Premiere, you and your viewers can watch it together, at the same time. | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+Home 29 — Voice Memo 227
+Saved as private
+Details
+Video elements
+Initial chec[... 916 chars omitted; call ReadTranscript(in="8a
+
+[1804 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb249-20261209/photo.jpg
+</cursor_untrusted_data_1337>
+
+[1805 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt227-20261209
+osascript "$OUT/peek.scpt" "$OUT/anyway.js" 1819203978
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203978 | head -20
+date
+curl -sS "https://www.youtube.com/oembed?url=https://youtu.be/lwSx8redl9M&format=json"; echo
+
+description: Publish YouTube memo 227 and check oembed
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1805 assistant] (tool call Read) path: /Users/edgardelacruz/terminals/15314.txt
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1806 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+clicked publish anyway 2 Wed Dec 09 2026 11:13:16 GMT-0500 (Eastern Standard Time)
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload?d=ud&filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D
+Channel content - YouTube Studio
+dialogs=1
+Home 29 — Voice Memo 227
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+We recommend keeping this video private and not sharing it until checks are complete.
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Wed Dec  9 11:13:20 EST 2026
+{"title":"Home 29 \u2014 Voice Memo 227","author_name":"Edgar de la Cruz","author_url":"https://www.youtube.com/@Daidalos_Zeus","type":"video","height":113,"width":200,"version":"1.0","provider_name":"YouTube","provider_url":"https://www.youtube.com/","thumbnail_height":360,"thumbnail_width":480,"thumbnail_url":"https://i.ytimg.com/vi/lwSx8redl9M/hqdefault.jpg","html":"\u003ciframe width=\u0022200\u0022 height=\u0022113\u0022 src=\u0022https://www.youtube.com/embed/lwSx8redl9M?feature=oembed\u0022 frameborder=\u00220\u0022 allow=\u0022accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\u0022 referrerpolicy=\u0022strict-origin-when-cross-origin\u0022 allowfullscreen title=\u0022Home 29 \u2014 Voice Memo 227\u0022\u003e\u003c/iframe\u003e"}
+
+```
+
+Command completed in 5416 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1807 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|---
+     2|pid: 38400
+     3|cwd: "/Users/edgardelacruz/tmp/vm-posts/fresh-photos"
+     4|command: "NEW=~/tmp/vm-posts/vmb1-fb249-20261209\ncp -n ~/tmp/vm-posts/photo-pool/jpeg/96DB9F01-601D-4D7F-BE21-BC27FD931B58.jpg \"$NEW/photo.jpg\"\nif [ ! -e \"$NEW/vm249_facebook_fresh.mp4\" ]; then\nffmpeg -nostdin -v error -loop 1 -framerate 20 -i \"$NEW/photo.jpg\" -i ~/tmp/vm-posts/pack-more/batch/pos249/vm249.mp4 \\\n  -filter_complex \"[0:v]split[a][b];[a]scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]\" \\\n  -map \"[v]\" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \\\n  \"$NEW/vm249_facebook_fresh.mp4\"\nfi\nffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_type -of default=nw=1 \"$NEW/vm249_facebook_fresh.mp4\"\nshasum -a 256 \"$NEW/vm249_facebook_fresh.mp4\"\nffmpeg -nostdin -v error -ss 30 -i \"$NEW/vm249_facebook_fresh.mp4\" -frames:v 1 \"$NEW/frame_mid.jpg\"\ncp -n ~/tmp/vm-posts/pack-more/batch/pos249/x.txt \"$NEW/caption.txt\"\nwc -c \"$NEW/caption.txt\"\ndate\n"
+     5|title: "Render Facebook video for memo 249"
+     6|status: running  
+     7|started_at: 2026-12-09T16:12:15.309Z
+     8|running_for_ms: 60018    
+     9|---
+    10|
+</cursor_untrusted_data_1337>
+
+[1808 assistant] (tool call Shell) command: curl -sSL -A "Mozilla/5.0" "https://www.youtube.com/watch?v=lwSx8redl9M" -o /tmp/yt227.html
+python3 - << 'PY'
+import re, json
+html=open("/tmp/yt227.html",encoding="utf-8",errors="replace").read()
+m=re.search(r"ytInitialPlayerResponse\s*=\s*(\{.*?\});", html)
+if not m:
+    print("no player", len(html))
+else:
+    d=json.loads(m.group(1))
+    ps=d.get("playabilityStatus",{})
+    vd=d.get("videoDetails",{})
+    mf=d.get("microformat",{}).get("playerMicroformatRenderer",{})
+    print("status", ps.get("status"), "reason", ps.get("reason"))
+    print("title", vd.get("title"))
+    print("len", vd.get("lengthSeconds"), "private", vd.get("isPrivate"))
+    print("unlisted", mf.get("isUnlisted"))
+    desc=vd.get("shortDescription","")
+    print("date", "Voice memo, April 5, 2019." in desc, "start", desc.startswith("Thousands of years"))
+PY
+date
+ls -l ~/tmp/vm-posts/vmb1-fb249-20261209/
+
+description: Verify YouTube 227 public playability and 249 render
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1809 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+status OK reason None
+title Home 29 — Voice Memo 227
+len 98 private False
+unlisted False
+date True start True
+Wed Dec  9 11:13:24 EST 2026
+total 35216
+-rw-r--r--@ 1 edgardelacruz  staff      2757 Dec  9 11:13 caption.txt
+-rw-r--r--@ 1 edgardelacruz  staff       375 Dec  9 11:12 diag_fb249.err
+-rw-r--r--@ 1 edgardelacruz  staff      2740 Dec  9 11:12 diag_fb249.out
+-rw-r--r--@ 1 edgardelacruz  staff      3295 Dec  9 11:12 diag_fb249.py
+-rw-r--r--@ 1 edgardelacruz  staff    111171 Dec  9 11:13 frame_mid.jpg
+-rw-r--r--@ 1 edgardelacruz  staff   1117177 Dec  9 11:12 photo.jpg
+-rw-r--r--@ 1 edgardelacruz  staff  15820403 Dec  9 11:13 vm249_facebook_fresh.mp4
+
+```
+
+Command completed in 1091 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1810 assistant] (tool call Read) path: /Users/edgardelacruz/terminals/15314.txt
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1810 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb249-20261209/frame_mid.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1810 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+rows=[]
+for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+    if not line.strip():
+        continue
+    try:
+        rows.append(json.loads(line))
+    except Exception:
+        pass
+print("lines", len(rows))
+for n in (227,249):
+    print("=== memo", n, "===")
+    for r in rows:
+        memo=r.get("memo") or r.get("position") or r.get("pos")
+        if str(memo)==str(n):
+            plat=r.get("platform")
+            url=r.get("url") or r.get("permalink") or r.get("link")
+            ev=r.get("event") or r.get("status")
+            ts=r.get("time") or r.get("ts") or r.get("posted_at")
+            print(ts, plat, ev, url)
+PY
+# photo usage
+echo "=== photo 227 ==="
+grep -n "EF5B6C89-604D-45B3-88AB-A4E67DA7CE17" ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv || true
+echo "=== photo 249 ==="
+grep -n "96DB9F01-601D-4D7F-BE21-BC27FD931B58" ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv || true
+tail -3 ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+echo "---"
+tail -3 ~/tmp/vm-posts/photo-pool/photos_used_ledger.tsv
+date
+
+description: Check ledger for memos 227 and 249 and photo use
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1811 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|---
+     2|pid: 38400
+     3|cwd: "/Users/edgardelacruz/tmp/vm-posts/fresh-photos"
+     4|command: "NEW=~/tmp/vm-posts/vmb1-fb249-20261209\ncp -n ~/tmp/vm-posts/photo-pool/jpeg/96DB9F01-601D-4D7F-BE21-BC27FD931B58.jpg \"$NEW/photo.jpg\"\nif [ ! -e \"$NEW/vm249_facebook_fresh.mp4\" ]; then\nffmpeg -nostdin -v error -loop 1 -framerate 20 -i \"$NEW/photo.jpg\" -i ~/tmp/vm-posts/pack-more/batch/pos249/vm249.mp4 \\\n  -filter_complex \"[0:v]split[a][b];[a]scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1080:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]\" \\\n  -map \"[v]\" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \\\n  \"$NEW/vm249_facebook_fresh.mp4\"\nfi\nffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_type -of default=nw=1 \"$NEW/vm249_facebook_fresh.mp4\"\nshasum -a 256 \"$NEW/vm249_facebook_fresh.mp4\"\nffmpeg -nostdin -v error -ss 30 -i \"$NEW/vm249_facebook_fresh.mp4\" -frames:v 1 \"$NEW/frame_mid.jpg\"\ncp -n ~/tmp/vm-posts/pack-more/batch/pos249/x.txt \"$NEW/caption.txt\"\nwc -c \"$NEW/caption.txt\"\ndate\n"
+     5|title: "Render Facebook video for memo 249"
+     6|status: succeeded
+     7|started_at: 2026-12-09T16:12:15.309Z
+     8|running_for_ms: 67077    
+     9|---
+    10|codec_type=video
+    11|width=1080
+    12|height=1080
+    13|codec_type=audio
+    14|duration=365.890680
+    15|size=15820403
+    16|fc02c5fa7bede379f3dd4106969891363ebea1d1c02955e3dc267be132649114  /Users/edgardelacruz/tmp/vm-posts/vmb1-fb249-20261209/vm249_facebook_fresh.mp4
+    17|    2757 /Users/edgardelacruz/tmp/vm-posts/vmb1-fb249-20261209/caption.txt
+    18|Wed Dec  9 11:13:22 EST 2026
+    19|
+    20|---
+    21|exit_code: 0
+    22|elapsed_ms: 67077
+    23|ended_at: 2026-12-09T16:13:22.386Z
+    24|---
+    25|
+</cursor_untrusted_data_1337>
+
+[1812 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb249-20261209/frame_mid.jpg
+</cursor_untrusted_data_1337>
+
+[1813 tool] (tool result Shell, 2281 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+lines 2144
+=== memo 227 ===
+None bluesky posted https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xplnkfb22o
+None facebook posted https://www.facebook.com/reel/2204105327146133
+None x posted https://x.com/pornotheologist/status/2130110822869295477
+None instagram_pure_atheologist posted https://www.instagram.com/reel/Dgsn_BVsIv_/
+=== memo 249 ===
+=== photo 227 ===
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/fresh_ledger.tsv:185:EF5B6C89-604D-45B3-88AB-A4E67DA7CE17	227	youtube	things	2026-12-08 13:07:25 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm227-youtube/vm227_youtube_fresh.mp4
+/Users/edgardelacruz/tmp/vm-posts/photo-pool/photos_used_ledger.tsv:360:227	EF5B6C89-604D-45B3-88AB-A4E67DA7CE17	/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/EF5B6C89-604D-45B3-88AB-A4E67DA7CE17.jpg	2026-12-08 13:07:25 ET	fresh per-post pick platform=youtube theme=things (never reuse)
+=== photo 249 ===
+DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812	246	facebook	art	2026-12-09 10:57:30 ET	/Users/edgardelacruz/tmp/vm-posts/vmb1-fb246-20261209/vm246_facebook_fresh.mp4
+2335D7C8-1AF4-4CCD-8F4E-54A98A77B0D4	247	facebook	art	2026-12-09 11:04:00 ET	/Users/edgardelacruz/tmp/vm-posts/vmb1-fb247-20261209/vm247_facebook_fresh.mp4
+2009EED2-8246-466B-9BDC-EB71F10752EC	248	facebook	art	2026-12-09 11:12:00 ET	/Users/edgardelacruz/tmp/vm-posts/vmb1-fb248-20261209/vm248_facebook_fresh.mp4
+---
+246	DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812	/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812.jpg	2026-12-09 10:57:30 ET	fresh per-post pick platform=facebook theme=art (never reuse)
+247	2335D7C8-1AF4-4CCD-8F4E-54A98A77B0D4	/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/2335D7C8-1AF4-4CCD-8F4E-54A98A77B0D4.jpg	2026-12-09 11:04:00 ET	fresh per-post pick platform=facebook theme=art (never reuse)
+248	2009EED2-8246-466B-9BDC-EB71F10752EC	/Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/2009EED2-8246-466B-9BDC-EB71F10752EC.jpg	2026-
+
+[1814 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+# show last 2 rows keys and one facebook 248
+lines=p.read_text(encoding="utf-8", errors="replace").splitlines()
+print("last keys", list(json.loads(lines[-1]).keys()))
+print(lines[-1][:1500])
+print("--- search 249 ---")
+for i,line in enumerate(lines,1):
+    if "249" in line and ("facebook" in line or "memo" in line or "pos" in line):
+        if '"249"' in line or "memo 249" in line or "pos249" in line or "vm249" in line or ": 249" in line or ":249" in line:
+            print(i, line[:400])
+PY
+echo "=== results 249 ==="
+grep -n "249" ~/Desktop/AGNG-Posting/state/results.jsonl | tail -20 || true
+echo "=== docs audit tail ==="
+tail -8 ~/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md
+echo "=== git ==="
+cd ~/Desktop/voice-memo-bot && git status -sb | head -20 && git log -3 --oneline
+date
+
+description: Find ledger format and whether memo 249 is posted
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1815 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+last keys ['ts_et', 'event', 'memo', 'platform', 'url', 'run_id', 'driver', 'note', 'posted_from', 'video_path', 'video_source', 'video_bytes', 'photo_uuid', 'photo_theme', 'photo_note']
+{"ts_et": "2026-12-09 11:12 AM ET", "event": "posted", "memo": 248, "platform": "facebook", "url": "https://www.facebook.com/reel/4562766637319419", "run_id": "20261209T111049-vm248-facebook", "driver": "chrome_applescript_gbot", "note": "posted 2026-12-09 11:10:49 AM ET click via AppleScript-driven Edgar's Google Chrome (Default profile, AntiGod NotGod); fresh Facebook render in vmb1-fb248-20261209 sha256 159e5ac9493858263d1f45743086c5651110617efc5b77682f0e42f77165fa17; 2.1 s memo has a spoken transcript and is not pure silence; public og:title is the memo 248 caption and includes 'Voice memo, May 25, 2019.'; page metadata playable duration 2.067 s matches the render; AntiGod NotGod on the reel page", "posted_from": "Mac Studio · adapter chrome_applescript_gbot", "video_path": "/Users/edgardelacruz/tmp/vm-posts/vmb1-fb248-20261209/vm248_facebook_fresh.mp4", "video_source": "other: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb248-20261209", "video_bytes": 331898, "photo_uuid": "2009EED2-8246-466B-9BDC-EB71F10752EC", "photo_theme": "art", "photo_note": "fresh never-used thematic photo for this post (theme art); Picasso birds and balcony"}
+--- search 249 ---
+=== results 249 ===
+18:{"item": "vm152", "platform": "instagram_pure_atheologist", "account": "@pure_atheologist", "ts": "2026-11-26T18:05:28+00:00", "ts_et": "Thu Nov 26, 1:05 PM ET", "host": "studio", "run_id": "20261126T130249-vm152-instagram_pure_atheologist", "adapter": "codex_chrome", "status": "POSTED", "permalink": "https://www.instagram.com/pure_atheologist/reel/DgNtMMkMDeq/", "note": ""}
+34:{"item": "vm114", "platform": "bluesky", "account": "edgarinthemoment.bsky.social", "ts": "2026-12-05T01:53:13+00:00", "ts_et": "Fri Dec 04, 8:53 PM ET", "ho[... 2130 chars omitted; call ReadTranscript(in="8
+
+
+EXCERPT>>>

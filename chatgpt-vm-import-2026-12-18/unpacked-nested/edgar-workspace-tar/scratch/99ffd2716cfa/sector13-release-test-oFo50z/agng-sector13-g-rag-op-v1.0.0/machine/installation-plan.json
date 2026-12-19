@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "documentClass": "SECTOR13_INSTALLATION_PLAN",
+  "protocol": "AGNG-SECTOR13-G-RAG-OP/1.0.0",
+  "initialStatus": "VERIFIED_CANDIDATE_NOT_ACTIVE",
+  "phases": [
+    {"id":"P0","name":"VERIFY_DELIVERY","writes":false,"success":"SECTOR13_PACKAGE_VERIFIED"},
+    {"id":"P1","name":"DISCOVER_AND_FREEZE_LIVE_BASELINE","writes":"RECEIPT_ONLY","success":"SECTOR13_LIVE_BINDINGS_FROZEN"},
+    {"id":"P2","name":"ADDITIVE_INTEGRATION_AND_MIGRATION","writer":"MINI/G0","success":"SECTOR13_SCHEMA_GREEN"},
+    {"id":"P3","name":"GRAPH_HYDRATION_AND_RECOVERY","writer":"MINI/G0","success":"SECTOR13_GRAPH_PROJECTION_GREEN"},
+    {"id":"P4","name":"BOUNDED_RETRIEVAL","writer":"MINI/G0_RECEIPT_ONLY","success":"SECTOR13_EVIDENCE_SUBGRAPH_GREEN"},
+    {"id":"P5","name":"MULTI_AGENT_SHADOW","writer":"MINI/G0","success":"SECTOR13_SHADOW_ORCHESTRATION_GREEN"},
+    {"id":"P6","name":"ONE_SUBSTANTIVE_CANARY","writer":"MINI/G0","success":"SECTOR13_CANARY_CANDIDATE_GREEN"},
+    {"id":"P7","name":"ADOPTION_AND_FINAL_AUDIT","approvers":["MINI/A0","MINI/C0","MINI/G0"],"success":"LIVE_SECTOR13_G_RAG_OP"}
+  ],
+  "failClosed": true,
+  "artifactCountMode": "DISCOVER_DYNAMICALLY",
+  "newDaemon": false,
+  "newDatabaseEngine": false,
+  "newModelInstall": false,
+  "automaticCanonPromotion": false,
+  "publicChainEffectOnCriticalPath": false
+}

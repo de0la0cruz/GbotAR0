@@ -1,0 +1,885 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 38 of 69 (id F41_C038)
+
+<<<EXCERPT
+```
+{'position': '218', 'date_et': '2019-03-12 19:15:30', 'title': 'Planet Rock Madison Heights 2', 'duration_s': '307.3', 'uuid': '4C2291D8-8941-4E5F-B2EE-5643E7EFE4E9', 'folder': '', 'flags': '2'}
+{'position': '221', 'date_et': '2019-03-15 20:37:27', 'title': 'Home 25', 'duration_s': '106.7', 'uuid': 'D36D4DD4-6B78-461C-A2ED-6A48419DF509', 'folder': '', 'flags': '2'}
+{'position': '246', 'date_et': '2019-05-23 19:29:55', 'title': 'MI-10 S', 'duration_s': '332.0', 'uuid': '1739A748-A71D-446C-8D75-FE076E8E1464', 'folder': '', 'flags': '2'}
+--- 218 ledger ---
+2026-12-05 12:01 PM ET bluesky posted https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wrtlg4wz2b run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-05 12:17 PM ET bluesky provenance https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3wrtlg4wz2b provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only
+2026-12-07 11:18 AM ET facebook posted https://www.facebook.com/reel/1080718781649925 run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-07 12:51 PM ET x posted https://x.com/pornotheologist/status/2129997193050255830 run100 (Edgar 2026-12-05: next 100 from 159)
+2026-12-08 7:00 AM ET instagram_pure_atheologist posted https://www.instagram.com/reel/Dgq2ZEmMYRa/ run100 (Edgar 2026-12-05: next 100 from 159)
+=== 218 files ===
+/Users/edgardelacruz/tmp/vm-posts/agng-cache/
+/Users/edgardelacruz/tmp/vm-posts/batch/
+/Users/edgardelacruz/tmp/vm-posts/bsky-split-20261204/
+/Users/edgardelacruz/tmp/vm-posts/canon/
+/Users/edgardelacruz/tmp/vm-posts/canon_pull/
+/Users/edgardelacruz/tmp/vm-posts/codex-fb/
+/Users/edgardelacruz/tmp/vm-posts/codex-ig-edgar/
+/Users/edgardelacruz/tmp/vm-posts/codex-truth/
+/Users/edgardelacruz/tmp/vm-posts/codex/
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm218-instagram
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm218-x
+/Users/edg
+
+[1479 assistant] (tool call Shell) command: python3 - << 'PY'
+import json, csv
+from pathlib import Path
+home=Path.home()
+durs={}
+with (home/"Desktop/voice-memo-bot/data/ARCHIVE_CATALOG.csv").open() as f:
+    for row in csv.DictReader(f):
+        try: durs[int(row["position"])]=float(row["duration_s"] or 0)
+        except: pass
+yt=[]
+seen=set()
+for line in (home/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl").read_text().splitlines():
+    o=json.loads(line)
+    if o.get("platform")=="youtube" and str(o.get("url","")).startswith("http"):
+        m=o.get("memo")
+        if m in seen: continue
+        seen.add(m)
+        yt.append((durs.get(m,0), m, o.get("url")))
+yt.sort(reverse=True)
+print("longest youtube")
+for r in yt[:8]:
+    print(r)
+print("218", durs.get(218))
+PY
+cat ~/tmp/vm-posts/pack-20261209-vmb1/vm221-youtube/vm221_youtube_fresh.mp4.photo.json
+echo
+ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration,size -of default=nw=1 ~/tmp/vm-posts/pack-20261209-vmb1/vm216-youtube/vm216_youtube_fresh.mp4
+echo '--- 218 source ---'
+ffprobe -v error -show_entries stream=codec_type,codec_name -show_entries format=duration,size -of default=nw=1 ~/tmp/vm-posts/pack-more/batch/pos218/vm218.mp4
+ls ~/tmp/vm-posts/pack-more/batch/pos218/
+date
+
+description: Check YouTube length practice and memo 218 source
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1480 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+longest youtube
+(950.1, 134, 'https://youtu.be/GVzQa-QcEH0')
+(815.9, 205, 'https://youtu.be/anjEAj19ibo')
+(591.2, 67, 'https://youtu.be/xPxpa3-4bZQ')
+(584.0, 131, 'https://youtu.be/Co4xoEaS7Hc')
+(583.5, 53, 'https://youtu.be/BLdRg9G8FFk')
+(530.1, 200, 'https://youtu.be/-7mr_y4uL68')
+(481.1, 23, 'https://youtu.be/g7uIw9P-xSU')
+(473.5, 142, 'https://youtu.be/Gii1yXRcOJk')
+218 307.3
+{
+ "memo": 221,
+ "platform": "youtube",
+ "photo_uuid": "C368C656-5CF7-4FAE-A6F0-765FB719546C",
+ "theme": "things",
+ "scene": "old vintage guitar",
+ "audio_from": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos221/vm221.mp4",
+ "video": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm221-youtube/vm221_youtube_fresh.mp4",
+ "rendered_et": "2026-12-08 13:02:54 ET",
+ "rule": "fresh never-used thematic photo per post (Edgar 2026-12-06)"
+}
+codec_type=video
+width=1920
+height=1080
+codec_type=audio
+duration=42.112018
+size=1715779
+--- 218 source ---
+codec_name=h264
+codec_type=video
+codec_name=aac
+codec_type=audio
+duration=308.450000
+size=14629187
+ig.txt
+part01.txt
+part02.txt
+part03.txt
+part04.txt
+part05.txt
+part06.txt
+vm218.mp4
+x.txt
+Wed Dec  9 10:46:12 EST 2026
+
+```
+
+Command completed in 191 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1481 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+mkdir -p "$OUT"
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/diag_fb243_b.py "$OUT/diag_yt218.py"
+~/tmp/vm-posts/.venv/bin/python "$OUT/diag_yt218.py" 2>/dev/null
+python3 - << 'PY'
+import json
+from pathlib import Path
+s=json.loads((Path.home()/"tmp/vm-posts/fresh-photos/scenes.json").read_text()).get("218")
+print("scene", json.dumps(s, ensure_ascii=False)[:500])
+PY
+date
+
+description: List unused photos for YouTube memo 218
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 120000
+
+[1482 tool] (tool result Shell, 3872 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+alive 22
+0.854 6DA43C35-F4A1-41B4-A306-9764C8E79784 theme=people score=0.214 nearest_plan=197:facebook 6982CC18-F178-40D2-B4DC-BE96E3FDACB1 people man in shadows
+0.859 2335D7C8-1AF4-4CCD-8F4E-54A98A77B0D4 theme=art score=0.249 nearest_plan=199:x 1DE30F71-F7FE-4EE0-AE4B-B347339DE037 things quill pen
+0.860 B6F7D477-8ED3-4ADD-94FB-FA34BC431166 theme=places score=0.214 nearest_plan=227:instagram_pure_atheologist AA39DBAC-C01E-4BCD-A9E3-E5761E17C926 places man in shadows
+0.862 2009EED2-8246-466B-9BDC-EB71F10752EC theme=art score=0.255 nearest_plan=196:facebook 32E38DE5-5927-4E44-897F-6659E1A65007 art vintage doll
+0.863 60898B3F-098D-4B6D-B21A-72914A0C6550 theme=art score=0.257 nearest_plan=215:x 64C1F339-6B3D-4B70-B132-9B44FDA34BA4 art Abstract surrealist painting
+0.865 DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812 theme=art score=0.235 nearest_plan=201:facebook E6DFF81B-9BA2-4B10-B70E-819B18CF8B54 art ancient Greek vase
+0.865 96DB9F01-601D-4D7F-BE21-BC27FD931B58 theme=art score=0.258 nearest_plan=206:facebook E7CE0461-79C0-463C-8EED-0D881C232B01 art old manuscript page
+0.866 5ADD7E7B-3427-4723-B8C0-3003F95F7A7A theme=places score=0.205 nearest_plan=216:youtube 2A337008-BA51-4A6F-B2E7-B057CEB3B169 art desert sunset
+0.870 A2017821-FF16-4E6D-A226-4F1D97FFE372 theme=art score=0.247 nearest_plan=213:x 1CA9935B-0340-4443-B26E-86BC87097310 art Distorted portrait painting
+0.873 75527F3D-E7A8-414D-9769-184C0AA771DA theme=art score=0.233 nearest_plan=198:instagram_pure_atheologist 5AFE4051-B5B9-47D6-90E5-71D7825F585F people man with arms crossed
+0.874 82D80F1A-32E8-4571-95A2-D2BD64DC02BD theme=places score=0.191 nearest_plan=226:instagram_pure_atheologist E5BABD6E-52BA-48C5-ADCD-42C46EE1C3C2 places man alone in shadows
+0.879 C3142058-7C4E-45B3-86C6-04F9E962D403 theme=things score=0.232 nearest_plan=175:youtube F52C1C93-90BA-4B13-8078-0307D9255394 things open laptop
+0.880 DCAC4B26-13B1-4008-B80D-C2746888B14E theme=art score=0.248 nearest_plan=199:x 1DE30F71-F
+
+[1483 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/60898B3F-098D-4B6D-B21A-72914A0C6550.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1483 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1484 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/60898B3F-098D-4B6D-B21A-72914A0C6550.jpg
+</cursor_untrusted_data_1337>
+
+[1485 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/photo-pool/jpeg/DF54EA36-4D83-43DD-B1D6-1FCAAD9E5812.jpg
+</cursor_untrusted_data_1337>
+
+[1486 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+if [ -e "$OUT/vm218_youtube_fresh.mp4" ]; then echo exists; exit 0; fi
+~/tmp/vm-posts/.venv/bin/python - << 'PY'
+from PIL import Image, ImageOps
+from pathlib import Path
+out = Path.home()/"tmp/vm-posts/vmb1-yt218-20261209/photo.jpg"
+if out.exists():
+    raise SystemExit("photo exists")
+src = Path.home()/"tmp/vm-posts/photo-pool/jpeg/60898B3F-098D-4B6D-B21A-72914A0C6550.jpg"
+ImageOps.exif_transpose(Image.open(src)).convert("RGB").save(out, quality=92)
+print("photo", out.stat().st_size)
+PY
+ffmpeg -nostdin -v error -loop 1 -framerate 20 -i "$OUT/photo.jpg" -i ~/tmp/vm-posts/pack-more/batch/pos218/vm218.mp4 \
+  -filter_complex "[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale=1920:1080:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]" \
+  -map "[v]" -map 1:a:0 -c:v libx264 -preset medium -tune stillimage -crf 26 -r 20 -c:a copy -shortest -movflags +faststart \
+  "$OUT/vm218_youtube_fresh.mp4"
+echo ffmpeg:$?
+ls -la "$OUT/vm218_youtube_fresh.mp4"
+ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,width,height -of default=nw=1 "$OUT/vm218_youtube_fresh.mp4"
+shasum -a 256 "$OUT/vm218_youtube_fresh.mp4"
+ffmpeg -nostdin -i "$OUT/vm218_youtube_fresh.mp4" -af volumedetect -f null - 2>&1 | awk '/mean_volume|max_volume/'
+ffmpeg -nostdin -v error -ss 20 -i "$OUT/vm218_youtube_fresh.mp4" -frames:v 1 "$OUT/frame_mid.jpg"
+echo '=== caption ==='
+cat ~/tmp/vm-posts/pack-more/batch/pos218/x.txt
+date
+
+description: Render YouTube 218 video and read its caption
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+block_until_ms: 180000
+
+[1487 tool] (tool result Shell, 3567 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+photo 1137147
+ffmpeg:0
+-rw-r--r--@ 1 edgardelacruz  staff  14959895 Dec  9 10:47 /Users/edgardelacruz/tmp/vm-posts/vmb1-yt218-20261209/vm218_youtube_fresh.mp4
+codec_type=video
+width=1920
+height=1080
+codec_type=audio
+duration=307.300000
+size=14959895
+26a2083d2a3c3c577a6fdd0a762ab37e23f5e26cd5eb0a8a3c8c60bbbef9dbd7  /Users/edgardelacruz/tmp/vm-posts/vmb1-yt218-20261209/vm218_youtube_fresh.mp4
+[Parsed_volumedetect_0 @ 0x7857025f80] mean_volume: -15.7 dB
+[Parsed_volumedetect_0 @ 0x7857025f80] max_volume: 0.0 dB
+=== caption ===
+En cuanto a la paz que se debe a otro, no hay. En cuanto a la paz que se debe uno a uno mismo, hay. Y se debe a uno mismo la paz. Pero, ¿qué es lo que hay que hace que no haya ya paz y que se necesite, se requiera la paz? un estado de cambio continuo y absolutamente inallevado nunca jamás posible completamente llegar al fin de lo que uno requiere por ejemplo si la requisición fuera impuesta mortalmente Es decir, a menos que lo mortal, que llegue antes de lo próximo No fuera deber, sería un hacer, algo dame que hacer Pero como es deber impuesto mortalmente, es decir, es lo que define la mortalidad ¿Y cómo puede uno entonces poder hablar así de la mortalidad como si uno fuera lo que es fuera de lo mortal y impone eso? ¿Cómo puede uno hablar de esa manera? sino mentir vilmente con unas mentiras que causan daño por mezguiar, por desviar del camino recto de la virtud y de la vida plena. Pero si, por ejemplo, uno se puede imaginar con qué tipo de felicidad y tranquilidad puede uno respirar ya sabiendo qué hacer y dónde hay camino nuevo, pues no sería tan mal, sería mejor y la vida sería más llena de felicidad y pesadumbre. Pero en cuanto llega a ese punto de la vida y se tiene uno que decir, se decide aquí es el momento, otro, no es como que uno está hablando con maldecir o con me descontarse uno más de lo que debe de hacer, pero está hablando uno con la realidad absoluta inachevada. y desde que llegue el momento en que un
+
+[1489 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/vmb1-yt218-20261209/frame_mid.jpg
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1489 assistant] (tool call Shell) command: osascript -e 'tell application "Google Chrome"
+set out to ""
+repeat with w in windows
+repeat with t in tabs of w
+set out to out & (id of t) & " | " & (URL of t) & " | " & (title of t) & linefeed
+end repeat
+end repeat
+return out
+end tell'
+python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+for line in p.read_text().splitlines()[-5:]:
+    o=json.loads(line)
+    print(o.get("ts_et"), o.get("memo"), o.get("platform"), o.get("event"), o.get("url"))
+print("218 youtube?")
+for line in p.read_text().splitlines():
+    o=json.loads(line)
+    if o.get("memo")==218 and o.get("platform")=="youtube":
+        print(o)
+PY
+pgrep -lf osascript || true
+date
+
+description: Check Chrome tabs and whether YouTube 218 is posted
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1490 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-yt218-20261209/frame_mid.jpg
+</cursor_untrusted_data_1337>
+
+[1491 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1819203845 | chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html | OneTab
+1819203665 | https://x.com/home | (14) Home / X
+1819203852 | https://www.facebook.com/ | (20+) Facebook
+1819203856 | https://www.instagram.com/ | (5) Instagram
+1819203860 | https://bsky.app/ | (30+) Discover — Bluesky
+1819203864 | https://www.threads.com/ | (9+) Home • Threads
+1819203868 | https://www.youtube.com/ | YouTube
+1819203872 | https://open.spotify.com/ | Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online
+1819203876 | https://x.com/home | (14) Home / X
+1819203880 | https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+1819203887 | chrome-extension://hafhkoalnlpoifpidohfjlmeemfifndi/welcome.html | Chat with AI
+1819203893 | https://www.facebook.com/ | (20+) Facebook
+1819203897 | https://www.facebook.com/reel/1100559236350822 | (20+) Facebook
+1819203901 | https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg | Channel dashboard - YouTube Studio
+1819203905 | https://www.facebook.com/content/insights/?content_id=UzpfSTIyNjA5OTI6MTAxMjY3NjAxMzczNzcwMDM6MTAxMjY3NjAxMzczNzcwMDM%3D&entry_point=ProdashCometContentLibraryTable | (20+) Facebook
+1819203909 | https://www.facebook.com/ | (20+) Facebook
+1819203913 | https://www.facebook.com/edgar.delacruz.883432/reels/ | (20+) AntiGod NotGod Reels | Facebook
+
+2026-12-09 10:16 AM ET 239 facebook posted https://www.facebook.com/reel/1979712913441387
+2026-12-09 10:24 AM ET 241 facebook posted https://www.facebook.com/reel/1459467499185589
+2026-12-09 10:34 AM ET 243 facebook posted https://www.facebook.com/reel/2826543657782882
+2026-12-09 10:37 AM ET 216 youtube posted https://youtu.be/KNlHGDPU9MI
+2026-12-09 10:45 AM ET 245 facebook posted https://www.facebook.com/reel/1100559236350822
+218 youtube?
+Wed Dec  9 10:47:39 EST 2026
+
+```
+
+Command completed in 1147 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1493 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cp ~/tmp/vm-posts/vmb1-fb243-20261209/peek.scpt "$OUT/peek.scpt"
+cat > "$OUT/studio.js" << 'EOF'
+(function(){
+  var b=document.body.innerText||"";
+  var dlg=Array.from(document.querySelectorAll('ytcp-uploads-dialog')).map(d=>(d.innerText||"").slice(0,400));
+  return location.href+"\n"+document.title+"\ndialogs="+dlg.length+"\n"+dlg.join("\n---\n")+"\n218="+(b.indexOf("Voice Memo 218")>=0)+" 216="+(b.indexOf("Voice Memo 216")>=0)+"\nTEXT\n"+b.slice(0,1800);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203901
+date
+
+description: Inspect YouTube Studio tab before uploading memo 218
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1494 tool] (tool result Shell, 2556 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg
+Channel dashboard - YouTube Studio
+dialogs=1
+De Anima (materialiter) — Voice Memo 216
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Schedule
+
+Select a date to m
+218=false 216=true
+TEXT
+All changes saved.
+Skip navigation
+Ask Studio
+Create
+Your channel
+Edgar de la Cruz
+Dashboard
+Content
+Insights
+Community
+Languages
+Content detection
+Earn
+Customization
+Audio library
+Settings
+Send feedback
+Channel dashboard
+Latest video performance
+Curb, My New Celsius ☕🇫🇷 — Episode 11 — The Florist
+0
+0
+0
+First 28 minutes
+Views
+0
+Thumbnail click-through rate
+—
+Average view duration
+—
+See comparisons with previous videos in 2 minutes.
+Catch me up on this video
+Published videos
+SOAP OPERA 📱🌙 — Episode 14 — "It's Wednesday morning — you were on that AI all night again!"
+0
+0
+0
+Home 24 — Voice Memo 215
+1
+0
+0
+Francis Bacon - Michel Leiris pt 1 — Voice Memo 214
+1
+0
+0
+RZA · The cut between two rooms | Atheology 091/333 (Italian)
+1
+0
+0
+Go to videos
+
+Create your first post to start a conversation and get feedback from your community.
+
+Create post
+Channel analytics
+Current subscribers
+3
++1 in last 28 days
+View live count
+Summary
+Last 28 days
+Views	2.5K	
+—
+
+Watch time (hours)	19.2	
+—
+Go to channel insights
+Top content
+Last 48 hours · Views
+Jimi Hendrix, a Bent Note and the Freedom to Leave | Atheology 006/333
+	
+26
+
+
+Jim Morrison: Listen to the Rest of the Band | Atheology 007/333
+	
+18
+
+
+Deeds and Consequences: A Topological Analysis
+	
+12
+View realtime data
+Comments
+@KatrinaCosentino-j4b
+•
+1 week ago
+I'll be 🧳🪽🪽
+View more
+Recent subscribers
+Lifetime
+Giuseppe Di Mauro
+1.95K subscribers
+See all
+1 / 4
+Creator Insider
+Shorts thumbnail
+
+[1495 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/dlg.js" << 'EOF'
+(function(){
+  var ds=Array.from(document.querySelectorAll('ytcp-uploads-dialog, ytcp-video-share-dialog, tp-yt-paper-dialog'));
+  return ds.map(function(d,i){
+    var btns=Array.from(d.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>x.offsetParent).map(x=>((x.innerText||x.getAttribute('aria-label')||'').trim().replace(/\s+/g,' '))).filter(Boolean);
+    return i+" visible="+!!d.offsetParent+"\nbuttons="+btns.join(" | ")+"\n"+(d.innerText||"").slice(0,1200);
+  }).join("\n====\n");
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203901
+echo
+curl -s "https://www.youtube.com/oembed?url=https://youtu.be/KNlHGDPU9MI&format=json"
+echo
+date
+
+description: Inspect leftover YouTube dialog and confirm 216 is public
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1496 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+De Anima (materialiter) — Voice Memo 216
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Do kids appear in this video?
+Make sure you follow our policies to protect minors from harm, exploitation, bullying, and violations of labor law. Learn more
+Looking for overall content guidance?
+Our Community Guidelines can help you avoid trouble and ensure that YouTube remains a safe and vibrant community. Learn more
+ 
+0:00 / 0:43
+De Anima (materialiter) — Voice Memo 216
+Video link
+https://youtu.be/KNlHGDPU9MI
+Checks complete. No issues found.
+Back
+Publish
+====
+2 visible=false
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+De Anima (materialiter) — Voice Memo 216
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Do kids appear in this video?
+Make s[... 792 chars omitted; call ReadTranscript(in="8a
+
+[1497 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/closedlg.js" << 'EOF'
+(function(){
+  var share=Array.from(document.querySelectorAll('ytcp-video-share-dialog')).find(d=>d.offsetParent && (d.innerText||'').indexOf('Video published')>=0);
+  if(share){
+    var c=Array.from(share.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>x.offsetParent && (((x.innerText||'').trim()==='Close') || ((x.getAttribute('aria-label')||'')==='Close')));
+    if(c.length){ c[c.length-1].click(); return 'closed share '+c.length; }
+    return 'share close missing';
+  }
+  return 'no visible share';
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/closedlg.js" 1819203901
+sleep 2
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203901 | head -40
+date
+
+description: Close the published-video share dialog without republishing
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1498 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+closed share 3
+0 visible=false
+buttons=
+ 
+  
+  
+
+ Close
+
+====
+1 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+De Anima (materialiter) — Voice Memo 216
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Anyone with the video link can watch your video
+Public
+
+Everyone can watch your video
+
+Schedule
+
+Select a date to make your video public.
+
+Before you publish, check the following:
+Do kids appear in this video?
+Make sure you follow our policies to protect minors from harm, exploitation, bullying, and violations of labor law. Learn more
+Wed Dec  9 10:47:56 EST 2026
+
+```
+
+Command completed in 3067 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1499 assistant] (tool call Shell) command: curl -sL -A 'Mozilla/5.0' "https://www.youtube.com/watch?v=KNlHGDPU9MI" -o /tmp/yt216.html
+python3 - << 'PY'
+import re
+from pathlib import Path
+t=Path("/tmp/yt216.html").read_text(errors="replace")
+for k in ["playabilityStatus","isPrivate","isUnlisted","lengthSeconds"]:
+    m=re.search(r'"%s":("[^"]*"|true|false|\d+)'%k, t)
+    print(k, m.group(1) if m else "missing")
+m=re.search(r'"status":"([A-Z_]+)"', t)
+print("status", m.group(1) if m else "")
+PY
+OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/saveclose.js" << 'EOF'
+(function(){
+  var d=Array.from(document.querySelectorAll('ytcp-uploads-dialog')).find(x=>x.offsetParent);
+  if(!d) return 'no upload dialog';
+  var title=(d.innerText||"").split("\n")[0];
+  var c=Array.from(d.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>x.offsetParent && ((x.innerText||'').trim()==='Save and close' || (x.getAttribute('aria-label')||'')==='Save and close'));
+  if(!c.length) return 'no save and close title='+title;
+  c[0].click();
+  return 'clicked save and close title='+title;
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/saveclose.js" 1819203901
+sleep 3
+osascript "$OUT/peek.scpt" "$OUT/studio.js" 1819203901 | head -20
+date
+
+description: Close leftover YouTube 216 upload dialog safely
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1500 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+playabilityStatus missing
+isPrivate false
+isUnlisted false
+lengthSeconds "42"
+status OK
+clicked save and close title=De Anima (materialiter) — Voice Memo 216
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg
+Channel dashboard - YouTube Studio
+dialogs=1
+De Anima (materialiter) — Voice Memo 216
+Details
+Video elements
+Initial check
+Visibility
+Visibility
+Choose when to publish and who can see your video
+
+Save or publish
+
+Make your video public, unlisted, or private
+
+Private
+
+Only you and people you choose can watch your video
+
+Unlisted
+Wed Dec  9 10:48:05 EST 2026
+
+```
+
+Command completed in 4960 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1501 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+osascript "$OUT/peek.scpt" "$OUT/dlg.js" 1819203901 | awk '/visible=/{print} /buttons=/{print} /Video published/{print} /Voice Memo/{print}'
+date
+
+description: See which YouTube dialogs remain open
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1502 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+0 visible=false
+buttons=
+1 visible=true
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+De Anima (materialiter) — Voice Memo 216
+De Anima (materialiter) — Voice Memo 216
+2 visible=false
+buttons=Send Feedback | Save and close | Details | Video elements | Initial check | Visibility | Click to expand | Play | Mute | Settings | Full screen | Copy video link | Back | Back | Publish | Publish
+De Anima (materialiter) — Voice Memo 216
+De Anima (materialiter) — Voice Memo 216
+3 visible=false
+buttons=
+4 visible=false
+buttons=
+5 visible=true
+buttons=Close | WhatsApp | WhatsApp | Facebook | Facebook | X | X | Email | Email | Reddit | Reddit | Pinterest | Pinterest | LinkedIn | LinkedIn | HORIZONTAL_LIST_NEXT_LABEL | Copy video link | Promote | Promote | Close | Close
+Video published
+De Anima (materialiter) — Voice Memo 216
+6 visible=false
+buttons=Close | WhatsApp | WhatsApp | Facebook | Facebook | X | X | Email | Email | Reddit | Reddit | Pinterest | Pinterest | LinkedIn | LinkedIn | HORIZONTAL_LIST_NEXT_LABEL | Copy video link | Promote | Promote | Close | Close
+Video published
+De Anima (materialiter) — Voice Memo 216
+Wed Dec  9 10:48:08 EST 2026
+
+```
+
+Command completed in 545 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1503 assistant] (tool call Shell) command: osascript -e 'tell application "Google Chrome"
+  tell front window
+    set t to make new tab with properties {URL:"https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload"}
+    return id of t
+  end tell
+end tell'
+sleep 6
+date
+
+description: Open a new YouTube Studio tab for memo 218
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1504 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1819203917
+Wed Dec  9 10:48:17 EST 2026
+
+```
+
+Command completed in 6298 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1505 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-yt218-20261209
+cat > "$OUT/up.js" << 'EOF'
+(function(){
+  var b=document.body.innerText||"";
+  var files=Array.from(document.querySelectorAll('input[type=file]')).map(function(i){return (i.accept||'')+' files='+i.files.length;});
+  var btns=Array.from(document.querySelectorAll('button,[role=button],ytcp-button')).filter(x=>x.offsetParent).map(x=>(x.innerText||x.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ')).filter(Boolean);
+  return location.href+"\n"+document.title+"\nfiles="+files.join(" || ")+"\nbuttons="+btns.slice(0,30).join(" | ")+"\n218="+(b.indexOf("Voice Memo 218")>=0)+"\nTEXT\n"+b.slice(0,1600);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/up.js" 1819203917
+date
+
+description: Check new YouTube Studio upload page state
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1506 tool] (tool result Shell, 2316 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/videos/upload?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D
+Channel content - YouTube Studio
+files=
+buttons=Expand menu | Skip navigation | Skip navigation | Search | Help | Notifications | Ask Studio | Create | Create | Account | Settings | Send feedback | Date | Views | 30 | 30 | Navigate to the first page | Navigate to the previous page | Navigate to the next page
+218=false
+TEXT
+Channel content
+Skip navigation
+Ask Studio
+Create
+Your channel
+Edgar de la Cruz
+Dashboard
+Content
+Insights
+Community
+Languages
+Content detection
+Earn
+Customization
+Audio library
+Settings
+Send feedback
+Channel content
+Videos
+Shorts
+Live
+Posts
+Playlists
+Podcasts
+Courses
+Promotions
+Collaborations
+Ideas
+Video
+Notices
+Visibility
+Date
+Views
+Comments
+0:42
+De Anima (materialiter) — Voice Memo 216
+resplandeciente pureza belleza de luz azul rosada flor de jerez con cejas de amaranto El picho, el limpio, el pedacito, húmedo, la magia, el cuero azul dorado, otra con muy tensas y linas guardando charones, el lobo de Arez. Bueno, lloro de humo, ojos de llama, pero ella, antes, después, en cinco días. Voice memo, March 11, 2019.
+—
+Public
+Dec 9, 2026
+Published
+0
+0
+3:01
+Curb, My New Celsius ☕🇫🇷 — Episode 11 — The Florist
+Curb, My New Celsius ☕🇫🇷 — Episode 11 Edgar: Three paving stones from lost property, and we have arrived at a florist smelling entirely of roses. Francesca: Florist report. Forty buckets, one bell, and six Britons trying not to apologise to the flowers. Kyle: I apologised to a rose. It had a thorn and a very strong sense of boundaries. Brittany: One does not simply barge into a florist, darling. One enters as if the lilies had invited one personally. Eric: Friendly plan. We say bonjour, we ad
+—
+Public
+Dec 9, 2026
+Published
+0
+0
+0:11
+SOAP OPERA 📱🌙 — Episode 14 — "It's Wednesday morning — you were on that AI all night again!"
+SOAP OPERA 📱🌙 — Episode 14 — "I
+
+[1507 assistant] (tool call Shell) command: ls ~/tmp/vm-posts/vmb1-yt216-20261209
+# search for create/upload click scripts
+grep -l -i "Upload videos" ~/tmp/vm-posts/vmb1-yt216-20261209/* ~/tmp/vm-posts/vmb1-fb243-20261209/* 2>/dev/null || true
+echo '=== yt js ==='
+for f in yt.js ytdlg.js ytfiles.js ytupload.js; do echo "== $f"; cat ~/tmp/vm-posts/vmb1-fb243-20261209/$f; echo; done
+
+description: Find prior script that opened YouTube upload dialog
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1508 tool] (tool result Shell, 2721 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+
+EXCERPT>>>

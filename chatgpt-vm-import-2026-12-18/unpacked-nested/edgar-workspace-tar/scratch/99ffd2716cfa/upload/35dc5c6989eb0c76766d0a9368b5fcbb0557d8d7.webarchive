@@ -1,0 +1,496 @@
+bplist00�_WebMainResource�	
+_WebResourceFrameName^WebResourceURL_WebResourceTextEncodingName_WebResourceData_WebResourceMIMETypeP_file:///index.htmlUUTF-8O�5<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title></title>
+<meta name="Generator" content="Cocoa HTML Writer">
+<style type="text/css">
+p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.AppleSystemUIFont'}
+p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px '.AppleSystemUIFont'; min-height: 19.0px}
+span.s1 {font-family: 'UICTFontTextStyleBody'; font-weight: normal; font-style: normal; font-size: 14.00px}
+</style>
+</head>
+<body>
+<p class="p1"><span class="s1">Individual commands only. Routines are names that fire these; they are not extra commands.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"># OWNER INJECT → RELAY — ROUTINES + LANE_WAVE</span></p>
+<p class="p1"><span class="s1">issuedAtEt: 2026-09-04T20:26:00-0400</span></p>
+<p class="p1"><span class="s1">from: Owner</span></p>
+<p class="p1"><span class="s1">to: Grok Bot (Relay face)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">## ORDER</span></p>
+<p class="p1"><span class="s1">Day is flown by seven named routines. Each fires the IR lever. Not a DM.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">morning<span class="Apple-converted-space">  </span>FIRE lane-wave <span class="Apple-converted-space">    </span>STOP dirty|land-fail|decide</span></p>
+<p class="p1"><span class="s1">steer<span class="Apple-converted-space">    </span>FIRE lane-pulse<span class="Apple-converted-space">    </span>STOP stall|gate|join</span></p>
+<p class="p1"><span class="s1">decide <span class="Apple-converted-space">  </span>FIRE none<span class="Apple-converted-space">          </span>STOP Owner yes/no</span></p>
+<p class="p1"><span class="s1">wave <span class="Apple-converted-space">    </span>FIRE lane-wave <span class="Apple-converted-space">    </span>STOP land-rollup</span></p>
+<p class="p1"><span class="s1">pulse<span class="Apple-converted-space">    </span>FIRE stall-only<span class="Apple-converted-space">    </span>STOP stall|gate|green-claim|auth</span></p>
+<p class="p1"><span class="s1">join <span class="Apple-converted-space">    </span>FIRE lane-join <span class="Apple-converted-space">    </span>STOP mark-one + predicate</span></p>
+<p class="p1"><span class="s1">close<span class="Apple-converted-space">    </span>FIRE lane-pulse<span class="Apple-converted-space">    </span>STOP Owner close-day</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STANDING graph: nine coded TTYs, shared depends/unlocks, concurrent start, join on ExecutionReceipt.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Speak only stall | gate | green-claim | auth | the STOP line.</span></p>
+<p class="p1"><span class="s1">INJECTED ≠ DONE</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">## DO NOT</span></p>
+<p class="p1"><span class="s1">compose TTY · same-text broadcast · kernel inject · nine terminals · invent GREEN</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">This replaces the five-routine and seven-routine pastes. The day is eight named routines. Morning triad-fires first. `attest` is named and hourly. Dirty does not block triad-fire.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**Law:** Relay rouses. Roots attest. Mini-only GREEN (exact `M-A0` / `M-C0` / `M-G0`). Bare `A0/C0/G0` and Air never decide. INJECTED ≠ DONE. Same-text broadcast is a hard fail.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Last measure at close: Mini **GREEN**. That is not product GREEN. S13 still NOT_LIVE.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 morning</span></p>
+<p class="p1"><span class="s1">gbotar0 steer</span></p>
+<p class="p1"><span class="s1">gbotar0 decide</span></p>
+<p class="p1"><span class="s1">gbotar0 routine wave</span></p>
+<p class="p1"><span class="s1">gbotar0 pulse</span></p>
+<p class="p1"><span class="s1">gbotar0 join</span></p>
+<p class="p1"><span class="s1">gbotar0 attest</span></p>
+<p class="p1"><span class="s1">gbotar0 attest-hour</span></p>
+<p class="p1"><span class="s1">gbotar0 close</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">`gbotar0 wave` is still the assignment table. The 9-lane fire is `gbotar0 routine wave`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**Eight routines**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">| Name | Fires | STOP |</span></p>
+<p class="p1"><span class="s1">|---|---|---|</span></p>
+<p class="p1"><span class="s1">| `morning` | triad-fire A0/C0/G0 **then** lane-wave (commit wave if hop clean) | dirty · triad-land-fail · land-fail · decide |</span></p>
+<p class="p1"><span class="s1">| `steer` | lane-pulse (look) | stall · gate · join |</span></p>
+<p class="p1"><span class="s1">| `decide` | none until Owner yes | Owner yes/no |</span></p>
+<p class="p1"><span class="s1">| `wave` | lane-wave (9 coded TTYs) | land-rollup |</span></p>
+<p class="p1"><span class="s1">| `pulse` | stall-only re-inject | stall · gate · green-claim · auth |</span></p>
+<p class="p1"><span class="s1">| `join` | lane-join | mark one `cp=true` + predicate |</span></p>
+<p class="p1"><span class="s1">| `attest` | triad-fire A0/C0/G0 | GREEN · holdout · land-fail |</span></p>
+<p class="p1"><span class="s1">| `close` | lane-pulse then Owner `close-day` | Owner close-day |</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Hourly: `gbotar0 attest-hour` → launchd `com.gbotar0.aen-attest` every 3600s. Fires only if a LIVE triad pane or `caffeinate`. Inactive → skip, no escalate.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**morning** — boot, rouse Mini, then fire nine</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1.<span class="Apple-converted-space">  </span>caffeinate -s</span></p>
+<p class="p1"><span class="s1">2.<span class="Apple-converted-space">  </span>gbotar0 wf mcp start</span></p>
+<p class="p1"><span class="s1">3.<span class="Apple-converted-space">  </span>gbotar0 wf mcp status</span></p>
+<p class="p1"><span class="s1">4.<span class="Apple-converted-space">  </span>grok mcp doctor relay<span class="Apple-converted-space">          </span>Mini handshake ≠ Bot loaded</span></p>
+<p class="p1"><span class="s1">5.<span class="Apple-converted-space">  </span>gbotar0 wake</span></p>
+<p class="p1"><span class="s1">6.<span class="Apple-converted-space">  </span>gbotar0 measure</span></p>
+<p class="p1"><span class="s1">7.<span class="Apple-converted-space">  </span>gbotar0 summon</span></p>
+<p class="p1"><span class="s1">8.<span class="Apple-converted-space">  </span>gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">9.<span class="Apple-converted-space">  </span>gbotar0 play <span class="Apple-converted-space">                  </span>jump ≠ act</span></p>
+<p class="p1"><span class="s1">10. gbotar0 wf drain <span class="Apple-converted-space">              </span>no --unpark</span></p>
+<p class="p1"><span class="s1">11. git status --porcelain <span class="Apple-converted-space">        </span>dirty → wave packaged only</span></p>
+<p class="p1"><span class="s1">12. triad-fire A0/C0/G0<span class="Apple-converted-space">            </span>always; dirty does not block this</span></p>
+<p class="p1"><span class="s1">13. lane-wave<span class="Apple-converted-space">                      </span>commit if hop clean; else package</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STOP:</span></p>
+<p class="p1"><span class="s1">- dirty → wave packaged only. Do not `--unpark`. Triad-fire already ran.</span></p>
+<p class="p1"><span class="s1">- triad-land-fail → `attest`</span></p>
+<p class="p1"><span class="s1">- land-fail → `pulse`</span></p>
+<p class="p1"><span class="s1">- gated → `decide`</span></p>
+<p class="p1"><span class="s1">- holdout after a successful land → roots two-call `aen_attest`. Not GREEN yet.</span></p>
+<p class="p1"><span class="s1">- GREEN + land-rollup → silence. `pulse` later. `join` when a successor unlocks.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**attest** — Mini triad only</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. triad_status<span class="Apple-converted-space">                    </span>Mini-only. Ignore Air and bare A0/C0/G0</span></p>
+<p class="p1"><span class="s1">2. triad-fire A0/C0/G0 <span class="Apple-converted-space">            </span>three coded ATTEST TTYs. Not a DM</span></p>
+<p class="p1"><span class="s1">3. triad_status<span class="Apple-converted-space">                    </span>GREEN or holdout</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Hourly is the same fire with `--hourly`. Skip if inactive.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STOP:</span></p>
+<p class="p1"><span class="s1">- GREEN → silence</span></p>
+<p class="p1"><span class="s1">- holdout after land → in-flight. Roots attest. Relay does not.</span></p>
+<p class="p1"><span class="s1">- land-fail / same-text → re-rouse</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">NEVER: Relay attest · invent GREEN · wait on Air · LIVE · Path-1</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**steer** — mid-flight</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. gbotar0 measure</span></p>
+<p class="p1"><span class="s1">2. gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">3. gbotar0 wf status <span class="Apple-converted-space">              </span>ready[] is slack</span></p>
+<p class="p1"><span class="s1">4. gbotar0 play</span></p>
+<p class="p1"><span class="s1">5. gbotar0 wf drain</span></p>
+<p class="p1"><span class="s1">6. lane-pulse<span class="Apple-converted-space">                      </span>look. Do not re-narrate</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STOP: stall → `pulse` · gate → `decide` · successor ready → `join`</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**decide** — one executive gate</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. gbotar0 measure</span></p>
+<p class="p1"><span class="s1">2. gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">3. lane-pulse</span></p>
+<p class="p1"><span class="s1">4. Owner yes / no<span class="Apple-converted-space">                  </span>Bot waits</span></p>
+<p class="p1"><span class="s1">5. yes → gbotar0 wf approve &lt;id&gt; &amp;&amp; wf drain &amp;&amp; pulse</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">NEVER: Bot yes · LIVE · remint · Path-1 · lift HOLD</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**wave** — 9-lane automation. Not a DM. Not the assignment table.</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. gbotar0 measure</span></p>
+<p class="p1"><span class="s1">2. gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">3. gbotar0 play</span></p>
+<p class="p1"><span class="s1">4. lane-wave <span class="Apple-converted-space">                      </span>nine unique TTYs, shared DEPENDS/UNLOCKS</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STOP: land-rollup · land-fail → `pulse` · then `join`</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STANDING graph (concurrent start, join on ExecutionReceipt):</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">C0 BUILD <span class="Apple-converted-space">    </span>depends —<span class="Apple-converted-space">        </span>unlocks C1 C2 A1 A3</span></p>
+<p class="p1"><span class="s1">C1 CU<span class="Apple-converted-space">        </span>depends C0 <span class="Apple-converted-space">      </span>unlocks C0</span></p>
+<p class="p1"><span class="s1">C2 TEE <span class="Apple-converted-space">      </span>depends C0 <span class="Apple-converted-space">      </span>unlocks C0</span></p>
+<p class="p1"><span class="s1">A1 APORIA<span class="Apple-converted-space">    </span>depends C0 <span class="Apple-converted-space">      </span>unlocks A0</span></p>
+<p class="p1"><span class="s1">A3 REGEX <span class="Apple-converted-space">    </span>depends C0 <span class="Apple-converted-space">      </span>unlocks A0</span></p>
+<p class="p1"><span class="s1">A0 HANDOFF <span class="Apple-converted-space">  </span>depends A1+A3<span class="Apple-converted-space">    </span>unlocks G0</span></p>
+<p class="p1"><span class="s1">G0 FAN <span class="Apple-converted-space">      </span>depends A0 <span class="Apple-converted-space">      </span>unlocks G1 G4</span></p>
+<p class="p1"><span class="s1">G1 MIRROR<span class="Apple-converted-space">    </span>depends G0 <span class="Apple-converted-space">      </span>unlocks G0</span></p>
+<p class="p1"><span class="s1">G4 PEER<span class="Apple-converted-space">      </span>depends G0 <span class="Apple-converted-space">      </span>unlocks G0</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Silent: A2 C3 G2 G3. Same-text broadcast = fail.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**pulse** — low-maintenance loop</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. gbotar0 measure</span></p>
+<p class="p1"><span class="s1">2. gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">3. lane-pulse --repair <span class="Apple-converted-space">            </span>re-inject stalls only</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Speak only stall | gate | green-claim | auth. Silence if moving.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**join** — fan-in</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. gbotar0 measure</span></p>
+<p class="p1"><span class="s1">2. gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">3. gbotar0 play</span></p>
+<p class="p1"><span class="s1">4. lane-join</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">STOP → Owner marks **one** unlocked child `cp=true` and names the predicate. Then `pulse`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**close** — handoff</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">1. gbotar0 measure</span></p>
+<p class="p1"><span class="s1">2. gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">3. gbotar0 wf status</span></p>
+<p class="p1"><span class="s1">4. gbotar0 play</span></p>
+<p class="p1"><span class="s1">5. gbotar0 inboxes <span class="Apple-converted-space">                </span>glance only</span></p>
+<p class="p1"><span class="s1">6. lane-pulse</span></p>
+<p class="p1"><span class="s1">7. Owner: gbotar0 close-day</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Handoff = pulse classes + CP + dirty + HOLDs + Mini triad. Tomorrow opens with `morning`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**Paste into Relay**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">routine + triad_fire + lane_wave</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Morning triad-fires M-A0/M-C0/M-G0 first, then the 9-lane wave.</span></p>
+<p class="p1"><span class="s1">Dirty packages the wave only. It does not block triad-fire.</span></p>
+<p class="p1"><span class="s1">Attest is named and hourly. Relay rouses. Roots attest.</span></p>
+<p class="p1"><span class="s1">Mini-only GREEN. Air never makes NOT_GREEN.</span></p>
+<p class="p1"><span class="s1">INJECTED ≠ DONE</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">morning<span class="Apple-converted-space">  </span>FIRE triad-fire + lane-wave<span class="Apple-converted-space">  </span>STOP dirty|triad-land-fail|land-fail|decide</span></p>
+<p class="p1"><span class="s1">steer<span class="Apple-converted-space">    </span>FIRE lane-pulse <span class="Apple-converted-space">            </span>STOP stall|gate|join</span></p>
+<p class="p1"><span class="s1">decide <span class="Apple-converted-space">  </span>FIRE none <span class="Apple-converted-space">                  </span>STOP Owner yes/no</span></p>
+<p class="p1"><span class="s1">wave <span class="Apple-converted-space">    </span>FIRE lane-wave<span class="Apple-converted-space">              </span>STOP land-rollup</span></p>
+<p class="p1"><span class="s1">pulse<span class="Apple-converted-space">    </span>FIRE stall-only <span class="Apple-converted-space">            </span>STOP stall|gate|green-claim|auth</span></p>
+<p class="p1"><span class="s1">join <span class="Apple-converted-space">    </span>FIRE lane-join<span class="Apple-converted-space">              </span>STOP mark-one + predicate</span></p>
+<p class="p1"><span class="s1">attest <span class="Apple-converted-space">  </span>FIRE triad-fire A0/C0/G0<span class="Apple-converted-space">    </span>STOP GREEN|holdout|land-fail</span></p>
+<p class="p1"><span class="s1">hourly <span class="Apple-converted-space">  </span>attest-hour if LIVE triad or caffeinate; skip if inactive</span></p>
+<p class="p1"><span class="s1">close<span class="Apple-converted-space">    </span>FIRE lane-pulse <span class="Apple-converted-space">            </span>STOP Owner close-day</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Speak only stall | gate | green-claim | auth | holdout | land-fail | the STOP line.</span></p>
+<p class="p1"><span class="s1">DO NOT: compose TTY · same-text broadcast · kernel inject · Relay attest · invent GREEN</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">`receipts/OWNER_INJECT_RELAY_TRIAD_FIRE.20260904T2048ET.v1.md` <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">sha256 `b63bbd2a780a14b0d1adf035678aa144ac22dc32e588d7d892c6042539f0001a`</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Reload the Relay plugin so Bot sees `triad_fire` / `triad_status` / `lane_wave`. Name `morning` to rouse the triad and move the nine. Name `attest` to rouse Mini only.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**Law:** Relay rouses. Roots attest. Mini-only GREEN (`M-A0` / `M-C0` / `M-G0`). INJECTED ≠ DONE. `gbotar0 wave` is the assignment table. The 9-lane fire is `gbotar0 routine wave` or `gbotar0 lane-wave`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### Name a routine (Mac entry)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 morning</span></p>
+<p class="p1"><span class="s1">gbotar0 steer</span></p>
+<p class="p1"><span class="s1">gbotar0 decide</span></p>
+<p class="p1"><span class="s1">gbotar0 routine wave</span></p>
+<p class="p1"><span class="s1">gbotar0 pulse</span></p>
+<p class="p1"><span class="s1">gbotar0 join</span></p>
+<p class="p1"><span class="s1">gbotar0 attest</span></p>
+<p class="p1"><span class="s1">gbotar0 attest-hour</span></p>
+<p class="p1"><span class="s1">gbotar0 close</span></p>
+<p class="p1"><span class="s1">gbotar0 close-day</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Also: `gbotar0 routine` · `gbotar0 routine show &lt;name&gt;`</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### Every command those routines fire</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**morning**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">caffeinate -s</span></p>
+<p class="p1"><span class="s1">gbotar0 wf mcp start</span></p>
+<p class="p1"><span class="s1">gbotar0 wf mcp status</span></p>
+<p class="p1"><span class="s1">grok mcp doctor relay</span></p>
+<p class="p1"><span class="s1">gbotar0 wake</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 summon</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 play</span></p>
+<p class="p1"><span class="s1">gbotar0 wf drain</span></p>
+<p class="p1"><span class="s1">git -C "$WORKTREE" status --porcelain</span></p>
+<p class="p1"><span class="s1">gbotar0 triad-fire</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-wave</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Dirty packages the wave only. It does not block `triad-fire`. No `--unpark`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**attest**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 route triad-status</span></p>
+<p class="p1"><span class="s1">gbotar0 triad-fire</span></p>
+<p class="p1"><span class="s1">gbotar0 route triad-status</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**attest-hour** (launchd `com.gbotar0.aen-attest` every 3600s)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 triad-fire --hourly</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Skip if no LIVE triad pane and no `caffeinate`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**steer**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 wf status</span></p>
+<p class="p1"><span class="s1">gbotar0 play</span></p>
+<p class="p1"><span class="s1">gbotar0 wf drain</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**decide**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Owner yes:</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 wf approve &lt;wo_id&gt;</span></p>
+<p class="p1"><span class="s1">gbotar0 wf drain</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse --repair</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**wave** (`gbotar0 routine wave`)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 play</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-wave</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**pulse**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse --repair</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**join**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 play</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-join</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">**close**</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 wf status</span></p>
+<p class="p1"><span class="s1">gbotar0 play</span></p>
+<p class="p1"><span class="s1">gbotar0 inboxes</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse</span></p>
+<p class="p1"><span class="s1">gbotar0 close-day</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### IR / triad levers (standalone)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 triad-fire</span></p>
+<p class="p1"><span class="s1">gbotar0 triad-fire --hourly</span></p>
+<p class="p1"><span class="s1">gbotar0 triad-fire --dry-run</span></p>
+<p class="p1"><span class="s1">gbotar0 route triad-status</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-wave</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-wave --dry-run</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-wave --lanes A0,C0,…</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-pulse --repair</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-join</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-send &lt;CARD|LANE|PRED&gt;</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-send catalog</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-send &lt;CARD&gt; --dry-run</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-send &lt;CARD&gt; --lane A0</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-receipt</span></p>
+<p class="p1"><span class="s1">gbotar0 lane-receipt &lt;LANE|message_id&gt;</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Router aliases: `gbotar0 route &lt;same&gt;` · `gbotar0 router` · `gbotar0 ir`</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### Kernel (packets)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 wf cp</span></p>
+<p class="p1"><span class="s1">gbotar0 wf status</span></p>
+<p class="p1"><span class="s1">gbotar0 wf drain</span></p>
+<p class="p1"><span class="s1">gbotar0 wf approve &lt;wo_id&gt;</span></p>
+<p class="p1"><span class="s1">gbotar0 wf forward &lt;done_id&gt;</span></p>
+<p class="p1"><span class="s1">gbotar0 wf inject &lt;wo_id&gt;</span></p>
+<p class="p1"><span class="s1">gbotar0 wf inject &lt;wo_id&gt; --unpark</span></p>
+<p class="p1"><span class="s1">gbotar0 wf seed</span></p>
+<p class="p1"><span class="s1">gbotar0 wf mcp start</span></p>
+<p class="p1"><span class="s1">gbotar0 wf mcp status</span></p>
+<p class="p1"><span class="s1">gbotar0 wf mcp stop</span></p>
+<p class="p1"><span class="s1">gbotar0 wf mcp serve</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Bot may name: `wf cp` · `wf status` · `wf approve` (after Owner) · `wf drain` (no `--unpark`). <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">Bot may not name: `wf inject` · `--unpark` · `wf forward` · `wf seed`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### LOOK (face may name)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 measure</span></p>
+<p class="p1"><span class="s1">gbotar0 summon</span></p>
+<p class="p1"><span class="s1">gbotar0 play</span></p>
+<p class="p1"><span class="s1">gbotar0 next</span></p>
+<p class="p1"><span class="s1">gbotar0 jumps</span></p>
+<p class="p1"><span class="s1">gbotar0 go &lt;SECTOR&gt;</span></p>
+<p class="p1"><span class="s1">gbotar0 inboxes</span></p>
+<p class="p1"><span class="s1">gbotar0 relay</span></p>
+<p class="p1"><span class="s1">gbotar0 infra</span></p>
+<p class="p1"><span class="s1">gbotar0 fastmcp</span></p>
+<p class="p1"><span class="s1">gbotar0 remote</span></p>
+<p class="p1"><span class="s1">gbotar0 operating</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### Relay MCP tools (Bot calls these, not `gbotar0`)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">cp_status</span></p>
+<p class="p1"><span class="s1">wf_status</span></p>
+<p class="p1"><span class="s1">list_ready</span></p>
+<p class="p1"><span class="s1">approve_gate</span></p>
+<p class="p1"><span class="s1">measure_tree</span></p>
+<p class="p1"><span class="s1">lane_send</span></p>
+<p class="p1"><span class="s1">lane_receipt</span></p>
+<p class="p1"><span class="s1">lane_wave</span></p>
+<p class="p1"><span class="s1">lane_pulse</span></p>
+<p class="p1"><span class="s1">lane_join</span></p>
+<p class="p1"><span class="s1">triad_status</span></p>
+<p class="p1"><span class="s1">triad_fire</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Forbidden on that socket: `inject` · `write_forward` · `run_shell`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Reload the Relay plugin so Bot sees `triad_fire` / `triad_status` / `lane_wave`.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### Owner / Mac only</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">caffeinate -s</span></p>
+<p class="p1"><span class="s1">grok mcp doctor relay</span></p>
+<p class="p1"><span class="s1">git -C "$WORKTREE" status --porcelain</span></p>
+<p class="p1"><span class="s1">gbotar0 wake</span></p>
+<p class="p1"><span class="s1">gbotar0 close-day</span></p>
+<p class="p1"><span class="s1">launchctl bootstrap gui/$(id -u) config/launchd/com.gbotar0.aen-attest.plist</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Do not load `com.gbotar0.wf-drain.plist` until Owner asks.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">---</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">### Do not run as Bot / do not treat as fire</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p1"><span class="s1">gbotar0 wave <span class="Apple-converted-space">                </span>assignment table, not the 9-lane fire</span></p>
+<p class="p1"><span class="s1">gbotar0 wf inject … --unpark while dirty</span></p>
+<p class="p1"><span class="s1">gbotar0 route inject <span class="Apple-converted-space">        </span>name lane_send instead</span></p>
+<p class="p1"><span class="s1">dev agent task … <span class="Apple-converted-space">            </span>kernel already has the pointer</span></p>
+<p class="p1"><span class="s1">```</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">NEVER: Relay attest · invent GREEN · wait on Air · LIVE · remint · Path-1 · same-text DM · compose TTY.</span></p>
+</body>
+</html>
+Ytext/html    ( ? N l ~ � � � ���                           ��

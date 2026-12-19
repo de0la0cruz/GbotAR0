@@ -1,0 +1,32 @@
+<header class="hero"><div class="eyebrow">The journal</div><h1>{{ section.settings.title | escape | newline_to_br }}</h1><p class="lede">{{ section.settings.introduction | escape }}</p></header>
+{% assign journal = settings.reading_blog %}
+{% if journal != blank and journal.articles_count > 0 %}
+{% assign latest = journal.articles.first %}
+<div class="editorial-grid"><article class="post"><div class="meta">{{ latest.tags.first | default: 'Journal' | escape }} / {{ latest.published_at | date: '%B %d, %Y' }}</div><h2><a href="{{ latest.url }}">{{ latest.title | escape }}</a></h2><div class="byline">{{ latest.author | escape }}</div><div>{{ latest.content }}</div></article><aside class="side-note"><div class="eyebrow">A place to begin</div><h3>Think. Make.<br>Return.</h3><p>AGNG is an ongoing philosophical and creative practice by Edgar de la Cruz.</p><p>Read a note. Explore a project. Leave room for your own answer.</p>{% if settings.about_page != blank %}<a href="{{ settings.about_page.url }}">About the work →</a>{% endif %}</aside></div>
+<div class="section-head"><h2>More field notes</h2><a href="{{ journal.url }}">All entries →</a></div>{% for article in journal.articles offset: 1 limit: 4 %}{% render 'article-card', article: article %}{% endfor %}
+{% else %}<section class="reading"><h2>The journal is taking shape.</h2><p>New notes will appear here when they are published.</p>{% if request.design_mode %}<p class="small">Create a blog in Shopify, add the reviewed articles, then choose the blog under Theme settings → Journal.</p>{% endif %}</section>{% endif %}
+
+{% schema %}
+{
+  "name": "Journal home",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "A life,\nin progress."
+    },
+    {
+      "type": "text",
+      "id": "introduction",
+      "label": "Introduction",
+      "default": "Small observations. Open questions. Things worth making."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal home"
+    }
+  ]
+}
+{% endschema %}

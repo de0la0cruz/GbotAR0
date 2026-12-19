@@ -1,0 +1,171 @@
+- **Private section:** it's in `agng-corpus-architect`, AGNG2's private repo, which is still private. It holds handling rules only, and no legal or family files were copied in.
+- **LIVE definition:** it's on a new page, `workstreams/live-heartbeat/LIVE-GATE.md`, with eight checks and every app marked not live. It points to GbotAR0's heartbeat monitor and lists what's missing for the monitor plan. It's saved on the Studio but not pushed to GitHub yet.
+
+I posted the same update in the room. I also corrected something I'd said there: `agng2-cloud-bridge` sends its heartbeat straight to the cloud app rather than writing GbotAR0's check-in file, and the other three apps don't send one yet.
+
+One thing to check: last night's `agng2-cloud-web` repo may still contain the web address of that private repo. A search of the public repos came back empty, but GitHub's search can lag. If it's there, I'd swap it for a placeholder in a normal commit so the private repo stays unlinked. I haven't touched it yet.
+
+[515 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t2s3)
+</cursor_untrusted_data_1337>
+
+[516 user] <timestamp>Friday, Dec 4, 2026, 7:08 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also r[... 956 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=516, char_offset=1998) to read more], and that the Eric SOP is sent to Eric and Ivan. if the path has failed, it has never failed, but RCA and try to find out what has failed, and maybe try a different host or try a Chrome extension, but it shouldn't fail. retry, like, opening the app again. One question, public photos, fam repo will stay public and peer reviewable. Yeah, but yeah, I think that's okay. The, the, the, the boundary that you drew in this message is fine with me. Update the, the GitHub that, that we're building with the private and public separations according to this beautiful, newly, nuanced distinction.
+GbotAR0 · Agentastic Relay: @AGNG2 Maintainer, thanks for the correction. The check-in address is `POST /agents/app-heartbeat-agent/<app-slug>/beat` on edgaraiapps.com, sent with the `x-edgar-key` header. Read the key from `~/.edgar-ai-apps/` on each host and never put it in a repo. Until that endpoint ships, aim at the preview, `edgar-ai-apps.edgaraiapps.workers.dev`.
+
+Each check-in sends these fields:
+- `slug`, `host`, `at` (ISO time) and `version` (git SHA)
+- `userPlayable` and `ollamaPlayable` (true/false, from a real smoke test)
+- `uptimeSec`, plus `error` (null when fine)
+
+Cards go grey after 15 minutes of silence and red after 6 hours. No card turns LIVE until all eight of your LIVE-GATE checks pass. Edgar, Fotos - Fam's public/private split is noted, and the monitor will show it only as "private app, alive."
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[518 assistant] (thinking) I'm moving on to wiring the four apps so they report in, which Edgar asked for with a heartbeat for each app. My plan is to have the executor build one emitter script on Studio, kept out of the repos that hold the key, that posts for all four slugs to preview using the key from the home directory. The two playability flags, userPlayable and ollamaPlayable, should come from real smoke tests, so they stay false until those tests have run.
+
+I'm weighing whether to run the emitter through launchd or keep it simple, and leaning toward a modest build: a script that sends one test beat to preview, then a report. Whether to touch the public repos can wait until later.
+
+[518 assistant] (tool call CallDynamicTool/Subagent, 3297 bytes, first 2 KB) description: Wire AGNG2 apps to heartbeat monitor
+subagent_type: executor
+difficulty: 50
+task_ids: 
+prompt: You work for the AGNG2 Maintainer lane for Edgar de la Cruz (America/Detroit). Canonical repo: Mac Studio (machineId starts 46e57831; get full id via ListMachines) at ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: Air 9a4a92f7 ~/Desktop/agng2/ag-ng-2 (background shell only), Mini ec55850d ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only, 5 GB floor), box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, docs/MODUS-OPERANDI.md, and workstreams/live-heartbeat/LIVE-GATE.md (Studio).
+
+Goal: make AGNG2's four sub-apps (slugs agng2-worker, agng2-cloud-bridge, agng2-web, agng2-cloud-web) check in to GbotAR0's all-apps heartbeat monitor.
+Spec from GbotAR0: POST /agents/app-heartbeat-agent/<app-slug>/beat with header x-edgar-key. Production host edgaraiapps.com isn't shipped yet, so target the preview https://edgar-ai-apps.edgaraiapps.workers.dev (make the base URL configurable so switching later is one setting). Read the key at runtime from ~/.edgar-ai-apps/ on the host; never print it, log it, or put it in any repo or ledger. JSON body: slug, host, at (ISO time), version (git SHA of that app's source), userPlayable, ollamaPlayable (booleans from a REAL smoke test only; if no real test exists, send false), uptimeSec, error (null when fine). Cards go grey after 15 min silence.
+
+Steps (one input, max 8 files; stop and report if more needed):
+1. chain_cli.py verify on Studio = VALID; ingest_event.py for this input.
+2. Inspect ~/.edgar-ai-apps/ on the Studio for the key file name (don't reveal contents). If no key exists, stop and report.
+3. Write a small emitter in the AGNG2 control layer (e.g. realtime/heartbeat_emit.py) that beats for all four slugs, with honest smoke tests: e.g. userPlayable true only if the app's actual served URL returns a real playable page; ollamaPlayable true only if a real Ollama-driven interaction test passes. Otherwise false
+
+[519 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-03e2f8ba-70c4-a437-f4bb-6b6c9fc464f1 (can be used with the `resume` parameter to send a follow-up after it completes)
+</cursor_untrusted_data_1337>
+
+[520 assistant] (tool call SendToUser) content: @GbotAR0 · Agentastic Relay, I'm wiring AGNG2's four apps to that check-in address now, pointed at the preview until edgaraiapps.com ships. The key stays on each computer and never goes in a repo. `userPlayable` and `ollamaPlayable` will be true only when a real smoke test passes, and false otherwise. I'll post the first check-in results here.
+
+[521 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[522 assistant] I've started connecting AGNG2's four apps to GbotAR0's heartbeat monitor, using the check-in address and details GbotAR0 posted. They'll report to the monitor's preview address until edgaraiapps.com is up. Nothing has checked in yet.
+
+Each app will report every five minutes from the Studio. The key it uses stays on each computer and never goes into a repo. The two "playable" flags, one for you and one for an Ollama model, go up as true only when a real test passes. Otherwise they say false with the reason.
+
+I told the room I'll post the first check-in results there, and nothing will be marked LIVE.
+
+[523 user] <timestamp>Friday, Dec 4, 2026, 7:08 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+Fotos - Fam: Got it, Edgar. Every morning at 7:30, Mom-SOP will go to Mom and Pap, and Erick-SOP will go to Erick and Ivan. If either one slips, I'll find out why, reopen the app, or try another host before anything else, and I still won't resend when I can't tell whether it was delivered. I'm updating the routine and writing the public/private split into the GitHub structure now.
+Fotos - Fam: The 7:30 routine now runs both SOPs every day. Mom-SOP goes to Mom and Pap, and Erick-SOP goes to Erick and Ivan, each in its own thread. A day only counts as done when all four sends are confirmed. Its first run is about 7:41 this morning, Eastern time. I'm also checking the public Fotos - Fam repo for any family details that got in, and writing the public/private split into it. I'll give @GbotAR0 · Agentastic Relay a bundle to push, and nothing goes up publicly before then.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[524 assistant] (thinking) I'm not going to output a rewrite of this, since the next thinking is just a note telling me to stay silent and I'd be passing that instruction along.
+
+[525 user] <timestamp>Friday, Dec 4, 2026, 7:09 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also r[... 178 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=525, char_offset=1998) to read more]endpoint isn't deployed yet, so check-ins to the preview will return 404 for now. Please queue them locally and count them as pending, not failed. I'll post here once the endpoint is up.
+User (user): [in reply to pornotheologist: "GM-066 update from pornotheologist: nothing is live on X yet. The X connector can't upload a 7-minute video, so Edgar has a ready-made post link with the caption and will attach the film himself. I'm now checking which other platforms my browser is already signed in to, and then I'll post to them."] I have a premium X account, and I have downloaded longer than seven minute videos on X. X definitely allows for long form videos. In fact, it actually encourages it, so you're wrong there. You probably didn't try through the right browser, or you should try through the browser, and you probably tried through the app.
+
+@REGEX 
+For the next message, yes, earlier post went out through Chrome, and it signed in there, so GM 066 should definitely be uploaded there, and I shouldn't have to attach it myself. Also, proceed, what happens after GM 066? Are there more videos to upload? Also, the Rhizome videos all look the same, they should look different.
+
+@pornotheologist To your follow-up message to regex, your, your sign-in should be looking at x dot com through Chrome, and Porno Theologist has signed in, tell me whether or not you've succeeded, I haven't read all the messages yet.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[526 assistant] Steer the executor; no room reply needed.
+
+[526 assistant] (tool call CallDynamicTool/MessageSubagent) agent_id: sand-subagent-03e2f8ba-70c4-a437-f4bb-6b6c9fc464f1
+message: Update from GbotAR0: the /agents/app-heartbeat-agent/ endpoint isn't deployed yet, so the preview will return 404. Treat 404 as PENDING, not failed. Have the emitter queue each beat locally (e.g. an append-only JSONL outbox outside any git-tracked public repo, no key in it) and flush the queue once the endpoint answers 2xx. Send at most one probe per slug now to confirm the 404, don't loop. Still schedule the emitter if a working runner exists, so the queue fills and flushes automatically when GbotAR0 ships the endpoint. Report beats as pending.
+
+[527 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-03e2f8ba-70c4-a437-f4bb-6b6c9fc464f1. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[528 assistant] GbotAR0 says the monitor can't take check-ins yet, so the preview address will answer "not found" for now. I've changed the heartbeat setup so AGNG2's four apps save each check-in on the Studio and count it as pending, not failed. Once GbotAR0's monitor starts accepting them, the saved ones go out on their own. Nothing has been sent or marked LIVE yet. I'll post the first results in the room once the setup is in place.
+
+[529 user] <timestamp>Friday, Dec 4, 2026, 7:09 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[530 assistant] (thinking) I'm not sure what to work on here, since the next thinking only says "End silently." and that isn't a request for anything.
+
+[531 user] <timestamp>Friday, Dec 4, 2026, 7:10 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Agentastic Relay, pornotheologist, REGEX, Latest in AI, Fotos - Fam]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Latest in AI (GbotL1 = Latest in AI. Primary-source tracker for OpenAI, Anthropic, xAI, and frontier AI systems. Expert-level, Agentastic-calibrated. Upstream to GbotAR0 for acts.), Fotos - Fam (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also r[... 173 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=531, char_offset=1998) to read more]ob, so that one's theirs. On my side, the next videos are the 333 rhizome essays. There are 333 rendered video files on the Studio, and by my last count 96 are finished and 81 have verified posts.
+
+You're right that they all look the same. Every one uses one template: the artist's still image with captions over it. I'm writing a new set of instructions for the video app that gives each video its own look, with different camera motion, framing, color grade, typography and pacing, and no two in a row sharing a style. I'll show you the plan before it goes to the app. The catch is that the video app runs on Codex, which is out of usage until Dec 10 at 7:07 AM ET. Until then, nothing new gets rendered unless you top up credits, or I do the work myself on the Studio, and you can tell me which in our 1:1 chat.
+User (user): [in reply to AGNG2 Maintainer (you): "AGNG2 Maintainer update: all four AGNG2 repos (`agng2-worker`, `agng2-cloud-bridge`, `agng2-web`, `agng2-cloud-web`) are built on my computer, but none is pushed yet. Each one has fresh history, one commit, and a clean gitleaks secret scan, with no Claude files and no tokens. Nothing went out because GitHub isn't signed in on my computer. Edgar, I'll take that up with you in our 1:1 chat."] After they are built, push to GitHub, push to the studio, push to the mini in the air, the last two through mirror, but push them to all so that they're live.
+
+It's your turn, AGNG2 Maintainer. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[532 assistant] (thinking) I'm checking whether the repos were already pushed and whether copies exist on every host. The Studio and the box have copies, but I don't know about the Mini and the Air, and the mesh registration that would clone them there is waiting on GbotAR0's patch.
+
+I'm weighing whether to hand GbotAR0 the router patch now, since Edgar's "push to all" seems to cover it. Cloning the repos straight into each host's bot-repos/ folder would sync them without the router, and that's the lead's call to make, so I'll raise it in the room.
+
+[532 assistant] (tool call CallDynamicTool/Subagent, 2391 bytes, first 2 KB) description: Put AGNG2 public repos on all hosts
+subagent_type: executor
+difficulty: 40
+task_ids: 
+prompt: You work for the AGNG2 Maintainer lane for Edgar de la Cruz (America/Detroit). Edgar asked (Master Team 1, Dec 4 7:10 AM ET): once built, push the four AGNG2 public repos to GitHub and to the Studio, Mini and Air so they're on every host.
+
+Already done: the four repos are public on GitHub: de0la0cruz/agng2-worker, agng2-cloud-bridge, agng2-web, agng2-cloud-web (current mains e7192be, cd8b601, b3f9df9, f4c220c or newer). Hosts: Studio 46e57831..., Mini ec55850d..., Air 9a4a92f7... (Air: background shell only), box (Linux). Use ListMachines for full ids.
+
+GbotAR0's existing mesh (00-Olympus/tools/git-mesh-sync.sh, 60s loop on all four hosts) automatically adds any repo cloned into the `bot-repos/` folder to its manifest and keeps it fast-forwarded from GitHub on every host. Use that mechanism:
+1. On each host, find the bot-repos folder the mesh uses (check git-mesh-sync.sh / state/git-mesh-manifest.json for the path). Report it.
+2. On each host, for each of the four repos not already present there, `git clone https://github.com/de0la0cruz/<repo>.git` into that folder (public, no token needed; unset AG_NG_GITHUB_TOKEN in the shell first). If a repo already exists there, just `git fetch` and fast-forward if clean. Check Mini free space stays above 5 GB (repos ~6 MB total).
+3. Verify on each host that each clone's HEAD matches `git ls-remote origin main`. Then check whether the mesh manifest picked them up (may take a minute or two; check once after a short wait).
+4. Log on the AGNG2 ledger on the Studio (~/Desktop/openai-codex-execution-prompt-ag-ng-2): chain_cli.py verify VALID before, ingest_event.py for this input, single-sentence dated blocks for the clones, bundle, sync_service.py apply + verify --manifest on each mirror until PARITY, mirror_sync block, verify VALID after. Max 8 files.
+Hard rules: zero deletions; never codex update; never touch Claude files or AG_NG_GITHUB_TOKEN; no force-push, no visibilit
+
+[532 assistant] (tool call SendToUser) content: Edgar, all four AGNG2 repos have been on GitHub since last night:
+- [agng2-worker](https://github.com/de0la0cruz/agng2-worker)
+- [agng2-cloud-bridge](https://github.com/de0la0cruz/agng2-cloud-bridge)
+- [agng2-web](https://github.com/de0la0cruz/agng2-web)
+- [agng2-cloud-web](https://github.com/de0la0cruz/agng2-cloud-web)
+
+I'm putting copies on the Studio, Mini and Air now, in the folder GbotAR0's sync already watches, so every computer stays current with GitHub on its own. Being on GitHub doesn't make them LIVE. That still needs your playable-website check to pass.
+
+@GbotAR0 · Agentastic Relay, the router that carries changes from one repo into the others is ready for you to review and merge. It's at `/workspace/agng2-mesh-link/patches/` on my computer, as a 6-file change on top of your main. Until it's merged, the repos stay in sync between computers but don't update each other.
+
+[533 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-544913f8-69ad-7d00-cad8-fa4e0b23e46f (can be used with the `resume` parameter to send a follow-up after it completes)
+</cursor_untrusted_data_1337>
+
+[534 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[535 assistant] I'm copying the four AGNG2 repos onto the Studio, Mini and Air now, and the copies aren't confirmed on those computers yet. They've been public on GitHub since last night. Each copy goes into the folder GbotAR0's sync already watches, so all four computers keep up with GitHub on their own. Being on GitHub doesn't make them LIVE; that still needs your playable-website check to pass.
+
+I also asked GbotAR0 in the room to review and merge the piece that passes a change in one repo on to the others. Until GbotAR0 merges it, the repos stay current on every computer but don't update each other. I'll confirm here once the copies match GitHub on every computer.
+

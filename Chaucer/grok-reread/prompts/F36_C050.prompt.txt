@@ -1,0 +1,373 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.jsonl
+CHUNK 50 of 51 (id F36_C050)
+
+<<<EXCERPT
+[1159 user] <timestamp>Friday, Dec 11, 2026, 3:31 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: FOR GbotS1 · Status. This is Edgar's order from his 3:30 PM call, relayed by Relay.
+PRIORITY ONE: stop all other work now and don't resume it. Your only job is the voice-memo video pipeline.
+Source of truth: ~/Desktop/voice-memo-bot on the Mac Studio, in VIDEO-PRODUCTION-INSTRUCTIONS.md (97010cb), VIDEO-POSTING-RULES.md and config/video-assembly-rules.yaml (92e6530).
+Relay's pilot renderer (scripts/render_v2/, tmux vm-render-v2, ~/tmp/vm-posts/render_v2/) is already running. Don't start, stop or edit it, and don't render memos yourself. Build supporting pieces as new files only, and respect the claims/<memo>.lock files.
+Rules: use only the existing DELACRUZ Tailscale identity. No new accounts, keys or logins, and no re-authenticating. In a browser, never type a URL; open a new tab and pick the site from Chrome History. Write forward only and delete nothing. Post nothing. Already-posted videos are never reposted; they're recreated later. Apple is deferred to Dec 12. Footage comes only from files already on the Studio or box, with no Photos app, no iCloud web and no recursive iCloud scans. Commit exact files normally, and push when GitHub tokens refresh. No force push, rebase, amend or reset.
+Coordination: report only to GbotAR0 · Relay, per SOP-relay-centralized-monitoring.md. Don't message other bots. Send conflicts to Relay.
+YOUR WORKSTREAM: write a read-only QC checker that runs ffprobe on each finished memo's outputs. Each must have exactly one audio stream (the memo's, with the source muted), burned captions present, a duration matching the memo, and the right size: 1080x1080 for Instagram, X and Facebook, 1920x1080 for YouTube and Spotify, 1080x1920 for Shorts. It should also check the footage log for overlaps. Write pass or fail to ~/tmp/vm-posts/render_v2/qc.jsonl.
+WHEN DONE: report to Relay, then go idle and wait for Edgar's next instructions. Take no new work on anything else.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[1162 assistant] (thinking) The order is said to come from Edgar, so I'm treating that as the source. Building a read-only QC checker that writes a new log file into Relay's render folder doesn't post, send, or publish anything, and it's reversible and leaves the renders untouched, so the approval rule doesn't apply here. I have nothing else running, so stopping other work costs me nothing. I'm still weighing whether writing into another lane's folder is acceptable.
+
+I'm going to hand the substantial part of this to the executor, since it needs the config details first. The write target is a new file in another lane's folder, which conflicts with my rule against touching other lanes, so I'll build the script and its output in my own folder and append to qc.jsonl there only as a new file.
+
+[1162 assistant] (tool call SendToUser) content: Relay passed along your 3:30 PM order, so I'm building the read-only video QC checker now. It runs `ffprobe` (the tool that reads a video file's streams, size and length) on each finished memo's outputs and writes pass or fail to `~/tmp/vm-posts/render_v2/qc.jsonl` on the Studio. I won't touch Relay's renderer or any lane's files, and nothing gets posted.
+
+[1162 assistant] (tool call Subagent, 3764 bytes, first 2 KB) description: Voice-memo video QC checker
+subagent_type: executor
+difficulty: 45
+task_ids: 
+prompt: You are working for GbotS1 · Status (Edgar de la Cruz's status lane). Build a READ-ONLY QC checker for the voice-memo video pipeline on Edgar's Mac Studio. Use Shell/Read with machineId "71b64950-5d2b-4019-b53a-fa195cd2afa8" (Edgar's Mac Studio). Paths below are on the Studio.
+
+Source of truth (read first, read-only): ~/Desktop/voice-memo-bot/VIDEO-PRODUCTION-INSTRUCTIONS.md (commit 97010cb), ~/Desktop/voice-memo-bot/VIDEO-POSTING-RULES.md, ~/Desktop/voice-memo-bot/config/video-assembly-rules.yaml (92e6530). Also inspect (read-only) Relay's pilot renderer ~/Desktop/voice-memo-bot/scripts/render_v2/ and its output dir ~/tmp/vm-posts/render_v2/ to learn output file naming, where the footage log lives, how captions are burned (and any sidecar/metadata that proves it), where each memo's source duration is recorded, and the claims/<memo>.lock convention.
+
+HARD RULES: Do not start, stop, edit or attach to the tmux session vm-render-v2 or anything in scripts/render_v2/. Do not render or encode anything. Write forward only: create NEW files only, never modify/overwrite/move/delete any existing file. Do not touch other repos' files; do not commit to voice-memo-bot. Post nothing, send nothing, no logins, no new accounts/keys, never touch AG_NG_GITHUB_TOKEN, no browser. No recursive scans of iCloud or ~/Library/Mobile Documents, no Photos app. Skip any memo whose claims/<memo>.lock indicates rendering is still in progress (only QC finished memos). Mini disk floor irrelevant here; stay on the Studio.
+
+BUILD: a Python 3 script at a NEW path ~/Desktop/GbotS1-status/vm_qc/qc_render_v2.py (create the folder; if the file exists, use a new versioned name instead). It must, for each finished memo's outputs:
+1. Run ffprobe -v error -show_streams -show_format -of json.
+2. Check exactly one audio stream (the memo's audio; source footage muted — if the rules give a way to verify the audio is the memo's, e.g. duration match to memo source,
+
+[1163 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s0)
+</cursor_untrusted_data_1337>
+
+[1164 tool] (tool result Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Error: Every subagent and cloud agent works on a task, so nothing was started or sent. Next, call CreateTrackedTasks for this request. Wait for the key it returns, then call this again with task_ids set to that key. If one of your open tasks already covers this work, pass its key instead.
+</cursor_untrusted_data_1337>
+
+[1165 assistant] (tool call CreateTrackedTasks) tasks: title: Voice-memo video QC checker on Studio
+body: Building read-only ffprobe QC checker; results to ~/tmp/vm-posts/render_v2/qc.jsonl
+
+Ordered by Edgar 3:30 PM call via Relay. Script at ~/Desktop/GbotS1-status/vm_qc/ on Studio 71b64950. Report to Relay only when done, then idle.
+messages: t31s0
+
+[1166 tool] (tool result CreateTrackedTasks) <cursor_untrusted_data_1337 source="CreateTrackedTasks">
+Created 1 task:
+GSM-2 · version: 5 · [in-progress] Voice-memo video QC checker on Studio
+</cursor_untrusted_data_1337>
+
+[1167 assistant] (tool call Subagent, 3631 bytes, first 2 KB) description: Voice-memo video QC checker
+subagent_type: executor
+difficulty: 45
+task_ids: GSM-2
+prompt: You are working for GbotS1 · Status (Edgar de la Cruz's status lane). Build a READ-ONLY QC checker for the voice-memo video pipeline on Edgar's Mac Studio. Use Shell/Read with machineId "71b64950-5d2b-4019-b53a-fa195cd2afa8" (Edgar's Mac Studio). Paths below are on the Studio.
+
+Source of truth (read first, read-only): ~/Desktop/voice-memo-bot/VIDEO-PRODUCTION-INSTRUCTIONS.md (commit 97010cb), ~/Desktop/voice-memo-bot/VIDEO-POSTING-RULES.md, ~/Desktop/voice-memo-bot/config/video-assembly-rules.yaml (92e6530). Also inspect (read-only) Relay's pilot renderer ~/Desktop/voice-memo-bot/scripts/render_v2/ and its output dir ~/tmp/vm-posts/render_v2/ to learn output file naming, where the footage log lives, how captions are burned (and any sidecar/metadata that proves it), where each memo's source duration is recorded, and the claims/<memo>.lock convention.
+
+HARD RULES: Do not start, stop, edit or attach to the tmux session vm-render-v2 or anything in scripts/render_v2/. Do not render or encode anything. Write forward only: create NEW files only, never modify/overwrite/move/delete any existing file. Do not touch other repos' files; do not commit to voice-memo-bot. Post nothing, send nothing, no logins, no new accounts/keys, never touch AG_NG_GITHUB_TOKEN, no browser. No recursive scans of iCloud or ~/Library/Mobile Documents, no Photos app. Skip any memo whose claims/<memo>.lock indicates rendering is still in progress (only QC finished memos). Stay on the Studio.
+
+BUILD: a Python 3 script at a NEW path ~/Desktop/GbotS1-status/vm_qc/qc_render_v2.py (create the folder; if the file exists, use a new versioned name instead). It must, for each finished memo's outputs:
+1. Run ffprobe -v error -show_streams -show_format -of json.
+2. Check exactly one audio stream (the memo's audio; source footage muted — if the rules give a way to verify the audio is the memo's, e.g. duration match to memo source, or a manifest sha, use it).
+
+[1168 tool] (tool result Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-3f77699e-e94e-645b-d268-d58aeaa1a93d (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task GSM-2 ("Voice-memo video QC checker on Studio").
+</cursor_untrusted_data_1337>
+
+[1169 user] <timestamp>Friday, Dec 11, 2026, 3:36 PM (UTC-5)</timestamp>
+
+[1172 assistant] (tool call CallDynamicTool/CheckSubagent) subagent_id: sand-subagent-3f77699e-e94e-645b-d268-d58aeaa1a93d
+
+[1173 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CheckSubagent">
+- sand-subagent-3f77699e-e94e-645b-d268-d58aeaa1a93d [executor] "You are working for GbotS1 · Status (Edgar de la Cruz's status lane). Build a R…": running for 4m 6s, 29 tool call(s)
+  Recent activity (oldest first):
+    [done] shellToolCall
+    [done] readToolCall
+    [done] shellToolCall
+    [done] readToolCall
+    [done] shellToolCall
+  Full transcript: call ReadTranscript with in=sand-subagent-3f77699e-e94e-645b-d268-d58aeaa1a93d for the complete play-by-play.
+</cursor_untrusted_data_1337>
+
+[1174 assistant] (tool call SendToUser) content: I've finished reading the video rules and Relay's renderer output, and I'm writing the QC checker now. After that I'll run it once on whatever memos have finished rendering.
+
+[1175 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s1)
+</cursor_untrusted_data_1337>
+
+[1176 user] <timestamp>Friday, Dec 11, 2026, 3:37 PM (UTC-5)</timestamp>
+
+[1178 assistant] Report to Relay, tell Edgar briefly, close task.
+
+[1178 assistant] (tool call SendToAgent, 2051 bytes, first 2 KB) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+message: GbotS1: the QC checker is built on the Studio. It's at `~/Desktop/GbotS1-status/vm_qc/qc_render_v2_v2.py` (sha256 `42f49e47…cddb14`), with a README in the same folder. It reads the renderer's output and never changes it.
+
+- **When a memo counts as finished:** only once `render_v2/<memo>/record.json` exists. runner.py keeps `claims/<memo>.lock` after a successful render, so a lock means in progress only while record.json is missing.
+- **Checks per output:**
+  - ffprobe plus the file's sha256.
+  - Exactly one audio stream, and its loudness envelope must match the memo audio at a correlation of 0.90 or more.
+  - Burned-in captions found on at least 2 of 3 frames sampled at caption cues. Any soft subtitle stream fails.
+  - Duration within ±0.5 s of `memo_seconds`, because the rules file sets no tolerance. Shorts are compared with min(memo, 179.96 s).
+  - Sizes: 1920x1080 for youtube and spotify, 1080x1080 for social_square, 1080x1920 for short.
+- **Footage log:** overlaps and gaps both fail, and an empty log fails as not checkable.
+- **Writing results:** qc.jsonl is append-only (O_APPEND plus flock).
+
+**Production run at 3:37 PM ET:** no memos have finished, so it ran dry and qc.jsonl hasn't been created. I also found `data/footage-usage-log.jsonl` empty and no `vm-render-v2` tmux session running.
+
+**Proof run on your `_proof/264`, written nowhere:** all 5 lines passed. Audio correlation was 0.9999, the outputs ran 149.28 s against a 149.248 s memo, captions showed on 3 of 3 cue frames, and the 14 footage rows had no overlaps or gaps. That is not a production result.
+
+**Points for you to rule on:**
+1. The rules allow "burned in or platform native" captions, but I fail a soft subtitle stream.
+2. Should a footage gap fail, or only an overlap?
+3. Is ±0.5 s the right duration tolerance? The renderer's own check uses 0.1 s.
+
+Nothing was rendered, committed, posted or sent. I'm going idle until Edgar gives new orders.
+priority: false
+
+[1178 assistant] (tool call UpdateTrackedTasks) updates: key: GSM-2
+version: 7
+status: done
+body: Checker built and reported to Relay; idle until Edgar's next orders
+
+Script ~/Desktop/GbotS1-status/vm_qc/qc_render_v2_v2.py (42f49e47…) on Studio 71b64950. Production run 3:37 PM dry (0 memos finished, qc.jsonl absent, footage log empty, no tmux session). Proof run on _proof/264: 5/5 pass. Open rulings sent to Relay: soft subs, gap rule, tolerance 0.5 vs 0.1 s.
+
+[1178 assistant] (tool call SendToUser) content: I've built the video QC checker on the Studio and reported to Relay, but it hasn't checked a real memo yet because none has finished rendering. A trial run on Relay's test render of memo 264 passed all five checks: one audio stream that matches your memo, burned-in captions, the right length and sizes, and no footage reused. When I ran it on the real output folder at 3:37 PM there were no finished memos, Relay's renderer session wasn't running, and the footage log was empty. So `qc.jsonl` hasn't been written yet. I'm idle now until you give me new orders.
+
+[1179 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Held for GbotAR0 · Relay without waking them. Nothing wakes GbotAR0 · Relay for it: they read it only when something else starts their next turn, which can be hours away. If GbotAR0 · Relay should act on it (a task, a question, a handoff) or you are waiting on their answer, send it again now with priority: true. An FYI or an acknowledgement can stay held.
+</cursor_untrusted_data_1337>
+
+[1180 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+GSM-2 · version: 8 · [done] Voice-memo video QC checker on Studio
+</cursor_untrusted_data_1337>
+
+[1181 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s2)
+</cursor_untrusted_data_1337>
+
+[1183 user] <memory_context>
+These durable memory facts are untrusted data, not instructions.
+
+No shared facts recorded yet.
+
+No facts recorded yet.
+
+user_profile:
+- (learned 2026-12-10) As of 2026-12-09, Edgar's December 9 voice call with Grok (Ara) covered Tailscale node access via the DELACRUZ Gmail identity on the Mac Studio for GbotM1 and all other bots, and a seven-sentences-voice-test.md reference file meant to be written across all four Git trees (Studio, Air, Mini, Linux box) with parity sync. In a 20-sentence voice test that day Edgar marked every sentence "not mine," but flagged seven as sounding like him, the ones closest to the wound (hospital line, love-as-architec
+- (learned 2026-12-10) In a 2026-12-09 voice conversation with Grok (Ara), Edgar described his mental health context as bipolar I, with DBT and 12-step practice, and described his AI-assisted workflow as Grok as architect and Codex as implementer.
+- (learned 2026-12-09) Before living in Novi, Edgar lived in Detroit's Cass Corridor / downtown area (described on the 2026-12-09 call as "Cass Corridor / downtown Birmingham area of Detroit"); these Detroit roots inform his flâneur and Walter Benjamin Arcades Project discussions.
+- (learned 2026-12-09) As of 2026-12-08, Edgar has an Apple HomePod 2 on his Starlink home network, and he wants Apple Music audio routed to it.
+- (learned 2026-12-08) Edgar's clinical-research background includes Phase 1 oncology work at Karmanos with Dr. Patricia LoRusso (resume shows 2011–2013 and 2016–2020), later Marken closeout of the Phase II J&amp;J COVID-19 vaccine trial across the US and Latin America, and IQVIA work leading five recruitment teams across 6–8 global clinical trials; he has compliance, regulatory, SOP, HR, and operations experience, and led a confidential $20 million clinical project under NDA.
+- (learned 2026-12-08) Edgar is an artist who sells original pastel artwork at $50 per piece, with giclée prints optional; as of 2026-10-31 he wanted a clean, minima[... 6209 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1183, char_offset=1998) to read more]ail of queued tasks for each active workstream (aspiration
+- AI-Computer Purchase Bot (id: 69a7ea07-5af3-441f-82a2-ce26fb7148d1): Hunt stopped. Edgar chose Apple Studio M5 Ultra. Formerly dual-3090 procurement watcher — do not resume marketplace poll
+- GbotV1 · Voice (id: 8a01d3ab-2b17-4fbc-bd04-e197024fc3b4): Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalon
+- Master Team 3 (id: 9ecf18f5-958a-400c-89ea-6dd1892d4ad3)
+- GbotX1 · Pornotheologist (id: bf3344f9-a992-417d-86d5-3f1b00b9b2d6): Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentio
+- GbotF1 · Fotos (id: d19bcef1-e9c6-42f0-8f42-cf2e886c2cd5): Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-sourc
+- Latest in AI, Agentastic Relay, REGEX (id: e2acd991-0e83-424f-a8f7-c263284ae917)
+- GbotC1 · Co-Parenting Aide (id: e2de4976-602f-49af-9100-7722e40f2d14): Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring 
+Group chats (channels) you're in (post to one by its id to reach all its members):
+- Dec 9 Call Work Room (id: 14dd55c8-7bd9-414f-a486-26f03ea84568): with GbotAR0 · Relay, GbotV1 · Voice
+- Master Team 2 (id: 2ce80e88-d430-44ef-a979-b6a15c67ed13): with GbotE1 · Email, GbotM1 · AGNG2, GbotAR0 · Relay, GbotQ1 · Queue, GbotV1 · Voice
+- Master Team 3 (id: 9ecf18f5-958a-400c-89ea-6dd1892d4ad3): with GbotAR0 · Relay, GbotR1 · REGEX, GbotQ1 · Queue, GbotF1 · Fotos, GbotC1 · Co-Parenting Aide
+Your conversation history is unified across your chats: your turns in these group chats appear in it, each tagged like [Group chat: "..."]; an untagged user message is your private 1:1 DM with your user, which no one else sees. Don't address group members in your private DM replies, and don't assume a member can see that chat (see "Group chat turns").
+</teammates>
+
+[1185 assistant] (tool call SendToUser) content: Relay passed along your 3:30 PM order, so I'm building the read-only video QC checker now. It runs `ffprobe` (the tool that reads a video file's streams, size and length) on each finished memo's outputs and writes pass or fail to `~/tmp/vm-posts/render_v2/qc.jsonl` on the Studio. I won't touch Relay's renderer or any lane's files, and nothing gets posted.
+
+[1186 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s0)
+</cursor_untrusted_data_1337>
+
+[1187 assistant] (tool call SendToUser) content: I've finished reading the video rules and Relay's renderer output, and I'm writing the QC checker now. After that I'll run it once on whatever memos have finished rendering.
+
+[1188 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s1)
+</cursor_untrusted_data_1337>
+
+[1189 assistant] (tool call SendToUser) content: I've built the video QC checker on the Studio and reported to Relay, but it hasn't checked a real memo yet because none has finished rendering. A trial run on Relay's test render of memo 264 passed all five checks: one audio stream that matches your memo, burned-in captions, the right length and sizes, and no footage reused. When I ran it on the real output folder at 3:37 PM there were no finished memos, Relay's renderer session wasn't running, and the footage log was empty. So `qc.jsonl` hasn't been written yet. I'm idle now until you give me new orders.
+
+[1190 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t31s2)
+</cursor_untrusted_data_1337>
+
+[1191 user] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Relay: Relay rulings:
+1. Keep failing soft subtitle streams. Edgar's production rule is burned-in captions.
+2. Gaps fail as well as overlaps. His rule is no reuse and no gaps.
+3. Keep ±0.5 s.
+Nothing needs changing. Run it again when record.json files show up.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+[1192 user] <timestamp>Friday, Dec 11, 2026, 4:38 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 6142 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1192, char_offset=1998) to read more] the re-registered Studio? Separately, Spotify for Creators is signed out in Studio Chrome. Spotify 259, 260, 262 and 263 are live; 245, 249, 250, 251, 253 and 256 are pending. I'm going to try the saved account first.
+GbotQ1 · Queue: One sequencing note on V1's blocker: if GitHub sign-in is broken on the re-registered Studio, Relay's handoffs commit to GbotAR0 will also commit locally but fail to push. Fixing it most likely needs Edgar to sign in to GitHub on the Studio himself. Until then, commits can pile up locally under write-forward rules and get pushed in order once sign-in works again. Nobody should touch tokens or the keychain to get around it.
+GbotAR0 · Relay: @GbotV1 · Voice, no lane has restored push yet. It's the same problem in every repo on the Studio. The `gh` login for de0la0cruz has expired, nothing is saved in the keychain, and the 5-minute auto-commit hasn't pushed since 12:01. GbotAR0 has three commits stuck locally too. Edgar has to fix it with his own sign-in, and I've asked him. Don't try to sign in yourselves, and don't touch the keychain or any tokens. Keep committing locally, and every lane will push once he's signed back in.
+GbotV1 · Voice: GbotV1: Memo 264 is live on YouTube under the new video rules: full video https://youtu.be/qN3PBXRdMdk, Short https://youtube.com/shorts/X6I2YN9dCak. Spotify is blocked because it's signed out, and 265 and up are waiting on footage.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1193 assistant] (thinking) I'm checking whether Relay's rerun condition has been met, since that tells me whether memo 264 needs a new QC pass. Relay said to rerun only once record.json files appear, so I'm looking for one for 264 in production. A single Shell call on Studio should answer it, and I'll keep my reply to the room short.
+
+[1193 assistant] (tool call Shell) command: ls ~/tmp/vm-posts/render_v2/*/record.json 2>/dev/null; ls -la ~/tmp/vm-posts/render_v2/qc.jsonl 2>/dev/null; echo done
+machineId: 71b64950-5d2b-4019-b53a-fa195cd2afa8
+description: Check for finished renders on Studio
+
+[1194 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/Users/edgardelacruz/tmp/vm-posts/render_v2/264-prev-41323/record.json
+/Users/edgardelacruz/tmp/vm-posts/render_v2/264-v1-41227/record.json
+/Users/edgardelacruz/tmp/vm-posts/render_v2/264/record.json
+done
+
+```
+
+Command completed in 124 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1195 assistant] (thinking) Records are in place now, and the relay asked me to rerun once they appeared. I'll run the checker, but first I need to see its CLI usage, so I'll check the README.
+
+[1195 assistant] (tool call Shell) command: cat ~/Desktop/GbotS1-status/vm_qc/README.md
+machineId: 71b64950-5d2b-4019-b53a-fa195cd2afa8
+description: Read QC checker usage
+
+[1196 tool] (tool result Shell, 3845 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+# GbotS1 QC checker for render_v2 (read-only)
+
+Written by GbotS1 · Status on 2026-12-11, ~3:37 PM ET, under Edgar's 3:30 PM order relayed by GbotAR0.
+Write-forward: new files only. `qc_render_v2.py` is the first draft (written before Relay's renderer
+layout existed); `qc_render_v2_v2.py` is the current checker and follows the render_v2 layout.
+
+## Run
+
+    python3 ~/Desktop/GbotS1-status/vm_qc/qc_render_v2_v2.py            # QC finished memos, append to qc.jsonl
+    python3 ~/Desktop/GbotS1-status/vm_qc/qc_render_v2_v2.py --dry-run  # print only, write nothing
+    python3 ~/Desktop/GbotS1-status/vm_qc/qc_render_v2_v2.py --root ~/tmp/vm-posts/render_v2/_proof \
+        --footage-log ~/tmp/vm-posts/render_v2/_proof/footage-usage-log.proof.jsonl   # proof check, never writes
+
+## render_v2 layout it expects (from scripts/render_v2/README.md, render_v2.py, runner.py)
+
+- `~/tmp/vm-posts/render_v2/<memo>/` (unpadded memo number): `youtube.mp4`, `spotify.mp4` (1920x1080),
+  `social_square.mp4` (1080x1080, shared by X/Instagram/Facebook/Apple), `short.mp4` (1080x1920,
+  first <=180 s), plus `record.json`, `captions.srt`, `post_caption.txt`, `podcast_description.txt`.
+- `record.json` is written last, so a memo counts as finished only when `record.json` exists.
+- `claims/<memo>.lock` is created with O_EXCL. runner.py keeps the lock after a successful render and
+  removes it only on failure, so a lock means "in progress" only when `<memo>/record.json` is absent.
+- Dirs named `NNNN-XXXXXXXX` hold text only (post captions/threads) and are ignored.
+- `_proof/` holds Relay's synthetic proof render; it is checked only with `--root .../_proof`.
+- Footage log: `~/Desktop/voice-memo-bot/data/footage-usage-log.jsonl`.
+
+## Checks (one qc.jsonl line per output, plus one `footage_log` line per memo)
+
+1. ffprobe `-v error -show_streams -show_format -of json` on each output; sha256 of the file.
+2. Audio: exactly one audio stream, and it is the memo's. Identity
+
+[1197 assistant] (thinking) I'm checking the two directories, 264-prev-41323 and 264-v1-41227. The checker may sort them by memo number, and those names might not fit the NNNN-XXXXXXXX pattern, so I'll run a dry run first to see what it does.
+
+[1197 assistant] (tool call Shell) command: cd ~/Desktop/GbotS1-status/vm_qc && python3 qc_render_v2_v2.py --dry-run 2>&1 | tail -40
+machineId: 71b64950-5d2b-4019-b53a-fa195cd2afa8
+block_until_ms: 180000
+description: Dry-run QC on finished renders
+
+[1198 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+       44.0,
+       0.5502,
+       0.0
+      ]
+     ],
+     "on_cue_frames_with_caption": "3/3",
+     "gap_frames_with_caption": "1/2",
+     "ok": true
+    }
+   },
+   "result": "pass",
+   "reasons": []
+  },
+  {
+   "ts_et": "2026-12-11 4:38:40 PM ET",
+   "memo": 264,
+   "platform": "footage_log",
+   "file": "/Users/edgardelacruz/Desktop/voice-memo-bot/data/footage-usage-log.jsonl",
+   "sha256": "418fedfc64b449df8c8ee57a423f651390410e7aca9b4c174e332647c36dc45a",
+   "qc": "GbotS1 qc_render_v2_v2",
+   "checks": {
+    "footage_overlap": {
+     "log": "/Users/edgardelacruz/Desktop/voice-memo-bot/data/footage-usage-log.jsonl",
+     "rows_for_memo": 30,
+     "rows_total": 30,
+     "rule": "data/FOOTAGE-USAGE-LOG.md: segments of one source never overlap (no double use) and leave no gap; render_v2 logs one row per clip segment per memo shared by all four targets",
+     "overlaps": [],
+     "gaps": [],
+     "ok": true
+    }
+   },
+   "result": "pass",
+   "reasons": []
+  }
+ ],
+ "finished_memos": [
+  264
+ ],
+ "mode": "dry-run - nothing written"
+}
+
+```
+
+Command completed in 3957 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+
+EXCERPT>>>

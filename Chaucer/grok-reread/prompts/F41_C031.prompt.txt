@@ -1,0 +1,758 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 31 of 69 (id F41_C031)
+
+<<<EXCERPT
+[1281 assistant] (tool call Shell) command: osascript << 'EOF'
+tell application "Google Chrome"
+  set out to ""
+  repeat with w in windows
+    repeat with t in tabs of w
+      if (URL of t) contains "facebook.com" then set out to out & (id of t) & " " & (URL of t) & " | " & (title of t) & linefeed
+    end repeat
+  end repeat
+  return out
+end tell
+EOF
+date
+
+description: See which Facebook tabs are open now
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1282 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1819203852 https://www.facebook.com/ | (20+) Facebook
+1819203880 https://www.facebook.com/reel/1459467499185589 | (20+) Facebook
+1819203893 https://www.facebook.com/ | (20+) Facebook
+1819203897 https://www.facebook.com/edgar.delacruz.883432/reels/ | (20+) AntiGod NotGod Reels | Facebook
+
+Wed Dec  9 10:33:25 EST 2026
+
+```
+
+Command completed in 632 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1283 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+osascript "$OUT/peek.scpt" "$OUT/reloadreels.js" 1819203897
+sleep 10
+osascript "$OUT/peek.scpt" "$OUT/grid.js" 1819203897
+echo '=== text ==='
+osascript "$OUT/peek.scpt" "$OUT/reels.js" 1819203897 | head -40
+date
+
+description: Reload AntiGod reels and look for memo 243
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1284 tool] (tool result Shell, 2086 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ok
+https://www.facebook.com/reel/ || Reels |  || alt=
+https://www.facebook.com/reel/2826543657782882/ || Reel tile preview | 0 || alt=
+https://www.facebook.com/reel/1459467499185589/ || Reel tile preview | 0 || alt=
+https://www.facebook.com/reel/1979712913441387/ || Reel tile preview | 2 || alt=
+https://www.facebook.com/reel/1498638678816653/ || Reel tile preview | 3 || alt=
+https://www.facebook.com/reel/2322772688292081/ || Reel tile preview | 3 || alt=
+https://www.facebook.com/reel/1486197970271610/ || Reel tile preview | 4 || alt=
+https://www.facebook.com/reel/1181522931057787/ || Reel tile preview | 3 || alt=
+https://www.facebook.com/reel/29240617538942308/ || Reel tile preview | 2 || alt=
+https://www.facebook.com/reel/2366112184229290/ || Reel tile preview | 6 || alt=
+https://www.facebook.com/reel/2707107676409613/ || Reel tile preview | 8 || alt=
+=== text ===
+https://www.facebook.com/edgar.delacruz.883432/reels/
+(20+) AntiGod NotGod Reels | Facebook
+reels=11
+https://www.facebook.com/reel/
+https://www.facebook.com/reel/2826543657782882/
+https://www.facebook.com/reel/1459467499185589/
+https://www.facebook.com/reel/1979712913441387/
+https://www.facebook.com/reel/1498638678816653/
+https://www.facebook.com/reel/2322772688292081/
+https://www.facebook.com/reel/1486197970271610/
+https://www.facebook.com/reel/1181522931057787/
+https://www.facebook.com/reel/29240617538942308/
+https://www.facebook.com/reel/2366112184229290/
+https://www.facebook.com/reel/2707107676409613/
+---TEXT---
+ 
+4 Unread Chats
+4
+Number of unread notifications
+20+
+Edit cover photo
+Emotionless
+Drake
+Respect u? Y not lunch 🥗
+AntiGod NotGod 
+4.9K followers • 0 following
+Dashboard
+Edit
+Rhizombic pornotheologian. A life made of art is an art made of life. ‘Post-dad,’ in principle.
+Digital creator
+More
+All
+About
+Reels
+Photos
+Friends
+More
+Reels
+Create reel
+More
+Wed Dec  9 10:33:39 EST 2026
+
+```
+
+Command completed in 11246 ms.
+
+Shell state (cwd, env vars) persists for subsequen
+
+[1285 assistant] (tool call Shell) command: curl -sI -A 'facebookexternalhit/1.1' -L --max-time 25 'https://www.facebook.com/reel/2826543657782882' | head -20
+echo '=== body ==='
+curl -sL -A 'facebookexternalhit/1.1' --max-time 25 'https://www.facebook.com/reel/2826543657782882' -o /tmp/fb243.html
+wc -c /tmp/fb243.html
+python3 - << 'PY'
+from pathlib import Path
+import re, html
+t=Path("/tmp/fb243.html").read_text(errors="replace")
+for prop in ["og:title","og:description","og:url","og:type","og:video"]:
+    m=re.search(r'property="%s" content="([^"]*)"'%re.escape(prop), t)
+    if not m:
+        m=re.search(r'content="([^"]*)" property="%s"'%re.escape(prop), t)
+    print(prop, html.unescape(m.group(1))[:500] if m else "MISSING")
+print("stupid", "You need to be stupid" in t)
+print("may20", "May 20, 2019" in t)
+print("antigod", "AntiGod NotGod" in t)
+PY
+date
+
+description: Live-check the new Facebook reel caption
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1286 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+HTTP/2 200 
+vary: Accept-Encoding
+set-cookie: sb=13QZa3EYe83BsFCaA_lmQ4q1; expires=Thu, 13-Jan-2028 15:33:43 GMT; Max-Age=34560000; path=/; domain=.facebook.com; secure; httponly
+accept-ch-lifetime: 4838400
+accept-ch: viewport-width,dpr,Sec-CH-Prefers-Color-Scheme,Sec-CH-UA-Full-Version-List,Sec-CH-UA-Platform-Version,Sec-CH-UA-Model
+reporting-endpoints: coop_report="https://www.facebook.com/browser_reporting/coop/?minimize=0", coep_report="https://www.facebook.com/browser_reporting/coep/?minimize=0", default="https://www.facebook.com/ajax/comet_error_reports/?device_level=unknown&brsid=7717327903859947913&comet_app_key=15&cpp=C3&cv=1058136506&st=1796830423889", permissions_policy="https://www.facebook.com/ajax/browser_error_reports/"
+report-to: {"max_age":2592000,"endpoints":[{"url":"https:\/\/www.facebook.com\/browser_reporting\/coop\/?minimize=0"}],"group":"coop_report","include_subdomains":true}, {"max_age":86400,"endpoints":[{"url":"https:\/\/www.facebook.com\/browser_reporting\/coep\/?minimize=0"}],"group":"coep_report"}, {"max_age":259200,"endpoints":[{"url":"https:\/\/www.facebook.com\/ajax\/comet_error_reports\/?device_level=unknown&brsid=7717327903859947913&comet_app_key=15&cpp=C3&cv=1058136506&st=1796830423889"}]}, {"max_age":21600,"endpoints":[{"url":"https:\/\/www.facebook.com\/ajax\/browser_error_reports\/"}],"group":"permissions_policy"}
+content-security-policy-report-only: default-src blob: 'self' https://*.fbsbx.com *.facebook.com *.fbcdn.net *.facebook.net *.whatsapp.com *.whatsapp.net;script-src *.facebook.com *.fbcdn.net *.facebook.net 127.0.0.1:* 'nonce-MbbtqwZ4' blob: 'self' connect.facebook.net 'report-sample';style-src *.fbcdn.net data: *.facebook.com 'unsafe-inline';connect-src *.facebook.com facebook.com *.fbcdn.net *.facebook.net wss://*.facebook.com:* wss://*.whatsapp.com:* wss://*.fbcdn.net attachment.fbsbx.com ws://localhost:* blob: *.cdninstagram.co[... 4245 chars omitted; call ReadTranscript(in="8
+
+[1287 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+cat > "$OUT/open243.js" << 'EOF'
+location.href="https://www.facebook.com/reel/2826543657782882/";"ok"
+EOF
+osascript "$OUT/peek.scpt" "$OUT/open243.js" 1819203897
+sleep 6
+cat > "$OUT/play243.js" << 'EOF'
+(function(){
+  var vs=Array.from(document.querySelectorAll('video'));
+  vs.forEach(function(v){ try{ v.muted=true; v.play(); }catch(e){} });
+  var b=document.body.innerText||"";
+  return location.href+"\nvideos="+vs.length+"\n"+vs.map(function(v){return 't='+(v.currentTime||0).toFixed(2)+' d='+(v.duration||0).toFixed(2)+' paused='+v.paused+' w='+v.videoWidth+' h='+v.videoHeight;}).join("\n")+"\nstart="+(b.indexOf("You need to be stupid")>=0)+" date="+(b.indexOf("Voice memo, May 20, 2019")>=0)+" author="+(b.indexOf("AntiGod NotGod")>=0);
+})()
+EOF
+osascript "$OUT/peek.scpt" "$OUT/play243.js" 1819203897
+sleep 4
+osascript "$OUT/peek.scpt" "$OUT/play243.js" 1819203897
+date
+
+description: Play the live Facebook 243 reel and read duration
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1288 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ok
+https://www.facebook.com/reel/2826543657782882
+videos=2
+t=0.00 d=0.00 paused=false w=0 h=0
+t=0.00 d=0.00 paused=false w=0 h=0
+start=true date=false author=true
+https://www.facebook.com/reel/2826543657782882
+videos=2
+t=0.00 d=0.00 paused=false w=0 h=0
+t=0.00 d=0.00 paused=false w=0 h=0
+start=true date=false author=true
+Wed Dec  9 10:34:01 EST 2026
+
+```
+
+Command completed in 11206 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1289 assistant] (tool call Shell) command: OUT=~/tmp/vm-posts/vmb1-fb243-20261209
+osascript << 'EOF'
+tell application "Google Chrome"
+  repeat with w in windows
+    set i to 0
+    repeat with t in tabs of w
+      set i to i + 1
+      if (id of t as text) is "1819203897" then
+        set active tab index of w to i
+        return URL of t
+      end if
+    end repeat
+  end repeat
+end tell
+EOF
+sleep 3
+screencapture -x "$OUT/reel243.png"
+osascript "$OUT/peek.scpt" "$OUT/play243.js" 1819203897
+date
+
+description: Screenshot the live Facebook 243 reel
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1290 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+https://www.facebook.com/reel/2826543657782882
+https://www.facebook.com/reel/2826543657782882
+videos=2
+t=3.26 d=27.65 paused=false w=360 h=360
+t=3.26 d=11.54 paused=false w=360 h=640
+start=true date=false author=true
+Wed Dec  9 10:34:09 EST 2026
+
+```
+
+Command completed in 3979 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1291 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/reel243.png
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1292 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Read image file: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209/reel243.png
+</cursor_untrusted_data_1337>
+
+[1293 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+lines=p.read_text().splitlines()
+print("rows", len(lines), "size", p.stat().st_size)
+for line in lines[-6:]:
+    o=json.loads(line)
+    print(json.dumps({k:o.get(k) for k in ("ts_et","event","memo","platform","url","permalink","status","driver","run_id")}, ensure_ascii=False))
+print("--- keys of last posted ---")
+for line in reversed(lines):
+    o=json.loads(line)
+    if o.get("event")=="posted" and o.get("memo")==241:
+        print(sorted(o.keys()))
+        print(json.dumps(o, ensure_ascii=False)[:2000])
+        break
+PY
+echo '=== docs audit tail ==='
+tail -8 ~/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md
+echo '=== results tail ==='
+tail -2 ~/Desktop/AGNG-Posting/state/results.jsonl | cut -c1-300
+ls -la ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl ~/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md
+git -C ~/Desktop/voice-memo-bot status --short | head -30
+date
+
+description: Inspect ledger format before appending Facebook 243
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1294 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+rows 2134 size 1568945
+{"ts_et": "2026-12-08 2:35 PM ET", "event": "posted", "memo": 238, "platform": "facebook", "url": "https://www.facebook.com/reel/2161868861361997", "permalink": null, "status": null, "driver": "claude_in_chrome", "run_id": "20261208T072047-vm238-facebook"}
+{"ts_et": "2026-12-08 2:35 PM ET", "event": "posted", "memo": 235, "platform": "instagram_pure_atheologist", "url": "https://www.instagram.com/reel/Dgsw83_M5Gp/", "permalink": null, "status": null, "driver": "claude_in_chrome", "run_id": "20261208T130212-vm235-instagram_pure_atheologist"}
+{"ts_et": "2026-12-08 2:37 PM ET", "event": "posted", "memo": 239, "platform": "x", "url": "https://x.com/pornotheologist/status/2130386118180765716", "permalink": null, "status": null, "driver": "claude_in_chrome", "run_id": "20261208T130204-vm239-x"}
+{"ts_et": "2026-12-08 2:37 PM ET", "event": "posted", "memo": 215, "platform": "youtube", "url": "https://youtu.be/VknTUvkcYzw", "permalink": null, "status": null, "driver": "youtube_studio_ext", "run_id": "20261208T130150-vm215-youtube"}
+{"ts_et": "2026-12-09 10:16 AM ET", "event": "posted", "memo": 239, "platform": "facebook", "url": "https://www.facebook.com/reel/1979712913441387", "permalink": null, "status": null, "driver": "chrome_applescript_gbot", "run_id": "20261209T101550-vm239-facebook"}
+{"ts_et": "2026-12-09 10:24 AM ET", "event": "posted", "memo": 241, "platform": "facebook", "url": "https://www.facebook.com/reel/1459467499185589", "permalink": null, "status": null, "driver": "chrome_applescript_gbot", "run_id": "20261209T102402-vm241-facebook"}
+--- keys of last posted ---
+['driver', 'event', 'memo', 'note', 'photo_note', 'photo_theme', 'photo_uuid', 'platform', 'posted_from', 'run_id', 'source_audio', 'ts_et', 'url', 'video_built_et', 'video_bytes', 'video_path', 'video_source']
+{"ts_et": "2026-12-09 10:24 AM ET", "event": "posted", "memo": 241, "platform": "faceboo[... 3567 chars omitted; call ReadTranscript(in="8
+
+[1295 assistant] (tool call Shell) command: python3 - << 'PY'
+import json, datetime
+from pathlib import Path
+home=Path.home()
+audit=home/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+md=home/"Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md"
+results=home/"Desktop/AGNG-Posting/state/results.jsonl"
+run100=home/"tmp/vm-posts/vmb-run-20261205/run100.jsonl"
+
+def has243fb(path, textkey=False):
+    t=path.read_text()
+    if "2826543657782882" in t:
+        return True
+    for line in t.splitlines():
+        if '"memo": 243' in line and '"facebook"' in line and '"posted"' in line:
+            return True
+        if "memo 243 · facebook" in line:
+            return True
+    return False
+
+for p in (audit, md, results, run100):
+    print(p, "exists", p.exists(), "has243fb", has243fb(p), "mtime", datetime.datetime.fromtimestamp(p.stat().st_mtime))
+
+# last results row full keys
+last=json.loads(results.read_text().splitlines()[-1])
+print("results keys", sorted(last.keys()))
+print(json.dumps(last, ensure_ascii=False)[:1800])
+PY
+date
+
+description: Check ledgers before appending Facebook 243
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1296 tool] (tool result Shell, 2209 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/Users/edgardelacruz/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl exists True has243fb False mtime 2026-12-09 10:24:02.511033
+/Users/edgardelacruz/Desktop/voice-memo-bot/docs/VM-POSTING-AUDIT.md exists True has243fb False mtime 2026-12-09 10:24:02.511323
+/Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl exists True has243fb False mtime 2026-12-09 10:24:02.509661
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl exists True has243fb False mtime 2026-12-09 10:24:12.831350
+results keys ['account', 'adapter', 'host', 'item', 'note', 'permalink', 'platform', 'provenance', 'run_id', 'status', 'ts', 'ts_et']
+{"item": "vm241", "platform": "facebook", "account": "AntiGod NotGod", "ts": "2026-12-09T15:24:02+00:00", "ts_et": "Wed Dec 09, 10:24 AM ET", "host": "studio", "run_id": "20261209T102402-vm241-facebook", "adapter": "chrome_applescript_gbot", "status": "POSTED", "permalink": "https://www.facebook.com/reel/1459467499185589", "note": "posted 2026-12-09 10:22 AM ET click (outside quiet windows, 8+ min after FB 239) via AppleScript-driven Edgar's Google Chrome (Default profile, AntiGod NotGod), Edgar's voice-call retry ask; packed fresh video pack-20261209-vmb1 sha256 ea984984...fa96; reel plays (time advanced, 25.6 s) on live page; caption first/last words and 'Voice memo, May 10, 2019.' verified; one reel for 241 in page Reels grid", "provenance": {"posted_from": "Mac Studio · adapter chrome_applescript_gbot", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook/vm241_facebook_fresh.mp4", "video_source": "other: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/vm241-facebook", "video_bytes": 804745, "video_built_et": "2026-12-08 1:02 PM ET", "photo_uuid": "44E07929-97F9-4155-9331-D0BB3A01EE5A", "source_audio": "Voice Memos: 20190510 184230-A3F39424.m4a", "photo_theme": "art", "photo_note": "fresh never-used thematic photo for this post (theme art); audio copied from the pack v
+
+[1297 assistant] (tool call Shell, 3387 bytes, first 2 KB) command: python3 - << 'PY'
+import json, datetime
+from pathlib import Path
+home=Path.home()
+now=datetime.datetime.now()
+ts_et=now.strftime("%Y-%m-%d %-I:%M %p ET")
+ts_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+run_id=now.strftime("%Y%m%dT%H%M%S")+"-vm243-facebook"
+url="https://www.facebook.com/reel/2826543657782882"
+video=str(home/"tmp/vm-posts/vmb1-fb243-20261209/vm243_facebook_fresh.mp4")
+prov={
+  "posted_from": "Mac Studio · adapter chrome_applescript_gbot",
+  "video_path": video,
+  "video_source": "other: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209",
+  "video_bytes": 1731328,
+  "video_built_et": "2026-12-09 10:29 AM ET",
+  "photo_uuid": "2C2F0BD2-E13F-4048-88C5-0354794DDF3A",
+  "source_audio": "Voice Memos: 20190520 192242-AC47AE7F.m4a",
+  "photo_theme": "art",
+  "photo_note": "fresh never-used thematic photo for this post (theme art); audio copied from the pack video"
+}
+audit_row={
+  "ts_et": ts_et,
+  "event": "posted",
+  "memo": 243,
+  "platform": "facebook",
+  "url": url,
+  "run_id": run_id,
+  "driver": "chrome_applescript_gbot",
+  "note": "posted 2026-12-09 10:32 AM ET click via AppleScript-driven Edgar's Google Chrome (Default profile, AntiGod NotGod); fresh Facebook render in vmb1-fb243-20261209 sha256 9c38a7e147e9aeeb71eb8fbf06f534354d337e54bf5136b2f83170a7895640dc; live reel plays, duration 27.65 s; caption and 'Voice memo, May 20, 2019.' verified on AntiGod NotGod; newest reel on the page Reels grid",
+  **prov,
+}
+md_line=f"- {ts_et} · memo 243 · facebook · {url} · posted from: Mac Studio · adapter chrome_applescript_gbot · video: {video} (other: /Users/edgardelacruz/tmp/vm-posts/vmb1-fb243-20261209)\n"
+result={
+  "item": "vm243",
+  "platform": "facebook",
+  "account": "AntiGod NotGod",
+  "ts": ts_utc,
+  "ts_et": now.strftime("%a %b %d, %-I:%M %p ET"),
+  "host": "studio",
+  "run_id": run_id,
+  "adapter": "chrome_applescript_gbot",
+  "status": "POSTED",
+  "permalink": url,
+  "note": audit_row["note"],
+  "provenance": prov,
+}
+audit=home/"Desktop/voice-m
+
+[1298 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+appended 2026-12-09 10:34 AM ET 20261209T103431-vm243-facebook
+vm-posting-audit.jsonl 1570112 has True
+VM-POSTING-AUDIT.md 486556 has True
+results.jsonl 417025 has True
+run100.jsonl 1652203 has True
+audit rows 2135
+Wed Dec  9 10:34:31 EST 2026
+
+```
+
+Command completed in 108 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1299 assistant] (tool call Shell) command: git -C ~/Desktop/voice-memo-bot status --short
+echo '=== diff stat ==='
+git -C ~/Desktop/voice-memo-bot diff --stat -- data/vm-posting-audit.jsonl docs/VM-POSTING-AUDIT.md
+echo '=== is results in repo? ==='
+git -C ~/Desktop/AGNG-Posting status --short 2>/dev/null | head
+git -C ~/Desktop/voice-memo-bot log -3 --format='%h %ci %s'
+# confirm appended lines only
+git -C ~/Desktop/voice-memo-bot diff -- data/vm-posting-audit.jsonl | awk 'BEGIN{a=0;d=0} /^\+[^+]/{a++} /^-[^-]/{d++} END{print "audit added",a,"removed",d}'
+git -C ~/Desktop/voice-memo-bot diff -- docs/VM-POSTING-AUDIT.md | awk 'BEGIN{a=0;d=0} /^\+[^+]/{a++} /^-[^-]/{d++} END{print "md added",a,"removed",d}'
+
+description: Confirm ledger changes are append-only
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1300 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ M data/podcast-upload-status.json
+ M data/vm-photo-ledger.jsonl
+ M data/vm-posting-audit.jsonl
+ M docs/VM-PHOTO-LEDGER.md
+ M docs/VM-POSTING-AUDIT.md
+ M ledger/ollama-steer.jsonl
+?? out-review/
+=== diff stat ===
+ data/vm-posting-audit.jsonl | 1 +
+ docs/VM-POSTING-AUDIT.md    | 1 +
+ 2 files changed, 2 insertions(+)
+=== is results in repo? ===
+ M agng_dispatch.py
+ M config/hosts.json
+?? agng_dispatch.py.orig-20261205T1211-bsky401
+?? hooks/chrome_ae.py
+?? hooks/chrome_pid8670_v1.py
+?? hooks/chrome_pid8670_v2.py
+?? hooks/chrome_pid8670_v2.py.orig-20261205T1035
+?? hooks/chrome_pid8670_v2.py.orig-20261205T1209-applicationpid
+?? hooks/grok_exec_shim.py
+?? hooks/grok_exec_shim_v2.py
+c564b96 2026-12-09 10:24:03 -0500 Merge branch 'main' of https://github.com/de0la0cruz/voice-memo-bot
+569e5c5 2026-12-09 10:24:02 -0500 post: vm241 facebook live (append-only, run100)
+88462de 2026-12-09 10:16:12 -0500 cosmos: real-time ledger entry (cosmos_rt, 2026-12-09 10:16 ET) [Edgar 2026-12-04 8:19 PM ET]
+audit added 1 removed 0
+md added 1 removed 0
+
+```
+
+Command completed in 146 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1301 assistant] (tool call Shell) command: git -C ~/Desktop/voice-memo-bot add -- data/vm-posting-audit.jsonl docs/VM-POSTING-AUDIT.md
+git -C ~/Desktop/voice-memo-bot diff --cached --stat
+git -C ~/Desktop/voice-memo-bot commit -m "post: vm243 facebook live (append-only)"
+git -C ~/Desktop/voice-memo-bot status --short
+git -C ~/Desktop/voice-memo-bot push origin HEAD
+git -C ~/Desktop/voice-memo-bot log -1 --format='%h %ci %s'
+
+description: Commit and push Facebook 243 ledger append
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1302 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ data/vm-posting-audit.jsonl | 1 +
+ docs/VM-POSTING-AUDIT.md    | 1 +
+ 2 files changed, 2 insertions(+)
+[main 7f18639] post: vm243 facebook live (append-only)
+ Committer: Edgar de la Cruz <edgardelacruz@Edgars-Mac-Studio.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 2 insertions(+)
+ M data/podcast-upload-status.json
+ M data/vm-photo-ledger.jsonl
+ M docs/VM-PHOTO-LEDGER.md
+ M ledger/ollama-steer.jsonl
+?? out-review/
+To https://github.com/de0la0cruz/voice-memo-bot.git
+ ! [rejected]        HEAD -> main (fetch first)
+error: failed to push some refs to 'https://github.com/de0la0cruz/voice-memo-bot.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+7f18639 2026-12-09 10:34:43 -0500 post: vm243 facebook live (append-only)
+
+```
+
+Command completed in 806 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1303 assistant] (tool call Shell) command: git -C ~/Desktop/voice-memo-bot fetch origin
+git -C ~/Desktop/voice-memo-bot log --oneline HEAD..origin/main
+echo '=== local only ==='
+git -C ~/Desktop/voice-memo-bot log --oneline origin/main..HEAD
+echo '=== remote files ==='
+git -C ~/Desktop/voice-memo-bot diff --stat HEAD...origin/main | tail -20
+
+description: See why the ledger push was rejected
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1304 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+From https://github.com/de0la0cruz/voice-memo-bot
+   c564b96..cd128e3  main       -> origin/main
+cd128e3 cosmos: real-time ledger entry (cosmos_rt, 2026-12-09 10:24 ET) [Edgar 2026-12-04 8:19 PM ET]
+=== local only ===
+7f18639 post: vm243 facebook live (append-only)
+=== remote files ===
+ ledger/cosmos_chain.jsonl | 2 ++
+ 1 file changed, 2 insertions(+)
+
+```
+
+Command completed in 661 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1305 assistant] (tool call Shell) command: git -C ~/Desktop/voice-memo-bot merge --no-edit origin/main
+git -C ~/Desktop/voice-memo-bot push origin HEAD
+git -C ~/Desktop/voice-memo-bot log -3 --format='%h %ci %s'
+git -C ~/Desktop/voice-memo-bot status -sb | head
+# confirm 243 still in ledger
+tail -1 ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl | cut -c1-240
+
+description: Merge remote ledger commit and push Facebook 243
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1306 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Merge made by the 'ort' strategy.
+ ledger/cosmos_chain.jsonl | 2 ++
+ 1 file changed, 2 insertions(+)
+To https://github.com/de0la0cruz/voice-memo-bot.git
+   cd128e3..faa9d76  HEAD -> main
+faa9d76 2026-12-09 10:34:52 -0500 Merge remote-tracking branch 'origin/main'
+7f18639 2026-12-09 10:34:43 -0500 post: vm243 facebook live (append-only)
+cd128e3 2026-12-09 10:24:09 -0500 cosmos: real-time ledger entry (cosmos_rt, 2026-12-09 10:24 ET) [Edgar 2026-12-04 8:19 PM ET]
+## main...origin/main
+ M data/podcast-upload-status.json
+ M data/vm-photo-ledger.jsonl
+ M docs/VM-PHOTO-LEDGER.md
+ M ledger/ollama-steer.jsonl
+?? out-review/
+{"ts_et": "2026-12-09 10:34 AM ET", "event": "posted", "memo": 243, "platform": "facebook", "url": "https://www.facebook.com/reel/2826543657782882", "run_id": "20261209T103431-vm243-facebook", "driver": "chrome_applescript_gbot", "note": "p
+
+```
+
+Command completed in 2528 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1307 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+from collections import defaultdict
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+posted=defaultdict(set)
+for line in p.read_text().splitlines():
+    if not line.strip():
+        continue
+    o=json.loads(line)
+    if o.get("event")!="posted":
+        continue
+    m=o.get("memo")
+    plat=o.get("platform")
+    if isinstance(m,int) and plat:
+        posted[plat].add(m)
+plats=sorted(posted)
+print("platforms", plats)
+for plat in plats:
+    ms=sorted(posted[plat])
+    print(plat, "count", len(ms), "max", ms[-1] if ms else None, "last?", )
+holds={99,166,169,170,176,180,187,202,217,219,220,222,223,225,231,240,242,244,257,258,205}
+# next missing >=109 excluding holds and 119
+for plat in plats:
+    miss=[]
+    for m in range(109, 270):
+        if m in holds or m==119:
+            continue
+        if m not in posted[plat]:
+            miss.append(m)
+        if len(miss)>=6:
+            break
+    print(plat, "next missing nonhold", miss)
+print("facebook 243", 243 in posted.get("facebook",()))
+print("memo 243 platforms", [plat for plat in plats if 243 in posted[plat]])
+PY
+echo '=== packs ==='
+ls ~/tmp/vm-posts/pack-20261209-vmb1
+echo '=== facebook fresh ==='
+ls -d ~/tmp/vm-posts/fresh-photos/videos/vm*-facebook 2>/dev/null | tail -15
+date
+df -h /System/Volumes/Data | tail -1
+
+description: Find next unposted memo on each platform
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1308 tool] (tool result Shell, 2392 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+platforms ['bluesky', 'facebook', 'instagram_pure_atheologist', 'truthsocial', 'x', 'youtube']
+bluesky count 117 max 246 last?
+facebook count 91 max 243 last?
+instagram_pure_atheologist count 61 max 235 last?
+truthsocial count 20 max 171 last?
+x count 69 max 239 last?
+youtube count 204 max 254 last?
+bluesky next missing nonhold [116, 117, 118, 120, 121, 122]
+facebook next missing nonhold [109, 110, 111, 112, 113, 114]
+instagram_pure_atheologist next missing nonhold [109, 110, 111, 112, 113, 114]
+truthsocial next missing nonhold [116, 117, 118, 120, 121, 122]
+x next missing nonhold [109, 110, 111, 112, 113, 114]
+youtube next missing nonhold [141, 155, 216, 218, 221, 224]
+facebook 243 True
+memo 243 platforms ['bluesky', 'facebook']
+=== packs ===
+MANIFEST.json
+MANIFEST.md
+NEXT-UNPOSTED-20261209.md
+contact_sheet.jpg
+next-unposted-picture.json
+vm216-youtube
+vm221-youtube
+vm224-youtube
+vm226-youtube
+vm227-youtube
+vm236-instagram
+vm239-facebook
+vm241-facebook
+vm243-instagram
+vm245-x
+vm246-x
+vm247-x
+vm248-x
+=== facebook fresh ===
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm224-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm226-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm227-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm228-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm229-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm230-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm232-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm233-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm234-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm235-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm236-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm237-facebook
+/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm238-facebook
+/Users/edgardelacruz/tmp/vm-posts/
+
+[1309 assistant] (tool call Shell) command: python3 - << 'PY'
+import json
+from pathlib import Path
+from collections import Counter, defaultdict
+p=Path.home()/"Desktop/voice-memo-bot/data/vm-posting-audit.jsonl"
+events=Counter()
+posted=defaultdict(set)
+urls=defaultdict(set)
+for line in p.read_text().splitlines():
+    if not line.strip(): continue
+    o=json.loads(line)
+    events[o.get("event")] += 1
+    m=o.get("memo"); plat=o.get("platform")
+    url=o.get("url") or o.get("permalink")
+    if isinstance(m,int) and plat and url and str(url).startswith("http"):
+        urls[plat].add(m)
+    if o.get("event") in ("posted","result") and isinstance(m,int) and plat:
+        posted[plat].add(m)
+print("events", events)
+for plat, ms in sorted(urls.items()):
+    print(plat, "with url", len(ms), "max", max(ms))
+holds={99,166,169,170,176,180,187,202,205,217,219,220,222,223,225,231,240,242,244,257,258}
+for plat, ms in sorted(urls.items()):
+    miss=[]
+    start=109
+    for m in range(start, 280):
+        if m in holds or m==119: continue
+        if m not in ms:
+            miss.append(m)
+        if len(miss)>=8: break
+    print(plat, "next gaps", miss)
+print("243", {plat: (243 in ms) for plat,ms in urls.items()})
+print("16", {plat:(16 in ms) for plat,ms in urls.items()})
+print("91", {plat:(91 in ms) for plat,ms in urls.items()})
+print("136", {plat:(136 in ms) for plat,ms in urls.items()})
+PY
+
+description: Recount posted memos using ledger URLs
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1309 assistant] (tool call Read) path: /Users/edgardelacruz/tmp/vm-posts/pack-20261209-vmb1/NEXT-UNPOSTED-20261209.md
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[1310 tool] (tool result Shell, 2456 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+
+EXCERPT>>>

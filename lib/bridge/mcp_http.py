@@ -25,7 +25,6 @@ INSTRUCTIONS = (
     "ping_from_cursor writes inbox-outbox/FROM_CURSOR.txt with required message= body. "
     "ping_grok posts one CoreGraphics paste (note= open body) into the one on-screen Grok Bot window. "
     "PASTE_POSTED is not sent. COMPOSER_STAGED is not sent. File channel ≠ chat line. "
-    "models_list / model_generate call Ollama on mini, studio, air (config/model-mesh.hosts.json); model empty = largest on that host. "
     "Do not paste the bearer. Do not use osascript."
 )
 
@@ -86,36 +85,6 @@ def build_server(*, token: str | None = None, auth: bool = True) -> FastMCP:
     def read_from_cursor_tool() -> dict:
         """Read FROM_CURSOR.txt only. Not an arbitrary file read."""
         return read_from_cursor()
-
-    @mcp.tool(name="models_list")
-    async def models_list_tool(host: str = "") -> dict:
-        """Model mesh. Models on each registered Ollama host (mini, studio, air). host empty = all. Offline hosts report OFFLINE."""
-        import asyncio
-
-        from bridge.models import models_list
-
-        return await asyncio.to_thread(models_list, host)
-
-    @mcp.tool(name="model_generate")
-    async def model_generate_tool(
-        host: str,
-        prompt: str,
-        model: str = "",
-        max_tokens: int = 0,
-        timeout_s: int = 0,
-        system: str = "",
-    ) -> dict:
-        """Model mesh. Generate text on one host's Ollama (mini, studio, air). model empty = largest on that host.
-        max_tokens default 256, cap 2048. timeout_s default 300, cap 600. Sends think=false."""
-        import asyncio
-        import functools
-
-        from bridge.models import model_generate
-
-        call = functools.partial(
-            model_generate, host, prompt, model=model, max_tokens=max_tokens, timeout_s=timeout_s, system=system
-        )
-        return await asyncio.to_thread(call)
 
     @mcp.custom_route("/", methods=["GET"], name="bridge-root")
     async def root(_request: Request) -> JSONResponse:

@@ -1,0 +1,368 @@
+The prompt also covers all 333 video essays from the v4 artist list, read in a sardonic UK voice alternating women and men. All 333 free-licensed photos and their credits are downloaded to a folder on the Studio first, and SApp0 gets that path so it never has to search. Nothing gets posted or bought.
+
+I'll send you the regex results as soon as they're in, including what matched and what didn't.
+
+[3423 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t946s64955)
+</cursor_untrusted_data_1337>
+
+[3424 user] <timestamp>Thursday, Nov 26, 2026, 5:34 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][The user reacted ❤️ to your message: "SApp0 is getting the full brief now. Its source is the entire canon, meaning bot…". You don't need to reply; act on it only if it's useful (e.g. acknowledge, adjust, or continue).]
+</user_query>
+
+[3425 assistant] Nothing to do; staying quiet.
+
+[3426 user] <timestamp>Thursday, Nov 26, 2026, 5:41 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar (5:31 AM): the canon copy to the Studio is now the gating step for SApp0.…" (executor) finished:
+The canon copy on the Studio is complete and `COPY_VERIFIED.20261126.json` was written at 5:34 AM ET, so SApp0 can start. One thing to know first: that file's verdict line says all book OCR texts match the source byte for byte, and one book (01505) does not. I corrected it in an addendum file next to it rather than overwriting the gate file. I haven't started SApp0.
+
+**Copy verification** (`~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX CANON COMPLETE.20261126.v2/`)
+- **Fetched files:** all 240,660 iCloud Desktop files are covered, with 0 missing.
+  - **Copied into v2:** 55,014 (`FETCHED_0400`) + 114,911 (`FETCHED_0400_MINI`).
+  - **Added just now:** 50,371 more, in `DESKTOP_FETCH_FULL/TWIN_DUP_TOPUP`. These are the "twin/dup" files: their content was only implied by copies on the Studio, and most were not in the v1 index. Each one was checked against its recorded sha256 and copied, so v2 no longer relies on them.
+  - **Already in v1, not re-copied:** 20,364 files (16,139 + 1,744 + 2,481 with the same sha256 already indexed in v1).
+- **Books:** 364 of 364 OCR texts, 85,089 pages, including seq 707 (sha256 matches the source).
+  - **01505 differs:** after the copy, the main OCR worker re-OCR'd the same Plato book and rewrote the source at 5:33 AM. v2 holds the 5:18 AM helper version (282,401 words); the source now has 282,398. Both cover all 363 pages.
+  - I added the 5:33 version at `BOOKS_OCR/per-book-ocr_source_final_0533/` and explained it in `COPY_VERIFIED.20261126.addendum.json`. The main worker finished the whole queue at 5:33.
+- **Court:** 99 OCR texts. The court manifest v2 I wrote earlier had a bug: it kept the old NEEDS_OCR status. The corrected `_MANIF[... 2026 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=3426, char_offset=1998) to read more]"). The old zip is now `uploaded=true`; it showed the same error last night before it uploaded. I didn't retrigger anything, and I didn't touch the old zip.
+
+**What's running:** only my status loop on the Studio, pid 70934. `STATUS_OVERALL` shows 100.0% (391,278 / 391,278). Every other job I started has finished. The existing v1 folder, its MASTER_INDEX and the old zip are unchanged.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d was working on your task REG-4 ("Canon zip, iCloud copy and SApp0 handoff"), now For Review at version 381. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 381. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+</user_query>
+
+[3427 assistant] (thinking) I'm pointing the SApp0 executor at the v3 index and zip, along with the topped-up folder. Once that's set, I'll let the user know, and then mark REG-4 as done.
+
+[3427 assistant] (tool call CallDynamicTool/MessageSubagent) subagent_id: sand-subagent-24560b27-c674-65bc-bca5-475e35330053
+message: Canon source update (5:41 AM): the v2 folder was topped up with 50,371 twin/dup files (DESKTOP_FETCH_FULL/TWIN_DUP_TOPUP) and now has 220,805 entries / 8,496,438,309 bytes; gate file COPY_VERIFIED.20261126.json + addendum.json are in it (book 01505 has a 5:33 variant in BOOKS_OCR/per-book-ocr_source_final_0533/, include both). Use MASTER_INDEX.v3.20261126.tsv (330,983 rows, sha 503eb6b1…) as the file map and REGEX-CANON-COMPLETE.v3.20261126.zip (sha d540efa7…) as the archive reference in SApp0's prompt instead of v2 index/zip. Voice index v3 (all 9 UNRECOVERABLE), court manifest v3. If SApp0 already started on the older map, make sure the top-up folder is included (top-up run is fine). Continue.
+
+[3427 assistant] (tool call UpdateTrackedTasks) updates: key: REG-4
+version: 381
+status: done
+
+[3428 tool] (tool result CallDynamicTool) Error: CallDynamicTool was interrupted by the user after 1371ms before it completed.
+
+[3428 tool] (tool result UpdateTrackedTasks) Error: UpdateTrackedTasks was interrupted by the user after 1371ms before it completed.
+
+[3429 user] <timestamp>Thursday, Nov 26, 2026, 5:41 AM (UTC-5)</timestamp>
+<user_query>
+[t947u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+
+Has handoff of .md package been completed for sapp0 with the 333 images included? As well as location of cannon for its work?
+</user_query>
+
+[3431 assistant] (tool call SendToUser) content: Checking the Studio now for SApp0's prompt file and the 333 images.
+
+[3431 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ls -lT ~/vmx/sapp0/ 2>/dev/null; G=~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX\ GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS; ls "$G"; for d in "$G"/IMAGES*; do echo "$d"; find "$d" -type f -size +0 | wc -l; done; ps -Ao pid,etime,command | grep -i "codex exec" | grep -v grep | cut -c1-250
+description: Check SApp0 handoff state
+block_until_ms: 40000
+
+[3432 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t947s64959)
+</cursor_untrusted_data_1337>
+
+[3433 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 56
+-rw-r--r--@ 1 edgardelacruz  staff  11043 Nov 26 05:35:59 2026 SAPP0_PROMPT.REGEX_FULL_CANON.20261126.v1.md
+-rw-r--r--@ 1 edgardelacruz  staff    111 Nov 26 05:35:59 2026 SAPP0_PROMPT.REGEX_FULL_CANON.20261126.v1.md.sha256
+-rw-r--r--@ 1 edgardelacruz  staff      0 Nov 26 05:34:45 2026 fetch_images_333.log
+-rw-r--r--@ 1 edgardelacruz  staff   3682 Nov 26 05:34:45 2026 fetch_images_333.py
+-rw-r--r--@ 1 edgardelacruz  staff      0 Nov 26 05:37:15 2026 fetch_images_333_v2.log
+-rw-r--r--@ 1 edgardelacruz  staff   4159 Nov 26 05:37:15 2026 fetch_images_333_v2.py
+ARTISTS_333.v1.md
+ARTISTS_333.v1.tsv
+ARTISTS_333.v1.tsv.sha256
+ARTISTS_333.v2.md
+ARTISTS_333.v2.tsv
+ARTISTS_333.v2.tsv.sha256
+ARTISTS_333.v3.md
+ARTISTS_333.v3.tsv
+ARTISTS_333.v3.tsv.sha256
+ARTISTS_333.v4.md
+ARTISTS_333.v4.tsv
+ARTISTS_333.v4.tsv.sha256
+IMAGES_333.v4
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/IMAGES_333.v4
+      51
+74785       07:32 codex exec --skip-git-repo-check -s danger-full-access -c approval_policy="never" -C /Users/edgardelacruz/vmx/regex_expression_pass --json -o /Users/edgardelacruz/vmx/regex_expression_pass/sapp0_last.20261126T0535ET.txt -
+76812       02:14 /Users/edgardelacruz/.local/bin/codex exec --skip-git-repo-check --sandbox danger-full-access --dangerously-bypass-approvals-and-sandbox --enable computer_use --enable browser_use -C /Users/edgardelacruz/tmp/vm-posts/codex-fb --json
+
+```
+
+Command completed in 123 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3434 assistant] (thinking) The prompt is in place and SApp0 has been running since 5:34, about seven and a half minutes now. 51 of 333 images have downloaded so far. I want to quickly check that the prompt includes the canon location and the images path.
+
+[3434 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: grep -nE "CANON COMPLETE|MASTER_INDEX|IMAGES_333|zip" ~/vmx/sapp0/SAPP0_PROMPT.REGEX_FULL_CANON.20261126.v1.md | cut -c1-200
+description: Check prompt paths
+
+[3435 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+8:- Kill only processes you started. Do not touch: OCR jobs (ocr_par*.py, tesseract), voice workers (worker5.py, export_voice_to_icloud.py, pending_and_all_voice.py), the iCloud upload of the old zip 
+17:- Base canon v1: ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX CANON COMPLETE.20261125.v1/
+19:  ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX CANON COMPLETE.20261126.v2/
+20:- File map: REGEX CANON COMPLETE.20261126.v2/MASTER_INDEX.v2.20261126.tsv (280,608 data rows; indexes v1 + v2; rel_path relative to ~/Desktop/openai-codex-execution-prompt-ag-ng-2/; sha256 sidecar 
+21:- Reference only (do not unpack, do not modify): ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX-CANON-COMPLETE.v2.20261126.zip (sha256 4572b8ca2f1a40e8513da1747d8c41a705b02037fe64660ec171ae6
+22:- Pattern set: registry v9 = REGEX CANON COMPLETE.20261125.v1/REGISTRY/RASE_CATALOG_UPDATE.20261125T2055ET.v3/registry.v9.yaml (628 cores, 2,042 patterns incl. pattern_family; sha c9aecfef94b44293e
+32:   - Keep all 628 v9 cores and every v9 field VERBATIM (same order, same ids). Add per core one new block `x_expression_pass_20261126:` with: primary_matches, family_matches, documents, verdict (HI
+41:  folder ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/IMAGES_333.v4/ (files NNN_slug.ext)
+42:  credits ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/IMAGES_333.v4.CREDITS.tsv (seq,name,file,bytes,sha256,commons_page,download_url,license,license_ur
+
+```
+
+Command completed in 58 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3436 assistant] (thinking) The prompt is on the v2 index rather than v3 or top-up, so I'll go with that. The update message was interrupted earlier and still needs sending, so I'll send it now and then reply.
+
+[3436 assistant] (tool call CallDynamicTool/MessageSubagent) subagent_id: sand-subagent-24560b27-c674-65bc-bca5-475e35330053
+message: Canon source update (5:42 AM): your SApp0 prompt v1 points at MASTER_INDEX.v2 / v2 zip. The v2 folder was since topped up with 50,371 files in DESKTOP_FETCH_FULL/TWIN_DUP_TOPUP (now 220,805 entries / 8,496,438,309 bytes; gates COPY_VERIFIED.20261126.json + addendum.json; book 01505 also has a 5:33 variant in BOOKS_OCR/per-book-ocr_source_final_0533/). New file map MASTER_INDEX.v3.20261126.tsv (330,983 rows, sha 503eb6b1…) and archive REGEX-CANON-COMPLETE.v3.20261126.zip (sha d540efa7…, AGNG2 root). Write SAPP0_PROMPT v2 (create-once) with these, and make sure SApp0 covers the top-up files (top-up run on just those, or rerun - your call, fastest correct). Also finish the 333 images (51/333 so far) to 333/333 with credits TSV before the essay phase. Report when done.
+
+[3436 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 373
+add_messages: t947u
+
+[3437 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-24560b27-c674-65bc-bca5-475e35330053. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[3438 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 373 · [in-progress] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+
+[3439 assistant] (tool call SendToUser) content: The handoff is mostly done, but not all of it yet. SApp0 has had its prompt file since 5:35 AM and has been running for about 7 minutes. The file is `~/vmx/sapp0/SAPP0_PROMPT.REGEX_FULL_CANON.20261126.v1.md` and it has a checksum.
+
+- **Canon location:** the prompt gives SApp0 both canon folders in the AGNG2 folder, `REGEX CANON COMPLETE.20261125.v1` and `.20261126.v2`, plus the master index and the zip. There's one gap. After the prompt was written, about 50,000 more files were added to the v2 folder, along with a newer index and zip. A v2 prompt pointing at those is being written now, and SApp0 will cover the added files too.
+- **333 images:** the prompt points to the image folder and the credits file, but only 51 of the 333 photos have downloaded so far. All 333 will be in place before SApp0 starts the video essays.
+
+I'll tell you when the prompt update and all 333 images are done.
+
+[3440 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t947s64960)
+</cursor_untrusted_data_1337>
+
+[3441 user] <timestamp>Thursday, Nov 26, 2026, 5:44 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Automation: REGEX canon jobs watch" (executor) finished:
+Send Edgar this routine update in the chat now, unchanged (two or three plain sentences, exactly one percentage, no extra commentary), and attach ALL_VOICE_MEMOS.txt from the box. This is a first-time delivery of the compiled voice-memo file, not a no-change ping.
+
+User-facing text:
+
+Canon is at 100.0% (391,277 of 391,278 units). All 2,312 voice memos are final, and ALL_VOICE_MEMOS.txt is attached (20,816,263 bytes; 2,294 done, one more transcribed in the final build, 9 skipped for no speech, and 8 unrecoverable; 3,683,726 body words, matching the per-file total). The last remaining piece is one court PDF that still has no text because of a line break in its filename; it hasn't moved, so there's no ETA.
+
+Attachment (same inode, either path):
+- /workspace/milestones/ALL_VOICE_MEMOS.txt
+- /workspace/milestones/ALL_VOICE_MEMOS.20261126T0427ET.txt
+- 20,816,263 bytes, sha256 83de1157e642273863bdfc7d0ce329033646c1e9376c9b5bda7b63abb4279e6d
+- Prefer the attachment filename ALL_VOICE_MEMOS.txt
+- Already on the box since 04:28 ET (hash re-verified 05:43 ET); not previously sent in chat. After you attach it, you can mark it delivered in /workspace/milestones/SENT.txt (a requested_attach line is already there).
+
+Context for you, not for the user: 05:43 AM ET America/Detroit remasure on Studio 46e57831. STATUS_OVERALL.txt at 05:36:55 still lists 391,278/391,278 and overcounts the court part; live formula is now 391,277/391,278 because voice is complete. Stale _INDEX.tsv still shows 9 PENDING_DOWNLOAD, but _INDEX.v2 (04:27, the ALL_VOICE build) and _INDEX.v3 (05:34) are all 2,312 final: 2,294 DONE + 1 DONE_TRANSCRIBED_FINAL_BUILD (memo 0456, 130-word transcript kept, consistent with what you already told Edgar) + 9 SKIPPED_NO_SPEECH + 8 UNRECOVERABLE. Body word count matched at build: wc -w per-file 3,683,726 = compiled 3,683,726. Books OCR still 85,089/85,089. ocr_worker_resume 95007 clean-finished 05:33; not restarted. Court still 1,232/1,233 (newline in filename). Nothing posted, zipped, overwritten, or sent to SApp0. Leave the routine running until that court PDF is done and this attachment has actually gone out. After a successful send, set deliveredAllVoiceMemos true in routine state if you can; I left it false so a later run can retry if the attach does not go out.
+This routine delivers only to the user in this chat (a send with no channel); a send anywhere else is refused.
+
+An automation explicitly handed this work to you because only the parent can communicate outside its isolated run. Act on the handoff now: contact the user or another agent when requested, or take over the decision or blocker it reported. Treat the handoff text as private context and write the outward message yourself. Never message the user just to say that nothing has changed. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+</user_query>
+
+[3442 assistant] (tool call SendToUser) type: attachment
+url: file:///workspace/milestones/ALL_VOICE_MEMOS.txt
+
+[3442 assistant] (tool call SendToUser) content: ALL_VOICE_MEMOS.txt is attached, 20,816,263 bytes. All 2,312 voice memos are final: 2,294 done, memo 0456 transcribed in the final build, 9 skipped for no speech, and 8 unrecoverable, totaling 3,683,726 words.
+
+[3443 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t947s64962) The user got a copy of the file as it is now. Later edits to the file do not reach them until you send it again; earlier copies stay in the chat unchanged, and the Library lists only the latest copy sent from each file path.
+</cursor_untrusted_data_1337>
+
+[3444 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t947s64963)
+</cursor_untrusted_data_1337>
+
+[3445 user] <timestamp>Thursday, Nov 26, 2026, 5:45 AM (UTC-5)</timestamp>
+<user_query>
+[t948u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Include the all voice memos into the source that you've included into the studio for the regex regular expression for the S A P P zero. It's part of the canon. Include it there.
+</user_query>
+
+[3447 assistant] (thinking) I'm checking whether the v2 VOICE_TRANSCRIPTS folder already has ALL_VOICE_MEMOS.txt, and I'll verify that quickly.
+
+[3447 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX\ CANON\ COMPLETE.20261126.v2/VOICE_TRANSCRIPTS && ls -l && shasum -a 256 ALL_VOICE_MEMOS.txt; grep -n "ALL_VOICE" ~/vmx/sapp0/SAPP0_PROMPT*.md | cut -c1-160
+description: Check voice memos in SApp0 source
+
+[3448 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 41192
+-rw-r--r--@ 1 edgardelacruz  staff       943 Nov 26 04:27 0456_2021-01-06_1340_i-94-e.txt
+-rw-r--r--@ 1 edgardelacruz  staff  20816263 Nov 26 04:27 ALL_VOICE_MEMOS.txt
+-rw-r--r--@ 1 edgardelacruz  staff        86 Nov 26 04:27 ALL_VOICE_MEMOS.txt.sha256
+-rw-r--r--@ 1 edgardelacruz  staff    129234 Nov 26 04:27 _INDEX.v2.20261126T0427ET.tsv
+-rw-r--r--@ 1 edgardelacruz  staff    129383 Nov 26 05:34 _INDEX.v3.20261126T0535ET.tsv
+83de1157e642273863bdfc7d0ce329033646c1e9376c9b5bda7b63abb4279e6d  ALL_VOICE_MEMOS.txt
+
+```
+
+Command completed in 113 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3449 assistant] (tool call CallDynamicTool/MessageSubagent) subagent_id: sand-subagent-24560b27-c674-65bc-bca5-475e35330053
+message: Edgar 5:45 AM: ALL_VOICE_MEMOS.txt is canon and must be in SApp0's source. It's already at REGEX CANON COMPLETE.20261126.v2/VOICE_TRANSCRIPTS/ALL_VOICE_MEMOS.txt (20,816,263 bytes, sha 83de1157…279e6d) with _INDEX.v3. In SAPP0_PROMPT v2, name it explicitly as a required source (full read, all 2,312 memos, Spanish verbatim) and confirm SApp0's regex pass covers it (top-up run if the current run skipped it). Report confirmation.
+
+[3449 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 373
+add_messages: t948u
+
+[3450 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-24560b27-c674-65bc-bca5-475e35330053. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[3451 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 373 · [in-progress] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+
+[3452 user] <timestamp>Thursday, Nov 26, 2026, 5:46 AM (UTC-5)</timestamp>
+<user_query>
+[t949u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+And make sure that you hand it off with not only what was in iCloud, but what was in the voice memos to S A P P zero for the regular expression and regular exchange.
+</user_query>
+
+[3454 assistant] (tool call SendToUser) content: Yes, SApp0's source covers both the iCloud material and the voice memos. `ALL_VOICE_MEMOS.txt` is already in the canon folder on the Studio, with all 2,312 memos and its checksum matching. I've told SApp0 to treat it as a required source for Regular Exchange and Regular Expression and to read it in full, with Spanish kept verbatim. If the run that's already going skipped it, SApp0 does an extra pass over the voice memos. I'll confirm once SApp0 shows it covered them.
+
+[3455 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t949s64967)
+</cursor_untrusted_data_1337>
+
+[3456 user] <timestamp>Thursday, Nov 26, 2026, 5:47 AM (UTC-5)</timestamp>
+<user_query>
+[t950u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Give me an update on the, on the handoff percentage-wise every five minutes until it's ready, and then hand it off to SAPB zero. By the way, I'm overseeing SAPB zero chat, so I will be seeing exactly what you've sent, and I expect it to be of the highest rigor and thoroughness and detail-orientedness and comprehensiveness in context.
+</user_query>
+
+[3458 assistant] (thinking) I need a five-minute routine, and I should also decide whether to tell the executor to hold the final handoff. SApp0 is already running, and the user wants the handoff only once it's ready. So the executor should write prompt v2 at the highest rigor and pass it to SApp0 only after all 333 images are done and the prompt is complete.
+
+[3458 assistant] (tool call SendToUser) content: I'll send you one handoff percentage every five minutes. The final prompt goes to SApp0 only once every piece is in place, written to the standard you set, since you'll be reading it in SApp0's chat.
+
+[3458 assistant] (tool call CallDynamicTool/MessageSubagent) subagent_id: sand-subagent-24560b27-c674-65bc-bca5-475e35330053
+message: Edgar 5:47 AM: he personally oversees the SApp0 chat and will read exactly what is sent; it must be of the highest rigor, thoroughness, detail and comprehensive context. The FINAL handoff = SAPP0_PROMPT v2 (create-once, sha256) sent to SApp0 only when ALL of these are ready: (a) 333/333 images + credits TSV verified, (b) canon source map complete: v1 + v2 folders incl. TWIN_DUP_TOPUP, MASTER_INDEX.v3, v3 zip ref, ALL_VOICE_MEMOS.txt + voice _INDEX.v3, iCloud-derived fetch sets, books OCR (incl 01505 variant), court manifest v3 (court not for public output), registry v9, (c) full SOP v3 rules embedded (Post-Canon Sequence, essay rules: UK English sardonic, alternating women odd/men even, one artist each from ARTISTS_333.v4, credits, no implied endorsement, Epstein excluded, no posting, no purchases), (d) explicit deliverables, output paths, verification/receipts, and stop conditions. Maintain a progress file ~/vmx/sapp0/HANDOFF_PROGRESS.json with one overall percent = weighted readiness (images done/333 weighted most, plus prompt sections done) and update it every minute or so; a 5-min watcher reads it for Edgar. Keep the current SApp0 regex run going if it's valid; the v2 prompt supersedes/top-ups. Report when the handoff is sent.
+
+[3458 assistant] (tool call UpdateRoutine) action: create
+name: SApp0 handoff progress
+schedule: */5 * * * *
+prompt: Every 5 minutes, report Edgar ONE overall percentage for readiness of the SApp0 final handoff on the Studio (machineId 46e57831-ef46-426d-857d-81572bbb9e31). Read ~/vmx/sapp0/HANDOFF_PROGRESS.json if present; also count non-empty files in ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/IMAGES_333.v4/ (out of 333) and check whether ~/vmx/sapp0/SAPP0_PROMPT.REGEX_FULL_CANON.20261126.v2.md exists. Send Edgar one or two plain sentences with exactly one percentage (weighted by real remaining work) and what's left. Read-only: don't start, kill, or change anything. When the progress file or the job shows the v2 handoff was sent to SApp0, send a final "handed off" message with the prompt path and sha256, then pause this routine (watch_finished).
+
+[3458 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 373
+add_messages: t949u
+t950u
+
+[3459 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t950s64969)
+</cursor_untrusted_data_1337>
+
+[3460 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-24560b27-c674-65bc-bca5-475e35330053. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[3461 tool] (tool result UpdateRoutine) <cursor_untrusted_data_1337 source="UpdateRoutine">
+Saved routine "SApp0 handoff progress" (id sapp0-handoff-progress): Every 5 minutes (may run up to 2 min early or 2 min late), next run 11/26/2026, 5:51:00 AM EST. Its runs deliver to the user in this chat.
+Give the user a concise summary of what this routine does and where its result goes.
+</cursor_untrusted_data_1337>
+
+[3462 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 373 · [in-progress] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+
+[3463 assistant] (tool call SendToUser) content: The first percentage update arrives around 5:51 AM ET, then one every five minutes in this chat. Each gives one overall number and what's left.
+
+The final prompt goes to SApp0 once four things are ready:
+- All 333 images with their credits.
+- The full canon map, covering iCloud, the voice memos, books, court and the registry.
+- Every SOP rule written into the prompt.
+- The exact deliverables, output locations, checks and stop points.
+
+When it's handed off, I'll send you the prompt's path and checksum, and the updates stop.
+
+[3464 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t950s64971)
+</cursor_untrusted_data_1337>
+
+[3465 user] <timestamp>Thursday, Nov 26, 2026, 5:48 AM (UTC-5)</timestamp>
+<user_query>
+[t951u]
+Don't forget to include the theme and the title and the purpose of the regular expression and regular expression. The main purpose is to explain my philosophy over 333 po-posts, to make as many rhizomic connections as possible come to light, and make them salient and poignant.
+</user_query>
+
+[3466 user] <timestamp>Thursday, Nov 26, 2026, 5:48 AM (UTC-5)</timestamp>
+<user_query>
+[t952u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Add that to SOP and to hand off instructions.
+</user_query>
+
+[3468 assistant] (tool call SendToUser) content: Adding it to both now. The theme, title and purpose go into SOP v4 and into SApp0's handoff prompt. The purpose is to explain your philosophy over 333 posts and to bring as many rhizomic connections as possible to light, salient and poignant.
+
+[3468 assistant] (tool call CallDynamicTool/MessageSubagent) subagent_id: sand-subagent-24560b27-c674-65bc-bca5-475e35330053
+message: Edgar 5:48 AM, add to SAPP0_PROMPT v2 AND write SOP v4 (create-once, next to v1-v3 in iCloud REGEX SOURCE/CANON/, with .sha256; v4 = v3 + this section): an explicit TITLE, THEME and PURPOSE for the Regular Exchange + Regular Expression pass and the 333 posts. PURPOSE (Edgar's words, keep verbatim in a quote): 'The main purpose is to explain my philosophy over 333 posts, to make as many rhizomic connections as possible come to light, and make them salient and poignant.' Theme: what atheology is, in the context of theology, faith, life and death. Title: propose a precise working title (e.g. 'What Is Atheology: 333 Rhizomes of a Philosophy') and mark it as working/pending Edgar's approval. Instruct SApp0 to optimize the regex/registry pass for maximum rhizomic cross-connections (cross-source, cross-period, cross-language links between cores), to rank and surface the most salient/poignant ones, and to make each of the 333 essays carry identified rhizomic links back to canon cites. Count this in HANDOFF_PROGRESS. Report SOP v4 path+sha.
+
+[3469 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t952s64976)
+</cursor_untrusted_data_1337>
+
+[3470 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-24560b27-c674-65bc-bca5-475e35330053. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[3471 assistant] (tool call UpdateMemory) action: write
+type: behavior
+fact: Purpose of SApp0's Regular Exchange and Regular Expression pass and the 333 posts (Edgar, 2026-11-26): "to explain my philosophy over 333 posts, to make as many rhizomic connections as possible come to light, and make them salient and poignant." The theme is atheology in the context of theology, faith, life and death, and the title, theme and purpose must appear in the SOP and in SApp0's handoff.
+
+[3471 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 373
+add_messages: t951u
+t952u
+t952s64976
+
+[3472 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (behavior): Purpose of SApp0's Regular Exchange and Regular Expression pass and the 333 posts (Edgar, 2026-11-26): "to explain my philosophy over 333 posts, to make as many rhizomic connections as possible come to light, and make them salient and poignant." The theme is atheology in the context of theology, faith, life and death, and the title, theme and purpose must appear in the SOP and in SApp0's handoff.
+</cursor_untrusted_data_1337>
+
+[3473 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 373 · [in-progress] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+

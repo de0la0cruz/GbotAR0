@@ -1,0 +1,86 @@
+{
+  "schema": "AGNG_DECLARED_INTEGRATOR_TO_A1_OFFER.v1",
+  "packet_id": "FILL_CREATE_ONCE",
+  "packet_type": "FINAL_CANDIDATE_ADMISSION",
+  "correlation_id": "FILL_UUID",
+  "semantic_idempotency_key": "sha256(FINAL_CANDIDATE_ADMISSION|candidate_commit|candidate_tree|artifact_manifest_sha256|artifact_sha256|config_epoch_sha256|recipient_instance_epoch|issuer_role|issuer_instance_epoch|controlling_authority_digest_or_NONE|declared_integrator_custody_epoch)",
+  "issuer": {
+    "role": "EXACT_DECLARED_CANONICAL_INTEGRATOR",
+    "instance_epoch": "FILL_EXACT"
+  },
+  "recipient": {
+    "role": "A1.UI_BUILDER",
+    "instance_epoch": "FILL_EXACT_CURRENT_OR_DO_NOT_DELIVER"
+  },
+  "workflow_sha256": "FILL_FINAL_WORKFLOW_SHA256",
+  "controlling_authority_digest_or_NONE": "FILL_EXACT_ADMITTED_INTEGRATION_AND_A1_REVIEW_AUTHORITY_DIGEST",
+  "controller_context_or_NONE": {
+    "controller_record_digest": "FILL_OR_NONE_FOR_READ_ONLY_REVIEW",
+    "controller_epoch": "FILL_OR_NONE",
+    "config_epoch_digest": "FILL_EXACT",
+    "declared_integrator_custody_epoch": "FILL_EXACT"
+  },
+  "acceptance_state": "PENDING_A1",
+  "purpose": "Request independent read-only A1 admission of one immutable joined member candidate.",
+  "source_base_or_NONE": {
+    "commit": "FILL_FULL_OID",
+    "tree": "FILL_FULL_TREE"
+  },
+  "candidate": {
+    "commit": "FILL_FULL_OID",
+    "tree": "FILL_FULL_TREE",
+    "lockfile_sha256": "FILL",
+    "toolchain_manifest_sha256": "FILL",
+    "effective_config_epoch_sha256": "FILL",
+    "artifact_manifest_sha256": "FILL",
+    "artifact_sha256": "FILL",
+    "member_site_id": "742a0fab-3c8f-4df7-af56-bea812128f1b"
+  },
+  "preconditions": [
+    "issuer is the exact declared integrator under current admitted bytes",
+    "candidate and artifact are immutable",
+    "A1 authoring pen is released and candidate custody unknown count is zero",
+    "Branch B zero-session interval is not selected"
+  ],
+  "writable_scope": [],
+  "read_only_scope": [
+    "candidate source and artifact manifests",
+    "A1 UI evidence package",
+    "member-only impact proof"
+  ],
+  "allowed_operations": [
+    "verify exact candidate and evidence",
+    "emit receiver PEACH acceptance or packet rejection",
+    "emit a separate candidate admission or exact failed-predicate receipt"
+  ],
+  "forbidden_operations": [
+    "source mutation or integration",
+    "Netlify CLI/API, credential access, deploy, rollback, Git push, or blockchain effect"
+  ],
+  "effect_budget": {
+    "source_mutations": 0,
+    "provider_mutations": 0,
+    "deploy_creations": 0,
+    "git_pushes": 0,
+    "blockchain_effects": 0
+  },
+  "terminal_predicate": "transport accepted or rejected; downstream exact candidate admission green or one exact failed predicate",
+  "receipt_schema": {
+    "transport_acceptance": "AGNG_A1_RECEIVER_PEACH_ACCEPTANCE_RECEIPT.v1",
+    "transport_rejection": "AGNG_A1_PACKET_REJECTION_RECEIPT.v1",
+    "downstream_action": "AGNG_A1_DOWNSTREAM_ACTION_RECEIPT.v1"
+  },
+  "receipt_destination": {
+    "durable_ledger": "FILL_CANONICAL_DURABLE_RECEIPT_PATH",
+    "optional_inbox_mirror": "FILL_OR_NONE"
+  },
+  "delivery_guard": {
+    "branch_b_selected": false,
+    "a1_delivery_session_authorized": true,
+    "recipient_instance_epoch_must_match": true,
+    "if_false": "DO_NOT_DELIVER_OR_WAKE; retain PENDING in durable integrator outbox"
+  },
+  "created_at": "FILL_UTC",
+  "expires_at": "FILL_UTC",
+  "supersedes": []
+}

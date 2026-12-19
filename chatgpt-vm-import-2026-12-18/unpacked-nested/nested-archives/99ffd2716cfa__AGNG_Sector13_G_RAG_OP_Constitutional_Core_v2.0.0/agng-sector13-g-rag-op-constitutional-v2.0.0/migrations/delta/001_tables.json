@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0",
+  "format": "delta",
+  "tables": [
+    {"name":"wave_manifests","mode":"append_only","partitionBy":["wave_set_id"]},
+    {"name":"evidence_nodes","mode":"append_only","partitionBy":["snapshot_id","evidence_class"]},
+    {"name":"evidence_edges","mode":"append_only","partitionBy":["snapshot_id","evidence_class"]},
+    {"name":"embedding_observations","mode":"append_only","partitionBy":["model_digest"]},
+    {"name":"spark_metrics","mode":"append_only","partitionBy":["snapshot_id","metric_family"]},
+    {"name":"remainder_observations","mode":"append_only","partitionBy":["snapshot_id"]},
+    {"name":"orchestration_events","mode":"append_only","partitionBy":["run_id"]},
+    {"name":"candidate_receipts","mode":"append_only","partitionBy":["wave_set_id"]}
+  ],
+  "rules": {
+    "vacuumDisabledByDefault": true,
+    "retentionChangeRequiresOwnerOrder": true,
+    "changeDataFeed": true,
+    "sourceBytesStored": false,
+    "privateProseStored": false
+  }
+}

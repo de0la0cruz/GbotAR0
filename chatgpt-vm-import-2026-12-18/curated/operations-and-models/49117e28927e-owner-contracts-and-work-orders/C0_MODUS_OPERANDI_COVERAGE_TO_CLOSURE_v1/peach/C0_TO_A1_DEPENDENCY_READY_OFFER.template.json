@@ -1,0 +1,81 @@
+{
+  "schema": "AGNG_C0_TO_A1_OFFER.v2",
+  "packet_id": "FILL_CREATE_ONCE",
+  "packet_type": "DEPENDENCY_READY",
+  "correlation_id": "FILL_UUID",
+  "semantic_idempotency_key": "sha256(DEPENDENCY_READY|dependency_kind|dependency_sha256|source_commit|source_tree|recipient_instance_epoch|controller_config_epoch)",
+  "issuer": {
+    "role": "C0_CODEX_MAIN_OPERATIVE_ROOT",
+    "instance_epoch": "FILL_EXACT"
+  },
+  "recipient": {
+    "role": "A1.UI_BUILDER",
+    "instance_epoch": "FILL_EXACT_CURRENT_OR_DO_NOT_DELIVER"
+  },
+  "workflow_sha256": "FILL_FINAL_WORKFLOW_SHA256",
+  "controlling_authority_digest_or_NONE": "FILL_EXACT_ADMITTED_A1_ORDER_DIGEST_OR_NONE_FOR_READ_ONLY_EVIDENCE",
+  "controller_context_or_NONE": {
+    "controller_record_digest": "FILL_OR_NONE",
+    "controller_epoch": "FILL_OR_NONE",
+    "config_epoch_digest": "FILL_OR_NONE"
+  },
+  "acceptance_state": "PENDING_A1",
+  "purpose": "Offer admitted Node-24, toolchain, or interface evidence that materially unblocks an independently authorized A1 action.",
+  "dependency": {
+    "kind": "NODE24|TOOLCHAIN|INTERFACE",
+    "canonical_path": "FILL",
+    "sha256": "FILL",
+    "admission_receipt_sha256": "FILL"
+  },
+  "source_base_or_NONE": {
+    "commit": "FILL_OR_NONE",
+    "tree": "FILL_OR_NONE"
+  },
+  "preconditions": [
+    "dependency bytes and detached digest verify",
+    "dependency is current for the bound source/controller epoch",
+    "A1 already has independent authority for any downstream work",
+    "Branch B zero-session interval is not selected"
+  ],
+  "writable_scope": [],
+  "read_only_scope": [
+    "exact dependency package",
+    "current A1 controller/base tuple"
+  ],
+  "allowed_operations": [
+    "verify and bind dependency evidence",
+    "return an existing equivalent receipt",
+    "independently reconstruct evidence only if current admitted A1 bytes permit",
+    "emit a separate dependency admission or exact rejection receipt"
+  ],
+  "forbidden_operations": [
+    "treating this offer as L5, pen, lease, controller transfer, or session authority",
+    "Netlify CLI/API, credential access, deploy, rollback, Git push, or blockchain effect"
+  ],
+  "effect_budget": {
+    "source_mutations": 0,
+    "provider_mutations": 0,
+    "deploy_creations": 0,
+    "git_pushes": 0,
+    "blockchain_effects": 0
+  },
+  "terminal_predicate": "transport accepted or rejected; downstream dependency evidence separately admitted or rejected",
+  "receipt_schema": {
+    "transport_acceptance": "AGNG_A1_RECEIVER_PEACH_ACCEPTANCE_RECEIPT.v1",
+    "transport_rejection": "AGNG_A1_PACKET_REJECTION_RECEIPT.v1",
+    "downstream_action": "AGNG_A1_DOWNSTREAM_ACTION_RECEIPT.v1"
+  },
+  "receipt_destination": {
+    "durable_ledger": "FILL_CANONICAL_DURABLE_RECEIPT_PATH",
+    "optional_inbox_mirror": "FILL_OR_NONE"
+  },
+  "delivery_guard": {
+    "branch_b_selected": false,
+    "a1_delivery_session_authorized": true,
+    "recipient_instance_epoch_must_match": true,
+    "if_false": "DO_NOT_DELIVER_OR_WAKE; retain PENDING in durable sender outbox"
+  },
+  "created_at": "FILL_UTC",
+  "expires_at": "FILL_UTC",
+  "supersedes": []
+}

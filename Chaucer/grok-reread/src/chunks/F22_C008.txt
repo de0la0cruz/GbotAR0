@@ -1,0 +1,587 @@
+```
+=== STUDIO DESKTOP & APPS ===
+drwxr-xr-x@  17 edgardelacruz  staff        544 Oct 30 22:24 AGNG Mistral
+drwxr-xr-x@   3 edgardelacruz  staff         96 Nov 25 20:34 AGNG Posting.app
+-rwxr-xr-x@   1 edgardelacruz  staff        131 Nov 25 20:34 AGNG Posting.command
+drwxr-xr-x@   8 edgardelacruz  staff        256 Nov 27 08:17 AGNG Rhizome Production 101-500
+drwxr-xr-x@  23 edgardelacruz  staff        736 Nov 28 07:12 AGNG-Posting
+lrwxr-xr-x@   1 edgardelacruz  staff         37 Nov 26 07:45 AGNG-Posting-App-saved -> /Users/edgardelacruz/AGNG-Posting-App
+drwxr-xr-x@  64 edgardelacruz  staff       2048 Dec  3 16:08 Chaucer
+drwxr-xr-x@  45 edgardelacruz  staff       1440 Dec  2 18:54 Chaucer Studio
+drwxr-xr-x@  85 edgardelacruz  staff       2720 Dec  3 13:11 GbotAR0
+drwxr-xr-x@   8 edgardelacruz  staff        256 Nov 25 20:55 GbotR1_shots
+drwxr-xr-x@  10 edgardelacruz  staff        320 Oct 30 22:24 Mistral-AGNG2
+lrwxr-xr-x@   1 edgardelacruz  staff         47 Dec  2 19:39 Olympus -> /Users/edgardelacruz/Desktop/GbotAR0/00-Olympus
+-rw-r--r--@   1 edgardelacruz  staff       5795 Nov 25 15:50 REGEX-CANON-SCOPE-AUDIT.txt
+drwxr-xr-x@ 186 edgardelacruz  staff       5952 Dec  3 16:16 agng2
+drwxr-xr-x@   8 edgardelacruz  staff        256 Dec  1 17:33 chaucer-shards
+drwxr-xr-x@   5 edgardelacruz  staff        160 Dec  1 15:33 chaucer-zip-incoming
+drwxr-xr-x@  11 edgardelacruz  staff        352 Dec  3 08:39 gbotar0-status-tracker
+drwxr-xr-x@ 100 edgardelacruz  staff       3200 Dec  3 16:16 openai-codex-execution-prompt-ag-ng-2
+=== STUDIO AGNG2 SUBAPPS / RUN.EXE ===
+total 0
+drwxr-xr-x@   7 edgardelacruz  staff   224 Nov  9 13:25 .
+drwxr-xr-x@ 100 edgardelacruz  staff  3200 Dec  3 16:16 ..
+drwxr-xr-x@   6 edgardelacruz  staff   192 Nov  9 13:25 cloud-bridge
+drwxr-xr-x@  15 edgardelacruz  staff   480 Nov  9 13:25 cloud-web
+drwxr-xr-x@   6 edgardelacruz  staff   192 Nov  9 13:25 graphify-out
+drwxr-xr-x@  12[... 2616 chars omitted; call ReadTranscript(in="1
+
+[147 assistant] (thinking) **Finding Running Executables**
+
+I've uncovered a significant oversight: the AGNG2 project, in both its Studio and box environments, was missing its crucial `run.exe` file. This is a critical piece for execution.
+
+**Observing Executable Patterns**
+
+I've noticed a discrepancy in `run.exe` presence across projects. While `GbotAR0` and `Chaucer` have it, the AGNG2 canonical directory is missing this key execution file. I'll inspect existing `run.exe` examples to establish a standard for AGNG2.
+
+[147 assistant] (tool call Read) limit: 120
+offset: 1
+path: /workspace/GbotAR0/apps/agng2-maintainer/run.exe
+
+[147 assistant] (tool call Shell) command: python3 - <<'PY'
+import os
+ic = os.path.expanduser("~/Library/Mobile Documents/com~apple~CloudDocs")
+dirs = sorted(d for d in os.listdir(ic) if os.path.isdir(os.path.join(ic, d)))
+hits = [d for d in dirs if any(k in d.lower() for k in ("chaucer", "gbot", "agng", "ag-ng", "cosmos", "olympus", "regex", "porno", "fotos", "copy", " 2", " 3"))]
+print("=== ICLOUD TOP-LEVEL MATCHING DIRS ===")
+for h in hits:
+    p = os.path.join(ic, h)
+    try:
+        n = len(os.listdir(p))
+    except Exception as e:
+        n = str(e)
+    print(f"  {h} ({n} items)")
+
+# Check inside GbotAR0 and Chaucer on iCloud for duplicate sub-dirs (e.g. "* 2", "*copy*")
+for sub in ("GbotAR0", "Chaucer"):
+    sp = os.path.join(ic, sub)
+    if os.path.isdir(sp):
+        dups = []
+        for root, dnames, fnames in os.walk(sp):
+            depth = root[len(sp):].count(os.sep)
+            if depth > 2:
+                dnames[:] = []
+                continue
+            for d in dnames:
+                dl = d.lower()
+                if dl.endswith(" 2") or dl.endswith(" 3") or "copy" in dl or "duplicate" in dl or "backup" in dl:
+                    dups.append(os.path.relpath(os.path.join(root, d), ic))
+        print(f"=== ICLOUD {sub} SUSPECT DUPLICATE DIRS ({len(dups)}) ===")
+        for x in dups[:20]:
+            print(" ", x)
+PY
+echo "=== STUDIO COSMOS LEDGERS ==="
+python3 ~/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/ledger/chain_cli.py verify 2>&1 || true
+tail -n 1 ~/Desktop/GbotAR0/00-Olympus/cosmos/cosmos-ledger.jsonl 2>/dev/null | head -c 260; echo ""
+tail -n 1 ~/Desktop/Chaucer/"Cosmos Organism"/ledger/cosmos-ledger.jsonl 2>/dev/null | head -c 260; echo ""
+
+description: Audit iCloud duplicates and Studio Cosmos ledgers
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[147 assistant] (tool call Shell) command: echo "=== MINI APPS & COSMOS ==="
+for p in ~/Desktop/GbotAR0 ~/Desktop/Chaucer ~/Desktop/openai-codex-execution-prompt-ag-ng-2; do
+  if [ -d "$p" ]; then echo "PRESENT: $p"; else echo "MISSING: $p"; fi
+done
+ls -d ~/Desktop/*Gbot* ~/Desktop/*Chaucer* ~/Desktop/*ag-ng* ~/Desktop/*agng* 2>/dev/null || true
+python3 ~/Desktop/openai-codex-execution-prompt-ag-ng-2/realtime/ledger/chain_cli.py verify 2>&1 || true
+tail -n 1 ~/Desktop/GbotAR0/00-Olympus/cosmos/cosmos-ledger.jsonl 2>/dev/null | head -c 220; echo ""
+tail -n 1 ~/Desktop/Chaucer/"Cosmos Organism"/ledger/cosmos-ledger.jsonl 2>/dev/null | head -c 220; echo ""
+
+description: Check Mini app copies and Cosmos ledgers
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+
+[147 assistant] (tool call Shell) command: echo "=== AIR APPS & COSMOS ==="
+for p in ~/Desktop/GbotAR0 ~/Desktop/Chaucer ~/Desktop/agng2/ag-ng-2; do
+  if [ -d "$p" ]; then echo "PRESENT: $p"; else echo "MISSING: $p"; fi
+done
+ls -d ~/Desktop/*Gbot* ~/Desktop/*Chaucer* ~/Desktop/*ag-ng* ~/Desktop/*agng* 2>/dev/null || true
+python3 ~/Desktop/agng2/ag-ng-2/realtime/ledger/chain_cli.py verify 2>&1 || true
+tail -n 1 ~/Desktop/GbotAR0/00-Olympus/cosmos/cosmos-ledger.jsonl 2>/dev/null | head -c 220; echo ""
+tail -n 1 ~/Desktop/Chaucer/"Cosmos Organism"/ledger/cosmos-ledger.jsonl 2>/dev/null | head -c 220; echo ""
+
+description: Check Air app copies and Cosmos ledgers
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+
+[148 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+Error: Cannot read binary files of type exe
+</cursor_untrusted_data_1337>
+
+[149 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== ICLOUD TOP-LEVEL MATCHING DIRS ===
+  AGNG Modern Writing Sources (19 items)
+  AGNG Posting Continuations (1 items)
+  AGNG2 (185 items)
+  Chaucer (61 items)
+  Fotos - Fam (1 items)
+  MiFILE - 2026-11-30 (4 items)
+  REGEX SOURCE (4 items)
+  Rhizome 26 through 100 (108 items)
+  generations source canon for Regex (1 items)
+=== ICLOUD Chaucer SUSPECT DUPLICATE DIRS (7) ===
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/AGNG_T3_GRAPH_AUDIT_GAP_20261014 2
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/agng-sector14-2-aporia-resolution-charter-v1.0.0 2
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/agng-sector10-10-24gb-unified-memory-recalibration-v1.0.0 2
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/agng-inbox-symphony-v1.0.0 2
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/agng-sector14-local-tee-v1.0.0 3
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/GENERATIONS & SOURCES/AGNG_T3_GRAPH_AUDIT_GAP_20261014 2
+  Chaucer/CERG-R(ASe)LDLOMLAN SOURCE/PLAYables/agng-inbox-symphony-v1.0.0 2
+=== STUDIO COSMOS LEDGERS ===
+{
+  "status": "VALID",
+  "blocks": 18,
+  "tip_height": 17,
+  "tip_hash": "457ba02264c13bcadf8309ed8abceb6c0b187e3ba7b0d6cfa66b64d8e2389b68",
+  "problems": []
+}
+{"seq": 13, "ts": "2026-12-03 16:10 ET", "date": "2026-12-03", "parties": "Edgar, GbotAR0 relay, Mac Studio", "action": "DOCUMENTATION RELAY-COSMOSLIVE-20261203-1615: On 2026-12-03 every Chaucer and GbotAR0 Cosmos chain went LIVE as an auto-approved double led
+{"seq": 5548, "ts": "2026-12-03 16:10 ET", "date": "2026-12-03", "parties": "Edgar, GbotAR0 relay, Mac Studio", "action": "DOCUMENTATION RELAY-COSMOSLIVE-20261203-1615: On 2026-12-03 every Chaucer and GbotAR0 Cosmos chain went LIVE as an auto-approved double l
+
+```
+
+Command completed in 152 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[150 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== MINI APPS & COSMOS ===
+PRESENT: /Users/edgardelacruz/Desktop/GbotAR0
+PRESENT: /Users/edgardelacruz/Desktop/Chaucer
+PRESENT: /Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2
+(eval):5: no matches found: /Users/edgardelacruz/Desktop/*agng*
+{
+  "status": "VALID",
+  "blocks": 18,
+  "tip_height": 17,
+  "tip_hash": "457ba02264c13bcadf8309ed8abceb6c0b187e3ba7b0d6cfa66b64d8e2389b68",
+  "problems": []
+}
+{"seq": 13, "ts": "2026-12-03 16:10 ET", "date": "2026-12-03", "parties": "Edgar, GbotAR0 relay, Mac Studio", "action": "DOCUMENTATION RELAY-COSMOSLIVE-20261203-1615: On 2026-12-03 every Chaucer and GbotAR0 Cosmos chain 
+{"seq": 5548, "ts": "2026-12-03 16:10 ET", "date": "2026-12-03", "parties": "Edgar, GbotAR0 relay, Mac Studio", "action": "DOCUMENTATION RELAY-COSMOSLIVE-20261203-1615: On 2026-12-03 every Chaucer and GbotAR0 Cosmos chai
+
+```
+
+Command completed in 133 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[151 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== AIR APPS & COSMOS ===
+PRESENT: /Users/edgardelacruz/Desktop/GbotAR0
+PRESENT: /Users/edgardelacruz/Desktop/Chaucer
+PRESENT: /Users/edgardelacruz/Desktop/agng2/ag-ng-2
+(eval):5: no matches found: /Users/edgardelacruz/Desktop/*ag-ng*
+{
+  "status": "VALID",
+  "blocks": 18,
+  "tip_height": 17,
+  "tip_hash": "457ba02264c13bcadf8309ed8abceb6c0b187e3ba7b0d6cfa66b64d8e2389b68",
+  "problems": []
+}
+{"seq": 13, "ts": "2026-12-03 16:10 ET", "date": "2026-12-03", "parties": "Edgar, GbotAR0 relay, Mac Studio", "action": "DOCUMENTATION RELAY-COSMOSLIVE-20261203-1615: On 2026-12-03 every Chaucer and GbotAR0 Cosmos chain 
+{"seq": 5548, "ts": "2026-12-03 16:10 ET", "date": "2026-12-03", "parties": "Edgar, GbotAR0 relay, Mac Studio", "action": "DOCUMENTATION RELAY-COSMOSLIVE-20261203-1615: On 2026-12-03 every Chaucer and GbotAR0 Cosmos chai
+
+```
+
+Command completed in 1377 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[152 assistant] (thinking) **Investigating File Details**
+
+I'm currently examining the `run.exe` executable located at `/workspace/GbotAR0/apps/agng2-maintainer/`. I'm using `file` and `head -n 80` in the shell to inspect its characteristics before proceeding with the AGNG2 update.
+
+[152 assistant] (tool call Shell) command: file /workspace/GbotAR0/apps/agng2-maintainer/run.exe
+head -n 40 /workspace/GbotAR0/apps/agng2-maintainer/run.exe
+echo "=== SYNC SERVICE FILES ==="
+grep -n -E 'CONTROL_FILES|MANIFEST|FILES|GLOB|INCLUDE|run\.exe' /workspace/ag-ng-2/realtime/sync_service.py | head -n 40
+
+description: Inspect run.exe format and AGNG2 sync_service.py manifest rules
+
+[152 assistant] (tool call Shell) command: ICLOUD="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
+ls -ld "$ICLOUD/GbotAR0" "$ICLOUD/Chaucer" "$ICLOUD/AGNG2" 2>&1 || true
+find "$ICLOUD" -maxdepth 2 -iname "*gbotar0*" -o -maxdepth 2 -iname "*chaucer*" 2>/dev/null
+echo "=== CHECK STUDIO AGNG2/apps ==="
+for d in ~/Desktop/openai-codex-execution-prompt-ag-ng-2/apps/*; do
+  echo "$d: $(ls "$d" | head -n 6 | tr '\n' ' ')"
+done
+
+description: Check iCloud GbotAR0/Chaucer/AGNG2 paths and Studio AGNG2/apps contents
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[153 tool] (tool result Shell, 3210 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/GbotAR0/apps/agng2-maintainer/run.exe: Bourne-Again shell script, Unicode text, UTF-8 text executable, with very long lines (440)
+#!/usr/bin/env bash
+# run.exe — Ollama play-command runner for THIS app folder (EMA-3, written 2026-12-03, write-forward).
+# Reads this folder's PLAYBOOK.md / INSTRUCTIONS.md / REFERENCE.md / TASKS.json / README.md,
+# lists its play commands, and runs one through local Ollama (classify/plan-only; it never edits files
+# except appending to ./execution-log.md). Never reads .env / .credentials / tokens.
+#   ./run.exe --list [--json]    ./run.exe --help    ./run.exe <play-command> [args...]    ./run.exe --dry-run <play-command>
+# Env: OLLAMA_HOST (default http://127.0.0.1:11434)  OLLAMA_MODEL (override)  OLLAMA_TIMEOUT (secs, default 900)
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export APP_DIR
+command -v python3 >/dev/null 2>&1 || { echo "run.exe: python3 is required" >&2; exit 127; }
+exec python3 - "$@" <<'PYEOF'
+import os, sys, re, json, time, datetime, urllib.request
+APP = os.environ["APP_DIR"]; NAME = os.path.basename(APP)
+DOCS = ["PLAYBOOK.md", "INSTRUCTIONS.md", "REFERENCE.md", "TASKS.json", "README.md"]
+HOST = os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434"
+if "://" not in HOST: HOST = "http://" + HOST
+HOST = HOST.rstrip("/")
+PREF = ["qwen3-coder:30b", "qwen2.5:7b-instruct", "qwen2.5-coder:7b", "qwen2.5:1.5b-instruct"]
+def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+def read(f):
+    try:
+        with open(os.path.join(APP, f), encoding="utf-8", errors="replace") as fh: return fh.read()
+    except Exception: return ""
+BUILTIN = {
+ "play": "Run this app's full 'How to play' sequence from its docs (read, execute, verify by read-back, log, file forward).",
+ "status": "Summarize this app's current state, open tasks, and gates from its docs.",
+ "next": "Pick and plan the single next task/play for this app and state the exact steps and gates.",
+ "ver
+
+[154 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ls: /Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/GbotAR0: No such file or directory
+drwx------@ 187 edgardelacruz  staff  5984 Dec  3 16:16 /Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/AGNG2
+drwxr-xr-x@  63 edgardelacruz  staff  2016 Dec  3 16:16 /Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/Chaucer
+/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/Chaucer
+/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/Chaucer/Chaucer.app
+/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/Chaucer/run-chaucer.sh
+/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/Chaucer/run-chaucer.command
+=== CHECK STUDIO AGNG2/apps ===
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/apps/cloud-bridge: package.json src tests tsconfig.json 
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/apps/cloud-web: app components lib netlify next-types.d.ts next.config.ts 
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/apps/graphify-out: cache graph.json manifest.json 
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/apps/web: app components lib next-env.d.ts next.config.ts package.json 
+/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/apps/worker: package.json src tests tsconfig.json 
+
+```
+
+Command completed in 319 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[155 assistant] (thinking) **Testing Executor Functionality**
+
+I've realized the power of `run.exe`! It efficiently handles EMA-3 bash+python3 Ollama commands like list, play, status, next, verify, and discern. Crucially, it only ever modifies `execution-log.md`, ensuring a clean and trackable process.
+
+[155 assistant] (tool call Read) limit: 90
+offset: 1
+path: /workspace/ag-ng-2/realtime/sync_service.py
+
+[156 tool] (tool result Read, 3941 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|#!/usr/bin/env python3
+     2|"""AGNG2 real-time sync backend (zero dependencies, Python 3.9+).
+     3|
+     4|Mac Studio holds the canonical repo. This service keeps the *control layer*
+     5|(realtime backend, ledger, SOP/MO/instruction card, frontier-stack registry,
+     6|START-HERE/INDEX) byte-identical on Studio, Air, Mini and the Linux box, and
+     7|proves it with SHA-256.
+     8|
+     9|Commands:
+    10|  sync_service.py manifest            # hash the mirror set -> realtime/state/manifest.json
+    11|  sync_service.py verify [--manifest F]   # compare local files to a manifest (exit 0 = PARITY)
+    12|  sync_service.py bundle [--out F]    # tar.gz of the mirror set for fan-out
+    13|  sync_service.py apply BUNDLE        # non-destructive apply (ledger must extend, backups kept)
+    14|  sync_service.py watch [--interval 5]    # real-time loop: ingest realtime/inbox/*.json,
+    15|                                      #   append ledger, refresh manifest, push to local targets
+    16|  sync_service.py status              # print BACKEND-CONNECTION.json summary
+    17|
+    18|Nothing here ever deletes a file. Overwrites of mirror-set files keep a dated
+    19|copy under realtime/state/backups/. Inbox events are *moved* to
+    20|realtime/inbox/processed/, never removed.
+    21|"""
+    22|import argparse
+    23|import datetime as _dt
+    24|import hashlib
+    25|import io
+    26|import json
+    27|import os
+    28|import shutil
+    29|import sys
+    30|import tarfile
+    31|import time
+    32|
+    33|HERE = os.path.dirname(os.path.abspath(__file__))
+    34|ROOT = os.path.dirname(HERE)
+    35|sys.path.insert(0, os.path.join(HERE, "ledger"))
+    36|import chain_cli  # noqa: E402
+    37|
+    38|STATE = os.path.join(HERE, "state")
+    39|MANIFEST = os.path.join(STATE, "manifest.json")
+    40|CONNECTION = os.path.join(HERE, "BACKEND-CONNECTION.json")
+    41|INBOX = os.path.join(HERE, "inbox")
+    42|PROCESSED = os.path.join(INBOX, "processed")
+    43|LOCAL_TARG
+
+[157 assistant] (thinking) **Considering Synchronization Options**
+
+I'm excited about a potential synchronization strategy. By adding `"run.exe"` to `MIRROR_SET` and placing an identical EMA-3 Ollama `run.exe` from `GbotAR0/apps/agng2-maintainer/run.exe` at `~/Desktop/openai-codex-execution`, I believe we can achieve more robust mirroring.
+
+**Integrating Application Executables**
+
+I'm refining the synchronization process, focusing on byte-for-byte mirroring of `run.exe` across multiple host machines. This includes ensuring identical versions of the EMA-3 Ollama runner are placed in specific directories, particularly at the AGNG2 root and within the `apps/cloud-bridge` path.
+
+[157 assistant] (tool call GetDynamicTools/CopyToBox) toolName: CopyToBox
+
+[157 assistant] (tool call GetDynamicTools/CopyFromBox) toolName: CopyFromBox
+
+[157 assistant] (tool call Shell, 2302 bytes, first 2 KB) command: set -e
+REPO="$HOME/Desktop/openai-codex-execution-prompt-ag-ng-2"
+RUNNER="$HOME/Desktop/GbotAR0/apps/agng2-maintainer/run.exe"
+cd "$REPO"
+
+echo "=== 1. VERIFY BEFORE ==="
+python3 realtime/ledger/chain_cli.py verify
+
+echo "=== 2. INGEST DIRECTIVE ==="
+python3 realtime/ingest_event.py \
+  --source room \
+  --id "room-20261203-1617" \
+  --summary "Edgar directed updating Cosmos ledgers across Chaucer, GbotAR0, and AGNG2 on all 4 hosts, checking iCloud and host copies for duplicates without deleting, and ensuring every app and subapp has an Ollama run.exe."
+
+echo "=== 3. INSTALL run.exe IN AGNG2 ROOT AND 4 SUBAPPS ==="
+cp "$RUNNER" "$REPO/run.exe"
+chmod +x "$REPO/run.exe"
+for sub in cloud-bridge cloud-web web worker; do
+  cp "$RUNNER" "$REPO/apps/$sub/run.exe"
+  chmod +x "$REPO/apps/$sub/run.exe"
+done
+"$REPO/run.exe" --list
+
+echo "=== 4. ADD run.exe TO MIRROR_SET IN realtime/sync_service.py ==="
+python3 - <<'PY'
+p = "realtime/sync_service.py"
+with open(p, "r", encoding="utf-8") as fh:
+    src = fh.read()
+if '"run.exe"' not in src:
+    src = src.replace('"START-HERE.md",\n', '"START-HERE.md",\n    "run.exe",\n', 1)
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write(src)
+    print("Updated MIRROR_SET with run.exe")
+else:
+    print("run.exe already in MIRROR_SET")
+PY
+
+echo "=== 5. APPEND file_update BLOCK ==="
+python3 realtime/ledger/chain_cli.py append \
+  --action file_update \
+  --host mac-studio \
+  --files "run.exe,apps/cloud-bridge/run.exe,apps/cloud-web/run.exe,apps/web/run.exe,apps/worker/run.exe,realtime/sync_service.py" \
+  --summary "2026-12-03: Installed Ollama run.exe launcher at AGNG2 root and 4 subapps (cloud-bridge, cloud-web, web, worker), added run.exe to MIRROR_SET, and verified Rhizomic Bridge and iCloud duplicate audit."
+
+echo "=== 6. VERIFY & BUNDLE ==="
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/sync_service.py manifest
+python3 realtime/sync_service.py bundle --out /tmp/agng2-sync-20261203-r2.tar.gz
+ls -lh /tmp/agng2-sync-20261203-r2.tar.gz
+
+description: Ing
+
+[158 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"CopyToBox","description":"Copy a file from the user's computer into your box, verbatim. Use this to bring a user's file (any type, up to 100 MiB: a CSV, PDF, archive, image, dataset, binary) onto your box so you can work on it with Shell or Read, or open it in the box browser (parent agents delegate that GUI interaction to computerUse). This is the deliberate way to get a file into the box: the user does not have to drag it into chat first, and unlike reading the file and re-writing it, the bytes are copied exactly (no truncation, binaries are safe). Copy large files one at a time, and wait for each copy to finish before you start the next. Give the file's absolute path on the selected user's computer and its machineId; it lands in /workspace/uploads by default, or at a box_path you choose. Then open it with Shell at the path reported back.","inputSchema":{"type":"object","properties":{"computer_path":{"type":"string","minLength":1,"description":"Absolute path of the file to pull, on the selected user's computer. Any file type, up to 100 MiB; copied verbatim, so binaries and large files are safe, unlike reading then re-writing it as text."},"box_path":{"type":"string","minLength":1,"description":"Where to put it inside your box. Absolute (e.g. /workspace/data.csv) or relative to /workspace. Omit to land it in /workspace/uploads under its original filename."},"machineId":{"type":"string","description":"Registered machine identifier."}},"required":["computer_path","machineId"]}}
+</cursor_untrusted_data_1337>
+
+[159 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"CopyFromBox","description":"Copy a file from your box out to the user's computer, verbatim. Use this to hand the user a file you generated or downloaded in the box (a spreadsheet, report, log, archive, anything) by placing it on their selected computer where machine-targeted Shell, their editor, and apps can reach it. Any type, up to 100 MiB; the bytes are copied exactly (no truncation, binaries are safe). This is for putting a file ON their disk; to instead show a file inline in chat (an image, a video, or a downloadable attachment) use SendToUser with the box path. Give the box_path of the file and its machineId; it lands under its own name in that computer's working directory by default, or at a computer_path you choose.","inputSchema":{"type":"object","properties":{"box_path":{"type":"string","minLength":1,"description":"Path of the file in your box to push out. Absolute (e.g. /workspace/report.pdf) or relative to /workspace. Any file type, up to 100 MiB; copied verbatim. Expand any glob in Shell first and pass a concrete path."},"computer_path":{"type":"string","minLength":1,"description":"Destination path on the selected user's computer. Absolute, or relative to that computer's working directory. Omit to land it under its original filename in that directory."},"machineId":{"type":"string","description":"Registered machine identifier."}},"required":["box_path","machineId"]}}
+</cursor_untrusted_data_1337>
+
+[160 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 2
+
+Command output:
+
+```
+=== 1. VERIFY BEFORE ===
+{
+  "status": "VALID",
+  "blocks": 18,
+  "tip_height": 17,
+  "tip_hash": "457ba02264c13bcadf8309ed8abceb6c0b187e3ba7b0d6cfa66b64d8e2389b68",
+  "problems": []
+}
+=== 2. INGEST DIRECTIVE ===
+usage: ingest_event.py [-h] [--actor {edgar,agent,system}] [--type TYPE]
+                       [--sentence SENTENCE] [--text TEXT]
+                       [--files [FILES ...]] [--ref REF] [--host HOST]
+                       [--discern-only]
+ingest_event.py: error: unrecognized arguments: --source room --id room-20261203-1617 --summary Edgar directed updating Cosmos ledgers across Chaucer, GbotAR0, and AGNG2 on all 4 hosts, checking iCloud and host copies for duplicates without deleting, and ensuring every app and subapp has an Ollama run.exe.
+
+```
+
+Command completed in 89 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[161 assistant] (thinking) **Examining Ingestion Command**
+
+I'm currently analyzing the `ingest_event.py` command structure, noting the key parameters like `--actor`, `--type`, `--ref`, and `--host`. My next step is to cross-reference this with `chain_cli.py append -h` for command consistency.
+
+[161 assistant] (tool call Shell) command: set -e
+REPO="$HOME/Desktop/openai-codex-execution-prompt-ag-ng-2"
+RUNNER="$HOME/Desktop/GbotAR0/apps/agng2-maintainer/run.exe"
+cd "$REPO"
+
+echo "=== 1. INGEST DIRECTIVE ==="
+python3 realtime/ingest_event.py \
+  --actor edgar \
+  --type text_message \
+  --ref "room-20261203-1617" \
+  --host mac-studio \
+  --sentence "2026-12-03: Edgar directed updating Cosmos ledgers across Chaucer, GbotAR0, and AGNG2 on all 4 hosts, checking iCloud and host copies for duplicates without deleting, and ensuring every app and subapp has an Ollama run.exe."
+
+echo "=== 2. INSTALL run.exe IN AGNG2 ROOT AND 4 SUBAPPS ==="
+cp "$RUNNER" "$REPO/run.exe"
+chmod +x "$REPO/run.exe"
+for sub in cloud-bridge cloud-web web worker; do
+  cp "$RUNNER" "$REPO/apps/$sub/run.exe"
+  chmod +x "$REPO/apps/$sub/run.exe"
+done
+"$REPO/run.exe" --list
+
+echo "=== 3. ADD run.exe TO MIRROR_SET IN realtime/sync_service.py ==="
+python3 - <<'PY'
+p = "realtime/sync_service.py"
+with open(p, "r", encoding="utf-8") as fh:
+    src = fh.read()
+if '"run.exe"' not in src:
+    src = src.replace('"START-HERE.md",\n', '"START-HERE.md",\n    "run.exe",\n', 1)
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write(src)
+    print("Updated MIRROR_SET with run.exe")
+else:
+    print("run.exe already in MIRROR_SET")
+PY
+
+echo "=== 4. CHECK chain_cli.py append HELP ==="
+python3 realtime/ledger/chain_cli.py append --help
+
+description: Ingest directive, install AGNG2 run.exe, and check chain_cli append args
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[162 tool] (tool result Shell, 2834 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== 1. INGEST DIRECTIVE ===
+{
+  "height": 18,
+  "hash": "2020eda6479b88cd20eeee7509f9a278c4823fb1ade0d80d14b25e4d7ce12553",
+  "sentence": "2026-12-03: Edgar directed updating Cosmos ledgers across Chaucer, GbotAR0, and AGNG2 on all 4 hosts, checking iCloud and host copies for duplicates without deleting, and ensuring every app and subapp has an Ollama run.exe."
+}
+=== 2. INSTALL run.exe IN AGNG2 ROOT AND 4 SUBAPPS ===
+App: openai-codex-execution-prompt-ag-ng-2 (/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2)
+Play commands (13):
+  play                               Run this app's full 'How to play' sequence from its docs (read, execute, verify   [built-in]
+  status                             Summarize this app's current state, open tasks, and gates from its docs.  [built-in]
+  next                               Pick and plan the single next task/play for this app and state the exact steps a  [built-in]
+  verify                             Produce the read-back verification checklist for this app's success evidence.  [built-in]
+  discern                            Discernment hook: judge whether the given prompt/response should update this app  [built-in]
+  status-blocked-incomplete          STATUS: BLOCKED_INCOMPLETE  [README.md]
+  pnpm-knowledge-verify              pnpm knowledge: verify  [README.md]
+  test-all                           test: all  [README.md]
+  db-seed                            db: seed  [README.md]
+  pnpm-db-migrate                    pnpm db: migrate  [README.md]
+  pnpm-aen-node-verify               pnpm aen: node:verify  [README.md]
+  pnpm-aen-release-verify-static     pnpm aen: release:verify-static  [README.md]
+  ag-ng                              AG: NG  [README.md]
+Run: ./run.exe <command> [args...]   (quote documented forms, e.g. "PLAY: STATUS")
+=== 3. ADD run.exe TO MIRROR_SET IN realtime/sync_service.py ===
+Updated MIRROR_SET with run.exe
+=== 4. CHECK chain_cli.py append HELP ===
+usage: c
+
+[163 assistant] (thinking) **Discovering Play Commands**
+
+I'm thrilled to report that `./run.exe --list` successfully auto-discovered 13 play commands on AGNG2, encompassing Ollama's built-ins and 8 from the README.md. Next, I'm integrating the `file_update` block.
+
+[163 assistant] (tool call Shell) command: set -e
+REPO="$HOME/Desktop/openai-codex-execution-prompt-ag-ng-2"
+cd "$REPO"
+
+python3 realtime/ledger/chain_cli.py append \
+  --actor agent \
+  --source-type file_update \
+  --host mac-studio \
+  --source-ref "room-20261203-1617" \
+  --files run.exe apps/cloud-bridge/run.exe apps/cloud-web/run.exe apps/web/run.exe apps/worker/run.exe realtime/sync_service.py \
+  --sentence "2026-12-03: Installed Ollama run.exe at AGNG2 root and 4 subapps (cloud-bridge, cloud-web, web, worker), added run.exe to MIRROR_SET, and audited Rhizomic Bridge and iCloud duplicates read-only."
+
+python3 realtime/ledger/chain_cli.py verify
+python3 realtime/sync_service.py manifest
+python3 realtime/sync_service.py bundle --out /tmp/agng2-sync-20261203-r2.tar.gz
+ls -lh /tmp/agng2-sync-20261203-r2.tar.gz
+
+description: Log file_update block 19 and build sync bundle on Studio
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[164 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["apps/cloud-bridge/run.exe","apps/cloud-web/run.exe","apps/web/run.exe","apps/worker/run.exe","realtime/sync_service.py","run.exe"],"hash":"205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9","height":19,"host":"mac-studio","prev_hash":"2020eda6479b88cd20eeee7509f9a278c4823fb1ade0d80d14b25e4d7ce12553","schema":"agng2.ledger.block.v1","sentence":"2026-12-03: Installed Ollama run.exe at AGNG2 root and 4 subapps (cloud-bridge, cloud-web, web, worker), added run.exe to MIRROR_SET, and audited Rhizomic Bridge and iCloud duplicates read-only.","source_ref":"room-20261203-1617","source_type":"file_update","timestamp_et":"2026-12-03T16:19:07-05:00","timestamp_utc":"2026-12-03T21:19:07Z"}
+{
+  "status": "VALID",
+  "blocks": 20,
+  "tip_height": 19,
+  "tip_hash": "205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9",
+  "problems": []
+}
+{
+  "aggregate_sha256": "6a20dc3d7896a22ffa2e381c03b374813a945942214852661a29f7ce51fde24c",
+  "ledger": {
+    "valid": true,
+    "tip_height": 19,
+    "tip_hash": "205c59587529c76b199e9e2419631e529e699bbedcc775e76da5ce8201dd12d9"
+  },
+  "critical": {
+    "realtime/ledger/cosmos_chain.jsonl": "8db8a8b6b00339176b0dbf4e5fe7d8df59bd83def2734f64367fcb29a59120c8",
+    "realtime/BACKEND-CONNECTION.json": "880b4bcb38a8841f66bf088e029aca5225dc30900231d35f00b9b6014b0ddcd2",
+    "docs/SOP-REALTIME-AGNG2.md": "4ee5ae69ccc067401621e9aa046a1a130219728eacc8d96022f97aa2bb1530da",
+    "docs/MODUS-OPERANDI.md": "729755d7591d5e73c6b34e7f3c7358aece2da15c462cb9e53b855fdc91642252",
+    "docs/AGENT-INSTRUCTION-CARD.md": "e69997527094a50db73f5a1e97e6e135cafb73a9ccbfa02fb3d9868f4b3e7ba1"
+  }
+}
+/tmp/agng2-sync-20261203-r2.tar.gz
+-rw-r--r--@ 1 edgardelacruz  wheel    30K Dec  3 16:19 /tmp/agng2-sync-20261203-r2.tar.gz
+
+```
+
+Command completed in 205 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+

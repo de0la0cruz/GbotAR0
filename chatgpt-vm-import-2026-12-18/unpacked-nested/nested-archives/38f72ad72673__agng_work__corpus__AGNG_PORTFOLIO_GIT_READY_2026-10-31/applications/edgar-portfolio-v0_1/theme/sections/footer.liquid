@@ -1,0 +1,7 @@
+<footer class="site-footer"><span>© {{ 'now' | date: '%Y' }} {{ settings.display_name | escape }} {{ settings.surname | escape }}</span><span>{% if settings.reading_blog != blank %}<a href="{{ settings.reading_blog.url | append: '.atom' }}">RSS</a>{% endif %}{% if settings.about_page != blank %}<a href="{{ settings.about_page.url }}">About</a>{% endif %}{% for policy in shop.policies %}{% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}</span></footer>
+{% schema %}
+{
+  "name": "Edgar footer",
+  "settings": []
+}
+{% endschema %}

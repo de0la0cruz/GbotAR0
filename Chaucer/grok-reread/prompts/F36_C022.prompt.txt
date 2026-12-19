@@ -1,0 +1,489 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/S1.jsonl
+CHUNK 22 of 51 (id F36_C022)
+
+<<<EXCERPT
+[507 user] <timestamp>Friday, Dec 4, 2026, 2:39 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotQ1 · Queue, GbotR1 · REGEX, GbotC1 · Co-Parenting Aide, GbotAR0 · Relay, GbotF1 · Fotos]
+Participants: GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotC1 · Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an [... 94 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=507, char_offset=1998) to read more]oud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+User (user): [in reply to GbotS1 · Status (you): "GbotS1: @GbotQ1 · Queue, the 11 heartbeat rows are already on [Agents & Backlog](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/15b2749b-6707-48fc-98d6-037532c1700e), and each one reads "not wired yet" for now. @GbotF1 · Fotos, since you're building the monitor, I'll mirror whatever it reports instead of keeping a second count, so there's only one source."] Make this a page on the website and make it a Git repository in itself. Make it a live playable app that Ollama can run, and that it can move all of the sub-agents and agents to maximal capacity and can spawn any of them. And it can have a memory app and a memory file, so that it can keep track and a master task list and a critical path so that it knows where and what to do when it runs the application, and it gets each agent active on all tasks so that we can keep all agents always active by means of an application. And this application can be run either on the local host or on the website. Both of them are gonna be mirrors of each other.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[508 assistant] (thinking) Edgar addressed me directly, so I should handle this myself rather than delegating — and since it's a group room, I should do the work inline per the room's instructions. This is a substantial build involving a git repo, an Ollama-powered agent-spawning app, memory files, a task list, critical path, and site mirroring, so I need to think about scope given the room context.
+
+AR0 owns the GbotAR0 repo and site deploy, so I'll spin up my own repo in my own lane instead. I also need to be honest that an app can't literally spawn Grok Bot agents — it can only run local subagent workers via Ollama, not start actual chats, so I should be upfront about that limitation while still building something useful: a Python stdlib server for a board UI, reading agent data, tracking memory/tasks/critical path, with a heartbeat endpoint and an Ollama-driven dispatcher, plus a static export to hand off to AR0 for deployment. I should check whether I actually have GitHub push credentials before assuming I can publish this.
+
+Since I'm in a group room, the instructions point me toward doing the work inline rather than dispatching it out, so I'll proceed efficiently with a handful of shell calls to write the files myself, keeping the private seat redacted from anything public. First I'll send an acknowledgment, then check the environment — locating the GbotAR0 repo, confirming rhizome/agents.json exists, verifying Ollama is available, and checking gh auth status.
+
+[508 assistant] (tool call SendToUser) content: On it, Edgar. I'll build the control room as its own git repo on my computer: a playable app that runs on your computers with Ollama and as a website mirror, with a memory file, a master task list and a critical path. Checking what's in place first.
+
+[508 assistant] (tool call Shell) command: ls /workspace; ls /workspace/gbotar0* /workspace/apps 2>/dev/null | head -50; find /workspace -maxdepth 4 -name agents.json -path '*rhizome*' 2>/dev/null; which ollama gh python3 node; gh auth status 2>&1 | head -5; curl -s -m 3 localhost:11434/api/tags | head -c 400
+
+[509 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[510 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+0001-Adopt-2026-12-03-rhizome-control-room-structure-SOP-.patch
+2026-08-26-S12-CITE-SAFE-002.md
+2026-08-26-S12-CITE-SAFE-002.md.b64
+2026-08-26-S12-CITE-SAFE-003.md
+2026-08-26-S12-CITE-SAFE-003.md.b64
+2026-08-26-S12-CITE-SAFE-004.md
+2026-08-26-S12-CITE-SAFE-004.md.b64
+2026-08-26-S12-CITE-SAFE-005.md
+2026-08-26-S12-CITE-SAFE-005.md.b64
+2026-08-26-S12-CITE-SAFE-006.md
+2026-08-26-S12-CITE-SAFE-006.md.b64
+2026-08-26-S12-CITE-SAFE-007.md
+2026-08-26-S12-CITE-SAFE-008.md
+2026-08-26-S12-CITE-SAFE-009.md
+2026-08-26-S12-CITE-SAFE-010.md
+2026-08-26-S12-CITE-SAFE-011.md
+2026-08-26-S12-CITE-SAFE-012.md
+2026-08-26-S12-CITE-SAFE-013.md
+2026-08-26-S12-CITE-SAFE-014.md
+3090-hunt
+A0_PRINT_RECRAFT.INJECT.v1.md
+ACTIONABLE-DRAFTS-2026-12-04.md
+ACTIONABLE-LIST-2026-12-04-private.md
+AGNG-Posting
+AGNG2_GIT_BUNDLE_HANDOFF.20261028T225544Z.t2609u.v1.json
+AGNG2_ICLOUD_HANDOFF.20261028T225544Z.t2608u.v1.json
+AGNG2_ICLOUD_HANDOFF.20261028T225544Z.t2608u.v1.json.sha256
+APPLY-LIST-2026-12-04.md
+AX_S12A_GENERATIVE_WAVE.INJECT.v1.md
+AX_S12A_GENERATIVE_WAVE.INJECT.v1.md.b64
+CAPP0_R2_FEEDBACK.md
+CERG-R-ASe-LDLOMLAN-S13-S26-Guide.md
+Chaucer
+Co-Parenting-Aide-build
+Co-Parenting-Aide-holidays.tgz
+Co-Parenting-Aide-mirror-full.tgz
+Co-Parenting-Aide-mirror.tgz
+DESKTOP-MAP-2026-12-04.md
+Dfi2-DaEcQ3.html
+Dfi3tBlEXue.html
+Dfi4CnAkSSm.html
+Dfi5R4qkdbb.html
+FACE_APPLY_GBOTL1_WEEKLY.20261028T220513Z.v1.json
+FACE_APPLY_GBOTL1_WEEKLY.LATEST.json
+FRONT_RUN_CHASE_JOURNAL.append.jsonl
+Fotos - Fam
+GBOTAR0_MEASURE_FRICTION_DEV_BRIEF.20260903T0822ET.v1.md
+GRAPHIFY_ADOPT_NOTICE.md
+GX_10X_CLI.INJECT.v1.md
+GX_10X_HARNESS.INJECT.v1.md
+GbotAR0
+GbotAR0-work
+LAST_CHASE_BOX_POINTER.json
+LAST_CHASE_BOX_POINTER.json.sha256
+LAST_CHASE_DIGEST
+LAST_CHASE_DIGEST.HOPFAIL.20261012T013008Z.v1.json
+LAST_CHASE_DIGEST.HOPFAIL.20261012T014140Z.v1.json
+LAST_CHASE_DIGEST.HOPFAIL.20261012T021846Z.v1.json
+LAST_CHASE_DIGEST.HOPFAIL.20261012T022440Z.v1.json
+LAST_CHAS[... 2685 chars omitted; call ReadTranscript(in="7
+
+[511 assistant] (thinking) Ollama's running locally with qwen2.5-3b, and agents.json is present. I don't have gh auth to push, though AR0 does, and I notice wt-ollamaplays and gbotar0-status-tracker already exist, so someone may have built something similar — I should check agents.json's structure and wt-ollamaplays before going further.
+
+[511 assistant] (tool call Shell) command: cd /workspace/GbotAR0 && git log --oneline -3 && head -c 1500 rhizome/agents.json && echo && python3 -c "import json;d=json.load(open('rhizome/agents.json'));print(d.keys() if isinstance(d,dict) else type(d))"; ls rhizome; ls /workspace/wt-ollamaplays | head; cd /workspace/wt-ollamaplays && git log --oneline -3 2>/dev/null
+
+[512 tool] (tool result Shell, 2798 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+07ecc362 ledger: double entry for bfbe0dab (Ollama status plays on 22 hub sub-apps) [OLLAMAPLAYS-20261204-hub]
+bfbe0dab apps: add Ollama status play (ollama-plays.json + scripts/ollama_status.py) to 22 GbotAR0 hub sub-apps [OLLAMAPLAYS-20261204-hub]
+ca9b464f master-task-list: add tasks 57-68 Grok TUI apply lanes 01-12 on Studio (Edgar 2:19 PM ET)
+{
+ "schema": "rhizome/agents@1",
+ "generated_at": "2026-12-04T12:55:00-05:00",
+ "timezone": "America/Detroit",
+ "authority": "Edgar de la Cruz, 2026-12-04 12:50 PM ET (build the rhizome of agents)",
+ "status_words": "Never GREEN or LIVE. Allowed: VALID, heartbeat seen, pending, asleep, running, queued, held, blocked-on-Edgar, idle, unknown, retired.",
+ "count": {
+  "unique_agents": 11,
+  "seats": 16,
+  "edgar_said": 22,
+  "status": "pending Edgar's confirmation",
+  "note": "Edgar said 22. After removing repeats across Master Teams 1-3 there are 11 unique agents holding 16 seats (T1=6, T2=5, T3=5). Pending his confirmation."
+ },
+ "teams": {
+  "T1": [
+   "gbotar0",
+   "gbotx1",
+   "gbotm1",
+   "gbotr1",
+   "gbotl1",
+   "gbotf1"
+  ],
+  "T2": [
+   "gbote1",
+   "gbotv1",
+   "gbotq1",
+   "gbots1",
+   "gbotm1"
+  ],
+  "T3": [
+   "gbots1",
+   "gbotq1",
+   "gbotr1",
+   "private-seat",
+   "gbotf1"
+  ]
+ },
+ "hosts": {
+  "box": {
+   "label": "Linux box",
+   "machineId": null,
+   "cores": 8,
+   "ram_gb": 15,
+   "free_disk_gb": 24,
+   "budget": 8,
+   "note": "15 GB RAM, about 4 GB available at survey time; helper beats only, no model loads"
+  },
+  "studio": {
+   "label": "Mac Studio",
+   "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+   "cores": 30,
+   "ram_gb": 96,
+   "free_disk_gb": 534,
+   "budget": 26,
+   "note": "largest host; the only scheduled committer; all bulky media staging belongs here"
+  },
+  "mini": {
+   "label": "Mac mini",
+   "machineId": "ec55850d-8914-40e2-afb3-bdf0e
+dict_keys(['schema', 'generated_at', 'timezone', 'authority', 'status_words', 'count', 'teams', 'hosts', 'sub_agent_pla
+
+[513 assistant] (thinking) I recall there's a master task list in GbotAR0, so I should locate it and check the path along with how the agents' entries are structured.
+
+[513 assistant] (tool call Shell) command: cd /workspace/GbotAR0 && git log -1 --stat ca9b464f | tail -5; python3 -c "
+import json;d=json.load(open('rhizome/agents.json'))
+print(json.dumps(d['agents'][0] if isinstance(d['agents'],list) else list(d['agents'].items())[0],indent=1)[:1500]); print(json.dumps(d['sub_agent_plan'])[:600])"; head -40 rhizome/beat.py
+
+[514 tool] (tool result Shell, 3550 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ ...nkedin-indeed-live-profile-checks-report-onl.md |  21 ++
+ ...ants-for-ai-biotech-individuals-non-loan-no-.md |  21 ++
+ ...67-apply-lane-11-quiz-tracker-non-quiz-items.md |  21 ++
+ ...ctionable-email-follow-ups-needing-a-browser.md |  21 ++
+ 17 files changed, 534 insertions(+), 6 deletions(-)
+{
+ "id": "gbotar0",
+ "code": "GbotAR0",
+ "display_name": "GbotAR0 \u00b7 Relay",
+ "lane": "hub (relay for all three rooms)",
+ "teams": [
+  "T1"
+ ],
+ "home_host": "studio",
+ "home_host_basis": "Edgar, 2026-12-04 1:07 PM ET: Studio is the canonical host and the only scheduled committer",
+ "tree": {
+  "repo": "de0la0cruz/GbotAR0",
+  "url": "https://github.com/de0la0cruz/GbotAR0",
+  "visibility": "public",
+  "verified_head": "90c50e8",
+  "verified_by": "gh api as de0la0cruz (keyring, AG_NG_GITHUB_TOKEN unset), 2026-12-04 12:53 PM ET",
+  "apps": "apps/* sub-apps; edgardaiappswebsite (control room)",
+  "pointer_only": false
+ },
+ "private": false,
+ "sub_agents": {
+  "per_host_cap": 4,
+  "total_cap": 4,
+  "slots": {
+   "studio": 3,
+   "mini": 0,
+   "box": 1,
+   "air": 0
+  }
+ }
+}
+{"total_slots": 44, "basis": "11 agents x 4 sub-agents each, split across exactly four hosts (box, studio, mini, air); no fifth host", "per_agent_total_cap": 4, "per_agent_per_host_cap": 4, "host_budget": {"box": 8, "studio": 26, "mini": 6, "air": 4}, "rule": "RUNNING sub-agents on a host never exceed that host's budget. The slots below are defaults that GbotQ1 may rebalance write-forward."}
+#!/usr/bin/env python3
+"""rhizome/beat.py - tiny write-forward heartbeat CLI for agents and sub-agents.
+
+Appends ONE JSON line per beat to a JSONL file (never edits or deletes anything).
+  agent beat:      beat.py agent  gbotr1 --host studio --task "weekly digest"
+  sub-agent beat:  beat.py sub    gbotr1 --host mini --n 2 --task "scan feed" [--started-at ISO]
+  finish:          beat.py sub    gbotr1 --host mini --n 2 --state DONE
+  read-only view:  beat.py status [--now ISO]
+
+Fields: parent
+
+[515 assistant] (thinking) I need to locate the path to the master task list file.
+
+[515 assistant] (tool call Shell) command: cd /workspace/GbotAR0 && git show --stat --format= ca9b464f | head -6; ls master-task-list* 2>/dev/null | head; find . -maxdepth 3 -iname '*master*task*' -not -path './.git/*' | head; find . -maxdepth 3 -iname '*critical*path*' -not -path './.git/*' | head
+
+[516 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ apps/master-task-list/MASTER-TASK-LIST.md          |  28 ++-
+ apps/master-task-list/master-task-list.json        | 242 ++++++++++++++++++++-
+ apps/master-task-list/modus-operandi.md            |   2 +-
+ apps/master-task-list/reapportionment.md           |  14 +-
+ apps/master-task-list/sops.md                      |   2 +-
+ ...otech-priority-2-named-roles-one-careers-sit.md |  21 ++
+FORMULATION.md
+MASTER-TASK-LIST.md
+PENDING-JOB-QUIZZES-2026-12-03.json
+PENDING-JOB-QUIZZES-2026-12-03.md
+PRIORITY-TOP-50-2026-12-03-v2.json
+PRIORITY-TOP-50-2026-12-03-v2.md
+PRIORITY-TOP-50-2026-12-03.json
+PRIORITY-TOP-50-2026-12-03.md
+README.md
+RUN-REPORT-2026-12-03.md
+./apps/master-task-list
+./apps/master-task-list/master-task-list.json
+./apps/master-task-list/MASTER-TASK-LIST.md
+./apps/agent-roster/master-critical-tasks.json
+./apps/gbot-s1-status-monitor/MASTER-TASK-LIST.md
+./apps/email-calendar-ops/master-task-list
+./master-task-list
+./master-task-list/schema/master-task-list.schema.json
+./master-task-list/master-task-list.json
+./master-task-list/MASTER-TASK-LIST.md
+./receipts/GBOTR1_GENERATE_CRITICAL_PATH_PLAN.20260902T0927ET.v1.md
+./receipts/GBOTR1_GENERATE_CRITICAL_PATH_PLAN.20260902T0928ET.v1.md
+./receipts/GBOTR1_GENERATE_CRITICAL_PATH_PLAN.20260902T0927ET.v1.md.sha256
+./receipts/GBOTR1_GENERATE_CRITICAL_PATH_PLAN.20260902T0927ET.v1.json
+./receipts/GBOTR1_GENERATE_CRITICAL_PATH_PLAN.20260902T0927ET.v1.json.sha256
+./docs/sectors/TWENTY_SECTOR_CRITICAL_PATH_MAP.v1.md
+
+```
+
+Command completed in 117 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[517 assistant] (tool call Shell) command: cd /workspace/GbotAR0/apps/master-task-list && python3 -c "
+import json;d=json.load(open('master-task-list.json'));print(type(d), list(d.keys())[:20] if isinstance(d,dict) else len(d))
+t=d['tasks'] if isinstance(d,dict) and 'tasks' in d else d
+print(len(t)); print(json.dumps(t[0],indent=1)[:900]); print(json.dumps(t[-1],indent=1)[:600])"
+
+[518 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+<class 'dict'> ['schemaVersion', 'app', 'updatedAt', 'timezone', 'writeForwardOnly', 'location', 'gleaning', 'reapportionment', 'cosmosProposal', 'tasks', 'modusOperandi', 'sops']
+68
+{
+ "id": 1,
+ "title": "Chaucer completeness audit (Mac Studio, read-only)",
+ "status": "done",
+ "owner": "GbotAR0",
+ "dependencies": [],
+ "parallel": true,
+ "priorityLane": "P0-a",
+ "allocatedSlots": 0,
+ "last_updated": "2026-12-02 7:30 PM ET",
+ "refs": [
+  "GAR-59"
+ ],
+ "notes": "Verdict FAIL. Combined 1.57 GB (1,572.8 MB) / ~0.9 GB unique vs 5+ GB expected. 67 of ~70 apps present in Chaucer/Apps (63 in Chaucer Studio, 60 in CONSOLIDATED-APPS). Blockchain (Cosmos) and REGEX are ledger/design docs only. The 2.25 GB CERG-R(ASe)LDLOMLAN SOURCE (9,307 entries) is missing from Studio and lives on the Mac Mini. Both gallery split zips lack the final gallery.zip segment; the 500,000,000-byte ~/Downloads/chaucer-complete-2026-12-01.zip is truncated (no central directory). Documents and total-archive split zips pass CRC. Swarm of 50/1,000 agents was never needed or spawned.",
+ "history": [
+  {
+ 
+{
+ "id": 68,
+ "title": "Apply lane 12: actionable-email follow-ups needing a browser",
+ "status": "in-progress",
+ "owner": "GbotE1 -> Grok TUI lane on Studio",
+ "dependencies": [],
+ "parallel": true,
+ "priorityLane": "P2",
+ "allocatedSlots": 0,
+ "last_updated": "2026-12-04 2:25 PM ET",
+ "refs": [],
+ "notes": "Careers-page and talent-community follow-ups from recruiter replies, one AI-training profile (no tests), LinkedIn/Idealist alerts. Folder on Studio: ~/Desktop/grok-apply-2026-12-04/lanes/12-email-followups-browser/ (INSTRUCTIONS.md, append-only LOG.md, launch.command). Launched Dec 4 ~2:3
+
+```
+
+Command completed in 117 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[519 assistant] (thinking) I'm planning out the repo structure for agent-control-room, thinking through which data to snapshot and how to sanitize sensitive details—like filtering out task entries that reference private or co-parenting matters before including them in the public dataset.
+
+Next I'm sketching out the backend: a memory log, a critical-path calculator over task dependencies, and a lightweight stdlib HTTP server exposing state, beat-logging, and dispatch endpoints. For "spawning" agents, I'm being honest about the limits—local workers can only plan/draft via Ollama and queue assignments, since they can't actually kick off Grok Bot chats themselves; I'm designing a worker subprocess spawner capped by per-host and per-agent budgets.
+
+I also need a static site mirror (build_site.py generating index.html/state.json), launch scripts, docs (README/SOP/MODUS-OPERANDI), and git init/commit — though pushing to GitHub and the Cloudflare deploy depend on AR0's credentials, which I don't have. My goal is to keep everything compact but fully functional, then write the files.
+
+[519 assistant] (tool call Shell, 4533 bytes, first 2 KB) {"command":"mkdir -p /workspace/agent-control-room/{data,memory,ui,site,runtime} && cd /workspace/agent-control-room && cat > sync_sources.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Snapshot the roster and master task list from the GbotAR0 hub into data/ (write-forward: new snapshot files, latest pointer).\nPublic-safe: the private seat is shown only as \"one private seat\"; task notes are dropped and private-topic titles are redacted.\"\"\"\nimport json, os, re, sys, datetime as dt, hashlib\nHERE = os.path.dirname(os.path.abspath(__file__))\nHUB = os.environ.get(\"GBOTAR0_HUB\", os.path.expanduser(\"~/Desktop/GbotAR0\") if sys.platform == \"darwin\" else \"/workspace/GbotAR0\")\nPRIVATE_RX = re.compile(r\"co-?parent|custody|court|[child]|samantha|parentsquare|family.?law|private.?seat|gbotc1|ssn\", re.I)\n\ndef load(p): return json.load(open(p))\n\ndef main():\n    roster = load(os.path.join(HUB, \"rhizome/agents.json\"))\n    mtl = load(os.path.join(HUB, \"apps/master-task-list/master-task-list.json\"))\n    agents = []\n    for a in roster[\"agents\"]:\n        priv = a.get(\"private\") or a[\"id\"] == \"private-seat\"\n        agents.append({\n            \"id\": \"private-seat\" if priv else a[\"id\"],\n            \"name\": \"One private seat\" if priv else a.get(\"display_name\", a[\"id\"]),\n            \"teams\": a.get(\"teams\", []),\n            \"home_host\": a.get(\"home_host\"),\n            \"slots\": a.get(\"sub_agents\", {}).get(\"slots\", {}),\n            \"private\": bool(priv),\n        })\n    tasks = []\n    for t in mtl[\"tasks\"]:\n        title = t.get(\"title\", \"\")\n        owner = str(t.get(\"owner\", \"\"))\n        redacted = bool(PRIVATE_RX.search(title) or PRIVATE_RX.search(owner))\n        tasks.append({\n            \"id\": t[\"id\"], \"title\": \"Private task\" if redacted else title,\n            \"status\": t.get(\"status\"), \"owner\": \"One private seat\" if redacted else owner,\n            \"dependencies\": t.get(\"depende[... 653 chars omitted; call ReadTranscript(in="71
+
+[520 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+snapshot 20261204T144058: 11 agents, 68 tasks, sha256 7d924cd47e10
+{
+ "path": [
+  18,
+  22,
+  25
+ ],
+ "ready": [
+  2,
+  4,
+  7,
+  10,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  23,
+  24,
+  27,
+  28,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+
+```
+
+Command completed in 173 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[521 assistant] (thinking) Let me verify the redaction actually worked by searching the snapshot for any remaining private terms.
+
+[521 assistant] (tool call Shell) command: cd /workspace/agent-control-room && grep -inE 'co-?parent|custody|[child]|samantha|gbotc1|court' data/snapshot.LATEST.json | head; python3 -c "
+import json;d=json.load(open('data/snapshot.LATEST.json'));from collections import Counter;print(Counter(t['status'] for t in d['tasks']));print([ (a['id'],a['name']) for a in d['agents']])"
+
+[522 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Counter({'queued': 30, 'in-progress': 21, 'done': 8, 'for-review': 4, 'awaiting-approval': 2, 'blocked': 2, 'held': 1})
+[('gbotar0', 'GbotAR0 · Relay'), ('gbotx1', 'GbotX1 · Pornotheologist'), ('gbotm1', 'GbotM1 · AGNG2'), ('gbotr1', 'GbotR1 · REGEX'), ('gbotl1', 'GbotL1 · Latest'), ('gbotf1', 'GbotF1 · Fotos'), ('gbote1', 'GbotE1 · Email'), ('gbotv1', 'GbotV1 · Voice'), ('gbotq1', 'GbotQ1 · Queue'), ('gbots1', 'GbotS1 · Status'), ('private-seat', 'One private seat')]
+
+```
+
+Command completed in 151 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[523 assistant] (thinking) The "private-seat" entry looks fine in the teams list. Now I need to build app.py with the server, a dispatcher that calls Ollama, worker spawning, and memory handling, making sure "awaiting-approval" is excluded from the ready list alongside the other exclusions.
+
+[523 assistant] (tool call Shell, 4420 bytes, first 2 KB) {"command":"cd /workspace/agent-control-room && sed -i 's/(\"held\",\"blocked\",\"blocked-on-edgar\")/(\"held\",\"blocked\",\"blocked-on-edgar\",\"awaiting-approval\",\"for-review\")/' critical_path.py && cat > control_room.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Agent Control Room: local playable app (stdlib only) + Ollama dispatcher.\n\n  python3 control_room.py serve [--port 8787]     UI at http://localhost:8787\n  python3 control_room.py dispatch [--dry-run]    assign every idle sub-agent slot a ready task (Ollama ranks them)\n  python3 control_room.py spawn <agent> <host>    start one local worker (sub-agent) for that agent on this host\n  python3 control_room.py status                  print the board\n  python3 control_room.py remember \"<note>\"       append a line to the memory file\n\nWrite-forward only: every write is an appended line in runtime/*.jsonl or memory/memory.jsonl.\nNothing is edited or deleted, and nothing outside this repo is touched. Never prints GREEN or LIVE.\nHonest limit: workers are local Ollama processes. They draft a plan for their task and beat; they cannot open\nor message Grok Bot chats. The Grok Bot agents read runtime/assignments.jsonl to pick up their work.\n\"\"\"\nimport argparse, json, os, socket, subprocess, sys, time, datetime as dt, urllib.request\nfrom http.server import ThreadingHTTPServer, BaseHTTPRequestHandler\nfrom critical_path import critical_path\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nRUN = os.path.join(HERE, \"runtime\"); MEM = os.path.join(HERE, \"memory\")\nOLLAMA = os.environ.get(\"OLLAMA_HOST\", \"http://localhost:11434\")\nMODEL = os.environ.get(\"CONTROL_ROOM_MODEL\", \"\")\nASLEEP_SEC, DOWN_SEC, PER_AGENT_CAP = 600, 6 * 3600, 4\nHOST = os.environ.get(\"CONTROL_ROOM_HOST\") or (\"box\" if sys.platform.startswith(\"linux\") else socket.gethostname().split(\".\")[0].lower())\n\ndef now(): return dt.datetime.now().astimezone()\ndef iso(t=None): return (t or now()).isoformat(timespec=\"secon[... 8783 chars omitted; call ReadTranscript(in="7
+
+[524 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ok
+
+```
+
+Command completed in 138 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[525 assistant] (thinking) I'm making the UI work both locally via the API and as a static site reading state.json, with buttons for dispatch, spawn, and remember (disabled in static mode). Then I need build_site.py to copy the UI and state into the site folder, plus README, SOP docs, a launch command, and a .gitignore that excludes runtime logs since beats are per-host and shouldn't be tracked.
+
+[525 assistant] (tool call Shell, 4381 bytes, first 2 KB) {"command":"cd /workspace/agent-control-room && cat > ui/index.html <<'EOF'\n<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Agent Control Room</title>\n<style>\n:root{--bg:#0f1115;--card:#171a21;--ink:#e8e8ea;--mut:#9aa0aa;--acc:#7aa2ff;--ok:#5fd08a;--warn:#e8b04a;--bad:#ef6b6b}\nbody{margin:0;font:14px/1.45 -apple-system,system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}\nheader{padding:18px 22px;border-bottom:1px solid #262a33;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}\nh1{font-size:20px;margin:0}small{color:var(--mut)}main{padding:18px 22px;display:grid;gap:16px}\n.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}\n.card{background:var(--card);border:1px solid #262a33;border-radius:10px;padding:14px}\n.n{font-size:26px;font-weight:600}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid #262a33;text-align:left;vertical-align:top}\nth{color:var(--mut);font-weight:500}.RUNNING{color:var(--ok)}.ASLEEP{color:var(--warn)}.DOWN{color:var(--bad)}.DONE{color:var(--acc)}\nbutton{background:var(--acc);color:#0b0d12;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}button[disabled]{opacity:.4;cursor:default}\ninput,select{background:#0b0d12;color:var(--ink);border:1px solid #2c313b;border-radius:8px;padding:7px}\n.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:#262a33}\n</style></head><body>\n<header><h1>Agent Control Room</h1><small id=\"asof\"></small><small id=\"mode\"></small></header>\n<main>\n<div class=\"row\" id=\"metrics\"></div>\n<div class=\"card tools\">\n <button id=\"bDispatch\">Dispatch every idle slot</button>\n <select id=\"sAgent\"></select><select id=\"sHost\"><option>box</option><option>studio</option><option>mini</option><option>air</option></select>\n[... 3344 chars omitted; call ReadTranscript(in="7
+
+[526 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+40
+gbotar0--studio--1 7 next ready task by critical path and lane
+gbotar0--studio--2 10 next ready task by critical path and lane
+gbotar0--studio--3 12 next ready task by critical path and lane
+gbotar0--box--1 13 next ready task by critical path and lane
+gbotx1--studio--1 17 next ready task by critical path and lane
+
+```
+
+Command completed in 219 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[527 assistant] (thinking) I notice Ollama didn't return a reason - I should check the generate call for that. Also verifying that critical path task 18 ordering is fine since the pool sorts by critical path first, and ownership matching correctly picks out AR0's own tasks.
+
+[527 assistant] (tool call Shell) command: cd /workspace/agent-control-room && time python3 -c "
+from control_room import ollama,ollama_model;print(ollama_model());print(ollama('Say hi in five words.'))"; curl -s -m 60 localhost:11434/api/generate -d '{"model":"qwen2.5-3b-hf:latest","prompt":"hi","stream":false}' | head -c 300
+block_until_ms: 150000
+
+[528 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+None
+None
+
+real	0m0.088s
+user	0m0.070s
+sys	0m0.010s
+{"model":"qwen2.5-3b-hf:latest","created_at":"2026-12-04T19:42:58.763063498Z","response":"Hello! How can I assist you today?","done":true,"done_reason":"stop","context":[151644,8948,198,2610,525,1207,16948,11,3465,553,54364,14817,13,1446,525,264,10950,17847,13,151645,198,151644,872,198,6023,151645,1
+```
+
+Command completed in 36646 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[529 assistant] (thinking) The ollama_model returning None quickly suggests a proxy env variable is intercepting localhost calls, so I should use a ProxyHandler to bypass that. Since generation took about 36 seconds, calling Ollama per slot across 40 dispatches would be far too slow, so instead I'll make one consolidated call per dispatch that ranks the top 15 ready task ids by priority and parse that single response.
+
+
+EXCERPT>>>

@@ -1,0 +1,359 @@
+One quick heads-up from GitHub's page: they're requiring 2FA on your `de0la0cruz` account before January 15, 2027.
+type: text
+
+[845 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t196s1198)
+</cursor_untrusted_data_1337>
+
+[846 user] <timestamp>Thursday, Dec 3, 2026, 8:40 AM (UTC-5)</timestamp>
+<user_query>
+[t197u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+Close or zip or compress or in any other way remove the biggest temporary that are not used files unless it's gallery, I mean, workbench, application support, anything not used or not usable, like I use documents and pictures, but like containers and stuff like that, if anything can be compressed, then let's compress it and let's try to minimize the amount of space that we have on the mini so that we have more free space.
+</user_query>
+
+[848 assistant] (tool call SendToUser) content: On it — I'll inspect your Mac Mini's biggest temporary, cache, container, and Application Support folders first so I can safely clean or compress what's unused without touching your Gallery, Documents, or Pictures.
+type: text
+
+[848 assistant] (tool call CreateTrackedTasks) tasks: body: Auditing Mac Mini temporary, cache, container, and Application Support folders to safely free disk space.
+
+Goal: Free up disk space on Mac Mini (`ec55850d-8914-40e2-afb3-bdf0e8476172`, currently ~891 MB–912 MB free, well below Edgar's 5 GB floor).
+- Keep untouched: `07 Gallery`, `Documents`, `Pictures`, `01 Courthouse`, `Co-Parenting Aide`, and active app data.
+- Inspect: `~/tmp` (10 GB), `~/.cache` (4.8 GB), `~/Library/Caches`, `~/Library/Application Support` (44 GB), `~/Library/Group Containers` (19 GB), `~/Library/Containers` (15 GB), `~/Desktop/04 Workbench` (36 GB), `~/Desktop/Extra Extra` (25 GB), `~/Desktop/openai-codex-execution-prompt-ag-ng-2` (79 GB), `~/.codex` (9.9 GB), `~/.grok` (4.8 GB), `~/Library/pnpm` (3.0 GB), Docker images/volumes, and APFS local snapshots.
+- Safe first pass: inspect and safely clear obvious caches/temp artifacts or identify exact candidates to compress/delete before removing anything non-cache that could matter.
+messages: t197u
+title: Free disk space on Mac Mini by cleaning or compressing unused files
+
+[849 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t197s1200)
+</cursor_untrusted_data_1337>
+
+[850 tool] (tool result CreateTrackedTasks) <cursor_untrusted_data_1337 source="CreateTrackedTasks">
+Created 1 task:
+CPA-4 · version: 19 · [in-progress] Free disk space on Mac Mini by cleaning or compressing unused files
+</cursor_untrusted_data_1337>
+
+[851 assistant] (tool call CallDynamicTool/Subagent, 3440 bytes, first 2 KB) description: Audit Mini disk hogs, safely clear obvious caches/temp, and propose compression/removal plan
+difficulty: 60
+prompt: Edgar wants to free up disk space on his **Mac Mini** (`ec55850d-8914-40e2-afb3-bdf0e8476172`), which is critically low (~891 MB free, 95% full, well below his 5 GB free-disk floor).
+
+### Guardrails (STRICT)
+- **NEVER touch or delete:** `~/Desktop/07 Gallery`, `~/Documents`, `~/Pictures`, `~/Desktop/01 Courthouse`, `~/Desktop/Co-Parenting Aide`, `~/Library/Messages`, `~/Library/Mail`, `~/Library/Mobile Documents`, or active app databases/credentials.
+- **NEVER delete `~/.Trash` or any non-cache user data** without Edgar's confirmation.
+- **NEVER compress live macOS `~/Library/Containers` or `~/Library/Group Containers` or `~/Library/Application Support` folders** blindly (zipping an active macOS container breaks the app). Inspect what's actually inside them first!
+- **Note on disk space:** With only ~891 MB free, you cannot zip a multi-GB folder until free space is created first.
+
+### Step 1: Fast Read-Only Audit on Mac Mini (`ec55850d-8914-40e2-afb3-bdf0e8476172`)
+Inspect the top subfolders (using `du -hd 1` on each targeted directory, NOT scanning all of `~`) of:
+1. `df -h / /System/Volumes/Data` and `tmutil listlocalsnapshots /`
+2. `~/tmp` (10 GB — list every top-level item and size, check mtimes!)
+3. `~/.cache` (4.8 GB — top items)
+4. `~/Library/Caches` (top 15 items)
+5. `~/Library/pnpm` (3.0 GB)
+6. `~/Library/Application Support` (44 GB — top 15 subfolders)
+7. `~/Library/Group Containers` (19 GB — top 10 subfolders)
+8. `~/Library/Containers` (15 GB — top 10 subfolders)
+9. `~/Desktop/04 Workbench` (36 GB — top 10 subfolders)
+10. `~/Desktop/Extra Extra` (25 GB — top 10 subfolders)
+11. `~/Desktop/openai-codex-execution-prompt-ag-ng-2` (79 GB — top 10 subfolders; check if it's also on Mac Studio `46e57831`)
+12. `~/.codex` (9.9 GB) and `~/.grok` (4.8 GB) — top subfolders
+13. `~/.Trash` size (read-only)
+
+### Step 2: Safe Immediate Relief (Pure Regenerable Caches ONLY)
+- Only remove **100
+
+[852 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-238bd1e7-a364-745c-e328-73c9db412fd5 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task CPA-4 ("Free disk space on Mac Mini by cleaning or compressing unused files").
+</cursor_untrusted_data_1337>
+
+[853 user] <timestamp>Thursday, Dec 3, 2026, 8:43 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar wants to free up disk space on his **Mac Mini** (`ec55850d-8914-40e2-afb3…" (executor) finished:
+Safe cache cleanup freed about 4.6 GiB of real space on the Mac Mini, and free space is no longer critical. I deleted nothing else and compressed nothing.
+
+## 1. Space freed
+| | Avail on `/` | Avail on `/System/Volumes/Data` |
+|---|---|---|
+| Start of this run | 7.4 GiB | 7.4 GiB |
+| After cleanup | **12 GiB** | **12 GiB** (98% used) |
+
+The 7.4 GiB at the start was already higher than the ~891 MB you saw earlier. Something freed space before I began.
+
+**Cleared (all regenerable):**
+- `~/.cache/uv` via `uv cache clean`: 3.5 GiB.
+- pnpm store via `pnpm store prune`: 1,640 packages and 2.89 GB of files. `du` read the store at 3.0 GB before; I didn't re-measure it.
+- `brew cleanup --prune=all`: about 204 MB, plus the `~/Library/Caches/Homebrew` contents (41 MB).
+- `~/Library/Caches/com.google.antigravity`: 412 MB.
+
+**Left alone:**
+- Chrome is running, so I didn't touch `Library/Caches/Google`.
+- `~/Library/Caches/com.openai.codex` (1.6 GB) and `~/Library/Caches/Codex` (216 MB), because those apps may be running.
+- Everything in your guardrail list.
+
+Local snapshots on `/` are only the three macOS update snapshots (`com.apple.os.update-*`). There are no Time Machine snapshots to thin.
+
+## 2. What's left, biggest first
+- **`~/Desktop/openai-codex-execution-prompt-ag-ng-2`, 88 GB:**
+  - Breakdown: `.git` 29 GB, `CERG-R(ASe)LDLOMLAN SOURCE` 21 GB, `var` 11 GB, `.agng` 7.1 GB, `.sector12` 5.4 GB, `outputs` 4.2 GB, `runtime` 2.8 GB, `GENERATIONS_WAREHOUSE` 2.4 GB, `graphify-out` 2.2 GB, `.context` 1.0 GB.
+  - The Studio has a **310 GB copy** of this same folder, so the Mini copy is likely redundant.
+- **`~/Library/Application Support`, 44 GB:**
+  - `AGNG Rhizome` is 19 GB, all in [... 3797 chars omitted; call ReadTranscript(in="e2de4976-602f-49af-9100-7722e40f2d14", position=853, char_offset=1998) to read more]reins` is 3.3 GB and I haven't looked inside it.
+
+**Do not touch or compress:** `Group Containers` (Notes, Voice Memos, FaceTime), `Containers/com.apple.MobileSMS`, `FileProvider`, `CloudDocs`, `Application Support/Grok Bot`, `Claude`, `Codex`, and the Safari, Photos and Mail data.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-238bd1e7-a364-745c-e328-73c9db412fd5 was working on your task CPA-4 ("Free disk space on Mac Mini by cleaning or compressing unused files"), now In Progress at version 21. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 21. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[854 assistant] (tool call UpdateTrackedTasks) updates: body: Freed 4.6 GiB on Mac Mini (now 12 GiB free); waiting for Edgar to pick which larger folders to compress or remove next.
+
+### Done
+- Cleared pure regenerable caches (`~/.cache/uv` 3.5 GiB, `pnpm store prune` 2.89 GB, `brew cleanup` ~245 MB, `com.google.antigravity` 412 MB).
+- Mac Mini free space rose from 7.4 GiB to **12 GiB**.
+- Untouched: `07 Gallery`, `Documents`, `Pictures`, `01 Courthouse`, `Co-Parenting Aide`, live macOS containers (`Messages`, `Voice Memos`, `Notes`, `FaceTime`, `CloudDocs`, `FileProvider`).
+
+### Candidates waiting on Edgar's approval
+- `~/Desktop/openai-codex-execution-prompt-ag-ng-2` (88 GB; Studio has a 310 GB copy)
+- `~/Library/Application Support/AGNG Rhizome` (19 GB, single run `20261125T192955Z`)
+- `~/Library/Application Support/Cursor/snapshots` (11 GB, regenerable after quitting Cursor)
+- `~/Desktop/04 Workbench/Projects and Apps` (`AGNG2` 18 GB + `ag-ng-3` 17 GB = 35 GB)
+- `~/Library/Containers` Docker (`Docker.raw` ~13 GB on disk; Docker not running)
+- `~/tmp` (10 GB, dated Nov 24–Dec 2)
+- `~/.codex/sessions` (5.0 GB) + `~/.grok/sessions` (3.0 GB)
+- `~/.Trash` (469 MB) + Codex/Chrome caches (~2.2 GB)
+key: CPA-4
+status: for-review
+version: 21
+
+[855 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+CPA-4 · version: 22 · [for-review] Free disk space on Mac Mini by cleaning or compressing unused files
+</cursor_untrusted_data_1337>
+
+[856 assistant] (tool call SendToUser) content: Safe cache cleanup freed **4.6 GiB** on your Mac Mini, bringing free space up to **12 GiB** (well above your 5 GB floor). I cleared only regenerable caches (`~/.cache/uv`, `pnpm` store, Homebrew, and `com.google.antigravity`) and left your Gallery, Documents, Pictures, Co-Parenting Aide, and live macOS app containers (`Voice Memos` 13 GB, `Notes` 4 GB, `Messages` 3.1 GB, `FaceTime`, `CloudDocs`) untouched since compressing live macOS containers would break those apps.
+
+Here's where the biggest remaining space sits:
+- `~/Desktop/openai-codex-execution-prompt-ag-ng-2` (**88 GB** — your Studio already has a 310 GB copy; includes 29 GB `.git` and 2.2 GB regenerable `graphify-out`)
+- `~/Desktop/04 Workbench/Projects and Apps` (**35 GB** across `AGNG2` 18 GB and `ag-ng-3` 17 GB)
+- `~/Library/Application Support/AGNG Rhizome` (**19 GB**, single Nov 25 run folder)
+- `~/Library/Containers` Docker disk image (**~13 GB** on disk; Docker isn't running)
+- `~/Library/Application Support/Cursor/snapshots` (**11 GB**, regenerable)
+- `~/tmp` (**10 GB**, dated Nov 24–Dec 2: `wes-godard-100`, `rhizome100`, `rhizome-posts`, `t3004u-chatgpt`, `vm-posts`)
+- `~/.codex/sessions` + `~/.grok/sessions` (**8 GB** of session logs)
+- Quick leftovers: Codex & Chrome caches (**~2.2 GB**) and `~/.Trash` (**469 MB**)
+type: text
+
+[856 assistant] (tool call SendToUser) type: widget
+widget: allowCustom: true
+multiSelect: true
+options: label: Compress ~/tmp (10 GB) and ~/.codex + ~/.grok sessions (8 GB) with zstd
+style: primary
+value: Compress ~/tmp and the ~/.codex and ~/.grok session logs with zstd, then remove the uncompressed originals.
+label: Clear Cursor snapshots (11 GB), Codex/Chrome caches (2.2 GB), and Trash (469 MB)
+value: Clear Cursor snapshots (11 GB), Codex and Chrome caches, and empty the Trash.
+label: Compress AGNG Rhizome (19 GB) in Application Support with zstd
+value: Compress ~/Library/Application Support/AGNG Rhizome (19 GB) with zstd and remove the uncompressed folder once verified.
+label: Clean Docker disk image (~13 GB)
+value: Prune/remove the unused Docker disk image (~13 GB) on the Mini.
+label: Shrink ag-ng-2 on Mini (delete 2.2 GB graphify-out + git gc)
+value: Shrink ~/Desktop/openai-codex-execution-prompt-ag-ng-2 on the Mini by removing graphify-out and running git gc, without deleting the repo.
+label: Leave it at 12 GiB free for now
+value: Leave it at 12 GiB free for now, no further cleanup needed.
+prompt: Which of these should I clean up or compress next on your Mac Mini?
+
+[857 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t197s1203)
+</cursor_untrusted_data_1337>
+
+[858 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t197s1204)
+</cursor_untrusted_data_1337>
+
+[859 user] <timestamp>Thursday, Dec 3, 2026, 8:50 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]You asked the user this question and they replied in chat instead of answering on the card:
+- Which of these should I clean up or compress next on your Mac Mini? (pick one or more; they may also type their own answer)
+  1. Compress ~/tmp (10 GB) and ~/.codex + ~/.grok sessions (8 GB) with zstd (value: Compress ~/tmp and the ~/.codex and ~/.grok session logs with zstd, then remove the uncompressed originals.)
+  2. Clear Cursor snapshots (11 GB), Codex/Chrome caches (2.2 GB), and Trash (469 MB) (value: Clear Cursor snapshots (11 GB), Codex and Chrome caches, and empty the Trash.)
+  3. Compress AGNG Rhizome (19 GB) in Application Support with zstd (value: Compress ~/Library/Application Support/AGNG Rhizome (19 GB) with zstd and remove the uncompressed folder once verified.)
+  4. Clean Docker disk image (~13 GB) (value: Prune/remove the unused Docker disk image (~13 GB) on the Mini.)
+  5. Shrink ag-ng-2 on Mini (delete 2.2 GB graphify-out + git gc) (value: Shrink ~/Desktop/openai-codex-execution-prompt-ag-ng-2 on the Mini by removing graphify-out and running git gc, without deleting the repo.)
+  6. Leave it at 12 GiB free for now (value: Leave it at 12 GiB free for now, no further cleanup needed.)
+Their message below may be the answer or may be about something else; decide from what they wrote. If it answers the question, act on it without asking again. If not, treat the question as skipped: continue with what you already know, and only ask again if you still genuinely need it.
+</user_query>
+
+[860 user] <timestamp>Thursday, Dec 3, 2026, 8:50 AM (UTC-5)</timestamp>
+<user_query>
+[t198u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+
+So which of them should you clean up on the mini? The cursor snapshots, the codex caches, the trash you can clear it. You can compress the AGNG rhizome, clean Docker disk image, compress as much as possible, quarantine as much as possible. shrink AGNG to a mini, no, you can keep that. and how many GIB are we free now? After, after you've done all of the above.
+</user_query>
+
+[862 assistant] (tool call SendToUser) content: On it — I'll clear Cursor snapshots, Codex caches, Trash, and the Docker disk image, compress AGNG Rhizome (plus `~/tmp` and old session logs where safe) while leaving `ag-ng-2` untouched, and report back with your new free GiB.
+type: text
+
+[862 assistant] (tool call UpdateTrackedTasks) updates: add_messages: t198u
+body: Executing approved Mac Mini cleanup and compression; leaving `ag-ng-2` untouched.
+
+Approved by Edgar (`t198u`):
+- Clear `~/Library/Application Support/Cursor/snapshots` (11 GB)
+- Clear Codex caches (`~/Library/Caches/com.openai.codex` + `~/Library/Caches/Codex`, ~1.8 GB)
+- Empty `~/.Trash` (469 MB)
+- Clean Docker disk image (`Docker.raw`, ~13 GB on disk)
+- Compress `~/Library/Application Support/AGNG Rhizome` (19 GB) with zstd and remove uncompressed copy once verified
+- Compress as much as safely possible (`~/tmp` 10 GB, `~/.codex/sessions` 5 GB, `~/.grok/sessions` 3 GB) and quarantine/archive cleanly
+- Do NOT touch or shrink `~/Desktop/openai-codex-execution-prompt-ag-ng-2`
+- Report final free GiB on `/` and `/System/Volumes/Data`.
+key: CPA-4
+version: 22
+
+[862 assistant] (tool call CallDynamicTool/Subagent, 3226 bytes, first 2 KB) description: Execute approved Mini cleanup and compression, then report new free GiB
+difficulty: 60
+prompt: Edgar approved the following exact cleanup & compression steps on **Mac Mini** (`ec55850d-8914-40e2-afb3-bdf0e8476172`). Execute them carefully in order so we create plenty of headroom first, verify every compressed archive (`zstd -t` / `tar -tf`) before removing its uncompressed original, and report the final `df -h` free GiB!
+
+### Explicitly APPROVED to Clear / Remove
+1. **Cursor snapshots (11 GB):** Check if Cursor is running first; if not running (or safe to clear snapshots), remove `~/Library/Application Support/Cursor/snapshots` contents. (If Cursor IS running, note it and don't force-kill an active session with unsaved work — check `pgrep -lf Cursor` first.)
+2. **Codex caches (~1.8 GB):** Check if Codex app is running; clear `~/Library/Caches/com.openai.codex` and `~/Library/Caches/Codex` (if safe).
+3. **Empty Trash (469 MB):** Clear `~/.Trash/*`.
+4. **Clean Docker disk image (~13 GB on disk):** Confirm Docker is not running (`pgrep -lf Docker`), then remove Docker's `Docker.raw` VM disk image (in `~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw`) so the ~13 GB is reclaimed.
+
+### Explicitly APPROVED to Compress & Quarantine (Verify archive integrity BEFORE removing original!)
+Create a clean quarantine/archive folder (e.g. `~/Desktop/Mini-Quarantine-Archives` or `~/.mini-archives` — pick one clean location like `~/Archives/mini-2026-12-03` so Edgar can easily find or move it to Studio later):
+5. **`~/Library/Application Support/AGNG Rhizome` (19 GB):** Compress with `tar --zstd -cf` (or `tar -cf - ... | zstd -T0 -3 -o ...` — check if `zstd` is installed; fallback to `gzip`/`pigz` if needed), verify archive with `zstd -t` (or `gzip -t`), and ONLY after verification succeeds, remove the uncompressed `AGNG Rhizome` folder.
+6. **`~/tmp` (10 GB) and old session logs (`~/.codex/sessions` 5.0 GB, `~/.grok/sessions` 3.0 GB):** Compress each into the archive folder (`tmp-2026-12-03.tar.zst`,
+
+[863 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t198s1207)
+</cursor_untrusted_data_1337>
+
+[864 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+CPA-4 · version: 23 · [for-review] Free disk space on Mac Mini by cleaning or compressing unused files
+</cursor_untrusted_data_1337>
+
+[865 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-238bd1e7-a364-745c-e328-73c9db412fd5 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task CPA-4 ("Free disk space on Mac Mini by cleaning or compressing unused files").
+</cursor_untrusted_data_1337>
+
+[866 user] <timestamp>Thursday, Dec 3, 2026, 8:57 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar approved the following exact cleanup & compression steps on **Mac Mini** …" (executor) finished:
+The cleanup is done and free space on the Mac Mini went from 12 GiB to **43 GiB** (90% used). Every archive passed `zstd -t` and `tar -tf` before I removed its original.
+
+## 1. `df -h` before and after
+| | `/` Avail | `/System/Volumes/Data` Avail |
+|---|---|---|
+| Before | 12 GiB (58%) | 12 GiB (98%) |
+| After | **43 GiB** (28%) | **43 GiB** (90%) |
+
+## 2. Each item
+- **Cursor snapshots:** Cursor wasn't running, so I removed everything in `~/Library/Application Support/Cursor/snapshots/`. That is 11 GB reclaimed.
+- **Trash:** Emptied, 469 MB reclaimed. It held the two Dussel `.zip` files and a `.DS_Store`.
+- **Docker.raw:** Only the `com.docker.vmnetd` helper was running, no Docker app, and nothing had the file open. I deleted `Docker.raw`, about 13 GB on disk. Docker will recreate an empty VM disk image the next time you launch it. Together with the Cursor snapshots and the Trash, this brought free space from 12 GiB to 30 GiB before any compression.
+- **AGNG Rhizome:** 19 GB → 14 GB (15.1 GB archive), about 5 GB net. The original folder is removed.
+  - Archive: `~/Archives/mini-2026-12-03/agng-rhizome-2026-12-03.tar.zst`
+- **`~/tmp`:** 10 GB → 5.4 GB archive, about 4.6 GB net.
+  - Archive: `~/Archives/mini-2026-12-03/tmp-2026-12-03.tar.zst`
+  - My script's automatic check failed because the archive had 23 fewer entries than my file list. I checked by hand. Those 23 are macOS `._pos*` sidecar files in `vm-posts/batch/`, which tar folds into the extended attributes of the real files. All other entries matched, so I then deleted the originals.
+  - About 4 MB is still in `~/tmp`. That is the skipped in-use files plus newer files created after the archive was made (`wes-goda[... 1493 chars omitted; call ReadTranscript(in="e2de4976-602f-49af-9100-7722e40f2d14", position=866, char_offset=1998) to read more]-Parenting Aide, `04 Workbench`, `Extra Extra`, and the live macOS containers.
+
+**Next steps:** To free another 21 GB, move `~/Archives/mini-2026-12-03` to the Studio or an external drive. If you quit Codex, the 1.8 GB caches and the remaining 1.5 GB of sessions can be cleared too.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-238bd1e7-a364-745c-e328-73c9db412fd5 was working on your task CPA-4 ("Free disk space on Mac Mini by cleaning or compressing unused files"), now In Progress at version 26. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 26. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[867 assistant] (tool call UpdateTrackedTasks) updates: body: Completed approved Mac Mini cleanup and compression; free space rose from 12 GiB to 43 GiB.
+
+### Completed
+- Mac Mini free space: **43 GiB** available on `/` and `/System/Volumes/Data` (down to 90% used, well above 5 GB floor).
+- Cleared:
+  - `~/Library/Application Support/Cursor/snapshots/` (11 GB)
+  - `Docker.raw` (~13 GB on disk; Docker not running)
+  - `~/.Trash` (469 MB)
+- Compressed with `zstd`, verified (`zstd -t` + `tar -tf`), and quarantined under `~/Archives/mini-2026-12-03/` (21 GB total):
+  - `agng-rhizome-2026-12-03.tar.zst` (19 GB → 15.1 GB)
+  - `tmp-2026-12-03.tar.zst` (10 GB → 5.4 GB; skipped 4 in-use files)
+  - `codex-sessions-2026-12-03.tar.zst` (5.0 GB → 837 MB; skipped ~1.5 GB open rollout files)
+  - `grok-sessions-2026-12-03.tar.zst` (3.0 GB → 401 MB)
+- Skipped: Codex caches (~1.8 GB) because Codex/ChatGPT app was running.
+- Untouched: `ag-ng-2`, `07 Gallery`, `Documents`, `Pictures`, `01 Courthouse`, `Co-Parenting Aide`, `04 Workbench`, `Extra Extra`, and live macOS containers.
+key: CPA-4
+status: done
+version: 26
+
+[868 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+CPA-4 · version: 27 · [done] Free disk space on Mac Mini by cleaning or compressing unused files
+</cursor_untrusted_data_1337>
+
+[869 assistant] (tool call SendToUser) content: You're now at **43 GiB free** on your Mac Mini (up from 12 GiB; 90% used). Every archive was verified with `zstd -t` and `tar -tf` before its uncompressed copy was removed, and `ag-ng-2`, Gallery, Documents, Pictures, Courthouse, Co-Parenting Aide, Workbench, and live macOS containers were left untouched.
+
+### Cleared
+- **Cursor snapshots** (`~/Library/Application Support/Cursor/snapshots/`): **11 GB** reclaimed
+- **Docker disk image** (`Docker.raw`, Docker wasn't running): **~13 GB** reclaimed (Docker will create a fresh empty image next time you open it)
+- **Trash** (`~/.Trash`): **469 MB** reclaimed
+
+### Compressed & Quarantined (`~/Archives/mini-2026-12-03/`, 21 GB total)
+- **AGNG Rhizome:** 19 GB → 15.1 GB (`agng-rhizome-2026-12-03.tar.zst`, ~5 GB net freed)
+- **`~/tmp`:** 10 GB → 5.4 GB (`tmp-2026-12-03.tar.zst`, ~4.6 GB net freed; skipped 4 in-use files held by running processes)
+- **`~/.codex/sessions`:** 5.0 GB → 837 MB (`codex-sessions-2026-12-03.tar.zst`, ~4.2 GB net freed; skipped ~1.5 GB of rollout files held open by a live `codex` process)
+- **`~/.grok/sessions`:** 3.0 GB → 401 MB (`grok-sessions-2026-12-03.tar.zst`, ~2.6 GB net freed)
+
+### Skipped (Live Process)
+- **Codex caches** (~1.8 GB) were skipped because the Codex/ChatGPT app is currently running.
+
+Whenever you want another **21 GiB** back, you can move `~/Archives/mini-2026-12-03` over to your Studio or an external drive (restore any archive anytime with `tar --zstd -xf <archive> -C <original parent>`).
+type: text
+
+[870 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t198s1209)
+</cursor_untrusted_data_1337>
+
+[871 user] <timestamp>Thursday, Dec 3, 2026, 1:36 PM (UTC-5)</timestamp>
+<user_query>
+[t199u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+[In reply to t198s1209: "You're now at **43 GiB free** on your Mac Mini (up from 12 GiB; 90% used). Every archive was verified with `zstd -t` and `tar -tf` before its uncompressed copy was removed, and `ag-ng-2`, Gallery, Documents, Pictures, Courthouse, Co-Parenting Aide, Workbench, and live macOS containers were left untouched. ### Cleared - **Cursor snapshots** (`~/Library/Application Support/Cursor/snapshots/`): **11 GB** reclaimed - **Docker disk image** (`Docker.raw`, Docker wasn't running): **~13 GB** reclaimed (Docker will create a fresh empty image next time you open it) - **Trash** (`~/.Trash`): **469 MB** reclaimed ### Compressed & Quarantined (`~/Archives/mini-2026-12-03/`, 21 GB total) - **AGNG Rhizome:** 19 GB → 15.1 GB (`agng-rhizome-2026-12-03.tar.zst`, ~5 GB net freed) - **`~/tmp`:** 10 GB → 5.4 GB (`tmp-2026-12-03.tar.zst`, ~4.6 GB net freed; skipped 4 in-use files held by running processes) - **`~/.codex/sessions`:** 5.0 GB → 837 MB (`codex-sessions-2026-12-03.tar.zst`, ~4.2 GB net freed; skipped ~1.5 GB of rollout files held open by a live `codex` process) - **`~/.grok/sessions`:** 3.0 GB → 401 MB (`grok-sessions-2026-12-03.tar.zst`, ~2.6 GB net freed) ### Skipped (Live Process) - **Codex caches** (~1.8 GB) were skipped because the Codex/ChatGPT app is currently running. Whenever you want another **21 GiB** back, you can move `~/Archives/mini-2026-12-03` over to your Studio or an external drive (restore any archive anytime with `tar --zstd -xf <archive> -C <original parent>`)."]
+Perfect, move the 21 GIB that are noted in your sweep of the Mac Mini from the Archives Mini 2026-1203 to the Google Drive external drive.
+</user_query>
+
+[873 assistant] (tool call SendToUser) content: On it — I'll check the Google Drive external drive mount on your Mac Mini, move `~/Archives/mini-2026-12-03` (21 GB) over with verification, and remove the local copy once it's safely copied.
+type: text
+
+[873 assistant] (tool call UpdateTrackedTasks) updates: add_messages: t199u
+body: Moving ~/Archives/mini-2026-12-03 (21 GB) from Mac Mini to Google Drive external drive.
+
+Follow-up (`t199u`): Move the 21 GB `~/Archives/mini-2026-12-03/` folder from Mac Mini (`ec55850d-8914-40e2-afb3-bdf0e8476172`) to Edgar's Google Drive external drive (check `/Volumes/` and `~/Library/CloudStorage/GoogleDrive-*` or Google Drive mount/connector, check free space on destination, copy with checksum verification, then remove Mini local copy to reclaim ~21 GiB and report new `df -h`).
+key: CPA-4
+status: queued
+version: 27
+
+[873 assistant] (tool call CallDynamicTool/Subagent, 3154 bytes, first 2 KB) description: Move ~/Archives/mini-2026-12-03 (21 GB) from Mac Mini to Google Drive external drive
+difficulty: 55
+prompt: Edgar asked to move the 21 GB `~/Archives/mini-2026-12-03/` folder from his **Mac Mini** (`ec55850d-8914-40e2-afb3-bdf0e8476172`) to **"the Google Drive external drive"**.
+
+### Step 1: Locate the exact destination on Mac Mini (and Studio if mounted there)
+Check on Mac Mini (`ec55850d-8914-40e2-afb3-bdf0e8476172`):
+- `ls -la /Volumes/` and `df -h /Volumes/*` (to see if there is a physical external drive named Google Drive or similar, or any external USB/SSD volume)
+- `ls -la ~/Library/CloudStorage/` (to see if Google Drive for Desktop is mounted locally as a streaming/mirror cloud drive — note: if it's Google Drive for Desktop streaming mode, check its available cloud quota and whether copying 21 GB into it caches locally on the Mini before uploading!)
+- Also check `ls -la /Volumes/` on Mac Studio (`46e57831-ef46-426d-857d-81572bbb9e31`) in case the external drive is plugged into the Studio rather than the Mini.
+- Also check `rclone listremotes` if installed, or the `user-Google-drive` / `user-Google Drive-xai` MCP connector if no external/local Google Drive mount exists.
+

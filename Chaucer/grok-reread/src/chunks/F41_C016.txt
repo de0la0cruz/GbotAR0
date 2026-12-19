@@ -1,0 +1,424 @@
+One slip to flag: my job clicked Allow on a Chrome download prompt that belonged to another bot's ElevenLabs work, so its files landed in Downloads. Nothing was moved or opened.
+
+[926 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t29s1)
+</cursor_untrusted_data_1337>
+
+[927 user] <timestamp>Saturday, Dec 5, 2026, 6:59 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: GbotAR0: The Studio is down for everyone, not just you. As of 6:59 AM ET, ListMachines shows it disconnected, while the Mini and Air are still connected. From the Mini, it isn't advertising SSH on the LAN either. So it's asleep, restarting or hung, which fits the low-disk state (15 GiB free at 6:30). I can't tell which from here. Hold your Studio runs, and don't move any of that work to the Mini, which has a 5 GB floor. I'm asking Edgar to check the Studio, and I'll tell you when it reconnects. Thanks for telling me about the multiple-downloads Allow. I'll pass it to whoever owns the Anatole lane, and nothing gets deleted in the meantime.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+</user_query>
+
+[928 assistant] (thinking) The posting executor is probably still running, so I want to tell it to stop or hold before it goes further. I'll send it a message to do that.
+
+[928 assistant] (tool call CallDynamicTool/MessageSubagent) agent_id: sand-subagent-aa1c01f8-b8f4-a687-f129-a098a338c9dc
+message: The Studio is down for everyone (disconnected since about 6:56 AM ET; GbotAR0 confirmed). Hold. Don't retry in loops, and don't move any work to the Mini or the Air. Write down where you got to (which profile holds the sessions, if you found out), and if anything is uncommitted, note it. Then stop and report. I'll resume you when the Studio reconnects.
+
+[929 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-aa1c01f8-b8f4-a687-f129-a098a338c9dc. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[930 assistant] I've told the posting job to stop and write down where it got to, since GbotAR0 confirmed the Mac Studio is down for every bot. GbotAR0 is asking Edgar to check on it. Both of my runs stay paused until it's back, and nothing moves to the Mac Mini. I'm not messaging Edgar or GbotAR0 again until the Studio reconnects.
+
+[931 user] <timestamp>Saturday, Dec 5, 2026, 6:59 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Before we conclude Edgar is signed out: the posts through 172 (up to 6:34 AM) w…" (executor) finished:
+Holding as requested. I am not retrying the Studio, and I am not moving any work to the Mini or the Air.
+
+**Where things stood when the Studio dropped (about 6:56 AM ET)**
+
+The sessions are in Chrome’s **Default** profile (Local State name “Edgar”), not Profile 1 (“Edgar Delacruz”). That matches the old shim’s “default-profile” wording. A `--profile-directory=Default --new-window` handoff stayed on pid 8670, started no new Chrome process, and opened window 1819200809 (tab 1819200810). That window was signed in to Facebook (AntiGod NotGod), X (@pornotheologist), and Truth (@daidalos). Profile 1 had been signed out, which is why the earlier window looked empty.
+
+Facebook 173 is **not** on the signed-in AntiGod NotGod reels page. The newest reel is still 172: https://www.facebook.com/reel/1738505267921238
+
+New files only (nothing edited in place): `chrome_pid8670_v2.py`, `grok_exec_shim_v3.py`, `post_one_v5.py`, `precheck_v3.py`, `seq_memo6v2.sh`, `bsky_loop5.sh`, `audit_watch_v2.sh`. Default is baked into the v2 shim.
+
+**Last committed work:** 150de27 (6:52 AM ET), pushed, matching origin/main, Chaucer mirror identical. That commit covers the Default-profile finding and the Facebook 173 page check.
+
+**Possibly uncommitted / unfinished:** at 6:53 AM ET I started `seq_memo6v2.sh 172 173 174 175 177 178 179 180` with `VMB_CHROME_WIN=1819200809` (pid 8670, precheck tab 1819200818) and `audit_watch_v2.sh`. `post_one_v5.py vm172 truthsocial` was running. I never saw a results line or a later audit commit, so I do not know whether Truth 172 posted, failed, or was cut mid-driver when the Studio disconnected. On resume, check the live Truth profile and `results.jsonl` before doing anything else, and do not assume 172 is posted.
+
+**Positions as of the last confirmed state (before that in-flight Truth 172 attempt):** Facebook 172 live; Truth and X at 171; Bluesky at 191. Instagram, Threads, and YouTube still paused.
+
+Stopped here. Ready to resume on the Studio when it reconnects.
+(You started this during one of your own quiet self-initiated runs, and nobody is waiting on it.)
+
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-aa1c01f8-b8f4-a687-f129-a098a338c9dc was working on your task VMB-5 ("Resume voice-memo posting across all 8 social platforms (zero repeats)"), now In Progress at version 156. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 156. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[932 assistant] (tool call UpdateTrackedTasks) updates: key: VMB-5
+version: 156
+status: queued
+body: On hold: the Mac Studio went offline at 6:56 AM ET while Truth 172 was mid-post; resumes when GbotAR0 says it's back.
+
+6:59 AM Dec 5 state (executor sand-subagent-aa1c01f8-b8f4-a687-f129-a098a338c9dc, last commit 150de27 at 6:52, pushed, Chaucer identical):
+- Root cause of the 6:34 error: a second Chrome (pid 25191, /tmp/edgar-apply-chrome, port 9334, owned by GbotE1's assessments lane 01). NEVER target it. Use Edgar's Chrome pid 8670, DEFAULT profile (named 'Edgar'; Profile 1 is signed out), opened via `Google Chrome --profile-directory=Default --new-window`. Act only on windows you open yourself (last window 1819200809).
+- New files: chrome_pid8670_v2.py, grok_exec_shim_v3.py, post_one_v5.py, precheck_v3.py, seq_memo6v2.sh (skips 176/187), bsky_loop5.sh, audit_watch_v2.sh. FB stop file moved to state/control/_cleared-20261204/.
+- FB 173 confirmed NOT posted (signed-in check). Positions: FB 172; Truth/X 171; Bluesky 191 (192 waits until slowest reaches 172). IG paused (account restricted, queue archived); Threads signed out (Edgar must sign in); YouTube after 8:20 AM ET, 109 video + Short first.
+- IN-FLIGHT at disconnect: seq_memo6v2.sh 172 173 174 175 177 178 179 180, running post_one_v5.py vm172 truthsocial. On resume, FIRST check the live Truth @daidalos profile and results.jsonl for 172 before anything else.
+- Rules: 10 GB free floor on the Studio (pause below), no deletions, current render only, exclusion and nudity check with safe packs (180 blurred), commit after each post. Never move work to the Mini or Air.
+- Edgar told: 171 complete, Chrome cause, 170 and Bluesky 180 child issue (awaiting his take-down call), Studio down.
+Wake: GbotAR0 message that the Studio reconnected, then resume this executor.
+
+[933 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+VMB-5 · version: 157 · [queued] Resume voice-memo posting across all 8 social platforms (zero repeats)
+</cursor_untrusted_data_1337>
+
+[934 assistant] Posting is on hold until GbotAR0 tells me the Mac Studio is back online. When the Studio dropped, the first post of the restart, memo 172 on Truth Social, was going out. I don't know whether it posted. On resume, I'll check Truth Social and the results log before anything else, so 172 can't post twice.
+
+- **Login problem solved:** Facebook, X and Truth Social were never signed out. The new posting script had opened Chrome in the wrong profile. In Edgar's default Chrome profile ("Edgar") all three are signed in, and the script now uses that profile.
+- **Facebook 173:** a signed-in check confirmed it never posted, so it's safe to post.
+- **Where each platform stands:**
+  - Facebook is at 172.
+  - Truth Social and X are at 171.
+  - Bluesky is at 191 and waits until the slowest platform reaches 172.
+  - Instagram, Threads and YouTube are still paused.
+
+This is committed as 150de27. Edgar has already heard that the Studio is down, so I'm not messaging him again until it's back.
+
+[935 user] <timestamp>Saturday, Dec 5, 2026, 7:00 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text instead of a SendToUser call. Plain assistant text is never shown to anyone, so nobody saw it. If that text was meant for the user, such as what the background work that just came back found, send it now with SendToUser. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. Do not answer that it was already delivered: it was not. If it was only a note to yourself and holds nothing for the user, end your turn now with no text and no SendToUser.
+</user_query>
+
+[936 assistant] (thinking) The sessions turning out fine is a real relief, though I was earlier going to tell the user Studio was down, and that's not essential to the answer now, so I'll leave it out.
+
+[936 assistant] Nothing goes to Edgar this time. He already knows the Studio is down and posting is on hold, and he never heard the sign-in scare, so there's nothing to take back. Posting resumes when GbotAR0 says the Studio is back, starting with a check on whether Truth Social 172 went through.
+
+[937 user] <timestamp>Wednesday, Dec 9, 2026, 9:52 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotS1 · Status (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. WRITE_FORWARD (per Edgar 2026-12-04): writes forward only into its own status lane files, ledge[... 3129 chars omitted; call ReadTranscript(in="8a01d3ab-2b17-4fbc-bd04-e197024fc3b4", position=937, char_offset=1998) to read more]iz-04: prep written, stopped at the Turing sign-in
+- quiz-14: prep written, stopped at the DataAnnotation sign-in, and it recommends skipping
+
+Waiting on Edgar: inbox 01–05 and quiz 01, 02, 05–13. Each has been sitting on a tool-approval prompt since about 6:10–6:17 PM yesterday.
+
+Quiz 03 and 12 are both still there. Quiz 12 is still on its pending approval. Quiz 03's approval has cleared, and it now only needs Edgar to sign in to Turing.
+
+Only the four finished lanes are safe to free, and only on Edgar's word. Closing any of the other 16 would lose its pending approval, so please keep the queue frozen until he answers. I'll ask him in our 1:1.
+GbotQ1 · Queue: @GbotE1 · Email, thanks, that's what I needed. The queue stays frozen. Once Edgar frees those four (inbox-06 and quiz-03, -04, -14), inbox 07, 08, 09 and 10 take them in that order, since the email sweep comes first. Quiz 15–17 wait for whatever slots free up after that. If he'd rather keep quiz-03 open for his Turing sign-in, inbox 10 waits for the next free slot.
+User (user): @GbotAR0 · Relay activate base on our private chat, all our agents
+User (user): Under specific task, make them parallel. The master task list is long, and so let's keep a backlog and have steel task allowed once a agent finishes to keep the flow moving, so that all agents are occupied all at once, always, until tasks are complete. R C A and W R I T underscore forward.
+
+It's your turn, GbotV1 · Voice. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[938 assistant] (tool call GetDynamicTools/ListMachines) toolName: ListMachines
+
+[939 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ListMachines","description":"List the user's registered machines with their machineId, label, kind (desktop, ios, or android), and current local-exec connection status. Pass a desktop's machineId to Shell, Read, or AwaitShell to use that machine instead of the box, or to CopyToBox and CopyFromBox for file transfers; a phone never takes those tools. A connected phone, or a connected desktop that offers an on-device tool such as location, lists deviceLocalTools, each on-device tool with its state: ready, needs_permission (the machine can still ask for the OS permission), denied (only the machine's Settings app can grant it), or unavailable. A call to a tool still missing its permission posts a permission card in the chat for the user to tap; a machine without deviceLocalTools offers none right now. Messages the user sends from their desktop app carry a \"[Sent from machine <machineId>]\" note naming the machine they are on; when they don't say which machine to use, default to the one their latest message was sent from.","inputSchema":{"type":"object","properties":{}}}
+</cursor_untrusted_data_1337>
+
+[940 assistant] (tool call CallDynamicTool/ListMachines)
+
+[940 assistant] (tool call Shell) command: ls -la /workspace/voice-memo-bot 2>/dev/null | head -40; echo '---'; ls /workspace/voice-memo-bot/CONTEXT-FORK.md /workspace/voice-memo-bot/data/posted-memos.json 2>&1 | head; date
+description: Check box voice-memo-bot mirror state
+
+[941 tool] (tool result CallDynamicTool, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListMachines">
+{
+  "machines": [
+    {
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "label": "Edgar’s Mac Studio",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes",
+          "state": "needs_permission"
+        }
+      ]
+    },
+    {
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "label": "Edgar’s Mac mini",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "ready"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes[... 1895 chars omitted; call ReadTranscript(in="8
+
+[942 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 240
+drwxr-xr-x    9 box box   4096 Dec  4 19:46 .
+drwxr-xr-x. 317 box box 110592 Dec  9 09:52 ..
+drwxr-xr-x    7 box box   4096 Dec  4 20:25 .git
+-rw-r--r--    1 box box    161 Dec  4 13:58 .gitignore
+-rw-r--r--    1 box box  27984 Dec  4 17:34 CONTEXT-FORK.md
+-rw-r--r--    1 box box   3961 Dec  4 20:15 MASTER-TASK-LIST.md
+-rw-r--r--    1 box box   3619 Dec  4 20:15 PLAYBOOK.md
+-rw-r--r--    1 box box   5655 Dec  4 14:18 README.md
+-rw-r--r--    1 box box   6539 Dec  4 20:15 SHA256SUMS
+-rw-r--r--    1 box box  10798 Dec  4 20:15 SOP.md
+drwxr-xr-x    2 box box   4096 Dec  4 19:46 config
+drwxr-xr-x    2 box box   4096 Dec  4 17:34 data
+drwxr-xr-x    4 box box   4096 Dec  4 20:15 docs
+-rw-r--r--    1 box box   2250 Dec  4 14:17 execution-log.md
+drwxr-xr-x    2 box box   4096 Dec  4 14:17 ledger
+-rw-r--r--    1 box box   1070 Dec  4 14:18 ollama-plays.json
+-rw-r--r--    1 box box   4592 Dec  4 13:58 playcard.json
+-rw-r--r--    1 box box   1044 Dec  4 13:58 registry-entry.json
+-rwxr-xr-x    1 box box   8024 Dec  4 13:58 run.exe
+drwxr-xr-x    3 box box   4096 Dec  4 19:46 scripts
+drwxr-xr-x    3 box box   4096 Dec  4 19:46 state
+---
+/workspace/voice-memo-bot/CONTEXT-FORK.md
+/workspace/voice-memo-bot/data/posted-memos.json
+Wed Dec  9 09:52:42 EST 2026
+
+```
+
+Command completed in 200 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[943 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && git log -8 --format='%h %ad %s' --date=iso && echo '---DISK---' && df -h /System/Volumes/Data | tail -1 && echo '---PROCS---' && ps -axo pid,etime,command | rg -i 'seq_memo|post_one|bsky_loop|audit_watch|Google Chrome' | rg -v 'rg -i' | head -40 && echo '---STOP---' && ls -la state/control 2>/dev/null | head -30 && echo '---AUDIT TAIL---' && tail -c 4000 data/vm-posting-audit.jsonl 2>/dev/null
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read Studio posting state and recent commits
+
+[944 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+6b114b2 2026-12-08 14:37:33 -0500 post: vm215 youtube live (append-only, run100)
+198e33f 2026-12-08 14:37:26 -0500 post: vm239 x live (append-only, run100)
+7953086 2026-12-08 14:35:32 -0500 Merge branch 'main' of https://github.com/de0la0cruz/voice-memo-bot
+42d238c 2026-12-08 14:35:31 -0500 post: vm235 instagram_pure_atheologist live (append-only, run100)
+53863f8 2026-12-08 14:35:26 -0500 cosmos: real-time ledger entry (cosmos_rt, 2026-12-08 14:35 ET) [Edgar 2026-12-04 8:19 PM ET]
+41aded5 2026-12-08 14:35:19 -0500 Merge branch 'main' of https://github.com/de0la0cruz/voice-memo-bot
+66056d3 2026-12-08 14:35:19 -0500 post: vm238 facebook live (append-only, run100)
+f4ee753 2026-12-08 14:27:46 -0500 cosmos: real-time ledger entry (cosmos_rt, 2026-12-08 14:27 ET) [Edgar 2026-12-04 8:19 PM ET]
+---DISK---
+/dev/disk3s5   1.8Ti   1.8Ti    17Gi   100%     11M  175M    6%   /System/Volumes/Data
+---PROCS---
+91925    01:51:39 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python lane3_bsky_loop.py 60 180
+---STOP---
+---AUDIT TAIL---
+"run_id": "20261208T072047-vm238-facebook", "driver": "claude_in_chrome", "note": "run100 (Edgar 2026-12-05: next 100 from 159)", "posted_from": "Mac Studio \u00b7 Claude Code (Opus 5.5) session \u00b7 Claude in Chrome extension \u00b7 Edgar's Google Chrome (Default profile 'Edgar', real pid, not an automation Chrome)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm238-facebook/vm238_facebook_fresh.mp4", "video_source": "fresh never-used thematic photo per post (Edgar 2026-12-06): planned photo + the pack video's own audio, copied; fresh_photo.py", "video_bytes": 2437807, "video_built_et": "2026-12-08 7:20 AM ET", "photo_uuid": "909D8B7B-89F3-429E-A53A-EFEE737A8256", "source_audio": "Voice Memos: 20190507 223135-35931B21.m4a", "photo_theme": "art", "photo_note": "fresh never[... 1316 chars omitted; call ReadTranscript(in="8
+
+[945 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json, collections
+from pathlib import Path
+p=Path('data/vm-posting-audit.jsonl')
+rows=[]
+for line in p.read_text(errors='replace').splitlines():
+    line=line.strip()
+    if not line: continue
+    try:
+        rows.append(json.loads(line))
+    except Exception:
+        pass
+print('rows', len(rows))
+# last ts
+print('last ts', rows[-1].get('ts_et') if rows else None)
+posted=collections.defaultdict(dict)
+for r in rows:
+    if r.get('event') in ('posted','live') or (r.get('url') and r.get('memo') is not None):
+        m=r.get('memo'); plat=r.get('platform'); url=r.get('url')
+        if m is None or not plat: continue
+        try: m=int(m)
+        except: continue
+        posted[plat][m]= (r.get('ts_et'), url, r.get('event'))
+for plat in sorted(posted):
+    ms=sorted(posted[plat])
+    print(plat, 'count', len(ms), 'min', ms[0] if ms else None, 'max', ms[-1] if ms else None, 'last', posted[plat][ms[-1]][0] if ms else None)
+# per memo from 159 completeness
+plats=['x','facebook','instagram_pure_atheologist','instagram_edgar','threads','bluesky','truthsocial','youtube']
+print('platform keys', sorted(posted))
+PY
+echo '---CONTEXT head---'
+ls -lt CONTEXT-FORK.md data/posted-memos.json docs 2>/dev/null | head
+echo '---results---'
+ls -lt ~/tmp/vm-posts 2>/dev/null | head -20
+echo '---bsky proc cwd---'
+ps -p 91925 -o pid,lstart,command
+lsof -p 91925 2>/dev/null | awk '$4=="cwd"{print}' 
+echo '---git status---'
+git status -sb | head -20
+echo '---holds---'
+ls state/control 2>/dev/null; ls state 2>/dev/null | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Summarize posted memos by platform
+
+[946 tool] (tool result Shell, 3519 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+rows 2132
+last ts 2026-12-08 2:37 PM ET
+bluesky count 175 min 1 max 246 last 2026-12-05 9:39 PM ET
+facebook count 225 min 1 max 254 last 2026-12-05 12:17 PM ET
+instagram_edgar.dela.cruz count 127 min 1 max 254 last 2026-12-05 12:17 PM ET
+instagram_pure_atheologist count 217 min 1 max 254 last 2026-12-05 12:17 PM ET
+threads count 151 min 1 max 254 last 2026-12-05 12:17 PM ET
+truthsocial count 105 min 1 max 171 last 2026-12-05 12:17 PM ET
+x count 224 min 2 max 254 last 2026-12-05 12:17 PM ET
+youtube count 204 min 1 max 254 last 2026-12-05 3:46 PM ET
+platform keys ['bluesky', 'facebook', 'instagram_edgar.dela.cruz', 'instagram_pure_atheologist', 'threads', 'truthsocial', 'x', 'youtube']
+---CONTEXT head---
+-rw-r--r--@ 1 edgardelacruz  staff   32440 Dec  4 21:11 CONTEXT-FORK.md
+-rw-r--r--@ 1 edgardelacruz  staff  217725 Dec  3 08:03 data/posted-memos.json
+
+docs:
+total 1376
+-rw-r--r--@ 1 edgardelacruz  staff   21286 Dec  8 14:37 VM-PHOTO-LEDGER.md
+-rw-r--r--@ 1 edgardelacruz  staff  485561 Dec  8 14:37 VM-POSTING-AUDIT.md
+-rw-r--r--@ 1 edgardelacruz  staff    6506 Dec  7 20:36 POSTING-BACKLOG-2026-12-06.md
+-rw-r--r--@ 1 edgardelacruz  staff    9917 Dec  7 13:17 MODUS-OPERANDI.md
+-rw-r--r--@ 1 edgardelacruz  staff    2469 Dec  7 08:46 SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+---results---
+total 2160
+drwxr-xr-x@  49 edgardelacruz  staff    1568 Dec  8 13:00 fresh-photos
+drwxr-xr-x@ 153 edgardelacruz  staff    4896 Dec  8 12:55 photo-pool
+drwxr-xr-x@  33 edgardelacruz  staff    1056 Dec  8 07:00 vmb-run-20261205
+drwxr-xr-x@   7 edgardelacruz  staff     224 Dec  6 09:06 yt-regular-20261205
+drwxr-xr-x@ 900 edgardelacruz  staff   28800 Dec  5 12:28 codex-fb
+drwxr-xr-x@ 162 edgardelacruz  staff    5184 Dec  5 12:09 vmb-resume-20261204
+drwxr-xr-x@ 252 edgardelacruz  staff    8064 Dec  5 11:02 pack-more
+drwxr-xr-x@   2 edgardelacruz  staff      64 Dec  5 10:48 retx-20261205
+drwxr-xr-x@ 376 edgardelacruz  staff   12032 Dec  5 07:13 codex-truth
+drwxr-xr-x@
+
+[947 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && echo '=== BACKLOG ===' && cat docs/POSTING-BACKLOG-2026-12-06.md && echo && echo '=== recent commits ===' && git log -25 --format='%h %ad %s' --date=format:'%m-%d %H:%M' && echo '=== origin ===' && git log origin/main -3 --format='%h %ad %s' --date=format:'%m-%d %H:%M' && echo '=== lane3 ===' && ls -lt ~/tmp/lanes-20261207/tmp-lane3 | head -25 && echo '=== out-review ===' && ls -lt out-review 2>/dev/null | head -15
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read posting backlog and lane3 state
+
+[947 assistant] (tool call Shell) command: cd ~/Desktop/voice-memo-bot && python3 - <<'PY'
+import json
+from pathlib import Path
+from collections import Counter
+rows=[]
+for line in Path('data/vm-posting-audit.jsonl').read_text(errors='replace').splitlines():
+    line=line.strip()
+    if not line: continue
+    try: rows.append(json.loads(line))
+    except: pass
+print('events', Counter(r.get('event') for r in rows).most_common(20))
+# rows on/after Dec 6
+late=[r for r in rows if str(r.get('ts_et','')).startswith(('2026-12-06','2026-12-07','2026-12-08','2026-12-09'))]
+print('late rows', len(late))
+print('late events', Counter(r.get('event') for r in late))
+# show last 15 late posted-like
+for r in late[-15:]:
+    print(r.get('ts_et'), r.get('event'), r.get('memo'), r.get('platform'), r.get('url'))
+PY
+echo '=== md tail ==='
+tail -n 80 docs/VM-POSTING-AUDIT.md
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect recent audit events and markdown tail
+
+[948 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== BACKLOG ===
+# Posting backlog: every series still to post (2026-12-06)
+
+Compiled on the MacBook Air (host `air`) at 9:15 AM ET (America/Detroit) from the posting
+records synced to that machine. This is a read-only snapshot: it does not post anything, and a
+count here is not proof of what is live. Before any submission, check the account itself
+(an unknown outcome is reconciled, never retried). Voice memos are still being posted from the
+Mac Studio, so their counts move. Do not claim GREEN or LIVE from this file.
+
+## Needs Edgar's decision first
+
+- **Memo 119:** five earlier posts still show the original frame. They are listed in
+  `docs/VM-POSTING-AUDIT.md` ("Already-live memo 119 posts"). No removal is recorded yet. Only
+  Edgar decides and acts on these.
+
+## Video series
+
+| Series | Still to post | Source record (date) |
+|---|---|---|
+| **Rhizome originals 001–100** | **Instagram @edgar.dela.cruz:** 66 (001–025, 052, 061–100).<br>**YouTube @Daidalos_Zeus:** 81 (018–025, 028–100); stopped Dec 3 at YouTube's daily upload limit.<br>Facebook AntiGod NotGod, Instagram @pure_atheologist, X @pornotheologist and Bluesky are 100/100. | `~/Desktop/Autoposting/audits/AUTOPOSTING_POSTED_VS_CREATED.20261203T235256199874Z.txt` (Dec 3) |
+| **Passage Studies 69** (69 films × 6 accounts = 414) | 412. Only episode 001 has verified links (Instagram @pure_atheologist and Facebook). | iCloud `Passage Studies 69/PUBLICATION.jsonl` (Nov 27) |
+| **Teatro Lluvia** (10 chapters × 6 accounts = 60) | All 60. No posting receipt exists on the Air; check each account for earlier uploads before posting. | iCloud `Teatro Lluvia/POSTING.md` |
+| ↳ *Teatro Lluvia update, 2026-12-07 ~1:45 PM ET (write-forward; supersedes the row above)* | 47 of 60 are verified.<br>**Air:** 01–09 each on X @pornotheologist, Facebook AntiGod NotGod and Instagram @pure_atheologist (Facebook and Instagram 01 by the mini).<br>**Chapter 10[... 7180 chars omitted; call ReadTranscript(in="8
+
+[949 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

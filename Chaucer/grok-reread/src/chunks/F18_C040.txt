@@ -1,0 +1,470 @@
+```
+## cursor/agng3z-c0-g0-reoffer-claim-plan-8765...origin/cursor/agng3z-c0-g0-reoffer-claim-plan-8765
+ M AGENTS.md
+ M WORKFLOWS/agng-sector13-g-rag-op-constitutional-v2.7.0-cerg-full-run-product/src/agng_grag_op/__pycache__/__init__.cpython-312.pyc
+ M WORKFLOWS/agng-sector13-g-rag-op-constitutional-v2.7.0-cerg-full-run-product/src/agng_grag_op/__pycache__/catalysis.cpython-312.pyc
+ M docs/operations/canons/CANONS.bind.json
+ M docs/operations/canons/README.md
+ M outputs/source-registry-exchange-refresh-20261013T104647Z/cache/last_query_stamp
+ M realtime/events/events.jsonl
+ M realtime/ledger/cosmos_chain.jsonl
+ M realtime/ledger/cosmos_export.json
+ M realtime/state/agng2-mirror-bundle.tgz
+ M realtime/state/manifest.json
+?? "AGNG ULTRA CANON SOURCE.20261125T1506ET.v2/"
+?? "AGNG ULTRA CANON SOURCE.20261125T1541ET.v3/"
+?? "AGNG ULTRA CANON SOURCE/"
+?? GENERATIONS_WAREHOUSE/02_PRESENT/RLDLOMLAN_S13/LIVE/agng-asi-claude/
+?? GENERATIONS_WAREHOUSE/02_PRESENT/RLDLOMLAN_S13/LIVE/s13-s26-ollama-largest-local/
+?? "REGEX CANON COMPLETE.20261125.v1.MOVED-TO-ICLOUD.txt"
+?? "REGEX CANON COMPLETE.20261126.v2.MOVED-TO-ICLOUD.txt"
+?? "REGEX GENERATIONS/AGNG2_EXECPROMPT_FULL_CANON.20261125.v1/"
+?? "REGEX GENERATIONS/AIR_GENERATIONS.20261125.v1/"
+?? "REGEX GENERATIONS/AIR_ZIP_EXTRACT.20261125.v1/"
+?? "REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/"
+?? "REGEX GENERATIONS/BOOKS_CANON.20261125.v1/"
+?? "REGEX GENERATIONS/CANON_CONSOLIDATED.20261124T2324ET.v1/"
+?? "REGEX GENERATIONS/CANON_CONSOLIDATED.20261124T2349ET.v2/"
+?? "REGEX GENERATIONS/CANON_CONSOLIDATED.20261125T0026ET.v3/"
+?? "REGEX GENERATIONS/CANON_CONSOLIDATED.20261125T0615ET.v4/"
+?? "REGEX GENERATIONS/CANON_TXT.20261125.UNION_INDEX.tsv"
+?? "REGEX GENERATIONS/CANON_TXT.20261125.UNION_INDEX.tsv.sha256"
+?? "REGEX GENERATIONS/CANON_TXT.20261125.v1/"
+?? "REGEX GENERATIONS/CANON_TXT.20261125.v2/"
+?? "REGEX GENERATIONS/COURT_TRENCHES_ANON.20261124T2104ET.v1/"
+??[... 5602 chars omitted; call ReadTranscript(in="1
+
+[2577 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+=== frontier tail ===
+| 4 | Oct 28 t36u | Codex 0.163.0-alpha.11 -> 0.166.0-alpha.5 via install.sh pin | Superseded |
+| 5 | Nov 6 t38u | Codex 0.168.0-alpha.1 (fallback 0.166.0); panes not reminted | Superseded; no-remint law kept |
+| 6 | Nov 9 t40u/t41 | 0.169.0-alpha.5 did not exist -> fallback; report actual, never invent | Kept as "report actual" law |
+| 7 | Nov 24 t46u | Codex 0.172.0 (fallback 0.171.0); Claude dropped | Claude omitted permanently |
+| 8 | Nov 25 t49u/t50u/t62u | Codex 0.174.0-alpha.5, default gpt-6.2-astra/ultra; Grok 1.0.92 grok-4.7/xhigh; Vibe 3.1.5; cursor-agent 2026.11.22; `~/.grok/bin` first on PATH | Defaults carried forward |
+| 9 | Nov 25 evening | Air Codex 0.174.0-alpha.6; Air disk watch | Air disk gate kept |
+| 10 | Dec 1 t136u | Codex 0.174.0-alpha.16 (stable 0.172.0); Grok 1.0.98 (1.0.97); Vibe 3.2.0; cursor-agent 2026.12.01-2cce722; Cursor -> Grok Build (Nov 30), @Cursor -> @Build Dec 7; Grok Build 2.0.5 unified = HOLD; xAI TTS GA; Clipstral, Voxtral 3 | Current pins |
+
+## How AGNG2 now uses this
+- `config/frontier-stack.v1.json` is the single registry agents read for CLI pins, model defaults, fallbacks, holds and laws.
+- Agent defaults for work in this repo: Codex `gpt-6.2-astra` / `ultra`; Grok `grok-4.7` / `xhigh`; Vibe 3.2.0 (`--model`/`--thinking` flags, `/hooks`); cursor-agent 2026.12.01.
+- App runtime `OPENAI_MODEL` code default stays `gpt-5.6-terra` (ADR-001: evals before changing). `gpt-6.2-astra` is recorded as the candidate; switch per host in `.env` only after `pnpm test` and an eval pass.
+- Watch only: Grok Build 2.0.5 unified channel (needs Edgar's yes), Codex alpha[... 664 chars omitted; call ReadTranscript(in="10
+
+[2578 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+rg -n -i "ledger|append|chain_cli|sync_service|8 files|max 8" docs/SOP-REALTIME-AGNG2.md | head -40
+echo '=== registry ==='
+ls -la config/frontier-stack.v1.json
+python3 - << 'PY'
+import json
+p="config/frontier-stack.v1.json"
+d=json.load(open(p))
+print(json.dumps(d, indent=2)[:4000])
+PY
+echo '=== chain cli ==='
+ls realtime 2>/dev/null | head
+find . -maxdepth 3 -name 'chain_cli*' -o -maxdepth 3 -name 'sync_service*' 2>/dev/null | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read AGNG2 ledger SOP and frontier registry
+
+[2579 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+5:The mirrors carry the control layer listed in `realtime/sync_service.py` (MIRROR_SET). The full 310 GB repo lives only on the Studio (and the older 101 GB Mini clone).
+10:2. Read the routing it prints (`files_to_update`, `count`). Update only those files, max 8.
+14:## 2. Ledger law (every real action, Edgar's or an agent's)
+16:- Append-only. Never edit, reorder or delete a line of `realtime/ledger/cosmos_chain.jsonl`.
+17:- `python3 realtime/ledger/chain_cli.py verify` must print `VALID` before and after every append.
+19:- Cosmos-style export: `python3 realtime/sync_service.py export` -> `realtime/ledger/cosmos_export.json`. This is a local chain, not broadcast to a public network.
+22:1. Studio: `python3 realtime/sync_service.py manifest && python3 realtime/sync_service.py bundle`.
+23:2. Copy `realtime/state/agng2-mirror-bundle.tgz` to each mirror; there run `python3 realtime/sync_service.py apply <bundle>`. Apply refuses any ledger that does not extend the local one.
+24:3. On each host run `python3 realtime/sync_service.py verify --manifest <studio manifest>` -> must print `PARITY`.
+25:4. Log the sync: `--actor agent --type mirror_sync --sentence "Mirrored ledger height N to Air, Mini and box with SHA-256 parity"`.
+29:`python3 realtime/sync_service.py watch --interval 5` ingests any `realtime/inbox/*.json` event, appends the ledger, refreshes manifest/export, and pushes to local targets listed in `realtime/state/local_targets.json` (e.g. an iCloud folder). Processed events are moved to `realtime/inbox/processed/`, never deleted.
+34:- Overwrites by `sync_service.py apply` keep a dated copy in `realtime/state/backups/`.
+=== registry ===
+-rw-r--r--@ 1 edgardelacruz  staff  10473 Dec  3 21:30 config/frontier-stack.v1.json
+{
+  "schema": "agng2.frontier-stack.v1",
+  "updated_et": "2026-12-03T15:46:44-05:00",
+  "source": "Latest in AI (GbotL1) weekly packets + Tuesday app search + GbotAR0 ap[... 2226 chars omitted; call ReadTranscript(in="1
+
+[2580 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+sed -n '1,40p' docs/SOP-REALTIME-AGNG2.md
+echo '=== chain help ==='
+python3 realtime/ledger/chain_cli.py --help 2>&1 | head -40
+echo '=== verify ==='
+python3 realtime/ledger/chain_cli.py verify
+echo '=== tip ==='
+tail -c 1500 realtime/ledger/cosmos_chain.jsonl
+echo
+echo '=== unified status notes ==='
+python3 - << 'PY'
+import json
+d=json.load(open("config/frontier-stack.v1.json"))
+print(json.dumps(d.get("agent_cli_pins",{}).get("grok_build_unified"), indent=2))
+print("--- keys", list(d))
+for k in d:
+    if "hold" in k.lower() or "dec" in k.lower() or "lift" in k.lower():
+        print(k)
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read ledger append procedure and verify chain
+
+[2580 assistant] (tool call RecallMemory) query: Grok Build unified HOLD lifted Edgar Dec 3
+limit: 10
+
+[2581 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+# SOP — AGNG2 real-time updates (v1, Dec 1, 2026)
+
+**Primary:** Mac Studio `~/Desktop/openai-codex-execution-prompt-ag-ng-2` (canonical).
+**Mirrors:** MacBook Air `~/Desktop/agng2/ag-ng-2`, Mac Mini `~/Desktop/openai-codex-execution-prompt-ag-ng-2`, Linux box `/workspace/ag-ng-2`.
+The mirrors carry the control layer listed in `realtime/sync_service.py` (MIRROR_SET). The full 310 GB repo lives only on the Studio (and the older 101 GB Mini clone).
+
+## 1. On every incoming input (text, call, voice memo, document, email)
+1. Ingest it on the Studio:
+   `python3 realtime/ingest_event.py --actor edgar --type <text_message|call|voice_memo|document|email> --ref <tNNNNu> --sentence "<one dated-free sentence>" --text "<body for routing>"`
+2. Read the routing it prints (`files_to_update`, `count`). Update only those files, max 8.
+3. Log each real file change as its own block: `--actor agent --type file_update --files <paths>`.
+4. Fan out (section 3) and verify parity.
+
+## 2. Ledger law (every real action, Edgar's or an agent's)
+- One block = one action = one plain sentence. Timestamps (ET + UTC) are added by the tool.
+- Append-only. Never edit, reorder or delete a line of `realtime/ledger/cosmos_chain.jsonl`.
+- `python3 realtime/ledger/chain_cli.py verify` must print `VALID` before and after every append.
+- No secrets, tokens, passwords or private health/court details in sentences; refer to them by ref id.
+- Cosmos-style export: `python3 realtime/sync_service.py export` -> `realtime/ledger/cosmos_export.json`. This is a local chain, not broadcast to a public network.
+
+## 3. Four-host mirror parity
+1. Studio: `python3 realtime/sync_service.py manifest && python3 realtime/sync_service.py bundle`.
+2. Copy `realtime/state/agng2-mirror-bundle.tgz` to each mirror; there run `python3 realtime/sync_service.py apply <bundle>`. Apply refuses any ledger that does not extend the local one.
+3. On each host run [... 3590 chars omitted; call ReadTranscript(in="1
+
+[2582 tool] (tool result RecallMemory, 4128 bytes, first 2 KB) <cursor_untrusted_data_1337 source="RecallMemory">
+Top 10 matches for "Grok Build unified HOLD lifted Edgar Dec 3" in your memory and the shared user memory (73 facts searched):
+- (2026-11-26) [workstream, /bot/workstream/gbotar0-host-applys, saved by a dream] As of 2026-11-26 Edgar declared the MacBook Air live and no longer on hold. Catch-up when live: update Codex, Grok and Mistral, install Obsidian, and run AG-NG on the Air with the query "What is pornotheology when you're post-porn?" addressed to Justin Bieber (not really).
+- (2026-11-26) [workstream, /bot/workstream/gbotar0-host-applys, saved by a dream] On 2026-11-25 Edgar decided (then corrected): BOTH Studio and Mini run the newest Codex alpha, fallback stable 0.172.0; Codex defaults to GPT-6.2 Astra Ultra (highest real effort) on every machine; agent stays on Grok (~/.grok/bin first in PATH); Grok Build defaults to grok-4.7 at xhigh. On pane A87DCFDE the paused goal is skipped and replaced with "generate the new REGEX once complete," and on 2026-11-26 he directed that when that generation finishes it should queue and run again on the same pa
+- (2026-11-26) [workstream, /bot/workstream/gbotar0-host-applys, saved by a dream] 2026-11-25: Edgar made the shared Linux box a work computer alongside Mini, Studio, and Air (four-host fleet). Host roles: box — text, code, research, social posting, and pre-testing updates (CLIs Codex 0.174.0-alpha.5 gpt-6.2-astra/ultra, Vibe 3.1.5, Grok Build 1.0.92 grok-4.7/xhigh, Cursor CLI, plus Grok Bot and Muse if Linux CLIs exist); Mini — live panes, REGEX, MLX/Ollama; Studio — video, large local models, REGEX voice-memo/transcription; Air — light work and backup. Text/posting prefer th
+- (2026-11-25) [workstream, /bot/workstream/gbotar0-host-applys, saved by a dream] 2026-11-24 5:35 PM ET GbotAR0 APPLY sent (Owner t46u) for Studio+Mini in parallel, with a separate receipt required for each host. Contents: Codex 0.172.0 with 0.171.0 fallback, Mini daemon update plus same-pane [... 79 chars omitted; call ReadTranscript(in="10b
+
+[2583 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 - << 'PY'
+import json
+d=json.load(open("config/frontier-stack.v1.json"))
+for k in ["holds","holds_status_2026_12_03","edgar_directive_2026_12_03","laws"]:
+    print("====", k)
+    print(json.dumps(d.get(k), indent=2)[:2500])
+PY
+echo '=== ingest help ==='
+python3 realtime/ingest_event.py --help 2>&1 | head -30
+echo '=== mirror set ==='
+rg -n "MIRROR_SET" -A 25 realtime/sync_service.py | head -40
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read hold status and ingest routing rules
+
+[2584 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+==== holds
+[
+  "DDB0799C/GX",
+  "M-G0",
+  "S13B-07 BLOCKED_07_HUMAN_HOLDOUT",
+  "Path-1",
+  "lease",
+  "stack/LinkML",
+  "Grok Build 2.0.5 unified channel"
+]
+==== holds_status_2026_12_03
+"Lifted by Edgar on Dec 3, 2026 (room-20261203-1545); prior holds list preserved in 'holds' for audit history."
+==== edgar_directive_2026_12_03
+{
+  "source_ref": "room-20261203-1545",
+  "canonical": "studio",
+  "box_mirror": "active",
+  "holds_lifted_by_owner": true,
+  "grok_policy": "Grok Build unified approved; use whichever Grok is attached to the app folder (AGNG2, GbotAR0, or Chaucer).",
+  "cosmos_and_repo_boundary": "realtime/ledger/cosmos_chain.jsonl and agng-corpus-architect stay private/local-4-host only (never mirrored into public GbotAR0/apps/agng2-maintainer).",
+  "mini_disk_free_measured": "14 GiB (above 5 GB floor)",
+  "unchanged_safety_laws": [
+    "zero deletions",
+    "never codex update",
+    "never touch Claude",
+    "never touch AG_NG_GITHUB_TOKEN",
+    "no force-push or GitHub visibility changes",
+    "never claim GREEN or LIVE"
+  ]
+}
+==== laws
+[
+  "never `codex update`",
+  "never touch Claude",
+  "never touch AG_NG_GITHUB_TOKEN",
+  "never invent GREEN or LIVE",
+  "no force-push, no visibility change",
+  "zero deletions"
+]
+=== ingest help ===
+usage: ingest_event.py [-h] [--actor {edgar,agent,system}] [--type TYPE]
+                       [--sentence SENTENCE] [--text TEXT]
+                       [--files [FILES ...]] [--ref REF] [--host HOST]
+                       [--discern-only]
+
+Ingest one incoming event into AGNG2 (zero dependencies, Python 3.9+).
+
+Every text message, call, voice memo, document, email or real action becomes:
+  1. one dated single-sentence block on realtime/ledger/cosmos_chain.jsonl,
+  2. one line on realtime/events/events.jsonl (with discernment routing),
+  3. a refreshed realtime/state/manifest.json + cosmos_export.json.
+
+Examples:
+  ingest_event.py --actor edg[... 625 chars omitted; call ReadTranscript(in="10
+
+[2585 assistant] (tool call Shell) command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/ingest_event.py --discern-only --text "Proceed with APPLY. Update harness CLI pins Codex Vibe Grok cursor-agent and record the Wednesday frontier apply into AGNG2 frontier stack updates."
+echo '=== air? ==='
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: See which AGNG2 files the apply should update
+
+[2585 assistant] (tool call GetDynamicTools/ListMachines) toolName: ListMachines
+
+[2586 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Error: Command failed to spawn: Aborted
+
+Command: cd ~/Desktop/openai-codex-execution-prompt-ag-ng-2
+python3 realtime/ingest_event.py --discern-only --text "Proceed with APPLY. Update harness CLI pins Codex Vibe Grok cursor-agent and record the Wednesday frontier apply into AGNG2 frontier stack updates."
+echo '=== air? ==='
+
+</cursor_untrusted_data_1337>
+
+[2587 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ListMachines","description":"List the user's registered machines with their machineId, label, kind (desktop, ios, or android), and current local-exec connection status. Pass a desktop's machineId to Shell, Read, or AwaitShell to use that machine instead of the box, or to CopyToBox and CopyFromBox for file transfers; a phone never takes those tools. A connected phone, or a connected desktop that offers an on-device tool such as location, lists deviceLocalTools, each on-device tool with its state: ready, needs_permission (the machine can still ask for the OS permission), denied (only the machine's Settings app can grant it), or unavailable. A call to a tool still missing its permission posts a permission card in the chat for the user to tap; a machine without deviceLocalTools offers none right now. Messages the user sends from their desktop app carry a \"[Sent from machine <machineId>]\" note naming the machine they are on; when they don't say which machine to use, default to the one their latest message was sent from.","inputSchema":{"type":"object","properties":{}}}
+</cursor_untrusted_data_1337>
+
+[2588 user] <timestamp>Wednesday, Dec 9, 2026, 8:02 AM (UTC-5)</timestamp>
+<user_query>
+[t192u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+
+I'll apply to everywhere that's relevant.
+</user_query>
+
+[2589 assistant] (tool call SendToUser) content: I'm checking what that means against the apply already underway, and whether any host changed since I installed the harness updates.
+
+[2589 assistant] (tool call ListTrackedTasks) keys: LIA-21
+include_body: true
+
+[2589 assistant] (tool call GetDynamicTools/ReadTranscript) toolName: ReadTranscript
+
+[2590 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t192s1132)
+</cursor_untrusted_data_1337>
+
+[2591 tool] (tool result ListTrackedTasks) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 2
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 1
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 4
+- id: done
+  label: Done
+  category: completed
+  tasks: 13
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 1
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+
+Tasks:
+LIA-21 [in-progress] Apply Wednesday frontier updates myself
+  version: 279
+  body_first_line: Edgar asked me to apply, with GbotAR0 overseeing.
+  owner: Edgar de la Cruz
+
+Bodies:
+<body key="LIA-21">
+Edgar asked me to apply, with GbotAR0 overseeing.
+
+Goal: carry out the APPLY Edgar ordered on Dec 9 (group "Proceed with APPLY", then DM "No you apply" and "@GbotAR0 · Relay oversees").
+Scope to confirm from precedent: Dec 1 pattern was four-host CLI apply (Codex newest alpha, Vibe, legacy Grok, cursor-agent) plus recording into AGNG2. S13B stack upgrades stay held. Never codex update. Don't switch to unified Grok Build 2.0 unless Edgar said yes.
+Plan: measure box and hosts read-only, identify exact targets from Dec 8/9 reports, apply what is allowed, receipts per host, tell GbotAR0 to oversee.
+</body>
+</cursor_untrusted_data_1337>
+
+[2592 tool] (tool result GetDynamicTools, 2192 bytes, first 2 KB) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"ReadTranscript","description":"Read a transcript as JSON lines covering user messages, replies, reasoning, and tool calls with inputs and results, oldest first. Omitting `in` reads this session including what was compacted out of your context, so use it to recall earlier turns or routine runs. Don't mention reading your own transcripts. Say you remember things instead. Pass in=<id> for a Subagent subagent that you dispatched, another agent that the same user owns, or another of your sessions. Your other sessions show only what was said, without reasoning or tool calls. Returns the newest window first. Page back with `before`. To read a SearchTranscripts match in context, pass around=<position> with the in that match names.","inputSchema":{"type":"object","properties":{"in":{"type":"string","description":"Which transcript to read. Defaults to \"session\" for this session. Otherwise, pass a session_id from your sessions list, the id from your agent directory of another agent that the same user owns, or the Agent ID from the Subagent result for a background subagent that you dispatched with Subagent. Each Slack thread, Slack DM and app chat is its own session, and what you said in one won't appear in another."},"limit":{"type":"integer","exclusiveMinimum":0,"maximum":200,"description":"How many of the newest messages to return (default 30, max 200)."},"before":{"type":"integer","minimum":0,"description":"Return messages that come before this position. Use `before` from the previous result."},"position":{"type":"integer","minimum":0,"description":"Read one message whole, by the position a cut part's omission marker names."},"char_offset":{"type":"integer","minimum":0,"description":"Where to start in that message's text (default 0)."},"char_limit":{"type":"integer","exclusiveMinimum":0,"maximum":48000,"description":"How many characters to return (default 48000)."},"around":{"type":"integer","minimum":0,"description":"Read the messages said around this posi
+
+[2593 assistant] (tool call CallDynamicTool/ReadTranscript) limit: 25
+
+[2593 assistant] (tool call Shell) command: echo '=== box ==='
+codex --version; vibe --version; grok --version; cursor-agent --version
+grep -n -E '^(model|model_reasoning_effort)' ~/.codex/config.toml
+grep -n -E 'default =|default_reasoning|channel' ~/.grok/config.toml | head
+echo '=== agng2 box ==='
+ls -ld /workspace/ag-ng-2
+tail -8 /workspace/ag-ng-2/docs/FRONTIER-STACK-UPDATES.md
+python3 /workspace/ag-ng-2/realtime/ledger/chain_cli.py tip 2>/dev/null || true
+
+description: Check box CLI versions and AGNG2 record state
+
+[2593 assistant] (tool call CallDynamicTool/ListMachines)
+
+[2594 tool] (tool result CallDynamicTool, 4131 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ReadTranscript">
+Transcript of this session, positions 2575–2595 of 2596:
+{"role":"assistant","message":{"content":[{"type":"tool_use","id":"call-dcc67801-9f09-4bf9-9f7d-2eba29173c11-26\nfc_02ee60d0-1c06-9bf6-9ca0-02d60228f88f_0","name":"Shell","input":{"command":"echo '=== studio versions ==='\ncodex --version; vibe --version; grok --version; cursor-agent --version\necho '=== grok links ==='\nls -la ~/.grok/bin ~/.grok/downloads | head -30\necho '=== path agent ==='\necho PATH=$PATH\ntype -a agent grok\nagent --version 2>&1 | head -2\necho '=== zsh ==='\nzsh -ic 'echo PATH=$PATH; type -a agent; agent --version' 2>&1 | tail -12\necho '=== channel ==='\ngrep -n channel ~/.grok/config.toml | head\ndf -h /System/Volumes/Data | tail -1\n","machineId":"46e57831-ef46-426d-857d-81572bbb9e31","description":"Verify Studio versions and agent command"}},{"type":"tool_use","id":"call-dcc67801-9f09-4bf9-9f7d-2eba29173c11-27\nfc_02ee60d0-1c06-9bf6-9ca0-02d60228f88f_1","name":"Shell","input":{"command":"echo '=== mini versions ==='\ncodex --version; vibe --version; grok --version; cursor-agent --version\necho '=== downloads ==='\nls -la ~/.grok/bin ~/.grok/downloads\necho '=== config cli ==='\nsed -n '1,12p' ~/.grok/config.toml\necho '=== pointers ==='\necho -n 'stable '; curl -fsSL https://x.ai/cli/stable; echo\necho -n 'alpha '; curl -fsSL https://x.ai/cli/alpha; echo\necho '=== zsh agent ==='\nzsh -ic 'echo PATH=$PATH; type -a agent; agent --version' 2>&1 | tail -12\n","machineId":"ec55850d-8914-40e2-afb3-bdf0e8476172","description":"Verify Mini Grok channel and versions"}}]}}
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"call-dcc67801-9f09-4bf9-9f7d-2eba29173c11-26\nfc_02ee60d0-1c06-9bf6-9ca0-02d60228f88f_0","name":"Shell","result":"<cursor_untrusted_data_redacted source=\"Shell\">\nExit code: 0\n\nCommand output:\n\n```\n=== studio versions ===\ncodex-cli 0.177.0-alpha.2\nvibe 3.2.1\ngrok 1.0.109 (5c723cf07778)[... 42752 chars omitted; call ReadTranscript(in="
+
+[2595 tool] (tool result Shell, 2514 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== box ===
+codex-cli 0.177.0-alpha.2
+vibe 3.2.1
+grok 1.0.109 (5c723cf07778) [alpha]
+2026.12.04-3564be9
+1:model = "gpt-6.2-astra"
+2:model_reasoning_effort = "ultra"
+3:channel = "alpha"
+15:default = "grok-4.7"
+16:default_reasoning_effort = "xhigh"
+=== agng2 box ===
+drwxr-xr-x 5 box box 4096 Dec  4 13:58 /workspace/ag-ng-2
+## Dec 2, 2026 — Wednesday Frontier Look (t144s842, authorized t145u)
+- Mode daily, gap **HOLD**, acts: nothing acts. Claude omitted. Window n=12 (HARNESS 5, SEAM 2, UPGRADE 1, LAB 4).
+- Worktree pin: [REDACTED], head `7ba7352cbdb4` (bind=look.pin, digest `36b5ff7d67fb5928`, measure age_s=19349 stale=True, wf.cp `WO-S13-RLDLOMLAN`).
+- HOLD: S13B `BLOCKED_07_HUMAN_HOLDOUT` — stack upgrades stay parked; only harness, bind-existing, and watch substitutes matter.
+- SUBSTITUTE (candidate only): Apache Spark <- watch Polars (`polars-cli` `0.10.0`). Bind existing book/panes; Spark is a SPARK_CANDIDATE layer, not a daily runtime; local substitute is DuckDB/Polars if a hop does not need distributed.
+- SUBSTITUTE (candidate only): Ollama <- watch `llama.cpp` `b12923` (distinct `PDB_NAME` for llama-app, #33156). Pre-split under 2048; frozen digest last seen `85462619ee72`.
+- Harness watch: Codex tip `0.174.0-alpha.17` (also `0.173.0`, `rust-v0.175.0-alpha.4`) — bind existing panes only, no second pane. Host pins stay at `0.174.0-alpha.16`; no upgrades, never `codex update`.
+- Fleet: Mini 24 GB live, Air 8 GB node, Studio 96 GB contingency. Nothing GREEN or LIVE.
+{"actor":"agent","chain_id":"agng2-ledger-1","files_touched":["docs/QUARANTINE-LOCATOR-2026-12-04.md","docs/QUARANTINE-ZIP-CHECKSUMS-2026-12-04.txt"],"hash":"f45ee69ea678df3cc17a452f6a020f2d47523404149ed01acf7c72bf7113e727","height":108,"host":"unknown","prev_hash":"1286a0cd3bc977306f0451d9537fe9f3bb0e701af059cf7e9d9956bec30a9757","schema":"agng2.ledger.block.v1","sentence":"Agent added a dated zip addendum to the
+
+[2596 tool] (tool result CallDynamicTool, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListMachines">
+{
+  "machines": [
+    {
+      "machineId": "46e57831-ef46-426d-857d-81572bbb9e31",
+      "label": "Edgar’s Mac Studio",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes",
+          "state": "needs_permission"
+        }
+      ]
+    },
+    {
+      "machineId": "ec55850d-8914-40e2-afb3-bdf0e8476172",
+      "label": "Edgar’s Mac mini",
+      "kind": "desktop",
+      "connected": true,
+      "deviceLocalTools": [
+        {
+          "toolId": "device_get_location",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_read_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "ios_write_reminders",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_write_calendar",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mobile_read_contacts",
+          "state": "ready"
+        },
+        {
+          "toolId": "mac_read_notes",
+          "state": "needs_permission"
+        },
+        {
+          "toolId": "mac_write_notes[... 1748 chars omitted; call ReadTranscript(in="1
+
+[2597 assistant] (tool call CallDynamicTool/ReadTranscript) limit: 40
+before: 2575
+
+[2597 assistant] (tool call GetDynamicTools/SearchTranscripts) toolName: SearchTranscripts
+
+[2598 tool] (tool result CallDynamicTool, 4131 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ReadTranscript">
+Transcript of this session, positions 2544–2574 of 2600:
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"call-dc2cf2c1-6b50-4147-b9a7-a78ae69a0611-71\nfc_4c55a3c9-a5bf-494a-82e3-b628ffcc9512_1","name":"Shell","result":"<cursor_untrusted_data_redacted source=\"Shell\">\nExit code: 0\n\nCommand output:\n\n```\nxai-org/grok-build n 0\nxai-org/grok n 0\n\n```\n\nCommand completed in 682 ms.\n\nShell state (cwd, env vars) persists for subsequent calls.\n</cursor_untrusted_data_redacted>"}]}}
+{"role":"assistant","message":{"content":[{"type":"tool_use","id":"call-23959aca-3f4f-44f4-9c60-85594398bf56-72\nfc_4a6333ed-a392-4742-b7dd-b0035521a758_0","name":"Shell","input":{"command":"curl -fsSL https://chatgpt.com/codex/install.sh -o /tmp/codex-install.sh\nrg -n \"CODEX_RELEASE|usage|VERSION\" /tmp/codex-install.sh | head -25\necho '=== grok legacy installer pin ==='\ncurl -fsSL https://x.ai/cli/install.sh -o /tmp/grok-legacy-install.sh\nrg -n \"GROK_VERSION|channel|alpha|stable|usage\" /tmp/grok-legacy-install.sh | head -30\necho '=== studio grok channel ==='\n","description":"Read Codex and Grok installer pin options"}},{"type":"tool_use","id":"call-23959aca-3f4f-44f4-9c60-85594398bf56-73\nfc_4a6333ed-a392-4742-b7dd-b0035521a758_1","name":"Shell","input":{"command":"grok --version\nls -la ~/.grok/bin | head\nreadlink ~/.grok/bin/grok\necho '=== channel ==='\ngrep -n -E 'channel|installer' ~/.grok/config.toml | head\n","machineId":"46e57831-ef46-426d-857d-81572bbb9e31","description":"See Studio Grok channel and binary"}},{"type":"tool_use","id":"call-23959aca-3f4f-44f4-9c60-85594398bf56-74\nfc_4a6333ed-a392-4742-b7dd-b0035521a758_2","name":"Shell","input":{"command":"grok --version\nreadlink ~/.grok/bin/grok\ngrep -n -E 'channel|installer' ~/.grok/config.toml | head\nls ~/.grok/downloads | head\n","machineId":"ec55850d-8914-40e2-afb3-bdf0e8476172","description":"See Mini Grok channel and binary"[... 42621 chars omitted; call ReadTranscript(in="
+

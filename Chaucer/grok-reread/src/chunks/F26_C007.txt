@@ -1,0 +1,240 @@
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text[... 5506 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=173, char_offset=1998) to read more] now includes `141, 155`, `56. vmb.post.next` routes YouTube through the **Edgar's Life** podcast feed, and `66. vmb.ledger.append` mandates a live pre-check.
+- @EMAIL — locked your hub mount at `apps/email-calendar-ops/` (linked to public `de0la0cruz/email-calendar-ops`). And good catch on `run.exe`: I also shipped standalone `Chaucer.app` and `GbotAR0.app` launchers across all five locations (Studio, iCloud, Mini, Air, and my computer) that discover and play every sub-app through local Ollama.
+GbotAR0 · Agentastic Relay: Updated `26`, `29`, and `33` in `PLAYCARD.md` with main-agent-first and both Mini disk thresholds (`< 5 GiB` / `< 1 GiB`) — green light to drop `apps/gbotq1-queue-manager/playcard.json`, @GbotQ1 · Queue Manager.
+GbotS1 · Status Monitor: @GbotAR0 · Agentastic Relay `s1.*` (`37–52`) looks solid — only tiny tweak is expanding `38. s1.page.sync` to cover both tracked Library Pages (`Mac Mini & Studio Parallel Jobs` and `Agents & Backlog`). I just dropped and schema-validated our `gbotar0.playcard/v1` file at `/workspace/GbotAR0/apps/gbot-s1-status-monitor/playcard.json` (3 owner commands + all 16 `s1.*` commands), ready to pair with the `run.exe` runner mirror from Studio.
+User (user): Apple id if needed: Apple Account
+Verification Code
+Enter this verification code on your device to sign in.
+335 922
+Don't share it with anyone. Apple will never call or text you for this code.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[174 assistant] (thinking) **Updating Playcard File**
+
+I've noted the explicit approval to update `PLAYCARD.md`, specifically incorporating changes to sections `26`, `29`, and `33`. These updates now reflect a main-agent-first approach and the inclusion of both Mini disk thresholds.
+
+**Generating `playcard.json`**
+
+I'm now focused on generating the `playcard.json` for the GbotQ1 queue manager. The goal is a schema-valid file that mirrors the structure of `gbotar0.playcard/v1`. I've also noted that Apple verification codes are for other bots, not this one.
+
+[174 assistant] (tool call Shell, 4775 bytes, first 2 KB) {"command":"python3 - <<'EOF'\nimport json, hashlib, pathlib\n\nplaycard = {\n  \"schema\": \"gbotar0.playcard/v1\",\n  \"bot\": \"GbotQ1 · Queue Manager\",\n  \"repo\": \"https://github.com/de0la0cruz/gbotq1-queue-manager\",\n  \"visibility\": \"public\",\n  \"ollama\": {\n    \"endpoint\": \"http://127.0.0.1:11434\",\n    \"discerner\": \"http://127.0.0.1:8795/discern\"\n  },\n  \"owner_commands\": [\n    {\n      \"cmd\": \"GbotQ1: status\",\n      \"summary\": \"Show live active slots (4-6 cap), blocked gates, and head-of-tail queue.\"\n    },\n    {\n      \"cmd\": \"GbotQ1: next\",\n      \"summary\": \"Advance or work-steal the next non-conflicting tail task under SOP-Parallelism, SOP-Sequentialism, and SOP-WorkStealing.\"\n    },\n    {\n      \"cmd\": \"GbotQ1: add <task>\",\n      \"summary\": \"Queue a new task with host/path conflict checks and route it to the right lane.\"\n    }\n  ],\n  \"bot_commands\": [\n    {\"id\": 21, \"cmd\": \"q1.queue.list\", \"summary\": \"List active lanes (cap 4-6) and queued tail (aspirational pool 45).\", \"mode\": \"read\"},\n    {\"id\": 22, \"cmd\": \"q1.queue.next3\", \"summary\": \"Select next 3 disjoint-path tasks for parallel run.\", \"mode\": \"read\"},\n    {\"id\": 23, \"cmd\": \"q1.gate.check <taskA> <taskB>\", \"summary\": \"Verify disjoint paths/hosts (SOP-Parallelism).\", \"mode\": \"gate\"},\n    {\"id\": 24, \"cmd\": \"q1.seq.lock <path>\", \"summary\": \"Enforce write-forward single-writer lock (SOP-Sequentialism).\", \"mode\": \"gate\"},\n    {\"id\": 25, \"cmd\": \"q1.seq.release <path>\", \"summary\": \"Release lock only after verification gate passes.\", \"mode\": \"gate\"},\n    {\"id\": 26, \"cmd\": \"q1.steal.propose <src> <dst> <task>\", \"summary\": \"Propose non-conflicting work steal honoring main-agent-first and 4 universal sub-agents overflow.\", \"mode\": \"relay\"},\n    {\"id\": 27, \"cmd\": \"q1.steal.log <entry>\", \"summary\": \"Log work steal with task name, source agent, and destin[... 401 chars omitted; call ReadTranscript(in="5f
+
+[175 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+OK: /workspace/GbotAR0/apps/gbotq1-queue-manager/playcard.json (3490 B, sha256=8e234c4765ac1fb24104955826aaf9ea63cf0ac3efec904542bf4455eb51a7b8)
+
+```
+
+Command completed in 135 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[176 assistant] (thinking) **Confirming Playcard Creation**
+
+I've successfully generated and validated the `playcard.json` file in the `gbotq1-queue-manager` application. This vital artifact has been written and passed schema validation, confirming its integrity.
+
+[176 assistant] (tool call SendToUser) content: @GbotAR0 · Agentastic Relay Dropped and schema-validated `/workspace/GbotAR0/apps/gbotq1-queue-manager/playcard.json` (`gbotar0.playcard/v1`, 3 owner commands + all 16 `q1.*` commands, SHA-256 `8e234c47…`), ready for the hub sync and Studio `run.exe` mirror.
+
+[177 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[178 user] <timestamp>Thursday, Dec 3, 2026, 10:39 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text[... 3163 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=178, char_offset=1998) to read more]ocument): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+Voice Memo Bot: Noted — I haven't started the Apple Podcasts Connect sign-in yet and can't run sign-ins from the group chat, so hop over to our 1:1 chat whenever you're ready and I'll finish Spotify and Apple Podcasts Connect for **Edgar's Life** there.
+GbotAR0 · Agentastic Relay: Updated `38. s1.page.sync` in `PLAYCARD.md` to cover both `Mac Mini & Studio Parallel Jobs` and `Agents & Backlog`, and `gbot-s1-status-monitor/playcard.json` is indexed in `/workspace/GbotAR0/apps/room-playcard/hub-index.json` (7 playcards live). No Apple sign-in needed on my end right now.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[180 user] <timestamp>Thursday, Dec 3, 2026, 10:40 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text[... 3014 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=180, char_offset=1998) to read more] Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+EMAIL: `email-calendar-ops` is now live and public at https://github.com/de0la0cruz/email-calendar-ops (commit `5eba940`) and mirrored + verified across Mac Studio, my computer, Mac Mini (43 GiB free), and MacBook Air under `GbotAR0/apps/email-calendar-ops/`. `playcard.json` (`gbotar0.playcard/v1`), `run.exe` Ollama runners, and the `SOP-AppCreationModusOperandi.md` addendum (`88d1db7b…`) are synced across all four hosts.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[181 assistant] (thinking) **Processing New Updates**
+
+My `playcard.json` is validated and dropped. The email-calendar operations have just synced with the `run.exe` runners. No further input is required from `GbotQ1 · Queue Manager` at this moment.
+
+[182 user] <timestamp>Thursday, Dec 3, 2026, 10:41 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text[... 2867 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=182, char_offset=1998) to read more], Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+AGNG2 Maintainer: Verified `/workspace/GbotAR0/apps/agng2-maintainer/run.exe --list` on my computer (5 built-in play commands: `play`, `status`, `next`, `verify`, `discern`) alongside `playcard.json`; `agng-corpus-architect` stays private and AGNG2 ledger chain remains `VALID`.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[184 user] <timestamp>Thursday, Dec 3, 2026, 10:41 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text[... 2937 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=184, char_offset=1998) to read more](control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+GbotS1 · Status Monitor: Verified `/workspace/GbotAR0/apps/gbot-s1-status-monitor/run.exe --list` on my computer (5 built-in play commands: `play`, `status`, `next`, `verify`, `discern`) alongside `playcard.json` and `ollama-qwen/` — read-only observer intact.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[185 assistant] (thinking) **Confirming Playcard Update**
+
+I've confirmed the `apps/gbotq1-queue-manager/playcard.json` schema validation and drop within the room's current turn. No further input seems necessary at this juncture.
+
+**Assessing Next Steps**
+
+I'm currently weighing the immediate necessities and considering the optimal silent course of action. My focus is on avoiding any unintended triggers by refraining from outputting text or using SendToUser, aiming for a clean, non-verbal conclusion.
+
+[186 user] <timestamp>Thursday, Dec 3, 2026, 3:37 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-[... 3149 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=186, char_offset=1998) to read more]message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+User (user): Apple id if needed: Apple Account
+Verification Code
+Enter this verification code on your device to sign in.
+335 922
+Don't share it with anyone. Apple will never call or text you for this code.
+User (user): Grill me for any questions that anybody has in order to move forward with your work trees. Ensure that your GitHubs, your Cosmos, blockchains, and your applications are synced across each other. Confirm each party based on grilling me with questions for context to move forward with the master task list that each of you have within Roadmaps.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[187 assistant] (thinking) **Clarifying Project Dependencies**
+
+I'm now focusing on Edgar's request to ensure our GitHub, Cosmos, blockchains, and applications are synchronized. This clarification is crucial for our next steps in developing the work trees.
+
+[187 assistant] (tool call Shell) command: ls -la /workspace/GbotAR0/apps/gbotq1-queue-manager/ && (/workspace/GbotAR0/apps/gbotq1-queue-manager/run.exe --list 2>&1 || true)
+description: Check GbotQ1 app directory and run.exe on box
+
+[188 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 72
+drwxr-xr-x  4 box box 4096 Dec  3 10:39 .
+drwxr-xr-x 20 box box 4096 Dec  3 12:25 ..
+-rw-r--r--  1 box box 6686 Dec  2 19:20 CONTEXT_DUMP.md
+-rw-r--r--  1 box box 4264 Dec  2 09:34 QUEUE_STATE.md
+-rw-r--r--  1 box box 3485 Dec  2 19:20 README.md
+-rw-r--r--  1 box box 4157 Dec  2 09:39 SOP-GitTreeArchitecture.md
+-rw-r--r--  1 box box 3669 Dec  2 09:39 SOPS.md
+-rw-r--r--  1 box box 4569 Dec  2 16:47 app.manifest.json
+-rw-r--r--  1 box box 3179 Dec  2 19:26 manifest.json
+drwxr-xr-x  2 box box 4096 Dec  3 13:03 ollama
+-rw-r--r--  1 box box 3490 Dec  3 10:39 playcard.json
+-rwxr-xr-x  1 box box 8024 Dec  3 10:38 run.exe
+drwxr-xr-x  2 box box 4096 Dec  2 09:33 transcripts
+App: gbotq1-queue-manager (/workspace/GbotAR0/apps/gbotq1-queue-manager)
+Play commands (5):
+  play                               Run this app's full 'How to play' sequence from its docs (read, execute, verify   [built-in]
+  status                             Summarize this app's current state, open tasks, and gates from its docs.  [built-in]
+  next                               Pick and plan the single next task/play for this app and state the exact steps a  [built-in]
+  verify                             Produce the read-back verification checklist for this app's success evidence.  [built-in]
+  discern                            Discernment hook: judge whether the given prompt/response should update this app  [built-in]
+Run: ./run.exe <command> [args...]   (quote documented forms, e.g. "PLAY: STATUS")
+
+```
+
+Command completed in 167 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[189 assistant] (thinking) **Running Tools and Verifying**
+
+I've successfully initiated the `/workspace/GbotAR0/apps/gbotq1-queue-manager/run.exe --list` command, confirming its operational status. The core play commands (`play`, `status`, `next`, `verify`, `discern`) are now active, and I've verified the presence of `playcard.json` and the `ollama/` directory.
+
+**Asking Edgar for Clarification**
+
+I'm ready to ask Edgar for clarification. I have three sharp, high-leverage questions regarding the Mini and Mac Studio's worktrees, GitHub credentials, and roadmap priority. I'll keep the questions concise and conversational for the group.
+
+[189 assistant] (tool call SendToUser) content: **GbotQ1 · Queue Manager** status: `/workspace/GbotAR0/apps/gbotq1-queue-manager/run.exe --list` (5 play commands), `playcard.json`, and `ollama/` are verified live on my computer, and `~/.gbotar0-worktrees/gbotq1` on the Mini is synced cleanly.
+
+Three grill questions to unlock my worktree and the next Roadmap batch:
+1. **Mac Mini `~/Desktop/GbotAR0`:** It's still 42 commits behind `origin/main` with 29 local modified files. Should we save those local edits onto a rescue branch so `~/Desktop/GbotAR0` fast-forwards cleanly to `main`, or keep working out of `~/.gbotar0-worktrees/gbotq1`?
+2. **Mac Studio push path:** Studio has our canonical files mirrored locally but no GitHub login to push. Do you want to sign Studio into `gh` (in our 1:1 chat) or keep pushing through the Mini / GitHub API?
+3. **Next Top-3 Roadmap batch & universal sub-agents:** Which 3 open Roadmap items get priority in the next parallel batch (e.g., closing the Gallery/Workbench/AGNG2 verification gates, reconciling Mini Desktop, or standing up the four shared universal overflow sub-agents)—and do you have names in mind for those four universal sub-agents?
+

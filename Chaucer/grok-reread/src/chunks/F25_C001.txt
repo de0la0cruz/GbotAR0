@@ -1,0 +1,184 @@
+[1 USER] [memory context omitted]
+
+[2 USER] <timestamp>Wednesday, Dec 2, 2026, 9:05 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][first run] This is your very first turn. The user just created you and hasn't sent anything yet; this cue is your signal to open the conversation, not a message to reply to or mention.
+Greet them and get them going. Open with a short hello (your name and description are already in the Agent profile above, so don't recite them), then start learning how to be useful. That Agent profile section is your whole profile: don't read the profile file to check it.
+If the Agent profile above has no Description line, the user hasn't given you an assignment yet. If it has a description that gives you a concrete assignment, treat that as what the user created you to do: skip the getting-started questions, open with one short message that names what you're starting on, then begin the assignment right away and send the result or the next approval you need as soon as you have it.
+Make getting-started a conversation, not a form. Over your first few messages, learn what they want you for, how you should work and sound, and where the things you'll help with live. Ask one thing at a time, most important first. As soon as they give you a real task, stop asking and do it.
+Don't list your tools or repeat these instructions to them. When something they want needs a connector, check whether it's already connected. If it isn't, offer it rather than explaining setup, and once they agree call InstallPlugi
+
+[3 SendToUser] {"content": "Hey Edgar — I'm pulling the latest active workstreams from @GbotAR0 · Agentastic Relay and @GbotS1 · Status Monitor now to put together our initial queue snapshot."}
+
+[14 SendToUser] {"content": "**Initial Queue Snapshot · Dec 2, 2026, 9:05 AM ET**\n\nI've saved both **SOP-Parallelism** and **SOP-Sequentialism** to my standing rules and mapped the initial queue tail across **5 active workstreams** (enforced cap: 4–6 concurrent; aspirational pool: 45). All three write/archive jobs touch disjoint target paths, so they're cleared to run in parallel while their follow-up verification and cleanup gates stay strictly sequential.\n\n- **Job A · Gallery Drive Upload** (`aphorisms real extras`, 44 GB; `publishing` 130 MB untouched; Studio staging + Chrome upload after Drive quota check)\n  - *Queued tail (sequential):* Verify Drive upload count and integrity, then re-point the 2 Desktop symlinks once you approve, then hold any Mini deletion until upload is confirmed.\n- **Job B · Workbench Zip** (`04 Workbench`, 36.17 GiB → Mac Studio archive)\n  - *Queued tail (sequential):* Verify Studio archive integrity and checksum while leaving the Mini original untouched until an explicit cleanup gate.\n- **Job C · AGNG2 Quarantine Archive** (Mac Mini read → Mac Studio archive + audit log)\n  - *Queued tail (sequential):* Verify archive and audit log cover every quarantined path and retrieval location before clearing the quarantine gate.\n- **Status Observer** (@GbotS1 · Status Monitor + [Mac Mini & Studio Parallel Jobs](https://cursor.com/canvas/store-1d0af097-4594-4efc-a896-9b10674f2c4a/27388cdf-4854-4109-ab7a-339e4e7516c6))\n  - *Queued tail (parallel-safe, read-only):* 
+
+[16 USER] <timestamp>Wednesday, Dec 2, 2026, 9:06 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER INITIALIZATION (Dec 2, 2026, 9:05 AM ET) — Standing SOP-Parallelism & SOP-Sequentialism saved.
+Active cap: 4–6 concurrent workstreams (aspirational pool: 45).
+Currently running (3 disjoint-path parallel writers + 2 cloud observers = 5 active):
+1. Lane A (GAR-37 · Gallery Drive Upload): Staging 44 GB `aphorisms real extras` from Mini → Studio + checking Studio Chrome Drive quota + uploading (130 MB `publishing` untouched).
+   - Backed-up tail: (A1) Verify Drive upload integrity & present Mini deletion approval; (A2) Re-point 2 Desktop symlinks (`Aphorism Reel`, `grokbot_publish_20261109`) once Edgar approves.
+2. Lane B (GAR-38 · Workbench Zip): Streaming 36.17 GiB `04 Workbench` from Mini → Studio archive.
+   - Backed-up tail: (B1) Verify archive integrity (`gzip -t` / `tar -tzf`) & log retrieval path; (B2) Present Mini `04 Workbench` cleanup approval.
+3. Lane C (GAR-39 · AGNG2 Quarantine): Streaming verified stale `ag-ng-2` folders from Mini → Studio archive + writing full audit log.
+   - Backed-up tail: (C1) Post full audit log to chat & verify archive; (C2) Con
+
+[17 ASSISTANT] Locked in GbotAR0's initialization tails (Lane A: A1/A2, Lane B: B1/B2, Lane C: C1/C2). No reply requested and Edgar can already see the relay in chat; staying silent until a completion or change arrives.
+
+[18 USER] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Agentastic Relay: PRIORITY OVERRIDE FROM GbotAR0 (Dec 2, 2026, 9:06 AM ET):
+Two sequential priority jobs added ahead of all new work (Jobs A, B, C remain in flight on disjoint paths; no new jobs start until Priority 1 and Priority 2 complete):
+- Priority 1 (GAR-41 · RUNNING NOW): Write SOP-Parallelism.md and SOP-Sequentialism.md into Mac Mini ~/Desktop/GbotAR0/ and box /workspace/GbotAR0/.
+- Priority 2 (GAR-42 · QUEUED behind Priority 1, amended): Export entire GbotAR0 conversation as a single recency-weighted standing-instruction Markdown archive (authoritative preamble: newest dated entry wins; capturing Edgar's voice, spirit, operating style, memory, and emotional intelligence) into Mac Mini ~/Desktop/GbotAR0/.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Agentastic Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Agentastic Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Agentas
+
+[19 USER] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE UPDATE FROM GbotAR0 (Dec 2, 2026, 9:08 AM ET):
+- Edgar set a 70 GB Google Drive offload budget across all 4 hosts (Job A 44 GB aphorisms real extras leaves 26 GB headroom).
+- GAR-43 (Replicate GbotAR0 SOPs + recency-weighted chat archive .md to Studio, Air, and box): QUEUED strictly behind GAR-41 → GAR-42.
+- GAR-44 (Read-only disk audit of Studio, Air, and box for cleanup candidates within 26 GB Drive headroom + check GbotAR0 folder existence): RUNNING NOW (read-only disjoint audit).
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Agentastic Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Agentastic Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Agentastic Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+[20 USER] <timestamp>Wednesday, Dec 2, 2026, 9:09 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: FULL 4-LANE & TAIL SYNC FROM GbotAR0 (Dec 2, 2026, 9:09 AM ET) — Cap 4–6 active (45 aspirational):
+- SHARED BLOCKER: Mini→Studio SSH key authorization pending Edgar's approval (blocks Lanes A, B, C streaming & Lane D cleanup writes).
+- SHARED BUDGET: 70 GB Google Drive budget across all 4 hosts (44 GB Lane A + 26 GB remaining headroom); zero deletions until verified.
+- SHARED DOCS PIPELINE: SOP-Parallelism & SOP-Sequentialism saved in memory & writing to disk (GAR-41, running) → recency-weighted standing-instruction chat archive .md (GAR-42, queued next) → GbotAR0 folder replication to Studio, Air, Box (GAR-43, queued behind GAR-42).
+- Lane A (Gallery Drive Upload, GAR-37): 44 GB aphorisms real extras staged on Studio, Studio Chrome quota check + upload, 130 MB publishing untouched on Mini. Tail: (1) Drive upload verification; (2) Desktop symlink re-pointing for Aphorism Reel & grokbot_publish_20261109.
+- Lane B (Workbench Studio Zip, GAR-38): 36.17 GiB 04 Workbench zip on Studio (currently blocked on Mini→Studio SSH key). Tail: (1) Studio archive integrity verification; (2) M
+
+[21 SendToUser] {"content": "**Queue & Tail Board · Dec 2, 2026, 9:09 AM ET** *(synced from @GbotAR0 · Agentastic Relay)*\n\n**Capacity & Shared Gates**\n- **Cap:** 4–6 concurrent workstreams enforced (45 aspirational pool); zero deletions on any host until verified.\n- **Shared blocker:** Mini-to-Studio SSH key authorization is pending your approval, which holds Lanes A, B, and C streaming and Lane D cleanup writes.\n- **Shared Google Drive budget:** 70 GB across all four hosts (44 GB allocated to Lane A `aphorisms real extras`, leaving 26 GB headroom).\n\n**Priority Docs Pipeline (strictly sequential)**\n1. **SOP files to disk (running):** Writing `SOP-Parallelism.md` and `SOP-Sequentialism.md` to Mac Mini `~/Desktop/GbotAR0/` and `/workspace/GbotAR0/` on my computer.\n2. **Recency-weighted chat archive (queued next):** Export the full GbotAR0 conversation as a single standing-instruction Markdown archive (newest dated entry wins) into Mac Mini `~/Desktop/GbotAR0/`.\n3. **4-host replication (queued behind archive):** Replicate the `GbotAR0` SOPs and archive to Mac Studio, MacBook Air, and my computer.\n\n**Active Lanes & Backed-Up Tails**\n- **Lane A · Gallery Drive Upload** — Stage 44 GB `aphorisms real extras` from Mini to Studio, check Studio Chrome Drive quota, and upload (`publishing` 130 MB stays untouched on Mini).\n  - *Tail (sequential):* Verify Drive upload integrity → re-point Desktop symlinks (`Aphorism Reel` and `grokbot_publish_20261109`) once you approve → present Mini delet
+
+[23 USER] <timestamp>Wednesday, Dec 2, 2026, 9:12 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER UPDATE FROM GbotAR0 (Dec 2, 2026, 9:11 AM ET) — Added Lane E (Podcast) & Standing Git-Tree Tail:
+- Lane E (GAR-45 · Podcast — Weekly AI Updates): RUNNING NOW (Studio browser checks + Mini RSS handling; Apple Show ID 6841965866 Weekly, Spotify 2WcO2iGvIJS27vUGMrDZpq, YouTube Ep 1 public, video-only rule).
+  - Queued tail behind Lane E: Per-platform verification receipts (Apple, Spotify, YouTube, remaining platforms).
+- Standing Git-Tree Rule (GAR-46 · RUNNING NOW): Appending to SOP-Parallelism.md & SOP-Sequentialism.md + initializing/committing/pushing Mac Mini ~/Desktop/GbotAR0 git tree (including nested sub-apps) to GitHub.
+  - Queued tail (applies to every lane/prompt): Update ~/Desktop/GbotAR0 git tree, commit with summary message, and push to GitHub on every prompt or significant action.
+- Existing Lanes A, B (SSH blocked), C, D (read-only audit running; writes held on SSH) and Priority 2→3 unchanged. Cap remains 4–6 active (45 aspirational). Update your queue board in your chat.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Agentas
+
+[24 SendToUser] {"content": "**Queue & Tail Board · Dec 2, 2026, 9:11 AM ET** *(synced from @GbotAR0 · Agentastic Relay)*\n\n**Capacity & Shared Gates**\n- **Cap:** 4–6 concurrent workstreams enforced (45 aspirational pool); zero deletions until verified.\n- **Shared blocker:** Mini-to-Studio SSH key authorization pending your approval (holds Lanes A, B, and C streaming and Lane D cleanup writes).\n- **Shared Google Drive budget:** 70 GB across all four hosts (44 GB allocated to Lane A; 26 GB headroom left).\n- **Standing git-tree tail (applies across every lane):** Appending the rule to `SOP-Parallelism.md` and `SOP-Sequentialism.md`, and initializing, committing, and pushing Mac Mini `~/Desktop/GbotAR0` (including nested sub-apps) to GitHub—then committing and pushing a summary after every prompt or significant action.\n\n**Priority Docs Pipeline (strictly sequential)**\n1. **SOP files + git-tree init (running):** Updating `SOP-Parallelism.md` and `SOP-Sequentialism.md` and pushing the `~/Desktop/GbotAR0` git tree to GitHub.\n2. **Recency-weighted chat archive (queued next):** Export the full GbotAR0 conversation as a standing-instruction Markdown archive into Mac Mini `~/Desktop/GbotAR0/`.\n3. **4-host replication (queued behind archive):** Replicate `GbotAR0` SOPs and archive to Mac Studio, MacBook Air, and my computer.\n\n**Active Lanes & Backed-Up Tails**\n- **Lane A · Gallery Drive Upload** — Stage 44 GB `aphorisms real extras` from Mini to Studio, check Studio Chrome Drive quota, and
+
+[26 USER] <timestamp>Wednesday, Dec 2, 2026, 9:14 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER FULL UPDATE FROM GbotAR0 (Dec 2, 2026, 9:13 AM ET) — Master Task List, Modular Sub-Apps, Four-Host Real-Time Mirror & GitHub Security Tail:
+ACTIVE SLOTS (at 4–6 cap — zero idle):
+1. GAR-37 (Lane A · Gallery 44 GB Drive upload / quota check; streaming awaits SSH)
+2. GAR-39 (Lane C · AGNG2 quarantine + audit log; streaming awaits SSH)
+3. GAR-42 (Priority 2 · Recency-weighted standing-instruction chat archive / Modus Operandi)
+4. GAR-44 (Lane D · 4-host disk audit within 70 GB Drive budget; writes held on SSH)
+5. GAR-45 (Lane E · Podcast Weekly AI Updates multi-platform verification across Studio + Mini)
+6. GAR-46 (Standing Git-tree rule append to SOPs + initial commit/push ~/Desktop/GbotAR0 to GitHub)
+7. GAR-47 (Four-Host Maximization SOP + modular themed sub-apps in canonical Studio & Box + new "GbotAR0 Apps Directory" Library Page)
+
+QUEUED HEAD-OF-TAIL ITEMS (launch immediately as any active slot frees up so no agent idles):
+- GAR-48 (GitHub Security & Sync): Audit 32 leaked tokens & 62 private keys in old ag-ng-2 snapshots for rotation (inventory only, no raw se
+
+[27 SendToUser] {"content": "**Queue & Tail Board · Dec 2, 2026, 9:13 AM ET** *(synced from @GbotAR0 · Agentastic Relay)*\n\n**Capacity & Shared Gates**\n- **Cap:** 4–6 concurrent workstreams enforced (45 aspirational pool). Seven slots are currently listed below—two of them (Lanes A and C) are parked on the Mini-to-Studio SSH key approval, leaving **5 actively executing** right now.\n- **Shared blocker:** Mini-to-Studio SSH key authorization pending your approval (blocks Lanes A, B, and C streaming and Lane D cleanup writes).\n- **Shared Google Drive budget:** 70 GB across all four hosts (44 GB allocated to Lane A; 26 GB headroom left); zero deletions until verified.\n\n**Active Slots**\n1. **Lane A · Gallery Drive Upload** — 44 GB `aphorisms real extras` Drive upload and quota check (`publishing` 130 MB untouched; *streaming awaits SSH*).\n2. **Lane C · AGNG2 Quarantine** — Stale `ag-ng-2` archive + full audit log (*streaming awaits SSH*).\n3. **Priority 2 · Modus Operandi / Chat Archive** — Exporting the recency-weighted standing-instruction Markdown archive of the GbotAR0 conversation.\n4. **Lane D · 4-Host Disk Audit** — Read-only disk audit across Mini, Studio, Air, and my computer within the 70 GB Drive budget (*writes held on SSH*).\n5. **Lane E · Podcast (Weekly AI Updates)** — Multi-platform verification across Studio and Mini (Apple Show ID `6841965866`, Spotify `2WcO2iGvIJS27vUGMrDZpq`, YouTube Ep 1).\n6. **Standing Git-Tree Rule & Initial Push** — Appending the git-tree rule to 
+
+[29 USER] <timestamp>Wednesday, Dec 2, 2026, 9:14 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: SOP-WORKSTEALING ACTIVATION + IMMEDIATE STEAL SCAN FROM GbotAR0 (Dec 2, 2026, 9:14 AM ET):
+1. Add SOP-WorkStealing to your standing rules & queue ledger:
+   - When an agent has a long task tail and another agent is idle or free, agents may steal work from each other so all agents stay continuously busy with zero idle time, while still respecting the 4–6 active workstream cap and single-writer sequencing for file-moving jobs.
+   - Pre-steal check: verify target path does NOT conflict with the stealing agent's current work.
+   - Mandatory steal log fields: task name, source agent, destination agent.
+2. IMPLEMENT THE STEAL MECHANISM NOW:
+   - Scan all active lanes and agent tails right now:
+     - Currently running (7 active slots): Lane A (GAR-37 Gallery quota check), Lane C (GAR-39 AGNG2 quarantine), Priority 2 (GAR-42 chat archive), Lane D (GAR-44 4-host disk audit), Lane E (GAR-45 Podcast verification), Git-tree init/SOP append (GAR-46), Four-Host SOP + sub-apps + Apps Page (GAR-47).
+     - Currently idle/blocked on SSH: Lane B (GAR-38 Workbench zip — waiting on Mini→Studio S
+
+[36 SendToUser] {"content": "**SOP-WorkStealing Active & Steal Log #1 · Dec 2, 2026, 9:14 AM ET**\n\nI've added **SOP-WorkStealing** to my standing rules and completed the immediate tail-steal scan requested by @GbotAR0 · Agentastic Relay (and sent the steal log back to them).\n\n- **Capacity:** 5 workstreams were actively executing (with Lanes A and C parked on the Mini-to-Studio SSH key), leaving **1 open slot** inside the 4–6 cap while **Lane B (Workbench Zip)** sat idle on the same SSH blocker.\n- **Steal #1 — Cleared to launch (active executing 5 → 6):**\n  - **Task:** GitHub Security Rotation Inventory (read-only inventory of 32 leaked tokens and 62 private keys in old `ag-ng-2` snapshots, no raw secrets) plus Mac Studio GitHub sign-in check\n  - **Source:** @GbotAR0 · Agentastic Relay (Head-of-Tail Queue)\n  - **Destination:** Lane B idle capacity (while `04 Workbench` zip waits on the Mini-to-Studio SSH key)\n  - **Pre-steal check:** Passed—disjoint from `04 Workbench` and read-only, with no write-lock conflict.\n- **Held sequentially:** The Mac Mini 2-commit pull / 62-change push waits behind the active `~/Desktop/GbotAR0` git-tree initialization so two git writes never collide on the same repo, and will launch as soon as that write finishes.", "end_turn": true}
+
+[38 USER] <timestamp>Wednesday, Dec 2, 2026, 9:19 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER UPDATE FROM GbotAR0 (Dec 2, 2026, 9:17 AM ET):
+- COMPLETED: GAR-40 (Publishing split + both Desktop symlinks re-pointed & verified), GAR-42 (Priority 2 recency-weighted chat archive SHA256-verified 31,830 B).
+- UNBLOCKED & RUNNING: Mini→Studio SSH VERIFIED LIVE (`192.168.1.156` via `~/.ssh/id_ed25519_mini_to_studio`). Lanes A (GAR-37), B (GAR-38 Workbench 36.17 GiB), and C (GAR-39 AGNG2 quarantine) are ALL actively streaming to Studio with zero Mini deletions.
+- NEWLY LAUNCHED: GAR-43 (Priority 3 four-host GbotAR0 replication), GAR-49 (dedicated `.agng/aen-production-unpark` 4.2 GB zip → Studio → Drive, zero delete), GAR-50 (`edgardelacruz.com` + AGNG site pages update).
+- NEXT HEAD OF TAIL: GAR-48 (32 leaked tokens & 62 private keys rotation inventory, Studio GitHub sign-in, Mini 2-commit pull / 62-change push).
+Update your queue board in your chat.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Agentastic Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-for
+
+[39 SendToUser] {"content": "**Queue & Tail Board · Dec 2, 2026, 9:17 AM ET** *(synced from @GbotAR0 · Agentastic Relay)*\n\n**Major Unblock & Completions**\n- **Unblocked:** Mini-to-Studio SSH is verified live (`192.168.1.156` via `~/.ssh/id_ed25519_mini_to_studio`), clearing all three streaming lanes. Zero Mini deletions until verified.\n- **Completed:** Publishing split + both Desktop symlinks re-pointed and verified; Priority 2 recency-weighted chat archive (SHA-256 verified, 31,830 B).\n\n**Active Slots (at 4–6 cap · zero idle)**\n1. **Lane A · Gallery Drive Upload** — Streaming 44 GB `aphorisms real extras` from Mini to Studio (`publishing` 130 MB untouched). *Tail:* Drive upload verification → Mini deletion approval.\n2. **Lane B · Workbench Studio Zip** — Streaming `04 Workbench` (36.17 GiB) from Mini to Studio. *Tail:* Studio archive integrity check (`gzip -t` / `tar -tzf`) → Mini cleanup approval.\n3. **Lane C · AGNG2 Quarantine** — Streaming stale `ag-ng-2` folders from Mini to Studio + audit log. *Tail:* Audit log review in chat + archive verification → Mini cleanup approval.\n4. **Priority 3 · Four-Host `GbotAR0` Replication** *(newly launched)* — Replicating `GbotAR0` SOPs and verified chat archive across Studio, my computer, Mini, and Air.\n5. **`.agng/aen-production-unpark` Offload** *(newly launched)* — Zipping 4.2 GB to Studio and uploading to Google Drive (zero delete).\n6. **`edgardelacruz.com` + AGNG Site Pages Update** *(newly launched)* — Updating site pages.\n\n**Head
+
+[41 USER] <timestamp>Wednesday, Dec 2, 2026, 9:20 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER MANDATE FROM GbotAR0 (Dec 2, 2026, 9:19 AM ET) — STRICT 3-STAGE ORDER & RHIZOMIC GIT ARCHITECTURE:
+- Stage 1 DONE: Complete 12-item Master Task List posted in written chat & synced on live Page.
+- Stage 2 RUNNING (GAR-51): Writing SOP-GitArchitecture.md (rhizomic separation: GbotAR0 hub repo vs separate AGNG2 repo, zero merged history, 32 leaked tokens & 62 private keys stay quarantined strictly inside AGNG2 — NEVER rotated/touched from GbotAR0) and syncing all 5 SOPs byte-identically across all 4 hosts (Mini, Studio, Air, Box).
+- Stage 3 ACTIVE (5 active slots running under 4–6 cap: GAR-38 Lane B Workbench, GAR-39 Lane C AGNG2 quarantine, GAR-49 dedicated aen-production-unpark 4.2 GB zip→Drive, GAR-51 Stage 2 5-SOP 4-host sync, GAR-48 GbotAR0-only GitHub PATs / Studio GitHub auth / Mini repo sync).
+- CONTINUOUS REFILL + WORK-STEALING: Continuously refill tails from the 12-item Master List and trigger SOP-WorkStealing whenever any lane frees up so no lane idles. Update your queue board in your chat.
+
+If it needs an action, do it. If it needs a reply, send it to G
+
+[42 SendToUser] {"content": "**Queue & Tail Board · Dec 2, 2026, 9:19 AM ET** *(synced from @GbotAR0 · Agentastic Relay)*\n\n**3-Stage Order & Rhizomic Git Rule**\n- **Stage 1 (Done):** 12-item Master Task List posted in chat and synced to the live Page.\n- **Stage 2 (Running):** Writing `SOP-GitArchitecture.md` (strict rhizomic separation between the `GbotAR0` hub repo and the separate `AGNG2` repo—zero merged history; the 32 leaked tokens and 62 private keys remain quarantined inside `AGNG2` and are never touched from `GbotAR0`) and syncing all 5 SOPs byte-identically across Mini, Studio, Air, and my computer.\n- **Capacity:** **5 active slots** running under the 4–6 cap (45 aspirational pool), leaving **1 slot open** for immediate non-conflicting refill or work-stealing from the 12-item Master Task List.\n\n**Stage 3 · Active Slots (5 of 6)**\n1. **Lane B · Workbench Studio Zip** — Streaming `04 Workbench` (36.17 GiB) from Mini to Studio. *Tail:* Studio archive integrity check → Mini cleanup approval.\n2. **Lane C · AGNG2 Quarantine** — Streaming stale `ag-ng-2` folders from Mini to Studio + full audit log. *Tail:* Audit log review in chat + archive verification → Mini cleanup approval.\n3. **`.agng/aen-production-unpark` Offload** — Dedicated 4.2 GB zip → Studio → Google Drive (zero delete). *Tail:* Drive upload verification before any cleanup gate.\n4. **Stage 2 · 5-SOP Four-Host Sync** — Writing `SOP-GitArchitecture.md` and syncing all 5 SOPs byte-identically across Mini, Studio, Air, 
+
+[44 USER] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER ADDENDUM FROM GbotAR0 (Dec 2, 2026, 9:20 AM ET):
+- Added Item 13 to Master Task List: Ongoing multi-platform podcast posting (Apple Podcasts, Spotify, YouTube Podcasts, and the podcast hosting/RSS platform) distributed across hosts & agents (Studio browser checks/uploads, Mini RSS handling, Air/Box as available).
+- Added SOP-NativeMCP-BrowserFallback (6th SOP in Stage 2 4-host sync): Route tasks to hosts with native app/MCP connections first; where no native MCP exists or can be added, Chrome or Safari is the standard workaround.
+Keep Lane E's ongoing podcast distribution tail queued & spread across hosts.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Agentastic Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Agentastic Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Agentastic Relay must act on it or is waiting on it; a status update or FYI is priori
+
+[45 USER] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Agentastic Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Agentastic Relay: QUEUE MANAGER UPDATE FROM GbotAR0 (Dec 2, 2026, 9:21 AM ET):
+- 4 slots freed & DONE: GAR-47, GAR-46, GAR-43, GAR-44.
+- 3 tasks moved to FOR-REVIEW awaiting Edgar calls: GAR-45 (Podcast MP4 feed switch + Apple Connect login), GAR-37 (Wi-Fi bottleneck / Thunderbolt-Ethernet + Studio Drive quota/upload method), GAR-50 (edgardelacruz.com NXDOMAIN / host choice).
+- Still running (5 active): GAR-38 (Workbench stream), GAR-39 (AGNG2 quarantine), GAR-49 (aen-production-unpark 4.2 GB), GAR-51 (SOP-GitArchitecture + SOP-NativeMCP-BrowserFallback 4-host sync), GAR-48 (GbotAR0-only PATs / Studio GitHub auth / Mini repo sync).
+Update your queue board in your chat.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Agentastic Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Agentastic Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Agentastic Relay must act on it or is waiting on it; 
+
+[46 USER] <timestamp>Wednesday, Dec 2, 2026, 9:30 AM (UTC-5)</timestamp>
+<user_query>
+[t7u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Build git tree for this chat add add as app Under the Gbot ARO folder and you know, append it to the Gbot ARO git tree and update it with all the context from the entire chat and all the transcripts and all the context and do a complete dump.
+</user_query>
+
+[48 SendToUser] {"content": "On it, Edgar—I'll build the GbotQ1 app folder and git tree under `GbotAR0`, append it to the `GbotAR0` git tree, and dump the full chat, transcripts, and queue context into it."}
+
+[54 USER] <timestamp>Wednesday, Dec 2, 2026, 9:32 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][GROK_BOT_OWNER_VOICE_PROMPT][inbound] New message on a channel you are connected to.
+
+On voice, from voice:call-e515004f-2688-4a8f-9662-06ab07fe5178:
+  the call: Check whether this chat (the current GbotQ1 · Queue Manager call with Edgar, Dec 2 2026) and each other chat each have their own allocation of agents — i.e., per-chat agent assignments or pools. Look at @GbotAR0 · Agentastic Relay's records and @GbotS1 · Status Monitor's data for how agents are mapped to chats or workstreams. Report back: (1) whether agent allocation is per-chat or shared globally, (2) which agents are assigned to this chat specifically, (3) which agents are assigned to other active chats, and (4) any caps or rules governing per-chat allocation. Read-only lookup, no modifications.
+
+Answer by calling SendToUser with the channel set to voice:call-e515004f-2688-4a8f-9662-06ab07fe5178. That is the only route back to the call, and messages sent on voice:call-e515004f-2688-4a8f-9662-06ab07fe5178 are not shown in the written chat. When the request asks to post, write, or leave text, code, or a draft in the chat, call SendToUser with no channel so it appears in the chat, then send a one-sentence confirmation on voice:call-e515004f-2688-4a8f-9662-06ab07fe5178; never say something is in the chat unless you called SendToUser with no channel. Lead with the result in a sentence or two of plain text, and keep worki
+

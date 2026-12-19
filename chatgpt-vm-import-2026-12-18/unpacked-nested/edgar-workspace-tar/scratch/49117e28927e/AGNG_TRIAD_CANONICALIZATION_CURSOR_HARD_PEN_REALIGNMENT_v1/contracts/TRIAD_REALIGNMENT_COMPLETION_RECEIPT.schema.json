@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:schema:triad-realignment-completion-receipt:v1",
+  "title": "Triad realignment completion receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "migrationId", "rootId", "packageManifestSha256", "targetBaselineSha256", "finalSourceIdentity", "currentTriadHeadSha256", "supersessionRegistrySha256", "cursorDependencyAuditSha256", "canonicalRootReceiptSubjects", "canonicalPairReadbacks", "peachTopologyReadback", "blockchainAndCloudReadbacks", "directOwnerPredicateState", "counts", "status", "issuedAtUtc"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "AGNG_TRIAD_REALIGNMENT_COMPLETION_RECEIPT"},
+    "migrationId": {"type": "string", "minLength": 8},
+    "rootId": {"enum": ["A0", "C0", "G0"]},
+    "packageManifestSha256": {"$ref": "#/$defs/sha256"},
+    "targetBaselineSha256": {"$ref": "#/$defs/sha256"},
+    "finalSourceIdentity": {"type": "string", "minLength": 1},
+    "currentTriadHeadSha256": {"$ref": "#/$defs/sha256"},
+    "supersessionRegistrySha256": {"$ref": "#/$defs/sha256"},
+    "cursorDependencyAuditSha256": {"$ref": "#/$defs/sha256"},
+    "canonicalRootReceiptSubjects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A0", "C0", "G0"],
+      "properties": {"A0": {"$ref": "#/$defs/sha256"}, "C0": {"$ref": "#/$defs/sha256"}, "G0": {"$ref": "#/$defs/sha256"}}
+    },
+    "canonicalPairReadbacks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A0-C0", "A0-G0", "C0-G0"],
+      "properties": {"A0-C0": {"$ref": "#/$defs/sha256"}, "A0-G0": {"$ref": "#/$defs/sha256"}, "C0-G0": {"$ref": "#/$defs/sha256"}}
+    },
+    "peachTopologyReadback": {"$ref": "#/$defs/sha256"},
+    "blockchainAndCloudReadbacks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blockchain", "localApplication", "regularExchange", "netlify", "supabase"],
+      "properties": {"blockchain": {"$ref": "#/$defs/shaOrNA"}, "localApplication": {"$ref": "#/$defs/shaOrNA"}, "regularExchange": {"$ref": "#/$defs/shaOrNA"}, "netlify": {"$ref": "#/$defs/shaOrNA"}, "supabase": {"$ref": "#/$defs/shaOrNA"}}
+    },
+    "directOwnerPredicateState": {"enum": ["ALL_APPLICABLE_SATISFIED", "NONE_APPLICABLE", "BLOCKED_NOT_COMPLETE"]},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonicalRootReceiptCount", "canonicalRootReceiptMatchCount", "canonicalPairCurrentCount", "hiddenCursorRequiredDependencyCount", "cursorVoteCount", "cursorCustodyCount", "cursorRequiredPeachAckCount", "historicalRewriteCount", "secretMaterialCount", "applicableOwnerPredicateMismatchCount"],
+      "properties": {
+        "canonicalRootReceiptCount": {"const": 3},
+        "canonicalRootReceiptMatchCount": {"const": 3},
+        "canonicalPairCurrentCount": {"const": 3},
+        "hiddenCursorRequiredDependencyCount": {"const": 0},
+        "cursorVoteCount": {"const": 0},
+        "cursorCustodyCount": {"const": 0},
+        "cursorRequiredPeachAckCount": {"const": 0},
+        "historicalRewriteCount": {"const": 0},
+        "secretMaterialCount": {"const": 0},
+        "applicableOwnerPredicateMismatchCount": {"const": 0}
+      }
+    },
+    "status": {"const": "TRIAD_CANONICAL_CURRENT_CURSOR_NONESSENTIAL_GREEN"},
+    "issuedAtUtc": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "shaOrNA": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"const": "NOT_APPLICABLE_IN_THIS_MIGRATION_STAGE"}]}
+  }
+}

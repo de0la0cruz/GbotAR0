@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.2.0",
+  "documentClass": "RHIZOMIC_EVIDENCE_STATE_MACHINE",
+  "status": "CLOSED_FAIL_CLOSED_COORDINATION_STATE_MODEL",
+  "states": [
+    {"id":"ABSENT","semantic":false,"coordinationTerminal":false},
+    {"id":"TRANSPORT_DELIVERED","semantic":false,"coordinationTerminal":false},
+    {"id":"ROOT_AWARE","semantic":false,"coordinationTerminal":false},
+    {"id":"ACTION_STARTED","semantic":true,"coordinationTerminal":false},
+    {"id":"CONTRIBUTION_COMMITTED","semantic":true,"coordinationTerminal":false},
+    {"id":"JOIN_READY_DERIVED","semantic":true,"coordinationTerminal":false},
+    {"id":"CONSUMER_ACTION_STARTED","semantic":true,"coordinationTerminal":false},
+    {"id":"INTEGRATED","semantic":true,"coordinationTerminal":false},
+    {"id":"TERMINAL_GREEN","semantic":true,"coordinationTerminal":true},
+    {"id":"NOT_APPLICABLE_PROVED","semantic":true,"coordinationTerminal":true},
+    {"id":"STRATEGY_BLOCKED_RCA","semantic":true,"strategyTerminal":true,"coordinationTerminal":false}
+  ],
+  "eventProjection": {
+    "PUBLISHED":"TRANSPORT_DELIVERED",
+    "TRANSPORT_VERIFIED":"TRANSPORT_DELIVERED",
+    "ROOT_AWARE":"ROOT_AWARE",
+    "ACTION_STARTED":"ACTION_STARTED",
+    "BLOCKED_RCA_OPENED":"STRATEGY_BLOCKED_RCA",
+    "NOT_APPLICABLE_PROVED":"NOT_APPLICABLE_PROVED",
+    "CONTRIBUTION_COMMITTED":"CONTRIBUTION_COMMITTED",
+    "CONSUMER_ACTION_STARTED":"CONSUMER_ACTION_STARTED",
+    "INTEGRATED":"INTEGRATED",
+    "TERMINAL":"TERMINAL_GREEN"
+  },
+  "laws": {
+    "transportNeverImpliesSemanticOutcome": true,
+    "rootAwarenessNeverImpliesAction": true,
+    "joinReadyRequiresExactCommittedContributorSet": true,
+    "strategyRcaDoesNotTerminateCoordination": true,
+    "terminalRequiresTypedEvidenceAndLawfulPredecessors": true,
+    "recencyAloneNeverSelectsTruth": true
+  },
+  "secretMaterialIncluded": false
+}

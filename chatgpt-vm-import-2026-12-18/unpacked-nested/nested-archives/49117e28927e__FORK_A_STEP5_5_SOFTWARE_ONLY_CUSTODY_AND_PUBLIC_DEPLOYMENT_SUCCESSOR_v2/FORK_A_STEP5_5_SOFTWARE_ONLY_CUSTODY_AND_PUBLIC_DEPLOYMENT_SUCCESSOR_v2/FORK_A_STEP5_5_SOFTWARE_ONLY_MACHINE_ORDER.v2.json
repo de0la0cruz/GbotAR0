@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "2.0.0",
+  "documentClass": "FORK_A_STEP5_5_SOFTWARE_ONLY_CUSTODY_AND_PUBLIC_DEPLOYMENT_MACHINE_ORDER",
+  "owner": "Edgar de la Cruz",
+  "status": "DIRECT_OWNER_EXECUTION_AUTHORIZATION_ACTIVE_ON_AUTHENTICATED_PASTE",
+  "fixedIdentity": {
+    "profile": "AGNG_AEN_VALUE_V1",
+    "chainId": "agng-aen-value-1",
+    "accountBech32Hrp": "agng",
+    "keyAlgorithm": "eth_secp256k1",
+    "bip44CoinType": 60,
+    "baseDenom": "aagng",
+    "displayExponent": 18,
+    "totalSupplyBaseUnits": "1000000000000000000000000",
+    "allocationCount": 7,
+    "keyBackedRoleCount": 5,
+    "moduleAccountCount": 2,
+    "d1aChainId": "agng-aen-devnet-1",
+    "d1aMustRemainDisjoint": true
+  },
+  "supersession": {
+    "effectiveFromPhase": "S5_5_PRODUCTION_CUSTODY_AND_VALIDATOR_INDEPENDENCE",
+    "v1ArchiveSha256": "6d17d57ea19376fba52b285466d1e411a5618ed0b5b82dab2e6779a3d1b1629d",
+    "v1ManifestSha256": "bf071000297a02de79fa21d00e775afb085c1c25078c43bd67cc9f767e9b956a",
+    "v1HistoricalReceiptsImmutable": true,
+    "replacementTopology": "INDEPENDENT_VALIDATOR_PRODUCTION_WITH_OWNER_ACCEPTED_SOFTWARE_ONLY_CUSTODY_AND_OUTBOUND_BRIDGE",
+    "nonConflictingV1RequirementsSurvive": true
+  },
+  "activation": {
+    "mode": "AUTHENTICATED_OWNER_PASTE_OR_EXPLICIT_EXECUTE_INSTRUCTION",
+    "ordinaryWaveApprovalRequired": false,
+    "greenWaveAutomaticallyAdvances": true,
+    "hardwareWalletCeremonyAllowed": false,
+    "hardwareWalletAbsenceCanBlock": false,
+    "providerOrIndependentValidatorExternalCeremonyMayBlockNarrowly": true
+  },
+  "walletDecision": {
+    "requiredDefault": "AGNG_CHAIN_NATIVE_COSMOS_SDK_COMPATIBLE_SOFTWARE_KEYRING",
+    "preferredHeadlessBackends": [
+      "pass",
+      "file"
+    ],
+    "forbiddenBackends": [
+      "test",
+      "memory",
+      "PLAINTEXT_JSON",
+      "SOURCE_CONTROLLED_KEYSTORE",
+      "BROWSER_LOCAL_STORAGE"
+    ],
+    "ledger": "PROHIBITED_HARDWARE_DEPENDENCY",
+    "sparrow": "REJECT_BITCOIN_UTXO_PSBT_ONLY",
+    "metamask": "CONDITIONAL_ONLY_WITH_PROVEN_EVM_JSON_RPC_OR_AUDITED_AGNG_SNAP",
+    "coinType60AloneProvesMetamaskCompatibility": false
+  },
+  "custodyLaw": {
+    "defaultMode": "SOFTWARE_ENCRYPTED_SINGLE_CHAIN_KEY_WITH_POLICY_APPROVAL_QUORUM",
+    "softwareOnly": true,
+    "dedicatedHardwareSignerCount": 0,
+    "hardwareCeremonyRequired": false,
+    "onChainMultisigDefault": false,
+    "chainSignatureThresholdDefault": 1,
+    "policyApprovalThresholdMinimum": 2,
+    "mustNotLabelPolicyQuorumAsOnChainMultisig": true,
+    "preserveAcceptedAddressesFirst": true,
+    "changedAddressRequiresRepeat": [
+      "STEP1",
+      "STEP3",
+      "STEP4"
+    ],
+    "softwareOnChainMultisigOptional": true,
+    "softwareOnChainMultisigAddressChangeRequiresLineageRepeat": true,
+    "hostCompromiseRiskMustBeAcknowledged": true,
+    "hardwareEquivalenceClaim": false,
+    "coldStorageClaim": false,
+    "secretExportCount": 0,
+    "publicInboundSignerApi": false,
+    "singleWriterSignerProcess": true,
+    "unknownOutcomeAction": "FREEZE_SIGNER_AND_RECONCILE_BY_CHAIN_READBACK"
+  },
+  "secretBoundary": {
+    "repositorySecretCount": 0,
+    "logSecretCount": 0,
+    "evidenceSecretCount": 0,
+    "promptOrChatSecretCount": 0,
+    "publicBundleSecretCount": 0,
+    "unlockDeliveryAllowed": [
+      "PRIVATE_FILE_DESCRIPTOR",
+      "PRIVATE_FIFO",
+      "PROCESS_CREDENTIAL_FILE",
+      "SOFTWARE_CREDENTIAL_AGENT"
+    ],
+    "unlockDeliveryForbidden": [
+      "SOURCE_FILE",
+      "COMMAND_LINE_ARGUMENT",
+      "PLAINTEXT_ENVIRONMENT_DUMP",
+      "SHELL_HISTORY",
+      "CLIPBOARD",
+      "STDOUT_OR_LOG",
+      "AI_CHAT"
+    ]
+  },
+  "canary": {
+    "sourceAllocationClass": "DEVNET_LIQUIDITY_FIXTURE",
+    "destinationAllocationClass": "DEVELOPER_CONTRIBUTOR_ALLOCATION",
+    "denom": "aagng",
+    "amountBaseUnits": "1",
+    "maximumFeeBaseUnits": "1000000000000",
+    "maximumCommittedCount": 1,
+    "duplicateCommittedCount": 0,
+    "requiresSoftwareCustodyGreen": true,
+    "requiresValidatorIndependenceGreen": true,
+    "requiresAuthoritativeChainReadback": true
+  },
+  "validatorLaw": {
+    "separateFromCustody": true,
+    "validatorCountMinimum": 4,
+    "bftFaultToleranceMinimum": 1,
+    "independentFailureDomains": true,
+    "independentAdministratorCountMinimum": 2,
+    "duplicateConsensusIdentityCount": 0,
+    "duplicateSignStateWriterCount": 0,
+    "colocatedProcessesCountAsIndependent": false,
+    "hardwareWalletDecisionWaivesValidatorIndependence": false
+  },
+  "prohibitedHardwareTriggers": [
+    "LEDGER",
+    "LEDGER_LIVE",
+    "DEDICATED_HARDWARE_WALLET",
+    "USB_OR_HID_SIGNER",
+    "--ledger",
+    "SECURE_ENCLAVE_SIGNATURE_REQUIREMENT",
+    "BIOMETRIC_SIGNATURE_CONFIRMATION",
+    "DEVICE_TOUCH",
+    "SIGNING_HARDWARE_PURCHASE",
+    "AWAITING_HARDWARE"
+  ],
+  "prohibitedHardwareTriggerAction": "EMIT_PROHIBITED_HARDWARE_DEPENDENCY_FOUND_PATCH_TO_SOFTWARE_BRANCH_TEST_AND_CONTINUE",
+  "waves": [
+    {
+      "id": "W0_ADMIT_OVERRIDE_AND_RECONCILE_V1",
+      "executor": "G0",
+      "checker": "A0",
+      "precondition": "OWNER_V2_AUTHORIZATION_ACTIVATED",
+      "actions": [
+        "VERIFY_V1_ARCHIVE_AND_V2_PACKAGE",
+        "LOCATE_ACTIVE_V1_EXECUTION_ARTIFACTS",
+        "CREATE_IMMUTABLE_V2_SUCCESSOR_STATUS",
+        "PATCH_POSITIVE_HARDWARE_REQUIREMENTS_IN_ACTIVE_SUCCESSOR_ONLY",
+        "REGRESSION_TEST_ALL_SURVIVING_GATES"
+      ],
+      "green": "STEP5_5_V2_OVERRIDE_ADMITTED_GREEN"
+    },
+    {
+      "id": "W1_PUBLIC_ONLY_SIGNER_INVENTORY",
+      "executor": "C0",
+      "checker": "A0",
+      "precondition": "STEP5_5_V2_OVERRIDE_ADMITTED_GREEN",
+      "actions": [
+        "LOCATE_STEP1_STEP3_STEP4_BINARY_AND_SIGNER_HOME",
+        "QUERY_PUBLIC_KEY_ADDRESS_ALGORITHM_METADATA_ONLY",
+        "PROVE_FIVE_ACCEPTED_KEY_BACKED_ADDRESS_MATCHES",
+        "PROVE_TWO_MODULE_ACCOUNT_PRIVATE_KEY_COUNT_ZERO",
+        "SELECT_PRESERVE_OR_REPLACEMENT_BRANCH"
+      ],
+      "green": "SOFTWARE_SIGNER_INVENTORY_GREEN"
+    },
+    {
+      "id": "W2_BACKEND_AND_CUSTODY_INTENT",
+      "executor": "C0",
+      "checker": "G0",
+      "precondition": "SOFTWARE_SIGNER_INVENTORY_GREEN",
+      "actions": [
+        "PROBE_ACTUAL_AGNG_KEYRING_AND_SIGNING_SUPPORT",
+        "SELECT_PERSISTENT_ENCRYPTED_SOFTWARE_BACKEND",
+        "REJECT_INCOMPATIBLE_OR_UNENCRYPTED_WALLETS",
+        "FREEZE_SIGNER_POLICY_RECOVERY_AND_ROLLBACK_INTENT"
+      ],
+      "green": "SOFTWARE_CUSTODY_INTENT_GREEN"
+    },
+    {
+      "id": "W3_MIGRATE_AND_HARDEN_SIGNER",
+      "executor": "C0",
+      "checker": "G0",
+      "precondition": "SOFTWARE_CUSTODY_INTENT_GREEN",
+      "actions": [
+        "MIGRATE_WITHOUT_PLAINTEXT_SECRET_OUTPUT_OR_GENERATE_REPLACEMENTS_IF_KEYS_ABSENT",
+        "PROVE_ADDRESS_EQUALITY_OR_SELECT_LINEAGE_REPEAT",
+        "INSTALL_DEDICATED_LEAST_PRIVILEGE_SINGLE_WRITER_BROKER",
+        "CLOSE_PUBLIC_INBOUND_SIGNING_SURFACE",
+        "APPLY_FILE_DIRECTORY_AND_RUNTIME_CREDENTIAL_PERMISSIONS"
+      ],
+      "green": "SOFTWARE_SIGNER_HARDENING_GREEN"
+    },
+    {
+      "id": "W4_POLICY_QUORUM_AND_SIGNING_SURFACE",
+      "executor": "C0",
+      "checker": "A0",
+      "precondition": "SOFTWARE_SIGNER_HARDENING_GREEN",
+      "actions": [
+        "INSTALL_POLICY_APPROVAL_THRESHOLD",
+        "ALLOWLIST_EXACT_CANARY_FIELDS_ONLY",
+        "TEST_WRONG_CHAIN_SOURCE_DESTINATION_DENOM_AMOUNT_FEE_SEQUENCE_EXPIRY_MESSAGE_AND_APPROVAL_DENIAL",
+        "TEST_REPLAY_IDEMPOTENCY_RATE_LIMIT_AND_UNKNOWN_OUTCOME_QUARANTINE",
+        "PROVE_REJECTION_HAS_ZERO_MUTATION"
+      ],
+      "green": "SOFTWARE_POLICY_QUORUM_AND_SIGNING_SURFACE_GREEN"
+    },
+    {
+      "id": "W5_RECOVERY_AND_UNATTENDED_RESTART",
+      "executor": "C0",
+      "checker": "A0",
+      "precondition": "SOFTWARE_POLICY_QUORUM_AND_SIGNING_SURFACE_GREEN",
+      "actions": [
+        "CREATE_ENCRYPTED_SOFTWARE_RECOVERY_BUNDLE",
+        "RESTORE_IN_NETWORK_DISABLED_TEMP_HOME",
+        "VERIFY_FIVE_ADDRESSES_PUBLIC_KEYS_AND_CHALLENGE_SIGNATURES",
+        "DESTROY_TEMPORARY_RESTORED_PRIVATE_MATERIAL",
+        "TEST_UNATTENDED_RESTART_WITHOUT_DEVICE_OR_BIOMETRIC_PROMPT",
+        "TEST_CORRUPTION_FAILED_UNLOCK_STALE_POLICY_AND_TWO_WRITER_DENIAL"
+      ],
+      "green": "SOFTWARE_RECOVERY_AND_RESTART_GREEN"
+    },
+    {
+      "id": "W6_SOFTWARE_ONLY_CUSTODY_CEREMONY",
+      "executor": "G0",
+      "implementationWitness": "C0",
+      "checker": "A0",
+      "precondition": "SOFTWARE_RECOVERY_AND_RESTART_GREEN",
+      "actions": [
+        "SIGN_FIVE_DOMAIN_SEPARATED_NON_BROADCAST_CHALLENGES_THROUGH_PRODUCTION_BROKER",
+        "VERIFY_FIVE_SIGNATURES_AGAINST_EXACT_ACCEPTED_PUBLIC_IDENTITIES",
+        "SEAL_SOFTWARE_CUSTODY_MANIFEST_AND_EVIDENCE",
+        "RUN_INDEPENDENT_CUSTODY_AUDIT"
+      ],
+      "green": "OWNER_ACCEPTED_SOFTWARE_ONLY_PRODUCTION_CUSTODY_GREEN"
+    },
+    {
+      "id": "W7_CONDITIONAL_LINEAGE_REPEAT",
+      "executor": "G0_AND_C0",
+      "checker": "A0",
+      "precondition": "SOFTWARE_CUSTODY_CEREMONY_COMPLETE",
+      "applicability": "ANY_ACCEPTED_PUBLIC_ADDRESS_VALIDATOR_IDENTITY_GENESIS_BYTE_OR_DIGEST_CHANGED",
+      "actions": [
+        "CREATE_SUPERSEDING_STEP1_PUBLIC_BINDING_IF_REQUIRED",
+        "CREATE_NEW_HERMETIC_STEP3_EXECUTABLE_FREEZE_IF_REQUIRED",
+        "CREATE_NEW_DETACHED_STEP4_EXACT_ACCEPTANCE_IF_REQUIRED",
+        "PROVE_SIGNER_ADDRESSES_EQUAL_CURRENT_ACCEPTED_GENESIS"
+      ],
+      "green": "SOFTWARE_CUSTODY_LINEAGE_CURRENT_GREEN"
+    },
+    {
+      "id": "W8_VALIDATOR_INDEPENDENCE",
+      "executor": "G0",
+      "checker": "A0",
+      "precondition": "SOFTWARE_CUSTODY_LINEAGE_CURRENT_GREEN",
+      "actions": [
+        "ADMIT_INDEPENDENT_VALIDATORS_FAILURE_DOMAINS_ADMINISTRATORS_AND_ATTESTERS",
+        "PROVE_BFT_FAULT_TOLERANCE_AT_LEAST_ONE",
+        "PROVE_UNIQUE_CONSENSUS_IDENTITIES_AND_SIGN_STATE_WRITERS",
+        "SEAL_VALIDATOR_MANIFEST_AND_INDEPENDENT_AUDIT"
+      ],
+      "green": "VALIDATOR_INDEPENDENCE_GREEN"
+    },
+    {
+      "id": "W9_CHAIN_SUPABASE_BRIDGE_NETLIFY",
+      "executor": "C0_CUR0_AND_G0_BY_BOUND_LANE",
+      "checker": "A0",
+      "precondition": "SURVIVING_V1_STEP5_INTENT_GREEN",
+      "actions": [
+        "EXECUTE_SURVIVING_V1_STEPS6_THROUGH9",
+        "PUBLISH_AND_VERIFY_READ_ONLY_PILOT",
+        "PROVE_ROLLBACK_SECRET_SCAN_RESTART_AND_PROVIDER_IDENTITIES",
+        "KEEP_SIGN_AND_BROADCAST_DISABLED_UNTIL_W6_AND_W8_GREEN"
+      ],
+      "green": "STEPS6_THROUGH9_AND_READ_ONLY_PILOT_GREEN"
+    },
+    {
+      "id": "W10_EXACT_CANARY_AND_READBACK",
+      "executor": "G0_THROUGH_SOFTWARE_POLICY_BROKER",
+      "checker": "A0",
+      "precondition": "W0_THROUGH_W9_ALL_APPLICABLE_GREEN",
+      "actions": [
+        "FREEZE_ONE_EXACT_CANARY_INTENT_AND_IDEMPOTENCY_KEY",
+        "ACQUIRE_SOFTWARE_POLICY_APPROVAL_THRESHOLD",
+        "SIGN_AND_BROADCAST_ONCE",
+        "WAIT_FOR_AUTHORITATIVE_CHAIN_COMMIT",
+        "PROVE_BALANCE_FEE_SUPPLY_DUPLICATE_PROJECTION_AND_UI_READBACK"
+      ],
+      "green": "STEP10_PUBLIC_CUTOVER_GREEN"
+    },
+    {
+      "id": "W11_STABILIZATION_AND_FINAL_AUDIT",
+      "executor": "G0_C0_AND_CUR0_BY_LANE",
+      "checker": "A0_SEPARATE_EXECUTION_ID",
+      "precondition": "STEP10_PUBLIC_CUTOVER_GREEN",
+      "actions": [
+        "RUN_THREE_OR_MORE_PUBLIC_CHAIN_BRIDGE_PROBES",
+        "TEST_RESTART_PROJECTION_REPAIR_BACKUP_RESTORE_SIGNING_FREEZE_AND_ROLLBACK",
+        "RECHECK_PROVIDER_IDS_URLS_CHAIN_HEIGHT_APP_HASH_CUSTODY_VALIDATORS_CANARY_AND_SECRETS",
+        "RUN_V2_FULL_FINALIZER"
+      ],
+      "green": "FORK_A_PUBLIC_DEPLOYMENT_GREEN_SOFTWARE_ONLY_CUSTODY"
+    }
+  ],
+  "externalStopClasses": [
+    "PROVIDER_OAUTH_MFA_CAPTCHA_OR_TERMS_REQUIRES_OWNER_IDENTITY",
+    "UNAPPROVED_PAID_PURCHASE",
+    "GENUINELY_INDEPENDENT_VALIDATOR_OPERATOR_ACCEPTANCE"
+  ],
+  "forbiddenStopClasses": [
+    "MISSING_LEDGER",
+    "MISSING_HARDWARE_WALLET",
+    "AWAITING_DEVICE_TOUCH",
+    "AWAITING_SECURE_ENCLAVE_OR_BIOMETRIC_SIGNATURE",
+    "HARDWARE_PURCHASE_REQUIRED"
+  ],
+  "finalStatus": "FORK_A_PUBLIC_DEPLOYMENT_GREEN_SOFTWARE_ONLY_CUSTODY"
+}

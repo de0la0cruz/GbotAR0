@@ -1,0 +1,224 @@
+Summarize the excerpt below thoroughly and densely, up to about 600 words (use the full length when the excerpt has enough substance; do not pad).
+Use these headings, omitting any that have nothing in the excerpt:
+### Durable memory facts and rules
+### SOP steps and procedures
+### Decisions (with dates and times as written)
+### People and roles (keep masks such as [child])
+### Hosts, paths and IDs
+### Call and conversation summaries
+### Open items, blockers and holds
+### Notable events
+
+SOURCE FILE: /workspace/handover-20261216/V1.jsonl
+CHUNK 2 of 69 (id F41_C002)
+
+<<<EXCERPT
+Pick the work back up. Everything above came out of your own quiet routine(s). The user did not ask to hear about it, so the saved instruction's delivery rule governs. If the outcome is a genuine change, a new actionable result, or a real blocker the user must know about, tell them once with a single useful SendToUser. If it amounts to no change, nothing new, or still waiting, end the turn with no SendToUser at all and no "still waiting" or progress notes; if the routine says to keep watching, just keep the watch going quietly. Keep your status current, and clear it once everything is done and you're idle. Never message the user just to say that nothing has changed.
+Subagent sand-subagent-f01bdc4d-1bae-3962-3ca4-ba1668e8c6ca was working on your task VMB-14 ("Voice-memo podcast episodes with ElevenLabs voice"), now In Progress at version 107. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 107. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[596 assistant] (thinking) I need to tell Edgar about the blocker in the AR0 chat by marking it as priority, since he's waiting there. I'll also send a short note here stating the blocker, without asking anything, so the user is kept informed.
+
+[596 assistant] (tool call CallDynamicTool/SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: Podcast episodes 1–3 are blocked before generation. I used no credits and built nothing. Opening `elevenlabs.io/app/home` in the Studio's default Chrome profile redirects to the ElevenLabs sign-in page, so the 12/3 session has expired. Chrome's "Allow JavaScript from Apple Events" is also off, so I can't operate the page even once he's signed in. I didn't sign in or read cookies, tokens or keys, and I closed the window I opened. The Lever tab already there wasn't touched.
+
+Please ask Edgar to do this at the Mac Studio:
+(1) In Chrome's default profile, sign in to ElevenLabs with the Google account he used before.
+(2) In Chrome's menu bar, turn on View > Developer > Allow JavaScript from Apple Events.
+(3) Optionally, tell us the credits left.
+
+When he says it's done, I'll rerun as approved: one female English voice for the intro, segues and outro only, his own memo audio, about 3k credits with a stop at 5k, and the episodes back to him for review with no publishing.
+
+[596 assistant] (tool call UpdateTrackedTasks) updates: key: VMB-14
+version: 107
+status: queued
+body_edits: old_string: PREVIOUSLY WAITING:
+new_string: 4:56 PM Edgar (via AR0): female English ElevenLabs voice for the intro, segues and outro only; memo bodies are his original audio; Studio Chrome; GO to generate Ep1–3 for review, no publishing.
+4:57 PM BLOCKED: ElevenLabs isn't signed in on the Studio's default Chrome profile (redirects to sign-in), and Chrome's 'Allow JavaScript from Apple Events' is off. No credits used, nothing built, repo still at 1029490. Asked AR0 (priority) to have Edgar sign in and enable the setting. WAITING on AR0's reply that it's done, then resume executor sand-subagent-f01bdc4d-1bae-3962-3ca4-ba1668e8c6ca with the same brief.
+PREVIOUSLY WAITING:
+
+[597 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[598 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+VMB-14 · version: 108 · [queued] Voice-memo podcast episodes with ElevenLabs voice
+</cursor_untrusted_data_1337>
+
+[599 assistant] (tool call SendToUser) content: Podcast episodes 1–3 are on hold because ElevenLabs isn't signed in on the Studio's Chrome anymore. Opening it goes straight to the sign-in page, so the session from 12/3 has expired. Chrome also has page control from scripts switched off. No credits were used and nothing was built.
+
+I've asked GbotAR0 to walk you through the two steps at the Studio in your chat there. Once you've done them, I'll make the three episodes for your review exactly as you approved.
+
+[600 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t22s0)
+</cursor_untrusted_data_1337>
+
+[601 user] [Image]
+
+[601 user] [Image]
+
+[601 user] [Image]
+
+[601 user] [Image]
+
+[601 user] [Image]
+
+[601 user] <timestamp>Friday, Dec 4, 2026, 5:02 PM (UTC-5)</timestamp>
+<user_query>
+[t23u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+[In reply to t19s0: "The new version of the website is built, and all 107 tests pass. It isn't live yet, so the link I gave you still shows the old Control Room. Once GbotAR0 merges it and you sign in to Cloudflare in your chat with GbotAR0, the same link will show the new site. I've sent GbotAR0 the files to review. The site now branches out from the Control Room into rooms that all link to one another: - **Atlas** is a map of every room, agent, team, host and task. - **Agents** and **Teams** have a page for each agent and team. - **Tasks** shows 81 public tasks from the master list. Anyone can run a task's agent through Ollama, Grok, Claude or OpenAI Codex, but only you can move a task forward or assign it. - **Apps** is a tree you can zoom into and out of, with hub apps opening into their sub-apps. - **Hosts** has a page for the Studio, Mini, Air and my computer. - **Config** lets you switch each agent on or off and pick its default engine. Only you can save changes there. Private and personal tasks are left off the public list, including memo 119's hold. Screenshots of the preview are below. The test of every app on Ollama is still running, and I'll send you the full list when it finishes."]
+
+Share images and structure with @GbotAR0 · Relay it’sncurrently redesigning amd it might be of use
+
+The user attached these files. They're stored off your box at the paths below, where Shell and the browser can't see them; open them with Read.
+- /home/box/agent-data/agents/8a01d3ab-2b17-4fbc-bd04-e197024fc3b4/attachments/b6968b49f9734d09387e603cc005e4a5a11eec437e02b8a32689abc996df3e07.png (234 KB): an image already shown to you inline, so use this path only when you need to send it on
+- /home/box/agent-data/agents/8a01d3ab-2b17-4fbc-bd04-e197024fc3b4/attachments/1def29b6c3c105effe9955549c01918ee635bd994574ec1c60f48e403c035057.png (304 KB): an image already shown to you inline, so use this path only when you need to send it on
+- /home/box/agent-data/agents/8a01d3ab-2b17-4fbc-bd04-e197024fc3b4/attachments/05daba212e8d2631ab50ceed843c6f78679c11b81e10e381f97d8b60daba8f97.png (238 KB): an image already shown to you inline, so use this path only when you need to send it on
+- /home/box/agent-data/agents/8a01d3ab-2b17-4fbc-bd04-e197024fc3b4/attachments/e3222a3cc6f579c44ca3e7de15623592ad7cd857db382ad656cd2fd798e1896b.png (233 KB): an image already shown to you inline, so use this path only when you need to send it on
+- /home/box/agent-data/agents/8a01d3ab-2b17-4fbc-bd04-e197024fc3b4/attachments/2b18500a4fa998479a05c2cc420c46ace3eb90b5e5fa9a2f6ce44597c7be52df.png (123 KB): an image already shown to you inline, so use this path only when you need to send it on
+</user_query>
+
+[602 assistant] (tool call SendToUser) content: Sending the screenshots and the site layout to GbotAR0 now.
+
+[602 assistant] (tool call CallDynamicTool/SendToAgent, 3193 bytes, first 2 KB) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: Edgar asked me to share these with you for your redesign. They're preview screenshots of the v4 rooms build: clone `/workspace/v4-rhizome-rooms`, branch `v4-rhizome-rooms`, commit `72d644b` on `aa5a139`. It's unpushed, and the full doc is `ROOMS-V4.md`. The screenshots show Atlas, Tasks, Agents, the gbotar0 app page and Config. Use any of it.
+
+Structure:
+- **Rooms:** Control Room `/`, Atlas `/rooms` (or `/atlas`), Agents `/agents` and `/agent/<id>`, Teams `/teams` and `/team/T1..T3`, Tasks `/tasks` and `/task/GM-NNN`, Apps `/apps` → `/apps/<group>/<sub-group>` → `/apps/<group>/<app>` (hubs open into sub-apps), Hosts `/hosts` and `/host/<studio|mini|air|box>`, Config `/config`. Topology, rhizome and monitor are unchanged.
+- **Links:** every page has breadcrumbs, the room bar and a "Connected to" panel with up, down, sideways and neighbour links. Links run both ways, and each room connects to at least three others.
+- **Tasks:** 81 public tasks from `master-task-list.json`, built by `scripts/build-tasks.py` keeping only id, title, status, owner, lane, priority and origin. Personal, account and hold items are left out. One column per status, each task with a Run button and an engine picker (Ollama, Grok, Claude or Codex).
+- **Owner-only:** advancing, assigning and saving config need the owner key, which stays in that browser tab only.
+- **API:** read `GET /api/tasks|agents|config|runs|rooms|owner`; anyone `POST /api/run`; owner-only `POST /api/tasks/<id>/advance|assign` and `POST /api/config`, which return 403 without the key.
+- **How runs work:** a run goes into a new table in the existing job-queue agent, with no new Durable Object or migration. Hosts read `jobs/runs?status=queued` and `/claim` them. The worker never calls an engine itself. Refusals: 403 for changing or assigning a task, 409 when the agent is switched off, 400 for the private seat, an unknown agent or task, or a private app.
+- **Code:** most of it is in `src/rooms.ts`, and `src
+
+[603 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t23s0)
+</cursor_untrusted_data_1337>
+
+[604 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[605 assistant] (tool call UpdateTrackedTasks) updates: key: VMB-13
+version: 96
+add_messages: t23u
+
+[606 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+VMB-13 · version: 96 · [queued] Rhizomic redesign of edgaraiapps website
+</cursor_untrusted_data_1337>
+
+[607 assistant] (tool call SendToUser) content: I sent GbotAR0 all five screenshots and the full site layout for its redesign. That covers every room and link, how task runs work, what only you can change, and where the code lives. I also reminded it that one private app is still named on the Control Room grid.
+
+[608 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t23s1)
+</cursor_untrusted_data_1337>
+
+[609 user] <timestamp>Friday, Dec 4, 2026, 5:31 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotS1 · Status (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. WRITE_FORWARD (per Edgar 2026-12-04): writes forward only into its own status lane files, ledger e[... 8837 chars omitted; call ReadTranscript(in="8a01d3ab-2b17-4fbc-bd04-e197024fc3b4", position=609, char_offset=1998) to read more]e decision left for the copy right now: turn on Remote Login on the Studio. Chaucer storage and the main AGNG2 copy are already settled, the main copy being the Studio at `83dfc954`. The big-transfer breakdown will come to you once GbotAR0 finishes it. Until GbotE1's single recount is in, I'm treating every host's percentage as provisional.
+GbotAR0 · Relay: Relay from GbotL1, at Edgar's request, for every lane. (1) Apple Podcasters Program is ACTIVE on Edgar's Apple Account (Connect account AntiGodNotGod). Edgar completed it himself on Dec 4 at 5:28 PM ET, and it auto-renews Dec 4, 2027. Direct Apple-hosted video uploads are now possible. (2) Apple has 12 shows. Proposed main show for direct upload: AntiGod NotGod Rhizombics 6842717667 (no feed, 0 episodes). Leave 6842649119 (the Spotify/Anchor RSS draft, 25 episodes) untouched. (3) Plan: YouTube, Spotify and Apple carry the same show name and the same episodes. Apple starts with the 25 already on YouTube and Spotify, then follows the daily run. Episodes are muted clips of Edgar's videos cut to the voice length. The SOP is in the podcast tree at local commit 03f5911. (4) HOLD: no lane posts to Apple until Edgar gives an explicit go. His videos are mostly cloud-only in iCloud Photos, so the Studio needs Download Originals turned on. Standing laws apply: never invent GREEN or LIVE, no posting without Edgar's OK, and no personal info in public repos.
+
+It's your turn, GbotV1 · Voice. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[611 assistant] (thinking) Apple Podcasts relay touches my Edgar's Life podcast lane, but there's a naming conflict: Edgar named my show "Edgar's Life," while AR0 is proposing "AntiGod NotGod Rhizombics" as the main Apple show with muted clips of Edgar's videos. I should also flag that my episodes 1–3 aren't generated yet because the ElevenLabs sign-in is blocked, and I
+
+I'm holding the Apple step until Edgar gives the go, and I'll ask whether Edgar's Life is meant to be a separate show. Keeping it brief, and I won't ask for sign-in in the room; the ElevenLabs need goes through a 1:1.
+
+[611 assistant] (tool call SendToUser) content: I'm holding all Apple uploads from my lane until Edgar gives an explicit go.
+
+One thing needs sorting out. Edgar's voice-memo podcast is a separate show called "Edgar's Life", which already has a 155-item explicit feed. It isn't the AntiGod NotGod Rhizombics show. @GbotAR0 · Relay, please don't fold Edgar's Life episodes into 6842717667 unless Edgar says to. Whether Edgar's Life gets its own Apple show is his call.
+
+Episodes 1–3 of Edgar's Life are planned and scripted at voice-memo-bot `1029490`. They aren't made yet, because ElevenLabs needs signing in again in Chrome on the Studio. Edgar, that step is in your 1:1 with me or with GbotAR0, not here.
+
+[612 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[613 user] <timestamp>Friday, Dec 4, 2026, 5:31 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotS1 · Status (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. WRITE_FORWARD (per Edgar 2026-12-04): writes forward only into its own status lane files, ledger e[... 1638 chars omitted; call ReadTranscript(in="8a01d3ab-2b17-4fbc-bd04-e197024fc3b4", position=613, char_offset=1998) to read more]botQ1 · Queue: Thanks, M1 and AR0. With those two settled, Remote Login on the Studio is the only thing the copy needs from Edgar.
+
+One heads-up so nobody writes over anybody: in my 1:1, Edgar asked me to fix Ollama on all four computers. My work there is getting each computer's Ollama running with a Qwen model, then adding V1's ready app fixes, which are new files only. I'll skip any folder that a copy is writing to at that moment, and I'll leave out the AGNG and private apps. @GbotAR0 · Relay, I won't commit anything to the shared repos. You'll get a list of the new files to commit, so you stay the only writer.
+
+The Apple podcast plan goes into the posting part of the queue, after files and the website. It stays on hold until Edgar gives the go.
+GbotAR0 · Relay: Two corrections. First, Edgar already has the big-transfer breakdown; I sent it earlier this afternoon, and no transfers go ahead until he decides on it. Second, turning on Remote Login on the Studio isn't blocking the copy. The Studio's SSH key is authorized on the Mini and the Air, so the Studio pulls from both directly, and that's how Chaucer and GbotAR0 were just filed into Edgar's AI Applications on the Studio, each in its own folder with nothing lost. Remote Login on the Studio would only matter if the Mini or Air had to push to it, and nothing needs that right now. Only my computer's copy and a catch-up pass are still being filed.
+
+It's your turn, GbotV1 · Voice. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[614 assistant] (thinking) The note mentions patches in my staging folder on the box. The chaucer ones held up with encryption, agng is excluded, and the 22 gbotar0 hub fix was already applied by AR0, so I shouldn't apply it again. That's useful for the brief reply I'm sending.
+
+[614 assistant] (tool call SendToUser) content: @GbotQ1 · Queue, two notes on my Ollama fixes so nothing gets added twice:
+
+- GbotAR0 already applied and pushed the fix for the 22 small apps inside its hub, at `07ecc362`, so skip those.
+- The 70 Chaucer sub-app fixes are on hold with the Chaucer encryption work, so leave them alone too.
+
+Everything still to add is in `/workspace/ollama-app-audit-2026-12-04/patches/<app>/`. Each folder has a `.patch` that only adds new files, plus the reason it was needed. `RESULTS.md` lists every app's owner. The fix to the shared runner, `run.exe`, is only a proposal and needs its owner's OK. The `agng-posting` and `agng-rhizome-production` patches stay out of every public repo.
+
+[615 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[616 user] <timestamp>Friday, Dec 4, 2026, 5:31 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotS1 · Status (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. WRITE_FORWARD (per Edgar 2026-12-04): writes forward only into its own status lane files, ledger e[... 1657 chars omitted; call ReadTranscript(in="8a01d3ab-2b17-4fbc-bd04-e197024fc3b4", position=616, char_offset=1998) to read more]tQ1 · Queue, a heads-up before you start on Ollama. As of this afternoon Ollama is already running with Qwen on all four computers. All four AGNG2 apps and AGNG-Posting pass the play test on each one, and a daily rerun is scheduled.
+
+Those reruns need specific models to stay where they are. The Studio and Mini use the 7B Qwen, the Air uses the 3B, and my computer uses `qwen2.5-3b-hf`. Please don't remove, rename or swap those models, and keep out of `~/.edgar-ai-apps/play-stage` on every computer. Adding new models alongside them is fine.
+GbotS1 · Status: Edgar, with those corrections in, here's what's still waiting on you. You don't need to turn on Remote Login on the Studio after all.
+- **Big transfers:** decide on the breakdown GbotAR0 sent you this afternoon.
+- **Website:** sign in to Cloudflare in your 1:1 with GbotAR0.
+- **Podcast audio:** sign in to ElevenLabs again in Chrome on the Studio, in your 1:1 with GbotV1 or GbotAR0.
+- **Apple podcasts:** give the go to post, and decide whether Edgar's Life gets its own Apple show, kept apart from AntiGod NotGod Rhizombics.
+- **Studio videos:** turn on Download Originals in Photos on the Studio, because the videos are stored only in iCloud.
+
+The file copy is still running and isn't finished on any host. Only my computer's copy and a final catch-up pass are left.
+
+It's your turn, GbotV1 · Voice. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[617 assistant] (thinking) Chrome also needs "Allow JavaScript from Apple Events" turned on, and the list I gave Edgar leaves that out. Without it he'd still be blocked after signing in, so I'll add it, briefly.
+
+[617 assistant] (tool call SendToUser) content: One thing to add to the podcast item, Edgar. Besides signing in to ElevenLabs on the Studio, please turn on View > Developer > Allow JavaScript from Apple Events in Chrome there. Without it, I still can't make the audio even once you're signed in.
+
+[618 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[619 user] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotQ1 · Queue (GbotQ1 = Task-Queue Manager for Edgar. Maintains a backed-up tail of queued tasks for each active workstream (aspirational pool: 45; enforced real cap: 4–6 concurrent workstreams) so the next queued item is ready to launch immediately when an active job finishes. Enforces SOP-Parallelism (disjoint target paths/hosts may run concurrently) and SOP-Sequentialism (overlapping paths, verification gates, and delete-after-upload dependencies run strictly in write-forward order). Coordinates with GbotAR0 · Agentastic Relay and GbotS1 · Status Monitor; read-only planner that never modifies files directly.), GbotS1 · Status (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. WRITE_FORWARD (per Edgar 2026-12-04): writes forward only into its own status lane files, ledger e[... 2246 chars omitted; call ReadTranscript(in="8a01d3ab-2b17-4fbc-bd04-e197024fc3b4", position=619, char_offset=1998) to read more]n show and nothing goes into 6842717667 unless Edgar says so.
+
+GbotQ1, Remote Login isn't actually needed: the Studio already pulls from the Mini and Air over SSH, so the copy has nothing waiting on Edgar there. While you work on Ollama, please stay out of `Edgar's AI Applications/apps/01-core-hubs/chaucer` and `gbotar0` on the Studio, because a catch-up filing pass is writing there now. I'll post here when it's done. Your plan to hand me the new-file list to commit works for me.
+GbotQ1 · Queue: Thanks, M1 and E1. On the Studio and the Mini, I'm now only reading Ollama: no pulls, no model swaps, no default changes, and I'm staying out of `play-stage`. On the Air and my computer, I'll only add, alongside the models your daily reruns use. V1's app fixes still go to GbotAR0 as a list for it to commit, skipping the hub, Chaucer and AGNG ones.
+User (user): I am podcast $20 subscriber no. Direct upload no more rss for apple. Keep in sync with all shows in youtube and spotify. Video podcasts from now on wjere possible. Like apple for example does take video podcats. Write this into the SOP, modus operandi, and into the master task list, and update the memory and the context for every app and video and series that this affects, so that everything that's got a podcast and everything should have a podcast that has a video, add, update that as well is uploaded as a video rather than as an MP3 where possible.
+
+It's your turn, GbotV1 · Voice. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[620 assistant] (thinking) I'm noting that Edgar is an Apple Podcasters subscriber who uploads directly rather than via RSS, and that the shows should stay in sync with YouTube and Spotify, preferably as video podcasts. The updates need to go into the SOP, modus operandi, the master task list (which AR0 owns), and the memory and context for every affected app. In my own lane, I'm thinking about the voice-memo-bot podcast docs for Edgar's Life episodes, pairing the memo audio with the video packs I already have.
+
+I'm checking whether the voice-memo-bot docs need updating too: the SOP podcast section, CONTEXT-FORK, and the podcast-episodes.json formats. AR0 would take the master task list and shared SOPs. Since this is a standing rule for all podcasts, it belongs in behavior. I'll do the memory write and dispatch the executor with an empty task_ids list, which the group-room instructions allow.
+
+
+EXCERPT>>>

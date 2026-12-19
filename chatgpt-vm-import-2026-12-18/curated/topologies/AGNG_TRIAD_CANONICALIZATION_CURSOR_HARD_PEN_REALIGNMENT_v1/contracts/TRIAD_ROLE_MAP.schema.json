@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:schema:triad-role-map:v1",
+  "title": "AGNG canonical triad role map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "epochId", "canonicalRoots", "canonicalPairs", "cursor", "highImpactGate", "ownerPredicatesPreserved"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "AGNG_CANONICAL_TRIAD_ROLE_MAP"},
+    "epochId": {"type": "string", "minLength": 1},
+    "canonicalRoots": {
+      "type": "array",
+      "prefixItems": [
+        {"$ref": "#/$defs/a0"},
+        {"$ref": "#/$defs/c0"},
+        {"$ref": "#/$defs/g0"}
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "canonicalPairs": {
+      "type": "array",
+      "prefixItems": [{"const": "A0-C0"}, {"const": "A0-G0"}, {"const": "C0-G0"}],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "cursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "requiredForProgress", "custodyEligible", "handshakeEligible", "quorumEligible", "requiredPeachAck", "outputRequiresCanonicalRootAdmission"],
+      "properties": {
+        "class": {"const": "BOUNDED_HARD_PEN"},
+        "requiredForProgress": {"const": false},
+        "custodyEligible": {"const": false},
+        "handshakeEligible": {"const": false},
+        "quorumEligible": {"const": false},
+        "requiredPeachAck": {"const": false},
+        "outputRequiresCanonicalRootAdmission": {"const": true}
+      }
+    },
+    "highImpactGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredRootReceiptCount", "totalRootCount", "exactDigestEpochFenceMatch"],
+      "properties": {
+        "requiredRootReceiptCount": {"const": 3},
+        "totalRootCount": {"const": 3},
+        "exactDigestEpochFenceMatch": {"const": true}
+      }
+    },
+    "ownerPredicatesPreserved": {"const": true}
+  },
+  "$defs": {
+    "a0": {"type": "object", "additionalProperties": false, "required": ["rootId", "modelFamily", "roles"], "properties": {"rootId": {"const": "A0"}, "modelFamily": {"const": "CLAUDE"}, "roles": {"const": ["INDEPENDENT_AUDIT", "OWNER_FACING_VERIFICATION"]}}},
+    "c0": {"type": "object", "additionalProperties": false, "required": ["rootId", "modelFamily", "roles"], "properties": {"rootId": {"const": "C0"}, "modelFamily": {"const": "CODEX"}, "roles": {"const": ["SOURCE", "BLOCKCHAIN", "BRIDGE", "APPLICATION_INTEGRATION"]}}},
+    "g0": {"type": "object", "additionalProperties": false, "required": ["rootId", "modelFamily", "roles"], "properties": {"rootId": {"const": "G0"}, "modelFamily": {"const": "GROK"}, "roles": {"const": ["MAIN_OPERATIVE_ROOT", "EXTERNAL_PROVIDERS", "PUBLIC_DEPLOYMENT"]}}}
+  }
+}

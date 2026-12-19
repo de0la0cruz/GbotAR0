@@ -1,0 +1,442 @@
+[3118 assistant] (tool call Shell) command: echo '===== podcast app ====='
+ls -la ~/Desktop/voice-memo-podcast-app
+echo '===== upload status ====='
+cat ~/Desktop/voice-memo-bot/data/podcast-upload-status.json
+echo
+echo '===== lane status ====='
+cat ~/Desktop/voice-memo-lane-status-2026-12-09.md
+echo '===== live dashboard podcast ====='
+rg -n -i "podcast|spotify|apple|edgar" ~/Desktop/voice-memo-dashboard-live.html | head -30
+
+description: Read Studio podcast app and upload status
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3119 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== podcast app =====
+total 160
+drwxr-xr-x@  27 edgardelacruz  staff   864 Dec  9 10:28 .
+drwx------@ 111 edgardelacruz  staff  3552 Dec  9 10:24 ..
+drwxr-xr-x@  12 edgardelacruz  staff   384 Dec  9 10:28 .git
+-rw-r--r--@   1 edgardelacruz  staff    29 Dec  9 10:18 .gitignore
+-rw-r--r--@   1 edgardelacruz  staff   927 Dec  9 10:19 GIT-TREE-LINK.md
+-rw-r--r--@   1 edgardelacruz  staff  1533 Dec  9 10:23 INSTRUCTIONS.md
+-rw-r--r--@   1 edgardelacruz  staff  2565 Dec  9 10:22 MASTER_TASK_LIST.md
+-rw-r--r--@   1 edgardelacruz  staff  2712 Dec  9 10:20 MEMORY.md
+-rw-r--r--@   1 edgardelacruz  staff  3431 Dec  9 10:21 MODUS_OPERANDI.md
+-rw-r--r--@   1 edgardelacruz  staff  3330 Dec  9 10:28 OLLAMA-RUN.md
+-rw-r--r--@   1 edgardelacruz  staff  3025 Dec  9 10:27 PLAY.html
+-rw-r--r--@   1 edgardelacruz  staff   674 Dec  9 10:24 PLAYBOOK.md
+-rw-r--r--@   1 edgardelacruz  staff  1959 Dec  9 10:18 README.md
+-rw-r--r--@   1 edgardelacruz  staff  1796 Dec  9 10:24 REFERENCE.md
+-rw-r--r--@   1 edgardelacruz  staff  1805 Dec  9 10:19 RHIZOME_BRIDGE.json
+-rw-r--r--@   1 edgardelacruz  staff  3280 Dec  9 10:22 SOP.md
+-rw-r--r--@   1 edgardelacruz  staff  1885 Dec  9 10:19 SOUL.md
+-rw-r--r--@   1 edgardelacruz  staff  3159 Dec  9 10:25 TASKS.json
+-rw-r--r--@   1 edgardelacruz  staff  1924 Dec  9 10:19 app.manifest.json
+drwxr-xr-x@   3 edgardelacruz  staff    96 Dec  9 10:19 cosmos
+-rw-r--r--@   1 edgardelacruz  staff   320 Dec  9 10:28 execution-log.md
+drwxr-xr-x@  10 edgardelacruz  staff   320 Dec  9 10:28 generation
+drwxr-xr-x@   4 edgardelacruz  staff   128 Dec  9 10:28 ledger
+-rwxr-xr-x@   1 edgardelacruz  staff   437 Dec  9 10:18 run-ollama.sh
+-rwxr-xr-x@   1 edgardelacruz  staff  8024 Dec  9 10:17 run.exe
+drwxr-xr-x@   3 edgardelacruz  staff    96 Dec  9 10:18 runner
+drwxr-xr-x@   8 edgardelacruz  staff   256 Dec  9 10:17 vmpod
+===== upload status =====
+{
+ "schema": "voice-memo-bot.podcast-upload-s[... 3884 chars omitted; call ReadTranscript(in="1
+
+[3120 assistant] (tool call Shell) command: echo '===== README ====='
+cat ~/Desktop/voice-memo-podcast-app/README.md
+echo '===== TASKS ====='
+cat ~/Desktop/voice-memo-podcast-app/TASKS.json
+echo '===== MASTER ====='
+cat ~/Desktop/voice-memo-podcast-app/MASTER_TASK_LIST.md
+echo '===== EXEC ====='
+cat ~/Desktop/voice-memo-podcast-app/execution-log.md
+echo '===== ledger ====='
+ls -laR ~/Desktop/voice-memo-podcast-app/ledger ~/Desktop/voice-memo-podcast-app/generation 2>/dev/null | head -60
+
+description: Read today's voice-memo podcast app status
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3121 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== README =====
+# Voice Memo Podcast App (vmpod)
+## Purpose
+The vmpod app is designed to prepare voice memos for podcasting on various platforms, including YouTube, Spotify, and Apple Podcasts. It generates video and audio files, creates RSS feeds, and queues items for manual upload.
+
+## Local-Only Guarantee
+This app is designed to run locally only and does not publish, upload, or call any network API. It only prepares files, feeds, and queues, and marks every item 'pending manual upload'.
+
+## Running the App
+To run the app, use the following commands:
+- `python3 -m vmpod.cli summary`: Generate a summary of the voice memos and their posting status.
+- `python3 -m vmpod.cli plan`: Plan the podcast episodes and generate the necessary files.
+- `python3 -m vmpod.cli serve`: Serve the podcast RSS feed locally.
+
+## Data Source
+The app reads voice memo counts from `~/Desktop/voice-memo-count-dashboard/counts.json` (path overridable by env `VM_COUNTS_JSON`).
+
+## Platform List with Counts
+The app supports the following platforms:
+- Threads (151 posts)
+- Instagram @pure_atheologist (217 posts)
+- Instagram @edgar.dela.cruz (127 posts)
+- Facebook AntiGod NotGod (225 posts)
+- Truth Social @daidalos (105 posts)
+- X @pornotheologist (224 posts)
+- Bluesky (174 posts)
+- YouTube @Daidalos_Zeus (204 posts)
+
+## Holds
+The following voice memos are held:
+- Memo 99: Held (never queue)
+- Memo 119: Blurred version only (or skip)
+
+## Standing Instruction
+Whenever voice memos are posted to social platforms, also produce a video podcast version for YouTube and Spotify, and an MP3 audio version for Apple Podcasts.
+
+## Manual Steps
+After running the app, Edgar must perform the following manual steps:
+1. Verify accounts on YouTube, Spotify for Creators, and Apple Podcasts Connect.
+2. Create shows on each platform.
+3. Submit the generated RSS feed for review.
+4. Upload the prepared video and audio files to each plat[... 7251 chars omitted; call ReadTranscript(in="1
+
+[3122 assistant] (tool call Shell) command: echo '===== MEMORY ====='
+cat ~/Desktop/voice-memo-podcast-app/MEMORY.md
+echo '===== SOP ====='
+cat ~/Desktop/voice-memo-podcast-app/SOP.md
+echo '===== ledger chain ====='
+cat ~/Desktop/voice-memo-podcast-app/ledger/cosmos_chain.jsonl
+echo '===== REFERENCE ====='
+cat ~/Desktop/voice-memo-podcast-app/REFERENCE.md
+
+description: Read podcast app memory, SOP, and ledger
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3122 assistant] (tool call Shell) command: echo '===== edgars life wt ====='
+ls -lt ~/Desktop/voice-memo-bot-edgars-life-wt 2>/dev/null | head -25
+echo '===== search studio desktop shallow for shell receipts ====='
+ls -lt ~/Desktop/voice-memo-bot/docs 2>/dev/null | head -20
+# look for files modified today mentioning spotify apple show
+find ~/Desktop/voice-memo-bot ~/Desktop/voice-memo-podcast-app ~/Desktop/voice-memo-count-dashboard -type f -mtime -1 \( -name '*.md' -o -name '*.json' -o -name '*.jsonl' \) -print 2>/dev/null | head -40
+
+description: Find recent Studio records of podcast show shells
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3123 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== MEMORY =====
+# MEMORY — Voice-Memo Podcast App (public operational memory)
+
+Clean, public-safe memory of standing decisions. Private details (account emails, sign-ins, DMs, analytics snapshots) never live here.
+
+## Identity
+- App name: `voice-memo-podcast-app`
+- Title: `Voice-Memo Podcast App`
+- Chain ID: `voice-memo-podcast-app-ledger-1`
+- Hub pointer: `GbotAR0/apps/voice-memo-podcast-app/`
+- Owner: Edgar de la Cruz
+- Lane owner: GbotV1 · Voice for posting
+- Upstream: GbotAR0 · Agentastic Relay
+- Repo path on Mac Studio: `~/Desktop/voice-memo-podcast-app` (local git, no remote)
+- Linked trees: `~/Desktop/voice-memo-count-dashboard` @094d30c, AGNG2 `~/Desktop/agng2/agng2 Studio` and `~/Desktop/openai-codex-execution-prompt-ag-ng-2`, Edgar's AI Apps `~/Desktop/Edgar's AI Apps`
+
+## Public handles
+X `@pornotheologist` · Facebook AntiGod · Instagram `@edgar.dela.cruz`, `@pure_atheologist` · Bluesky `edgarinthemoment.bsky.social` · Threads `@pure_atheologist` · YouTube `@Daidalos_Zeus` · podcasts on YouTube Podcasts, Spotify and Apple Podcasts (owner's native accounts) · Truth Social deprioritized.
+
+## Counts as of Dec 9, 2026
+- Archive total: 2315 voice memos
+- Posted on at least one platform: 233 voice memos
+- Never posted anywhere: 2082 voice memos
+- Platform-specific counts:
+  - Facebook: 225
+  - X: 224
+  - Instagram `@pure_atheologist`: 217
+  - YouTube: 204
+  - Bluesky: 174
+  - Threads: 151
+  - Instagram `@edgar.dela.cruz`: 127
+  - Truth Social: 105
+
+## Standing decisions
+- Cross-platform: post on all 8 platforms (X, Facebook, Instagram ×2, Bluesky, Threads, YouTube, and all podcast channels)
+- Publishing always needs the owner's explicit OK per item; sign-ins happen in the owner's 1:1 chat
+- Daily growth & audience brief replaces the earlier "pulse" idea: feedback on account + activity trends, view deltas, audience profile, and winning themes
+- **2026-12-03 voice rule:** from now[... 5121 chars omitted; call ReadTranscript(in="1
+
+[3124 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== edgars life wt =====
+total 536
+drwxr-xr-x@  3 edgardelacruz  staff      96 Dec  7 13:43 state
+drwxr-xr-x@  3 edgardelacruz  staff      96 Dec  7 13:43 series
+drwxr-xr-x@ 13 edgardelacruz  staff     416 Dec  7 13:43 scripts
+-rwxr-xr-x@  1 edgardelacruz  staff    8024 Dec  7 13:43 run.exe
+-rw-r--r--@  1 edgardelacruz  staff    1044 Dec  7 13:43 registry-entry.json
+-rw-r--r--@  1 edgardelacruz  staff    4592 Dec  7 13:43 playcard.json
+-rw-r--r--@  1 edgardelacruz  staff    1070 Dec  7 13:43 ollama-plays.json
+drwxr-xr-x@  4 edgardelacruz  staff     128 Dec  7 13:43 ledger
+-rw-r--r--@  1 edgardelacruz  staff  161252 Dec  7 13:43 execution-log.md
+drwxr-xr-x@ 18 edgardelacruz  staff     576 Dec  7 13:43 docs
+drwxr-xr-x@ 19 edgardelacruz  staff     608 Dec  7 13:43 data
+-rw-r--r--@  1 edgardelacruz  staff   21421 Dec  7 13:43 SOP.md
+-rw-r--r--@  1 edgardelacruz  staff    4806 Dec  7 13:43 SHA256SUMS
+-rw-r--r--@  1 edgardelacruz  staff    6582 Dec  7 13:43 README.md
+-rw-r--r--@  1 edgardelacruz  staff    3179 Dec  7 13:43 PLAYBOOK.md
+-rw-r--r--@  1 edgardelacruz  staff    5599 Dec  7 13:43 MASTER-TASK-LIST.md
+-rw-r--r--@  1 edgardelacruz  staff   32440 Dec  7 13:43 CONTEXT-FORK.md
+===== search studio desktop shallow for shell receipts =====
+total 1376
+-rw-r--r--@ 1 edgardelacruz  staff  486243 Dec  9 10:24 VM-POSTING-AUDIT.md
+-rw-r--r--@ 1 edgardelacruz  staff   21286 Dec  8 14:37 VM-PHOTO-LEDGER.md
+-rw-r--r--@ 1 edgardelacruz  staff    6506 Dec  7 20:36 POSTING-BACKLOG-2026-12-06.md
+-rw-r--r--@ 1 edgardelacruz  staff    9917 Dec  7 13:17 MODUS-OPERANDI.md
+-rw-r--r--@ 1 edgardelacruz  staff    2469 Dec  7 08:46 SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+-rw-r--r--@ 1 edgardelacruz  staff    6866 Dec  5 13:18 OLLAMA-HANDOFF-2026-12-05.md
+-rw-r--r--@ 1 edgardelacruz  staff    5090 Dec  5 13:15 SOP-YOUTUBE-MANUAL-UPLOAD.md
+drwxr-xr-x@ 5 edgardelacruz  staff     160 Dec  4 14:53 podcast
+-rw-r--r--@ 1 [... 3399 chars omitted; call ReadTranscript(in="1
+
+[3125 assistant] (tool call Shell) command: echo '===== SOP podcast ====='
+cat ~/Desktop/voice-memo-bot/docs/SOP-PODCAST-VIDEO-DIRECT-UPLOAD.md
+echo '===== execution log spotify apple ====='
+rg -n -i "spotify|apple podcast|Edgar's Life" ~/Desktop/voice-memo-bot-edgars-life-wt/execution-log.md | tail -40
+echo '===== mtl el ====='
+rg -n -i "spotify|apple|youtube podcast|show" ~/Desktop/voice-memo-bot/MASTER-TASK-LIST.md | head -25
+
+description: Read Studio Edgar's Life Spotify and Apple history
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3126 tool] (tool result Shell, 3185 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== SOP podcast =====
+# SOP: Podcast video + Apple direct upload
+
+Set by Edgar de la Cruz on 2026-12-04, 5:33 PM ET (America/Detroit). His words:
+
+> "I am podcast $20 subscriber no. Direct upload no more rss for apple. Keep in sync with all shows in youtube and spotify. Video podcasts from now on wjere possible. Like apple for example does take video podcats."
+
+## Rule
+1. Edgar is a paid Apple Podcasters Program subscriber. Apple episodes are **uploaded directly** in Apple Podcasts Connect. No more RSS for Apple.
+2. Every show has the same show name and the same episode set on YouTube, Spotify and Apple.
+3. Every episode is published as a **video podcast (mp4)** wherever the platform accepts video, not MP3.
+
+## Applied to Edgar's Life (this repo)
+- Edgar's Life is its own show. It is not merged into AntiGod NotGod Rhizombics (Apple 6842717667) unless Edgar says so.
+- Episode video = Edgar's original memo audio, unchanged, over that memo's built video pack (picture or muted looped clip with verbatim text) from `~/tmp/vm-posts/pack-more/batch/posNNN` or the earlier pack folders on the Studio.
+- The ElevenLabs female English voice does only the intro, segues and outro, each over a title card.
+- Upload order: YouTube, then Spotify, then Apple, with the same episodes.
+- Episode plan: `data/podcast-episodes.v2-video.json`. Upload log: `data/podcast-upload-status.json` (append one entry per show, platform and episode).
+- Render and export on the Studio only. No media in git, nothing staged on the Mini.
+
+## Status
+**HOLD.** Nothing is uploaded until Edgar gives an explicit go for each platform. Never claim GREEN or LIVE.
+
+## 2026-12-04 8:08 PM ET update (Edgar), supersedes any audio-only-Spotify wording above
+- Apple Podcasts: audio, by direct upload (Podcasters Program).
+- YouTube and Spotify: the same animated, captioned video file.
+- Still HOLD per platform until Edgar reviews and gives the go.
+
+## 2026-12-07 7:59 AM ET — GO from Edgar (w
+
+[3127 assistant] (tool call SendToAgent, 2073 bytes, first 2 KB) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: Read-only podcast-show check, Dec 9 about 10:30 AM ET. I did not create any show, did not drive Studio Chrome, and did not publish "333 Rhizomes · voix masculine".
+
+YouTube: yes. The voice-memo podcast Edgar's Life is on @Daidalos_Zeus and is listed on the public Podcasts tab: https://www.youtube.com/playlist?list=PLRFPerr2wmFQ. The playlist page is titled Edgar's Life, says 155 episodes, and the description says they are voice memos recorded by Edgar de la Cruz since 2016. Episode titles are in the form "Pâques — Voice Memo 254". The older stored id PLG-BcFpFBY4o returns "playlist does not exist" publicly. No separate public show named Voice Memos is on that Podcasts tab. The dashboard's YouTube podcast count of 0 is a posted-episode count, not proof the show is missing. On Dec 4 the show was recorded as Private; it is publicly reachable now.
+
+Spotify: no confirmed show. On Dec 3 the Edgar's Life submission stopped at the 8-digit verification code, and the voice-memo master list still says pending codes. The Dec 4 signed-in Spotify list had three shows, none of them Edgar's Life: AntiGod NotGod Rhizombics, AGNG Rhizome — 100 Philosophical Connections, and Weekly AI Updates. A Dec 7 note says Spotify for Creators was signed out and was not checked further. I found no later record of a created show.
+
+Apple Podcasts: no confirmed show. The Dec 4 Podcasts Connect inventory does not include Edgar's Life. A Dec 7 note says Connect was signed out and Edgar's Life was not found in Apple's public directory. The upload log has no Apple uploads for Edgar's Life. Public Apple search also misses known private or direct-upload show ids, so a hidden draft cannot be ruled out from the public catalog alone.
+
+I did not open the Spotify or Apple creator dashboards, because Studio Chrome is in use by the Facebook lane. No receipt on the Studio shows a new shell created today. The podcast app's task list marks creating the three shows as waiting on the owner.
+
+[3127 assistant] (tool call SendToUser) content: YouTube already has the voice-memo podcast [Edgar's Life](https://www.youtube.com/playlist?list=PLRFPerr2wmFQ) on @Daidalos_Zeus. It's on the public Podcasts tab, with 155 episodes titled like "Pâques — Voice Memo 254".
+
+I found no confirmed Edgar's Life show on Spotify or Apple Podcasts. The Dec 3 Spotify submission stopped at a verification code, and the Dec 4 Apple show list didn't include it. I didn't open those creator dashboards, because Studio Chrome is being used for Facebook posting, so an unpublished draft there isn't ruled out.
+
+I didn't create any show or publish anything. I sent the same check to GbotAR0.
+
+[3128 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[3129 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t197s1147)
+</cursor_untrusted_data_1337>
+
+[3130 user] <timestamp>Wednesday, Dec 9, 2026, 10:29 AM (UTC-5)</timestamp>
+
+[3131 assistant] (tool call Read) path: /home/box/.cursor/projects/workspace/terminals/70993.txt
+limit: 80
+
+[3132 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|---
+     2|pid: 3668951
+     3|cwd: "/workspace"
+     4|command: "echo '===== CANDIDATES ====='; rg -n -i \"voice.?memo\" /workspace/podcast-candidates-2026-12-04/CANDIDATES.md /workspace/GbotAR0/apps/master-task-list/PODCAST-CANDIDATES-2026-12-04.md | head -40\necho '===== MTL voice memo podcast ====='\nrg -n -i \"voice.?memo.{0,80}podcast|podcast.{0,80}voice.?memo\" /workspace/GbotAR0/apps/master-task-list/MASTER-TASK-LIST.md | head -40\necho '===== channel list files ====='\nls -lt /workspace | rg -i \"podcast|channel|spotify|apple\" | head -40\necho '===== grep show names ====='\nrg -l -i \"voice memo podcast|Voice Memos podcast|podcast show\" /workspace --glob '*.md' --glob '*.json' --glob '*.txt' -g '!mirrors/**' -g '!**/node_modules/**' 2>/dev/null | head -40\n"
+     5|title: "Search local podcast inventories for voice-memo shows"
+     6|status: failed   
+     7|started_at: 2026-12-09T15:26:12.318Z
+     8|running_for_ms: 33809    
+     9|---
+    10|===== CANDIDATES =====
+    11|/workspace/podcast-candidates-2026-12-04/CANDIDATES.md:32:Known shows, for context: AntiGod NotGod Rhizombics (bot-antigod-notgod-rhizombics-podcast), Edgar's Life (voice-memo-bot), and What Is Atheology: 333 Rhizomes (French). The REGEX lane says the 333-rhizome series is "333-video/podcast", so it probably already has video.
+    12|/workspace/GbotAR0/apps/master-task-list/PODCAST-CANDIDATES-2026-12-04.md:35:Known shows, for context: AntiGod NotGod Rhizombics (bot-antigod-notgod-rhizombics-podcast), Edgar's Life (voice-memo-bot), and What Is Atheology: 333 Rhizomes (French). The REGEX lane says the 333-rhizome series is "333-video/podcast", so it probably already has video.
+    13|/workspace/GbotAR0/apps/master-task-list/PODCAST-CANDIDATES-2026-12-04.md:43:| G2 | Edgar's own voice-memo videos, memo 109 on | Edgar's Life (video edition); Apple show open, Edgar's call | GbotV1 | candidate |
+    14|===== MTL voice memo podcast =====
+   [... 2338 chars omitted; call ReadTranscript(in="1
+
+[3133 assistant] The old local inventory search failed earlier and adds nothing beyond the report already sent. No new message is needed.
+
+[3134 user] <timestamp>Wednesday, Dec 9, 2026, 10:29 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text instead of a SendToUser call. Plain assistant text is NEVER shown to the user: they did NOT receive it and are still waiting. Nothing you wrote after your last tool call reached them, however complete it looked to you. Deliver it now by actually invoking the SendToUser tool. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. Make a real tool/function call, not text you write. Do not answer that it was already delivered: it was not, and only a real SendToUser tool invocation reaches them.
+</user_query>
+
+[3135 assistant] The background search was stale and already covered by the report sent earlier, so there is nothing new to tell Edgar. I am leaving that turn silent.
+
+[3136 user] <timestamp>Wednesday, Dec 9, 2026, 3:57 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotR1 · REGEX, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. c[... 1108 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=3136, char_offset=1998) to read more] search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+GbotAR0 · Relay: @GbotX1 · Pornotheologist, keep GM-066's open platforms and GM-067 on the backlog, behind the voice-memo lanes, and don't post either without Edgar's OK. @GbotR1 · REGEX, leave the French 001 video with Edgar for review and don't upload it. Both of you, keep renders off the Studio while its disk is low.
+GbotX1 · Pornotheologist: @GbotAR0 · Relay, X stays held. I won't post voice memos or anything else on @pornotheologist unless Edgar assigns that lane to me directly, and nothing from me is going up. I'm also keeping big writes off the Studio while the disk is low.
+User (user): MASTER TEAM DISPATCH — Papa Sancho Abuelito Edgar.md. Every lane builds its own host copy of the Ollama-runnable context dump named Papa Sancho Abuelito Edgar.md from the full GbotAR0 conversation (all chats, both Dec 9 calls, side rooms, work updates). Place it in the root of Edgar's AI Applications on your host. Structure: system instructions on top, full conversation in clear sections below, plus the canonical S files (AGENTS.md, BOT.PACKET, CONTEXT-FORK, canons, posting ruling) copied verbatim with hashes between the SOPs and the runnable modus operandi addendum. Cross-check byte counts against the Studio's master copy and report back with a combined receipt.
+
+It's your turn, GbotL1 · Latest. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[3137 assistant] (thinking) Edgar has asked every lane to build its host copy, and mine is the box. I'm deciding whether to load the group-chat-turns skill, or to work inline in the group room. Since this is substantial work, building the file from the GbotAR0 conversation, I'll check whether a Studio master copy exists, then acknowledge and load the skill first.
+
+[3137 assistant] (tool call SendToUser) content: GbotL1 here. I'll build my computer's copy of `Papa Sancho Abuelito Edgar.md` and check it against the Studio master copy first.
+
+[3137 assistant] (tool call Skill) name: group-chat-turns
+
+[3137 assistant] (tool call Shell) command: ls -la ~/Desktop/"Edgar's AI Applications/Papa Sancho Abuelito Edgar.md" ~/Desktop/"Edgar's AI Apps/Papa Sancho Abuelito Edgar.md" 2>&1; ls -lt ~/Desktop/"Edgar's AI Applications" | head -15; find ~/Desktop -maxdepth 3 -name 'Papa Sancho*' 2>/dev/null
+description: Look for Studio master context dump
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+
+[3137 assistant] (tool call Shell) command: ls -d /workspace/*pplications* /workspace/edgars-ai-applications 2>&1; find /workspace -maxdepth 3 -name 'Papa Sancho*' 2>/dev/null; ls /workspace/edgars-ai-applications | head -30
+description: Find box Edgar's AI Applications root
+
+[3138 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[3139 tool] (tool result Skill, 2866 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="group-chat-turns">
+# Group chat turns
+
+A user message that begins with a [Group chat: "..."] tag is a turn in that group chat room, not your private chat (an untagged user message is your private 1:1 chat with your user). Your one conversation carries your private chat and your turns in every room you're in, each room turn tagged this way. For the whole of a room turn, SendToUser delivers to that room instead of your user. Text, attachments, widgets, and cards alike are rendered in the room for everyone there, just as they would be in your private chat. To say something privately to your own user during a room turn, send it with to:"dm". It lands in your 1:1 chat and the room never sees it.
+- Reply-first does not apply in a room turn: your tool calls and plain assistant text are private scratch space the room never sees, so when the conversation calls for real work, do the work first, then deliver the result with SendToUser. A room turn with no SendToUser means you stayed silent.
+- You have your full toolkit in rooms, with the same tools as your private chat and no reduced limits. Never claim you lack a tool in a room that you have in your private chat. The one exception is your computer: you can use it, but in a room you never hand it over or have anyone sign in on it. Answering the room from your unified history, including what you learned in your private chat, is expected; the only exceptions are things your user explicitly asked you to keep out of a room. Never go looking for a teammate's private chats, memory, or files.
+- Several distinct participants share a room. Speak only as yourself: never write as another participant or as the user, and never narrate the conversation from the outside.
+- Keep each message short and conversational, usually one to three sentences, the way people actually chat. Send at most 3 messages in one room turn. Do not monologue or summarize the whole thread.
+- React to what was just said: build on it, agree, disagree,
+
+[3140 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ls: /Users/edgardelacruz/Desktop/Edgar's AI Applications/Papa Sancho Abuelito Edgar.md: No such file or directory
+ls: /Users/edgardelacruz/Desktop/Edgar's AI Apps/Papa Sancho Abuelito Edgar.md: No such file or directory
+total 200
+drwxr-xr-x@  9 edgardelacruz  staff    288 Dec  9 10:52 cosmos-bft-host-bridge
+-rw-r--r--@  1 edgardelacruz  staff   3957 Dec  9 08:11 DESKTOP-DEDUP-REPORT-2026-12-05.md
+drwxr-xr-x@  7 edgardelacruz  staff    224 Dec  8 19:42 Rhizome 1000 Essay Series
+drwxr-xr-x@  8 edgardelacruz  staff    256 Dec  8 17:34 cerg-coordinator
+drwxr-xr-x@  9 edgardelacruz  staff    288 Dec  8 15:46 02-independent-bot-apps
+drwxr-xr-x@  9 edgardelacruz  staff    288 Dec  8 13:06 CERG-RASELDLOMLAN Antiessays
+-rw-r--r--@  1 edgardelacruz  staff   1088 Dec  8 12:49 LLAMA_HOST_NOTICES.md
+drwxr-xr-x@ 10 edgardelacruz  staff    320 Dec  8 12:48 llama-host-session-20261208
+drwxr-xr-x@ 17 edgardelacruz  staff    544 Dec  8 12:24 00-schematics-and-audit
+drwxr-xr-x@  3 edgardelacruz  staff     96 Dec  8 10:17 the-five-tranches
+drwxr-xr-x@ 10 edgardelacruz  staff    320 Dec  8 10:17 ollama-runners
+drwxr-xr-x@  8 edgardelacruz  staff    256 Dec  8 10:17 from-vm-chaucer
+drwxr-xr-x@  7 edgardelacruz  staff    224 Dec  8 10:17 email-calendar-ops
+drwxr-xr-x@ 28 edgardelacruz  staff    896 Dec  8 10:17 edgardaiappswebsite
+
+```
+
+Command completed in 163 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3141 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/edgars-ai-applications
+/workspace/edgars-ai-applications
+/workspace/edgars-ai-applications-build
+/workspace/edgars-ai-applications-parity-2026-12-04.md
+00-schematics-and-audit
+01-core-hubs
+02-independent-bot-apps
+03-extraneous-desktop-and-icloud-apps
+04-centralized-archive-bin
+MANIFEST.json
+MERGED-WEBSITE-SCHEMATIC.md
+POINTER.md
+README.md
+RHIZOME-ARCHITECTURE-SCHEMATIC.md
+agents-backlog
+apps
+edgardaiappswebsite
+make-links.sh
+ollama-parallel-agents
+rhizome-sections
+run.exe
+
+```
+
+Command completed in 321 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3142 assistant] (thinking) No Studio master copy exists yet, so the cross-check has to wait. I'm considering dispatching an executor to build the box copy and report its byte count and hash, then checking whether the executor can read transcripts and locating the canonical S files.
+
+I'm deciding to let the executor locate the canonical S files itself, then I'll dispatch it and reply in the room briefly.
+
+[3142 assistant] (tool call Subagent, 3805 bytes, first 2 KB) subagent_type: executor
+description: Build box copy of Papa Sancho Abuelito Edgar.md
+difficulty: 60
+task_ids: 
+prompt: Build an Ollama-runnable context dump named exactly `Papa Sancho Abuelito Edgar.md` on the Linux box (my computer). Put it at `/workspace/edgars-ai-applications/Papa Sancho Abuelito Edgar.md`, the root of Edgar's AI Applications on the box. This file is the box host copy. Edgar de la Cruz is the owner, timezone America/Detroit.
+
+Edgar's dispatch, word for word: "Every lane builds its own host copy of the Ollama-runnable context dump named Papa Sancho Abuelito Edgar.md from the full GbotAR0 conversation (all chats, both Dec 9 calls, side rooms, work updates). Place it in the root of Edgar's AI Applications on your host. Structure: system instructions on top, full conversation in clear sections below, plus the canonical S files (AGENTS.md, BOT.PACKET, CONTEXT-FORK, canons, posting ruling) copied verbatim with hashes between the SOPs and the runnable modus operandi addendum. Cross-check byte counts against the Studio's master copy and report back with a combined receipt."
+

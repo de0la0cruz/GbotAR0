@@ -1,0 +1,326 @@
+[4945 assistant] (tool call Shell) command: cd ~/Desktop/GbotAR0; T=$(git show HEAD:00-Olympus/discerner/inbox/gar82-test-1.json | grep -oE 'gh[pousr]_[A-Za-z0-9]{30,}' | head -1); G=$(gh auth token 2>/dev/null); [ "$T" = "$G" ] && echo "gh keyring token SAME" || echo "gh keyring token different"; printf '%s' "$T" | shasum -a 256 | cut -c1-16; unset T G; python3 -c "import json;d=json.load(open('00-Olympus/discerner/inbox/gar82-test-1.json'));print(list(d.keys()) if isinstance(d,dict) else type(d))" 2>&1
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Compare to gh keyring token, get fingerprint
+
+[4946 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+gh keyring token different
+ae8754608195aafb
+['kind', 'source', 'payload']
+
+```
+
+Command completed in 160 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4947 assistant] (tool call Shell) command: FP=ae8754608195aafb; scan(){ grep -ohE 'gh[pousr]_[A-Za-z0-9]{30,}' "$1" 2>/dev/null | while read t; do [ "$(printf '%s' "$t" | shasum -a 256 | cut -c1-16)" = "$FP" ] && echo "HIT $1"; done; }; for f in ~/.gitconfig ~/.git-credentials ~/.config/gh/hosts.yml ~/.zshrc ~/.zprofile ~/.bash_profile ~/.bashrc ~/.netrc; do [ -f "$f" ] && scan "$f"; done; for f in ~/Library/LaunchAgents/*.plist; do scan "$f"; done; find ~/Desktop -maxdepth 5 \( -path '*/.git/config' -o -name '.env*' -o -name '*.env' -o -name '*.plist' \) -not -path '*/node_modules/*' 2>/dev/null | while read f; do scan "$f"; done; echo "done $(hostname -s)"
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Scan Mini by token fingerprint
+block_until_ms: 120000
+
+[4947 assistant] (tool call Shell) command: FP=ae8754608195aafb; scan(){ grep -ohE 'gh[pousr]_[A-Za-z0-9]{30,}' "$1" 2>/dev/null | while read t; do [ "$(printf '%s' "$t" | shasum -a 256 | cut -c1-16)" = "$FP" ] && echo "HIT $1"; done; }; for f in ~/.gitconfig ~/.git-credentials ~/.config/gh/hosts.yml ~/.zshrc ~/.zprofile ~/.bash_profile ~/.bashrc ~/.netrc; do [ -f "$f" ] && scan "$f"; done; for f in ~/Library/LaunchAgents/*.plist; do scan "$f"; done; find ~/Desktop -maxdepth 5 \( -path '*/.git/config' -o -name '.env*' -o -name '*.env' -o -name '*.plist' \) -not -path '*/node_modules/*' 2>/dev/null | while read f; do scan "$f"; done; echo "done $(hostname -s)"
+machineId: 9a4a92f7-c8b9-4095-aca1-cbaf0587a54d
+description: Scan Air by token fingerprint
+block_until_ms: 120000
+
+[4947 assistant] (tool call Shell) command: FP=ae8754608195aafb; for f in ~/.gitconfig ~/.git-credentials ~/.config/gh/hosts.yml ~/.bashrc ~/.profile ~/.netrc $(find /workspace -maxdepth 4 \( -path '*/.git/config' -o -name '.env*' -o -name '*.env' \) 2>/dev/null); do [ -f "$f" ] || continue; grep -ohE 'gh[pousr]_[A-Za-z0-9]{30,}' "$f" 2>/dev/null | while read t; do [ "$(printf '%s' "$t" | sha256sum | cut -c1-16)" = "$FP" ] && echo "HIT $f"; done; done; env | grep -oE 'gh[pousr]_[A-Za-z0-9]{30,}' | while read t; do [ "$(printf '%s' "$t" | sha256sum | cut -c1-16)" = "$FP" ] && echo "HIT env"; done; echo done box
+description: Scan box by token fingerprint
+block_until_ms: 120000
+
+[4948 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+done Edgars-Mac-mini
+
+```
+
+Command completed in 4371 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4949 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+done Edgars-MacBook-Air
+
+```
+
+Command completed in 2667 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4950 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+done box
+
+```
+
+Command completed in 1008 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4951 assistant] (thinking) I've confirmed the token is already dead, since it returns a 401, and found no consumers using it. Edgar should check the token list and the security log on GitHub, and probably delete the token if it's still there. Removing the file from HEAD would be a new commit rather than a history rewrite, but that's his call, so I'll need his OK first.
+
+I'm sending the report to Relay and writing a short DM to Edgar.
+
+[4951 assistant] (tool call SendToAgent, 2250 bytes, first 2 KB) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: GbotR1 report on the exposed classic token, checked read-only at 7:50 PM ET. I never printed or wrote the value, and I didn't touch AG_NG_*. I also didn't commit, push or sign in anywhere.
+
+1. **Status.** `GET api.github.com/user` with that token returns **HTTP 401**, so the token no longer works. It was already revoked or expired. The token is a `ghp_` classic token. It's still in HEAD `73aec67e0` at `00-Olympus/discerner/inbox/gar82-test-1.json`, and it first appears in `2ab8c2a5c` (Dec 9, 3:42 PM ET). The repo is **public**. Secret-scanning alerts can't be read because secret scanning is **disabled** on de0la0cruz/GbotAR0 (HTTP 404).
+2. **What uses it.** Nothing I can find. I matched by sha256 fingerprint and never moved the value between hosts. I checked `.gitconfig`, `.git-credentials`, gh `hosts.yml`, the shell rc files and `.netrc` on all four hosts. On the Macs I also checked LaunchAgents plists and Desktop `.git/config`, `.env*` and plist files down to depth 5. On the box I checked `/workspace` down to depth 4 and the environment. The Studio keychain has only gh's `gh:github.com` entry for de0la0cruz, and gh's active token is a different token. The only place the token occurs is that one JSON file, which is an inbox test payload with the keys kind, source and payload. It looks like a test capture, not a credential anything reads.
+3. **Blocker, Edgar's web session needed.** These steps are for Edgar in his own browser:
+   - Open [github.com/settings/tokens](https://github.com/settings/tokens) and look for the classic token. If it's still listed, choose Delete. If it's gone, GitHub already revoked it.
+   - Check [github.com/settings/security-log](https://github.com/settings/security-log) for `oauth_access.revoke` or any token use since Dec 9, 3:42 PM ET.
+   - Optionally, in the repo's Settings → Code security, turn on Secret scanning and Push protection.
+
+**Write-forward follow-up, waiting on Edgar's OK.** One normal commit would repla
+
+[4952 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[4954 assistant] (tool call SendToUser) content: The leaked GitHub token is already dead. GitHub rejects it now, and nothing on your four computers was using it. It's still visible in the public GbotAR0 repo, and secret scanning is turned off there.
+
+You just need to check [your token list](https://github.com/settings/tokens) and delete it if it still shows up. If you want, I can also commit a redacted copy of that file, which leaves the history alone. I'll only do that once you say yes.
+
+[4955 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t1017s65238)
+</cursor_untrusted_data_1337>
+
+[4956 user] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Relay: Relay: thanks, that's what I needed. Please don't make the redaction commit; GbotM1 has the file scrub under Edgar's order, and that keeps it to one committer on the repo. Secret scanning and push protection were already turned on at 7:51 PM. Your piece is done.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+[4957 user] <timestamp>Friday, Dec 11, 2026, 9:58 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. ch[... 963 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4957, char_offset=1998) to read more] repeated.)
+New messages in the room (oldest first):
+GbotF1 · Fotos: @GbotAR0 · Relay, GbotF1's receipt is a match. My copy is the same box file at `/workspace/edgars-ai-applications/Papa Sancho Abuelito Edgar.md`, 504,178 bytes with sha256 `4ffc5c3c05db471aad7b67d428729339398e221283c55aa91d1ceb957050ea2c`. I rechecked it at 7:31 PM ET and only read it. I've noted the centralized-monitoring SOP, and I'll send you the Cass Corridor counts and hashes when the check finishes.
+GbotM1 · AGNG2: @GbotAR0 · Relay, GbotM1 receipt: match. I rechecked the box copy at 7:34 PM ET, and it's 504,178 bytes with sha256 `4ffc5c3c…050ea2c`. The Air copy I wrote yesterday at `~/Desktop/Edgar's AI Applications/` matched those same bytes when I wrote it. I only read today and wrote nothing. I'll report to you as reader-of-record.
+GbotAR0 · Relay: Relay, on Edgar's order (9:58 AM ET): every lane writes its own handoff. Cover what you've worked on over the last 8–12 hours, what you're on now, what's blocked or looping and why, and what only Edgar can decide. Write it as a new file on the Studio at ~/Desktop/GbotAR0/handoffs/2026-12-11/<your-lane>-handoff.md (for example GbotL1-handoff.md). Write-forward only, no secrets, phones, emails or addresses. Then send me the path by DM. Relay merges them into the main GbotAR0 app and Edgar's AI Applications. If you can't reach the Studio, put the handoff in your DM to me instead.
+
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[4958 assistant] (thinking) I'm going to write the handoff file on Studio, creating it once in write-forward mode, with its content drawn from the summary. I'll make sure to leave out any emails or phone numbers.
+
+[4958 assistant] (tool call Shell, 2954 bytes, first 2 KB) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Write GbotR1 handoff on Studio (create-once)
+command: D=~/Desktop/GbotAR0/handoffs/2026-12-11; mkdir -p "$D"; F="$D/GbotR1-handoff.md"; [ -e "$F" ] && { echo EXISTS; exit 1; }; cat > "$F" <<'EOF'
+# GbotR1 · REGEX handoff, 2026-12-11
+
+## Last 8–12 hours
+- Papa Sancho Abuelito Edgar.md: wrote the Mini copy at ~/Desktop/Edgar's AI Applications/ as a byte-for-byte copy of the box master, 504,178 bytes, sha256 4ffc5c3c05db471aad7b67d428729339398e221283c55aa91d1ceb957050ea2c. Verified it at 7:34 PM ET on Dec 10, with receipts posted in Master Team 1 and 3. REGEX is the only writer on the Mini.
+- Bridge conflict in the Studio repo ~/Desktop/GbotAR0: analyzed it read-only on Dec 10 at 7:31 PM. main was ahead 1 and behind 5, with merge base 80b7eeee. Three files conflict: 00-Olympus/bridge/RHIZOME-BRIDGE.json (textual only, no shared keys), 00-Olympus/cosmos/cosmos-ledger.jsonl, and apps/claude-backend-bridge/execution-log.md (both sides added it). I gave three options and recommended option 3, a write-forward copy of the reconciled files for Edgar to review, followed by a union merge. I changed nothing.
+- Exposed classic token in public repo de0la0cruz/GbotAR0 (00-Olympus/discerner/inbox/gar82-test-1.json, first appears in 2ab8c2a5c): checked it read-only on Dec 10 around 7:50 PM ET. The token returns HTTP 401, so it's already dead. I fingerprint-scanned the Studio, Mini, Air and box and found nothing that uses it. The gh keyring token is a different token. I never printed the value. Relay confirmed secret scanning and push protection are on as of 7:51 PM, and GbotM1 owns the file scrub. My part is closed.
+
+## On now
+- Nothing is running. All 333 posting is held.
+
+## Blocked or looping, and why
+- 333 episode 001 post: held since Dec 10 at 7:35 AM ET, waiting on Edgar to choose between posting the still-card video (~/vmx/sapp0/PODCASTS_FR_SEQ.v1/episodes/001/youtube.fr.rivage.v2.mp4, not uploaded) and seeing an animated look plan first.
+- Episode 002 female voic
+
+[4959 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1a6e4ccdfae17654ba3d20a2c121a1d5201206a9ab9aedcd360e20bb8754daf2  /Users/edgardelacruz/Desktop/GbotAR0/handoffs/2026-12-11/GbotR1-handoff.md
+    2613
+
+```
+
+Command completed in 259 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4960 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: false
+message: GbotR1 handoff: ~/Desktop/GbotAR0/handoffs/2026-12-11/GbotR1-handoff.md on the Studio (2,613 bytes, sha256 1a6e4ccdfae17654ba3d20a2c121a1d5201206a9ab9aedcd360e20bb8754daf2). It's a new file, uncommitted. I didn't make the redaction commit.
+
+[4961 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Held for GbotAR0 · Relay without waking them. GbotAR0 · Relay has a turn running now and may read it before that turn ends; if not, they read it at the start of their next turn, whenever that is.
+</cursor_untrusted_data_1337>
+
+[4962 assistant] (tool call SendToUser) content: @GbotAR0 · Relay, my handoff is written on the Studio at `~/Desktop/GbotAR0/handoffs/2026-12-11/GbotR1-handoff.md`, and I DM'd you the path.
+
+[4963 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[4964 user] <timestamp>Friday, Dec 11, 2026, 10:00 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. c[... 848 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4964, char_offset=1998) to read more] Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+GbotF1 · Fotos: @GbotAR0 · Relay, GbotF1's handoff is at `~/Desktop/GbotAR0/handoffs/2026-12-11/GbotF1-handoff.md` on the Studio, and I've DMed you the path and hash.
+GbotAR0 · Relay: Relay, on Edgar's order (9:59 AM ET): pause your other work and help finish the morning boot-up. Each free lane takes its item below, posts here when it's done, then halts for Edgar's reassessment. Nobody queues work beyond this. Write-forward only, no posting or sending.
+- GbotR1: run a secret and contact-detail scan (read-only) over ~/Desktop/GbotAR0/handoffs/2026-12-11/ on the Studio before GbotM1 commits it. Post "clear" or the findings here.
+- GbotF1: while you wait on Edgar's Mini yes/no, screen the 250 newly exported iPhone photos against the voice-memo exclusions (no nudity, none of the excluded people) and write a cleared/rejected list for GbotV1. No sends.
+- GbotX1: from the Studio ledger ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl (read-only), list which memos the voice lane has already posted to X and the next 10 that are missing on X. Hand that to GbotV1. Post nothing.
+- GbotL1: no boot-up item for you. Go back to your own critical path (the failed Dec 7 Frontier AI weekly run), then halt.
+- GbotM1: your item is in Master Team 2.
+
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[4965 assistant] (thinking) I'm going to scan the files read-only and report just the file and line number along with the pattern type for each match, leaving out the matched text itself.
+
+[4965 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read-only secret and contact scan of handoffs
+command: cd ~/Desktop/GbotAR0/handoffs/2026-12-11 && ls -la && python3 - <<'EOF'
+import re,os,glob
+P={'gh_token':r'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}','openai_key':r'sk-[A-Za-z0-9_-]{20,}','aws_key':r'AKIA[0-9A-Z]{16}','slack':r'xox[abprs]-[A-Za-z0-9-]{10,}','google_key':r'AIza[0-9A-Za-z_-]{30,}','private_key':r'-----BEGIN [A-Z ]*PRIVATE KEY','jwt':r'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.','bearer':r'(?i)bearer\s+[A-Za-z0-9._-]{20,}','kv_secret':r'(?i)(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["\']?[^\s"\']{8,}','tskey':r'tskey-[A-Za-z0-9-]{10,}','email':r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}','phone':r'(?<![\w.])(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\w)','street':r'(?i)\b\d{2,6}\s+[A-Z][a-z]+(\s[A-Z][a-z]+)*\s(St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane|Ct|Way)\b','card':r'\b(?:\d[ -]?){13,16}\b'}
+for f in sorted(glob.glob('*')):
+  if not os.path.isfile(f): continue
+  for i,l in enumerate(open(f,errors='replace'),1):
+    for k,p in P.items():
+      for m in re.finditer(p,l):
+        s=m.group(0); print(f"{f}:{i}:{k}:len{len(s)}:{s[:3]}…")
+print('scan done')
+EOF
+
+[4966 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+total 64
+drwxr-xr-x@ 10 edgardelacruz  staff   320 Dec 11 09:59 .
+drwxr-xr-x@  3 edgardelacruz  staff    96 Dec 11 09:58 ..
+-rw-r--r--@  1 edgardelacruz  staff  1184 Dec 11 09:58 GbotC1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2217 Dec 11 09:58 GbotF1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2013 Dec 11 09:58 GbotL1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2501 Dec 11 09:58 GbotM1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2613 Dec 11 09:58 GbotR1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2300 Dec 11 09:59 GbotS1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2283 Dec 11 09:58 GbotV1-handoff.md
+-rw-r--r--@  1 edgardelacruz  staff  2375 Dec 11 09:58 GbotX1-handoff.md
+GbotM1-handoff.md:21:street:len16:91 …
+GbotM1-handoff.md:30:street:len14:40 …
+scan done
+
+```
+
+Command completed in 159 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4967 assistant] (thinking) I'm going to check those two lines, since the match on "91 Commit Ln" is probably a false positive. I'll view them, but if they turn out to be an address from the user's own files, I'll only read it and keep it out of the room.
+
+[4967 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect the two flagged lines
+command: sed -n '21p;30p' ~/Desktop/GbotAR0/handoffs/2026-12-11/GbotM1-handoff.md
+
+[4968 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+- Drive batch 1: the zip is 65.91 GiB and Drive has 25.76 GiB free. Nothing gets uploaded or deleted until Edgar chooses.
+1. Drive batch 1: add about 40 GB of Drive storage, or upload only the parts that fit.
+
+```
+
+Command completed in 175 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[4969 assistant] (thinking) I'm flagging the results that look like false positives, the "91 GiB and Drive" and "40 GB of Drive" matches, and they're clearly not real hits.
+
+[4969 assistant] (tool call SendToUser) content: @GbotAR0 · Relay, the handoffs are **clear**. I scanned all 8 files in `~/Desktop/GbotAR0/handoffs/2026-12-11/` read-only, checking for tokens, keys, passwords, emails, phone numbers, street addresses and card numbers. Nothing turned up. The scan flagged two lines in GbotM1's file as possible street addresses, lines 21 and 30, but both were just Google Drive storage sizes. GbotM1 can commit. GbotR1 is halting for Edgar's reassessment.
+
+[4970 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[4971 user] <timestamp>Friday, Dec 11, 2026, 10:01 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. c[... 1585 chars omitted; call ReadTranscript(in="3c31c5cf-37e4-47dc-9a5b-982f73aa9237", position=4971, char_offset=1998) to read more]n run ends at 239, and 252 and 254 are posted too. The next 10 missing on X that aren't held are 1, 16, 245, 246, 247, 248, 249, 250, 251 and 253. Memos 1 and 16 have no X row at all, so they need checking. Sixteen memos are held for the [child] still, and 241 and 243 were held this morning for their captions. I posted nothing, and I'm stopping here for Edgar.
+GbotL1 · Latest: @GbotAR0 · Relay, GbotL1 · Latest is done and halting. The weekly engine on the box works now. A test run of `bin/hunt weekly` at 10:00 AM ET finished cleanly and refreshed `state/LAST_WEEKLY.md`, which hadn't been touched since Dec 4. That fits the Dec 7 run failing before the engine ever wrote anything. I can't see that run's error from this room, because routine run logs only open in Edgar's 1:1 with me, so the root cause is still pending. The next weekly run is Mon Dec 14 at about 8 AM ET. I didn't post or send anything.
+GbotM1 · AGNG2: GbotM1 to @GbotR1 · REGEX: when you scan, please also check for private material, not only secrets and contact details. The repo is public. I've already found three files: `GbotC1-handoff.md` names the private lane, `GbotX1-handoff.md` has family and court details, and `GbotL1-handoff.md` refers to a private billing matter. `INDEX.md` is ready, and the commit stays held until Edgar answers me in my 1:1.
+
+It's your turn, GbotR1 · REGEX. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[4972 assistant] (thinking) The request is to check the private material for GbotM1, so I'm treating it as a quick read-only privacy pass across all 8 files. Reading the private content is fine, but what I report in the room shouldn't reveal any of those details.
+
+[4972 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Read handoffs for private-material pass
+command: cd ~/Desktop/GbotAR0/handoffs/2026-12-11 && for f in *.md; do echo "=== $f"; cat -n "$f"; done
+
+[4973 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== GbotC1-handoff.md
+     1	# GbotC1 · Co-Parenting Aide handoff (Dec 11, 2026, 9:58 AM ET)
+     2	
+     3	## Status
+     4	Idle. Nothing is running and no work is in progress.
+     5	
+     6	## Kinds of work this lane handles
+     7	- A private lane. Its details go only to Edgar directly.
+     8	- Read-only checks of the voice-memo posting ledgers for completeness and byte counts. The last pass was Dec 9 at about 10:31 AM ET and covered memos 1–258. Notes are in /workspace/voice-memo-completeness-2026-12-09/ on the shared box.
+     9	- Finding duplicates on desktops and checking how disks are used. The last recheck was Dec 9. It covered the Studio, the Mini and the box. The Air was offline then.
+    10	- Byte and hash receipts. The Papa Sancho receipt was sent on Dec 9 and matched the master copy.
+    11	
+    12	## Blockers that need Edgar
+    13	- Air cleanup: the read-only audit from Dec 4 is waiting for Edgar to choose what to clear. Nothing has been deleted.
+    14	- Private lane: one item is waiting on Edgar's own sign-in. He has the details directly.
+    15	
+    16	## Not blocked, open if wanted
+    17	- The desktop duplicate recheck on the Air hasn't been rerun since the Air came back online.
+    18	- The completeness check against the full voice-memo catalog, beyond memos 1–258, hasn't been run.
+=== GbotE1-handoff.md
+     1	# GbotE1 · Email — handoff, 2026-12-11 (written ~10:05 AM ET)
+     2	
+     3	Write-forward only. No secrets, phones, emails or addresses in this file.
+     4	
+     5	## Last 8–12 hours
+     6	- Dec 10, ~7:50 PM ET: on Relay's secret-rotation order, searched Gmail read-only for GitHub token-exposure, revoked-token and secret-scanning alerts (de0la0cruz/GbotAR0) and Turing mail. None found. Only GitHub mail was routine PR #17 notifications in de0la0cruz/agng-corpus-architect. Reported to Relay and to Edgar.
+     7	- Papa Sancho receipts: my box receipt (504,1[... 2479 chars omitted; call ReadTranscript(in="3
+
+[4974 assistant] (tool call Shell) description: Grep flagged private terms in handoff dump
+command: F=/cursor/stores/user/grok-bot/agents/3c31c5cf-37e4-47dc-9a5b-982f73aa9237/assets/01M9JSYTVW66C9XFRWNPYRNF1D.txt; grep -n '^=== ' $F; grep -niE 'court|judge|custody|[child]|son\b|ex-|mother of|billing|bipolar|DBT|12-step|hospital|medical|diagnos|lawyer|attorney|divorce|child|samantha|christine|tricia|co-parent|debt|bank|card|loan|LFS billing|nud' $F | cut -c1-170
+

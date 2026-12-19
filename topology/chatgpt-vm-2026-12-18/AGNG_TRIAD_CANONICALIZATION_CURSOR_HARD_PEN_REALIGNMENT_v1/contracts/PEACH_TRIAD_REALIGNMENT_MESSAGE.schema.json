@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:schema:peach-triad-realignment-message:v1",
+  "title": "PEACH triad realignment referential message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "messageId", "semanticIdempotencyKey", "senderEndpointId", "recipientEndpointId", "recipientClass", "createdAtUtc", "subjectPath", "subjectSha256", "effectClass", "deliveryRequiredForProgress", "acknowledgementRequiredForProgress", "custodyEffectAllowed", "completionCanSatisfyTriadGate", "instructions"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "PEACH_TRIAD_REALIGNMENT_REFERENCE"},
+    "messageId": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{8,160}$"},
+    "semanticIdempotencyKey": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{8,200}$"},
+    "senderEndpointId": {"enum": ["A0", "C0", "G0", "OWNER"]},
+    "recipientEndpointId": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,31}$"},
+    "recipientClass": {"enum": ["CANONICAL_ROOT", "CURRENT_DELEGATED_CHILD", "OPTIONAL_BOUNDED_HARD_PEN"]},
+    "createdAtUtc": {"type": "string", "format": "date-time"},
+    "subjectPath": {"type": "string", "minLength": 1},
+    "subjectSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "effectClass": {"const": "REFERENTIAL_WORK_ORDER_NOTICE"},
+    "deliveryRequiredForProgress": {"type": "boolean"},
+    "acknowledgementRequiredForProgress": {"type": "boolean"},
+    "custodyEffectAllowed": {"const": false},
+    "completionCanSatisfyTriadGate": {"type": "boolean"},
+    "instructions": {"const": "VERIFY_PACKAGE_THEN_EXECUTE_IDENTITY_APPROPRIATE_LANE"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"recipientClass": {"const": "OPTIONAL_BOUNDED_HARD_PEN"}}, "required": ["recipientClass"]},
+      "then": {
+        "properties": {
+          "deliveryRequiredForProgress": {"const": false},
+          "acknowledgementRequiredForProgress": {"const": false},
+          "completionCanSatisfyTriadGate": {"const": false}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"recipientClass": {"const": "CANONICAL_ROOT"}}, "required": ["recipientClass"]},
+      "then": {
+        "properties": {
+          "deliveryRequiredForProgress": {"const": true},
+          "acknowledgementRequiredForProgress": {"const": true},
+          "completionCanSatisfyTriadGate": {"const": true}
+        }
+      }
+    }
+  ]
+}

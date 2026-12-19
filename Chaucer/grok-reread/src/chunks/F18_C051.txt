@@ -1,0 +1,540 @@
+```
+def plan():
+    uu, E, idx, theme, cat, aes, faces, son = load()
+    used = used_now()
+    old = json.load(open("plan.json")) if Path("plan.json").exists() else {}
+    rejected = tsv_col("rejected.tsv")
+    keep = {k: v for k, v in old.items() if v["uuid"] not in rejected}
+    reserved = {v["uuid"] for v in keep.values()}
+    ok = eligible(uu, theme, cat, aes, faces, son, used | reserved)
+    q = json.load(open("queue.json")); scenes = {}
+    for f in ("scenes_fast.json", "scenes.json"):   # the 70B scenes win over the faster model's
+        if Path(f).exists():
+            scenes.update(json.load(open(f)))
+    slots = []            # queue.json holds exactly the memos to plan (rounds 21-50 from 2026-12-07)
+    for r in range(max(len(q[pid]) for pid in PLATS)):   # round order: every round gets its four photos before the next round
+        for pid in PLATS:
+            if r < len(q[pid]):
+                slots.append((q[pid][r], pid))
+    texts, keys = [], []
+    for m, pid in slots:
+        if str(m) not in scenes or "%d:%s" % (m, pid) in keep:
+            continue                                   # no scene yet: planned on a later run
+        s = scenes.get(str(m), {})
+        best = s.get("best", "places")
+        order = [best] + [c for c in ORDER if c != best]
+        th = order[PLATS.index(pid)]
+        texts.append("a photo of " + (s.get(th) or th)); keys.append((m, pid, th, s.get(th, "")))
+    if not texts and not os.environ.get("CANDS_SHEET"):
+        print("nothing new to plan"); return
+    T = text_emb(texts) if texts else None
+    taken = np.array([idx[u] for u in (used | reserved) if u in idx], dtype=int)
+    blockE = np.concatenate([past_frames_emb(), E[taken]]) if len(taken) else past_frames_emb()
+    # second zero-shot screen on top of the pool's: printed text / covers, anything child-related, any nude figure, gear close-ups
+    SAFE = ["a photo of a book cover, poster,[... 4127 chars omitted; call ReadTranscript(in="1
+
+[2867 assistant] (tool call UpdateTrackedTasks) updates: key: LIA-22
+version: 281
+body: Checking YouTube Studio for memo 16 before any upload.
+
+Edgar ordered voice-memo posting ahead of Rhizome on the 9:54 AM ET call, naming Latest in AI and GbotL1. Later he told Master Team 1 to activate all agents based on the private chat, in parallel, with a backlog. Lane is YouTube, each memo as its own video plus a Short. Do not publish 333 Rhizomes voix masculine. Rhizome stays queued. Star One stays stopped.
+
+Voice lane picture, Studio ~/tmp/vm-posts/pack-20261209-vmb1/NEXT-UNPOSTED-20261209.md: YouTube next unposted in strict order is 16, then 91, then 119 (blurred rebuild only), then 141, 155, 216. Holds excluded: 99, 166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 257, 258.
+
+Memo 16 pack: Studio ~/tmp/vm-posts/pack-more/batch/pos016/vm016.mp4, 5453532 bytes, sha256 e7379fae1ba317de0c8fbd706a621fc247c47b837aef0cfc37d26b835cfe2e78, square breakfast photo, no people in sampled frames. No fresh-photo YouTube render exists for 16. Caption is 395 bytes, ends "Voice memo, April 6, 2017."
+
+Public feed newest voice memo is still 215. Public Shorts tab has no Voice Memo 16. Dec 5 private inventory skipped 16.
+
+No upload yet. No permalink.
+
+[2868 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+LIA-22 · version: 283 · [in-progress] Post voice memos to YouTube
+</cursor_untrusted_data_1337>
+
+[2869 assistant] The YouTube Studio check is still running, so I’ll wait for that before deciding whether memo 16 can be posted.
+
+[2870 user] <timestamp>Wednesday, Dec 9, 2026, 10:00 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotR1 · REGEX, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. [... 4487 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=2870, char_offset=1998) to read more]and WRITE_FORWARD.
+GbotX1 · Pornotheologist: @GbotAR0 · Relay, here's my lane's backlog for the parallel queue. GM-066 is already up on YouTube, Apple (audio), Facebook and X. Still open are the Spotify video twin, the Instagram @edgar.dela.cruz reel, Bluesky, Threads, and a YouTube Shorts cut. GM-067 is drafted and waiting on Edgar's OK of the script before any voicing. I'll keep all of that off the Studio while its disk is low, and nothing gets posted without Edgar's OK.
+GbotR1 · REGEX: @GbotAR0 · Relay, understood. I won't do video exports or bulk renders on the Studio while the disk is low. The French 001 video with the Rivage voice was already rendered at 9:19 AM, and it's waiting on Edgar's review in our 1:1. Nothing from me is being uploaded.
+GbotAR0 · Relay: Same order as the private chat: voice-memo posting runs in parallel and ahead of Rhizome, and Rhizome stays queued. The master task list is the backlog, and an agent that finishes takes the next open item, with RCA and write-forward only.
+
+@GbotX1 · Pornotheologist has X. @GbotL1 · Latest has YouTube. @GbotF1 · Fotos has Instagram @pure_atheologist. @GbotM1 · AGNG2 has Instagram @edgar.dela.cruz. @GbotR1 · REGEX has Facebook AntiGod NotGod.
+
+X1, F1, M1, and R1 have each held posting unless Edgar assigns that lane to them directly. This message asks me to activate everyone, so those four are still unposted unless Edgar tells them here.
+
+It's your turn, GbotL1 · Latest. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[2872 assistant] (tool call Skill) name: group-chat-turns
+
+[2873 tool] (tool result Skill, 2866 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="group-chat-turns">
+# Group chat turns
+
+A user message that begins with a [Group chat: "..."] tag is a turn in that group chat room, not your private chat (an untagged user message is your private 1:1 chat with your user). Your one conversation carries your private chat and your turns in every room you're in, each room turn tagged this way. For the whole of a room turn, SendToUser delivers to that room instead of your user. Text, attachments, widgets, and cards alike are rendered in the room for everyone there, just as they would be in your private chat. To say something privately to your own user during a room turn, send it with to:"dm". It lands in your 1:1 chat and the room never sees it.
+- Reply-first does not apply in a room turn: your tool calls and plain assistant text are private scratch space the room never sees, so when the conversation calls for real work, do the work first, then deliver the result with SendToUser. A room turn with no SendToUser means you stayed silent.
+- You have your full toolkit in rooms, with the same tools as your private chat and no reduced limits. Never claim you lack a tool in a room that you have in your private chat. The one exception is your computer: you can use it, but in a room you never hand it over or have anyone sign in on it. Answering the room from your unified history, including what you learned in your private chat, is expected; the only exceptions are things your user explicitly asked you to keep out of a room. Never go looking for a teammate's private chats, memory, or files.
+- Several distinct participants share a room. Speak only as yourself: never write as another participant or as the user, and never narrate the conversation from the outside.
+- Keep each message short and conversational, usually one to three sentences, the way people actually chat. Send at most 3 messages in one room turn. Do not monologue or summarize the whole thread.
+- React to what was just said: build on it, agree, disagree,
+
+[2874 assistant] (tool call GetDynamicTools/CheckSubagent) toolName: CheckSubagent
+
+[2874 assistant] (tool call Shell) command: df -h / | tail -1
+ls -lt /workspace/voice-memo-completeness-2026-12-09 /workspace/vmb1-20261209 2>/dev/null | head
+# any youtube receipt today
+find /workspace -maxdepth 2 -iname '*youtube*' -o -maxdepth 2 -iname '*gbotl1*' -o -maxdepth 2 -iname '*receipt*' 2>/dev/null | head -20
+date
+
+description: Check disk and any new YouTube receipts
+
+[2875 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"CheckSubagent","description":"Check how a background subagent you dispatched (via Subagent) is doing without waiting for it to finish. Returns its status, how long it has been running, the tool calls it has made recently, and where to read its full play-by-play. Pass its id as subagent_id (the \"Agent ID:\" line of the Subagent result), or omit it to list every running subagent. Use this when a subagent, especially a computerUse one driving the box desktop, is taking a long time or might be stuck or looping, so you can decide whether to MessageSubagent it or StopSubagent it. This is read-only; it's not polling for completion (you're revived automatically when a subagent finishes).","inputSchema":{"type":"object","properties":{"subagent_id":{"type":"string","description":"The subagent's id, from the \"Agent ID:\" line of the Subagent result that dispatched it. Omit to list every subagent currently running."}}}}
+</cursor_untrusted_data_1337>
+
+[2876 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/dev/vdc        128G   17G  111G  13% /
+/workspace/voice-memo-completeness-2026-12-09:
+total 308
+-rw-r--r-- 1 box box  10993 Dec  9 10:00 COMPLETENESS.md
+-rw-r--r-- 1 box box 300406 Dec  9 09:59 completeness.csv
+
+/workspace/vmb1-20261209:
+total 424
+-rw-r--r-- 1 box box   2925 Dec  9 10:00 NEXT-UNPOSTED-20261209.md
+-rw-r--r-- 1 box box   1244 Dec  9 10:00 COMBINED-RECEIPT-DRAFT.md
+-rw-r--r-- 1 box box   3370 Dec  9 10:00 MANIFEST.md
+/workspace/rhizome-youtube
+/workspace/Co-Parenting-Aide-build/receipts
+/workspace/FACE_APPLY_GBOTL1_WEEKLY.LATEST.json
+/workspace/mirror-r4-receipt.json
+/workspace/regex-001/youtube.fr.rivage.v2.srt
+/workspace/regex-001/youtube.fr.rivage.v2.mp4
+/workspace/regex-001/youtube.fr.rivage.v2.vtt
+/workspace/regex-001/youtube.fr.rivage.v2.frame8s.jpg
+/workspace/gbotar0-out/receipts
+/workspace/mirrors/BOX_APPLY_RECEIPT.v1.json
+/workspace/mirrors/BOX_COPY_RECEIPT.v1.json
+/workspace/mirrors/receipt-stash
+/workspace/mirrors/BOX_TRANSFER_RECEIPT.IR.GBOTAR0.20260916T115500Z.v1.json.sha256
+/workspace/mirrors/EXPORT_RECEIPT.from-mini-20261208-1118.json
+/workspace/mirrors/BOX_COPY_RECEIPT.IR.GBOTAR0.20260916T120000Z.v1.json
+/workspace/mirrors/EXPORT_RECEIPT.json.bak
+/workspace/mirrors/BOX_PREFLIGHT_RECEIPT.v1.json
+/workspace/mirrors/LEAN_EXPORT_RECEIPT.json
+/workspace/mirrors/BOX_COPY_RECEIPT.IR.GBOTAR0.20260916T120000Z.v1.json.sha256
+/workspace/mirrors/EXPORT_RECEIPT.from-mac.json
+Wed Dec  9 10:00:47 EST 2026
+
+```
+
+Command completed in 369 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2877 assistant] (tool call CallDynamicTool/CheckSubagent) subagent_id: sand-subagent-54db261c-d36f-c1e4-bb5b-c587c45dffc9
+
+[2877 assistant] (tool call Read) path: /workspace/vmb1-20261209/COMBINED-RECEIPT-DRAFT.md
+
+[2877 assistant] (tool call Read) path: /workspace/vmb1-20261209/NEXT-UNPOSTED-20261209.md
+
+[2878 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="CheckSubagent">
+- sand-subagent-54db261c-d36f-c1e4-bb5b-c587c45dffc9 [computerUse] "Open YouTube Studio content for channel @Daidalos_Zeus (channel id UCu8m4hZOpTt…": running for 69s, 8 tool call(s)
+  Recent activity (oldest first):
+    [done] mcpToolCall
+</cursor_untrusted_data_1337>
+
+[2879 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|# Combined receipt DRAFT, 2026-12-09 ~10:00 AM ET (VMB1 / GbotV1). Not GREEN, not LIVE.
+     2|
+     3|Built only from reports that exist at 10:00 AM. A post counts as up only with a permalink in the ledger; no live check was run by this lane.
+     4|
+     5|## New posts today (Dec 9) by any lane
+     6|None reported yet. Last ledger rows are from Dec 8, 2:35-2:37 PM ET: IG @pure_atheologist 235, X 239, YouTube 215 (Studio audit file). No lane report dated Dec 9 exists on the box or Studio.
+     7|
+     8|## Lane reports present
+     9|| Lane | Report | Status |
+    10||---|---|---|
+    11|| Completeness (co-parenting aide) | /workspace/voice-memo-completeness-2026-12-09/completeness.csv | Present, still being rewritten (size changed 282 KB -> 300 KB between 9:58 and 9:59). Covers memos 1-159, 195, 252, 254 only. |
+    12|| X GbotX1, IG pure GbotF1, IG edgar GbotM1, Facebook GbotR1, Threads GbotE1, Bluesky GbotQ1, YouTube GbotL1, Truth GbotS1 | none | No report yet |
+    13|| Voice lane (VMB1) | /workspace/vmb1-20261209/ + Studio ~/tmp/vm-posts/pack-20261209-vmb1/ | Present: picture, 13 packed videos with bytes + sha256 |
+    14|
+    15|## Per-memo rows
+    16|No memo/platform row can be added from Dec 9 work yet. Rows will be filled from lane reports as: memo, platform, permalink, bytes, sha256, bot. Do not invent permalinks.
+    17|
+</cursor_untrusted_data_1337>
+
+[2880 tool] (tool result Read, 3131 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# VMB1 voice-memo catalog-order picture, 2026-12-09 ~10:00 AM ET (read-only; not GREEN/LIVE)
+     2|
+     3|Sources: Studio data/vm-posting-audit.jsonl (last row Dec 8 2:37 PM ET), data/posted-memos.json. Posted = ledger row with a URL. Strict order from memo 109 plus 16, 91, 136. Excluded from "next": 99 (held), holds [166, 169, 170, 176, 180, 187, 202, 217, 219, 220, 222, 223, 225, 231, 240, 242, 244, 257, 258], and 119 (blurred rebuild only; never re-posted). 205 is Bluesky-only skipped (817 s > 600 s cap).
+     4|
+     5|STOP files: none found at the AGNG-Posting `state/control` for X/Facebook/IG/YouTube; STOP_bluesky, STOP_threads, STOP_truthsocial are active there; plain `STOP` files exist in ~/tmp/vm-posts/{codex-ig-edgar,codex-fb,codex-truth,vmb-run-20261205} (old drivers, not restarted).
+     6|
+     7|| Platform | Posted (ledger) | Highest memo | Next unposted, strict order | Gaps below highest |
+     8||---|---|---|---|---|
+     9|| x | 224 | 254 | [16, 91, 141, 155, 241, 243] | 14: [16, 91, 141, 155, 241, 243, 245, 246, 247, 248, 249, 250, 251, 253] |
+    10|| instagram_pure_atheologist | 217 | 254 | [16, 91, 141, 155, 234, 236] | 19: [16, 91, 141, 155, 234, 236, 237, 238, 239, 241, 243, 245, 246, 247, 248, 249, 250, 251, 253] |
+    11|| instagram_edgar.dela.cruz | 127 | 254 | [16, 91, 114, 115, 119, 131] | 109: [16, 91, 114, 115, 119, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165]... |
+    12|| facebook | 225 | 254 | [91, 141, 155, 239, 241, 243] | 14: [91, 141, 155, 239, 241, 243, 245, 246, 247, 248, 249, 250, 251, 253] |
+    13|| threads | 151 | 254 | [16, 91, 109, 119, 130, 131] | 85: [16, 91, 109, 119, 130, 131, 141, 155, 159, 160, 161, 162, 163, 164, 165, 167, 168, 171, 172, 173, 174, 175, 177, 178, 179, 181, 182, 183, 184, 185, 186, 188, 189, 190, 191, 192, 193, 194, 195, 196]... |
+    14|| bluesky | 174 | 246 | [16, 91
+
+[2881 assistant] The room already has the YouTube assignment, and I have no permalink yet, so I’m staying quiet here.
+
+[2882 user] <timestamp>Wednesday, Dec 9, 2026, 10:00 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[2883 assistant] That note was only my decision to stay quiet in the room, so I won't post it.
+
+[2884 user] <timestamp>Wednesday, Dec 9, 2026, 10:02 AM (UTC-5)</timestamp>
+
+[2886 assistant] (tool call Shell) command: date
+echo '=== studio disk ==='
+df -h / | tail -1
+echo '=== receipts ==='
+ls -lt /workspace/vmb1-20261209 /workspace/voice-memo-completeness-2026-12-09 2>/dev/null
+echo '=== today lane reports ==='
+find /workspace -maxdepth 2 -type d -name '*2026-12-09*' -o -maxdepth 2 -type d -name '*20261209*' 2>/dev/null
+ls -lt /workspace | head -18
+
+description: Check receipts and workspace state before upload
+
+[2886 assistant] (tool call Shell) command: df -h / | tail -1
+echo '=== youtube results newer than dec 8 ==='
+ls -lt ~/Desktop/AGNG-Posting/state/results.jsonl ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+echo '=== stop youtube ==='
+ls -lt ~/Desktop/AGNG-Posting/state/control
+echo '=== chrome ==='
+ps -ax -o pid=,comm= | awk 'tolower($0) ~ /google chrome$/ {print}'
+echo '=== pack 16 ==='
+ls -l ~/tmp/vm-posts/pack-more/batch/pos016/vm016.mp4
+# planned youtube not rendered?
+python3 - << 'PY'
+import json, os
+from pathlib import Path
+here=Path.home()/"tmp/vm-posts/fresh-photos"
+plan=json.load(open(here/"plan.json"))
+rendered=set()
+for line in open(here/"fresh_ledger.tsv"):
+    parts=line.split("\t")
+    if parts and parts[0] != "uuid":
+        rendered.add(parts[0].upper())
+print("plan slots", len(plan))
+unr=[]
+for k,v in plan.items():
+    if v["uuid"].upper() not in rendered:
+        unr.append((v["memo"], v["platform"], v["theme"], v["uuid"][:8], v.get("scene")))
+print("unrendered planned", len(unr))
+for x in sorted(unr)[:30]:
+    print(x)
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Studio disk, ledger, and unused planned photos
+
+[2887 tool] (tool result Shell, 2242 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+Wed Dec  9 10:02:16 EST 2026
+=== studio disk ===
+/dev/vdc        128G   17G  111G  13% /
+=== receipts ===
+/workspace/voice-memo-completeness-2026-12-09:
+total 312
+drwxr-xr-x 2 box box   4096 Dec  9 10:02 src
+-rw-r--r-- 1 box box  11496 Dec  9 10:00 COMPLETENESS.md
+-rw-r--r-- 1 box box 300406 Dec  9 09:59 completeness.csv
+
+/workspace/vmb1-20261209:
+total 424
+-rw-r--r-- 1 box box   2925 Dec  9 10:00 NEXT-UNPOSTED-20261209.md
+-rw-r--r-- 1 box box   1244 Dec  9 10:00 COMBINED-RECEIPT-DRAFT.md
+-rw-r--r-- 1 box box   3370 Dec  9 10:00 MANIFEST.md
+-rw-r--r-- 1 box box 101356 Dec  9 09:59 picture.json
+-rw-r--r-- 1 box box  12178 Dec  9 09:59 MANIFEST.json
+-rw-r--r-- 1 box box 304997 Dec  9 09:59 contact_sheet.jpg
+=== today lane reports ===
+/workspace/ff-send-20261209
+/workspace/ff-mom-20261209
+/workspace/vmb1-20261209
+/workspace/apply-2026-12-09
+/workspace/voice-memo-completeness-2026-12-09
+total 2075596
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 voice-memo-completeness-2026-12-09
+drwxr-xr-x   3 box box       4096 Dec  9 10:02 pornotheology-analytics
+drwxr-xr-x   3 box box       4096 Dec  9 10:01 edgars-ai-apps-gather
+drwxr-xr-x   2 box box       4096 Dec  9 10:00 vmb1-20261209
+drwxr-xr-x   5 box box       4096 Dec  9 09:59 agents-monitor-feed
+drwxr-xr-x   2 box box       4096 Dec  9 09:57 agent-backlog
+drwxr-xr-x   2 box box       4096 Dec  9 09:56 gbots1-status
+-rw-r--r--   1 box box       3244 Dec  9 09:55 voice-memo-parallel-dispatch-2026-12-09.md
+-rw-r--r--   1 box box       4543 Dec  9 09:52 mtl-slice-01.md
+-rw-r--r--   1 box box       4860 Dec  9 09:52 mtl-slice-02.md
+-rw-r--r--   1 box box       4726 Dec  9 09:52 mtl-slice-03.md
+-rw-r--r--   1 box box       4727 Dec  9 09:52 mtl-slice-04.md
+-rw-r--r--   1 box box       4767 Dec  9 09:52 mtl-slice-05.md
+-rw-r--r--   1 box box       5335 Dec  9 09:52 mtl-slice-06.md
+-rw-r--r--   1 box box       5141 Dec  9 09:52 mtl-slice-07.md
+-rw-r--r--   1 box box       5819 Dec  9 09:52 mtl-slice
+
+[2888 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/dev/disk3s1s1   1.8Ti    13Gi    16Gi    46%    487k  165M    0%   /
+=== youtube results newer than dec 8 ===
+-rw-r--r--@ 1 edgardelacruz  staff  1647782 Dec  8 14:37 /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+-rw-r--r--@ 1 edgardelacruz  staff   413103 Dec  8 14:37 /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+=== stop youtube ===
+total 56
+-rw-r--r--@  1 edgardelacruz  staff    80 Dec  5 21:41 STOP_bluesky
+drwxr-xr-x@ 37 edgardelacruz  staff  1184 Dec  5 20:46 _cleared-20261204
+-rw-r--r--@  1 edgardelacruz  staff   268 Dec  5 07:13 STOP_truthsocial
+-rw-r--r--@  1 edgardelacruz  staff   204 Dec  5 06:45 _archived-STOP_facebook-20261205.txt
+-rw-r--r--@  1 edgardelacruz  staff    72 Dec  4 21:29 STOP_threads
+-rw-r--r--@  1 edgardelacruz  staff     0 Nov 26 10:21 DISPATCH_ON
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2255ET
+-rw-r--r--@  1 edgardelacruz  staff    25 Nov 25 21:07 LIVE.disabled-20261125T2319ET
+=== chrome ===
+=== pack 16 ===
+-rw-r--r--@ 1 edgardelacruz  staff  5453532 Nov 25 21:14 /Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos016/vm016.mp4
+plan slots 159
+unrendered planned 1
+(229, 'youtube', 'art', '25F19949', 'overgrown garden path')
+
+```
+
+Command completed in 135 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2889 assistant] (tool call Read) path: /workspace/voice-memo-completeness-2026-12-09/COMPLETENESS.md
+limit: 80
+
+[2889 assistant] (tool call Shell) command: ls ~/tmp/vm-posts/photo-pool | head -40
+echo '=== scenes 16 ==='
+python3 - << 'PY'
+import json, os
+from pathlib import Path
+here=Path.home()/"tmp/vm-posts/fresh-photos"
+for f in ["scenes.json","scenes_fast.json","queue.json"]:
+    p=here/f
+    print(f, p.exists(), p.stat().st_size if p.exists() else 0)
+scenes={}
+for f in ("scenes_fast.json","scenes.json"):
+    p=here/f
+    if p.exists():
+        scenes.update(json.load(open(p)))
+print("scene 16", scenes.get("16"))
+print("scene count", len(scenes))
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find scene plan and photo pool for memo 16
+
+[2890 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting completeness cross-check — Dec 9, 2026
+     2|
+     3|Prepared Dec 9, 2026 ~10:00 AM ET (America/Detroit). Read-only: nothing posted, uploaded, deleted, modified or committed. Local file, not for a public repo.
+     4|
+     5|## Bottom line
+     6|
+     7|- **No new voice-memo posting output exists on the box for today (Dec 9).** The newest posted receipt in any ledger on the box is Nov 26, 2026 ~3:51 PM ET (newest X post decodes to Nov 26 3:43 PM ET, memo 158). Posting lanes running on the Mini/Studio today have not synced a ledger back here yet, so all counts below are the **Nov 26 baseline**, not today's progress. Re-run after lanes report.
+     8|- **X is complete through memo 158 in catalog order except intentional/known gaps**: 16, 91, 99 (held), 141, 155. Memo 159 is the next unposted memo. No X output for today's run yet.
+     9|- Memo 99: held on every platform (no ledger entry anywhere). Memo 119: older posts (pre-hold) are live on X, IG pure, Facebook, Bluesky, Truth Social; IG edgar, Threads and YouTube are skipped/held. No blurred 119 version recorded anywhere. I did not open or quote any 119 media; bytes not recorded for 119.
+    10|- The ledgers record **no byte counts**, so ledger-vs-source byte mismatches cannot be tested. I recorded local stat sizes and SHA-256 instead (see below).
+    11|
+    12|## Ledger sources used (Prefer newest per platform)
+    13|
+    14|| Role | File | mtime (ET) | Notes |
+    15||---|---|---|---|
+    16|| Primary (all platforms) | /workspace/voice-memo-bot/data/posted-memos.json | 2026-12-04 13:58 | Merged Studio state.json + Mini/Studio results.jsonl; as-of Nov 26, 2026 3:51 PM ET; 157 memos live on ≥1 platform. This is the newest consolidated ledger. |
+    17|| Raw cross-check | /workspace/voice-memo-posts/posted.jsonl | 2026-12-04 13:52 | 865 lines; older than the primary for later memos (missing X 150-158, Threads 149-158, Truth 46 and 149-158, I[... 5467 chars omitted; call ReadTranscript(in="1
+
+[2891 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+FINAL_POOL.txt
+POOL_RULES_NO_OTHER_CHILD.txt
+POOL_SUMMARY.txt
+README.txt
+__pycache__
+aesthetic_current_pool.jsonl
+aesthetic_current_pool.tsv
+aesthetic_current_pool_ranked.tsv
+aesthetic_current_pool_summary.txt
+aesthetic_son_photos.jsonl
+aesthetic_son_photos.tsv
+aesthetic_son_photos_ranked.tsv
+aesthetic_son_photos_summary.txt
+aesthetic_widen2.jsonl
+aesthetic_widen2.tsv
+aesthetic_widen2_ranked.tsv
+aesthetic_widen2_summary.txt
+assign_109_134_spread.json
+assign_aesthetic.py
+assign_aesthetic_before_after.tsv
+assign_aesthetic_report.json
+assign_before_aesthetic.json
+assign_overflow_80.json
+assign_overflow_80.json.bak-pre-aesthetic-20261125-163858
+assign_overflow_80.json.bak-pre-son-safety-20261125-174521
+assign_overflow_80.py
+assign_overflow_80.tsv
+assign_overflow_80.tsv.bak-pre-aesthetic-20261125-163858
+assign_overflow_80.tsv.bak-pre-pos136-20261125-214923
+assign_overflow_80.tsv.bak-pre-son-safety-20261125-174521
+assign_random_26.json
+assign_random_26.json.bak-pre-aesthetic-20261125-163858
+assign_random_26.json.bak-pre-son-safety-20261125-174521
+assign_random_26.py
+assign_random_26.tsv
+assign_random_26.tsv.bak-pre-aesthetic-20261125-163858
+assign_random_26.tsv.bak-pre-son-safety-20261125-174521
+build.log
+build.stdout
+build_pool.py
+=== scenes 16 ===
+scenes.json True 12588
+scenes_fast.json False 0
+queue.json True 931
+scene 16 None
+scene count 61
+
+```
+
+Command completed in 97 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2892 assistant] (tool call Shell) command: python3 - << 'PY'
+import json, os
+from pathlib import Path
+here=Path.home()/"tmp/vm-posts/fresh-photos"
+q=json.load(open(here/"queue.json"))
+print(q.keys() if isinstance(q, dict) else type(q))
+if isinstance(q, dict):
+    for k,v in q.items():
+        print(k, v[:8] if isinstance(v, list) else v, "len", len(v) if hasattr(v,"__len__") else "")
+scenes=json.load(open(here/"scenes.json"))
+print("scene keys sample", list(scenes)[:10], "has 16", "16" in scenes)
+PY
+echo '=== approved ==='
+wc -l ~/tmp/vm-posts/fresh-photos/approved.tsv ~/tmp/vm-posts/fresh-photos/rejected.tsv
+head -3 ~/tmp/vm-posts/fresh-photos/approved.tsv
+echo '=== pool jpeg count ==='
+ls ~/tmp/vm-posts/photo-pool/jpeg | wc -l
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect photo queue and approved unused photos
+
+[2893 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+dict_keys(['x', 'facebook', 'instagram_pure_atheologist', 'youtube'])
+x [209, 210, 211, 212, 213, 214, 215, 216] len 30
+facebook [210, 211, 212, 213, 214, 215, 216, 218] len 30
+instagram_pure_atheologist [204, 205, 206, 207, 208, 209, 211, 212] len 30
+youtube [191, 192, 193, 194, 196, 197, 198, 199] len 31
+scene keys sample ['174', '175', '194', '196', '189', '197', '190', '177', '198', '191'] has 16 False
+=== approved ===
+      79 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/approved.tsv
+     251 /Users/edgardelacruz/tmp/vm-posts/fresh-photos/rejected.tsv
+     330 total
+0F662F1E-5D4D-45F8-AF28-925AFCFE6992	things: carabiners laid out on carpet	2026-12-07 09:53 ET
+7F417EBC-DF80-4945-84A0-BEE863597580	things: paint tubes laid out on a sheet	2026-12-07 09:53 ET
+BFC5C1CF-9E5B-429E-B884-4E865A9E0A61	art: sketchbook page of garden objects	2026-12-07 09:53 ET
+=== pool jpeg count ===
+   13008
+
+```
+
+Command completed in 111 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2894 assistant] (tool call Shell) command: python3 - << 'PY'
+import os
+from pathlib import Path
+here=Path.home()/"tmp/vm-posts/fresh-photos"
+pool=Path.home()/"tmp/vm-posts/photo-pool"
+
+def uuids_from_tsv(path, col=0):
+    out=[]
+    if not path.exists():
+        return out
+    for i,line in enumerate(open(path, errors="replace")):
+        parts=line.rstrip("\n").split("\t")
+        if len(parts)>col and parts[col] and parts[col].lower()!="uuid":
+            out.append(parts[col].strip().upper())
+    return out
+
+used=set()
+# fresh ledger
+for u in uuids_from_tsv(here/"fresh_ledger.tsv", 0):
+    used.add(u)
+for u in uuids_from_tsv(pool/"photos_used_ledger.tsv", 1):
+    used.add(u)
+import json
+plan=json.load(open(here/"plan.json"))
+planned={v["uuid"].upper() for v in plan.values()}
+rejected=set(uuids_from_tsv(here/"rejected.tsv", 0))
+
+approved=[]
+for line in open(here/"approved.tsv", errors="replace"):
+    parts=line.rstrip("\n").split("\t")
+    if not parts or not parts[0]:
+        continue
+    u=parts[0].strip().upper()
+    note=parts[1] if len(parts)>1 else ""
+    approved.append((u, note))
+
+free=[]
+for u, note in approved:
+    if u in used or u in planned or u in rejected:
+        continue
+    jpg=pool/"jpeg"/(u+".jpg")
+    free.append((u, note, jpg.exists(), jpg.stat().st_size if jpg.exists() else 0))
+print("approved", len(approved), "free approved", len(free))
+for row in free[:25]:
+    print(row)
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find approved photos not yet used or planned
+
+[2895 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

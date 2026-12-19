@@ -1,0 +1,6 @@
+sel=set(l.rstrip('\n').split('\t')[1] for l in open('selected.tsv'))
+re_=set(l.rstrip('\n') for l in open('readd_fp.txt'))
+out=set(l.rstrip('\n') for l in open('kept_out_tokens.txt'))
+print('selected',len(sel),'readd in selected',len(re_&sel),'kept-out in selected',len(out&sel), 'sand-secrets', '/home/box/.config/Grok Bot/sand-secrets.json' in sel)
+d=sum(int(l.split('\t')[0]) for l in open('selected.tsv'))
+print('selected GiB', round(d/2**30,3))

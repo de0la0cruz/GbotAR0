@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:owner:cur0-three-root-handshake-custody-audit-green:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentClass", "status", "auditId", "runId", "readOnly", "auditLiveEffectCount", "accountableRoot", "programEpochId", "programEpochState", "liveHandshakeCount", "liveCustodyTransferCount", "formalDagTransitionCommitCount", "finalAtomicTransactionId", "auditTimeGlobalReadbackSha256", "pairRows", "rootChildInheritanceConformance", "futureTaskCustodyModulationAdmitted", "rawSecretCount", "auditedAtUtc"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "documentClass": {"const": "OWNER_CUR0_THREE_ROOT_HANDSHAKE_CUSTODY_AUDIT"},
+    "status": {"const": "OWNER_AUDIT_GREEN_BOTH_ENDS_CURRENT"},
+    "auditId": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "readOnly": {"const": true},
+    "auditLiveEffectCount": {"const": 0},
+    "accountableRoot": {"const": "CUR0"},
+    "programEpochId": {"type": "string", "minLength": 1},
+    "programEpochState": {"const": "CURRENT_LIVE"},
+    "liveHandshakeCount": {"const": 3},
+    "liveCustodyTransferCount": {"const": 3},
+    "formalDagTransitionCommitCount": {"const": 1},
+    "finalAtomicTransactionId": {"type": "string", "minLength": 1},
+    "auditTimeGlobalReadbackSha256": {"$ref": "#/$defs/sha"},
+    "pairRows": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {"$ref": "#/$defs/cur0A0"},
+        {"$ref": "#/$defs/cur0C0"},
+        {"$ref": "#/$defs/cur0G0"}
+      ],
+      "items": false
+    },
+    "rootChildInheritanceConformance": {"const": "PASS_ZERO_NEW_ROOT_OR_CUSTODY"},
+    "futureTaskCustodyModulationAdmitted": {"const": true},
+    "rawSecretCount": {"const": 0},
+    "auditedAtUtc": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootId", "authenticated", "simulated", "handshakeState", "rootHandshakeSubjectSha256", "custodyAllocationState", "rootCustodyAllocationSubjectSha256", "programEpochId", "programEpochGeneration", "rootGeneration", "rootFenceSha256", "finalAtomicTransactionId", "stateBackendRevision", "readbackEventId", "readbackSha256", "currentAtAuditTime"],
+      "properties": {
+        "rootId": {"enum": ["CUR0", "A0", "C0", "G0"]},
+        "authenticated": {"const": true},
+        "simulated": {"const": false},
+        "handshakeState": {"const": "CURRENT_LIVE"},
+        "rootHandshakeSubjectSha256": {"$ref": "#/$defs/sha"},
+        "custodyAllocationState": {"const": "CURRENT_LIVE"},
+        "rootCustodyAllocationSubjectSha256": {"$ref": "#/$defs/sha"},
+        "programEpochId": {"type": "string", "minLength": 1},
+        "programEpochGeneration": {"type": ["string", "integer"]},
+        "rootGeneration": {"type": ["string", "integer"]},
+        "rootFenceSha256": {"$ref": "#/$defs/sha"},
+        "finalAtomicTransactionId": {"type": "string", "minLength": 1},
+        "stateBackendRevision": {"type": ["string", "integer"]},
+        "readbackEventId": {"type": "string", "minLength": 1},
+        "readbackSha256": {"$ref": "#/$defs/sha"},
+        "currentAtAuditTime": {"const": true}
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootId", "authenticated", "recusedNonparty", "verdict", "attestationSha256"],
+      "properties": {
+        "rootId": {"enum": ["A0", "C0"]},
+        "authenticated": {"const": true},
+        "recusedNonparty": {"const": true},
+        "verdict": {"const": "VERIFIED_CURRENT_MATCH"},
+        "attestationSha256": {"$ref": "#/$defs/sha"}
+      }
+    },
+    "pairBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonicalRootPair", "partyRoots", "cur0Endpoint", "counterpartyEndpoint", "independentVerifier", "handshakeSubjectEquality", "custodySubjectEquality", "epochGenerationFenceEquality", "currentAtAuditTime", "verdict"],
+      "properties": {
+        "canonicalRootPair": {"enum": ["CUR0_A0", "CUR0_C0", "CUR0_G0"]},
+        "partyRoots": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"enum": ["CUR0", "A0", "C0", "G0"]}},
+        "cur0Endpoint": {"$ref": "#/$defs/endpoint"},
+        "counterpartyEndpoint": {"$ref": "#/$defs/endpoint"},
+        "independentVerifier": {"$ref": "#/$defs/verifier"},
+        "handshakeSubjectEquality": {"const": true},
+        "custodySubjectEquality": {"const": true},
+        "epochGenerationFenceEquality": {"const": true},
+        "currentAtAuditTime": {"const": true},
+        "verdict": {"const": "GREEN_BOTH_ENDS_CURRENT"}
+      }
+    },
+    "cur0A0": {"allOf": [{"$ref": "#/$defs/pairBase"}, {"properties": {"canonicalRootPair": {"const": "CUR0_A0"}, "partyRoots": {"const": ["CUR0", "A0"]}, "cur0Endpoint": {"allOf": [{"$ref": "#/$defs/endpoint"}, {"properties": {"rootId": {"const": "CUR0"}}}]}, "counterpartyEndpoint": {"allOf": [{"$ref": "#/$defs/endpoint"}, {"properties": {"rootId": {"const": "A0"}}}]}, "independentVerifier": {"allOf": [{"$ref": "#/$defs/verifier"}, {"properties": {"rootId": {"const": "C0"}}}]}}}]},
+    "cur0C0": {"allOf": [{"$ref": "#/$defs/pairBase"}, {"properties": {"canonicalRootPair": {"const": "CUR0_C0"}, "partyRoots": {"const": ["CUR0", "C0"]}, "cur0Endpoint": {"allOf": [{"$ref": "#/$defs/endpoint"}, {"properties": {"rootId": {"const": "CUR0"}}}]}, "counterpartyEndpoint": {"allOf": [{"$ref": "#/$defs/endpoint"}, {"properties": {"rootId": {"const": "C0"}}}]}, "independentVerifier": {"allOf": [{"$ref": "#/$defs/verifier"}, {"properties": {"rootId": {"const": "A0"}}}]}}}]},
+    "cur0G0": {"allOf": [{"$ref": "#/$defs/pairBase"}, {"properties": {"canonicalRootPair": {"const": "CUR0_G0"}, "partyRoots": {"const": ["CUR0", "G0"]}, "cur0Endpoint": {"allOf": [{"$ref": "#/$defs/endpoint"}, {"properties": {"rootId": {"const": "CUR0"}}}]}, "counterpartyEndpoint": {"allOf": [{"$ref": "#/$defs/endpoint"}, {"properties": {"rootId": {"const": "G0"}}}]}, "independentVerifier": {"allOf": [{"$ref": "#/$defs/verifier"}, {"properties": {"rootId": {"const": "A0"}}}]}}}]}
+  }
+}

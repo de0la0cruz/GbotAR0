@@ -1,0 +1,7 @@
+<header class="hero"><div class="eyebrow">Follow the journal</div><h1>Read on<br>your own terms.</h1><p class="lede">New notes in your feed reader.</p></header><div class="reading">{% if settings.reading_blog != blank %}{% assign feed_url = settings.reading_blog.url | append: '.atom' | prepend: request.origin %}<div class="feed-box"><p><code>{{ feed_url | escape }}</code></p><button type="button" data-copy-feed="{{ feed_url | escape }}">Copy feed address</button><p class="small" data-copy-status aria-live="polite"></p><a href="{{ feed_url }}">Open the feed →</a></div>{% else %}<p>The journal feed will be available when the blog is connected.</p>{% endif %}{{ page.content }}</div>
+{% schema %}
+{
+  "name": "Subscribe by RSS",
+  "settings": []
+}
+{% endschema %}

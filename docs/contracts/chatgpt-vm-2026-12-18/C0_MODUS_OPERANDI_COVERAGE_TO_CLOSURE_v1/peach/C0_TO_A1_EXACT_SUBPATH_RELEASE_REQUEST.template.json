@@ -1,0 +1,96 @@
+{
+  "schema": "AGNG_C0_TO_A1_OFFER.v2",
+  "packet_id": "FILL_CREATE_ONCE",
+  "packet_type": "EXACT_SUBPATH_RELEASE_REQUEST",
+  "correlation_id": "FILL_UUID",
+  "semantic_idempotency_key": "sha256(EXACT_SUBPATH_RELEASE_REQUEST|resource_id|controller_epoch|lease_id|fence_token_hash|scope_digest|recipient_instance_epoch)",
+  "issuer": {
+    "role": "C0_CODEX_MAIN_OPERATIVE_ROOT",
+    "instance_epoch": "FILL_EXACT"
+  },
+  "recipient": {
+    "role": "A1.UI_BUILDER",
+    "instance_epoch": "FILL_EXACT_CURRENT_OR_DO_NOT_DELIVER"
+  },
+  "workflow_sha256": "FILL_FINAL_WORKFLOW_SHA256",
+  "controlling_authority_digest_or_NONE": "FILL_EXACT_ADMITTED_CONTROLLER_ORDER_DIGEST",
+  "controller_context_or_NONE": {
+    "controller_record_digest": "FILL_EXACT",
+    "controller_epoch": "FILL_EXACT",
+    "lease_id": "FILL_EXACT",
+    "fence_token_hash": "FILL_HASH_ONLY",
+    "custody_revision": "FILL_EXACT"
+  },
+  "acceptance_state": "PENDING_A1",
+  "purpose": "Request an authoritative checkpoint and release-or-rejection disposition for exact paths before a separately authorized integrator claim.",
+  "source_base_or_NONE": {
+    "worktree_realpath": "FILL_EXACT",
+    "ref": "FILL_EXACT_OR_DETACHED",
+    "head": "FILL_FULL_OID",
+    "tree": "FILL_FULL_TREE",
+    "index_digest": "FILL_EXACT",
+    "dirty_state_digest": "FILL_EXACT",
+    "interface_epoch_digest": "FILL_EXACT"
+  },
+  "resource": {
+    "resource_id": "FILL",
+    "scope_digest": "FILL",
+    "paths": []
+  },
+  "preconditions": [
+    "the exact current A1 controller/lease/fence tuple is bound",
+    "the requested scope overlaps a separately authorized future integrator need",
+    "no transfer is inferred from this packet",
+    "Branch B zero-session interval is not selected"
+  ],
+  "authority_created_by_offer": {
+    "source_mutations": 0,
+    "controller_transfer": 0,
+    "new_lease_or_fence": 0
+  },
+  "preexisting_active_operation_may_finish": true,
+  "writable_scope": [],
+  "read_only_scope": [
+    "current A1 claim, lease, fence, worktree, index, and affected paths"
+  ],
+  "allowed_operations": [
+    "finish only the already-authorized in-flight atomic source operation, if any",
+    "checkpoint and release known-safe custody",
+    "retain unknown-effect quarantine",
+    "reject with exact collision evidence"
+  ],
+  "forbidden_operations": [
+    "C0 claiming paths from the message",
+    "silent transfer",
+    "discarding or resetting A1 work",
+    "new source work",
+    "Netlify or blockchain effect"
+  ],
+  "effect_budget": {
+    "new_source_operations_authorized": 0,
+    "provider_mutations": 0,
+    "deploy_creations": 0,
+    "git_pushes": 0,
+    "blockchain_effects": 0
+  },
+  "terminal_predicate": "transport accepted or rejected; downstream receipt binds actual effects, final source state, and RELEASED or UNKNOWN_QUARANTINED disposition",
+  "receipt_schema": {
+    "transport_acceptance": "AGNG_A1_RECEIVER_PEACH_ACCEPTANCE_RECEIPT.v1",
+    "transport_rejection": "AGNG_A1_PACKET_REJECTION_RECEIPT.v1",
+    "downstream_action": "AGNG_A1_DOWNSTREAM_ACTION_RECEIPT.v1 with authority_origin=PREEXISTING_LEASE|NONE and actual counters"
+  },
+  "receipt_destination": {
+    "durable_ledger": "FILL_CANONICAL_DURABLE_RECEIPT_PATH",
+    "optional_inbox_mirror": "FILL_OR_NONE"
+  },
+  "delivery_guard": {
+    "branch_b_selected": false,
+    "a1_delivery_session_authorized": true,
+    "recipient_instance_epoch_must_match": true,
+    "controller_record_digest_must_match": true,
+    "if_false": "DO_NOT_DELIVER_OR_WAKE; retain PENDING and do not infer release"
+  },
+  "created_at": "FILL_UTC",
+  "expires_at": "FILL_UTC",
+  "supersedes": []
+}

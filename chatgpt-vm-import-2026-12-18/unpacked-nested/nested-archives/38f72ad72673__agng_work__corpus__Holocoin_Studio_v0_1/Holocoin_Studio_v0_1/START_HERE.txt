@@ -1,0 +1,95 @@
+HOLOCOIN / STUDIO EDITION
+Version 0.1.0 · Prepared 2026-10-30
+LOCAL SINGLE-OPERATOR DEMO — NO MONETARY VALUE
+
+WHAT WAS BUILT
+A local hash-linked ledger with a holographic-inspired screen interface, a block
+explorer, integer demo transfers, document fingerprint receipts, full-chain
+verification, JSON export, checkpoint comparison, and a stop control.
+
+This is the first software prototype for the Holocoin concept, not the earlier
+proposed optical/quantum consensus system. It is not a public cryptocurrency,
+Bitcoin asset, signed-wallet system, investment product, or distributed network.
+No funds can enter or leave it. No model, AI provider, quantum hardware, optical
+hardware, satellite service, or network peer is contacted.
+
+STUDIO ONLY
+Nothing was installed or launched on your Studio or Mini from this session.
+The Studio browser connection was unavailable. No verified remote executor was
+returned by connector discovery. The supplied launcher is restricted to a Mac
+whose system_profiler hardware name is exactly "Mac Studio". It refuses a Mini,
+an unknown model, or a non-macOS host before creating application data.
+This guard is a host-selection precaution, not cryptographic remote attestation.
+
+LAUNCH ON THE STUDIO
+1. Extract Holocoin_Studio_v0_1.zip into a NEW application folder outside SOURCE.
+   Keep the AGNG Magic application unchanged. This is a sibling prototype.
+2. With Python 3.10 or later installed, open Terminal in the extracted folder:
+       python3 studio.py
+   No pip or npm installation is required. Python must include sqlite3.
+   Start_Holocoin_Studio.command is an optional equivalent convenience launcher.
+   Do not disable operating-system security protections to run this prototype.
+3. The launcher checks the machine, starts a loopback-only local server, and opens
+   a browser with a short-lived session capability. It is not printed in logs.
+4. Choose "Initialize 1,000 demo units". The three local accounts are Studio,
+   Workshop, and Commons; initially Studio holds all 1,000 units.
+5. Make a small demo transfer. Inspect the new block and its previous-block hash.
+6. Fingerprint a NON-SENSITIVE test file. Only its SHA-256 digest, byte length,
+   your optional label, and descriptive class are recorded. File contents and
+   filename are not sent automatically. Maximum file size: 25 MiB.
+7. Custody provides verification, ledger/checkpoint export, and export inspection.
+8. Use "Stop local node" or Control-C in Terminal. Closing a browser tab alone
+   does not stop the backend. Committed data remains saved.
+
+A browser refresh loses the in-memory session capability. Restart the launcher
+to obtain a new authorized window. The capability is local-process access, not a
+wallet key, user account, or proof of ownership of the simulated accounts.
+
+LOCAL STORAGE
+~/Library/Application Support/AGNG/Holocoin-local-demo-v0.1/ledger.sqlite3
+The launcher requests directory mode 0700 and database mode 0600. These controls
+do NOT provide encryption. The ledger and JSON exports are PLAINTEXT. Do not put
+passwords, personal identifiers, private journal text, or other sensitive data
+in memos or labels. No private corpus or recovery key is bundled with this app.
+No existing archive or SOURCE files are read, changed, or copied automatically.
+
+GUARANTEES AND LIMITS
+- One local operator can act for all three demo accounts. There are NO digital
+  transaction signatures, peer validators, proof-of-work, proof-of-stake, or
+  Proof-of-Coherence implementation. No mining reward or additional mint exists.
+- Each event has a domain-separated SHA-256 fingerprint. Each block includes a
+  Merkle root and the previous block's digest. Up to eight events per block.
+- Every append revalidates the chain, replays balances and nonces, and commits
+  atomically to SQLite. Positive integer amounts only; total supply stays 1,000.
+- Request IDs support idempotent replay of the same payload. Reusing an ID for
+  a different payload, overspending, invalid nonces, and corrupted records fail.
+- Hashing is NOT encryption. Local hashes alone do NOT defeat a malicious local
+  operator who rewrites all blocks and recomputes hashes, or deletes the database.
+  An independently preserved checkpoint can expose a differing earlier history
+  or truncation relative to that checkpoint; it is not a trusted timestamp,
+  signature, external audit, proof of truth, or canonical admission.
+- The UI shows the last 80 blocks; full verification/export covers all stored
+  blocks. The prototype stops new appends at 1,000 blocks. This is a resource
+  bound, not a claim of infinite capacity or scaling performance.
+- Exports are not imported into the active database. The audit tool verifies
+  their structure without replacing local state. There is no automatic restore.
+- A supplied file hash does not establish rights, authorship, relevance, review,
+  or acceptance. Descriptive evidence labels are not source-admission decisions.
+
+OFFLINE EXPORT CHECK
+       python3 verify_export.py /path/to/holocoin-ledger.json
+       python3 verify_export.py /path/to/holocoin-ledger.json --checkpoint /path/to/holocoin-checkpoint.json
+Keep an authentic checkpoint separately from the ledger it checks. Never claim
+that a newly computed checkpoint independently proves the history that made it.
+
+TESTING / DELIVERY
+See TEST_REPORT.json and HANDOFF.txt. 48 Python ledger/HTTP/device-fixture tests
+and 18 in-memory Chromium UI checks passed. Native browser navigation was blocked
+by this environment's policy. UI tests used a Python HTTP bridge, a SHA-256 test
+double where required, and intercepted downloads. They are not native browser
+end-to-end acceptance. Actual Studio/macOS/Safari tests remain NOT_TESTED.
+No independent security audit, iCloud delivery, Mini execution, GitTree action,
+S13/S26 execution, provider-rotation change, or canonical promotion occurred.
+
+The plain ZIP contains code, documentation, and tests only. It is not encrypted
+and contains no live ledger, private source archive, credentials, or recovery key.

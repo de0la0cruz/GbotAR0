@@ -1,0 +1,48 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:agng:rhizomic:relay-intent:v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schemaVersion","documentClass","status","intentId","requestClass","sourceEndpoint","sourceAccountableRoot","targetEndpoint","targetAccountableRoot","mapSha256","nodeId","joinIdOrNull","correlationId","semanticIdempotencyKey","strategyEpoch","attemptOrdinal","reason","requiredEvidenceEventTypes","safeEdgePolicy","retryPolicy","createdAtUtc","nextAttemptAtUtc","expiresAtUtc","bodyEmbedded","secretMaterialIncluded"],
+  "properties": {
+    "schemaVersion":{"const":"1.0.0"},
+    "documentClass":{"const":"RHIZOMIC_RELAY_INTENT"},
+    "status":{"enum":["DUE_FOR_PEACH_PUBLICATION","AWAITING_ACTION_PROOF","RCA_STRATEGY_CHANGE_REQUIRED","SATISFIED"]},
+    "intentId":{"type":"string","pattern":"^[A-Za-z0-9._:-]{8,200}$"},
+    "requestClass":{"enum":["ACTION_START_REQUIRED","COMPLEMENT_ACTION_REQUIRED","PARTIAL_PREWORK_AVAILABLE","JOIN_READY_CONSUMER_ACTION_REQUIRED","PROGRESS_OR_BLOCKER_EVIDENCE_REQUIRED","RCA_OR_SUCCESSOR_REQUIRED"]},
+    "sourceEndpoint":{"$ref":"#/$defs/id"},
+    "sourceAccountableRoot":{"enum":["A0","C0","G0"]},
+    "targetEndpoint":{"$ref":"#/$defs/id"},
+    "targetAccountableRoot":{"enum":["A0","C0","G0"]},
+    "mapSha256":{"$ref":"#/$defs/sha"},
+    "nodeId":{"$ref":"#/$defs/id"},
+    "joinIdOrNull":{"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+    "correlationId":{"type":"string","pattern":"^[0-9a-f]{32}$"},
+    "semanticIdempotencyKey":{"$ref":"#/$defs/sha"},
+    "strategyEpoch":{"type":"integer","minimum":0},
+    "attemptOrdinal":{"type":"integer","minimum":1},
+    "reason":{"type":"string","minLength":1,"maxLength":2000},
+    "requiredEvidenceEventTypes":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["ACTION_STARTED","BLOCKED_RCA_OPENED","NOT_APPLICABLE_PROVED","CONTRIBUTION_COMMITTED","CONSUMER_ACTION_STARTED","INTEGRATED","TERMINAL"]}},
+    "safeEdgePolicy":{"const":"PRESENT_THROUGH_ROOT_COREADER_AT_NEXT_SAFE_EDGE_NO_ATOMIC_INTERRUPTION"},
+    "retryPolicy": {
+      "type":"object","additionalProperties":false,
+      "required":["maximumAttemptsOrNull","initialIntervalSeconds","backoffCoefficient","maximumIntervalSeconds","jitterFraction","absurdityAttemptThreshold","absurdityNoProgressSeconds"],
+      "properties": {
+        "maximumAttemptsOrNull":{"type":"null"},
+        "initialIntervalSeconds":{"type":"integer","minimum":1},
+        "backoffCoefficient":{"type":"number","minimum":1},
+        "maximumIntervalSeconds":{"type":"integer","minimum":1},
+        "jitterFraction":{"type":"number","minimum":0,"maximum":1},
+        "absurdityAttemptThreshold":{"type":"integer","minimum":2},
+        "absurdityNoProgressSeconds":{"type":"integer","minimum":60}
+      }
+    },
+    "createdAtUtc":{"type":"string","format":"date-time"},
+    "nextAttemptAtUtc":{"type":"string","format":"date-time"},
+    "expiresAtUtc":{"type":"string","format":"date-time"},
+    "bodyEmbedded":{"const":false},
+    "secretMaterialIncluded":{"const":false}
+  },
+  "$defs":{"sha":{"type":"string","pattern":"^[0-9a-f]{64}$"},"id":{"type":"string","pattern":"^[A-Z][A-Z0-9_]{1,127}$"}}
+}
+

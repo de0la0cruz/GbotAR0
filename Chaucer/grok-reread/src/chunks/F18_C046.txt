@@ -1,0 +1,519 @@
+=== youtube files ===
+rows 451
+platforms {'instagram_pure_atheologist': 88, 'x': 77, 'bluesky': 122, 'threads': 1, 'facebook': 92, 'truthsocial': 22, 'youtube': 49}
+statuses {'POSTED': 424, 'UNCERTAIN': 15, 'FAILED': 10, 'SKIPPED': 1, 'RATE_LIMITED': 1}
+youtube-ish 49
+{'platform': 'youtube', 'status': 'POSTED', 'permalink': 'https://youtu.be/zE0nT7RneR8', 'note': 'uploaded via YouTube Studio (Claude in Chrome), visibility Private to match the 155 prior voice-memo uploads on @Daidalos_Zeus; title + verbatim description verified in the upload dialog; not made for kids; processing at save', 'ts': '2026-12-05T17:27:01+00:00', 'ts_et': 'Sat Dec 05, 12:27 PM ET'}
+{'platform': 'youtube', 'status': 'POSTED', 'permalink': 'https://youtu.be/V4gKswgS0t0', 'note': 'uploaded via YouTube Studio (Claude in Chrome) as a REGULAR video: 16:9 pillarbox reframe of the pack (the square original was filed as a Short, iPFrPcluyJ8, left Private, superseded); Private to match the 155 prior uploads; title + verbatim description verified; not made for kids', 'ts': '2026-12-05T17:37:34+00:00', 'ts_et': 'Sat Dec 05, 12:37 PM ET'}
+{'platform': 'youtube', 'status': 'POSTED', 'permalink': 'https://youtu.be/DtTJNCq_8WA', 'note': 'uploaded via YouTube Studio (Claude in Chrome), regular video (over 3 min, square pack as is); Private to match the 155 prior uploads; title + verbatim description verified; not made for kids', 'ts': '2026-12-05T17:41:26+00:00', 'ts_et': 'Sat Dec 05, 12:41 PM ET'}
+{'platform': 'youtube', 'status': 'POSTED', 'permalink': 'https://youtu.be/bt7gDDaxIJ0', 'note': "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S — Voice Memo 162'; description verbatim + date ([... 2536 chars omitted; call ReadTranscript(in="1
+
+[2746 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os
+p=os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")
+yt=[]
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    if str(r.get("platform","")).lower()=="youtube":
+        yt.append(r)
+print("count", len(yt))
+print("keys", sorted(yt[0].keys()))
+for r in yt:
+    pos=r.get("position", r.get("memo", r.get("memo_id")))
+    title=(r.get("title") or "")[:60]
+    note=(r.get("note") or "")[:140]
+    print(f"{pos}\t{r.get('status')}\t{r.get('permalink')}\t{r.get('ts_et')}\t{title}\t{note}")
+PY
+echo '=== public set keys ==='
+python3 - << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/youtube/public_set_20261205.json")
+d=json.load(open(p))
+print(type(d))
+if isinstance(d, dict):
+    print(list(d)[:20])
+    for k,v in d.items():
+        if not isinstance(v,(dict,list)):
+            print(k, v)
+        else:
+            print(k, type(v).__name__, len(v))
+PY
+echo '=== yt regular contents ==='
+find ~/tmp/vm-posts/yt-regular-20261205 -maxdepth 2 -type f -printf '%T+ %s %p\n' | sort
+echo '=== yt shorts contents ==='
+find ~/tmp/vm-posts/yt-shorts-20261204 -maxdepth 3 -type f -printf '%T+ %s %p\n' | sort
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Summarize Studio YouTube memo posts by position
+
+[2747 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+count 49
+keys ['account', 'adapter', 'host', 'item', 'note', 'permalink', 'platform', 'provenance', 'run_id', 'status', 'ts', 'ts_et']
+None	POSTED	https://youtu.be/zE0nT7RneR8	Sat Dec 05, 12:27 PM ET		uploaded via YouTube Studio (Claude in Chrome), visibility Private to match the 155 prior voice-memo uploads on @Daidalos_Zeus; title + verb
+None	POSTED	https://youtu.be/V4gKswgS0t0	Sat Dec 05, 12:37 PM ET		uploaded via YouTube Studio (Claude in Chrome) as a REGULAR video: 16:9 pillarbox reframe of the pack (the square original was filed as a Sh
+None	POSTED	https://youtu.be/DtTJNCq_8WA	Sat Dec 05, 12:41 PM ET		uploaded via YouTube Studio (Claude in Chrome), regular video (over 3 min, square pack as is); Private to match the 155 prior uploads; title
+None	POSTED	https://youtu.be/bt7gDDaxIJ0	Sat Dec 05, 12:51 PM ET		uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S — Voice Memo 162'; description verbatim + date (1,483 chars)
+None	POSTED	https://youtu.be/AUbsvYsR5Ok	Sat Dec 05, 1:01 PM ET		uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'Woodward Ave — Voice Memo 163'; description verbatim + date (1,799 
+None	POSTED	https://youtu.be/OhsqWmE9arU	Sat Dec 05, 1:11 PM ET		uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'For the Love of Sugar — Voice Memo 164'; description verbatim + dat
+None	POSTED	https://youtu.be/KvPVSXbxmLQ	Sat Dec 05, 4:06 PM ET		PUBLIC (published after YouTube checks completed: no issues); 3:32 regular video; title + verbatim description; not made for kids; Ollama-st
+None	POSTED	https://youtu.be/emGwZs4PdhU	Sat Dec 05, 5:39 PM ET		PUBLIC (published after YouTube checks completed: no issues); 2:21, 16:9 reframed regular video; verbatim description; not made for kids; 16
+None	POSTED	https://youtu.be/q7XRZokCLuQ	Sat Dec 05, 9:59 PM ET		posted via Claude in Chrome (Default profile), PUBLIC, checks compl[... 9136 chars omitted; call ReadTranscript(in="1
+
+[2748 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os, re
+p=os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    r=json.loads(line)
+    if str(r.get("platform","")).lower()!="youtube":
+        continue
+    print(r.get("item"), r.get("status"), r.get("permalink"), r.get("ts_et"), (r.get("note") or "")[:90].replace("\n"," "))
+PY
+echo '=== public set count and missing ==='
+python3 << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/youtube/public_set_20261205.json")
+d=json.load(open(p))
+nums=sorted(int(k) for k in d)
+print("count", len(nums), "min", nums[0], "max", nums[-1])
+missing=[i for i in range(1, nums[-1]+1) if i not in set(nums)]
+print("missing", missing)
+PY
+echo '=== shorts dirs ==='
+ls -la ~/tmp/vm-posts/yt-shorts-20261204/pos109 ~/tmp/vm-posts/yt-regular-20261205/pos173
+echo '=== run100 youtube tail ==='
+python3 << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")
+n=0
+yt=0
+last=[]
+for line in open(p):
+    line=line.strip()
+    if not line: continue
+    n+=1
+    if "youtube" in line.lower() or "youtu" in line.lower():
+        yt+=1
+        last.append(line)
+print("run100 rows", n, "youtube mentions", yt)
+for line in last[-8:]:
+    print(line[:400])
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Map YouTube ledger rows to memo numbers
+
+[2749 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+vm159 POSTED https://youtu.be/zE0nT7RneR8 Sat Dec 05, 12:27 PM ET uploaded via YouTube Studio (Claude in Chrome), visibility Private to match the 155 prior 
+vm160 POSTED https://youtu.be/V4gKswgS0t0 Sat Dec 05, 12:37 PM ET uploaded via YouTube Studio (Claude in Chrome) as a REGULAR video: 16:9 pillarbox reframe 
+vm161 POSTED https://youtu.be/DtTJNCq_8WA Sat Dec 05, 12:41 PM ET uploaded via YouTube Studio (Claude in Chrome), regular video (over 3 min, square pack as 
+vm162 POSTED https://youtu.be/bt7gDDaxIJ0 Sat Dec 05, 12:51 PM ET uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S — Voice Me
+vm163 POSTED https://youtu.be/AUbsvYsR5Ok Sat Dec 05, 1:01 PM ET uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'Woodward Ave — Vo
+vm164 POSTED https://youtu.be/OhsqWmE9arU Sat Dec 05, 1:11 PM ET uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'For the Love of S
+vm165 POSTED https://youtu.be/KvPVSXbxmLQ Sat Dec 05, 4:06 PM ET PUBLIC (published after YouTube checks completed: no issues); 3:32 regular video; title + 
+vm167 POSTED https://youtu.be/emGwZs4PdhU Sat Dec 05, 5:39 PM ET PUBLIC (published after YouTube checks completed: no issues); 2:21, 16:9 reframed regular 
+vm168 POSTED https://youtu.be/q7XRZokCLuQ Sat Dec 05, 9:59 PM ET posted via Claude in Chrome (Default profile), PUBLIC, checks complete no issues, playback
+vm171 POSTED https://youtu.be/hzbbLLsj--w Sun Dec 06, 8:25 AM ET round 4; dup-checked (newest was 168); published Public ~8:31 AM ET after Checks complete,
+vm172 POSTED https://youtu.be/QxlRMCrAL4o Sun Dec 06, 8:40 AM ET round 5; dup-checked (newest was 171); published Public after Checks complete, no issues; 
+vm173 POSTED https://youtu.be/3B0Ir3_-RQU Sun Dec 06, 9:16 AM ET round 6; dup-checked (newest was 172); published Public after Checks complete, no issues; 
+vm174 POSTED https://youtu.be/7wSWLky2Xn8 S[... 7173 chars omitted; call ReadTranscript(in="1
+
+[2750 assistant] (tool call Shell, 2249 bytes, first 2 KB) command: python3 << 'PY'
+import json, os, re
+pub=json.load(open(os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/youtube/public_set_20261205.json")))
+posted=set(int(k) for k in pub)
+# results
+items=set()
+for line in open(os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")):
+    r=json.loads(line)
+    if r.get("platform")=="youtube" and r.get("status")=="POSTED":
+        m=re.search(r"(\d+)", str(r.get("item")))
+        if m: items.add(int(m.group(1)))
+# run100
+run=set(); shorts=set(); other=[]
+for line in open(os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")):
+    if "youtube" not in line.lower() and "short" not in line.lower():
+        continue
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    plat=str(r.get("platform") or (r.get("row") or {}).get("platform") or "")
+    memo=r.get("memo")
+    status=(r.get("row") or {}).get("status") or r.get("status")
+    if "short" in plat.lower() or "short" in line.lower() and "youtube" in line.lower():
+        if isinstance(memo,int) and status=="POSTED":
+            shorts.add(memo)
+    if plat=="youtube" and status=="POSTED" and isinstance(memo,int):
+        run.add(memo)
+print("public", len(posted), "results", sorted(items), "run posted", len(run))
+allp=posted|items|run
+print("union", len(allp), "max", max(allp))
+missing=[i for i in range(1, max(allp)+1) if i not in allp]
+print("missing through max", missing)
+print("shorts posted sample", sorted(shorts)[:40], "count", len(shorts))
+# look at platforms in run100
+from collections import Counter
+c=Counter()
+for line in open(os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")):
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    plat=str(r.get("platform") or "")
+    if plat:
+        c[plat]+=1
+print("run platforms", c)
+PY
+echo '=== later youtube files ==='
+ls -lt ~/Desktop/AGNG-Posting/state/results.jsonl
+# search for shorts ledger
+ls ~/tmp/vm-posts | rg -i 'short|youtube|yt' || true
+
+machineId: 46e57831-ef46-426d-857d-8157
+
+[2751 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+public 161 results [159, 160, 161, 162, 163, 164, 165, 167, 168, 171, 172, 173, 174, 175, 177, 178, 179, 181, 182, 183, 184, 185, 186, 188, 189, 190, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215] run posted 49
+union 204 max 254
+missing through max [16, 91, 99, 119, 141, 155, 166, 169, 170, 176, 180, 187, 202, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253]
+shorts posted sample [160, 162, 163, 164, 167, 171, 173, 213] count 8
+run platforms Counter({'youtube': 416, 'x': 333, 'facebook': 333, 'instagram_pure_atheologist': 318, 'bluesky': 315, 'threads': 184, 'truthsocial': 148, 'instagram_edgar.dela.cruz': 141})
+=== later youtube files ===
+-rw-r--r--@ 1 edgardelacruz  staff  413103 Dec  8 14:37 /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+yt-regular-20261205
+yt-shorts-20261204
+
+```
+
+Command completed in 119 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2752 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os
+from collections import defaultdict
+want={16,91,99,119,141,155,166,169,170,176,180,187,202,216}
+rows=defaultdict(list)
+for line in open(os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")):
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    memo=r.get("memo")
+    plat=str(r.get("platform") or "")
+    if memo in want and "you" in plat.lower():
+        row=r.get("row") or {}
+        rows[memo].append((r.get("event"), plat, row.get("status") or r.get("status"), row.get("permalink"), (row.get("note") or r.get("note") or "")[:180], r.get("ts_et") or row.get("ts_et")))
+for m in sorted(want):
+    print("===", m, "n", len(rows[m]))
+    for x in rows[m][-6:]:
+        print(x)
+PY
+echo '=== catalog titles for gaps ==='
+python3 << 'PY'
+import csv, os
+p=os.path.expanduser("~/Desktop/AGNG-Posting/data/ARCHIVE_CATALOG.csv")
+want={16,91,99,119,141,155,166,169,170,176,180,187,202,216,217}
+with open(p, newline='') as f:
+    rd=csv.DictReader(f)
+    for row in rd:
+        pos=int(row["position"])
+        if pos in want:
+            print(pos, row.get("title"), row.get("duration_s"), row.get("flags"))
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: See why YouTube skipped earlier voice memos
+
+[2753 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== 16 n 0
+=== 91 n 0
+=== 99 n 0
+=== 119 n 0
+=== 141 n 0
+=== 155 n 0
+=== 166 n 0
+=== 169 n 0
+=== 170 n 0
+=== 176 n 0
+=== 180 n 0
+=== 187 n 0
+=== 202 n 0
+=== 216 n 0
+=== catalog titles for gaps ===
+16 call's April 6 112.8 2
+91 Sweat and the Present 260.3 2
+99 New Recording 16 1.0 2
+119 New Recording 20 100.5 2
+141 OoOoOo 27.3 2
+155 Volkswagon 191.9 2
+166 Woodward Ave 2 39.1 2
+169 I-75 N 63.0 2
+170 29081–29087 Stephenson Hwy 227.9 2
+176 Home copy 464.4 2
+180 Home 4 43.4 2
+187 Home 9 48.9 2
+202 Heidegger - Nietzsche Part 2.1 173.6 2
+216 De Anima (materialiter) 41.8 2
+217 the elevator 142.6 2
+
+```
+
+Command completed in 113 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2754 assistant] (tool call Shell) command: rg -n '"memo": 16[,}]|"memo": "16"|vm016|Voice Memo 16' ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl | rg -i 'youtube|short' | head -20
+echo '=== 166 ==='
+rg -n 'vm166|Voice Memo 166|"memo": 166' ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl | rg -i 'youtube|short|hold' | head -20
+echo '=== 216 ==='
+rg -n 'vm216|Voice Memo 216|"memo": 216' ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl | head -15
+echo '=== hold notes ==='
+rg -n -i 'hold' ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl | rg -i 'youtube' | head -30
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Search run log for held YouTube memos
+
+[2755 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+1631:{"event": "result", "memo": 162, "platform": "youtube", "row": {"item": "vm162", "platform": "youtube", "account": "@Daidalos_Zeus", "ts": "2026-12-05T17:51:45+00:00", "ts_et": "Sat Dec 05, 12:51 PM ET", "host": "studio", "run_id": "20261205T125009-vm162-youtube", "adapter": "youtube_studio_ext", "status": "POSTED", "permalink": "https://youtu.be/bt7gDDaxIJ0", "note": "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S \u2014 Voice Memo 162'; description verbatim + date (1,483 chars); not made for kids; Private like the channel's prior voice memos; regular video (5:43), filed under Videos not Shorts", "provenance": {"posted_from": "Mac Studio \u00b7 Claude Code (Opus 5.5) session \u00b7 Claude in Chrome extension \u00b7 YouTube Studio upload in Edgar's Google Chrome (Default profile)", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos162/vm162.mp4", "video_source": "pack-more archive built by the Codex pack builder (aesthetic workers, logs/pack.log), Studio ~/tmp/vm-posts/pack-more/batch", "video_bytes": 22509070, "video_built_et": "2026-11-25 4:52 PM ET", "photo_uuid": "42179C52-557F-4539-9BBE-7B01C40EDF59", "source_audio": "Voice Memos: 20181001 192729-28965A91.m4a"}}, "ts_et": "12:51:45 PM ET"}
+1639:{"event": "result", "memo": 163, "platform": "youtube", "row": {"item": "vm163", "platform": "youtube", "account": "@Daidalos_Zeus", "ts": "2026-12-05T18:01:19+00:00", "ts_et": "Sat Dec 05, 1:01 PM ET", "host": "studio", "run_id": "20261205T125339-vm163-youtube", "adapter": "youtube_studio_ext", "status": "POSTED", "permalink": "https://youtu.be/AUbsvYsR5Ok", "note": "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'Woodward Ave \u2014 Voice Memo 163'; description verbatim + date (1,799 chars); not made for kids; Private like the channel's prior voice memos; regular video (3:29), filed under Videos not Shorts", "[... 7367 chars omitted; call ReadTranscript(in="1
+
+[2756 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os
+shorts=[]
+for line in open(os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")):
+    if "short" not in line.lower():
+        continue
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    plat=str(r.get("platform") or "")
+    row=r.get("row") or {}
+    note=str(row.get("note") or "")
+    if "short" in plat.lower() or "short" in note.lower() or "Short" in note:
+        shorts.append((r.get("memo"), plat, r.get("event"), row.get("status"), row.get("permalink"), note[:160]))
+print("short-related", len(shorts))
+for s in shorts:
+    print(s)
+PY
+echo '=== packs ==='
+ls -d ~/tmp/vm-posts/pack-more/batch/pos016 ~/tmp/vm-posts/pack-more/batch/pos216 ~/tmp/vm-posts/pack-more/batch/pos166 2>&1
+ls -la ~/tmp/vm-posts/pack-more/batch/pos216 2>&1 | head
+echo '=== chrome posting processes ==='
+ps -axo pid,etime,command | rg -i 'youtube|ext_post|run100|studio.youtube' | rg -v 'rg -i' | head -20
+echo '=== holder ==='
+ls -la ~/tmp/vm-posts/*holder* ~/tmp/vm-posts/codex/*holder* 2>/dev/null | head
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Shorts records, packs, and active posters
+
+[2757 tool] (tool result Shell, 2873 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+short-related 8
+(160, 'youtube', 'result', 'POSTED', 'https://youtu.be/V4gKswgS0t0', 'uploaded via YouTube Studio (Claude in Chrome) as a REGULAR video: 16:9 pillarbox reframe of the pack (the square original was filed as a Short, iPFrPcluyJ8, le')
+(162, 'youtube', 'result', 'POSTED', 'https://youtu.be/bt7gDDaxIJ0', "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'I-75 S — Voice Memo 162'; description verbatim + date (1,483 chars); not made for kids;")
+(163, 'youtube', 'result', 'POSTED', 'https://youtu.be/AUbsvYsR5Ok', "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'Woodward Ave — Voice Memo 163'; description verbatim + date (1,799 chars); not made for")
+(164, 'youtube', 'result', 'POSTED', 'https://youtu.be/OhsqWmE9arU', "uploaded via YouTube Studio in Edgar's Chrome (Claude in Chrome); title 'For the Love of Sugar — Voice Memo 164'; description verbatim + date (1,531 chars); not")
+(229, 'facebook', 'result', 'POSTED', 'https://www.facebook.com/reel/1019979877837518', 'round 34; dup check clean (0 ledger rows); fresh photo DFF8753D art (Basquiat text drawing with a stylized clothed head, eyeballed full size); Public, Story off')
+(229, 'x', 'result', 'POSTED', 'https://x.com/pornotheologist/status/2130275423523074254', "round 35; dup check clean (0 ledger rows); fresh photo E88DC428 art ('Mind the Gap' London skyline poster with an umbrella, no people, eyeballed full size); pla")
+(229, 'instagram_pure_atheologist', 'result', 'POSTED', 'https://www.instagram.com/reel/Dgsrg8usE5i/', "round 39; shared 1:46 PM; fresh photo FA9DB3E8 art (sleigh illustration); full caption with date 963 chars from 'The shortest way to accurate judgment' to 'Voic")
+(213, 'youtube', 'result', 'POSTED', 'https://youtu.be/o3okKCVc2e8', "round 41; Public; title 'Home 23 — Voice Memo 213'; fresh photo 9245F405 things (still life with glass; plan scene label was wrong, frame eyeballed); descriptio")
+=== packs ===
+
+[2758 assistant] (tool call Shell) command: echo '=== found private head ==='
+head -c 1500 ~/tmp/vm-posts/vmb-run-20261205/youtube/found_private_20261205.txt; echo
+echo '=== pos016 ==='
+ls -la ~/tmp/vm-posts/pack-more/batch/pos016
+echo '=== pos166 ==='
+ls -la ~/tmp/vm-posts/pack-more/batch/pos166
+echo '=== which yt-dlp ==='
+command -v yt-dlp || true
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect memo 16 pack and private YouTube notes
+
+[2758 assistant] (tool call Shell) command: command -v yt-dlp; command -v curl
+# public channel videos feed
+curl -fsSL -A 'Mozilla/5.0' 'https://www.youtube.com/feeds/videos.xml?channel_id=UCu8m4hZOpTtpmazTa3WffRg' | head -c 2500
+echo
+echo '=== shorts feed? ==='
+curl -sI -A 'Mozilla/5.0' 'https://www.youtube.com/@Daidalos_Zeus/videos' | head -15
+
+description: Check public YouTube channel feed for recent uploads
+
+[2759 tool] (tool result Shell, 2797 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== found private head ===
+254:I43LO4zF-5I,252:GC8-AdNa51s,195:gT8z39jz3WU,158:B336OVtjfJQ,157:QQcZgn9NjL0,156:yttB3tC4d0o,154:vnx1JelBgJE,153:fyHW_XfaTT4,152:FOHJfabQWWg,151:bEmxapP81zw,150:-rdK52YVGhQ,149:15LD5tMr608,148:9rQ0zJtQdYA,147:MlgLpdjwt30,146:yOjUPo-ObJY,145:cgvOf2L_nZQ,144:jYs1vrOsiQE,143:4XFGujaYx90,142:Gii1yXRcOJk,140:p-IG4XERwAU,139:rCy_i9SiWaw,138:i9VV6YIn3-E,137:uBL6hW4gdAY,136:mTBHQO8qmNc,135:vGoLv19faI0,134:GVzQa-QcEH0,133:esNAu1DK0dQ,132:dHKIyh5mUrc,131:Co4xoEaS7Hc,130:RwvLi2ndslg,129:FYPlWvbwbwM,128:Ac8jE1ruPBc,127:hCjAM4mDW6c,126:2uyVxd-f_GM,125:cBMoaFLTwCA,124:LSsSPYKkRfM,123:32o2YSTUN1k,122:NqKyWJ38uxg,121:8T1qif8zFFM,120:8gEJ8G7I46I,118:vA--drJ7ZPM,117:ZHhdTCICk9w,116:2Q5a-7mxqYo,115:X4SBc8UNDTU,114:AUyYKDDMPNs,113:uPbD709TsMo,112:AMa798IGW-8,111:jOf0sTf4uTk,110:nr9Yfo5PBWo,109:tKmhflSlKCM,108:B4aFQaJrvVU,107:nsU3BoFQWV8,106:itLpeGx8WN8,105:rE6K4RrPpog,104:26aVUZ77YrE,103:p8ZiBhqQBMI,102:AhNPogF_N4s,101:KcTNZ4et01A,100:-XbQg_3-4RQ,98:qDxePMUYGBo,97:2SXLR-fBuSE,96:pMsqoQqdhmY,95:TrBmfbD4qVE,94:Zdof9tZJ7L0,93:1QKHPnrRJUc,92:KR2i09-6bUc,90:uzsUkqvk6BE,89:ak4lwTuWOVQ,88:C2VgefF3zMo,87:9WKVRTsusxI,86:n2_OegN4U7Y,85:3hdcIYynp6o,84:zpYrzoOrn6k,83:u0JeGvbqjxk,82:o5vgJcKZaDo,81:6bzKe9CcKDA,80:XXRrIsaq2Lk,79:G_1Hm_QcTm4,78:hk2fz5pXXHg,77:uZE87acgg6M,76:0zc0blaYHZQ,75:3IDobn0c6CM,74:jR9FfaiWKYs,73:0dHYntyLhdY,72:cgQt7j6G4Tc,71:nu3obeuy1HM,70:xneku7EihSQ,69:KRFwyndbVz4,68:2pvhAalrYyk,67:xPxpa3-4bZQ,66:EZ5QU95sGaA,65:ljxEy-ZFfXk,64:_n47LG8CyyU,63:H6SUAPUQJQc,62:3cshmKeQmuk,61:ijIVO1u5m0g,6
+=== pos016 ===
+total 10704
+drwxr-xr-x@   9 edgardelacruz  staff      288 Nov 25 21:14 .
+drwxr-xr-x@ 182 edgardelacruz  staff     5824 Dec  5 11:02 ..
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 caption.txt
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 fb.txt
+-rw-r--r--@   1 edgardelacruz  staff      395 Nov 25 21:14 ig.txt
+-rw-r--r--@   1 edgardelacruz  staff       90 Nov 25 21:14 part01.txt
+-rw-r--r--@   1 ed
+
+[2760 tool] (tool result Shell, 3713 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/usr/bin/curl
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCu8m4hZOpTtpmazTa3WffRg"/>
+ <id>yt:channel:u8m4hZOpTtpmazTa3WffRg</id>
+ <yt:channelId>u8m4hZOpTtpmazTa3WffRg</yt:channelId>
+ <title>Edgar de la Cruz</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg"/>
+ <author>
+  <name>Edgar de la Cruz</name>
+  <uri>https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg</uri>
+ </author>
+ <published>2016-05-21T15:23:04+00:00</published>
+ <entry>
+  <id>yt:video:YmYS6QElORk</id>
+  <yt:videoId>YmYS6QElORk</yt:videoId>
+  <yt:channelId>UCu8m4hZOpTtpmazTa3WffRg</yt:channelId>
+  <title>SOAP OPERA 📱🌙 — Episode 14 — &quot;It's Wednesday morning — you were on that AI all night again!&quot;</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=YmYS6QElORk"/>
+  <author>
+   <name>Edgar de la Cruz</name>
+   <uri>https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg</uri>
+  </author>
+  <published>2026-12-09T14:28:39+00:00</published>
+  <updated>2026-12-09T14:28:52+00:00</updated>
+  <media:group>
+   <media:title>SOAP OPERA 📱🌙 — Episode 14 — &quot;It's Wednesday morning — you were on that AI all night again!&quot;</media:title>
+   <media:content url="https://www.youtube.com/v/YmYS6QElORk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/YmYS6QElORk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>SOAP OPERA 📱🌙 — Episode 14 — &quot;It's Wednesday morning — you were on that AI all night again, please sleep!&quot; — Edgar Delacruz</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="0"/>
+   </media:community>
+  </media:group>
+ <
+
+[2761 assistant] (tool call Shell) command: curl -fsSL -A 'Mozilla/5.0' 'https://www.youtube.com/feeds/videos.xml?channel_id=UCu8m4hZOpTtpmazTa3WffRg' -o /tmp/yt-feed.xml
+python3 << 'PY'
+import xml.etree.ElementTree as ET
+ns={"a":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015"}
+root=ET.parse("/tmp/yt-feed.xml").getroot()
+for e in root.findall("a:entry", ns):
+    title=e.find("a:title", ns).text
+    vid=e.find("yt:videoId", ns).text
+    pub=e.find("a:published", ns).text
+    print(pub, vid, title)
+PY
+echo '=== search memo 216 ==='
+curl -fsSL -A 'Mozilla/5.0' 'https://www.youtube.com/results?search_query=Voice+Memo+216+Daidalos' -o /tmp/yt-search.html || true
+python3 << 'PY'
+import re
+html=open("/tmp/yt-search.html",errors="ignore").read()
+print("len", len(html))
+titles=re.findall(r'"title":\{"runs":\[\{"text":"(.*?)"\}\]', html)
+print("titles", titles[:20])
+# simpler
+for m in re.findall(r'Voice Memo \d+', html):
+    pass
+print("memo mentions", sorted(set(re.findall(r'Voice Memo \d+', html)))[:40])
+PY
+
+description: List recent public channel videos and search memo 216
+
+[2762 tool] (tool result Shell, 2288 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2026-12-09T14:28:39+00:00 YmYS6QElORk SOAP OPERA 📱🌙 — Episode 14 — "It's Wednesday morning — you were on that AI all night again!"
+2026-12-08T19:37:07+00:00 VknTUvkcYzw Home 24 — Voice Memo 215
+2026-12-08T19:27:21+00:00 eK-Uy4it_3Y Francis Bacon - Michel Leiris pt 1 — Voice Memo 214
+2026-12-08T19:24:39+00:00 cY9iJfKBwNU RZA · The cut between two rooms | Atheology 091/333 (Italian)
+2026-12-08T19:13:29+00:00 o3okKCVc2e8 Home 23 — Voice Memo 213
+2026-12-08T18:59:08+00:00 Yo5FNDxE460 Home 22 — Voice Memo 212
+2026-12-08T18:49:23+00:00 fpse6X5_KBk Cardi B · A syllable with a face | Atheology 085/333 (German)
+2026-12-08T18:40:58+00:00 Ft7W7wPa2KU Home 21 — Voice Memo 211
+2026-12-08T18:28:02+00:00 XwJCciKtVtw Home 20 — Voice Memo 210
+2026-12-08T18:11:55+00:00 mXCJKdLl31A Nicki Minaj · Who is speaking now | Atheology 083/333 (Italian)
+2026-12-08T18:11:34+00:00 mGw70SDE1iE Home 19 — Voice Memo 209
+2026-12-08T17:55:17+00:00 WFPOkfzavzk Planet Rock Madison Heights — Voice Memo 208
+2026-12-08T17:54:55+00:00 D91cgVICw8U Travis Scott · The echo sings as well | Atheology 079/333 (Spanish)
+2026-12-08T17:23:16+00:00 j5pBlGQBpJM Snoop Dogg · Behind the beat | Atheology 075/333 (Italian)
+2026-12-08T17:09:12+00:00 TieTT_yPB8o Tupac Shakur · An address survives its moment | Atheology 069/333 (German)
+=== search memo 216 ===
+len 1302915
+titles ['How Voice Memo Guy Exposed New Coercion Tactics That are Being Called \\"Good Communication\\"', 'Everything You Can Do With Voice Memos | More Powerful Than You Think', 'Intro', 'Location Sharing', 'Rename Voice memo', 'Main View', 'Pausing and resuming memo', 'Editing', 'enhance and dead space', "Everyone's Got Opinions On the Second Date Voice Memo Guy", 'voice memo #7322', 'Voice Memo Not Working on iPhone 17, 16, 15, 14, 13, 12 in iOS 26 (11 Solutions to Fix)', 'Intro', 'Problems list that broken voice memo on iOS', 'Force Close App', 'Force Restart Your iPhone or iPad', 'Clear Storage Space', 'Delete an App', '
+
+[2763 assistant] (tool call Shell) command: python3 << 'PY'
+import re
+html=open("/tmp/yt-search.html",errors="ignore").read()
+for m in re.finditer(r'Voice Memo 216', html):
+    s=max(0,m.start()-400); e=min(len(html), m.end()+400)
+    chunk=html[s:e]
+    print("---")
+    print(chunk.replace("\\u0026","&")[:800])
+PY
+
+description: See whether Voice Memo 216 is already on YouTube
+
+[2764 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+---
+erer":{"title":{"simpleText":"Type"},"filters":[{"searchFilterRenderer":{"label":{"simpleText":"Videos"},"navigationEndpoint":{"clickTrackingParams":"CDEQk3UYACITCKKt5-jKxpgDFVD0zgAdVOQRo8oBBHi1wP4=","commandMetadata":{"webCommandMetadata":{"url":"/results?search_query=Voice+Memo+216+Daidalos&sp=EgIQAQ%253D%253D","webPageType":"WEB_PAGE_TYPE_SEARCH","rootVe":4724}},"searchEndpoint":{"query":"Voice Memo 216 Daidalos","params":"EgIQAQ%3D%3D"}},"tooltip":"Search for Videos","trackingParams":"CDEQk3UYACITCKKt5-jKxpgDFVD0zgAdVOQRow=="}},{"searchFilterRenderer":{"label":{"simpleText":"Shorts"},"navigationEndpoint":{"clickTrackingParams":"CDAQk3UYASITCKKt5-jKxpgDFVD0zgAdVOQRo8oBBHi1wP4=","commandMetadata":{"webCommandMetadata":{"url":"/results?search_query=Voice+Memo+216+Daidalos&sp=EgIQCQ%253D%2
+---
+s":"CDEQk3UYACITCKKt5-jKxpgDFVD0zgAdVOQRow=="}},{"searchFilterRenderer":{"label":{"simpleText":"Shorts"},"navigationEndpoint":{"clickTrackingParams":"CDAQk3UYASITCKKt5-jKxpgDFVD0zgAdVOQRo8oBBHi1wP4=","commandMetadata":{"webCommandMetadata":{"url":"/results?search_query=Voice+Memo+216+Daidalos&sp=EgIQCQ%253D%253D","webPageType":"WEB_PAGE_TYPE_SEARCH","rootVe":4724}},"searchEndpoint":{"query":"Voice Memo 216 Daidalos","params":"EgIQCQ%3D%3D"}},"tooltip":"Search for Shorts","trackingParams":"CDAQk3UYASITCKKt5-jKxpgDFVD0zgAdVOQRow=="}},{"searchFilterRenderer":{"label":{"simpleText":"Channels"},"navigationEndpoint":{"clickTrackingParams":"CC8Qk3UYAiITCKKt5-jKxpgDFVD0zgAdVOQRo8oBBHi1wP4=","commandMetadata":{"webCommandMetadata":{"url":"/results?search_query=Voice+Memo+216+Daidalos&sp=EgIQAg%253D
+---
+:"CDAQk3UYASITCKKt5-jKxpgDFVD0zgAdVOQRow=="}},{"searchFilterRenderer":{"label":{"simpleText":"Channels"},"navigationEndpoint":{"clickTrackingParams":"CC8Qk3UYAiITCKKt5-jKxpgDFVD0zgAdVOQRo8oBBHi1wP4=","commandMetadata":{"webCommandMetadata":{"url":"/results?search_query=Voice+Memo+216+Daidalos&sp=EgIQAg%2[... 1598 chars omitted; call ReadTranscript(in="1
+

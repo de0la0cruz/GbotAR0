@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agng:rhizomic:coordination-event:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","documentClass","eventId","eventType","mapSha256","nodeId","joinIdOrNull","actorEndpoint","actorAccountableRoot","correlationId","causationIdOrNull","semanticIdempotencyKey","strategyEpoch","attemptOrdinal","subject","blocker","issuedAtUtc","secretMaterialIncluded"],
+  "properties": {
+    "schemaVersion": {"const":"1.0.0"},
+    "documentClass": {"const":"RHIZOMIC_COORDINATION_EVENT"},
+    "eventId": {"type":"string","pattern":"^[A-Za-z0-9._:-]{8,200}$"},
+    "eventType": {"enum":["PUBLISHED","TRANSPORT_VERIFIED","ROOT_AWARE","ACTION_STARTED","BLOCKED_RCA_OPENED","NOT_APPLICABLE_PROVED","CONTRIBUTION_COMMITTED","CONSUMER_ACTION_STARTED","INTEGRATED","TERMINAL"]},
+    "mapSha256": {"$ref":"#/$defs/sha"},
+    "nodeId": {"$ref":"#/$defs/id"},
+    "joinIdOrNull": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+    "actorEndpoint": {"$ref":"#/$defs/id"},
+    "actorAccountableRoot": {"enum":["A0","C0","G0"]},
+    "correlationId": {"type":"string","pattern":"^[0-9a-f]{32}$"},
+    "causationIdOrNull": {"type":["string","null"],"pattern":"^[A-Za-z0-9._:-]{8,200}$"},
+    "semanticIdempotencyKey": {"$ref":"#/$defs/sha"},
+    "strategyEpoch": {"type":"integer","minimum":0},
+    "attemptOrdinal": {"type":"integer","minimum":1},
+    "subject": {
+      "type":"object","additionalProperties":false,
+      "required":["pathOrNull","sha256OrNull","claimedStatusOrNull","authoritativeReadbackPathOrNull","authoritativeReadbackSha256OrNull"],
+      "properties": {
+        "pathOrNull":{"type":["string","null"]},
+        "sha256OrNull":{"anyOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]},
+        "claimedStatusOrNull":{"type":["string","null"]},
+        "authoritativeReadbackPathOrNull":{"type":["string","null"]},
+        "authoritativeReadbackSha256OrNull":{"anyOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]}
+      }
+    },
+    "blocker": {
+      "type":"object","additionalProperties":false,
+      "required":["errorClassOrNull","retryabilityOrNull","detailOrNull","nextStrategyOrNull"],
+      "properties": {
+        "errorClassOrNull":{"type":["string","null"]},
+        "retryabilityOrNull":{"enum":[null,"RETRYABLE_TRANSIENT","STRATEGY_CHANGE_REQUIRED","NON_RETRYABLE_REQUIRES_SUCCESSOR"]},
+        "detailOrNull":{"type":["string","null"]},
+        "nextStrategyOrNull":{"type":["string","null"]}
+      }
+    },
+    "issuedAtUtc": {"type":"string","format":"date-time"},
+    "secretMaterialIncluded": {"const":false}
+  },
+  "$defs": {
+    "sha":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "id":{"type":"string","pattern":"^[A-Z][A-Z0-9_]{1,127}$"}
+  }
+}
+

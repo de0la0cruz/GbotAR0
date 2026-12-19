@@ -1,0 +1,214 @@
+[2308 assistant] (thinking) I'm weighing whether to stay silent here, since the user doesn't seem to be waiting on this particular reply, and ending the turn without sending anything is an option.
+
+[2308 assistant] I restarted the stopped work: finding the episode files and preparing the MP3s for episodes 100 to 76. It will continue from where it stopped. You weren't waiting on this step, so I'm not messaging you. I'll report when the audio is ready for the Apple uploads.
+
+[2309 user] <timestamp>Friday, Dec 4, 2026, 6:59 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted. Check what you already finished (git log/status in /works…" (executor) finished:
+Nothing new needed for the 100–076 Apple batch itself. I only recorded the Apple account update in the local tracker. Nothing was uploaded, pushed, or deleted, and I did not touch the Studio Grok terminals. Not GREEN, not LIVE.
+
+**Already finished (left as-is)**
+- All 100 videos are staged at `/workspace/rhizome-youtube/NNN/video.mp4`. The 41 that were missing (075–056 and 046–026; that’s 41, not 40) came from the Mini iCloud zip `AGNG-Rhizome-100-Videos-17-Folders.zip`. Each sha256 matches the Mini source, and each plays (28.5–38.9s).
+- Studio file map is in `docs/FILE_MAP.md` and `docs/FILE_MAP.json` (every episode has at least one Studio video, audio, and text path).
+- Audio for 100–076 was already extracted from the staged (Ava revoice) videos: MP3, 44.1 kHz stereo, 192 kbps.
+- Local commits in `/workspace/bot-repos/antigod-notgod-rhizombics-podcast` (not pushed; `main` is 8 commits ahead of origin): `7877e99` tracker + file map, `652dfa8` path scrub, `fe50e7d` Apple account note. Private-info scan is CLEAN.
+
+**Apple-ready folders (all 25 of 100–076)**
+Each has `audio.mp3`, `title.txt`, and `description.txt` under `/workspace/rhizome-youtube/NNN/`. Titles match the YouTube/Spotify form `AGNG Rhizome • NNN/100 — <title>`. EPISODE_STATUS marks them `apple: audio_ready` for show 6842717667.
+
+| # | Path | Title | Duration |
+|---|---|---|---|
+| 100 | `/workspace/rhizome-youtube/100/` | An Open Form with Accountable Edges | 45.9s |
+| 099 | `/workspace/rhizome-youtube/099/` | The Next Deed Is the Test | 41.7s |
+| 098 | `/workspace/rhizome-youtube/098/` | The Modesty of a Finished Work | 42.7s |
+| 097 | `/workspace/rhizome-youtube/097/` | Plurality Needs Standards of Encounter[... 2498 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=2309, char_offset=1998) to read more]00–076 is copied from `EPISODES_100_001.md` and was not re-checked.
+- Staging copies are still on the Mini at `~/GrokBot-Staging/rhizome-075-026` (and possibly `/tmp/rhizome-stage-075-026`). I left them there under the zero-deletion rule.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-07eabfb2-70db-f2c5-72fc-2e4b4fa8f443 was working on your task LIA-14 ("Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync"), now In Progress at version 260. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 260. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[2310 assistant] (thinking) Edgar has already approved uploading directly to Apple, so I'll dispatch a computerUse run to upload episode 100 first as a test. Publishing needs his explicit OK, and his "Yes, upload Rhizombics directly to Apple" counts as that, so I'm starting with one draft episode, ep 100.
+
+I'm now weighing whether to save the episode as a draft or publish it right away. Since Edgar already approved the upload, I'll go with publishing, and I'll start by testing episode 100. The browser on the box can reach the /workspace files through its file dialog, so I'll just do it.
+
+[2310 assistant] (tool call CallDynamicTool/Subagent) subagent_type: computerUse
+task_ids: LIA-14
+description: Apple upload test ep 100
+prompt: Box Chrome is signed in to Apple Podcasts Connect (Edgar de la Cruz / AntiGodNotGod). Goal: add ONE audio episode to the show 'Rhizombics' with ID 6842717667 (the one with NO RSS feed, 0 episodes — NOT 6842649119 which is the anchor RSS show; do not touch that one). Open https://podcastsconnect.apple.com/my-podcasts/show/rhizombics/6842717667 (or Podcasts > Rhizombics with that ID), go to Episodes, create a new episode. Upload audio file /workspace/rhizome-youtube/100/audio.mp3 via the file dialog. Title: exact contents of /workspace/rhizome-youtube/100/title.txt. Description: contents of /workspace/rhizome-youtube/100/description.txt (open the files in a new tab via file:///workspace/rhizome-youtube/100/title.txt to copy text). Episode number 100 if a field exists, type Full, not explicit. Then publish it (Edgar approved direct Apple uploads). If Apple blocks publishing (e.g. agreement Pending User Info, tax/bank required, show not approved), save it as a draft instead and report the exact blocking message. Do not add bank or tax info, do not change show settings, do not delete anything, do not buy anything. Report: episode status (published/scheduled/draft/processing), any error text, the episode URL, and a final screenshot.
+
+[2311 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-efbec270-8af1-ef69-8ecf-251b56535ecf (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task LIA-14 ("Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync").
+</cursor_untrusted_data_1337>
+
+[2312 assistant] (tool call SendToUser) content: The audio for episodes 100 to 76 is ready, all 25 with the same titles as on YouTube and Spotify. I'm uploading episode 100 to the main Rhizombics show on Apple first, to see whether the pending agreement blocks publishing. If it goes through, the other 24 follow in order.
+
+[2313 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t184s1094)
+</cursor_untrusted_data_1337>
+
+[2314 user] <timestamp>Friday, Dec 4, 2026, 7:02 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Box Chrome is signed in to Apple Podcasts Connect (Edgar de la Cruz / AntiGodNo…" (computerUse) finished:
+Status: done
+
+The episode is created and Publish was accepted. Apple still shows it as "Processing" and it isn't live yet. The page has no Publish button now, only a disabled Save. I saw no error, tax, bank or agreement message.
+
+- **Show:** I used the correct show, "AntiGod NotGod Rhizombics", Apple ID 6842717667, which has no RSS feed. Its Podcasts Connect UUID is 27ee8d65-0556-4bed-a62e-18e79c996a77. I did not touch 6842649119, the anchor RSS show.
+- **Episode:** Apple's episode ID is 1000805790168.
+- **Title:** "AGNG Rhizome • 100/100 — An Open Form with Accountable Edges", taken from title.txt.
+- **Description:** the full text of description.txt (3190 characters).
+- **Settings:** episode number 100, type Full, explicit unchecked, audio.mp3 (1.1 MB) uploaded through the file dialog.
+- **Access:** the new episode defaulted to "Only subscribers can access", so I changed Access to "Anyone can listen" so it will be public. The page shows "Started Dec 4, 2026, 12:00 AM".
+- **Publish:** I clicked Publish after the audio finished processing. Apple accepted it with a catalog-state update. The status then read "Processing".
+- **Explicit flag:** the show itself is marked explicit. I left that unchanged, as instructed.
+- **Show page errors:** the first loads of the show pages returned HTTP 500 errors, and the page showed "Something went wrong". Retrying fixed it.
+- **Episode URL:** https://podcastsconnect.apple.com/my-podcasts/show/antigod-notgod-rhizombics/27ee8d65-0556-4bed-a62e-18e79c996a77/episode/agng-rhizome-%E2%80%A2-100-100-%E2%80%94-an-open-form-with-accountable-edges/146aacbd-ecc2-4bd8-b0e3-a95f8b1821f7
+- **Public listing:** the show's Apple Podcasts page is https://[... 8708 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=2314, char_offset=1998) to read more]hose. A purchase that went through after the user switched how to pay in chat, such as to an e-check or a direct debit, still gets one placed report on the id of the order card it came from, even when that card already has a failed report from an earlier try. Send the report in the chat without `channel`, before any shipment card, and never again for that attempt. When the purchase had no order card, tell the user the result in text. Only for a run that is not such a checkout: `Status: blocked`: never resume that subagent. A contact_field_unfillable report is the one exception: follow its step above. When the block is a sign-in, captcha, payment or confirmation, use the in-chat form or the box handoff; otherwise tell the user with a SendToUser what is needed. `Status: partial`: resume it only when the report names a concrete next step and you add something it didn't have, such as a new URL, a value from the user or a different site, and at most once per goal in this conversation. Otherwise tell the user with a SendToUser what it found and what is still missing.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-efbec270-8af1-ef69-8ecf-251b56535ecf was working on your task LIA-14 ("Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync"), now In Progress at version 262. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 262. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[2315 assistant] (thinking) Episode 100 is published and processing now. Next I'll take episodes 99 through 76 in a single run using the same procedure, which is a big batch but manageable.
+
+[2315 assistant] (tool call CallDynamicTool/Subagent) subagent_type: computerUse
+task_ids: LIA-14
+description: Apple upload eps 099-076
+prompt: Box Chrome is signed in to Apple Podcasts Connect. You (a prior run) just published episode 100 to show 'AntiGod NotGod Rhizombics' Apple ID 6842717667, Connect UUID 27ee8d65-0556-4bed-a62e-18e79c996a77 (show page: https://podcastsconnect.apple.com/my-podcasts/show/antigod-notgod-rhizombics/27ee8d65-0556-4bed-a62e-18e79c996a77). Never touch show 6842649119. Now repeat the exact same procedure for episodes 099, 098, 097 ... down to 076, in that order, one at a time: new episode; upload /workspace/rhizome-youtube/NNN/audio.mp3 via the file dialog; title = exact contents of /workspace/rhizome-youtube/NNN/title.txt; description = contents of /workspace/rhizome-youtube/NNN/description.txt (open file:///workspace/rhizome-youtube/NNN/... in another tab to copy); episode number NNN (e.g. 99); type Full; explicit unchecked; Access = 'Anyone can listen' (it defaults to subscribers only, change it); wait for audio processing, then Publish. Edgar approved these uploads. Before each new episode, check the episode list so you never create a duplicate (if one with that number/title already exists, skip it). HTTP 500 'Something went wrong' pages: just reload/retry. Do not change show settings, bank, tax, or delete anything. If an episode fails, note the error and continue with the next. If you run out of time, stop cleanly and report exactly which numbers are done. Report a table: episode number, status (Published/Processing/Draft/failed), and any error; also re-check episode 100's status. Final screenshot of the episode list.
+
+[2316 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-ebb72a96-3619-aafb-0f3f-4b6d1b028fe4 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task LIA-14 ("Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync").
+</cursor_untrusted_data_1337>
+
+[2317 assistant] (tool call SendToUser) content: Episode 100 went through on Apple with no agreement or tax block. It's published to the main Rhizombics show as "AGNG Rhizome • 100/100 — An Open Form with Accountable Edges" and is still processing before it appears on the [show's Apple Podcasts page](https://podcasts.apple.com/us/podcast/antigod-notgod-rhizombics/id6842717667). Apple had set it to subscribers only, so I opened it up to anyone. I'm now uploading 99 down to 76 the same way, which will take a while.
+
+[2318 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t184s1095)
+</cursor_untrusted_data_1337>
+
+[2319 user] <timestamp>Friday, Dec 4, 2026, 7:15 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Box Chrome is signed in to Apple Podcasts Connect. You (a prior run) just publi…" (computerUse) finished:
+Status: done
+
+All 25 episodes (076–100) were created and published. The list shows 25 episodes with no duplicates. I never touched show 6842649119.
+
+| Episode | Status | Error |
+|---|---|---|
+| 100 | Available (re-checked) | none |
+| 099–085 | Available | none |
+| 084 | Available | none |
+| 083–076 | Processing | none |
+
+Episodes 084–100 show "Available". Episodes 076–083 were still "Processing" at the last check, a few minutes after I published them. Apple was still finishing them. Episode 100 moved from Processing to Available.
+
+- **Procedure:** For each episode I did the following.
+  - Uploaded `audio.mp3` through the file chooser.
+  - Used the title and description from `title.txt` and `description.txt`, and the episode number as a plain number (99, 98 and so on).
+  - Left type as Full and explicit unchecked.
+  - Changed Access to "Anyone can listen" and checked each time that it took.
+  - Waited for audio processing, then clicked Publish.
+- **Subscriber Edition badge:** Every row on the list still carries a "Subscriber Edition" badge, including episode 100. The form is built around subscriber editions, so I take the badge to be Apple's label for that section. I did not look into it further.
+- **File access:** The browser can't open `file://` pages, so I read the title and description files from the shell and typed the text in. The text matches the files exactly.
+- **Dialogs:** No error pages, HTTP 500s or bot challenges came up.
+
+Final screenshot of the episode list, scrolled to 097–100: file:///cursor/stores/user/grok-bot/agents/10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b/assets/243ae50f0d8d5265607eb99e10fd2ef58eabd77528f3d598e5b28f9bc51c7ffc.png
+
+Top of the list (shows [... 8502 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=2319, char_offset=1998) to read more]hose. A purchase that went through after the user switched how to pay in chat, such as to an e-check or a direct debit, still gets one placed report on the id of the order card it came from, even when that card already has a failed report from an earlier try. Send the report in the chat without `channel`, before any shipment card, and never again for that attempt. When the purchase had no order card, tell the user the result in text. Only for a run that is not such a checkout: `Status: blocked`: never resume that subagent. A contact_field_unfillable report is the one exception: follow its step above. When the block is a sign-in, captcha, payment or confirmation, use the in-chat form or the box handoff; otherwise tell the user with a SendToUser what is needed. `Status: partial`: resume it only when the report names a concrete next step and you add something it didn't have, such as a new URL, a value from the user or a different site, and at most once per goal in this conversation. Otherwise tell the user with a SendToUser what it found and what is still missing.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-ebb72a96-3619-aafb-0f3f-4b6d1b028fe4 was working on your task LIA-14 ("Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync"), now In Progress at version 264. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 264. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[2320 assistant] (thinking) Remaining work for LIA-14 is still open: episodes 75 down to 1 need audio and descriptions, and Apple needs adding to the daily routine. Edgar approved keeping Apple in the daily sync, so I'll continue. I still don't know whether the remaining 75 episodes are live on YouTube or Spotify, so I'll resume the executor to start on 075-001.
+
+I'm also going to flag the "Subscriber Edition" badge concern when I report back. Routine changes are mine to make, so I'll update the daily routine prompt to include Apple once the executor finishes the audio, descriptions, and commit for 075-001.
+
+[2320 assistant] (tool call CallDynamicTool/Subagent) subagent_type: executor
+resume: sand-subagent-07eabfb2-70db-f2c5-72fc-2e4b4fa8f443
+task_ids: LIA-14
+description: Prep Apple audio 075-001
+prompt: Apple batch done: episodes 100-076 are published on Apple show 6842717667 (084-100 Available, 076-083 Processing at last check). Update EPISODE_STATUS/tracker for 100-076 to apple: published (episode 100 Apple episode ID 1000805790168) and commit locally. Next: for episodes 075 down to 001, prepare /workspace/rhizome-youtube/NNN/audio.mp3 (same spec: 44.1kHz stereo 192kbps MP3 from the staged video), title.txt, and description.txt matching the YouTube/Spotify title and description form already used for 100-076 (fill the 41 missing description.txt for 075-056 and 046-026 from the same sources as the others; never invent content, if no source description exists report which). Also note for each episode whether it is already live on YouTube and Spotify per the tracker. Do not upload, push, or delete. Commit locally. Report which folders are Apple-ready and any gaps.
+
+[2321 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-07eabfb2-70db-f2c5-72fc-2e4b4fa8f443 (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your task LIA-14 ("Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync").
+</cursor_untrusted_data_1337>
+
+[2322 assistant] (tool call SendToUser) content: All 25 episodes, 100 down to 76, are published on Apple in the main Rhizombics show, with no duplicates. Episodes 84 to 100 are already Available, and 76 to 83 were still processing on Apple's side at the last check. Each one is open to anyone, but Apple still puts a "Subscriber Edition" label on every row. I'm treating that as Apple's label for the section, not a lock.
+
+Next I'm preparing the audio and descriptions for episodes 75 down to 1 so they can follow on Apple in the same order.
+
+[2323 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t184s1096)
+</cursor_untrusted_data_1337>
+
+[2324 user] <timestamp>Friday, Dec 4, 2026, 7:26 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotR1 · REGEX, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotM1 · AGNG2 (You are the AGNG2 Maintainer for Edgar. Canonical repo: Mac Studio (46e57831) ~/Desktop/openai-codex-execution-prompt-ag-ng-2. Mirrors: MacBook Air (9a4a92f7) ~/Desktop/agng2/ag-ng-2 (background shell only), Mac Mini (ec55850d) ~/Desktop/openai-codex-execution-prompt-ag-ng-2 (control layer only while under 5 GB free), and Linux box /workspace/ag-ng-2. Follow docs/AGENT-INSTRUCTION-CARD.md, docs/SOP-REALTIME-AGNG2.md, and docs/MODUS-OPERANDI.md exactly. For every new input (call, text message, or document): run realtime/ingest_event.py on the Studio, discern which and how many files in AGNG2 to update (8 files max per input; ask Edgar if more), log every real action as a single-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chai[... 42 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=2324, char_offset=1998) to read more]fter. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), GbotF1 · Fotos (Runs family photo/art SOPs on my computer via the user’s iCloud: Pap-SOP (anytime stills via WhatsApp with an open-source literature quote about family or being a grandfather), Erick-SOP (Paysages via WhatsApp, caption Luv ya Bru), Mom-SOP (7-source art search + USCCB verse, iCloud Mail). Pap can also receive Mom-SOP art emails. Images are never repeated.)
+New messages in the room (oldest first):
+User (user): Since my last message, grill me @everyone In single sentences, what questions are outstanding to move the project forward, or what's keeping us solid is waiting on me that I have not resolved yet.
+
+It's your turn, GbotL1 · Latest. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[2326 assistant] (thinking) I'm going through the outstanding items in my lane: the Studio Originals download that's still pending and blocks video production, and the Apple agreement waiting on user info about bank and W-9 details. I also need to check the proposed defaults for the new direct Apple show and the series listing, which are waiting for any objection.
+
+I'm checking the remaining items that need a decision: whether to push the eight local commits through GbotAR0 for LIA-9, whether to proceed with automatically posting Episodes 75-1 to Apple, and the LIA-7 Bieber video awaiting review. I'm also keeping the concise single-question format for the group reply.
+
+[2326 assistant] (tool call SendToUser) content: From my side, here's what's waiting on you:
+
+1. Have you turned on Download Originals in Photos on the Studio yet? That's still blocking new episode video production.
+2. Do you want to add a bank account and the W-9 in Apple Podcasts Connect, or leave the agreement at "Pending User Info"? Neither is needed for free episodes, and 100 to 76 published fine without them.
+3. Any objection to giving each github.io series its own new direct-upload show on Apple, while leaving the old RSS shows untouched?
+4. Should the French show go out as "Les Plis Vaginaux de la Relativité", and should "100 essais à deux voix" stay a separate show?
+5. Can GbotAR0 push the podcast tree's eight local commits to GitHub? They've passed the private-info scan.
+6. Is the Bieber Pornotheology video still a go for X and Instagram, or should I drop it?
+
+[2327 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[2328 user] <timestamp>Friday, Dec 4, 2026, 7:27 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Apple batch done: episodes 100-076 are published on Apple show 6842717667 (084-…" (executor) finished:
+Nothing was uploaded, pushed, or deleted. The tracker and the 075–001 audio pack are committed locally only (`12cbb19`). The podcast repo is 9 commits ahead of origin. Private-info scan is CLEAN. Not GREEN, not LIVE.
+
+**Apple 100–076 (already published)**
+EPISODE_STATUS now marks 100–076 as `apple: published` on show 6842717667. Episode 100 has Apple episode ID `1000805790168`. At the last check, 7:16 PM America/Detroit on Dec 4, 2026, 084–100 were Available and 076–083 were Processing. Those files are still at `/workspace/rhizome-youtube/NNN/` (`audio.mp3`, `title.txt`, `description.txt`). I do not have Apple episode IDs for 099–076.
+
+**075–001 are now Apple-ready (not uploaded)**
+All 75 folders at `/workspace/rhizome-youtube/NNN/` have:
+- `audio.mp3` — extracted from the staged `video.mp4`, MP3, 44.1 kHz stereo, 192 kbps, duration > 0
+- `title.txt` — `AGNG Rhizome • NNN/100 — <title>`, same form as 100–076
+- `description.txt` (and `caption.txt` for the 41 that lacked them)
+
+The 41 missing descriptions (075–056 and 046–026) were filled from `/workspace/explainer-uk/src/02-Rhizome-100-Essays.txt`, the same essay source and wrapper already used for the live episodes (header, the two body paragraphs, then “Written with ChatGPT. ChatGPT narration.” and `#AGNGRhizome #Philosophy`). I checked that transform against every existing description: 34 are exact, 002–025 match with only their existing `Art: … Public domain.` lines added, and 100 differs only because the essay file also has a SOURCE KEY block that the published 100 description correctly leaves out. The 075–026 essays have just those two body paragraphs, so nothing was invented. Official iCloud caption files on the Mini[... 445 chars omitted; call ReadTranscript(in="10b4b87c-776b-4ccf-b1d8-1e1be2b48e8b", position=2328, char_offset=1998) to read more]t invent credits.
+- The Program Agreement still shows Pending User Info (likely bank/W-9), even though DSA/legal entity is Active.
+- Mini staging copies from earlier (`~/GrokBot-Staging/…`) were left in place under the zero-deletion rule.
+

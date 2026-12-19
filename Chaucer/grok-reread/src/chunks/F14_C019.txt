@@ -1,0 +1,621 @@
+## Create and source-verify
+
+1. Work beneath `state/runs-v2/RUN_ID/work/`. Read `plan.json`; use its exact
+   variation. Mom: even Detroit calendar day EN/NABRE/USCCB; odd ES/La Biblia
+   Latinoamérica/Sobicain. `--language en|es` is an explicit recorded override.
+   Same caption, media, repetition and closeout standards apply to both sides.
+2. Select [... 2715 chars omitted; call ReadTranscript(in="d
+
+[3543 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= sent-art tail =======
+
+- Artvee Correggio Noli me tangere 305988 (Song of Songs 4:7; motif=Resurrection or Noli me tangere); runner=grok; date=2026-09-13
+
+- Google Giovanni Bellini Saint Francis in the Desert Google Art Project (Génesis 12:2; motif=a single saint who is not the Madonna; lang=es; edition=La Biblia Latinoamérica; trope=cherishing); runner=grok; date=2026-09-13
+
+- Met Agnolo Gaddi The Trinity 436428 (Isaías 25:1; motif=Pentecost or the Trinity; lang=es; edition=La Biblia Latinoamérica; trope=praising); runner=grok; date=2026-09-13 — Mom Delivered 2026-09-13; Pap Delivered 2026-09-14 (transfer_state=5); package complete
+
+After each successful send, append one line:
+`- <Source> <Artist/Title/ID> (<verse>); runner=<name>; date=YYYY-MM-DD`
+- NGA 505 Piero di Cosimo Visitation
+- Getty Ercole de' Roberti Saint Jerome in the Wilderness 96.PB.14 / 103RK4 (Proverbios 16:3; motif=a single saint who is not the Madonna; lang=es; edition=La Biblia Latinoamérica; trope=piety); runner=grok; date=2026-09-25 — Pap Delivered + Mom Delivered (transfer_state=5); package complete
+- AIC Workshop of Bernard van Orley Pentecost 41217 (Psalm 63:4; motif=Pentecost or the Trinity; lang=en; edition=NABRE; trope=love); runner=grok; date=2026-09-26 — Pap Delivered + Mom Delivered (transfer_state=5); package complete
+- Commons Mariotto Albertinelli Visitation 1503 (Uffizi) File:Mariotto Albertinelli - Visitation - WGA0129.jpg (Colosenses 3:12; motif=the Visitation; lang=es; edition=La Biblia Latinoamérica; trope=tenderness); runner=grok(provider exited)+manual executor; date=2026-09-27 — Pap Delivered + Mom Delivered (transfer_state=5); package complete run=mom.20260927t112851274784z
+- Artvee Benvenuto Tisi (Il Garofalo) The Agony In The Garden 1524 / artvee 301535 (Song of Songs 8:7; motif=Agony in the Garden; lang=en; edition=NABRE; trope=gratitude); runner=codex(provider exited)+manual execut[... 2578 chars omitted; call ReadTranscript(in="d
+
+[3544 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+echo '======= LOOK run mom ======='
+bash bin/fotosfam run "Mom SOP" 2>&1
+echo '======= runners ======='
+cat config/runners.json
+echo
+echo '======= host ======='
+bash bin/fotosfam host 2>&1 | head -80
+echo '======= runners cmd ======='
+bash bin/fotosfam runners 2>&1 | head -80
+echo '======= sent-art last lines ======='
+tail -8 mom/sent-art.md
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Look at Mom SOP run plan without starting it
+
+[3544 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+ls -ld "$APP"
+python3 "$APP/bin/version-check.py"
+echo '======= studio lock ======='
+python3 - << 'PY'
+import subprocess
+out=subprocess.check_output(["ioreg","-n","Root","-d1"], text=True, errors="replace")
+for line in out.splitlines():
+    if "IOConsoleLocked" in line:
+        print(line.strip())
+PY
+which grok claude codex 2>/dev/null
+ls /Users/edgardelacruz/.local/bin/grok /opt/homebrew/bin/grok /usr/local/bin/grok 2>/dev/null
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Check Studio Fotos-Fam version and available runners
+
+[3545 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= LOOK run mom =======
+{
+  "ok": true,
+  "bytes": 3757,
+  "guideBytes": 6388,
+  "totalPromptBytes": 10146,
+  "tokens": null,
+  "packet": {
+    "schema": "fotosfam.packet/2",
+    "name": "Mom SOP",
+    "runId": null,
+    "mode": "LOOK",
+    "root": "/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam",
+    "plan": null,
+    "status": {
+      "ok": true,
+      "look": true,
+      "rows": [
+        {
+          "sop": "mom",
+          "name": "Mom SOP",
+          "active": [],
+          "next": "plan",
+          "legacyStateSha256": "3e866e84b028978ce723a65b9770323016239e0fda3b9113e21790e133f32504",
+          "legacyStatus": "idle"
+        }
+      ],
+      "deliveryEffects": false,
+      "legacyStop": null
+    },
+    "guide": "docs/operations/PLAY_GUIDE.md",
+    "guideSha256": "1fdaea2f5ad758152a6c5a8f933342301182f5f0026b3f2d6cd24c3ac44d5def",
+    "profilePath": "config/sops.json",
+    "sourceLibrary": {
+      "schema": "fotosfam.source-library/2",
+      "sop": "mom",
+      "libraryId": "mom-canonical-v1",
+      "sources": {
+        "usccb": {
+          "hosts": [
+            "bible.usccb.org"
+          ],
+          "language": "en",
+          "edition": "NABRE",
+          "kind": "bible",
+          "home": "https://bible.usccb.org/bible"
+        },
+        "sobicain": {
+          "hosts": [
+            "sobicain.org",
+            "www.sobicain.org"
+          ],
+          "language": "es",
+          "edition": "La Biblia Latinoamérica",
+          "kind": "bible",
+          "home": "https://sobicain.org/bibleapp/?bid=1"
+        }
+      },
+      "media": {
+        "kind": "renaissance-religious-art",
+        "verifiedHosts": [
+          "metmuseum.org",
+          "www.metmuseum.org",
+          "nga.gov",
+          "www.nga.gov",
+          "getty.edu",
+          "www.getty.edu",
+          "artic.edu",
+          "www.artic.edu",
+          "commons.wiki[... 5686 chars omitted; call ReadTranscript(in="d
+
+[3546 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+drwxr-xr-x@ 39 edgardelacruz  staff  1248 Dec  4 13:38 /Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam
+{
+  "ok": true,
+  "version": "v2.3.3-20261203",
+  "updated_at_et": "2026-12-04T13:38:12-05:00",
+  "host": "Edgars-Mac-Studio.local",
+  "platform": "Darwin",
+  "root": "/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam",
+  "coreDigest": "db41e1227d20fbd40da6c9a3f3052696c6a0be28ea9b8cac41368f13ab28689d",
+  "pinnedCoreDigest": "db41e1227d20fbd40da6c9a3f3052696c6a0be28ea9b8cac41368f13ab28689d",
+  "coreMismatches": [],
+  "coreMissing": [],
+  "coreUnpinned": [],
+  "closeOutSha256": "e04228c0876ae5c866eee7935078a932aa165d069ef3eb635f76977b41fe35df",
+  "closeOutUntouched": true,
+  "ledgerDigest": "0483ef12fb0abd1fa9c3dd24f48fdaa034f5ec7fa8c0b71b74fb89eae5f327dd",
+  "ledgers": {
+    "mom/sent.md": "d5d60fe87f64bef85b30a868f09cfec4ffecdacdcf925925b47512da14d1e1ca",
+    "mom/sent-art.md": "1a7daf5787b86d68487001b2b0199697767a768a4f0dfff4420f545883848f4a",
+    "mom/verses.md": "abfc49b30d77f5fec343b869c274bf84514788d7f26b3250550bf2372799e121",
+    "erick/sent.md": "69021eb37cda8cd06cc0071c14b7d26c981e933a96ff329f08c1c5d0bc9d0c00",
+    "pap/sent.md": "c9d61d6d0b27d6b75d591ee549b7489db502c680c40f3240be2915d140600f50",
+    "state/ledger/cosmos_chain.jsonl": "495213a7b98b7fe9f516c7ab852b243e3f2c25feeb9c067f63c2c2bde07fbe9e"
+  }
+}
+======= studio lock =======
+"IOConsoleLocked" = No
+/Users/edgardelacruz/.grok/bin/grok
+/Users/edgardelacruz/.local/bin/claude
+/Users/edgardelacruz/.local/bin/codex
+/opt/homebrew/bin/grok
+
+```
+
+Command completed in 146 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3547 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+grep -n "def run\|launch\|provider\|--act" bin/fotosfam | head -40
+echo '======= cli ======='
+ls bin | head -80
+echo '======= dispatch ======='
+grep -n "run" lib/*.py | head -5
+# find run implementation
+grep -n "def cmd_run\|\"run\"" lib/*.py bin/fotosfam | head -30
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Find how Mom run admission launches a provider
+
+[3548 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= cli =======
+auto-send-cascade.py
+clipboard-caption
+clipboard-caption.pre-apostrophe-fix.bak
+close-out.sh
+cosmos-chain.py
+fotos-fam-daemon.py
+fotosfam
+iphone-queue.py
+mirror-bundle.py
+prepare-messages-jpeg.py
+version-check.py
+======= dispatch =======
+lib/cli.py:14:from lib import captions, host, media, packet, runners
+lib/cli.py:40:    if active and not args.run_id:
+lib/cli.py:42:    run = args.run_id or sop + "." + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ").lower()
+lib/cli.py:43:    if (engine.base / run / "join.json").is_file():
+lib/cli.py:44:        return engine.status(run)
+lib/cli.py:96:    run = sub.add_parser("run")
+lib/cli.py:147:        if cmd == "run":
+lib/kinds.py:4:ROUTINES = {"ready": "LOOK", "run": "one SOP only", "close": "verify → closeout → join → STOP"}
+
+```
+
+Command completed in 85 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3549 assistant] (tool call Read) path: /Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam/lib/cli.py
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+offset: 1
+limit: 220
+
+[3550 tool] (tool result Read, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|#!/usr/bin/env python3
+     2|"""One supported entry point; LOOK is read-only and every mutation needs --act."""
+     3|import argparse
+     4|import json
+     5|import os
+     6|import platform
+     7|import subprocess
+     8|import sys
+     9|from datetime import datetime, timezone
+    10|from pathlib import Path
+    11|
+    12|ROOT = Path(__file__).resolve().parent.parent
+    13|sys.path.insert(0, str(ROOT))
+    14|from lib import captions, host, media, packet, runners
+    15|from lib.engine import Engine
+    16|from lib.policy import Stop, read, resolve, sha, contained
+    17|from lib.prove import doctor
+    18|
+    19|
+    20|def emit(value):
+    21|    print(json.dumps(value, ensure_ascii=False, indent=2, default=str))
+    22|    return 1 if isinstance(value, dict) and value.get("ok") is False else 0
+    23|
+    24|
+    25|def require_act(args):
+    26|    if not args.act:
+    27|        raise Stop("ACT_REQUIRED: inspect first; add --act for the exact named operation")
+    28|    if platform.system() != "Darwin" or (ROOT / "state/MIRROR_ONLY.json").exists():
+    29|        raise Stop("CLOUD_MIRROR_LOOK_ONLY")
+    30|
+    31|
+    32|def launch(args, engine):
+    33|    if not args.act:
+    34|        return packet.assemble(args.sop, root=ROOT)
+    35|    require_act(args)
+    36|    if not host.messages_present():
+    37|        raise Stop("MESSAGES_UNAVAILABLE")
+    38|    sop = resolve(args.sop, ROOT)
+    39|    active = engine.inspect(sop)["rows"][0]["active"]
+    40|    if active and not args.run_id:
+    41|        return {"ok": False, "reason": "RESUME_EXISTING_RUN_NOT_NEW_PROVIDER", "active": active}
+    42|    run = args.run_id or sop + "." + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ").lower()
+    43|    if (engine.base / run / "join.json").is_file():
+    44|        return engine.status(run)
+    45|    if active and engine.event(run, "provider-intent"):
+    46|        raise Stop("PROVIDER_AL[... 4875 chars omitted; call ReadTranscript(in="d
+
+[3551 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+for r in mom.20261207t191513468630z mom.20261204t175510643230z mom.20261203t19325071723z erick.20261208t013932191547z erick.20261204t180431263819z; do
+  echo "==== $r ===="
+  ls "$r" >/dev/null 2>&1
+  ls "state/runs-v2/$r" | tr '\n' ' '
+  echo
+  if [ -f "state/runs-v2/$r/provider-intent.json" ]; then cat "state/runs-v2/$r/provider-intent.json"; echo; fi
+done
+echo '======= rotation next ======='
+python3 - << 'PY'
+import sys
+sys.path.insert(0,".")
+from lib import runners
+print("mom rotation", runners.rotation("mom"))
+PY
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: See which runner last Mom and Erick runs used
+
+[3552 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+==== mom.20261207t191513468630z ====
+candidate.json closeout.input.json closeout.json delivery-mom.json delivery-pap.json evidence intent-mom.json intent-pap.json join.json land.json output plan.json quarantine resources.input.json resources.json verify.json work 
+==== mom.20261204t175510643230z ====
+candidate.json closeout.input.json closeout.json delivery-mom.json delivery-pap.json evidence intent-mom.json intent-pap.json join.json land.json output plan.json quarantine resources.input.json resources.json verify.json work 
+==== mom.20261203t19325071723z ====
+candidate.json closeout.json delivery-mom.json delivery-pap.json evidence intent-mom.json intent-pap.json join.json land.json output plan.json quarantine resources.input.json resources.json verify.json work 
+==== erick.20261208t013932191547z ====
+candidate.json closeout.input.json closeout.json delivery-erick.json delivery-ivan.json evidence intent-erick.json intent-ivan.json join.json land.json output plan.json quarantine resources.input.json resources.json verify.json work 
+==== erick.20261204t180431263819z ====
+candidate.json closeout.input.json closeout.json delivery-erick.json delivery-ivan.json evidence intent-erick.json intent-ivan.json join.json land.json output plan.json quarantine resources.input.json resources.json verify.json work 
+======= rotation next =======
+mom rotation ['grok', 'claude']
+
+```
+
+Command completed in 117 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[3553 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+RUN="mom.$(python3 -c 'from datetime import datetime, timezone; print(datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ").lower())')"
+echo "RUN=$RUN"
+bash bin/fotosfam plan mom --run-id "$RUN" --act
+echo '======= resume ======='
+bash bin/fotosfam resume "$RUN"
+echo '======= plan ======='
+python3 -c "import json; print(json.dumps(json.load(open('state/runs-v2/$RUN/plan.json'))['variation'], indent=2, ensure_ascii=False))"
+echo "$RUN" > /tmp/ff-mom-run-id.txt
+# /tmp may be ok on mini for our own note; also write home
+echo "$RUN" > "$HOME/ff-mom-run-id.txt"
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Pin today's Mom SOP run on the Mini
+
+[3554 tool] (tool result Shell, 3100 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+RUN=mom.20261209t142704883599z
+{
+  "ok": true,
+  "plan": {
+    "schema": "fotosfam.plan/2",
+    "runId": "mom.20261209t142704883599z",
+    "sop": "mom",
+    "name": "Mom SOP",
+    "at": "2026-12-09T14:27:04.949919+00:00",
+    "configPins": {
+      "config/policy.json": "4e638ec22639c663373c7be852c2e156425a17c7f93c0dc3254fde6a7065acae",
+      "config/sops.json": "4891bb630f0716b6865c83469a44dd7e84dffa9dc8b2cb7b52a781d74fb0a584",
+      "config/sources/mom.json": "1577ba5d54839a79672cc18b7a1305b2d1b7511a47e9f008b31692713c8d675f",
+      "config/contacts.json": "d297585c5e7325a013590f52a2f6d028cdb77e22a06c1f68606e9a53e781e6f1",
+      "config/forbidden.json": "b12f87afea4bd9a87a8123c57e3cda2e5a10e47918455d823817b54e2fc7db1c",
+      "config/rotation.json": "1ecba3146cc204ae5e1e6815ec72dc418d13df8d71a7335e013abe9405e5d428",
+      "config/runners.json": "211b3077e824468eacc319d5b9b12a96c85f98de58c8404cf2dd3e2f63896c64",
+      "state/HOLDS.json": "7c0c9b3be31c1c435f015d18d369d664d261a727b2bb52169535f6ea85b0ed73",
+      "mom/state.json": "3e866e84b028978ce723a65b9770323016239e0fda3b9113e21790e133f32504"
+    },
+    "variation": {
+      "date": "2026-12-09",
+      "timezone": "America/Detroit",
+      "register": "praise",
+      "language": "es",
+      "calendarLanguage": "es",
+      "explicitOverride": false,
+      "sourceId": "sobicain",
+      "artSource": "Getty",
+      "motif": "Adoration of the Magi",
+      "zone": "Proverbs"
+    },
+    "recipients": [
+      "pap",
+      "mom"
+    ],
+    "legacyStateSha256": "3e866e84b028978ce723a65b9770323016239e0fda3b9113e21790e133f32504",
+    "sourceLibrary": "mom-canonical-v1",
+    "deliveryEffects": false,
+    "fixture": false,
+    "contactPins": {
+      "pap": "1eaa1e50c1b5a371a5b18213877c40b1c0c8056f91fd41dc5bf014e30289800f",
+      "mom": "6273f5d4a76fe3e16f8653ac3b7919cd788c786480e0890634a2f165828300b6"
+    }
+  },
+  "path": "/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fo
+
+[3555 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+echo '======= INPUT CONTRACTS ======='
+cat docs/operations/INPUT_CONTRACTS.md
+echo
+echo '======= Getty magi history ======='
+grep -n -i "getty\|magi\|adoration\|reyes" mom/sent-art.md | head -80
+echo '======= Proverbs verses ======='
+grep -n -i "proverb" mom/verses.md | head -60
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Read candidate contract and prior Getty and Proverbs uses
+
+[3555 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP/state/runs-v2/mom.20261207t191513468630z"
+echo '======= candidate ======='
+python3 -c 'import json; print(json.dumps(json.load(open("candidate.json")), indent=2, ensure_ascii=False)[:8000])'
+echo '======= output ======='
+ls -la output work
+echo '======= caption ======='
+cat output/caption.txt
+echo
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Read last Mom candidate format and caption
+
+[3556 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= INPUT CONTRACTS =======
+# Evidence input contracts (v2)
+
+JSON fields below are required unless marked optional. Paths refer to real files
+inside this app root. SHA-256 is lowercase full 64 hex. Empty examples are NOT
+evidence. Run ID comes from `plan`; no manual edits of plan or journal records.
+
+## Candidate
+
+`schema: fotosfam.candidate/2`, `runId`, `sop` (stable ID), `libraryId`,
+`variation` (exact plan object), `quote`, `media`, `review`.
+
+Quote: `sourceId`, `url`, `text` (exact quotation), `author`, `work`, `locator`,
+`language`, `kind` (`bible` or `literature`), `capturePath`, `captureSha256`.
+Mom additionally: `edition`, `zone` (plan's zone).
+Optional `translator`, `container` must also be supported in capture.
+Capture structure and canonical source hosts: selected `config/sources/*.json`
+plus PLAY_GUIDE. Do not use a source allowlist as proof of a particular quote.
+
+Media: `path`, `sha256`, `provenancePath`, `provenanceSha256`.
+Mom: `sourceUrl`, `creator`, `work`, `license`, `motif`, `artSource`.
+Erick/Pap: `assetId`, `album`, `albumKind: regular`.
+Media provenance is a JSON observation with matching fields, `mediaSha256`,
+`decodeVerified: true`, `decodedWidth`, `decodedHeight` (actual Preview/Photos
+or decoder observation; the engine's JPEG frame check is not a full decoder),
+`observer`, `observedAtUtc`, `evidenceClass: source-observation`.
+
+Review: `reviewer`, `reviewedAtUtc`, boolean `faithfulMeaning`, `registerFits`,
+`noFalsePositivity`, `sourceGrounded`, `noRepeatAfterHistoricalReview`.
+Every boolean must be true based on an actual review, not a default. The engine
+checks the review contract; it cannot infer literary judgment or truthful
+observation from JSON. Test fixtures are labeled synthetic and never real sends.
+
+## Resources
+
+`runId`, `observer`, `observedAtUtc`, `preexistingWindows`, `openedWindows`
+(disjoint arrays of exact `app:id` strings), `temporaryFiles`[... 3763 chars omitted; call ReadTranscript(in="d
+
+[3557 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= candidate =======
+{
+  "candidate": {
+    "libraryId": "mom-canonical-v1",
+    "media": {
+      "artSource": "NGA",
+      "creator": "Filippino Lippi",
+      "license": "Public domain / NGA Open Access (page states this object’s media is free and in the public domain)",
+      "motif": "Pietà or Lamentation",
+      "path": "state/runs-v2/mom.20261207t191513468630z/work/image.jpg",
+      "provenancePath": "state/runs-v2/mom.20261207t191513468630z/work/media-provenance.json",
+      "provenanceSha256": "bbcc91de0897d109cd84678aefb6e0fcef8e921d498d7b77e277db1137a18dc3",
+      "sha256": "5cd3c39af2703c08baaae9f2b2fe2e9680a44c8124cfc5f079a5ce478d67ed8e",
+      "sourceUrl": "https://www.nga.gov/artworks/41701-pieta-dead-christ-mourned-nicodemus-and-two-angels",
+      "work": "Pietà (The Dead Christ Mourned by Nicodemus and Two Angels), c. 1500, National Gallery of Art, Washington (1952.5.86)"
+    },
+    "quote": {
+      "author": "Eclesiastés",
+      "capturePath": "state/runs-v2/mom.20261207t191513468630z/work/source-capture.json",
+      "captureSha256": "88aaf402326143c7e56135847abd6f130c945bcf2e9a71416a0643e3efea38ad",
+      "edition": "La Biblia Latinoamérica",
+      "kind": "bible",
+      "language": "es",
+      "locator": "Eclesiastés 3:1",
+      "sourceId": "sobicain",
+      "text": "Hay bajo el sol un momento para todo, y un tiempo para hacer cada cosa",
+      "url": "https://sobicain.org/bibleapp/?bid=1&bk=36&cp=3",
+      "work": "Eclesiastés",
+      "zone": "Wisdom"
+    },
+    "review": {
+      "faithfulMeaning": true,
+      "noFalsePositivity": true,
+      "noRepeatAfterHistoricalReview": true,
+      "notes": "Eclesiastés 3:1 exact from Sobicain La Biblia Latinoamérica chapter page (book labelled Qohelet; commentary names it Eclesiastés); register practicality (there is a time for each task), zone Wisdom (wisdom literature). Honest beside a Pietà: the chapter continues tiempo [... 641 chars omitted; call ReadTranscript(in="d1
+
+[3558 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+echo '======= source capture ======='
+python3 -c 'import json; print(json.dumps(json.load(open("state/runs-v2/mom.20261207t191513468630z/output/source-capture.json")), indent=2, ensure_ascii=False)[:4000])'
+echo '======= media provenance ======='
+python3 -c 'import json; print(json.dumps(json.load(open("state/runs-v2/mom.20261207t191513468630z/output/media-provenance.json")), indent=2, ensure_ascii=False)[:4000])'
+echo '======= all magi ======='
+grep -n -i "magi\|reyes\|epiphany" mom/sent-art.md mom/sent.md | head -40
+echo '======= getty lines ======='
+grep -n -i "Getty" mom/sent-art.md
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: Read prior capture format and Getty Magi history
+
+[3558 assistant] (tool call GetDynamicTools/WebSearch) toolName: WebSearch
+
+[3559 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+======= source capture =======
+{
+  "url": "https://sobicain.org/bibleapp/?bid=1&bk=36&cp=3",
+  "text": "La Biblia Latinoamérica / Sobicain\nauthor: Eclesiastés\nwork: Eclesiastés\nlocator: Eclesiastés 3:1\nlanguage: es\nedition: La Biblia Latinoamérica\ncanonical chapter URL: https://sobicain.org/bibleapp/?bid=1&bk=36&cp=3\n(book selector on page: \"Qohelet\" value B_1_36; chapter selector C_1_36_3 \"3 - No hay valores absolutos\"; page commentary names the book \"el Eclesiastés\")\n\nselected quotation (exact; trailing colon of verse 1 omitted):\nHay bajo el sol un momento para todo, y un tiempo para hacer cada cosa\n\n--- observed Sobicain chapter text (Eclesiastés/Qohelet 3, verses 1–8) ---\nNo hay valores absolutos 1 Hay bajo el sol un momento para todo, y un tiempo para hacer cada cosa: 2 Tiempo para nacer, y tiempo para morir; tiempo para plantar, y tiempo para arrancar lo plantado; 3 tiempo para matar y tiempo para curar; tiempo para demoler y tiempo para edificar; 4 tiempo para llorar y tiempo para reír; tiempo para gemir y tiempo para bailar; 5 tiempo para lanzar piedras y tiempo para recogerlas; tiempo para los abrazos y tiempo para abstenerse de ellos; 6 tiempo para buscar y tiempo para perder;",
+  "author": "Eclesiastés",
+  "work": "Eclesiastés",
+  "locator": "Eclesiastés 3:1",
+  "language": "es",
+  "kind": "bible",
+  "edition": "La Biblia Latinoamérica",
+  "sourceId": "sobicain",
+  "zone": "Wisdom",
+  "observer": "claude-executor@Air (Claude Code); curl fetch of sobicain.org/bibleapp/?bid=1&bk=36&cp=3 with browser UA (server-rendered chapter text, HTML sha bound); copied to Mini run work",
+  "observedAtUtc": "2026-12-07T19:18:13Z",
+  "evidenceClass": "source-observation",
+  "htmlPath": "/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam/state/runs-v2/mom.20261207t191513468630z/work/sob-ecl-3.html",
+  "htmlSha256": "515a9111f37adf4ada22c[... 4533 chars omitted; call ReadTranscript(in="d
+
+[3560 tool] (tool result GetDynamicTools) <cursor_untrusted_data_1337 source="GetDynamicTools">
+{"tool":"WebSearch","description":"Search the web for real-time information about any topic. Returns summarized information from search results and relevant URLs.\n\nUse this tool when you need up-to-date information that might not be available or correct in your training data, or when you need to verify current facts.\nThis includes queries about:\n- Libraries, frameworks, and tools whose APIs, best practices, or usage instructions are frequently updated. (\"How do I run Postgres in a container?\")\n- Current events or technology news. (\"Which AI model is best for coding?\")\n- Informational queries similar to what you might Google (\"kubernetes operator for mysql\")\n\nIMPORTANT - Use the correct year in search queries:\n- Today's date is 2026-08-18. You MUST use this year when searching for recent information, documentation, or current events.\n- Example: If today is 2026-08-18 and the user asks for \"latest React docs\", search for \"React documentation 2026\", NOT \"React documentation 2025\"\n\nResults come from an external search index that some sites block, so a missing or stale result is not evidence a page or fact does not exist. When search comes up empty for something that should exist, try WebFetch on a likely URL, then fall back to a browser subagent when one is available, or `curl` via Shell.","inputSchema":{"type":"object","properties":{"search_term":{"type":"string","description":"The search term to look up on the web. Be specific and include relevant keywords for better results. For technical queries, include version numbers or dates if relevant."},"explanation":{"type":"string","description":"One sentence explanation as to why this tool is being used, and how it contributes to the goal."}},"required":["search_term"]}}
+</cursor_untrusted_data_1337>
+
+[3561 assistant] (tool call CallDynamicTool/WebSearch) search_term: Getty Museum Adoration of the Magi collection
+explanation: Find Getty collection works of the Adoration of the Magi for today's Mom SOP art source.
+
+[3561 assistant] (tool call Shell) command: APP="/Users/edgardelacruz/Desktop/Edgar's AI Applications/02-independent-bot-apps/Fotos - Fam"
+cd "$APP"
+sed -n '1,12p' mom/sent-art.md
+echo '======= verses all proverbs-ish ======='
+grep -n -E "Proverb|proverb" mom/verses.md mom/sent.md | head -40
+echo '======= joins image identities mom ======='
+python3 - << 'PY'
+import json
+from pathlib import Path
+for p in sorted(Path("state/runs-v2").glob("mom.*/join.json")):
+    d=json.loads(p.read_text())
+    print(p.parent.name, "|", d.get("imageIdentity","")[:140], "|", (d.get("caption") or "")[:90])
+PY
+
+machineId: ec55850d-8914-40e2-afb3-bdf0e8476172
+description: List prior Mom artworks and verse captions
+
+[3562 tool] (tool result CallDynamicTool, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="WebSearch">
+Title: Web search results
+Content: Links:
+1. [| Museum Collection | Getty](https://www.getty.edu/art/collection/object/103RHD)
+2. [CONA Full Record](https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700002178)
+3. [BALTHAZAR](https://www.getty.edu/art/exhibitions/balthazar/downloads/balthazar_gallery_text.pdf)
+4. [Andrea Mantegna | Publications and Reports | Getty](https://www.getty.edu/publications-reports/item/241AHK)
+5. [Adoration of the Magi - Andrea Mantegna — Google Arts & Culture](https://artsandculture.google.com/asset/adoration-of-the-magi-andrea-mantegna/CQFAN0TS7-KhnA?hl=en)
+
+Highlights:
+<result id="1">
+<title>| Museum Collection | Getty</title>
+<url>https://www.getty.edu/art/collection/object/103RHD</url>
+<content>| Museum Collection | Getty
+
+# Adoration of the Magi
+
+about 1500
+
+ Andrea Mantegna (Italian, about 1431 - 1506)
+
+Not currently on view
+
+Three kings pay homage to the Christ Child, who in turn makes a sign of blessing. Jesus Christ, his mother the Virgin Mary, and Mary's husband Joseph have haloes and wear simple garments, while the Magi are dressed in exotic clothing and jewels and bear exquisite gifts. Caspar, bearded and bareheaded, presents the Christ Child with a rare Chinese cup, made of delicate porcelain and filled with gold coins. Melchior, the younger, bearded king behind Caspar, holds a Turkish censer for perfuming the air with incense; on the right, Balthasar the Moor carries a covered cup made of agate. 
+
+ Andrea Mantegna's composition of figures and objects compressed within a shallow space was based on his study of ancient Roman reliefs. He used a neutral background and sharply defined details to focus the viewer's attention on the kings' adoration of Christ.
+
+2 images
+
+The reference information listed below is intended for those who work with the Getty's data.
+
+## Content disclaimer & usage rights
+
+The text on this page is licensed under a Creative Commons Attribution 4.0 Inter[... 6960 chars omitted; call ReadTranscript(in="d
+
+[3563 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+# Mom — already-sent art (do not repeat)
+

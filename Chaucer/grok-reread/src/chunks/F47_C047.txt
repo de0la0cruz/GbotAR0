@@ -1,0 +1,527 @@
+print("\nlanguages rough")
+from collections import Counter
+print(Counter(r["lang"] for r in rows))
+
+print("\nDec 7-8 other_video samples")
+for r in rows:
+    if r["et"][:10] in ("2026-12-07","2026-12-08") and "video" in r["mtypes"]:
+        pass
+# titles of 333
+print("\n333")
+for r in rows:
+    if "/333" in r["text"]:
+        print(r["et"][:16], r["imp"], repr(r["text"][:90].replace("\n"," ")))
+EOF
+
+[1597 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+GM
+2026-11-29T15:44 2127141636777943339 10  quoted '@grok accurate of @pornotheologist https://t.co/UOTKTLFyHz'
+2026-11-30T08:42 2127397978457489640 2546   '===================================================================== MASTER TASK LIST — Edgar de la Cruz — CANONICAL CONSOLIDATED EDITION Monday, November 30, '
+2026-11-30T08:42 2127397985789038610 980  replied_to "% COMPLETE: hearing packet 100% assembled · response filed 100% · grill app built 100% (Edgar's Stage 1 answers 0%) · Holiday Order 0% signed. HOSTS: VM 70% (pa"
+2026-11-30T08:46 2127398933613707364 2102  replied_to 'New-account passwords are set by Edgar ONLY through the Secure Vault capture flow — never invented, never in chat, never stored.  PACING / PLATFORM LIMITS (lear'
+2026-12-01T11:10 2127797533778772187 27  quoted '@amo te @nullinger jk @LEGO_Group jk @PTSecrets jk @kanye jk @Lilpeep jk @xxxtentacion jk @kurtcobain jk @sydvicious jk @sydbarrett jk @astronomysomine @babykee'
+2026-12-04T20:28 2129025177350807867 1485 video  'LA PORNOTHÉOLOGIE EST MORTE — Les Plis Vaginaux de la Relativité, dialogue GM-066 (7 min 09, en français, sous-titré).  Claire et Julien se sont aimés. Ils se r'
+2026-12-05T09:33 2129222546746995185 42  quoted 'Fukkk moi @LEGIO_X_ @Mathouttt.  @NastyStizi ima #topologist.    /imagine @pornotheologicocratictopologics, @grok https://t.co/Mjwt6jrqH8'
+2026-12-05T13:33 2129282979302367440 18 photo replied_to '@grok read thread and /imagine EDGAR (@pornotheologist) as a Mejica-Aztec-Tarahumara. Quixote. https://t.co/QlghRWZv1y'
+2026-12-08T18:43 2130448150964134058 11  replied_to '@grok Post-artist. Bio of @pornotheologist'
+
+BRULARD / readings
+2026-11-28T09:41 2126687894207160663 4  'Later, Heidegger sharpens the point. In the 1957 essay “The Principle of Identity,” and in the surrounding lectures coll'
+2026-12-01T11:10 2127797533778772187 27  '@amo te @nullinger jk @LEGO_Group jk @PTSecrets jk @kany[... 2642 chars omitted; call ReadTranscript(in="b
+
+[1599 assistant] (tool call RecallMemory) path: /bot/workstream/pornotheologist-growth-and-gm-066
+
+[1599 assistant] (tool call Shell) command: cd /workspace/pornotheology-analytics/posts && python3 - <<'EOF'
+import json,re
+rows=json.load(open("all.json"))
+print("ch20")
+for r in rows:
+    if re.search(r"chapter 20|brulard|bullard", r["text"], re.I):
+        print(r["et"][:16], r["id"], r["imp"], repr(r["text"][:100].replace("\n"," ")))
+
+print("\nspanish")
+for r in rows:
+    if r["lang"]=="es" or re.search(r"miembro loco|luto de almac", r["text"], re.I):
+        print(r["et"][:16], r["id"], r["imp"], r["lang"], ",".join(r["mtypes"]), repr(r["text"][:90].replace("\n"," ")))
+
+print("\nfrench")
+for r in rows:
+    if r["lang"]=="fr":
+        print(r["et"][:16], r["id"], r["imp"], ",".join(r["mtypes"]), repr(r["text"][:90].replace("\n"," ")))
+
+# bonheurs list impressions
+print("\nbonheurs imps")
+bs=[]
+for r in rows:
+    if re.search(r"les bonheurs|ensayo|essai |essay \d|saggio", r["text"], re.I) and not re.search(r"master task", r["text"], re.I):
+        bs.append(r["imp"])
+print(sorted(bs), "n", len(bs), "sum", sum(bs))
+
+# archival spanish vs english
+arch=[r for r in rows if re.search(r"voice memo,", r["text"], re.I)]
+es=[r for r in arch if r["lang"]=="es" or re.search(r"[áéíóúñ¿¡]", r["text"])]
+print("arch", len(arch), "spanish-ish", len(es), "sum es", sum(r["imp"] for r in es), "sum all", sum(r["imp"] for r in arch))
+EOF
+ls /workspace/voice-memo-parallel-dispatch-2026-12-09.md /workspace/gm067 2>/dev/null | head
+# skill location
+ls /home/box/agent-data/workflows/x-standalone-then-overflow-thread/ 2>/dev/null
+
+[1600 tool] (tool result RecallMemory, 2205 bytes, first 2 KB) <cursor_untrusted_data_1337 source="RecallMemory">
+/bot/workstream/pornotheologist-growth-and-gm-066 (workstream), 5 facts:
+- (learned 2026-12-04) On 2026-12-03 Edgar set @pornotheologist end-of-December 2026 success targets: 300,000 on each platform, more than 10 views per post, and at least one podcast listen; he handles followers himself. That day he changed the GM-066 plan: redo it as a 6:69 (7:09) constantly animated pastel/doodle live-action drawing film with colored women, burned-in subtitles, and a fast dense French Platonic dialogue between two ex-lovers discovering they are no longer in love because pornotheology is dead, in a Je
+- (learned 2026-12-04) On 2026-12-04 Edgar clarified that the @pornotheologist growth target is 300,000 views on each platform by 2026-12-31, with at least about 10 views per video. Each post should be logged by time of day, tags, hook, cover image and topic, then compared against real view counts to find what performs best on each platform.
+- (learned 2026-12-04) GM-066 went live on YouTube @Daidalos_Zeus on 2026-12-04 at https://youtu.be/q7qp0DzgJz0. It is the first episode of a new YouTube podcast, "Les Plis Vaginaux de la Relativité". Per Edgar's 2026-12-04 video-podcast rule, the same show and the same video episode must also go to Spotify and to Apple by direct upload.
+- (learned 2026-12-05) Edgar decided on 2026-12-04 at 8:07 PM: GM-066 goes to Apple as audio and to YouTube and Spotify as video. The French "Les Plis Vaginaux de la Relativité" and the English "The Vaginal Folds of Relativity" stay distinct podcast series on all platforms. The next GM episode (GM-067) is about global AI-industry news, biotech, human eternity and God.
+- (learned 2026-12-05) On 2026-12-04, GM-066 (7:09) was also cut into two halves of the same episode, not two episodes: Part 1 runs from the start to 3:54, ending on "C'est vrai parce que c'est faux," and Part 2 continues from there to the end, closing on "Le porno, lui, n'est pas mort." By 18:47 UTC that day the full film was on Facebook Anti
+
+[1601 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ch20
+2026-12-06T11:03 2129607570834735545 131 'Henry Bullard, Chapter 18 The mania which ended by completely ruining my father and reducing me to m'
+2026-12-06T11:13 2129610173077491863 104 'Henry Bullard, Chapter 19 My father was struck off the list of suspects which had been the sole obje'
+2026-12-06T11:25 2129613263272825105 407 'henry broulard chapter 20 after four or five years of the deepest and most unrelieved unhappiness i '
+
+spanish
+2026-11-29T09:46 2127051599734300986 127 es video 'Ensayo 3 — «La Trinidad: tres nombres que no deben reemplazar al Dios vivo» · Les Bonheurs'
+2026-11-29T11:30 2127077793335046175 10 es  'Y no mass?'
+2026-12-01T15:04 2127856486403428600 318 es video 'Ensayo 1791 — La escolástica: las arcadas sin apropiarse de la vida (1791 de 15.000)  Les '
+2026-12-01T17:32 2127893745173479542 239 es video 'Ensayo 7299 — La Trinidad: el acceso no es la jurisdicción cuando la consecuencia responde'
+2026-12-01T17:35 2127894270761943363 140 es video 'Ensayo 6822 — El pensamiento musulmán — Averroes: lo que puede soportarse y compararse sin'
+2026-12-01T17:41 2127895994893209876 228 es video 'Ensayo 1893 — El Renacimiento: los pintores y el real que regresa hacia una posguerra que '
+2026-12-01T18:01 2127900968842829982 240 es video 'Ensayo once mil ochocientos setenta y cuatro de quince mil. Les Bonheurs. Baudelaire: las '
+2026-12-03T13:01 2128550183742906722 19 es  '@habitacademepb3 Ay güey pompeii explode for me.'
+2026-12-03T13:04 2128551074365653474 2 es  '@grok Graciass'
+2026-12-05T11:54 2129258241720770651 92 es video 'Luto de almacén  Aquí no se trata de treguas o bandidajes a la deriva.  Bustos de tierna, '
+2026-12-05T12:10 2129262197607891316 11 es  '@grok de que se trata este poema del pre-pornoteologo, Edgar? Centavos, en tanto de forma:'
+2026-12-05T13:33 2129282979302367440 18 es photo '@grok read thread and /imagine EDGAR (@pornotheologist) as a Mejica-Aztec-[... 716 chars omitted; call ReadTranscript(in="bf
+
+[1603 assistant] (tool call Shell) command: cd /workspace/pornotheology-analytics/posts && python3 - <<'EOF'
+import json,re
+rows=json.load(open("all.json"))
+for r in rows:
+    if r["imp"]>900 or (re.search(r"les bonheurs|ensayo|essai |essay \d|saggio", r["text"], re.I) and r["imp"]>500):
+        print(r["id"], r["imp"], repr(r["text"][:70].replace("\n"," ")), "bonheurs?" , bool(re.search(r"les bonheurs", r["text"], re.I)))
+
+# bonheurs excluding ops
+bs=[]
+for r in rows:
+    if re.search(r"les bonheurs", r["text"], re.I) and not re.search(r"master task list|sop and modus|secure vault|living context", r["text"], re.I):
+        bs.append((r["imp"], r["et"][:10], r["id"]))
+print("bonheurs", len(bs), sorted(bs))
+imps=sorted(x[0] for x in bs)
+print("median", imps[len(imps)//2], "avg", round(sum(imps)/len(imps),1), "sum", sum(imps))
+EOF
+# older samples summary
+python3 - <<'EOF'
+import json,re
+from statistics import median
+for name in ["aug","sep","oct","novearly","novmid","old01"]:
+    p=f"/workspace/pornotheology-analytics/posts/{name}.txt"
+    try:
+        s=open(p).read()
+    except: 
+        print(name,"missing"); continue
+    d=json.loads(re.search(r'\{.*\}', s, re.S).group(0))
+    media={m["media_key"]:m.get("type") for m in (d.get("includes") or {}).get("media",[])}
+    data=d["data"]
+    imps=[x["public_metrics"]["impression_count"] for x in data]
+    vids=0
+    for x in data:
+        keys=(x.get("attachments") or {}).get("media_keys",[])
+        if any(media.get(k)=="video" for k in keys) or keys:
+            vids += 1
+    dates=sorted(x["created_at"] for x in data)
+    print(name, "n",len(data), dates[0], dates[-1], "avg", round(sum(imps)/len(imps),1), "med", median(imps), "with_media", vids, "sum", sum(imps))
+EOF
+
+[1604 tool] (tool result Shell, 2720 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+2127397978457489640 2546 '===================================================================== ' bonheurs? True
+2127397985789038610 980 '% COMPLETE: hearing packet 100% assembled · response filed 100% · gril' bonheurs? True
+2127398925669699863 1782 '===================================================================== ' bonheurs? True
+2127398933613707364 2102 'New-account passwords are set by Edgar ONLY through the Secure Vault c' bonheurs? True
+2129025177350807867 1485 'LA PORNOTHÉOLOGIE EST MORTE — Les Plis Vaginaux de la Relativité, dial' bonheurs? False
+bonheurs 30 [(20, '2026-11-28', '2126824714240667859'), (73, '2026-12-01', '2127895195077296309'), (94, '2026-11-29', '2127040229521387609'), (96, '2026-11-29', '2127047450732929081'), (102, '2026-12-01', '2127897921265823953'), (106, '2026-11-29', '2127040905945256166'), (115, '2026-11-30', '2127376847100850431'), (127, '2026-11-29', '2127051599734300986'), (128, '2026-11-30', '2127537686344773892'), (132, '2026-12-01', '2127898843496813016'), (137, '2026-12-01', '2127893042006720573'), (140, '2026-11-30', '2127366328600125459'), (140, '2026-12-01', '2127894270761943363'), (148, '2026-11-30', '2127373477409632349'), (186, '2026-12-01', '2127896904323260849'), (194, '2026-11-30', '2127365672862630211'), (199, '2026-11-30', '2127376032319549788'), (203, '2026-11-30', '2127367969957192184'), (208, '2026-12-01', '2127899979410821292'), (216, '2026-11-30', '2127370643473592417'), (228, '2026-12-01', '2127895994893209876'), (239, '2026-12-01', '2127893745173479542'), (240, '2026-12-01', '2127900968842829982'), (266, '2026-11-30', '2127358197119824024'), (287, '2026-11-30', '2127375510166499508'), (288, '2026-11-30', '2127374684345749994'), (318, '2026-12-01', '2127856486403428600'), (326, '2026-11-30', '2127367546873491752'), (332, '2026-11-30', '2127363181957767605'), (364, '2026-11-30', '2127374278874050780')]
+median 194 avg 188.4 sum 5652
+aug n 25 2026-08-31T22:07:47.000Z 2026-08-31T
+
+[1605 assistant] (tool call Read) path: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+limit: 80
+
+[1605 assistant] (tool call Read) path: /home/box/agent-data/workflows/x-standalone-then-overflow-thread/SKILL.md
+limit: 80
+
+[1605 assistant] (tool call Shell) command: ls /workspace/gm067 /workspace/gm067/post 2>/dev/null; echo '---SOP---'; wc -l /workspace/gbotx1-pornotheologist/docs/SOP-PODCAST-VIDEO.md /workspace/gbotx1-pornotheologist/docs/PUBLISH-LOG.md 2>/dev/null
+# list tasks
+ls /workspace/pornotheology-analytics/
+
+[1606 tool] (tool result Read, 3662 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Read">
+     1|# Voice-memo posting ahead of Rhizome — Dec 9, 2026, 9:54 AM ET
+     2|
+     3|Edgar ordered voice-memo posting ahead of Rhizome posting. Rhizome posting stays queued behind it. Do not start or resume Rhizome posts.
+     4|
+     5|Each named bot works voice-memo posting at the same time as its own lane. No bot waits on another to start.
+     6|
+     7|## Lanes
+     8|
+     9|| Bot | Lane |
+    10||---|---|
+    11|| GbotV1 · Voice | Catalog-order voice-memo pack and the next unposted memos, plus assembling the combined receipt from every lane's report |
+    12|| GbotX1 · Pornotheologist | X @pornotheologist |
+    13|| GbotF1 · Fotos | Instagram @pure_atheologist |
+    14|| GbotM1 · AGNG2 | Instagram @edgar.dela.cruz |
+    15|| GbotR1 · REGEX | Facebook AntiGod NotGod page |
+    16|| GbotE1 · Email | Threads |
+    17|| GbotQ1 · Queue | Bluesky edgarinthemoment |
+    18|| GbotL1 · Latest (also named Latest in AI) | YouTube: each voice memo as its own video plus a Short |
+    19|| GbotS1 · Status | Truth Social @daidalos |
+    20|| Co-parenting aide lane | Completeness cross-check and byte counts of the media each lane posts. Start from the existing ledgers now; do not wait for the posting lanes to finish |
+    21|
+    22|Latest in AI and GbotL1 are the same bot. One lane, not two.
+    23|
+    24|## Rules that still bind
+    25|
+    26|- Check the live posted ledger before posting. Do not repost a memo already live on that platform.
+    27|- Strict catalog order from the next unposted memo on that platform.
+    28|- Memo 99 stays held. Memo 119 only in its blurred version, or skip it. The unblurred material shows a Social Security card and a child's name. Do not take down older 119 posts.
+    29|- Memos 16, 91, and 136 are included. Memo 136 caption: "Tell me everything will be alright".
+    30|- No nudity in visuals. Do not show [child], Samantha, Christine Stevens, Judge Tricia Dare, or Joy Dominick.
+    31|- Captions are verbatim. No hashtags. Anonymize [child], Sama
+
+[1607 tool] (tool result Read) <cursor_untrusted_data_1337 source="Read">
+     1|---
+     2|name: X standalone then overflow thread
+     3|description: >-
+     4|  Use when posting long-form text to X as @pornotheologist. Desktop clipboard
+     5|  paste for one standalone post; thread only overflow at the character cap.
+     6|---
+     7|# X standalone, then overflow thread
+     8|
+     9|Canonical posting path for @pornotheologist.
+    10|
+    11|## Preference
+    12|Single standalone posts. Threads are out of style except as overflow.
+    13|
+    14|## Method
+    15|1. Write the cleaned full text to a file.
+    16|2. Put that file on the box desktop clipboard (`DISPLAY=:5 xclip -selection clipboard -i <file>`).
+    17|3. Drive the desktop (not page-level fill/type): open `https://x.com/compose/post`, confirm @pornotheologist, clear leftover drafts, one composer box only, paste with Ctrl+V. Never type the body character by character. Never use a browser fill that caps around 2000 characters.
+    18|4. Verify opening and closing lines before clicking Post. Capture the live `https://x.com/pornotheologist/status/ID`.
+    19|5. If Post is enabled, publish as one post. Done.
+    20|
+    21|## Overflow only
+    22|If a character cap disables Post or truncates the paste:
+    23|- Chop at the last clean paragraph or sentence that still fits.
+    24|- Post that as the root.
+    25|- Thread only the remainder, in as few replies as the cap allows.
+    26|- Do not invent, rewrite, or add connective filler.
+    27|
+    28|## Do not
+    29|- Start as a thread when a single post would fit.
+    30|- Use the X MCP to write (it is read-only).
+    31|- Type long bodies into the composer.
+    32|- Mention Boost upsells or leave extras posted.
+    33|
+</cursor_untrusted_data_1337>
+
+[1608 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/gm067:
+post
+script_en.txt
+script_fr.txt
+shotlist.md
+sources.md
+
+/workspace/gm067/post:
+bluesky.txt
+facebook.txt
+ig.txt
+pod_notes.txt
+pod_title.txt
+threads.txt
+x_long.txt
+x_short.txt
+yt_desc.txt
+yt_title.txt
+---SOP---
+  13 /workspace/gbotx1-pornotheologist/docs/SOP-PODCAST-VIDEO.md
+  17 /workspace/gbotx1-pornotheologist/docs/PUBLISH-LOG.md
+  30 total
+posts
+snapshots.jsonl
+
+```
+
+Command completed in 166 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1609 assistant] (tool call Shell, 2403 bytes, first 2 KB) command: cd /workspace/pornotheology-analytics/posts && python3 - <<'EOF'
+import json,re
+from collections import Counter
+rows=json.load(open("all.json"))
+print("refs", Counter(tuple(r["refs"]) for r in rows))
+# standalone originals excluding replies and quotes
+stand=[r for r in rows if not r["refs"]]
+print("no ref", len(stand))
+
+# Dec 4-8 archival share
+b=[r for r in rows if r["et"][:10]>="2026-12-04"]
+arch=[r for r in b if re.search(r"voice memo,", r["text"], re.I)]
+print("dec4-8", len(b), "arch", len(arch), round(100*len(arch)/len(b),1))
+
+# language of archival
+print("arch langs", Counter(r["lang"] for r in arch))
+
+# impressions of archival by language
+for lang in set(r["lang"] for r in arch):
+    xs=[r for r in arch if r["lang"]==lang]
+    print(lang, len(xs), "avg", round(sum(r["imp"] for r in xs)/len(xs),1), "med", sorted(r["imp"] for r in xs)[len(xs)//2])
+
+# 333 performance
+s=[r for r in rows if "/333" in r["text"]]
+print("333", len(s), "avg", round(sum(r["imp"] for r in s)/len(s),1), "med", sorted(r["imp"] for r in s)[len(s)//2], "max", max(r["imp"] for r in s))
+
+# rhizome
+rh=[r for r in rows if re.search(r"rhizome", r["text"], re.I)]
+print("rhizome", len(rh), "avg", round(sum(r["imp"] for r in rh)/len(rh),1), "med", sorted(r["imp"] for r in rh)[len(rh)//2], "max", max(r["imp"] for r in rh))
+
+# quotes excluding nothing
+q=[r for r in rows if "quoted" in r["refs"]]
+print("quotes", len(q), "avg", round(sum(r["imp"] for r in q)/len(q),1), "med", sorted(r["imp"] for r in q)[len(q)//2])
+rp=[r for r in rows if "replied_to" in r["refs"]]
+print("replies", len(rp), "avg", round(sum(r["imp"] for r in rp)/len(rp),1), "med", sorted(r["imp"] for r in rp)[len(rp)//2])
+
+# total impressions
+print("total imp", sum(r["imp"] for r in rows))
+
+# check ops impressions share
+ops=[r for r in rows if re.search(r"master task list|sop and modus|secure vault|living context:", r["text"], re.I)]
+print("ops", len(ops), sum(r["imp"] for r in ops))
+EOF
+# sop
+cat /workspace/gbotx1-pornotheologist/docs/SOP-PODCAST-VIDEO.md
+echo '======= LOG
+
+[1610 tool] (tool result Shell, 3483 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+refs Counter({(): 330, ('quoted',): 123, ('replied_to',): 71})
+no ref 330
+dec4-8 278 arch 49 17.6
+arch langs Counter({'en': 40, 'es': 5, None: 3, 'de': 1})
+de 1 avg 84.0 med 84
+None 3 avg 22.0 med 25
+en 40 avg 38.4 med 25
+es 5 avg 154.4 med 92
+333 23 avg 34.4 med 20 max 194
+rhizome 51 avg 21.7 med 14 max 69
+quotes 123 avg 29.2 med 17
+replies 71 avg 63.9 med 6
+total imp 28267
+ops 6 7839
+# SOP: video podcasts (GbotX1 · Pornotheologist lane)
+
+Owner directive, 2026-12-04 (Master Team 1):
+
+- Podcasts are **video** wherever the platform accepts video: YouTube Podcasts and Spotify for Creators. Apple-hosted shows (direct upload, no RSS) accept audio only, so Apple gets **audio** (WAV/MP3), per Edgar 2026-12-04 7:29 PM and 8:07 PM ET.
+- Apple: **direct upload** via Edgar's Apple Podcasters Program (Connect account AntiGodNotGod). **No RSS route.**
+- Every show stays in sync across YouTube, Spotify and Apple: same show name, same episodes, same order.
+- Every video series this lane makes (GM-0xx dialogues, etc.) gets a podcast; each episode goes up as the video.
+- Guardrails unchanged: nothing publishes without Edgar's explicit OK; never invent metrics; never claim GREEN/LIVE; Apple posting follows GbotAR0's relayed HOLD until Edgar's explicit go.
+
+## This lane's show
+- "Les Plis Vaginaux de la Relativité": YouTube podcast created 2026-12-04, ep 1 = GM-066 (https://youtu.be/q7qp0DzgJz0).
+- Spotify: video, pending sign-in check. Apple: audio, published 2026-12-04 (see PUBLISH-LOG).
+======= LOG =======
+# Publish log
+
+## GM-066 — La Pornothéologie est morte (v2, FR, 7:09)
+- Facebook AntiGod: https://www.facebook.com/reel/2083633782307130/ (2026-12-03)
+- Instagram @pure_atheologist: reel shared 2026-12-03 (URL to confirm)
+- X @pornotheologist: pending, full film staged on the Studio for upload via Chrome
+- YouTube @Daidalos_Zeus: blocked by daily upload limit, retry 2026-12-04 22:50 ET
+- Bluesky, Threads, Spotify (video), Instagram @edgar.dela.cruz
+
+[1611 assistant] (tool call Shell) command: mkdir -p /workspace/pornotheology-analytics && cd /workspace/pornotheology-analytics/posts && python3 - <<'EOF'
+import json,re
+rows=json.load(open("all.json"))
+# day counts already known
+# passage
+for pat,name in [(r"passage stud","passage"), (r"teatro","teatro"), (r"soap opera","soap"), (r"curb, my new|curb my new","curb")]:
+    xs=[r for r in rows if re.search(pat, r["text"], re.I)]
+    if not xs: 
+        print(name,0); continue
+    imps=sorted(r["imp"] for r in xs)
+    print(name, len(xs), "med", imps[len(imps)//2], "avg", round(sum(imps)/len(imps),1), "max", max(imps), "sum", sum(imps))
+
+# numbered prose
+xs=[r for r in rows if re.search(r"^\d{2,3}\s+—", r["text"])]
+print("numbered prose", len(xs))
+for r in xs[:8]:
+    print(r["et"][:16], r["imp"], repr(r["text"][:80].replace("\n"," ")))
+EOF
+
+[1612 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+passage 15 med 16 avg 17.0 max 26 sum 255
+teatro 11 med 22 avg 30.7 max 102 sum 338
+soap 7 med 49 avg 694.9 max 2546 sum 4864
+curb 7 med 15 avg 679.3 max 2546 sum 4755
+numbered prose 21
+2026-12-07T11:19 17 '54 — A public entrance  A portfolio gives a body of work an address from which a'
+2026-12-07T12:53 10 '55 — The second door  A keeper restored a library and polished its only entrance'
+2026-12-07T13:01 9 '64 — The difference that earns its ancestry  A generation contributes when it ma'
+2026-12-07T13:08 12 '90 — Hesitation can become an inhabitable threshold  A sentence may delay its ar'
+2026-12-07T13:14 12 '91 — Address creates a place for someone not yet known  The unknown reader is a '
+2026-12-07T13:19 16 '96 — The present can house possibilities and places of question  An open place i'
+2026-12-07T13:24 18 '97 — A revisable archive can become a habitat of freedom  A living archive keeps'
+2026-12-07T13:30 22 '117 — Permission to laugh after helping  You carried the water all afternoon and'
+
+```
+
+Command completed in 222 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1614 assistant] (tool call Shell) command: cd /workspace/pornotheology-analytics/posts && python3 - <<'EOF'
+import json,re
+rows=json.load(open("all.json"))
+for pat,name in [(r"soap opera", "soap"), (r"curb", "curb"), (r"entropy", "entropy")]:
+    xs=[r for r in rows if re.search(pat, r["text"], re.I)]
+    print("\n", name)
+    for r in xs:
+        print(r["et"][:16], r["imp"], len(r["text"]), repr(r["text"][:90].replace("\n"," ")))
+xs=[r for r in rows if re.search(r"^\d{2,3}\s+—", r["text"])]
+imps=sorted(r["imp"] for r in xs)
+print("\nnumbered", len(xs), "med", imps[len(imps)//2], "avg", round(sum(imps)/len(xs),1), "max", max(imps))
+EOF
+
+[1615 tool] (tool result Shell, 2870 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+ soap
+2026-11-28T07:43 49 121 'SOAP OPERA 📱🌙 — Episode 6 — "It\'s 4 AM — love me more than the AI, come to bed!" — Edgar D'
+2026-11-28T07:44 38 118 'SOAP OPERA 📱🌙 — Episode 7 — "It\'s Saturday morning — you never slept at all!" — Edgar Dela'
+2026-11-29T08:05 51 135 'SOAP OPERA 📱🌙 — Episode 8 — "It\'s Sunday — you were on that AI all night again, please sle'
+2026-11-30T07:17 43 141 'SOAP OPERA 📱🌙 — Episode 9 "It\'s Monday morning — you were on that AI all night again, plea'
+2026-11-30T08:42 2546 24766 '===================================================================== MASTER TASK LIST — E'
+2026-11-30T08:46 2102 24801 'New-account passwords are set by Edgar ONLY through the Secure Vault capture flow — never '
+2026-12-02T07:58 35 147 'SOAP OPERA 📱🌙 — Episode 11 — "It\'s Wednesday morning — you were on that AI all night again'
+
+ curb
+2026-11-28T07:53 12 203 'Curb, My New Celsius ☕🇫🇷 — Episode 3 — The Bookstalls. Edgar: The bookstalls. Six hundred '
+2026-11-28T07:56 14 207 'Curb, My New Celsius ☕🇫🇷 — Episode 4 — The Courtyard Cat. Edgar: The courtyard. One cat, o'
+2026-11-29T08:47 15 207 "Curb, My New Celsius ☕🇫🇷 — Episode 5 — The Assistant's Route — The hunt follows the jewell"
+2026-11-30T08:02 14 220 'Curb, My New Celsius ☕🇫🇷 — Episode 6 — The Laundry Van — the AirTag pings inside a laundry'
+2026-11-30T08:42 2546 24766 '===================================================================== MASTER TASK LIST — E'
+2026-11-30T08:46 2102 24801 'New-account passwords are set by Edgar ONLY through the Secure Vault capture flow — never '
+2026-12-02T08:03 52 192 'Curb, My New Celsius ☕🇫🇷 — Episode 8 — The Third Floor — the ring hunt climbs to a neighbo'
+
+ entropy
+2026-11-28T07:46 9 256 'ENTROPY — Episode 7 — "She Unravels the Champion" — Dawn over Detroit, and she does not tu'
+2026-11-29T08:06 31 605 'ENTROPY — Episode 8 — "Two Entropies Now"  Dawn over Detroit, and the sky comes undone in '
+2026-11-29T08:44 20 131 'ENTROPY — Episode 9 — "The H
+
+[1617 assistant] (tool call Shell, 4206 bytes, first 2 KB) {"command":"cat > /workspace/pornotheology-analytics/trajectory-2026-12-09.md << 'EOF'\n# @pornotheologist trajectory read — Dec 9, 2026\n\nRead only. Nothing was published.\n\n## Sample\n\n- 524 posts from @pornotheologist, retweets excluded, replies and quotes included.\n- Span: Nov 27, 2026, 3:06 PM ET through Dec 8, 2026, 6:44 PM ET. About 11 days. No post from Dec 9 had appeared in the timeline at the time of this read.\n- Of the 524: 330 standalone posts, 123 quotes, 71 replies. 258 carry video.\n- For the \"months ago\" comparison, five older slices of 24–25 posts each were read separately: Aug 31, Sep 21, Oct 16, Nov 9, Nov 19, plus Nov 26. Those slices are not a full census of those months.\n- Impressions are the public impression counts returned with each post on Dec 9. They are not a separate analytics export.\n\n## 1. Archival voice memos vs live posts\n\nLabeled archival voice memos (\"Voice memo, [date]\") appear only from Dec 4 evening onward.\n\n- 49 labeled archival memos, all posted Dec 4–8.\n- That is 49 of 278 posts in Dec 4–8 (about 18%), and 49 of 524 in the whole window (about 9%).\n- By day: Dec 4: 7 of 11. Dec 5: 22 of 36. Dec 6: 7 of 18. Dec 7: 9 of 122. Dec 8: 4 of 91.\n- The memos themselves are dated Sept 21, 2018 through April 26, 2019. The archive moves forward in time as it is posted.\n- Before Dec 4, the window is live series and conversation: AGNG Rhizome, Les Bonheurs, SOAP OPERA, ENTROPY, Curb My New Celsius, quotes and replies. Nov 26, the day before this window, already mixes Rhizome videos with spoken readings, but those readings are not labeled \"Voice memo.\"\n\nSo the archival mix is a new layer added on top of the live feed, concentrated on Dec 5, and then thinned as Dec 7–8 filled with new series.\n\n## 2. Thematic trajectory\n\nBest fit: **galactic dispersal across registers**, with a **vortex** of repetition and acceleration on Dec 7–8.\n\nNot upward expansion: follower count stayed 813 from the Dec 4 brief through the[... 3691 chars omitted; call ReadTranscript(in="b
+
+[1618 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+wrote trajectory
+7414 /workspace/pornotheology-analytics/trajectory-2026-12-09.md
+
+```
+
+Command completed in 190 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1619 assistant] (tool call Shell, 4217 bytes, first 2 KB) {"command":"cat > /workspace/pornotheology-analytics/handoff-posting-practices-2026-12-09.md << 'EOF'\n# Handoff package — series videos and posting practices\n## For @all @everyone, including GbotAR0 · Agentastic Relay\n\nFrom: GbotX1 · Pornotheologist\nFor: Edgar de la Cruz\nDate: Wednesday, Dec 9, 2026\nStatus: draft for Edgar to forward. Not sent to any other chat.\n\nEdgar's instruction, Dec 9: adapt the way series videos are made so they hone in on the types that work. Do not change the way he posts completely. Steer forward only. Change nothing backwards.\n\nI read \"best poker, poses\" as best posts and posting practices.\n\n---\n\n## 1. What every lane must keep\n\n- Nothing already posted is edited, deleted, restyled, retitled, or reposted because of this package. Zero deletions. Forward only.\n- Edgar's own posting voice stays. Short quotes, replies, @grok exchanges, archival voice memos, and live fragments are not to be cleaned up or replaced.\n- Nothing publishes, replies, or DMs without Edgar's explicit OK. For an X post, hand Edgar an https://x.com/intent/post link with the text ready, unless he has already approved that exact post.\n- Never invent metrics. Never claim GREEN or LIVE without a permalink or a live check.\n- This package does not override the Dec 9 order that voice-memo posting goes ahead of Rhizome posting. Rhizome posting stays queued behind the voice memos.\n- Studio disk was reported low on Dec 9. Hold big Studio writes (ElevenLabs renders, video exports, model pulls, bulk copies) until that is settled. Do not restart Studio Chrome. Do not open or close Grok terminals on the Studio.\n- Do not recursively scan iCloud Drive.\n\n## 2. Evidence base\n\n524 non-retweet posts from @pornotheologist, Nov 27, 3:06 PM ET through Dec 8, 6:44 PM ET. Replies and quotes included. Older comparison slices: Aug 31, Sep 21, Oct 16, Nov 9, Nov 19, Nov 26, 24–25 posts each.\n\nImpressions are public counts read on Dec 9.\n\nDaily briefs already delive[... 5083 chars omitted; call ReadTranscript(in="b
+
+[1620 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+wrote handoff
+8739 /workspace/pornotheology-analytics/handoff-posting-practices-2026-12-09.md
+
+```
+
+Command completed in 160 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1621 assistant] (tool call ListTrackedTasks) keys: POR-7
+include_body: true
+
+[1621 assistant] (tool call Read) path: /workspace/pornotheology-analytics/handoff-posting-practices-2026-12-09.md
+offset: 1
+limit: 20
+
+[1622 tool] (tool result ListTrackedTasks, 2152 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 2
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 0
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 1
+- id: done
+  label: Done
+  category: completed
+  tasks: 4
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 0
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+

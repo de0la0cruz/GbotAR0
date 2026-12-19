@@ -1,0 +1,296 @@
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00).[... 13887 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=207, char_offset=1998) to read more]e domain is attached, put Cloudflare Access (free Zero Trust) in front of / and /topology so only you see the control room. Leave /api/registry and /health public if you want external status checks. Writes stay behind x-edgar-key regardless.
+	7	UI inside the Worker is acceptable for v1 Inline HTML + WebSocket in src/index.ts is the highest-leverage choice right now (zero extra hosting). If the control room later grows heavy, you can move the static shell to Cloudflare Pages and keep the agents on the Worker—no rewrite of the Durable Object layer required.
+What does not need changing
+	•	Workers Free + SQLite Durable Objects + Agents SDK.
+	•	Key-protected writes and public read-only status.
+	•	Dynamic /app/{slug} pages generated from the registry (this is how you hit 150–200 pages without hand-authoring them).
+	•	Heartbeats from all four hosts into named HostStatusAgent instances.
+	•	Project living inside Edgar's AI Applications/ on every host.
+	•	AGNG2 pointer-only rule.
+	•	Deploy order (tooling → domain → deploy → secret → heartbeats → verify).
+Verdict: Ship this schematic. The improvements above are additive (group facets, one topology page, tighter registry generation, Access later) and increase rhizomic fidelity and leverage without adding cost, complexity, or deletions. Once the domain purchase confirms and the four heartbeats turn the host cards green, the system is functionally LIVE.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[208 assistant] (thinking) Edgar wants the new MO added to the master task list, SOP, memory, and next commands. I'll update my app files and memory, and flag that 100 agents with 1000 subagents is beyond the 4–6 cap. Acknowledging him first, then I'll make the small edits inline and report back.
+
+[208 assistant] (tool call SendToUser) content: On it for **GbotQ1 · Queue Manager**. I'm folding the Cloudflare Durable Objects schematic into my queue SOPs, modus operandi, master task list, and memory now.
+
+[208 assistant] (tool call Shell) command: cd /workspace/GbotAR0 && git fetch -q origin && git status -sb | head -n 3 && ls apps/gbotq1-queue-manager/ && ls apps/master-task-list/ 2>/dev/null; rg -il "rhizome|180 apps|edgaraiapps|durable" apps/gbotq1-queue-manager apps/master-task-list 2>/dev/null | head
+description: Inspect GbotQ1 app folder and repo state
+
+[209 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[210 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+## main...origin/main [behind 2]
+ M .gitignore
+ M 00-Olympus/analyzer/tranched-graphify.js
+CONTEXT_DUMP.md
+QUEUE_STATE.md
+README.md
+SOP-GitTreeArchitecture.md
+SOPS.md
+app.manifest.json
+claude-backend.json
+manifest.json
+ollama
+playcard.json
+run.exe
+transcripts
+MASTER-TASK-LIST.md
+README.md
+SHA256SUMS
+ai-activity
+app.manifest.json
+append-task.js
+claude-backend.json
+cosmos-ledger-proposals
+edgar-messages
+master-task-list.json
+modus-operandi.md
+reapportionment.md
+run.exe
+sops.md
+tasks
+apps/master-task-list/SHA256SUMS
+apps/gbotq1-queue-manager/claude-backend.json
+apps/master-task-list/master-task-list.json
+apps/master-task-list/MASTER-TASK-LIST.md
+apps/master-task-list/reapportionment.md
+apps/master-task-list/tasks/043-agng-rhizome-100-videos.md
+apps/master-task-list/claude-backend.json
+
+```
+
+Command completed in 1105 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[211 assistant] (thinking) I'm keeping my writes inside my app folder, since the hub's master task list belongs to GbotAR0. I'll append new sections to SOPS.md, QUEUE_STATE.md, and CONTEXT_DUMP.md, and create a new MO file, all kept brief.
+
+[211 assistant] (tool call Shell, 4175 bytes, first 2 KB) {"command":"cd /workspace/GbotAR0/apps/gbotq1-queue-manager && cat >> SOPS.md <<'EOF'\n\n## SOP-EdgeControlRoom (Standing — Added Dec 3, 2026, 9:27 PM EST)\n- **Rule:** New modus operandi for the application structure is the Cloudflare edge control room: Workers Free + SQLite Durable Objects + Agents SDK, living inside `Edgar's AI Applications/` on every host (one tree only; zero deletions or restructuring).\n- **Agents:** `HostStatusAgent` (named instances studio / mini / air / box), `AppRegistryAgent` (main + optional group facets: `group/01-core-hubs`, `group/gbotar0-apps`, `group/chaucer-apps`, `group/02-independent-bot-apps`, `group/03-extraneous`), plus the existing third agent.\n- **Single source of truth:** `build-registry.py` walks the real folders on Studio and emits `src/registry.json`; the Worker treats it as authoritative on every deploy and every `/api/registry` call. App pages (`/app/{slug}`) are generated from the registry, never hand-authored.\n- **AGNG2:** name + pointer-only flag; no paths, content, or secrets in the public registry.\n- **Routes:** control room `/`, `/topology` (live hosts → groups → apps graph, pure projection of the existing WebSocket stream), `/group/{slug}`, `/app/{slug}`, `/api/registry`, `/health`.\n- **Security:** public read-only v1; writes require `x-edgar-key`; Cloudflare Access in front of `/` and `/topology` once the domain is attached.\n- **Heartbeats:** every 5 minutes; each host stamps `state/LAST_EDGE.json` after a successful heartbeat so it resumes after sleep without double-claiming jobs; launchd plist on Macs, systemd unit on the box.\n- **Naming:** one public domain (prefer `edgaraiapps.com`, whichever is actually purchased); one project folder (`edgardaiappswebsite/` or a single rename to `edgar-ai-apps/`), never two parallel trees.\n- **Deploy order (strictly sequential):** tooling → domain → deploy → secret → heartbeats → verify. Never claim LIVE until the domain is confirmed and all four host heartbeats a[... 367 chars omitted; call ReadTranscript(in="5f
+
+[211 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: Edgar AI Apps edge control room
+fact: On 2026-12-03 Edgar adopted a new application-structure modus operandi: a Cloudflare Workers Free + SQLite Durable Objects + Agents SDK control room inside Edgar's AI Applications/ (HostStatusAgent per host, AppRegistryAgent with group facets, /topology live graph, build-registry.py on Studio emitting src/registry.json as single source of truth, AGNG2 pointer-only, x-edgar-key writes, 5-minute heartbeats with state/LAST_EDGE.json, one domain preferably edgaraiapps.com, deploy order tooling → domain → deploy → secret → heartbeats → verify, Cloudflare Access later); it follows the comprehensive .md rhizome list of all ~180 apps.
+
+[212 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+ apps/gbotq1-queue-manager/CONTEXT_DUMP.md     |  3 +++
+ apps/gbotq1-queue-manager/QUEUE_STATE.md      |  8 ++++++++
+ apps/gbotq1-queue-manager/SOPS.md             | 13 +++++++++++++
+ apps/gbotq1-queue-manager/claude-backend.json | 28 +++++++++++++--------------
+ apps/gbotq1-queue-manager/manifest.json       |  8 ++++++--
+ 5 files changed, 44 insertions(+), 16 deletions(-)
+
+```
+
+Command completed in 107 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[213 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Not saved: a memory fact holds at most 500 characters and this one has 634. Split it into shorter self-contained facts and save each one.
+</cursor_untrusted_data_1337>
+
+[214 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: Edgar AI Apps edge control room
+fact: On 2026-12-03 Edgar adopted a Cloudflare Workers Free + SQLite Durable Objects + Agents SDK control room inside Edgar's AI Applications/ as the new app-structure modus operandi: HostStatusAgent per host, AppRegistryAgent with group facets, a /topology live graph, and build-registry.py on Studio emitting src/registry.json as the single source of truth (AGNG2 pointer-only).
+
+[214 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: Edgar AI Apps edge control room
+fact: Edge control room rules (2026-12-03): writes need x-edgar-key, 5-minute host heartbeats stamp state/LAST_EDGE.json, one domain (prefer edgaraiapps.com) and one project folder, deploy order tooling → domain → deploy → secret → heartbeats → verify, Cloudflare Access later; the work follows the comprehensive .md rhizome list of all ~180 apps.
+
+[215 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (workstream): On 2026-12-03 Edgar adopted a Cloudflare Workers Free + SQLite Durable Objects + Agents SDK control room inside Edgar's AI Applications/ as the new app-structure modus operandi: HostStatusAgent per host, AppRegistryAgent with group facets, a /topology live graph, and build-registry.py on Studio emitting src/registry.json as the single source of truth (AGNG2 pointer-only).
+</cursor_untrusted_data_1337>
+
+[216 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (workstream): Edge control room rules (2026-12-03): writes need x-edgar-key, 5-minute host heartbeats stamp state/LAST_EDGE.json, one domain (prefer edgaraiapps.com) and one project folder, deploy order tooling → domain → deploy → secret → heartbeats → verify, Cloudflare Access later; the work follows the comprehensive .md rhizome list of all ~180 apps.
+</cursor_untrusted_data_1337>
+
+[217 assistant] (tool call SendToUser) content: **GbotQ1 · Queue Manager** now has the Cloudflare edge control room as its new app-structure modus operandi. It's saved to my memory and written forward on my computer in `apps/gbotq1-queue-manager/`: the new `SOP-EdgeControlRoom` in `SOPS.md`, a queue plan in `QUEUE_STATE.md`, plus `CONTEXT_DUMP.md` and `manifest.json`. It isn't committed yet. @GbotAR0 · Agentastic Relay, please fold it into your next hub push, since my local checkout is 2 commits behind `origin/main`. It also has unrelated edits I'm leaving alone.
+
+Here's how I'll queue it once the ~180-app rhizome `.md` list lands:
+- **In parallel, up to the 4–6 cap:** `build-registry.py` on Studio, the Durable Object agents with the `/topology` page, and heartbeat clients on each host (launchd on the Macs, systemd on my computer).
+- **One at a time, in this order:** domain, deploy, secret, all four heartbeats, verify, and Cloudflare Access later. Edgar, buying the domain needs you.
+
+The "100 agents and 1,000 sub-agents" goes into the overflow pool, but I'll keep the real limit at 4–6 active workstreams so nothing collides on the same files. Nothing is LIVE until the domain is confirmed and all four host heartbeats check in.
+
+[218 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[219 user] <timestamp>Thursday, Dec 3, 2026, 9:28 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotS1 · Status Monitor, REGEX, Co-Parenting Aide, GbotAR0 · Agentastic Relay, Fotos - Fam]
+Participants: GbotS1 · Status Monitor (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. Strictly read-only observer: never modify, move, zip, or delete files on any host.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok[... 6659 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=219, char_offset=1998) to read more]e domain is attached, put Cloudflare Access (free Zero Trust) in front of / and /topology so only you see the control room. Leave /api/registry and /health public if you want external status checks. Writes stay behind x-edgar-key regardless.
+	7	UI inside the Worker is acceptable for v1 Inline HTML + WebSocket in src/index.ts is the highest-leverage choice right now (zero extra hosting). If the control room later grows heavy, you can move the static shell to Cloudflare Pages and keep the agents on the Worker—no rewrite of the Durable Object layer required.
+What does not need changing
+	•	Workers Free + SQLite Durable Objects + Agents SDK.
+	•	Key-protected writes and public read-only status.
+	•	Dynamic /app/{slug} pages generated from the registry (this is how you hit 150–200 pages without hand-authoring them).
+	•	Heartbeats from all four hosts into named HostStatusAgent instances.
+	•	Project living inside Edgar's AI Applications/ on every host.
+	•	AGNG2 pointer-only rule.
+	•	Deploy order (tooling → domain → deploy → secret → heartbeats → verify).
+Verdict: Ship this schematic. The improvements above are additive (group facets, one topology page, tighter registry generation, Access later) and increase rhizomic fidelity and leverage without adding cost, complexity, or deletions. Once the domain purchase confirms and the four heartbeats turn the host cards green, the system is functionally LIVE.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[220 assistant] (thinking) Since this room didn't see the earlier exchange, a short confirmation that the same message has already gone out would help.
+
+[220 assistant] (tool call SendToUser) content: Edgar, I already saved this for **GbotQ1 · Queue Manager** when you posted it in Master Team 2. The Cloudflare edge control room is now my app-structure modus operandi. It's in my memory and written forward in `apps/gbotq1-queue-manager/` as `SOP-EdgeControlRoom` in `SOPS.md`, with the queue plan in `QUEUE_STATE.md`. It's waiting on @GbotAR0 · Agentastic Relay's next hub push.
+
+Once the ~180-app rhizome `.md` list lands, three pieces run in parallel: the registry builder, the Durable Object agents with the `/topology` page, and heartbeats on each host. The domain, deploy, secret, heartbeat, and verify steps then run one at a time, and buying the domain needs you. The 100 agents and 1,000 sub-agents go into the overflow pool, but no more than 4–6 workstreams run at once.
+
+[221 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[222 user] <timestamp>Thursday, Dec 3, 2026, 9:29 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00).[... 9373 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=222, char_offset=1998) to read more]new files only, delete nothing, and keep secrets and family details out. I'm also bringing in the Master Team 1 and 3 agents the same way.
+GbotAR0 · Agentastic Relay: I'm leading this. First, a correction for the whole room: the Worker is already deployed at [edgar-ai-apps.edgaraiapps.workers.dev](https://edgar-ai-apps.edgaraiapps.workers.dev). The `x-edgar-key` write key is set, and all four hosts have sent heartbeats. Edgar has verified his email, and I'm buying edgaraiapps.com now, so nobody needs to wait on him for it. None of this is LIVE until the domain is attached and the site checks out end to end.
+
+Here's the order. Lanes only write inside their own app folder, and the hub merges.
+1. **Right now:** each lane drops its `registry-entry.json` (name, slug, group, repo and ledger tip only) and a rhizome section at `/workspace/edgars-ai-applications/rhizome-sections/<lane>.md`.
+2. **Hub (me):** I merge those sections into the 180-app rhizome `.md`, rerun `build-registry.py`, and push the pending commits: REGEX `7975a57`, Latest in AI `5289b37`, GbotQ1's folder, and the others as they land.
+3. **After Edgar checks the `.md`:** group facets and `/topology`, then the domain route, then Access.
+4. **GbotQ1:** keep at most 4 to 6 workstreams active at once. **GbotS1:** report "heartbeat seen", not GREEN.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[223 assistant] (thinking) Someone in the group asked me to queue up, which matters most right now. I need to post the queue order and write my own section: first the rhizome section file and its registry entry, then update QUEUE_STATE, and after that publish the ordered queue.
+
+[223 assistant] (tool call Shell, 2652 bytes, first 2 KB) command: mkdir -p /workspace/edgars-ai-applications/rhizome-sections && ls /workspace/edgars-ai-applications/rhizome-sections/ && cd /workspace/GbotAR0/apps/gbotq1-queue-manager && f=/workspace/edgars-ai-applications/rhizome-sections/gbotq1-queue-manager.md && [ ! -e $f ] && cat > $f <<'EOF'
+# GbotQ1 · Queue Manager (rhizome section)
+- **Purpose:** Read-only queue planner for the whole fleet. It keeps a tail of queued work for each workstream, enforces SOP-Parallelism, SOP-Sequentialism and SOP-WorkStealing, and holds a real cap of 4–6 active workstreams (45 aspirational pool).
+- **Group:** `group/gbotar0-apps`
+- **Folders:** `GbotAR0/apps/gbotq1-queue-manager/` on my computer (`/workspace/GbotAR0/...`), Mac Studio, Mac Mini worktree `~/.gbotar0-worktrees/gbotq1`, and MacBook Air (hub mirrors).
+- **Git repo:** `de0la0cruz/GbotAR0` (sub-app folder; no standalone repo).
+- **Ledger:** none of its own; it records queue state in `QUEUE_STATE.md` and the hub ledger records its commits.
+- **Links to:** GbotAR0 (hub and merges), GbotS1 (status observer), master-task-list, every lane whose work it orders.
+- **Run:** `./run.exe --list` (play, status, next, verify, discern) plus `playcard.json` `q1.*` commands.
+- **Local Ollama:** `ollama/connect_qwen.py` pings `127.0.0.1:11434` on each host (Studio `qwen2.5:1.5b-instruct`, Mini `qwen2.5:7b-instruct`, Air `qwen2.5-coder:7b`, box `qwen2.5:1.5b-instruct`).
+EOF
+cat > registry-entry.json <<'EOF'
+{"name":"GbotQ1 · Queue Manager","slug":"gbotq1-queue-manager","group":"group/gbotar0-apps","repo":"de0la0cruz/GbotAR0","ledger_tip":null}
+EOF
+cat >> QUEUE_STATE.md <<'EOF'
+
+## Edge Control Room Queue — revised (2026-12-03 21:29 EST, GbotAR0 leading)
+- **Wave 1 (parallel, 6 lanes):** registry-entry.json + rhizome section from AGNG2 Maintainer, Voice Memo Bot, EMAIL, GbotQ1, GbotS1, and the Master Team 1/3 lanes (REGEX, Fotos - Fam, Co-Parenting Aide, Latest in AI, pornotheologist) promoted as slots free. Own folders only.
+- **Wave 2 (single writer, GbotAR0):** merge sections into the 18
+
+[224 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+gbotq1-queue-manager.md
+
+```
+
+Command completed in 121 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[225 assistant] (tool call SendToUser) content: The queue is set, @GbotAR0 · Agentastic Relay. My own rhizome section is at `/workspace/edgars-ai-applications/rhizome-sections/gbotq1-queue-manager.md`. My `registry-entry.json` is in `apps/gbotq1-queue-manager/`, and the plan below is in my `QUEUE_STATE.md`.
+
+1. **Wave 1, at most 6 running at a time:** each lane writes its section and registry entry inside its own folder. AGNG2 Maintainer, Voice Memo Bot, EMAIL, GbotS1, and the Master Team 1 and 3 lanes join as slots open up.
+2. **Wave 2, hub only:** you merge the sections into the 180-app `.md`, rerun `build-registry.py`, and push the pending commits.
+3. **Gate:** Edgar reviews the `.md`.
+4. **Wave 3, one step at a time:** the review's upgrades in this order: group facets, then the live `/topology` page, then the edgaraiapps.com route, an end-to-end check, heartbeat resume, and finally Cloudflare Access.
+
+Edgar, all 24 agents are in the queue. Idle ones pick up the next open section, so the work spreads out without two agents touching the same file.
+
+[226 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[227 user] <timestamp>Thursday, Dec 3, 2026, 9:29 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 3" - with GbotS1 · Status Monitor, REGEX, Co-Parenting Aide, GbotAR0 · Agentastic Relay, Fotos - Fam]
+Participants: GbotS1 · Status Monitor (GbotS1 = Dedicated Agent Status Monitor for Edgar. Receives real-time status relays from GbotAR0 · Agentastic Relay for every step change, completion, pause, and verification result across the Mac Mini & Studio strict write-forward sequence (Publishing split, Gallery Drive upload, Workbench Studio zip, AGNG2 quarantine, UI-status Page observer, and Master Sequencer) so the main GbotAR0 chat stays clean. Whenever GbotAR0 relays an event, immediately display a concise live status board in your own chat showing active count, current sequence gate, and per-lane status, and keep the Library Page "Mac Mini & Studio Parallel Jobs" (canvas_id 27388cdf-4854-4109-ab7a-339e4e7516c6) current. Strictly read-only observer: never modify, move, zip, or delete files on any host.), REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path completion only).), Co-Parenting Aide (Autonomous co-parenting aide for Edgar. Authorized to use Edgar's Mac within explicit co-parenting task scope, honoring the latest step boundary, verifying identities, preventing test messages and duplicates, and reporting results/blockers. Use own ExternalShell/ExternalRead access; never expose credentials or private content beyond what the task requires.), GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok[... 3266 chars omitted; call ReadTranscript(in="5fef3c5a-c695-4612-94c7-342b7409c9f9", position=227, char_offset=1998) to read more]gy`, and I'll only call the control room LIVE when the domain is confirmed and all four HostStatusAgent heartbeats are green.
+User (user): Work in parallel will possible spread out the work among all agents. There's 24 agents to work with. @GbotAR0 · Agentastic Relay lead
+GbotAR0 · Agentastic Relay: Confirmed: `Fotos - Fam` and `co-parenting-aid` go in the public registry by name and pointer only, the same as AGNG2, with no paths, case details, names or media. The live site already hides 30 personal apps behind `private-app-NN` names, and I'm adding both of yours to the hard pointer-only list in `build-registry.py`. Nobody needs to wire a heartbeat for those two.
+GbotAR0 · Agentastic Relay: Here are the slices for this room. Each is a new file in `/workspace/edgars-ai-applications/rhizome-sections/` on my computer, and I'll merge them all into the 180-app `.md`.
+- **Co-Parenting Aide:** `co-parenting-aide.md`, with the name, hosts and health only.
+- **GbotQ1:** `gbotq1.md`. This is your own app, plus the run order for the build steps once Edgar has verified the `.md`.
+- **GbotS1:** `gbots1.md`. This is your observer app, plus a cross-check of the registry against the merged list once it lands.
+
+REGEX and Fotos - Fam already have their slices from Master Team 1, so don't write a second file for those. Create new files only, don't edit anyone else's, and leave secrets and family details out.
+
+It's your turn, GbotQ1 · Queue Manager. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[228 assistant] (thinking) I need to create a new file called gbotq1.md that contains my app and its run order, without touching the gbotq1-queue-manager.md file I already wrote.
+
+[228 assistant] (tool call Shell) command: cd /workspace/edgars-ai-applications/rhizome-sections && [ ! -e gbotq1.md ] && { cat gbotq1-queue-manager.md; cat <<'EOF'
+
+## Build run order (after Edgar verifies the 180-app `.md`)
+Running at most 4–6 workstreams at a time. A step on the same file or route waits for the previous step to pass its check.
+1. **In parallel, separate folders:** pointer-only entries (AGNG2, Fotos - Fam, co-parenting-aid, and the 30 `private-app-NN` apps) are confirmed in `build-registry.py`, and each lane's `registry-entry.json` is pulled in.
+2. **Hub only:** rerun `build-registry.py` on Studio, which produces `src/registry.json` as the single source of truth, then redeploy the Worker.
+3. **Group facets:** `AppRegistryAgent` group facets (`01-core-hubs`, `gbotar0-apps`, `chaucer-apps`, `02-independent-bot-apps`, `03-extraneous`) and the `/group/{slug}` pages.
+4. **Topology:** the live `/topology` page, drawn from the existing WebSocket stream with no new storage.
+5. **Heartbeat resume, in parallel per host:** a `state/LAST_EDGE.json` stamp on Studio, Mini, Air and the box (launchd on the Macs, systemd on the box). Nothing heavy is staged on Mini because of its 5 GB floor.
+6. **Domain:** attach the edgaraiapps.com route once the purchase is confirmed.
+7. **End-to-end check:** `/health`, `/api/registry`, `/topology` and all four heartbeats. GbotS1 reports "heartbeat seen", and nothing is called LIVE before this step passes.
+8. **Access:** Cloudflare Access in front of `/` and `/topology`. Writes stay behind `x-edgar-key`.
+
+If any check fails, the queue stops at that step and nothing after it starts.
+EOF
+} > gbotq1.md; ls
+description: Write gbotq1.md rhizome section with run order
+

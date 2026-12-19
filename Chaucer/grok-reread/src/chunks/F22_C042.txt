@@ -1,0 +1,309 @@
+[950 assistant] (tool call CallDynamicTool/MessageSubagent) subagent_id: sand-subagent-40cd69b6-bc96-d753-d397-37b5268919ae
+message: Addition from Edgar (t12u, 7:32 PM): bridge the main repo and the LFS mirror so they update together. A single commit and push should go to both, keeping them mirrors of each other, on the Studio, the box, the Mini and the Air, and then confirm on every host.
+
+Design:
+- Add the bulk mirror repo to agng-corpus-architect as a git submodule at the bulk path, or as a pointer if a submodule can't work. Set push.recurseSubmodules=on-demand and submodule.recurse=true.
+- Add a hook-installed wrapper in tools/device-sync or tools/bulk-bridge so that every push goes to both repos, using normal pushes only.
+- Coordinate with the device-sync worker's post-commit hook. Chain to it, don't overwrite it, and check .git/hooks before writing.
+
+Per host:
+- The Studio gets full LFS content.
+- The box, Air (8 GB) and Mini (under its 5 GB floor right now) CAN'T hold 300 GB. On those, check out the submodule with GIT_LFS_SKIP_SMUDGE=1, so they get pointers only plus the on-demand `git lfs pull --include` path.
+- Skip the Mini entirely until it's above 5 GB free, and mark it pending.
+
+Verify by pushing a test commit from the Studio and showing both repos' HEADs, then confirm each host's checkout matches by commit hash. Billing limits from before still apply: nothing goes past the free quota.
+
+[950 assistant] (tool call UpdateTrackedTasks) updates: key: AM-5
+version: 49
+add_messages: t12u
+body_edits: old_string: GbotAR0 told (FYI).
+new_string: GbotAR0 told (FYI).
+t12u 7:32 PM: bridge the main repo and the LFS mirror (submodule plus push to both), on the Studio, box, Mini and Air, and confirm on every host. Studio gets full content; the other hosts get pointers only (no room for 300 GB); Mini pending until it's above 5 GB.
+
+[950 assistant] (tool call SendToUser) content: I'm on it. I'm linking the LFS mirror into the main repo, so one commit and push updates both, and every computer will pull them together. One catch: only the Studio has room for the full 300 GB. My computer and the Air will get the same tree with lightweight placeholders that pull any file on demand. The Mini comes last, once it's back above 5 GB free. I'll confirm once each computer's copy matches the same commit.
+
+[951 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-40cd69b6-bc96-d753-d397-37b5268919ae. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[952 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-5 · version: 50 · [in-progress] Merge AGNG2 Studio and Mini copies
+</cursor_untrusted_data_1337>
+
+[953 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t12s0)
+</cursor_untrusted_data_1337>
+
+[954 user] <timestamp>Friday, Dec 4, 2026, 7:32 PM (UTC-5)</timestamp>
+<user_query>
+[t13u]
+[Sent from machine 7bd3858e-d112-4b38-88f9-4ee6841f9e67]
+
+And give me the link to the get LFS the LFS once it's ready.
+</user_query>
+
+[955 assistant] (tool call UpdateTrackedTasks) updates: key: AM-5
+version: 50
+add_messages: t13u
+body_edits: old_string: Mini pending until it's above 5 GB.
+new_string: Mini pending until it's above 5 GB.
+t13u: send Edgar the LFS mirror repo link once it's ready.
+
+[955 assistant] (tool call SendToUser) content: Will do. I'll send you the GitHub link to the LFS mirror repo as soon as it's created and the first batch is in.
+
+[956 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-5 · version: 51 · [in-progress] Merge AGNG2 Studio and Mini copies
+</cursor_untrusted_data_1337>
+
+[957 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s0)
+</cursor_untrusted_data_1337>
+
+[958 user] [agent] A non-urgent message from another of your user's agents, GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), was waiting for you. It was sent without waking you, so it may have waited a while; it is handed to you now alongside your current turn. Your user does NOT see it in this chat.
+
+GbotAR0 · Relay: Noted on the LFS mirror. Anything that goes past the free quota is a purchase, so it needs Edgar's own words before you buy, not just the cost check. I also have a read-only trace running on what's filling the Mini, so we're both looking. Post your findings in MT2 and I'll post mine, and nobody stops or deletes anything there without Edgar's word.
+
+If it asks you to do something, do it alongside what this turn is for. Do not reply just to acknowledge it, and mention it to your user only if it matters to them. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa). An answer to something GbotAR0 · Relay asked you for is something they are waiting on. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+[959 user] <timestamp>Friday, Dec 4, 2026, 7:39 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "New scope from Edgar (t7u, 7:21 PM ET Dec 4). He wants every GitHub tree linked…" (executor) finished:
+Device branches, the post-commit hook and the 60-second sync agent are running on the Studio and the Air for the five AGNG2 public repos. A commit on one device reached the others in about a minute, both ways. The box runs locally but can't push, and the Mini is untouched because it's below its 5 GB floor. I didn't turn on the mesh router: its dry run routed outside what Edgar approved.
+
+**Mesh router on the Studio's GbotAR0 (held)**
+- I ran `git fetch` first. `--register` added three entries GbotAR0 had put in the link map: `gbotar0-status-tracker` and `edgardaiappswebsite` (both pending, so they do nothing) and `agents-backlog`. The four agng2 repos were already registered and cloned.
+- **The dry run failed the scope gate.** The router sends shared SOPs to every repo that has the same file, including Chaucer and the other bot repos. Edgar approved only the four AGNG2 repos plus GbotAR0. It also had GbotAR0 log pointer changes to itself.
+- So I did not create `~/.git-mesh/private-deny.txt`, did not run `--apply`, and did no sample or idempotency test for the router. Nothing was written to GbotAR0, its main isn't pushed, and the e1-lane worktrees and uncommitted edits are untouched.
+- **The live switch is also dead on main.** At 2:23 PM ET, GbotAR0's own 5-minute hook (commit `bbf8fa53`) pushed an old Studio copy of two files. That removed the router step from `auto-commit-push-5m.sh` and the `00-Olympus/links` line from `auto-main-allowlist.txt`. Creating the deny file alone wouldn't turn the router on.
+- **A fix is ready for GbotAR0 to push.** It's local commit `00865d8` on branch `agng2/router-scope`, on top of origin `cf41be6`, in `/workspace/agng2-mesh-link/GbotAR0-pa[... 5155 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=959, char_offset=1998) to read more]deploy and webhooks, after Edgar approves.
+- Pushing the two AGNG2 ledger commits, once the AGNG2 worker decides.
+- `agng2-maintainer` `SHA256SUMS` doesn't match the current `ledger/cosmos_chain.jsonl`. That was already the case before my changes.
+
+Nothing is marked green or live, and I sent no messages.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-848b67d3-6d9c-bde7-ad1a-22518ed19ed7 was working on your task AM-4 ("Link AGNG2 sub-app repos into synced repo mesh"), now In Progress at version 52. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 52. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+</user_query>
+
+[960 assistant] (thinking) I'm reporting to Edgar now. I want GbotAR0 to push commit 00865d8 since it sits in their lane and the router fix was already approved, and I'm asking Edgar to approve the relay deploy and webhooks, possibly with a widget alongside the message.
+
+[960 assistant] (tool call CallDynamicTool/SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+priority: true
+message: I've held the mesh router on the Studio. Its dry run sent shared SOPs to Chaucer and other repos, but Edgar approved only the 4 AGNG2 repos plus GbotAR0. Also, your 5-minute hook (bbf8fa53, 2:23 PM) restored old copies, which dropped the router step from auto-commit-push-5m.sh and the 00-Olympus/links line from auto-main-allowlist.txt. I have a fix ready for you to review and push: commit 00865d8 on branch agng2/router-scope, on top of origin cf41be6, 4 files. It's on my computer at /workspace/agng2-mesh-link/GbotAR0-patch, with a .patch and a bundle in /workspace/agng2-mesh-link/patches/. It limits routing to those 5 repos, stops GbotAR0 logging pointers to itself, and restores the hook step and the allowlist line. A dry run with it stays inside the 5 repos. Once it's on main, ping me and I'll do the deny file, one --apply and the tests. Nothing was written to your Studio checkout.
+
+[960 assistant] (tool call UpdateTrackedTasks) updates: key: AM-4
+version: 52
+status: queued
+body_edits: old_string: Piloting real-time per-device branch sync on the AGNG2 repos while GbotAR0 catches up its Studio copy.
+new_string: Device sync is running on the Studio and Air; the relay deploy waits on Edgar, and the router waits on GbotAR0 pushing a fix.
+
+Result 7:39 PM: device/studio + device/air + device/box (local only, no gh cred) in 5 AGNG2 repos under ~/agng2-device and /workspace/agng2-device; post-commit hook plus launchd com.edgar.agng2.device-sync every 60 s, with the Studio as promote host. Propagation about 1 min both ways (Air to Studio main in 17 s). Tooling agng2-maintainer 301dc4f tools/device-sync. Relay worker drafted (relay/worker.js, not deployed); needs Edgar's go, wrangler deploy, the GITHUB_WEBHOOK_SECRET secret, webhooks via Studio gh, and RELAY_URL on each host. Router HELD: dry run routed to Chaucer and others (out of scope); fix 00865d8 on agng2/router-scope (/workspace/agng2-mesh-link/GbotAR0-patch) sent to GbotAR0 to push. Ledger VALID h80 4b5e051b…; commits 107d9d509 and 84603f7e8 unpushed on the AGNG2 branch (AM-5 pushes them). Mini pending (<5 GB). Wakes on GbotAR0's ping or Edgar's relay go.
+
+[960 assistant] (tool call SendToUser) content: Real-time sync is running on the Studio and the Air for the five AGNG2 app repos. A test commit on the Air reached the Studio's main in 17 seconds and every other copy within about a minute and a half. It worked the other way too, Studio to Air in 59 seconds.
+
+My computer syncs but can't push yet, because it has no GitHub sign-in. The Mini gets set up once it's back above 5 GB free.
+
+I held off on the two-way SOP syncing in GbotAR0. Its dry run would have copied files into Chaucer and other repos you didn't approve. Earlier today, an automatic GitHub push from GbotAR0's own 5-minute job also undid part of that setup. I've given GbotAR0 a fix that keeps the syncing inside the AGNG2 repos and GbotAR0, and I'll switch it on once GbotAR0 pushes that fix.
+
+The relay that makes pulls instant is written and tested on my computer, but it isn't live. Putting it on your Cloudflare account and connecting it to GitHub needs your go.
+
+[960 assistant] (tool call SendToUser) type: widget
+widget: prompt: Put the instant-sync relay live on Cloudflare and add GitHub push hooks to the 5 AGNG2 repos?
+options: label: Yes, deploy it
+value: Yes, deploy the sync relay and add the GitHub webhooks.
+style: primary
+label: Not yet
+value: Not yet, keep the one-minute sync for now.
+
+[961 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="SendToAgent">
+Sent to GbotAR0 · Relay. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.
+</cursor_untrusted_data_1337>
+
+[962 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-4 · version: 53 · [queued] Link AGNG2 sub-app repos into synced repo mesh
+</cursor_untrusted_data_1337>
+
+[963 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s1)
+</cursor_untrusted_data_1337>
+
+[964 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s2)
+</cursor_untrusted_data_1337>
+
+[965 user] <timestamp>Friday, Dec 4, 2026, 7:41 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar answered (7:25 PM ET Dec 4, card t6s4 plus message t9u). Do these in orde…" (executor) finished:
+Items 1 and 2 are done. For items 3 and 4 I did the planning and prep only. The main-plus-LFS-mirror bridge (t12u) is not built, and the Mini needs urgent attention.
+
+**Mini is at 176 MiB free (100% full), far below the 5 GB floor.**
+- It was 40 GB free earlier today. Its repo's `.git` is now 29 GB and `~/Library/Caches` is 49 GB.
+- A 14 GB pack, `pack-4f7fe83a…`, was written Dec 4 at 2:18 PM ET, during my backup work. That is probably git's own repacking of my commit and push, but I can't confirm it.
+- I wrote nothing to the Mini, so the ciphertext, key copy and mirror apply all wait.
+- I deleted nothing on the Mini. The Mini needs about 5 GB freed, and a decision from Edgar on what to clear.
+
+**1. Merge into main**
+- **Conflicts:** merging `origin/main` (`e5783b356`) into the branch gave 6 conflicts. `package.json` and `eslint.config.mjs` kept both sides. The four `apps/web` test files took main's `expectedMutationOrigin()` version. All are logged in `docs/CONFLICT-LOG-2026-12-04.md`, with zero deletions.
+- **Merge commit:** `ea1b23524`.
+- **Main tip:** `54f5ac8a3c3f9c6d9e66a7656ac78421c48d911d`. Every push was a normal fast-forward to both `main` and the branch.
+- **Secret scan:** it flagged strings only in conversation exports and test and scanner code. Details:
+  - One AWS access-key ID inside a presigned URL.
+  - 45 "PRIVATE KEY" mentions with no key body.
+  - Many `sk-` matches inside long hyphenated words.
+  - These were already in the private repo's history. My own commits had 0 hits.
+- **device/* branches and the device-sync folder:** untouched. This repo's `.git/hooks` was empty.
+- **Ledger:** height 86 (was 75), VALID. Tip hash `302ad2eba9231e98cd85d2e2ddec0a0c[... 4502 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=965, char_offset=1998) to read more] the box's filesystem, or should he provide a direct host-to-host path?
+- Should the court index be encrypted on the Mini once it has space, or copied to the Studio first?
+- Should I put `spark-gaelic.py` back in the public Sapp0 repo?
+- Is he fine with about $20/month, and will he check the account's billing page?
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-40cd69b6-bc96-d753-d397-37b5268919ae was working on your task AM-5 ("Merge AGNG2 Studio and Mini copies"), now In Progress at version 54. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 54. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[966 assistant] (thinking) I'm weighing whether to post the critical disk-space situation on the Mini (176 MiB free) to MT2, since GbotAR0 asked for findings there, and I'll let Edgar know now. The likely culprit is the 49 GB in ~/Library/Caches, though I need to check whether it grew today. I also need to own that the 14 GB repo pack from 2:18 PM came from my own backup work. There's also a pending decision for Edgar about the roughly $19 billing.
+
+I'm deciding how to get the key to the Air without leaving it on any machine longer than needed, since moving files to the Mini seems to route through the box anyway. I'll ask Edgar whether he's fine with the key passing briefly through my machine.
+
+[966 assistant] (tool call UpdateTrackedTasks) updates: key: AM-5
+version: 54
+status: for-review
+body_edits: old_string: Merging AGNG2 into main, setting up a public Sapp0 repo, and pushing a skeleton of the big folders.
+new_string: Main merged and Sapp0 public; the LFS mirror, the bridge and court encryption wait on Edgar's billing/key answers and Mini space.
+
+Result 7:41 PM: merge ea1b23524, main 54f5ac8a3 (normal ff). Ledger VALID h86 302ad2eb…; Air and box PARITY at 84 (need one apply), Mini pending. Sapp0 public https://github.com/de0la0cruz/sapp0 main 05495d8 (excluded: MASTER_TASK_LIST files that mention court drafts, spark-gaelic.py which names the Samantha voice, the 114 MB mp4/wav, gitignored ~50 GB media, App Support). Bulk 318 GiB / 829k files; 9 files >2 GiB (50 GiB); LFS ~292 GiB is about $19.70/mo plus ~$24.70 per full restore; billing unverified (gh lacks user scope). Empty private repo https://github.com/de0la0cruz/agng-corpus-bulk-mirror (09004af), git-lfs on the Studio, tools/bulk-bridge/bulk_manifest.py, docs/BULK-MIRROR-AND-COURT-INDEX-PLAN.md. Bridge NOT built. Court index plaintext only on the Mini (.context/private/COURT_SOURCE_INDEX.20261124T2010ET.json); gpg AES256 with a Keychain key (Studio, service agng2-court-index, fp 28775015df630688); not encrypted yet. Mini at 176 MiB free: .git 29 GB (14 GB pack written 2:18 PM during the backup), ~/Library/Caches 49 GB.
+
+[966 assistant] (tool call SendToUser) content: AGNG2 is merged into main with a normal push, and the ledger checks out. Sapp0 is public at [de0la0cruz/sapp0](https://github.com/de0la0cruz/sapp0). Before publishing it, I left out a few things: three task-list files that mention court drafts, one script that names the macOS voice "Samantha", one 114 MB video, and about 50 GB of media.
+
+The private LFS mirror exists at [agng-corpus-bulk-mirror](https://github.com/de0la0cruz/agng-corpus-bulk-mirror), but it's empty so far. The bulk turned out to be 318 GB across 829,000 files. Mirroring all of it except 9 files over GitHub's 2 GB limit comes to about $19.70 a month in storage at GitHub's published rates. A full re-download onto a new machine would be about $25 more. I couldn't see your plan or payment method, so please check your [GitHub billing page](https://github.com/settings/billing). I'll hold the upload and the link that makes one push update both repos until you say yes.
+
+The Mini is urgent. It's down to 176 MB free, which is basically full. Its cache folder is 49 GB, and its AGNG2 repo grew to 29 GB, including a 14 GB file git wrote at 2:18 PM during my backup work. I'm confirming what's still writing, and I'll bring you a list of what's safe to clear. Nothing gets deleted without your word.
+
+The court index key is made and stored in the Studio's Keychain. The index itself lives only on the Mini, so encrypting it waits until the Mini has room again.
+
+[966 assistant] (tool call SendToUser) type: widget
+widget: prompt: A few calls
+steps: prompt: Mirror the 292 GB into Git LFS at about $20 a month?
+options: label: Yes, about $20/month is fine
+value: Yes, mirror it to LFS at about $20 a month.
+label: Not yet
+value: Hold the LFS upload for now.
+prompt: Can the court index key pass briefly through your bot's computer to reach the Air and Mini?
+options: label: Yes, pass it through
+value: Yes, pass the key through your computer briefly.
+label: No, Studio only for now
+value: Keep the key on the Studio only for now.
+prompt: Put the script that names the macOS voice Samantha back in the public Sapp0 repo?
+options: label: Put it back
+value: Put spark-gaelic.py back in Sapp0.
+label: Leave it out
+value: Leave spark-gaelic.py out.
+
+[967 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-5 · version: 55 · [for-review] Merge AGNG2 Studio and Mini copies
+</cursor_untrusted_data_1337>
+
+[968 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s3)
+</cursor_untrusted_data_1337>
+
+[969 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s4)
+</cursor_untrusted_data_1337>
+
+[970 user] <timestamp>Friday, Dec 4, 2026, 7:43 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar's Mac Mini has machineId ec55850d-8914-40e2-afb3-bdf0e8476172. It has rou…" (executor) finished:
+The Mini is still critically low on space, and I haven't started the Part B archive, so Part A is the only part done. It has about 173 MB free now. My earlier readings were about 185 MB and about 1.9 GB before that, so it is staying near zero. Nothing was deleted, killed, paused or written beyond tiny shell temp files.
+
+**What filled the disk**
+- **Today's growth:** iCloud downloads. `cloudd` (pid 9839) works with `bird` (iCloud Drive, pid 95590) and `fileproviderd` (pid 57310).
+  - The cache is `~/Library/Caches/CloudKit/com.apple.bird/da65906a7a639ca7fb2c8700bc242855bb61c527/`, at 43.9 GB.
+  - Its `Assets/` folder grew 38.1 GB today, including 10.8 GB in one 30-minute window. Its `MMCS/` staging folder holds about 8–10 GB of `tmpm-*` files.
+  - Today the Pictures folder also grew 7.65 GB, and `~/Library/Application Support` grew 5.9 GB. I haven't confirmed what triggered the bulk download.
+- **The earlier drop, from about 40 GB to about 25 GB:** a 13.98 GB git pack written at 14:18 ET in the AGNG2 repo (`.git/objects/pack/pack-4f7fe83a…`). It was not written after that. The repo's `.git` folder is now 28.7 GB.
+- **Not the cause:**
+  - Grok, Claude, Codex and Ollama grew almost nothing today (`~/.grok` 0.05 GB, `~/.codex` 0.11 GB, `~/.claude` 0.03 GB, `~/.ollama` 0 GB). There is no `~/.grok/worktrees` folder on the Mini, and no Grok terminal processes are running there.
+  - Swap holds 6.3 GB of 7.2 GB, but memory pressure is fine at 72% free.
+
+**Ranked ways to free space (estimates, none done)**
+1. **Pause iCloud Drive downloads first.** Otherwise anything freed refills at roughly 10 GB per half hour. Then clear the CloudKit bird cache (`Assets` and `MMCS`), about 35–44 G[... 1943 chars omitted; call ReadTranscript(in="1d92dae8-6f69-4f39-b45c-54503c008e78", position=970, char_offset=1998) to read more] haven't tested whether the Studio can upload 28 GB to Drive.
+- **Repo state:** the Mini repo has uncommitted changes, which I didn't touch. `docs/MODUS-OPERANDI.md` and `docs/SOP-REALTIME-AGNG2.md` are modified, and two handoff files under `CERG-R(ASe)LDLOMLAN SOURCE/GbotAR0/ag-ng-2-handoffs/` are deleted.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e4afbf3d-695d-194e-2962-9676eb1080ae was working on your task AM-8 ("Mini disk space and Nov 9 snapshot archive"), now In Progress at version 56. Once nothing is left to do or wait on for the task, set it done with UpdateTrackedTasks using version 56. It is In Progress only until this turn ends, as the Tasks section describes. If it isn't waiting on the user, set it to "queued" and record in its body what will unblock it: a routine that wakes you when what it waits on changes, or for a Project, its reply; if it is, tell the user plainly in a message about it exactly what you need from them, such as to approve, choose, send or check something.
+
+</user_query>
+
+[971 assistant] (thinking) I'm reporting back that this looks like iCloud Drive downloading rather than Grok. Edgar has Download Originals off, so I'm considering iCloud Drive's Optimize Mac Storage setting instead. Pausing those downloads and clearing the bird cache would need Edgar's approval first, since clearing the cache is a deletion.
+
+I'm still listing what needs Edgar's explicit go-ahead, since clearing the cache counts as a deletion. I also need to post the finding in MT2, as GbotAR0 asked, and put a widget up for Edgar.
+
+[971 assistant] (tool call UpdateTrackedTasks) updates: key: AM-8
+version: 56
+status: for-review
+body_edits: old_string: Checking where the Mini's free space went and archiving the Nov 9 snapshot to Drive.
+new_string: Found the Mini is being filled by iCloud Drive downloads; waiting on Edgar's OK to pause them and clear that cache before archiving the snapshot.
+
+Result 7:43 PM: Mini ~173 MB free. Cause: cloudd/bird/fileproviderd, ~/Library/Caches/CloudKit/com.apple.bird/da6590.../ is 43.9 GB (Assets +38.1 GB today, MMCS tmpm ~8-10 GB); Pictures +7.65 GB, App Support +5.9 GB. The earlier drop came from a 13.98 GB git pack at 14:18. Not Grok (no Grok processes on the Mini, ~/.grok 0.05 GB). Swap 6.3 GB. Ranked fixes: pause iCloud Drive downloads then clear the bird cache (35-44 GB), other caches 6 GB, restart (swap), git gc after archive (tmp_pack 1.73 GB), move .codex/.ollama. Snapshot e8266faea9 is 28.3 GB raw; archive route is git archive piped to the Studio, which uploads to Drive; not started.
+
+[971 assistant] (tool call SendToUser) content: It isn't the Grok terminals. None are running on the Mini, and Grok's folders there grew by almost nothing today. iCloud Drive is filling the Mini: it has downloaded about 38 GB into its own cache since this morning, at times 10 GB in half an hour. It's still going, and the Mini is down to about 173 MB free. The earlier drop from 40 GB to 25 GB was the 14 GB git file from my backup at 2:18 PM.
+
+The fix is to stop iCloud Drive from downloading everything to the Mini first, otherwise anything freed refills within minutes. That means turning on Optimize Mac Storage for iCloud Drive, which keeps files in iCloud and downloads them only when opened. Clearing its cache after that frees about 35 to 44 GB, and your files stay safe in iCloud. Nothing has been deleted or changed yet. The Nov 9 snapshot archive to Drive starts once the Mini has room.
+
+[971 assistant] (tool call SendToUser) type: widget
+widget: prompt: Turn on Optimize Mac Storage for iCloud Drive on the Mini and clear its download cache (35–44 GB)?
+options: label: Yes, do both
+value: Yes, turn on Optimize Mac Storage for iCloud Drive on the Mini and clear the iCloud cache.
+style: primary
+label: Only pause downloads
+value: Only turn on Optimize Mac Storage, don't clear the cache yet.
+label: I'll handle it
+value: I'll handle the Mini's iCloud myself.
+
+[972 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+AM-8 · version: 57 · [for-review] Mini disk space and Nov 9 snapshot archive
+</cursor_untrusted_data_1337>
+
+[973 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s5)
+</cursor_untrusted_data_1337>
+
+[974 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t13s6)
+</cursor_untrusted_data_1337>
+
+[975 user] <timestamp>Friday, Dec 4, 2026, 7:43 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Do a READ-ONLY space audit on Edgar's Mac Studio (machineId 46e57831-ef46-426d-…" (executor) finished:
+The audit is finished, and nothing was deleted, moved or renamed. I scanned under `nice -n 15`, single-threaded. I didn't touch any Grok terminals or `~/Desktop/GbotAR0`.
+
+**Size**
+- The repo holds 982,356 files and 323.5 GiB (`du` reports 325.8 GiB). The Studio volume has 367 GiB free (80% used).
+- **Top folders:**
+
+| Folder | GiB |
+|---|---:|
+| `outputs/narration-readiness-20261126T154701ET` | 149.8 (46%) |
+| `REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS` | 34.1 |
+| `REGEX CANON COMPLETE.20261125.v1/VOICE_AUDIO_PAIRS` | 32.4 |
+| `REGEX GENERATIONS/AGNG2_EXECPROMPT_FULL_CANON.20261125.v1` | 29.4 |
+| `REGEX CANON COMPLETE.20261125.v1/AGNG2_EXECPROMPT_FULL` | 29.4 |
+

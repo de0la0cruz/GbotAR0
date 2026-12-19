@@ -1,0 +1,587 @@
+[2765 assistant] (tool call Shell) command: for q in "Voice%20Memo%20216" "Voice%20Memo%2016" "Voice%20Memo%20166" "Voice%20Memo%2091"; do
+  echo "===== $q ====="
+  curl -fsSL -A 'Mozilla/5.0' "https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/search?query=$q" -o /tmp/yt-ch.html || echo fail
+  python3 - << 'PY'
+import re
+html=open("/tmp/yt-ch.html",errors="ignore").read()
+# video titles near videoId
+pairs=re.findall(r'"videoId":"([^"]+)".{0,400}?"title":\{"runs":\[\{"text":"([^"]+)"', html)
+if not pairs:
+    pairs=re.findall(r'"title":\{"runs":\[\{"text":"([^"]*Voice Memo[^"]*)"', html)
+    print("title hits", pairs[:15])
+else:
+    seen=set()
+    for vid,title in pairs:
+        if (vid,title) in seen: continue
+        seen.add((vid,title))
+        if "Voice Memo" in title or "voice memo" in title.lower():
+            print(vid, title)
+    print("pairs", len(seen))
+print("len", len(html))
+PY
+done
+
+description: Search the channel for specific voice memo titles
+
+[2765 assistant] (tool call Shell) command: rg -n -i '166 held|vm166|memo 166|141|155' ~/tmp/vm-posts/vmb-run-20261205/*.md ~/tmp/vm-posts/vmb-run-20261205/*.txt ~/Desktop/AGNG-Posting/docs 2>/dev/null | head -20
+echo '=== gap notes in results ==='
+python3 << 'PY'
+import json, os
+need=["166","169","170","176","180","187","202","141","155","016","vm16"," 16 "]
+for line in open(os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl")):
+    if "youtube" not in line.lower():
+        continue
+    low=line.lower()
+    if any(x in low for x in ["held","skip","166","169","170"]):
+        r=json.loads(line)
+        note=r.get("note") or ""
+        if any(k in note for k in ["166","169","170","176","held","skip","141","155"]):
+            print(r.get("item"), r.get("status"), note[:300])
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find notes explaining skipped YouTube memos
+
+[2766 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+===== Voice%20Memo%20216 =====
+title hits []
+len 974327
+===== Voice%20Memo%2016 =====
+title hits ['Home 16 — Voice Memo 197', 'Malone — Voice Memo 143', 'Home 8 — Voice Memo 184']
+len 1012767
+===== Voice%20Memo%20166 =====
+title hits []
+len 967768
+===== Voice%20Memo%2091 =====
+title hits []
+len 973848
+
+```
+
+Command completed in 1494 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2767 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+(eval):1: no matches found: /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/*.md
+=== gap notes in results ===
+vm160 POSTED uploaded via YouTube Studio (Claude in Chrome) as a REGULAR video: 16:9 pillarbox reframe of the pack (the square original was filed as a Short, iPFrPcluyJ8, left Private, superseded); Private to match the 155 prior uploads; title + verbatim description verified; not made for kids
+vm161 POSTED uploaded via YouTube Studio (Claude in Chrome), regular video (over 3 min, square pack as is); Private to match the 155 prior uploads; title + verbatim description verified; not made for kids
+vm167 POSTED PUBLIC (published after YouTube checks completed: no issues); 2:21, 16:9 reframed regular video; verbatim description; not made for kids; 166 held; Ollama-steered (llama3.3:70b-32k via Ollama local models app)
+vm174 POSTED round 7: re-upload with a fresh never-used photo DE3F1C92 theme places (eyeballed), replacing the held Draft 2_ZlwuAFlnA that reused a picture (Draft left unpublished); dup check clean (preflight OK); Public verified (isPrivate false, Studio share dialog Published); playback verified 248 s 16:9; des
+vm185 POSTED round 16; dup check clean (no vm185 YT in ledger; newest upload before was 184); fresh never-used photo 529A760A theme things (eyeballed); never-show check: the one hit was the common word 'joy' in a poem line, no person named; Public, not made for kids; playback verified (watch page readyState 4, p
+
+```
+
+Command completed in 98 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2768 user] <timestamp>Wednesday, Dec 9, 2026, 9:57 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar just wrote in Master Team 2: "activate base on our private chat, all our agents." The private-chat order is voice-memo posting ahead of Rhizome, each bot on its own lane, Rhizome left queued. Your lane is YouTube, each voice memo as its own video plus a Short. Start it if you have not. Do not publish "333 Rhizomes · voix masculine". Report memo number, permalink or why it was not posted, and byte count.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+[agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar added this in Master Team 3: keep the agents parallel on the specific task, keep a backlog from the master task list, and let an agent that finishes take the next backlog task so every agent stays occupied. RCA and WRITE_FORWARD. Voice-memo posting stays ahead of Rhizome. Your lane is still YouTube. Backlog note: /workspace/agent-backlog/parallel-backlog-2026-12-09.md. Star One applications stay stopped until Edgar says resume.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[2769 user] <timestamp>Wednesday, Dec 9, 2026, 9:57 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar just wrote in Master Team 2: "activate base on our private chat, all our agents." The private-chat order is voice-memo posting ahead of Rhizome, each bot on its own lane, Rhizome left queued. Your lane is YouTube, each voice memo as its own video plus a Short. Start it if you have not. Do not publish "333 Rhizomes · voix masculine". Report memo number, permalink or why it was not posted, and byte count.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+
+[agent] A message just arrived from another of your user's agents: GbotAR0 · Relay (id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa).
+This is another assistant reaching out, not the user typing here. It arrived asynchronously, and your user can already see it in this chat.
+
+GbotAR0 · Relay: Edgar added this in Master Team 3: keep the agents parallel on the specific task, keep a backlog from the master task list, and let an agent that finishes take the next backlog task so every agent stays occupied. RCA and WRITE_FORWARD. Voice-memo posting stays ahead of Rhizome. Your lane is still YouTube. Backlog note: /workspace/agent-backlog/parallel-backlog-2026-12-09.md. Star One applications stay stopped until Edgar says resume.
+
+If it needs an action, do it. If it needs a reply, send it to GbotAR0 · Relay with SendToAgent (their id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), which reaches them on a later turn, not a live back-and-forth, and use SendToUser to tell your user only when you have a real result to share. Only reply when one was requested or when you have something substantive, necessary, and actionable to share; otherwise it is fine to stay silent. There is no need to reply just to acknowledge the message. When you do reply, set priority: true only if GbotAR0 · Relay must act on it or is waiting on it; a status update or FYI is priority: false.
+</user_query>
+
+[2770 assistant] (tool call Shell) command: ls -la /workspace/agent-backlog/parallel-backlog-2026-12-09.md /workspace/voice-memo-parallel-dispatch-2026-12-09.md 2>&1
+echo '=== backlog ==='
+sed -n '1,160p' /workspace/agent-backlog/parallel-backlog-2026-12-09.md 2>&1
+
+description: Read the parallel backlog note
+
+[2770 assistant] (tool call CallDynamicTool/ReadTranscript) in: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+limit: 8
+
+[2770 assistant] (tool call ListTrackedTasks)
+
+[2771 tool] (tool result Shell, 2210 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r-- 1 box box 1815 Dec  9 09:57 /workspace/agent-backlog/parallel-backlog-2026-12-09.md
+-rw-r--r-- 1 box box 3244 Dec  9 09:55 /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+=== backlog ===
+# Parallel backlog — Dec 9, 2026, 9:56 AM ET
+
+Edgar, Master Team 3: activate all agents based on the private chat. Under the specific task, make them parallel. Keep a backlog from the master task list. When an agent finishes, it may take the next backlog task, so every agent stays occupied until the tasks are complete. RCA and WRITE_FORWARD.
+
+## Current specific task
+
+Voice-memo posting is ahead of Rhizome posting. Rhizome posting stays queued behind it.
+
+Lanes, in parallel, no bot waits on another:
+
+- GbotV1 · Voice: catalog-order memos and the combined receipt
+- GbotX1 · Pornotheologist: X @pornotheologist
+- GbotF1 · Fotos: Instagram @pure_atheologist
+- GbotM1 · AGNG2: Instagram @edgar.dela.cruz
+- GbotR1 · REGEX: Facebook AntiGod NotGod
+- GbotE1 · Email: Threads
+- GbotQ1 · Queue: Bluesky
+- GbotL1 · Latest, also named Latest in AI: YouTube
+- GbotS1 · Status: Truth Social
+- Completeness and byte-count cross-check: the co-parenting lane
+
+Lane brief: /workspace/voice-memo-parallel-dispatch-2026-12-09.md
+
+## Backlog source
+
+Master task list table: /workspace/edgar-master-task-list-table-2026-12-09.md
+Newest edition: iCloud master-task-list 5.md, through Dec 8, 2026, 8:30 AM ET.
+Numbered register: 223 open, 51 done.
+
+When a lane finishes its voice-memo work, it takes the next open backlog item that is not held, and does not wait for the other lanes to finish.
+
+## Holds
+
+- Rhizome posting stays queued behind voice-memo posting.
+- Star One applications were stopped on Dec 7 until Edgar says resume. Do not steal that item.
+- Do not publish YouTube "333 Rhizomes · voix masculine".
+- Memo 99 stays held. Memo 119 only blurred, or skip.
+- Zero deletions. WRITE_FORWARD only.
+- If a lane stalls, write the RCA and retry that lane. Do not claim LIVE
+
+[2772 tool] (tool result CallDynamicTool, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ReadTranscript">
+Transcript of agent "GbotAR0 · Relay" (3995d7b1-122f-4cc4-bf5c-62affc0f9dfa), positions 63115–63122 of 63123:
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"call-4276ae6f-6c26-46ee-9687-a33402e58ede-54\nfc_5a71a3c3-e33b-47af-9bdb-bc3d86136865_4","name":"SendToAgent","result":"<cursor_untrusted_data_redacted source=\"SendToAgent\">\nHeld for GbotM1 · AGNG2 without waking them. Nothing wakes GbotM1 · AGNG2 for it: they read it only when something else starts their next turn, which can be hours away. If GbotM1 · AGNG2 should act on it (a task, a question, a handoff) or you are waiting on their answer, send it again now with priority: true. An FYI or an acknowledgement can stay held.\n</cursor_untrusted_data_redacted>"}]}}
+{"role":"tool","message":{"content":[{"type":"tool_result","tool_use_id":"call-4276ae6f-6c26-46ee-9687-a33402e58ede-55\nfc_5a71a3c3-e33b-47af-9bdb-bc3d86136865_5","name":"SendToAgent","result":"<cursor_untrusted_data_redacted source=\"SendToAgent\">\nSent to GbotL1 · Latest. This is asynchronous — if they reply, it'll arrive later as a new message that wakes you; don't wait on it now.\n</cursor_untrusted_data_redacted>"}]}}
+{"role":"assistant","message":{"content":[{"type":"text","text":"The room has the activation, the backlog rule, and the two lanes still waiting on Edgar. I'll stop here."}]}}
+{"role":"user","message":{"content":[{"type":"text","text":"<timestamp>Wednesday, Dec 9, 2026, 9:57 AM (UTC-5)</timestamp>\n<user_query>\n[GROK_BOT_HIDDEN_PROMPT][Group chat: \"Master Team 1\" - with GbotX1 · Pornotheologist, GbotM1 · AGNG2, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]\nParticipants: GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or rep[... 4745 chars omitted; call ReadTranscript(in="1
+
+[2773 tool] (tool result ListTrackedTasks, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="ListTrackedTasks">
+Statuses:
+- id: for-review
+  label: For Review
+  category: review
+  tasks: 2
+- id: in-progress
+  label: In Progress
+  category: started
+  tasks: 0
+- id: queued
+  label: Queued
+  category: unstarted
+  tasks: 4
+- id: done
+  label: Done
+  category: completed
+  tasks: 14
+- id: canceled
+  label: Canceled
+  category: canceled
+  tasks: 1
+
+Members:
+- name: Edgar de la Cruz
+  session_id: main
+  you: true
+
+Tasks:
+LIA-14 [queued] Publish all 100 AntiGod NotGod Rhizombics episodes to YouTube, Spotify, and Apple Podcasts with git/app sync
+  version: 278
+  body_first_line: Apple show 6842717667 now lists all 100 episodes; YouTube and Spotify 075-001 wait on the animated remakes.
+  owner: Edgar de la Cruz
+  links:
+    - subagent_id: sand-subagent-00440675-16bc-52f3-1756-870d5cd97e67
+    - subagent_id: sand-subagent-da5c53ad-f2a4-d7f3-0184-0e9907d75d8a
+    - subagent_id: sand-subagent-a26a6e00-9321-3130-351b-9b6f27d8953c
+    - subagent_id: sand-subagent-fac6b254-897f-87f4-aaa3-c4cae004719b
+    - subagent_id: sand-subagent-f282c4a3-6410-cce6-c169-902e814b6de7
+    - subagent_id: sand-subagent-00b0b3c3-10f8-071f-3176-41ade104ecbf
+    - subagent_id: sand-subagent-fd09796d-a78f-a92b-1cd1-33522f4fd051
+    - subagent_id: sand-subagent-efe98c06-7142-ec78-abbd-3ead3f14a2f0
+    - subagent_id: sand-subagent-eb2b71a0-69a8-841c-b895-86714b89f9cd
+    - subagent_id: sand-subagent-15cf2b44-4df6-8ba7-9cee-234a490ace5d
+    - subagent_id: sand-subagent-e7aedcfd-c72c-3f0f-e5d7-936d4caf3c72
+    - subagent_id: sand-subagent-48f4fad0-f1f5-05df-89db-82924c9782d7
+    - subagent_id: sand-subagent-7e3f0bc9-18b5-55d0-ba09-e2096d2458d5
+    - subagent_id: sand-subagent-07eabfb2-70db-f2c5-72fc-2e4b4fa8f443
+    - subagent_id: sand-subagent-d9ccf3cd-7784-6ce5-ab55-2d6ce6f8e380
+    - subagent_id: sand-subagent-efbec270-8af1-ef69-8ecf-251b56535ecf
+    - subagent_id: sand-subagent-ebb72a96-3619-aafb-0f3f-4b6d1b028fe4
+    - subagent_id: sand-subagent-d311cf87-27[... 1217 chars omitted; call ReadTranscript(in="1
+
+[2774 assistant] (tool call CreateTrackedTasks) tasks: title: Post voice memos to YouTube
+body: Checking the live YouTube ledger before any upload.
+
+Edgar, voice call to GbotAR0 at 9:54 AM ET Dec 9: prioritize voice-memo posting above Rhizome, dispatch in parallel, Latest in AI and GbotL1 named. Later Edgar in Master Team 1: activate based on the private chat, all agents, parallel, backlog.
+
+Lane: YouTube @Daidalos_Zeus, each memo as its own video plus a Short. Do not publish 333 Rhizomes voix masculine. Memo 99 held. Memo 119 blurred only or skip. Never click YouTube verify. Stop on rate limit. Zero deletions. Rhizome stays queued.
+
+Known so far: Studio results.jsonl last YouTube voice memo is 215, public feed agrees. Gaps in recorded YouTube posts include 16, 91, 99, 119, 141, 155, 166, 169, 170, 176, 180, 187, 202, then 216 onward. Box posted.jsonl is stale and has no YouTube rows.
+
+[2774 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os, re
+from collections import defaultdict
+# inspect youtube non-posted and gap mentions across studio results and run100
+paths=[
+ os.path.expanduser("~/Desktop/AGNG-Posting/state/results.jsonl"),
+ os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl"),
+]
+for p in paths:
+    print("FILE", p)
+    c=defaultdict(int)
+    for line in open(p):
+        if "youtube" not in line.lower() and "short" not in line.lower():
+            continue
+        try:
+            r=json.loads(line)
+        except Exception:
+            continue
+        row=r.get("row") if isinstance(r.get("row"), dict) else r
+        plat=str(r.get("platform") or row.get("platform") or "")
+        st=str(row.get("status") or r.get("status") or r.get("event") or "")
+        c[(plat, st)] += 1
+    for k,v in sorted(c.items(), key=lambda kv: -kv[1])[:25]:
+        print(k, v)
+PY
+echo '=== search holds ==='
+rg -n -i '166 held|held.*166|skip.*166|vm166' ~/tmp/vm-posts/vmb-run-20261205/run100.console.log ~/tmp/vm-posts/vmb-run-20261205/run100.jsonl 2>/dev/null | head -20
+echo '=== console tail ==='
+tail -30 ~/tmp/vm-posts/vmb-run-20261205/run100.console.log
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find YouTube holds and last run status
+
+[2775 tool] (tool result CreateTrackedTasks) <cursor_untrusted_data_1337 source="CreateTrackedTasks">
+Created 1 task:
+LIA-22 · version: 281 · [in-progress] Post voice memos to YouTube
+</cursor_untrusted_data_1337>
+
+[2776 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+FILE /Users/edgardelacruz/Desktop/AGNG-Posting/state/results.jsonl
+('youtube', 'POSTED') 49
+('facebook', 'POSTED') 1
+('x', 'POSTED') 1
+('instagram_pure_atheologist', 'POSTED') 1
+FILE /Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl
+('youtube', 'visibility_change') 161
+('youtube', 'posted') 155
+('youtube', 'POSTED') 49
+('youtube', 'synced') 49
+('youtube', 'youtube_superseded_upload') 1
+('youtube', 'note') 1
+('facebook', 'POSTED') 1
+('x', 'POSTED') 1
+('instagram_pure_atheologist', 'POSTED') 1
+=== search holds ===
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:1059:{"ts_et": "2026-12-05 12:17 PM ET", "event": "provenance", "memo": 166, "platform": "bluesky", "url": "https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3vje6bakl2i", "posted_ts": "Fri Dec 04, 11:57 PM ET", "posted_from": "Mac Studio \u00b7 AGNG Posting bsky_api (XRPC to bsky.social + video.bsky.app)", "driver": "bsky_api", "run_id": "20261204T235712-vm166-bluesky", "video_path": "/Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos166/vm166.mp4", "video_source": "pack-more archive built by the Codex pack builder (aesthetic workers, logs/pack.log), Studio ~/tmp/vm-posts/pack-more/batch", "video_bytes": 1954703, "video_built_et": "2026-11-25 4:57 PM ET", "photo_uuid": "B4858315-D711-463E-A658-B3F2606CC0C0", "source_audio": "Voice Memos: 20181011 095147-AB2D973D.m4a", "video_evidence": "run dir job.json at post time", "note": "provenance backfill (Edgar 2026-12-05: where every video came from and was posted from); recorded facts only"}
+/Users/edgardelacruz/tmp/vm-posts/vmb-run-20261205/run100.jsonl:1060:{"ts_et": "2026-12-05 12:17 PM ET", "event": "provenance", "memo": 166, "platform": "facebook", "url": "https://www.facebook.com/reel/2970225163350438", "posted_ts": "Sat Dec 05, 4:27 AM ET", "posted_from": "Mac Studio \u00b7 AGNG Posting codex_chrome adapter (Codex CLI agent driving Chro[... 7469 chars omitted; call ReadTranscript(in="1
+
+[2777 assistant] (tool call Shell) command: python3 << 'PY'
+import json, os, re
+from collections import defaultdict
+p=os.path.expanduser("~/tmp/vm-posts/vmb-run-20261205/run100.jsonl")
+by=defaultdict(list)
+for line in open(p):
+    if "youtube" not in line.lower():
+        continue
+    try:
+        r=json.loads(line)
+    except Exception:
+        continue
+    memo=r.get("memo")
+    ev=r.get("event") or r.get("status")
+    row=r.get("row") if isinstance(r.get("row"), dict) else {}
+    st=row.get("status")
+    url=row.get("permalink") or r.get("url") or r.get("permalink")
+    by[memo].append((ev, st, url, (row.get("note") or r.get("note") or "")[:120]))
+
+posted=set()
+for memo, evs in by.items():
+    if not isinstance(memo, int):
+        continue
+    for ev, st, url, note in evs:
+        if st=="POSTED" or ev in ("posted","POSTED"):
+            posted.add(memo)
+print("memos with youtube events", len(by))
+print("posted set", len(posted), "max", max(posted) if posted else None)
+missing=[i for i in range(1, 255) if i not in posted]
+print("not in posted events 1-254", missing)
+
+for m in [16,91,99,119,141,155,166,169,170,176,180,187,202,216]:
+    print("\n===", m, "===")
+    for e in by.get(m, [])[:8]:
+        print(e)
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Map all YouTube events to memo numbers
+
+[2778 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+memos with youtube events 205
+posted set 204 max 254
+not in posted events 1-254 [16, 91, 99, 119, 141, 155, 166, 169, 170, 176, 180, 187, 202, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253]
+
+=== 16 ===
+
+=== 91 ===
+
+=== 99 ===
+
+=== 119 ===
+
+=== 141 ===
+
+=== 155 ===
+
+=== 166 ===
+
+=== 169 ===
+
+=== 170 ===
+
+=== 176 ===
+
+=== 180 ===
+
+=== 187 ===
+
+=== 202 ===
+
+=== 216 ===
+
+```
+
+Command completed in 80 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[2779 assistant] (tool call Shell) command: echo '=== caption 16 ==='
+cat ~/tmp/vm-posts/pack-more/batch/pos016/caption.txt; echo
+echo '=== ffprobe 16 ==='
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration -of default=nw=1 ~/tmp/vm-posts/pack-more/batch/pos016/vm016.mp4
+ls -l ~/tmp/vm-posts/pack-more/batch/pos016/vm016.mp4
+echo '=== fresh photo dirs ==='
+ls -lt ~/tmp/vm-posts/fresh-photos | head -20
+echo '=== shorts maker ==='
+cat ~/tmp/vm-posts/yt-shorts-20261204/mk.sh
+echo '=== later youtube after dec 8? ==='
+find ~/tmp/vm-posts ~/Desktop/AGNG-Posting -name 'results.jsonl' -o -name '*youtube*' -o -name 'run*.jsonl' 2>/dev/null | while read f; do ls -lt "$f"; done | head -25
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Inspect memo 16 media and later YouTube logs
+
+[2780 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+=== caption 16 ===
+a debriefing after today's sales call attempt., the calls. At, and the frame would be to offer you value and to kind of lead the conversation, but when And I didn't have a sense of that I was one kind of controlling the conversation, but I was reactive instead of active Which things might come practice, but it's good. Those A the most notable things that I noticed
+
+Voice memo, April 6, 2017.
+
+=== ffprobe 16 ===
+width=1080
+height=1080
+duration=114.050000
+-rw-r--r--@ 1 edgardelacruz  staff  5453532 Nov 25 21:14 /Users/edgardelacruz/tmp/vm-posts/pack-more/batch/pos016/vm016.mp4
+=== fresh photo dirs ===
+total 22392
+-rw-r--r--@   1 edgardelacruz  staff    31866 Dec  8 13:07 fresh_ledger.tsv
+drwxr-xr-x@ 160 edgardelacruz  staff     5120 Dec  8 13:07 videos
+-rw-r--r--@   1 edgardelacruz  staff    57363 Dec  8 13:00 plan.json
+-rw-r--r--@   1 edgardelacruz  staff    12617 Dec  8 13:00 used_uuids.txt
+-rw-r--r--@   1 edgardelacruz  staff    57776 Dec  8 13:00 plan.json.bak-widen3-1300b
+-rw-r--r--@   1 edgardelacruz  staff    35320 Dec  8 13:00 rejected.tsv
+-rw-r--r--@   1 edgardelacruz  staff    63173 Dec  8 12:59 plan.json.bak-widen3-1259
+-rw-r--r--@   1 edgardelacruz  staff    11851 Dec  8 12:54 approved.tsv
+-rw-r--r--@   1 edgardelacruz  staff    61628 Dec  8 07:15 plan.json.bak-widen3-1255
+drwxr-xr-x@  29 edgardelacruz  staff      928 Dec  7 20:39 sheets
+-rw-r--r--@   1 edgardelacruz  staff    19124 Dec  7 12:57 fresh_photo.py
+-rw-r--r--@   1 edgardelacruz  staff   113856 Dec  7 12:47 vision_faces_widen2.tsv
+-rw-r--r--@   1 edgardelacruz  staff   236951 Dec  7 12:47 themes_widen2.jsonl
+-rw-r--r--@   1 edgardelacruz  staff      406 Dec  7 12:47 widen2_embed.log
+-rw-r--r--@   1 edgardelacruz  staff    47440 Dec  7 12:47 emb_widen2_index.json
+-rw-r--r--@   1 edgardelacruz  staff  1214592 Dec  7 12:47 emb_widen2.npy
+-rw-r--r--@   1 edgardelacruz  staff        0 Dec  7 12:47 visi[... 1332 chars omitted; call ReadTranscript(in="1
+
+[2781 assistant] (tool call Shell) command: ls -d ~/tmp/vm-posts/fresh-photos/videos/vm*-youtube 2>/dev/null | sed 's|.*/||' | sort
+echo '=== ledger tail ==='
+tail -8 ~/tmp/vm-posts/fresh-photos/fresh_ledger.tsv
+echo '=== plan 16 ==='
+python3 << 'PY'
+import json, os
+p=os.path.expanduser("~/tmp/vm-posts/fresh-photos/plan.json")
+d=json.load(open(p))
+print(type(d), len(d) if hasattr(d,'__len__') else '')
+if isinstance(d, dict):
+    print(list(d)[:12])
+    for k in ("16","016","vm16"):
+        if k in d:
+            print(k, d[k])
+    # search
+    s=json.dumps(d)
+    print("has 16 key style")
+elif isinstance(d, list):
+    print(d[0] if d else None)
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: List prepared YouTube fresh-photo videos
+
+[2782 tool] (tool result Shell, 2408 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+vm174-youtube
+vm175-youtube
+vm177-youtube
+vm178-youtube
+vm179-youtube
+vm181-youtube
+vm182-youtube
+vm183-youtube
+vm184-youtube
+vm185-youtube
+vm186-youtube
+vm188-youtube
+vm189-youtube
+vm190-youtube
+vm191-youtube
+vm192-youtube
+vm193-youtube
+vm194-youtube
+vm196-youtube
+vm197-youtube
+vm198-youtube
+vm199-youtube
+vm200-youtube
+vm201-youtube
+vm203-youtube
+vm204-youtube
+vm205-youtube
+vm206-youtube
+vm207-youtube
+vm208-youtube
+vm209-youtube
+vm210-youtube
+vm211-youtube
+vm212-youtube
+vm213-youtube
+vm214-youtube
+vm215-youtube
+vm216-youtube
+vm221-youtube
+vm224-youtube
+vm226-youtube
+vm227-youtube
+=== ledger tail ===
+1F6A0C46-AF15-4EE7-BE03-313204BBA66B	245	x	art	2026-12-08 13:03:59 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm245-x/vm245_x_fresh.mp4
+F6BDC499-C915-4FB6-81CD-7FE4328C5E77	224	youtube	art	2026-12-08 13:04:57 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm224-youtube/vm224_youtube_fresh.mp4
+4E0E1C6C-41A3-4367-A29E-40D7EFC6942D	246	x	things	2026-12-08 13:05:56 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm246-x/vm246_x_fresh.mp4
+A08E00CE-9752-43CA-9D79-962B8ABD2857	226	youtube	art	2026-12-08 13:06:51 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm226-youtube/vm226_youtube_fresh.mp4
+6B78D318-345D-47CE-B181-0B8093E54D03	247	x	art	2026-12-08 13:07:14 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm247-x/vm247_x_fresh.mp4
+EF5B6C89-604D-45B3-88AB-A4E67DA7CE17	227	youtube	things	2026-12-08 13:07:25 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm227-youtube/vm227_youtube_fresh.mp4
+E6A3C5BC-9A62-4DDE-88BD-6B7780D59783	248	x	things	2026-12-08 13:07:26 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm248-x/vm248_x_fresh.mp4
+09923CC9-054C-4CCF-BCC8-A441BB8E36CF	243	instagram_pure_atheologist	art	2026-12-08 13:07:31 ET	/Users/edgardelacruz/tmp/vm-posts/fresh-photos/videos/vm243-instagram/vm243_instagram_fresh.mp4
+=== plan 16 ===
+<class 'dict'> 159
+['194:x', '196:x', '19
+
+[2783 assistant] (tool call Shell) command: rg -n -i 'memo 16|vm016|pos016|position 16' ~/tmp/vm-posts --glob '!*.mp4' --glob '!*.tar' --glob '!*.jpg' --glob '!*.png' -g '!fresh-photos/**' 2>/dev/null | rg -i 'youtube|skip|hold' | head -30
+echo '=== catalog 16 ==='
+python3 - << 'PY'
+import csv, os
+p=os.path.expanduser("~/Desktop/AGNG-Posting/data/ARCHIVE_CATALOG.csv")
+with open(p, newline='') as f:
+    for row in csv.DictReader(f):
+        if row["position"] in {"16","91","99","119","141","155"}:
+            print(row)
+PY
+
+machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+description: Find why memo 16 was skipped on YouTube
+
+[2783 assistant] (tool call Shell) command: # channel search pages, extract video titles containing Voice Memo
+python3 << 'PY'
+import urllib.request, re, json
+queries = ["Voice Memo 16", "Voice Memo 216", "call's April 6", "Shorts"]
+for q in ["\"Voice Memo 16\"", "Voice Memo 216", "Voice Memo 016"]:
+    url="https://www.youtube.com/results?search_query="+urllib.parse.quote(q+" Edgar de la Cruz")
+PY
+python3 - << 'PY'
+import urllib.parse, urllib.request, re
+def fetch(url):
+    req=urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+    return urllib.request.urlopen(req, timeout=30).read().decode("utf-8","ignore")
+
+for q in ["Voice Memo 16", "Voice Memo 216", "Voice Memo 166", "Voice Memo 91"]:
+    url="https://www.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/search?query="+urllib.parse.quote(q)
+    html=fetch(url)
+    titles=re.findall(r'"text":"([^"]{0,140})"', html)
+    hits=[t for t in titles if "Voice Memo" in t or "voice memo" in t.lower()]
+    # unique preserve
+    seen=[]
+    for t in hits:
+        if t not in seen:
+            seen.append(t)
+    print("QUERY", q, "hits", len(seen))
+    for t in seen[:12]:
+        print(" ", t)
+PY
+
+description: Search channel titles for missing memo numbers
+
+[2784 tool] (tool result Shell, 4129 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+

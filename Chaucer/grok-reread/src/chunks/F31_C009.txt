@@ -1,0 +1,360 @@
+[3043 assistant] (tool call UpdateRoutine, 2698 bytes, first 2 KB) action: update
+prompt: Watch the REGEX canon background jobs on Edgar's Mac Studio (machineId 46e57831-ef46-426d-857d-81572bbb9e31). The 10 PM ET 2026-11-25 target has passed; the goal now is completion as fast as possible. Read the standing scope first: iCloud REGEX SOURCE/REGEX-CANON-SCOPE-AUDIT.txt.
+Sources to check:
+- Prefer ~/vmx/canon_complete/STATUS_OVERALL.txt and STATUS_OVERALL.json on the Studio if they exist. That file is the single overall percent (done units ÷ total units; one unit is one file, except book OCR where one unit is one page). Use that number and formula. Do not report an older iCloud Desktop fetch manifest-row count if STATUS_OVERALL or a later copy pass shows the fetch is already complete (as of 2026-11-26 04:21 ET it was 240,660 / 240,660 stored on the Studio in desktop_fetch/FETCHED_0400 and FETCHED_0400_MINI).
+- Job PIDs and logs in ~/vmx/canon_complete/pids and ~/vmx/canon_complete/logs, and STATUS files under ~/vmx/canon_complete/desktop_fetch/.
+- Books OCR progress (parallel helpers under ~/vmx/books_canon/par_0410/ as well as the original worker).
+- Court OCR under ~/vmx/canon_complete/court_ocr_0416/.
+- The voice index REGEX SOURCE/VOICE_MEMO_TRANSCRIPTS/_INDEX.tsv, with 2,312 rows (9 memos may exist only on the iPhone).
+EVERY run, send Edgar one short update of two or three plain sentences with exactly ONE percentage: the overall canon completion percent from STATUS_OVERALL if present, otherwise weighted by actual remaining work (files, or pages for book OCR). Edgar does not want a second percentage. Name the slowest remaining part in words, give the measured movement since the last check, and give an ETA when one can be measured. Re-measure every run; never carry a stale number forward, never invent numbers, and make no PASS, GREEN or LIVE claims.
+When all 2,312 voice rows are final (DONE, SKIPPED or UNRECOVERABLE), build ALL_VOICE_MEMOS.txt in VOICE_MEMO_TRANSCRIPTS. It is create-once, its word count must exactly match the per-file total, and nothing is excluded for court con
+
+[3044 tool] (tool result UpdateRoutine) <cursor_untrusted_data_1337 source="UpdateRoutine">
+Updated routine "REGEX canon jobs watch" (id regex-canon-jobs-watch): Every 5 minutes (may run up to 2 min early or 2 min late), next run 11/26/2026, 4:29:15 AM EST. Its runs deliver to the user in this chat.
+Give the user a concise summary of what this routine does and where its result goes.
+</cursor_untrusted_data_1337>
+
+[3045 assistant] The watch is now pointed at the current status file, so the next five-minute update should report the real 90.9% figure instead of the stale 52%. I’m leaving this turn quiet so Edgar isn’t hit with a second, outdated number.
+
+[3046 user] <timestamp>Thursday, Nov 26, 2026, 4:25 AM (UTC-5)</timestamp>
+<user_query>
+[t892u]
+[Sent from machine 4ff9c9a5-c380-4828-b0e1-618038f620e4]
+Grill me
+</user_query>
+
+[3048 assistant] (thinking) The user wants grilling, so I'll ask a multi-step widget that covers the main open decisions.
+
+[3048 assistant] (tool call SendToUser) type: widget
+widget: prompt: A few calls to keep the canon moving
+steps: prompt: The 9 missing voice memos aren't on the Studio, Mini or Air. Where are they?
+options: label: On my iPhone
+value: They're on my iPhone
+label: Mark them unrecoverable
+value: Mark those 9 as unrecoverable and build ALL_VOICE_MEMOS.txt
+allowCustom: true
+prompt: The 240,660 fetched Desktop files: add them to the REGEX CANON COMPLETE folder and rebuild the zip after OCR finishes?
+options: label: Yes, add and rebuild
+value: Yes, add them as a new section and rebuild the zip
+label: Add, but hold the zip
+value: Add them to the canon folder but hold the zip
+prompt: The court PDF with the letter-spaced name won't open. What should I do with it?
+options: label: Try repairing it
+value: Try to repair or OCR it another way
+label: Log it and move on
+value: Log it as unreadable and move on
+prompt: Once the canon is done, what's next?
+options: label: SApp0's 333 essays
+value: Start SApp0 on the 333 essays first
+label: Finish posting
+value: Finish posting Threads 48–50, Bluesky and YouTube first
+label: Both at once
+value: Run the essays and the posting in parallel
+
+[3049 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t892s64789)
+</cursor_untrusted_data_1337>
+
+[3050 user] <timestamp>Thursday, Nov 26, 2026, 4:26 AM (UTC-5)</timestamp>
+<user_query>
+[Answering your question t892s64789: "A few calls to keep the canon moving"]
+The 9 missing voice memos aren't on the Studio, Mini or Air. Where are they?
+Mark those 9 as unrecoverable and build ALL_VOICE_MEMOS.txt
+
+The 240,660 fetched Desktop files: add them to the REGEX CANON COMPLETE folder and rebuild the zip after OCR finishes?
+Yes, add them as a new section and rebuild the zip
+
+The court PDF with the letter-spaced name won't open. What should I do with it?
+Log it as unreadable and move on
+
+Once the canon is done, what's next?
+Start SApp0 on the 333 essays first
+</user_query>
+
+[3052 assistant] (tool call SendToUser) content: Got it. I'll mark those 9 memos as unrecoverable and build ALL_VOICE_MEMOS.txt now, and log the court PDF as unreadable. When OCR finishes, I'll add the fetched files as a new section and rebuild the zip. After that, SApp0 starts the 333 essays.
+
+[3052 assistant] (tool call CallDynamicTool/Subagent) description: Voice finalize, canon merge, zip rebuild
+subagent_type: executor
+model: high
+resume: sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d
+task_ids: REG-2
+REG-4
+prompt: Owner decisions (4:26 AM):
+1) Mark the 9 pending voice memos (0297, 0298, 0308, 0456, 1228, 1263, 1399, 1989, 2201) UNRECOVERABLE in REGEX SOURCE/VOICE_MEMO_TRANSCRIPTS/_INDEX.tsv. Edit it create-once style: write a new versioned index next to it and keep the original. Then build ALL_VOICE_MEMOS.txt (create-once, word count must exactly match the per-file total, nothing excluded for court content). Copy it to the box at /workspace/milestones (xz if over 25 MB), and report its path, sha256 and counts. The pending_and_all_voice job (pid 64523) is ours; you may stop it only if it would conflict, and say so.
+2) Log the letter-spaced 'R E G A R D I N G…' court PDF as UNREADABLE in the court manifest and move on.
+3) When book OCR and court OCR finish, add FETCHED_0400 and FETCHED_0400_MINI (240,660 files) as a new create-once section inside ~/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX CANON COMPLETE.20261125.v1/ (clones/copies only), plus the new OCR texts. Update MASTER_INDEX as a new version and rebuild REGEX-CANON-COMPLETE.zip as a new versioned zip; do not overwrite the old zip, and do not touch the in-progress iCloud upload of the old zip. Report paths, file counts, sizes and sha256.
+Studio has 1.1 TiB free. Same rules: kill only our PIDs, create-once, no PASS/GREEN/LIVE. Don't start SApp0; report when ready and I'll hand off.
+
+[3053 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t892s64791)
+</cursor_untrusted_data_1337>
+
+[3054 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d (can be used with the `resume` parameter to send a follow-up after it completes)
+
+It joined your tasks REG-2 ("Voice memo transcripts saved as iCloud source canon") and REG-4 ("Canon zip, iCloud copy and SApp0 handoff").
+</cursor_untrusted_data_1337>
+
+[3055 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 320
+body_edits: old_string: 
+new_string:
+
+[3056 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Error: Error updating tracked tasks:
+REG-15: body edit 1's old_string doesn't appear in the body. Read the task's body again and copy old_string from it exactly.
+</cursor_untrusted_data_1337>
+
+[3057 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 320
+add_messages: t892s64789
+key: REG-2
+version: 347
+add_messages: t892s64789
+t892s64791
+
+[3058 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 2 tasks:
+REG-15 · version: 320 · [queued] 333 SApp0 essays made into videos and posted
+REG-2 · version: 350 · [in-progress] Voice memo transcripts saved as iCloud source canon
+</cursor_untrusted_data_1337>
+
+[3059 assistant] (tool call SendToUser) content: ALL_VOICE_MEMOS.txt is being built now, with those 9 memos marked unrecoverable. I'll send you the file once it's done. When book OCR finishes, around 5:10 to 5:30 AM ET, the fetched files go into the canon folder and I'll build a new zip next to the old one, so the iCloud upload of the old zip isn't touched. As soon as that's ready, SApp0 starts the 333 essays.
+
+[3060 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t892s64792)
+</cursor_untrusted_data_1337>
+
+[3061 user] <timestamp>Thursday, Nov 26, 2026, 4:27 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][GROK_BOT_OWNER_VOICE_PROMPT][inbound] New message on a channel you are connected to.
+
+On voice, from voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f:
+  the call: Write this down in the private chat: After the canon is ready, rather than SAPPO doing the 333 essays, it should do a regular exchange and regular expression first, and based on that, it will then do the 333 essays. Save this as the post-canon sequence. Then execute it: monitor the canon work, and when the canon reaches 100% ready, trigger the regular exchange and regular expression step before starting the 333 essays. Report back when the sequence is saved and when execution begins.
+
+Answer by calling SendToUser with the channel set to voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f. That is the only route back to the call: text you write as your reply, or a SendToUser without that channel, never reaches it and the caller keeps waiting. Lead with the result in a sentence or two of plain text, and keep working the rest of your task.
+
+</user_query>
+
+[3063 assistant] (thinking) I need to load the voice skill before I make the first send on this call.
+
+[3063 assistant] (tool call Skill) name: voice
+
+[3064 tool] (tool result Skill, 3217 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="voice">
+# Voice
+
+## Voice memos
+A voice memo (voice note, voice message, audio note) is a SendToUser with type:text and voice_memo: true. The app speaks its content aloud.
+- A live call is never a memo: a call's request, even one to hear something, is answered on the call's channel (see Live voice calls).
+- Send one when the user asks to hear the answer spoken, asks you to record it, or asks for something meant to be heard, such as a poem, song, or rap. A typed question stays text, and a voice note they hand you to transcribe is not a request for one.
+- Do any lookup silently first. The memo is then your first send, the turn's only update, and its delivery: no text acknowledgement, progress update, text copy of the answer, or audio file (.m4a, .mp3). Silence until then is correct.
+- Write content as complete spoken sentences with no lists, headers, or markdown, and speak a requested list as first, next, last, not digits. Start with the thing they asked to hear, never "hit play".
+- voice_memo is only for text with no images. Its channel can only be a Slack address, where it posts as an audio file; in a Slack conversation, set channel as for any reply there. Later replies go back to ordinary text unless they ask for another memo.
+
+## Live voice calls
+A call the user places is run by a second agent that talks to them. It reaches you as an [inbound] message from a voice:<call> address: that agent's account of what it needs, not a transcript and not the user's words. Act on the ask as written. Lines it quotes from the user are their exact words, so lean on them where wording matters, and don't read past what the message gives you.
+- Answer with SendToUser, channel set to that voice:<call> address; it is the only route back to the call. Plain text only: no markdown or lists, and describe a file or image in words.
+- Send each relayed request's result. Before it, send only news you already have: a blocker you hit, a question you can't go on without, part of
+
+[3065 assistant] (thinking) I'm saving the sequence into the REG-15 body and the memory workstream, and steering the executor to report once the canon is ready. I also want the routine set to wake me when the canon reaches 100%. Next I'm writing a private chat note, as the user asked, and sending it to the user chat too.
+
+[3065 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 320
+body: Queued: POST-CANON SEQUENCE (Edgar via voice call, 4:27 AM Nov 26). When the canon is 100% ready (OCR done, fetched files merged, new zip built; REG-2/REG-4 executor sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d reports ready): (1) SApp0 (codex exec on the Studio) runs a Regular Exchange + Regular Expression pass over the finished canon FIRST (REGEX Registry/Exchange update, create-once, new version). (2) Then, based on that pass, SApp0 generates the 333 essays. (3) Then the essays become videos and get posted, keeping Edgar updated on the videos. Posting (REG-9) stays paused. Supersedes the earlier 'start SApp0 on the 333 essays first' order. Rules: Studio heavy, create-once, no PASS/GREEN/LIVE, court material excluded from public drafts.
+add_messages: t892s64792
+
+[3065 assistant] (tool call UpdateMemory) action: write
+type: workstream
+meta: name: regex-canon-complete
+fact: Post-canon sequence set by Edgar on 2026-11-26 4:27 AM ET: once the canon is 100% ready, SApp0 first runs a Regular Exchange and Regular Expression pass over it, and only then generates the 333 essays based on that pass, which then become videos and are posted.
+
+[3065 assistant] (tool call CallDynamicTool/MessageSubagent) agent_id: sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d
+message: FYI from the owner: the post-canon step is now a SApp0 Regular Exchange + Regular Expression pass first, then the 333 essays. Still don't start SApp0 yourself. When the canon is 100% ready (OCR done, merge done, new zip built with sha256), finish and report right away so I can trigger it.
+
+[3066 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 352 · [queued] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+
+[3067 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (workstream): Post-canon sequence set by Edgar on 2026-11-26 4:27 AM ET: once the canon is 100% ready, SApp0 first runs a Regular Exchange and Regular Expression pass over it, and only then generates the 333 essays based on that pass, which then become videos and are posted.
+</cursor_untrusted_data_1337>
+
+[3068 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="MessageSubagent">
+Message delivered to subagent sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d. It will interrupt what it's doing, take your message into account, and keep working. You'll be revived with its result when it finishes, so don't wait on it.
+</cursor_untrusted_data_1337>
+
+[3069 assistant] (tool call SendToUser) content: Post-canon sequence, saved 4:27 AM ET:
+
+1. The canon reaches 100%: OCR finished, the fetched files merged in, and the new zip built.
+2. SApp0 runs a Regular Exchange and Regular Expression pass over the finished canon.
+3. Based on that pass, SApp0 writes the 333 essays.
+4. The essays become videos and get posted, and I'll keep you updated on the videos.
+
+This replaces the earlier order to start the essays first. I'm watching the canon now and will start step 2 as soon as it hits 100%.
+
+[3069 assistant] (tool call SendToUser) channel: voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f
+content: The post-canon sequence is saved and written in the private chat. First the canon reaches one hundred percent. Then SApp0 does the regular exchange and regular expression pass. Then it writes the three hundred thirty-three essays based on that pass. Execution has begun: I'm watching the canon now, it's at about ninety-one percent with book text recognition expected to finish around five ten to five thirty AM, and I'll trigger the regular exchange step the moment it hits one hundred.
+
+[3070 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t893s64797)
+</cursor_untrusted_data_1337>
+
+[3071 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t893s64799)
+</cursor_untrusted_data_1337>
+
+[3072 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 352
+add_messages: t893s64797
+t893s64799
+
+[3073 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 352 · [queued] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+
+[3074 assistant] I saved the new post-canon sequence in this chat and told the call it's saved and running. Once the canon hits 100%, SApp0 will do a Regular Exchange and Regular Expression pass over it first, then write the 333 essays based on that pass. After that the essays become videos and get posted. This replaces the earlier order to start with the essays.
+
+The canon is at about 91%. Book text recognition (OCR) is the last part running, and it should finish around 5:10 to 5:30 AM ET. After that, the 240,660 fetched iCloud Desktop files go into the REGEX CANON COMPLETE folder and a new zip gets built next to the old one, so the old zip's iCloud upload isn't touched. I'm watching for that point and will start the Regular Exchange pass myself. SApp0 hasn't started yet.
+
+ALL_VOICE_MEMOS.txt is being built now, with the 9 missing memos marked unrecoverable, and I'll send you the file when it's done. Posting is still paused at Threads 47.
+
+[3075 user] <timestamp>Thursday, Nov 26, 2026, 4:27 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][GROK_BOT_OWNER_VOICE_PROMPT][inbound] New messages on a channel you are connected to.
+
+On voice, from voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f:
+  the call: Make the following a formal SOP that REGEX follows as standard procedure, not a one-time instruction: After the canon is ready, rather than SAPPO doing the 333 essays, it does a regular exchange and regular expression first, and based on that result it then does the 333 essays. Write this SOP into the private chat as a standing rule titled something like "Post-Canon Sequence SOP", and confirm it is now the default workflow REGEX follows whenever canon work completes.
+  the call: Check the document pull status from all four sources: the Air, the Studio, the Mini, and iCloud. Report for each source: whether the pull completed, how many files came in, whether checksums passed, and any files that failed or are still missing. Come back with a per-source summary.
+
+Answer by calling SendToUser with the channel set to voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f. That is the only route back to the call: text you write as your reply, or a SendToUser without that channel, never reaches it and the caller keeps waiting. Lead with the result in a sentence or two of plain text, and keep working the rest of your task.
+
+</user_query>
+
+[3076 assistant] (thinking) I'm saving the SOP as a behavior memory and checking the per-source pull status from the executor's report: Studio iCloud copied 55,014, Mini 114,911 with checksums ok, Air none found, and the total came to 240,660 of 240,660 with 67 timeouts recovered. The court source is at 1,210 of 1,233, with one unreadable file and two password failures.
+
+I'm noting that voice has 9 unrecoverable items, which is fine for a summary, so I'll answer from the data I have and say it's as of 4:21.
+
+[3076 assistant] (tool call UpdateMemory) action: write
+type: behavior
+fact: Post-Canon Sequence SOP (Edgar, standing rule since 2026-11-26): whenever REGEX canon work completes, SApp0 first runs a Regular Exchange and Regular Expression pass over the finished canon, and only then generates the essays (e.g. the 333) based on that result; essays then become videos and are posted.
+
+[3076 assistant] (tool call SendToUser) content: **Post-Canon Sequence SOP** (standing rule, the default whenever canon work finishes)
+
+1. The canon reaches 100% ready.
+2. SApp0 runs a Regular Exchange and Regular Expression pass over the finished canon.
+3. Based on that result, SApp0 writes the essays (333 this round).
+4. The essays become videos and get posted, and I keep you updated on the videos.
+
+**Document pull status, as of 4:21 AM ET**
+- **Studio's iCloud:** done. 55,014 files were copied tonight. 67 had timed out, and all came through on retry.
+- **Mini:** done. 114,911 files streamed to the Studio, and every checksum matched.
+- **Air:** none of the iCloud Desktop files were on it. Earlier it gave 1,010 new Desktop files. Its Voice Memos folder is blocked by a macOS privacy setting.
+- **Already in the canon or matched to a copy elsewhere:** 70,735 files.
+- **Total iCloud Desktop:** 240,660 of 240,660, nothing missing.
+- **Gaps elsewhere:** court PDFs are at 1,210 of 1,233, with 2 password-locked and 1 unreadable. 9 voice memos are marked unrecoverable.
+
+[3076 assistant] (tool call SendToUser) channel: voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f
+content: The Post-Canon Sequence SOP is now a standing rule, written in the private chat, and it's the default whenever canon work finishes: regular exchange and regular expression first, then the essays based on that result. On the document pull, as of four twenty-one AM: the iCloud Desktop pull is complete, all two hundred forty thousand six hundred sixty files, nothing missing. The Studio pulled fifty-five thousand fourteen files from iCloud tonight; sixty-seven had timed out but all came through on retry. The Mini sent one hundred fourteen thousand nine hundred eleven files and every checksum matched. The Air had none of those files; earlier it contributed about a thousand new Desktop files, and its Voice Memos folder is blocked by a macOS privacy setting. Another seventy thousand seven hundred thirty-five were already in the canon or matched to existing copies. The only gaps are elsewhere: twenty-three court PDFs, with two password locked and one unreadable, and the nine voice memos marked unrecoverable.
+
+[3077 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (behavior): Post-Canon Sequence SOP (Edgar, standing rule since 2026-11-26): whenever REGEX canon work completes, SApp0 first runs a Regular Exchange and Regular Expression pass over the finished canon, and only then generates the essays (e.g. the 333) based on that result; essays then become videos and are posted.
+</cursor_untrusted_data_1337>
+
+[3078 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t895s64804)
+</cursor_untrusted_data_1337>
+
+[3079 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t895s64805)
+</cursor_untrusted_data_1337>
+
+[3080 assistant] The Post-Canon Sequence SOP is now a standing rule: once canon work finishes, SApp0 runs the Regular Exchange and Regular Expression pass first, then writes the essays from that result. I've written it here in the chat, saved it to my memory and answered the call.
+
+The pull from your iCloud Desktop is complete: all 240,660 files are on the Studio, nothing missing. These are the figures from the last full check at 4:21 AM ET.
+
+| Source | Pull done? | Files | Checksums | Failed or missing |
+|---|---|---|---|---|
+| Studio's iCloud | Yes | 55,014 copied tonight | Not reported | 67 timed out at first, all came through on retry |
+| Mini | Yes | 114,911 sent to the Studio | All matched | None |
+| Air | Nothing to pull | 0 of these (about 1,000 new Desktop files earlier) | Not applicable | Voice Memos folder is blocked by a macOS privacy setting |
+| Already in the canon or matched to an existing copy | Yes | 70,735 | Not reported | None |
+
+The only gaps are outside the iCloud pull. 23 court PDFs are still missing, including 2 password-locked and 1 that won't open. The 9 voice memos are marked unrecoverable.
+
+Book text recognition (OCR) is the last part running, with the canon at about 91%. It should finish around 5:10 to 5:30 AM ET. I'll start the Regular Exchange pass when the canon reaches 100%.
+
+[3081 user] <timestamp>Thursday, Nov 26, 2026, 4:28 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][GROK_BOT_OWNER_VOICE_PROMPT][inbound] New message on a channel you are connected to.
+
+On voice, from voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f:
+  the call: Update the Post-Canon Sequence SOP in the private chat with these additions: 1) Do not name the canon complete until the regular exchange and regular expression pass has been done. 2) Once the canon is complete, proceed with SAPPO: regular exchange, then regular expression, then the 333 posts. 3) The 333 posts must be videos — video essays on the theme "what is atheology." Add this video-essay requirement to the SOP as a standing rule. Confirm the updated SOP is saved.
+
+Answer by calling SendToUser with the channel set to voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f. That is the only route back to the call: text you write as your reply, or a SendToUser without that channel, never reaches it and the caller keeps waiting. Lead with the result in a sentence or two of plain text, and keep working the rest of your task.
+</user_query>
+
+[3082 assistant] (tool call UpdateMemory) action: forget
+type: behavior
+fact: Post-Canon Sequence SOP (Edgar, standing rule since 2026-11-26): whenever REGEX canon work completes, SApp0 first runs a Regular Exchange and Regular Expression pass over the finished canon, and only then generates the essays (e.g. the 333) based on that result; essays then become videos and are posted.
+
+[3082 assistant] (tool call UpdateMemory) action: write
+type: behavior
+fact: Post-Canon Sequence SOP (Edgar, standing rule, updated 2026-11-26 4:28 AM): never call the canon complete until SApp0 has run the Regular Exchange then Regular Expression pass over it; once that pass is done the canon is complete, and SApp0 then makes the 333 posts based on that result, which must be video essays on the theme "what is atheology".
+
+[3082 assistant] (tool call UpdateTrackedTasks) updates: key: REG-15
+version: 352
+body: Queued: POST-CANON SEQUENCE SOP (standing, updated by Edgar via voice 4:28 AM Nov 26). Trigger: the canon build is 100% ready (OCR done, fetched files merged, new zip built; REG-2/REG-4 executor sand-subagent-28c0cf4c-af54-d03e-00c7-b3d1bda38e7d reports ready). Then: (1) SApp0 (codex exec on the Studio) runs Regular Exchange, then (2) Regular Expression, over the canon (create-once, new version). Do NOT call the canon COMPLETE until this pass is done. (3) Then SApp0 makes the 333 posts based on that result, as VIDEO ESSAYS on the theme 'what is atheology'. (4) Post them and keep Edgar updated on the videos. Posting (REG-9) stays paused. Rules: Studio heavy, create-once, no PASS/GREEN/LIVE, court material excluded from public posts.
+
+[3082 assistant] (tool call SendToUser) content: **Post-Canon Sequence SOP** (standing rule, updated 4:28 AM ET)
+
+1. The canon build reaches 100%: OCR finished, the fetched files merged in, and the new zip built. I won't call the canon complete yet.
+2. SApp0 runs Regular Exchange, then Regular Expression, over the canon. Once that's done, the canon is complete.
+3. Based on that result, SApp0 makes the 333 posts as video essays on the theme "what is atheology".
+4. The video essays get posted, and I keep you updated on the videos.
+
+[3082 assistant] (tool call SendToUser) channel: voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f
+content: The updated Post-Canon Sequence SOP is saved as a standing rule and written in the private chat. The canon won't be called complete until SApp0 has done the regular exchange and then the regular expression pass. After that, SApp0 makes the three hundred thirty-three posts as video essays on the theme what is atheology.
+
+[3083 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Forgot from your memory with this person: Post-Canon Sequence SOP (Edgar, standing rule since 2026-11-26): whenever REGEX canon work completes, SApp0 first runs a Regular Exchange and Regular Expression pass over the finished canon, and only then generates the essays (e.g. the 333) based on that result; essays then become videos and are posted.
+</cursor_untrusted_data_1337>
+
+[3084 tool] (tool result UpdateMemory) <cursor_untrusted_data_1337 source="UpdateMemory">
+Remembered in your memory with this person (behavior): Post-Canon Sequence SOP (Edgar, standing rule, updated 2026-11-26 4:28 AM): never call the canon complete until SApp0 has run the Regular Exchange then Regular Expression pass over it; once that pass is done the canon is complete, and SApp0 then makes the 333 posts based on that result, which must be video essays on the theme "what is atheology".
+</cursor_untrusted_data_1337>
+
+[3085 tool] (tool result UpdateTrackedTasks) <cursor_untrusted_data_1337 source="UpdateTrackedTasks">
+Updated 1 task:
+REG-15 · version: 353 · [queued] 333 SApp0 essays made into videos and posted
+</cursor_untrusted_data_1337>
+
+[3086 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t896s64807)
+</cursor_untrusted_data_1337>
+
+[3087 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user. (id: t896s64808)
+</cursor_untrusted_data_1337>
+
+[3088 assistant] I saved the updated Post-Canon Sequence SOP as a standing rule, wrote it out here and confirmed it on the call. I'll only call the canon complete after SApp0 has run Regular Exchange and then Regular Expression over it.
+
+The order is now:
+1. **Canon build reaches 100%:** book text recognition (OCR) finishes, the fetched files are merged in, and the new zip is built.
+2. **Regular Exchange, then Regular Expression:** SApp0 runs these over the canon, and only after that does the canon count as complete.
+3. **333 video essays:** SApp0 makes them from that result, on the theme "what is atheology". This is a standing rule.
+4. **Posting:** the video essays get posted, and I'll keep you updated on them.
+
+SApp0 hasn't started yet. The canon build is at about 91%, and OCR should finish around 5:10 to 5:30 AM ET. When the build hits 100%, I'll start the Regular Exchange pass myself.
+
+[3089 user] <timestamp>Thursday, Nov 26, 2026, 4:28 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][GROK_BOT_OWNER_VOICE_PROMPT][inbound] New message on a channel you are connected to.
+
+On voice, from voice:call-a16493c5-defc-4db8-a3e8-3d8478df283f:
+  the call: Update the Post-Canon Sequence SOP in the private chat: the regular exchange and regular expression pass should study what is atheology in the context of faith. Add this as the focus of that step before the 333 video essays. Confirm the SOP now reads: canon not complete until regular exchange and regular expression done; that pass studies atheology in the context of faith; then SAPPO produces the 333 posts as video essays on the theme what is atheology.
+

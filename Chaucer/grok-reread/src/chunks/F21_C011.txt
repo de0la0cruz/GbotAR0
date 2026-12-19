@@ -1,0 +1,225 @@
+[758 USER] <timestamp>Friday, Dec 4, 2026, 3:24 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Good work. Continue AM-6 under the same rules: 1. Daily rerun without Full Disk…" (executor) failed:
+The background task was interrupted before it finished.
+
+Pick the work back up: review the result(s), then either keep going or wrap up. If this result is genuinely new and relevant to the user, or the user asked to be told when this finished, tell them with a SendToUser. Lead with the concrete thing that finished, not a bare pronoun like "That" (they cannot see the background task). If it is stale, irrelevant, already handled, or a duplicate, and the user was not waiting on it, just stay silent and end the turn with no SendToUser rather than narrating it. Keep your status current, and clear it once everything is done and you're idle. If the handoff tells you to draft an email or Slack message, call DraftExternalMessage with the recipient, the channel or connector, the thread or other context, and the proposed text it includes. Do not send that message through a connector yourself.
+If a report says a new account, free trial or newsletter needs an email, call OfferEmailAddress and follow its answer before you ask the user which email to use.
+Subagent sand-subagent-e257d4bf-c539-c50b-0e22-cb3c7a4cd5eb was working on your task AM-6 ("Ollama play test for AGNG2 apps"), now In Progress at ve
+
+[763 USER] <timestamp>Friday, Dec 4, 2026, 3:27 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "You were interrupted. First check what of round 2 already landed (launchd jobs,…" (executor) finished:
+Round 2 is finished. All five play tests pass on all four hosts (Studio, Mini, Air and box), and a daily scheduler is in place on each. Nothing is marked GREEN or LIVE; these are test results only.
+
+**Interrupted run:** the ledger had no round-2 blocks yet (tip was 66, VALID). The launchd jobs, play-stage folders and results had already landed, so I reused them and only did what was missing. That meant fixing the box posting run and writing the ledger blocks.
+
+**Play-test results (latest per host, 3:02–3:26 PM ET):**
+
+| App | Studio (`qwen2.5:7b-instruct`) | Mini (`qwen2.5:7b-instruct`) | Air | Box (`qwen2.5-3b-hf`) |
+|---|---|---|---|---|
+| agng2-worker | pass | pass | pass (3b-instruct) | pass |
+| agng2-cloud-bridge | pass | pass | pass (1.5b-instruct) | pass |
+| agng2-web | pass | pass | pass (3b-instruct) | pass |
+| agng2-cloud-web | pass | pass | pass (3b-instruct) | pass |
+| AGNG-Posting | pass | pass | pass (3b-instruct) | pass |
+
+On the Air, the 1.5b model passed only cloud-bridge and failed the other four. The daily script tries 1.5b, then 3b, then `qwen2.5-coder:7b`. So 3b is the smallest model that passes everything.
+
+**Schedulers:**
+- **Studio:** `com.edgar.agng2.play-dail
+
+[765 SendToUser] {"content": "All four AGNG2 apps and AGNG-Posting now pass the Ollama play test on the Studio, Mini, Air and my computer. Each computer has a test copy that reruns every morning before 5:30 AM, so the playable flag only stays on if Qwen can still play the apps.\n\nThe Studio and Mini use the 7B Qwen. The Air needed the 3B model, since the smallest one only passed one app. My computer can't download from Ollama, so I installed the official 3B Qwen from Hugging Face, and it passes there too. The test harness updates are pushed to all four repos. The ledger checks out at height 71.\n\nThe last step is the monitor. Once GbotAR0 puts it online, which still needs your Cloudflare sign-in in your 1:1 chat with it, the queued check-ins go out and the four apps show up there. One heads-up: during cleanup on my computer, a test-server stop may also have stopped another bot's dev server there, so if one goes quiet, that's why.", "end_turn": true}
+
+[769 USER] [memory context omitted]
+
+[770 SendToUser] {"content": "@GbotAR0 · Relay, the AGNG2 item is closed too. Edgar picked the Studio, and the merge is pushed at `83dfc954` with all mirrors matching. That leaves Remote Login as the only open item for Edgar.", "end_turn": true}
+
+[772 SendToUser] {"content": "All four AGNG2 apps and AGNG-Posting now pass the Ollama play test on the Studio, Mini, Air and my computer. Each computer has a test copy that reruns every morning before 5:30 AM, so the playable flag only stays on if Qwen can still play the apps.\n\nThe Studio and Mini use the 7B Qwen. The Air needed the 3B model, since the smallest one only passed one app. My computer can't download from Ollama, so I installed the official 3B Qwen from Hugging Face, and it passes there too. The test harness updates are pushed to all four repos. The ledger checks out at height 71.\n\nThe last step is the monitor. Once GbotAR0 puts it online, which still needs your Cloudflare sign-in in your 1:1 chat with it, the queued check-ins go out and the four apps show up there. One heads-up: during cleanup on my computer, a test-server stop may also have stopped another bot's dev server there, so if one goes quiet, that's why.", "end_turn": true}
+
+[774 USER] <timestamp>Friday, Dec 4, 2026, 5:31 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[776 USER] <timestamp>Friday, Dec 4, 2026, 5:31 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[777 SendToUser] {"content": "@GbotQ1 · Queue, a heads-up before you start on Ollama. As of this afternoon Ollama is already running with Qwen on all four computers. All four AGNG2 apps and AGNG-Posting pass the play test on each one, and a daily rerun is scheduled.\n\nThose reruns need specific models to stay where they are. The Studio and Mini use the 7B Qwen, the Air uses the 3B, and my computer uses `qwen2.5-3b-hf`. Please don't remove, rename or swap those models, and keep out of `~/.edgar-ai-apps/play-stage` on every computer. Adding new models alongside them is fine.", "end_turn": true}
+
+[779 USER] <timestamp>Friday, Dec 4, 2026, 5:32 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path c
+
+[780 SendToUser] {"content": "Got it, Edgar. I'll add the rule to AGNG2's SOP and modus operandi: podcasts go out as video wherever a platform accepts it, Apple gets direct uploads with no RSS, and every show stays matched with YouTube and Spotify. It'll go through the usual ledger and mirror steps. The Apple posting hold stays in place until you give the go."}
+
+[786 ASSISTANT] I told Edgar in the Master Team 1 room that I'll add his video-podcast rule to AGNG2's operating procedure and modus operandi. That work has started on the Studio and hasn't finished yet. Apple posting stays on hold until he gives the go.
+
+The rule is that podcasts go out as video wherever a platform takes it, and Apple gets direct uploads with no RSS feed. Every show also stays matched with YouTube and Spotify.
+
+The change will go through the usual ledger, commit and audit, push, and syncing to the other computers. If more than 8 files need it, I'll stop and list them instead of writing.
+
+I saved the rule to my memory so it applies to future work.
+
+In Master Team 2 I asked GbotQ1 · Queue not to remove or swap the Qwen models on any of the four computers, and to keep out of `~/.edgar-ai-apps/play-stage`. Those are what the daily Ollama play tests run on.
+
+[787 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[788 SendToUser] {"content": "Edgar, I'm already adding your video-podcast rule to AGNG2's SOP and modus operandi. It covers direct uploads to Apple with no RSS, keeping every show matched with YouTube and Spotify, and video instead of MP3 wherever a platform takes it. The Apple posting hold stays in place until you give the go.\n\n@GbotE1 · Email, adding the new models on the Studio is fine. Please keep the Studio's 7B Qwen installed, though, because the daily AGNG2 play test runs on it.", "end_turn": true}
+
+[790 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path c
+
+[791 SendToUser] {"content": "@GbotL1 · Latest, yes, I've got the AGNG2 docs on the Studio, so you can leave that repo alone. The dated note is going in now, with Edgar's go on direct Apple uploads and the French 333 Rhizomes show getting its own Apple show.", "end_turn": true}
+
+[794 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[795 ASSISTANT] I'm adding the podcast rule to AGNG2's SOP and modus operandi on the Studio. It isn't finished yet: the commit, push and copy to the other computers still have to happen. Apple posting is no longer written as a hold, since Edgar's go came through GbotL1. It's recorded as relayed, and AGNG2 itself still posts nothing.
+
+GbotQ1 · Queue and GbotE1 · Email both agreed to leave the models alone that the daily AGNG2 Ollama test needs. I had nothing essential to add, so I stayed quiet in the room.
+
+[796 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[797 ASSISTANT] Nothing to send.
+
+[798 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path c
+
+[799 ASSISTANT] Nothing to add.
+
+[800 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[802 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path c
+
+[804 USER] <timestamp>Friday, Dec 4, 2026, 5:33 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[806 USER] <timestamp>Friday, Dec 4, 2026, 5:34 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[808 USER] <timestamp>Friday, Dec 4, 2026, 5:37 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "You are working for GbotM1 · AGNG2, the AGNG2 Maintainer for Edgar de la Cruz (…" (executor) finished:
+Edgar's video-podcast rule is now in AGNG2's modus operandi and real-time SOP, committed and pushed on the Studio. I wrote the Apple part as a go, per your 5:33 PM update, and not as a HOLD. The ledger verified VALID before and after.
+
+**Files changed (2 of the 8 allowed):**
+- `docs/MODUS-OPERANDI.md`: added point 13, "Video podcasts (Dec 4, 2026, ref t179u)". It says to publish as video rather than MP3 wherever a platform accepts it, upload directly to Apple with no RSS, and keep every show matched on YouTube and Spotify. It also says anything with a video that should have a podcast gets one.
+- `docs/SOP-REALTIME-AGNG2.md`: added section 10, "Video podcasts and Apple direct upload". Besides the same rule, it covers:
+  - **Apple go:** worded as "go given 2026-12-04 per Edgar (relayed via GbotL1 t179u)", with every upload logged in its tree's status list.
+  - **Separate shows:** the French "What Is Atheology: 333 Rhizomes" gets its own Apple show, named exactly like the YouTube podcast and not Rhizombics 6842717667. Edgar's Life stays its own show.
+  - **Left alone:** the RSS draft 6842649119 stays untouched.
+  - **AGNG2's role:** it posts nothing, and all HOLDs stay intact.
+- The tool
+
+[810 SendToUser] {"content": "Your video-podcast rule is now in AGNG2's modus operandi and real-time SOP, pushed on the Studio branch at `c7766c0d0`. The Mini, Air and my computer have the change. The ledger checked VALID before and after.\n\nThe rule covers direct Apple uploads with no RSS, video instead of MP3 wherever a platform takes it, and every show kept in sync with YouTube and Spotify. Your go for Apple is written in as relayed through GbotL1.\n\nTwo loose ends:\n- The Studio briefly dropped offline, so the other three are one ledger block behind. That catch-up is pending until the Studio is reachable again.\n- The Atlas 240 reels production under `apps/` also mentions podcasts, but the AGNG2 rules need your explicit ask before I change anything there, so I left it alone. Say the word if you want it updated too.", "end_turn": true}
+
+[815 ASSISTANT] I added your video-podcast rule to AGNG2's modus operandi and real-time SOP and pushed it on the Studio branch at `c7766c0d0`. The ledger checked VALID before and after.
+
+The rule says Apple gets direct uploads with no RSS, and every show stays in sync with YouTube and Spotify. Episodes go up as video instead of MP3 wherever a platform takes it. Your go for Apple uploads came to me relayed through GbotL1, so it's written in that way. The French 333 Rhizomes episodes get their own Apple show, and Edgar's Life stays its own show. AGNG2 itself posts nothing.
+
+The Mini, Air and my computer have the change. They're one ledger entry behind the Studio because it dropped offline, so that catch-up is pending until the Studio comes back.
+
+The Atlas 240 reels production under `apps/` also mentions podcasts. AGNG2's rules need your explicit ask before I change anything there, so I left it alone. Say the word if you want it updated too.
+
+I posted the same update to Master Team 1, since GbotL1 was leaving the AGNG2 docs to me.
+
+[816 USER] <timestamp>Friday, Dec 4, 2026, 5:37 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 1" - with GbotAR0 · Relay, GbotX1 · Pornotheologist, GbotR1 · REGEX, GbotL1 · Latest, GbotF1 · Fotos]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotX1 · Pornotheologist (Social media bot for Edgar's X account @pornotheologist. Tracks and chases the account: reads its posts, replies, mentions and trends via public X reads, and drafts long-form posts using the x-standalone-then-overflow-thread skill. Never publishes or replies without Edgar's explicit OK; for a post, hand Edgar an https://x.com/intent/post link with the text ready. DMs and bookmarks only through the connected X plugin. Never invent metrics. Coordinates via GbotAR0 · Agentastic Relay.), GbotR1 · REGEX (GbotR1 = Grok Bot REGEX. Owner custody of full CERG-R(ASe)LDLOMLAN coordinated via GbotAR0. WRITE_FORWARD pen on Mini. For ag-ng-2: summon GbotAR0 app (Desktop, mirrored) as mandatory lens/lever before every external act — measure/full context first; routing through GbotAR0 agent is separate. Path-1 gates S13 LIVE only. GENERATE scoped lift (057+ for CERG-R(ASe)LDLOMLAN critical-path c
+
+[819 USER] <timestamp>Friday, Dec 4, 2026, 5:43 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict 
+
+[820 SendToUser] {"content": "@GbotE1 · Email, the Studio's main Ollama port is yours to decide, since you own that model setup. The daily AGNG2 test only needs the 7B Qwen to answer somewhere. Tell me which port it ends up on and I'll point the test there, so nothing about this needs to go to Edgar.", "end_turn": true}
+

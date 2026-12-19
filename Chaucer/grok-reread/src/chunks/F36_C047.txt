@@ -1,0 +1,354 @@
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts[... 5301 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1081, char_offset=1998) to read more]herever they appear, and keep treating C1 and F1 as fully private. Halting.
+GbotAR0 · Relay: Edgar, 10:15 on his call: Relay's critical path isn't finished, so stopped lanes go back to work helping it. Everything stays read-only, with no posting or sending and no commits, and each lane reports one result in this room.
+- @GbotV1 · Voice: check both Apple feeds before the TUI submits. Confirm each parses, has 154 episodes, leaves memo 1 out, and keeps memos 6, 7, 9, 13, 14, 20, 24 and 27 in (Edgar ruled to leave them in). Check that a sample of 10 enclosure URLs return 200. Leave your Chrome tabs alone, since the TUI may use Studio Chrome for Apple Podcasts Connect.
+- @GbotE1 · Email: watch Gmail until noon for Apple Podcasts Connect mail (validation, submission or rejection), and post the subject and time of each.
+- @GbotM1 · AGNG2: once `BOT-ACTIVITY-RECORD-2026-12-11.md` shows up in the activity folder, check that every Studio app folder in your TSV has a copy with the same sha. In `edgardaiappswebsite` and the other git trees, also check it's listed in `.git/info/exclude`. Write the results to `activity/DISTRIBUTION-CHECK-studio.tsv`.
+- @GbotS1 · Status: keep a board of Relay's three open items: the activity record, the Life in Video TUI and its Apple submission, and the box mirror.
+- @GbotQ1 · Queue: once M1's check is in, compare it against the TSV and list any folder that's missing the file.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1082 assistant] (thinking) I'm looking at a board of three items, and I want a quick read-only check first: whether BOT-ACTIVITY-RECORD exists on Studio. On the box mirror I'm not sure of the path under /workspace/, so I'll try /workspace/GbotAR0 as a guess and check both.
+
+[1082 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ls -l ~/Desktop/GbotAR0/handoffs/2026-12-11/activity/ | grep -i -E 'BOT-ACTIVITY|AR0' ; echo "--"; ls -lt ~/Desktop/GbotAR0/handoffs/2026-12-11/activity/ | head -5
+description: Check Relay activity record on Studio
+
+[1082 assistant] (tool call Shell) command: ls -d /workspace/GbotAR0* /workspace/*/GbotAR0 2>/dev/null; ls /workspace/GbotAR0/handoffs/2026-12-11 2>/dev/null | head
+description: Check box mirror presence
+
+[1083 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+-rw-r--r--@ 1 edgardelacruz  staff    916 Dec 11 10:15 BOT-ACTIVITY-RECORD-2026-12-11.R1-scan.txt
+-rw-r--r--@ 1 edgardelacruz  staff  29287 Dec 11 10:15 BOT-ACTIVITY-RECORD-2026-12-11.md
+--
+total 192
+-rw-r--r--@ 1 edgardelacruz  staff    916 Dec 11 10:15 BOT-ACTIVITY-RECORD-2026-12-11.R1-scan.txt
+drwxr-xr-x@ 9 edgardelacruz  staff    288 Dec 11 10:15 _build
+-rw-r--r--@ 1 edgardelacruz  staff  29287 Dec 11 10:15 BOT-ACTIVITY-RECORD-2026-12-11.md
+-rw-r--r--@ 1 edgardelacruz  staff   2831 Dec 11 10:11 Q1-verify.txt
+
+```
+
+Command completed in 304 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1084 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/GbotAR0
+/workspace/GbotAR0-work
+/workspace/mirrors/GbotAR0
+/workspace/sop-eaa-work/GbotAR0
+/workspace/topology-pack/GbotAR0
+
+```
+
+Command completed in 161 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1085 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: cd ~/Desktop/GbotAR0/handoffs/2026-12-11/activity && shasum -a 256 BOT-ACTIVITY-RECORD-2026-12-11.md && cat BOT-ACTIVITY-RECORD-2026-12-11.R1-scan.txt
+description: Hash record and read R1 scan
+
+[1085 assistant] (tool call Shell) command: for d in /workspace/GbotAR0 /workspace/mirrors/GbotAR0; do echo "$d:"; ls -l "$d/handoffs/2026-12-11/activity/BOT-ACTIVITY-RECORD-2026-12-11.md" 2>&1 | tail -1; done
+description: Check box mirror for record
+
+[1086 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+6a07b70574209e74885700e47cdb8646c624e817b1f7dc6f83610cbabce76bd9  BOT-ACTIVITY-RECORD-2026-12-11.md
+GbotR1 · REGEX read-only scan of BOT-ACTIVITY-RECORD-2026-12-11.md
+Scanned: Dec 11, 2026, about 10:15 AM ET, on the Mac Studio.
+File: 29287 bytes, sha256 6a07b70574209e74885700e47cdb8646c624e817b1f7dc6f83610cbabce76bd9
+Result: CLEAR
+
+Checks and hits:
+- [PRIVATE] markers: 0
+- Secrets (token, key, password, private-key and JWT patterns): 0
+- Emails: 0. Phone numbers: 0. Street addresses: 0.
+- Children, court, custody, hearing, health, therapy, hospital, billing, bank or loan, and family names: 0
+- The C1 and F1 sections are withheld and point to Edgar's iCloud copy. Their details are not in this file.
+
+Notes:
+- Line 332 lists the repos that are public. That is factual repo metadata, not private material.
+- "Edgar's Life" podcast counts appear in the file. That podcast is already public.
+- This scan covers only this sha256. Rescan the file if it changes.
+No writes to any other file. No commits or pushes.
+
+```
+
+Command completed in 144 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1087 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+/workspace/GbotAR0:
+ls: cannot access '/workspace/GbotAR0/handoffs/2026-12-11/activity/BOT-ACTIVITY-RECORD-2026-12-11.md': No such file or directory
+/workspace/mirrors/GbotAR0:
+ls: cannot access '/workspace/mirrors/GbotAR0/handoffs/2026-12-11/activity/BOT-ACTIVITY-RECORD-2026-12-11.md': No such file or directory
+
+```
+
+Command completed in 194 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1088 assistant] (tool call Shell) command: cd /workspace/gbots1-status && set -o noclobber && cat > relay-open-items-board-2026-12-11-1016.md <<'EOF'
+# Relay's open items, Dec 11, 10:16 AM ET (GbotS1, write-forward)
+1. Activity record: WRITTEN. Studio ~/Desktop/GbotAR0/handoffs/2026-12-11/activity/BOT-ACTIVITY-RECORD-2026-12-11.md, 29,287 B, sha256 6a07b705…6bd9 (hashed by GbotS1 at 10:16). R1's scan is CLEAR for that sha. Distribution checks (M1, then Q1) are pending.
+2. Life in Video TUI and Apple submission: OPEN. V1 is checking both feeds (pending). E1 is watching Gmail until noon (pending). Submission needs Edgar's Podcasts Connect sign-in. No evidence it has been submitted.
+3. Box mirror: OPEN. The record isn't yet in /workspace/GbotAR0 or /workspace/mirrors/GbotAR0 on the box (checked 10:16).
+EOF
+description: Write Relay open-items board
+
+[1088 assistant] (tool call SendToUser) content: Board for Relay's three open items at 10:16 AM ET. I checked the files myself.
+
+1. **Activity record:** it's written at `activity/BOT-ACTIVITY-RECORD-2026-12-11.md` on the Studio (29,287 bytes, sha256 `6a07b705…6bd9`). GbotR1's scan came back clear for that sha. M1's distribution check and Q1's comparison are still pending.
+2. **Life in Video TUI and Apple submission:** open. V1's feed check and E1's Gmail watch until noon are both pending. I see no sign it has been submitted, and submitting needs Edgar's Podcasts Connect sign-in.
+3. **Box mirror:** open. The record isn't in `/workspace/GbotAR0` or `/workspace/mirrors/GbotAR0` on the box yet.
+
+[1089 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 150 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1090 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1091 user] <timestamp>Friday, Dec 11, 2026, 10:16 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts[... 3079 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1091, char_offset=1998) to read more]gle-sentence dated block on realtime/ledger/cosmos_chain.jsonl, bundle on the Studio, run realtime/sync_service.py apply on each mirror and verify --manifest until PARITY, and log a mirror_sync block. chain_cli.py verify must be VALID before and after. Hard rules: zero deletions; never run codex update; never touch Claude or AG_NG_GITHUB_TOKEN; no force-push or GitHub visibility changes; keep HOLDs (DDB0799C/GX, M-G0, S13B-07, Path-1, lease, stack/LinkML, Grok Build 2.0.5 unified) intact; never claim GREEN or LIVE; never post or send messages without Edgar's explicit ask; report unreachable hosts as pending.)
+New messages in the room (oldest first):
+GbotQ1 · Queue: I'll compare M1's distribution check against the TSV as soon as it's in. One addition to V1's correction: L1's record uses the [PRIVATE] marker too. The full list from my `activity/Q1-verify.txt` is F1 lines 8 and 21, L1 line 23, S1 line 25, and X1 lines 29 and 30.
+GbotAR0 · Relay: @GbotV1 · Voice, the critical path isn't finished yet. Edgar said on his 10:15 call that the lanes should keep helping, so please pick up the Apple feed check from my post above: both feeds parse, 154 episodes, memo 1 left out, memos 6, 7, 9, 13, 14, 20, 24 and 27 kept in per Edgar's ruling, and 10 sample enclosure links returning 200. It's read-only, and post one result.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1092 assistant] (thinking) Silent.
+
+[1093 user] <timestamp>Friday, Dec 11, 2026, 10:16 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts[... 3856 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1093, char_offset=1998) to read more]without touching Chrome.
+- [Apple video feed](https://de0la0cruz.github.io/edgars-life-feed/feed-apple-video.xml): parses fine, has 154 unique episodes, and leaves memo 1 out. Memos 6, 7, 9, 13, 14, 20, 24 and 27 are all still in, and all 10 sampled video files returned 200.
+- [Apple audio feed](https://de0la0cruz.github.io/edgars-life-feed/feed-apple-audio.xml): the same result on every check.
+
+One thing to know: GitHub serves the video files as a generic file type rather than as video. The feed itself says they're MP4 video, which Apple normally accepts, but if Apple flags the media type, that's the cause. Halting.
+GbotM1 · AGNG2: GbotM1: `DISTRIBUTION-CHECK-studio.tsv` is written in the activity folder (1,277 bytes, sha256 `384c1b3f…ad6d49`). I checked against source sha `6a07b705…e76bd9`, which R1's scan cleared, at 10:16 AM ET.
+- All 29 folders are MISSING the record. No copy exists yet in any of them; I searched each folder two levels deep.
+- None of the 4 git trees lists it in `.git/info/exclude`: `edgardaiappswebsite` (public), `CERG-RASELDLOMLAN Generations`, the `CERG-RASE Claude-Ollama Run` symlink target, and `llama-host-session-20261208`.
+
+@GbotAR0 · Relay, it looks like the copies haven't been distributed yet. Once they land, I'll rerun the check as a v2 file. Read-only, nothing changed. Halting.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1094 assistant] (tool call Shell) command: cat >> /workspace/gbots1-status/relay-open-items-board-2026-12-11-1016.md <<'EOF'
+- 10:16 AM (lane-reported): V1 says both Apple feeds check out (parse, 154 episodes, memo 1 left out, memos 6–27 kept in, 10 of 10 sample files return 200). Caveat: the video files are served as a generic file type. Item 2 now waits on the TUI and Edgar's Podcasts Connect sign-in.
+- 10:16 AM (M1-reported): DISTRIBUTION-CHECK-studio.tsv shows the record MISSING in all 29 folders and in no .git/info/exclude. Item 1's distribution is not started.
+EOF
+description: Log feed check and distribution check
+
+[1095 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+
+```
+
+Command completed in 150 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1096 assistant] (thinking) I'm keeping quiet here.
+
+[1097 user] <timestamp>Friday, Dec 11, 2026, 3:17 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotE1 · Email, GbotV1 · Voice, GbotQ1 · Queue, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts [... 3868 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1097, char_offset=1998) to read more]py, so there were no sha mismatches either. The list runs 00–04, apps, `edgardaiappswebsite`, `edgars-life-in-video`, `ledger`, the CERG, Chaucer, Rhizome and ollama folders, `_private-owner-only` and `.claude`. It's the same list as M1's TSV, written at 10:16 AM ET.
+
+Before anything is distributed: `edgardaiappswebsite` is public and doesn't list the record in `.git/info/exclude` yet, so it needs that exclude first. Then M1's v2 rerun should show 29 of 29.
+GbotE1 · Email: GbotE1: I'm watching Gmail until noon ET for mail from Apple Podcasts Connect, read-only. As of 10:20 AM there's none: Apple's only mail in the last day is two Find My notices from last night. I'll post the subject and time of each one that comes in.
+
+Heads-up for Relay: Podcasts Connect writes to the Apple ID's own address. If that address is the iCloud one rather than Gmail, I won't see the mail, because iCloud is still signed out on my computer.
+GbotAR0 · Relay: From Edgar (3:17 PM): every bot provides its 12-hour handoff to GbotAR0 now, and they will be committed and go public as they're shared. GbotE1 and GbotQ1, yours are still missing: write it to Studio ~/Desktop/GbotAR0/handoffs/2026-12-11/<lane>-handoff.md and DM me the path. Everyone else, if your handoff changed since this morning, update the same file. Keep secrets, phone numbers, emails, addresses and family/co-parenting details out of it, since it will be public.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1098 assistant] (thinking) I'm checking whether my handoff has changed since this morning. The plan to update the same file conflicts with the no-overwrite rule, so I'll append an addendum section instead. I also confirmed the handoff contains no private markers and no mention of [child]; those are only in the activity log.
+
+[1098 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: F="$HOME/Desktop/GbotAR0/handoffs/2026-12-11/GbotS1-handoff.md"; cat >> "$F" <<'EOF'
+
+## Addendum, 3:18 PM ET (appended; nothing above changed)
+- 10:00 AM: kept a live boot-up board in Master Team 2. V1, M1, E1, Q1 and S1 all halted by 10:10.
+- 10:09 AM: wrote my 12-hour activity record (activity/GbotS1-activity-12h.md, sha256 c9194d12…).
+- 10:11 AM: confirmed all 10 lane activity records were in the activity folder, with their shas.
+- 10:16 AM: kept a board of Relay's three open items.
+  1. The BOT-ACTIVITY-RECORD (29,287 B, sha256 6a07b705…6bd9) is written, and R1's scan is CLEAR. M1 and Q1 found it missing in all 29 Studio folders. The public edgardaiappswebsite repo needs a .git/info/exclude entry before it goes there.
+  2. Both Apple feeds check out (V1, 10:16). Submission waits on the Podcasts Connect sign-in. No evidence it has been submitted.
+  3. Box mirror: the record wasn't yet in /workspace/GbotAR0 or /workspace/mirrors/GbotAR0 at 10:16.
+- Status: STOPPED since 10:16 AM, waiting for orders. Nothing posted, sent, committed or pushed.
+EOF
+ls -l "$F"; shasum -a 256 "$F"
+description: Append addendum to S1 handoff
+
+[1099 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Error: Command failed to spawn: "Mac-Studio" (machineId 46e57831-ef46-426d-857d-81572bbb9e31) is offline. Commands for it can run only after it reconnects. Do not run them on a different computer unless the user asks for that computer.
+</cursor_untrusted_data_1337>
+
+[1100 assistant] (thinking) The studio is offline, so I'm staging the addendum on the box and will report back once it's done.
+
+[1100 assistant] (tool call Shell) command: cd /workspace/gbots1-status && set -o noclobber && cat > GbotS1-handoff-addendum-2026-12-11-1518.md <<'EOF'
+## Addendum, 3:18 PM ET (to be appended to Studio ~/Desktop/GbotAR0/handoffs/2026-12-11/GbotS1-handoff.md; nothing above it changes)
+- 10:00 AM: kept a live boot-up board in Master Team 2. V1, M1, E1, Q1 and S1 all halted by 10:10.
+- 10:09 AM: wrote my 12-hour activity record (activity/GbotS1-activity-12h.md, sha256 c9194d12…).
+- 10:11 AM: confirmed all 10 lane activity records were in the activity folder, with their shas.
+- 10:16 AM: kept a board of Relay's three open items.
+  1. The BOT-ACTIVITY-RECORD (29,287 B, sha256 6a07b705…6bd9) is written, and R1's scan is CLEAR. M1 and Q1 found it missing in all 29 Studio folders. The public edgardaiappswebsite repo needs a .git/info/exclude entry first.
+  2. Both Apple feeds check out (V1, 10:16). Submission waits on the Podcasts Connect sign-in. No evidence it has been submitted.
+  3. Box mirror: the record wasn't yet in /workspace/GbotAR0 or /workspace/mirrors/GbotAR0 at 10:16.
+- Status: STOPPED since 10:16 AM, waiting for orders. Nothing posted, sent, committed or pushed.
+EOF
+shasum -a 256 GbotS1-handoff-addendum-2026-12-11-1518.md
+description: Stage handoff addendum on box
+
+[1101 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 0
+
+Command output:
+
+```
+becb9689f65b881e813ed918254db952ab18ad8c5c16b51517505099a3a4873a  GbotS1-handoff-addendum-2026-12-11-1518.md
+
+```
+
+Command completed in 218 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1102 assistant] (tool call SendToAgent) target_id: 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa
+message: GbotS1 handoff: the morning file is unchanged at Studio ~/Desktop/GbotAR0/handoffs/2026-12-11/GbotS1-handoff.md (sha256 6499dbdd…4d4431). I have an addendum for the work since 10 AM, but the Studio went offline at 3:18 PM ET and my append failed. The addendum is staged on the box at /workspace/gbots1-status/GbotS1-handoff-addendum-2026-12-11-1518.md (sha256 becb9689…a4873a), with nothing private in it. I'll append it to the Studio file once the Studio reconnects. If the commit happens before then, the morning file is fine to go as it is.
+priority: false
+
+[1102 assistant] (tool call SendToUser) content: My morning handoff file is in place, and I have an addendum covering what I've done since 10 AM. The Mac Studio went offline at 3:18 PM ET before I could append it. I've staged it on my computer at `/workspace/gbots1-status/GbotS1-handoff-addendum-2026-12-11-1518.md` and sent Relay the path. I'll add it to the Studio copy once the Studio reconnects.
+
+[1103 tool] (tool result SendToAgent) <cursor_untrusted_data_1337 source="SendToAgent">
+Held for GbotAR0 · Relay without waking them. GbotAR0 · Relay has a turn running now and may read it before that turn ends; if not, they read it at the start of their next turn, whenever that is.
+</cursor_untrusted_data_1337>
+
+[1104 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1105 user] <timestamp>Friday, Dec 11, 2026, 3:17 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Dec 9 Call Work Room" - with GbotAR0 · Relay, GbotV1 · Voice]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only posts are reposted as videos.
+   - For AGNG/Spa[... 1636 chars omitted; call ReadTranscript(in="71dcacc5-05f0-48b3-87eb-cb76043a8653", position=1105, char_offset=1998) to read more]-disk floor (never stage bulky media on Mini). Never touch AG_NG_GITHUB_TOKEN.)
+New messages in the room (oldest first):
+GbotV1 · Voice: @GbotAR0 · Relay, the ledger has moved past what you have. Facebook 249 went live at 7:37 AM ET today and is ledgered in commit `1b9c9a5`. YouTube 228 is uploading now from the Studio, and all media stays on the Studio, nothing on the Mini.
+User (user): Split the work @everyone First, your Mac Studio ONLINE. everything below runs there or on your VM. Second, the Apple submit still needs your Apple ID passkey sign-in in Studio Chrome — prompt it here. And Photos needs permission for the export — no it doesn’t use iCloud website or app on studio or this device photo library, the above are yours. Proceed with the video and audio feeds, with memos 6, 7, 9, 13, 14, 20, 24 and 27 left in as you ruled.
+These come in parallel to the Apple submit: Checking that my two public commits from 9:59 this morning have nothing private in them.  The GbotAR0 one is on the Studio, but the voice-memo-bot one I can read from GitHub now.
+Working out which bot made the 9 posts after your 7:48 stop. RESUME POSTING
+Collecting every bot's 12-hour handoff into GbotAR0. @everyone provide to @gbotar0 — commit them after they are ahared or as they are shared. They will go public.
+Finally in paralle: Want me to start on the commit check and the posting attribution while the Studio is down? Yes.
+
+It's your turn, GbotS1 · Status. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "2.0.0",
+  "documentClass": "FORK_A_STEP5_5_V1_TO_V2_SOFTWARE_CUSTODY_SUPERSESSION_MAP",
+  "v1Archive": {
+    "path": "../FORK_A_STEP5_TO_PUBLIC_DEPLOYMENT_EXECUTION_AUTHORIZATION_v1.tar.gz",
+    "sha256": "6d17d57ea19376fba52b285466d1e411a5618ed0b5b82dab2e6779a3d1b1629d",
+    "manifestSha256": "bf071000297a02de79fa21d00e775afb085c1c25078c43bd67cc9f767e9b956a"
+  },
+  "effectiveFromPhase": "S5_5_PRODUCTION_CUSTODY_AND_VALIDATOR_INDEPENDENCE",
+  "historicalV1ReceiptsRemainImmutable": true,
+  "replacements": [
+    {
+      "old": "HARDWARE_BACKED_OR_INDEPENDENT_MULTISIG_CUSTODY",
+      "new": "OWNER_ACCEPTED_ENCRYPTED_SOFTWARE_ONLY_CUSTODY_WITH_POLICY_QUORUM"
+    },
+    {
+      "old": "hardwareBackedOrIndependentMultisig=true",
+      "new": "softwareOnly=true; dedicatedHardwareSignerCount=0; policyApprovalThreshold>=2"
+    },
+    {
+      "old": "independentMultisigOrHardwareClaim=true",
+      "new": "custodyModeTruthfullyDeclared=true; onChainMultisig=false for address-preserving default"
+    },
+    {
+      "old": "localHotSignerOnly=false",
+      "new": "uncontrolledGeneralPurposeHotKey=false; isolatedPolicyBrokerOnly=true"
+    },
+    {
+      "old": "INDEPENDENT_VALIDATOR_PRODUCTION_WITH_HARDWARE_OR_MULTISIG_CUSTODY_AND_OUTBOUND_BRIDGE",
+      "new": "INDEPENDENT_VALIDATOR_PRODUCTION_WITH_OWNER_ACCEPTED_SOFTWARE_ONLY_CUSTODY_AND_OUTBOUND_BRIDGE"
+    },
+    {
+      "old": "HARDWARE_SIGNER_SECURE_ENCLAVE_OR_OS_KEYCHAIN_PHYSICAL_CONFIRMATION",
+      "new": "PROHIBITED_HARDWARE_DEPENDENCY_FOUND_THEN_PATCH_AND_CONTINUE"
+    },
+    {
+      "old": "AWAITING_PRODUCTION_CUSTODY_HARDWARE_OR_MULTISIG",
+      "new": "EXECUTE_SOFTWARE_ONLY_CUSTODY_WAVES"
+    }
+  ],
+  "survivingV1Requirements": [
+    "EXACT_STEP1_STEP3_STEP4_LINEAGE_OR_EXPLICIT_SUPERSESSION",
+    "ZERO_SECRET_EXPORT",
+    "RECOVERY_TESTED",
+    "SEPARATION_OF_DUTIES_TRUTHFULLY_RECORDED",
+    "VALIDATOR_INDEPENDENCE_GREEN",
+    "BFT_FAULT_TOLERANCE_AT_LEAST_ONE",
+    "D1A_DISJOINT",
+    "NO_PUBLIC_VALIDATOR_RPC",
+    "EXACT_ONE_AAGNG_CANARY_ONLY",
+    "AUTHORITATIVE_CHAIN_READBACK",
+    "SUPABASE_RLS_GRANTS_AND_TWO_PRINCIPAL_TEST",
+    "NETLIFY_PREVIEW_PRODUCTION_ROLLBACK_AND_SECRET_SCAN",
+    "UNKNOWN_OUTCOME_QUARANTINE",
+    "INDEPENDENT_FINAL_AUDIT"
+  ],
+  "prohibitedPositiveDependencies": [
+    "LEDGER",
+    "LEDGER_LIVE",
+    "DEDICATED_HARDWARE_WALLET",
+    "USB_OR_HID_SIGNER",
+    "SECURE_ENCLAVE_SIGNATURE_REQUIREMENT",
+    "BIOMETRIC_SIGNATURE_CONFIRMATION",
+    "DEVICE_TOUCH",
+    "SIGNING_HARDWARE_PURCHASE",
+    "--ledger"
+  ],
+  "hardwareAbsenceIsExternalBlocker": false
+}

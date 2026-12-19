@@ -1,0 +1,8 @@
+<header class="hero"><div class="eyebrow">Art & editions</div><h1>Your selection.</h1></header>
+{% if cart.item_count > 0 %}<form action="{{ routes.cart_url }}" method="post">{% for item in cart.items %}<div class="cart-item">{% if item.image %}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy' }}{% endif %}<div><a href="{{ item.url }}">{{ item.product.title | escape }}</a><p class="small">{{ item.variant.title | escape }}</p><p>{{ item.final_line_price | money_with_currency }}</p><a class="small" href="{{ item.url_to_remove }}">Remove</a></div><label for="Quantity-{{ forloop.index }}">Quantity<input id="Quantity-{{ forloop.index }}" type="number" name="updates[]" min="0" step="1" value="{{ item.quantity }}" inputmode="numeric"></label></div>{% endfor %}<p>Subtotal: {{ cart.total_price | money_with_currency }}</p><p class="small">Shipping and applicable taxes are shown at checkout.</p><button type="submit" name="update">Update selection</button>{% if settings.enable_sales %}<button type="submit" name="checkout">Checkout</button>{% else %}<p>Ordering is not open.</p>{% endif %}</form>{% else %}<p>Your selection is empty.</p><a href="{{ routes.all_products_collection_url }}">Explore the collection →</a>{% endif %}
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

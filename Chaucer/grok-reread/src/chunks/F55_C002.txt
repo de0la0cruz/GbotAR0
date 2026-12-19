@@ -1,0 +1,35 @@
+### Rhizome FB + memo progress every 5 min
+paused=True | schedule: Every 5 minutes (may run up to 2 min early or 2 min late) | cron: @every 5m
+Edgar's reporting SOP (t3563u–t3565u, Nov 26): he wants NO single-platform updates. Report a voice memo only once it has been posted to all eight platforms, or to every one of the eight that isn't rate-limited or stopped: X @pornotheologist, Facebook AntiGod NotGod, Instagram @pure_atheologist, Instagram @edgar.dela.cruz, Threads, Bluesky, Truth Social, YouTube (YouTube is deferred until later today, so mark it 'later today' until it's posted). Each run, read the send logs read-only: on the Mac Mini (ec55850d-8914-40e2-afb3-bdf0e8476172) ~/tmp/vm-posts/codex/all_results.jsonl, driver.log and driver2.pid, plus the other memo lanes' all_results.jsonl on the Mini and on the Mac Studio (46e57831-ef46-426d-857d-81572bbb9e31) ~/tmp/vm-posts/codex-fb, codex-truth, codex-ig-edgar and any Bluesky lane. For memos from 116 onward, in strict sequential order, find each memo that has just become complete (every non-limited platform POSTED or deliberately SKIPPED with a reason) and hasn't been reported yet (track reported memos in /workspace/memo-report-state.txt on the box). For each such memo, in order, send Edgar one rundown: the memo number, then one line per platform with its link, or with the skip or rate-limit reason. If no memo completed since the last run, send nothing at all. If a lane is stopped or blocked, or a platform warns, report that blocker. Do not post, restart, or change 
+
+### 5-target Chaucer, GbotAR0 & AGNG2 app sync
+paused=False | schedule: Every 4 hours on weekdays, 8:00 AM – 8:00 PM (may run up to 15 min early or 15 min late) | cron: 0 8,12,16,20 * * 1-5
+Keep Chaucer, GbotAR0, and AGNG2 consolidated and in parity across all hosts:
+- **Chaucer (5 targets):** Mac Studio (`~/Desktop/Chaucer`), iCloud Drive via Studio (`Chaucer`), Mac Mini (`~/Desktop/Chaucer`), MacBook Air (`~/Desktop/Chaucer`), and my computer (`/workspace/chaucer`).
+- **GbotAR0 (5 targets):** Mac Studio (`~/Desktop/GbotAR0`), iCloud Drive via Studio (`04 Workbench/Projects and Apps/GbotAR0`), Mac Mini (`~/Desktop/GbotAR0`), MacBook Air (`~/Desktop/GbotAR0`), and my computer (`/workspace/GbotAR0`).
+- **AGNG2 (4 local hosts, private boundary):** Mac Studio canonical (`~/Desktop/openai-codex-execution-prompt-ag-ng-2`), Mac Mini (`~/Desktop/openai-codex-execution-prompt-ag-ng-2`), MacBook Air (`~/Desktop/agng2/ag-ng-2`), and my computer (`/workspace/ag-ng-2`). Never merge AGNG2 git history into GbotAR0 or Chaucer, never push AGNG2's private Cosmos ledger or secrets to public GitHub, never touch `AG_NG_GITHUB_TOKEN`, and never run `codex update`.
+
+Rules:
+- Strictly write-forward (zero deletions, zero overwrites of existing host-specific files).
+- Respect Mac Mini's 5 GiB free-disk floor (exclude bulky media >5 MB, Gallery images, PDFs, zips, and archives from slim mirrors; keep full media on Studio only).
+- Never copy runtime inbox/state files, `.git` folders, `.env`, secrets, or `PENDING-JOB-QUIZZES*`.
+- For Chaucer & GbotAR0: compare file lists using portable `pyth
+
+### Retry rate-limited domain purchase and schematic
+paused=True | schedule: Once December 3 at 9:50 PM | cron: 50 21 3 12 *
+One-time retry after Grok Bot's temporary request limit stopped two jobs at 9:30 PM ET on Dec 3, 2026. Call WakeParent asking the parent to resume both now. (1) GAR-103, the edgaraiapps.com purchase on Edgar's iCloud Cloudflare account (Pay was already tapped on order ord_e7808c6272 for $11.17; unconfirmed whether anything went through). Resume the same computerUse subagent ac3a72ab with a check-first look so it never buys twice. (2) GAR-104, the rhizome architecture schematic. Resume executor 87dcdf76 from its partial output. Report to the parent only through WakeParent; send nothing to anyone else.
+
+### Remind Edgar: Chrome JS + Python Full Disk Access
+paused=True | schedule: Once December 4 at 9:30 PM | cron: 30 21 4 12 *
+Edgar asked to be reminded tonight about two to-dos on his Mac Studio in case he hasn't done them. The Chrome Apple Events JavaScript setting was confirmed ON at 8:13 PM ET, so it is done. What still needs doing: (1) giving Full Disk Access to Python at /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9, and (2) finishing Sign in with Google for ElevenLabs in the tab that's open in Studio Chrome. Call WakeParent and ask the parent to check whether each one is done and to remind Edgar in this Grok Bot chat about whichever is still pending. If both are done, the parent says nothing.
+
+### Voice-memo posting status every 5 minutes
+paused=False | schedule: Every 5 minutes | cron: 1,6,11,16,21,26,31,36,41,46,51,56 * * * *
+Edgar asked on December 9, 2026 at 10:16 AM ET for a recurring five-minute status report on the voice-memo posting project. The first report was meant to go out about five minutes after that request.
+
+Each run, check the current state without interrupting active posting. Do not click, navigate, or restart Chrome. Do not post to social platforms. Do not change stop files. Read only.
+
+Post a brief status card in Edgar's Grok Bot chat covering:
+1. How many voice memos were posted since the previous report, and on which platforms. Use the Studio ledger at ~/Desktop/voice-memo-bot/data/vm-posting-audit.jsonl on the Mac Studio, and count a post only when there is a permalink or a visible live post. The baseline before today's retries was last written December 8, 2026 at 2:37 PM ET. At about 10:15 AM ET on December 9, Facebook voice memo 239 was visible at https://www.facebook.com/reel/1979712913441387 on AntiGod NotGod, but it was not yet written to that ledger. Do not count the same post twice across reports.
+2. Whether the ten-target parallel cycle is running. The ten targets are X, Facebook, Instagram @pure_atheologist, Instagram @edgar.dela.cruz, Bluesky, Threads, YouTube Reels, Truth Social, YouTube podcast video, Spotify podcast video, and Apple Podcasts audio MP3. As of 10:16 AM ET that cycle had not been deployed.
+3. Podcast show shell status on YouTube, Spotify, and Apple Po

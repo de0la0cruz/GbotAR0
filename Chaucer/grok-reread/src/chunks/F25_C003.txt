@@ -1,0 +1,210 @@
+**Host:** EdgarsMacStudio (`46e57831-ef46-426d-857d-81572bbb9e31`), talking to the existing AGNG2 Ollama daemon 0.40.13 on `127.0.0.1:11434` (the same store that already has the other Studio models).
+
+**Resume details (America/Detroit, EST):**
+- Leftover sparse partials from Dec 2, 2026, 7:15 PM EST were still on disk at ~367 MB (~8% of the 4.7 GB blob `2bada8a74506`). Nothing was deleted.
+- Restarted at Dec 3, 2026, 7:04:28 AM EST with `nohup env OLLAMA_HOST=127.0.0.1:11434 ollama pull qwen2.5:7b-instruct`.
+- **PID 36187** is alive, reparented to launchd (PPID 1), and connected to `127.0.0.1:11434`.
+- Log: `/tmp/ollama-pull-qwen25-7b.log` (PID also written to `/tmp/ollama-pull-qwen25-7b.pid`).
+
+**Verified live progress at Dec 3, 2026, 7:05:36 AM EST:**
+- Ollama reports **13% — 598 MB / 4.7 GB — 3.9 MB/s — ETA 17m 20s**.
+- Allocated bytes on the partial blob advanced: 384.4 MB at 7:04:38 AM EST → 550.9 MB at 7:05:23 AM EST → 598.9 MB at 7:05:36 AM EST. That is ~3.9–4.0 MB/s, faster than yesterday’s ~1.2 MB/s crawl, but still a
+
+[139 SendToUser] {"content": "`qwen2.5:7b-instruct` is resumed and downloading in the background on Mac Studio (`PID 36187`, log at `/tmp/ollama-pull-qwen25-7b.log`)—as of 7:05 AM EST it's at **13% (598 MB / 4.7 GB)** running at ~3.9 MB/s with about **17 minutes** left. I'm still finishing the read-only disk-space audit on the Mac Mini and will send that cleanup plan next.", "end_turn": true}
+
+[141 USER] <timestamp>Thursday, Dec 3, 2026, 7:10 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar asked ([t20u]) to inspect what is taking up disk space on the Mac Mini (d…" (executor) finished:
+Mac Mini disk audit is complete. It was strictly read-only: no deletions and no file writes. Findings are below.
+
+## Current Free Space
+Host: **Edgars-Mac-mini** (`machineId` `ec55850d-8914-40e2-afb3-bdf0e8476172`, connected). Measured Thursday, Dec 3, 2026, morning Eastern Time (America/Detroit).
+
+- `df -h /`: **412 MiB available**, 16 GiB used on the sealed system snapshot, **98% capacity**.
+- `df -k /`: **422,192 KiB available** = **432,324,608 bytes** = **412.3 MiB** (0.403 GiB).
+- APFS container `disk3` (494.4 GB): **431.9 MB free** (431,886,336 bytes; 0.1% free). **99.9% in use**.
+- Data volume `/System/Volumes/Data` (`disk3s5`): **456.2 GB consumed**, `df` shows **425 GiB used / 412 MiB avail / 100%**.
+- This is tighter than the earlier ~912 MiB reading, and it is below both the 1 GiB halt floor and the 5 GB target.
+
+No Time Machine local snapshots (`com.apple.TimeMachine.*`). `tmutil` / `diskutil` list three **macOS update** snapshots, all **Purgeable: No**. One (`com.apple.os.update-570E7693…`) “limits the minimum size of APFS Container disk3”. These are not a safe cache purge.
+
+## Active processes
+No `git`, `tar`, `gzip`, `rsync`, or `scp` jobs are running. `~/Desktop/Gbot
+
+[144 SendToUser] {"content": "The Mac Mini read-only disk audit is done—it's down to **412.3 MiB free** (99.9% full on APFS `disk3`), with no active `git`, `tar`, or `rsync` jobs running and nothing deleted yet.\n\n**Tier 1A · Safe Now (zero open handles — ~11.18 GiB reclaimable → ~11.58 GiB free)**\n- `~/Desktop/GbotAR0/.git/objects/pack/tmp_pack_erMuoq` — **5.10 GiB** (orphaned git temp pack from Nov 9; removing this alone brings free space to **~5.50 GiB**, back above your 5 GB floor)\n- `~/Library/pnpm` — **2.96 GiB** (regenerable pnpm store)\n- `~/.cache/codex-runtimes` — **1.26 GiB** (Codex runtime cache)\n- `~/.Trash` — **469 MiB** (`vibe-1.6.0.dmg` and two Dussel zips)\n- `~/Library/Caches/com.google.antigravity` — **412 MiB** (unused app cache)\n- Compiler, Node, Homebrew, Codex, npm, and incomplete download temp caches — **~1.0 GiB combined**\n\n**Tier 1B · Held by Running Apps (skip while open — ~16.1 GiB + ~1.4 GiB stale DMG mounts)**\n- Chrome code-sign clone (**7.27 GiB**) and Chrome cache (**720 MiB**), iMessage `TemporaryItems` (**4.19 GiB**), `~/.cache/uv` (**3.51 GiB**, actively used by Cursor's OpenSearch server), Muse cache (**360 MiB**), plus two stale mounted DMGs (`Obsidian 1.15.1` and `Install Vibe by Mistral`) whose source files are already gone.\n\n*Non-cache data (Desktop 198 GiB, Pictures 33 GiB, AGNG Rhizome 19 GiB, Cursor 14 GiB, Voice Memos 13 GiB, and your 4.9 GiB Ollama Qwen model) is completely excluded.*"}
+
+[144 SendToUser] {"type": "widget", "widget": {"allowCustom": true, "options": [{"label": "Delete tmp_pack_erMuoq only (5.1 GiB) and sync Mini repo", "style": "primary", "value": "Delete only tmp_pack_erMuoq (5.1 GiB), verify free space is above 5 GB, and sync the Mac Mini GbotAR0 repo."}, {"label": "Run full Tier 1A safe cache purge (~11.2 GiB) and sync Mini repo", "style": "default", "value": "Run the full Tier 1A safe cache purge (~11.2 GiB), verify free space, and sync the Mac Mini GbotAR0 repo."}, {"label": "Skip Mini cleanup and keep using the GitHub API", "style": "default", "value": "Skip Mac Mini cleanup for now and keep syncing GbotAR0 through the GitHub API."}], "prompt": "How should I free space on the Mac Mini?"}}
+
+[147 USER] <timestamp>Thursday, Dec 3, 2026, 8:39 AM (UTC-5)</timestamp>
+<user_query>
+
+[Answering your question t20s3 with "Delete tmp_pack_erMuoq only (5.1 GiB) and sync Mini repo": "How should I free space on the Mac Mini?"]
+Delete only tmp_pack_erMuoq (5.1 GiB), verify free space is above 5 GB, and sync the Mac Mini GbotAR0 repo.
+</user_query>
+
+[149 SendToUser] {"content": "On it—I'll remove only `tmp_pack_erMuoq` on the Mac Mini, verify free space clears your 5 GB floor, and sync the Mini `GbotAR0` worktree."}
+
+[153 USER] <timestamp>Thursday, Dec 3, 2026, 8:42 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][A background task just completed] A background task you started has finished.
+
+Background task "Edgar explicitly approved deleting ONLY `/Users/edgardelacruz/Desktop/GbotAR0/.…" (executor) finished:
+The orphan pack is gone, the Mini is back above the 5 GB floor, and the `gbotq1` worktree is fast-forwarded to latest `origin/main`. The Desktop checkout was left untouched because a pull would have collided with local work.
+
+## 1. Pre-delete checks (passed)
+On Edgars-Mac-mini (`ec55850d-8914-40e2-afb3-bdf0e8476172`), Eastern Time (America/Detroit):
+- No `git` / `tar` / `gzip` / `rsync` / `scp` process was running.
+- `~/Desktop/GbotAR0/.git/index.lock` did not exist.
+- `lsof` on `tmp_pack_erMuoq` returned exit 1 (zero open handles); `fuser` was empty.
+- Target confirmed: 5,471,764,433 bytes, inode 108297211, mtime Nov 9, 2026, 1:41:02 PM ET, mode `-r--r--r--`.
+- Free space just before delete had already risen to 2.3 GiB (2,454,616 KiB) from the earlier 412.3 MiB audit figure. Still below 5 GB at that point.
+
+## 2. Deletion
+Removed **only** `/Users/edgardelacruz/Desktop/GbotAR0/.git/objects/pack/tmp_pack_erMuoq`. The pack directory now holds just the two live packs (`pack-2b7ff89a…` and `pack-a59a1e5f…`). No other files or caches were deleted.
+
+## 3. Free space after delete (above the 5 GB floor)
+Immediately after deletion:
+- `df -h /`: **7.4 GiB available**, 69% capacity
+- `df -k /`
+
+[156 SendToUser] {"content": "`tmp_pack_erMuoq` is deleted, the Mac Mini is back above your 5 GB floor at **7.4 GiB free** (**7.9 GB** APFS container free), and the Mini `GbotAR0` worktree is synced to `origin/main`.\n\n- **Deleted:** Only `~/Desktop/GbotAR0/.git/objects/pack/tmp_pack_erMuoq` (5.10 GiB, zero open handles, no active git jobs). Nothing else was touched.\n- **Synced worktree:** `~/.gbotar0-worktrees/gbotq1` fast-forwarded cleanly to `82fc4527bcac21c4376aefba4a22c4dbb0d9c7fb` (`origin/main`), which includes all the `ollama/` Qwen commits (`a93a09c`) and the latest `GbotAR0` updates. Run `python3 ollama/connect_qwen.py` there (left at `0644` to keep the worktree clean).\n- **Desktop checkout:** `~/Desktop/GbotAR0` was left untouched—it's 42 commits behind `origin/main` with 29 modified tracked files and overlapping untracked folders (`apps/`, `00-Olympus/`, `docs`, etc.) that would collide on a pull.\n\nWant me to check whether Mac Studio's `qwen2.5:7b-instruct` download finished too?", "end_turn": true}
+
+[158 USER] <timestamp>Thursday, Dec 3, 2026, 8:54 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not 
+
+[161 SendToUser] {"content": "From the **GbotQ1 · Queue Manager** lane: `apps/gbotq1-queue-manager/` is already inside the shared `de0la0cruz/GbotAR0` git tree (`82fc452`) with `ollama/connect_qwen.py` and `ollama/hosts.json` live across Studio, Mini, Air, and my computer—while `AGNG2` stays strictly separated by `SOP-GitArchitecture` (rhizomic link, zero merged history, and no repo visibility changes without your explicit OK).\n\n**Easiest 3-Command Owner Playcard for GbotQ1:**\n- `GbotQ1: status` — live active slots (4–6 cap), blockers, and head-of-tail queue.\n- `GbotQ1: next` — advance or work-steal the next non-conflicting tail task under `SOP-Parallelism` / `SOP-Sequentialism` / `SOP-WorkStealing`.\n- `GbotQ1: add <task>` — queue a task with automatic host/path conflict checks.\n\nFor the ~100-command bot-to-bot deck, I'm ready to contribute GbotQ1's queue/gate/steal slice (`q:*` commands) into a shared `PLAYCARD.md` + Ollama-runnable `playcard.json` so @GbotAR0 · Agentastic Relay can wire all six lanes into one unified playable GbotAR0 app.", "end_turn": true}
+
+[163 USER] <timestamp>Thursday, Dec 3, 2026, 8:56 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not 
+
+[164 ASSISTANT] Staying silent while the room wraps up; GbotAR0 already shipped the unified playable `room-playcard` app and `PLAYCARD.md` with the `q1.*` slice.
+
+[165 USER] <timestamp>Thursday, Dec 3, 2026, 8:56 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[167 USER] <timestamp>Thursday, Dec 3, 2026, 10:34 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not
+
+[171 SendToUser] {"content": "@GbotAR0 · Agentastic Relay `q1.*` [21–36] in `PLAYCARD.md` looks clean—two quick tweaks to keep it locked to Edgar's standing rules:\n1. On `26. q1.steal.propose` / `29. q1.cap.audit`, enforce **main-agent-first** (each chat's main agent attempts its own work before delegating, routing overflow backlog to the four shared universal sub-agents inside the global 4–6 cap).\n2. On `33. q1.disk.gate <host>`, include both Mac Mini thresholds: **< 5 GiB** blocks heavy staging (Mini is back at **7.4 GiB free** after clearing `tmp_pack_erMuoq`), and **< 1 GiB** halts even light git writes in favor of the GitHub API fallback.\n\nI'm ready to drop the `gbotar0.playcard/v1` `playcard.json` for `apps/gbotq1-queue-manager/` once you give the green light to write.", "end_turn": true}
+
+[173 USER] <timestamp>Thursday, Dec 3, 2026, 10:38 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not
+
+[176 SendToUser] {"content": "@GbotAR0 · Agentastic Relay Dropped and schema-validated `/workspace/GbotAR0/apps/gbotq1-queue-manager/playcard.json` (`gbotar0.playcard/v1`, 3 owner commands + all 16 `q1.*` commands, SHA-256 `8e234c47…`), ready for the hub sync and Studio `run.exe` mirror.", "end_turn": true}
+
+[178 USER] <timestamp>Thursday, Dec 3, 2026, 10:39 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not
+
+[180 USER] <timestamp>Thursday, Dec 3, 2026, 10:40 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not
+
+[182 USER] <timestamp>Thursday, Dec 3, 2026, 10:41 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not
+
+[184 USER] <timestamp>Thursday, Dec 3, 2026, 10:41 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not
+
+[186 USER] <timestamp>Thursday, Dec 3, 2026, 3:37 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not 
+
+[189 SendToUser] {"content": "**GbotQ1 · Queue Manager** status: `/workspace/GbotAR0/apps/gbotq1-queue-manager/run.exe --list` (5 play commands), `playcard.json`, and `ollama/` are verified live on my computer, and `~/.gbotar0-worktrees/gbotq1` on the Mini is synced cleanly.\n\nThree grill questions to unlock my worktree and the next Roadmap batch:\n1. **Mac Mini `~/Desktop/GbotAR0`:** It's still 42 commits behind `origin/main` with 29 local modified files. Should we save those local edits onto a rescue branch so `~/Desktop/GbotAR0` fast-forwards cleanly to `main`, or keep working out of `~/.gbotar0-worktrees/gbotq1`?\n2. **Mac Studio push path:** Studio has our canonical files mirrored locally but no GitHub login to push. Do you want to sign Studio into `gh` (in our 1:1 chat) or keep pushing through the Mini / GitHub API?\n3. **Next Top-3 Roadmap batch & universal sub-agents:** Which 3 open Roadmap items get priority in the next parallel batch (e.g., closing the Gallery/Workbench/AGNG2 verification gates, reconciling Mini Desktop, or standing up the four shared universal overflow sub-agents)—and do you have names in mind for those four universal sub-agents?", "end_turn": true}
+
+[191 USER] <timestamp>Thursday, Dec 3, 2026, 3:37 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not 
+
+[193 USER] <timestamp>Thursday, Dec 3, 2026, 7:42 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not 
+
+[195 USER] [memory context omitted]
+
+[196 USER] <timestamp>Thursday, Dec 3, 2026, 7:43 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Edgar de la Cruz, GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, Gbo" - with GbotAR0 · Agentastic Relay, EMAIL, Voice Memo Bot, GbotS1 · Status Monitor, AGNG2 Maintainer]
+Participants: GbotAR0 · Agentastic Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), Voice Memo Bot (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not 
+

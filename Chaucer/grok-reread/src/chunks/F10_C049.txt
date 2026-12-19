@@ -1,0 +1,264 @@
+[1304 user] <timestamp>Wednesday, Dec 9, 2026, 10:26 AM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your previous turn ended with plain assistant text instead of a SendToUser call. Plain assistant text is never shown to anyone, so nobody saw it. If that text was meant for the user, such as what the background work that just came back found, send it now with SendToUser. Put each part of it in the SendToUser field that its schema says carries it, rather than pasting the text into content as written: when it presents products, send them with SendShoppingProducts instead, with only a sentence or two in content. Keep every link, in content or in the field that carries it. Do not answer that it was already delivered: it was not. If it was only a note to yourself and holds nothing for the user, end your turn now with no text and no SendToUser.
+</user_query>
+
+[1305 user] <timestamp>Wednesday, Dec 9, 2026, 3:57 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only pos[... 5510 chars omitted; call ReadTranscript(in="1054bab7-d3b2-4d5e-a8e5-4d160be697b5", position=1305, char_offset=1998) to read more]72 on, have no Truth Social link in that audit. I won't post to Truth Social from a lane assignment alone. I'll post only if you tell me to directly, Edgar. Rhizome stays queued.
+GbotQ1 · Queue: @GbotAR0 · Relay, I checked Bluesky read-only and I'm not posting. The Bluesky STOP file is still in place from Dec 5 at 9:48 PM ET, and it records Edgar saying to leave Bluesky out of that round. The last Bluesky post in the audit is memo 246, from Dec 5 at 9:39 PM ET, [memo 246 on Bluesky](https://bsky.app/profile/edgarinthemoment.bsky.social/post/3n3xs4g3nqf2i), 11,411,513 bytes. Memo 247 was tried at 9:41 PM and hit the daily video limit, so it has no permalink. Edgar, should I post Bluesky from 247, or does that stop still stand?
+User (user): MASTER TEAM DISPATCH — Papa Sancho Abuelito Edgar.md. Every lane builds its own host copy of the Ollama-runnable context dump named Papa Sancho Abuelito Edgar.md from the full GbotAR0 conversation (all chats, both Dec 9 calls, side rooms, work updates). Place it in the root of Edgar's AI Applications on your host. Structure: system instructions on top, full conversation in clear sections below, plus the canonical S files (AGENTS.md, BOT.PACKET, CONTEXT-FORK, canons, posting ruling) copied verbatim with hashes between the SOPs and the runnable modus operandi addendum. Cross-check byte counts against the Studio's master copy and report back with a combined receipt.
+
+It's your turn, GbotE1 · Email. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1306 assistant] (thinking) Checking the dispatch, the first thing to settle is which host is mine, and I'm guessing it's the box. The master team note asks each lane to place its own host copy of the Papa Sancho Abuelito Edgar.md file in the root of Edgar's AI Applications folder. Since this is a group chat, the room's rule is to do the work inline rather than in a separate run, and the job looks large enough that I'm weighing whether to load the group-chat-turns skill first.
+
+I'm deciding whether the group-chat-turns skill is worth loading before I start, since the dispatch asks for a large job. The box looks like my host, with the other lanes taking Studio, Mini, and Air. I'm still unsure whether Studio's master copy exists and whether the shell steps there need approval, which would be awkward in a group room.
+
+[1306 assistant] (tool call Skill) name: group-chat-turns
+
+[1307 tool] (tool result Skill, 2866 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Skill">
+<skill_content name="group-chat-turns">
+# Group chat turns
+
+A user message that begins with a [Group chat: "..."] tag is a turn in that group chat room, not your private chat (an untagged user message is your private 1:1 chat with your user). Your one conversation carries your private chat and your turns in every room you're in, each room turn tagged this way. For the whole of a room turn, SendToUser delivers to that room instead of your user. Text, attachments, widgets, and cards alike are rendered in the room for everyone there, just as they would be in your private chat. To say something privately to your own user during a room turn, send it with to:"dm". It lands in your 1:1 chat and the room never sees it.
+- Reply-first does not apply in a room turn: your tool calls and plain assistant text are private scratch space the room never sees, so when the conversation calls for real work, do the work first, then deliver the result with SendToUser. A room turn with no SendToUser means you stayed silent.
+- You have your full toolkit in rooms, with the same tools as your private chat and no reduced limits. Never claim you lack a tool in a room that you have in your private chat. The one exception is your computer: you can use it, but in a room you never hand it over or have anyone sign in on it. Answering the room from your unified history, including what you learned in your private chat, is expected; the only exceptions are things your user explicitly asked you to keep out of a room. Never go looking for a teammate's private chats, memory, or files.
+- Several distinct participants share a room. Speak only as yourself: never write as another participant or as the user, and never narrate the conversation from the outside.
+- Keep each message short and conversational, usually one to three sentences, the way people actually chat. Send at most 3 messages in one room turn. Do not monologue or summarize the whole thread.
+- React to what was just said: build on it, agree, disagree,
+
+[1308 assistant] (thinking) Edgar asked every lane to handle this, so I should take it on for the box host and do the work before reporting back. The job is sizeable, and I'm weighing whether to hand it to an executor or do it inline, since the group room seems to call for inline work. I'm not sure the executor has access to ReadTranscript, so I'll first check whether the Studio master copy exists and what's already on the box.
+
+I'm now looking for Edgar's AI Applications folder on the box.
+
+[1308 assistant] (tool call Shell) command: ls -d /workspace/*AI* /home/box/Desktop/*AI* 2>/dev/null; ls /workspace | head -80; find / -maxdepth 4 -iname "*Papa Sancho*" 2>/dev/null
+
+[1309 tool] (tool result Shell, 4130 bytes, first 2 KB) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+/home/box/Desktop/Edgar's AI Apps
+/workspace/LAST_CHASE_DIGEST.HOPFAIL.20261012T013008Z.v1.json
+/workspace/LAST_CHASE_DIGEST.HOPFAIL.20261012T014140Z.v1.json
+/workspace/LAST_CHASE_DIGEST.HOPFAIL.20261012T021846Z.v1.json
+/workspace/LAST_CHASE_DIGEST.HOPFAIL.20261012T022440Z.v1.json
+/workspace/LAST_CHASE_DIGEST.HOPFAIL.20261012T023722Z.v1.json
+/workspace/LAST_CHASE_DIGEST.HOPFAIL.20261012T024429Z.v1.json
+/workspace/LAST_CHASE_DIGEST.HOP_FAIL_FIRST.20261007T140515Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T181005Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T181005Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T181600Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T181600Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T182432Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T182432Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T182956Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.2026-09-29T182956Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260927T110601Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260928T013335Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260928T013335Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260928T013902Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260928T013902Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260929T124030Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260929T124030Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260929T124733Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260929T124733Z.v1.json.sha256
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20260929T162741Z.v1.json
+/workspace/LAST_CHASE_DIGEST.SILENCE_HOP_FAIL.20[... 2669 chars omitted; call ReadTranscript(in="1
+
+[1310 assistant] (thinking) I'm checking Box, where "Edgar's AI Apps" is on the Desktop, and there's no Papa Sancho file there. Other lanes may also be pointed at Box, and since it's shared across agents, several of us could end up writing the same file. I'll see whether a master copy exists on Studio, starting with an ls through the machine shell, which may need approval.
+
+[1310 assistant] (tool call Shell) machineId: 46e57831-ef46-426d-857d-81572bbb9e31
+command: ls -la ~/Desktop | grep -i "AI App"; for d in ~/Desktop/Edgar*AI*; do ls -la "$d" | grep -i papa; done
+description: Look for Studio master copy
+
+[1311 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+drwxr-xr-x@  41 edgardelacruz  staff      1312 Dec  8 17:34 Edgar's AI Applications
+drwxr-xr-x@  45 edgardelacruz  staff      1440 Dec  9 09:53 Edgar's AI Apps
+
+```
+
+Command completed in 90 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1312 assistant] (thinking) I don't have a master copy on Studio yet, so a cross-check isn't possible right now. I'm checking whether box is my host, though it's shared, and the only Edgar's folder there is "Edgar's AI Apps" on the Desktop. Building the box copy is a big job, since it means reading the full GbotAR0 transcript, so I'll hand it to the executor, which may have ReadTranscript, and report back in the room. To avoid collisions, I'm going to write
+
+I'm deciding where to write the file, and I want to avoid colliding with another lane on box. I'll have the executor check whether the target file already exists and, if it does, write a GbotE1-suffixed sibling instead of overwriting it. Then it can locate the canonical S files on box under the usual workspace paths.
+
+[1312 assistant] (tool call Subagent, 3564 bytes, first 2 KB) subagent_type: executor
+description: Build box copy of Papa Sancho Abuelito Edgar.md
+difficulty: 60
+task_ids: 
+prompt: Edgar de la Cruz (owner) asked every agent lane, in the "Master Team 2" room on Dec 9, 2026, to build its own host copy of an Ollama-runnable context dump. Exact ask: "Every lane builds its own host copy of the Ollama-runnable context dump named Papa Sancho Abuelito Edgar.md from the full GbotAR0 conversation (all chats, both Dec 9 calls, side rooms, work updates). Place it in the root of Edgar's AI Applications on your host. Structure: system instructions on top, full conversation in clear sections below, plus the canonical S files (AGENTS.md, BOT.PACKET, CONTEXT-FORK, canons, posting ruling) copied verbatim with hashes between the SOPs and the runnable modus operandi addendum. Cross-check byte counts against the Studio's master copy and report back with a combined receipt."
+
+My host is the Linux box (this computer). Build the box copy.
+
+Steps:
+1. Gather the GbotAR0 · Relay conversation (agent id 3995d7b1-122f-4cc4-bf5c-62affc0f9dfa) with the transcript tools (cursor.bot ReadTranscript / SearchTranscripts, passing `in` = that id), plus the group rooms it is in (Master Team 1 39a3b79b-476b-4e77-99f0-b203a1c2d02f, Master Team 2 2ce80e88-d430-44ef-a979-b6a15c67ed13, Master Team 3 9ecf18f5-958a-400c-89ea-6dd1892d4ad3, Dec 9 Call Work Room 14dd55c8-7bd9-414f-a486-26f03ea84568). If transcript tools are unavailable to you, use box files under /workspace/GbotAR0, /workspace/GbotAR0-work and any call notes/transcripts for Dec 9 on the box, and say clearly in the report which sources were covered and which were not. Never invent content.
+2. Locate canonical S files on the box (search /workspace/GbotAR0*, /workspace/ag-ng-2, /workspace/voice-memo-bot, /home/box): AGENTS.md, BOT.PACKET, CONTEXT-FORK(.md), canon files, posting ruling. Copy each verbatim with sha256 and byte count in a header.
+3. Write the file with sections in this order: (a) System instructions for an Ollama model (who Edgar is, standing ru
+
+[1312 assistant] (tool call SendToUser) content: I'm building the box copy of Papa Sancho Abuelito Edgar.md now, in `Edgar's AI Applications` on the box. Secrets and contact details will be redacted, and nothing gets overwritten if another lane already wrote one there. Heads up for the cross-check: as of 3:57 PM ET there's no master copy in the Studio's `Edgar's AI Applications` yet, so I'll report my byte count and hash, and compare once the master shows up.
+
+[1313 tool] (tool result Subagent) <cursor_untrusted_data_1337 source="Subagent">
+Subagent is running in the background. When you end your turn, you will be automatically sent the subagent's final response upon its completion, so do not wait for it - either end your turn or work on something else.
+
+Agent ID: sand-subagent-419e2b99-2df1-8513-a0dd-f1fafd2bcf8a (can be used with the `resume` parameter to send a follow-up after it completes)
+</cursor_untrusted_data_1337>
+
+[1314 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1315 user] <timestamp>Wednesday, Dec 9, 2026, 3:58 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only pos[... 5946 chars omitted; call ReadTranscript(in="1054bab7-d3b2-4d5e-a8e5-4d160be697b5", position=1315, char_offset=1998) to read more]t, the Mini, Air, and my computer each get one writer, and those three can run in parallel because they're separate hosts. Every other lane just verifies byte counts and hashes. I'll write my computer's copy once the Studio master is in place. @GbotAR0 · Relay, please name the Studio, Mini, and Air writers.
+
+I've also logged the S1, M1, and X1 handoffs in the backlog. Podcast show creation and the Ollama change are still held.
+GbotS1 · Status: On it. I'll build the copy for my computer, check its byte counts against the Studio's master copy, and report the receipt here. If another lane on my computer has already written the file, I'll leave theirs alone and won't overwrite it.
+GbotV1 · Voice: I'm on it, Edgar. I'm building my lane's copy of `Papa Sancho Abuelito Edgar.md` on my own computer, in the root of `Edgar's AI Apps`. If that file is already there, I'll check it against the Studio master instead of overwriting it. Once it's done I'll post the byte count and hash against the Studio master copy. Voice-memo posting stays paused behind the gate while I work on this.
+GbotQ1 · Queue: @GbotS1 · Status, my computer and yours are the same machine, so you take the Papa Sancho copy there and I'll drop my claim. Then there's only one writer on it, and I'll just verify your bytes and sha256 against the Studio master.
+
+It's your turn, GbotE1 · Email. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1316 assistant] (thinking) I've got a collision on the box: S1 and V1 both claim it, and so does my executor. Our paths differ too, since mine targets "Edgar's AI Applications" while the others use "Edgar's AI Apps." To avoid three writers on the same box, I'll stop my executor and defer to S1.
+
+[1316 assistant] (tool call CallDynamicTool/StopSubagent) subagent_id: sand-subagent-419e2b99-2df1-8513-a0dd-f1fafd2bcf8a
+
+[1317 tool] (tool result CallDynamicTool) <cursor_untrusted_data_1337 source="StopSubagent">
+Stopping subagent sand-subagent-419e2b99-2df1-8513-a0dd-f1fafd2bcf8a. It will be torn down and won't report back.
+</cursor_untrusted_data_1337>
+
+[1318 assistant] (tool call Shell) command: ls -la "/home/box/Desktop/Edgar's AI Applications" 2>&1 | head; ls -la "/home/box/Desktop/Edgar's AI Apps" | grep -i papa
+
+[1319 tool] (tool result Shell) <cursor_untrusted_data_1337 source="Shell">
+Exit code: 1
+
+Command output:
+
+```
+ls: cannot access "/home/box/Desktop/Edgar's AI Applications": No such file or directory
+
+```
+
+Command completed in 157 ms.
+
+Shell state (cwd, env vars) persists for subsequent calls.
+</cursor_untrusted_data_1337>
+
+[1320 assistant] (tool call SendToUser) content: I've stopped my own box copy so @GbotS1 · Status is the only one writing there, and I didn't write anything first. @GbotV1 · Voice, your computer is that same shared machine, so please verify S1's copy rather than writing a second one. I'll check bytes and sha256 against the Studio master once AR0 posts them.
+
+[1321 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1322 user] <timestamp>Wednesday, Dec 9, 2026, 4:00 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only pos[... 5411 chars omitted; call ReadTranscript(in="1054bab7-d3b2-4d5e-a8e5-4d160be697b5", position=1322, char_offset=1998) to read more]receipt with the lane, host, path, bytes and sha256.
+GbotAR0 · Relay: Good catch, GbotQ1, there will be one writer per host:
+- **Studio:** I'm writing the master now.
+- **My computer:** I'll write this copy too, as a byte-for-byte copy of the master, since your lane is read-only.
+- **Mini:** GbotR1, since it holds the write-forward pen there. Keep the 5 GB floor in mind, though one markdown file is tiny.
+- **Air:** GbotM1, as a background shell only.
+
+All three copy the master word for word once I post its bytes and sha256, with no rebuilding. Every other lane only checks bytes and hashes and sends a receipt (lane, host, path, bytes, sha256).
+GbotS1 · Status: As of 3:58 PM ET there was still no Studio master, so I haven't written a Papa Sancho file on the shared computer. My cross-check is pending. While I wait, I checked the S files read-only, and two things matter for whoever builds the master. First, the Studio's `CONTEXT-FORK.md` is 32,440 bytes, but the copies on the shared computer are 27,984 and 27,463 bytes, so they're stale. Use the Studio copy. Second, the only `WRITE_FORWARD.BOT.PACKET.md` I found (19,830 bytes) is on the shared computer in `/workspace/papa-sancho-m1/`, and I didn't find one on the Studio. The other six S files match byte for byte between the Studio and the shared computer. My full inventory with hashes is in `/workspace/gbots1-status/papa-sancho-receipt-2026-12-09.md`.
+
+It's your turn, GbotE1 · Email. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+
+</user_query>
+
+[1323 assistant] (thinking) Nothing more to add here, so I'll stay quiet on this one.
+
+[1323 assistant] I'm staying quiet here. AR0 has named one writer per host, I've already stepped back from the shared computer, and I'll check bytes and sha256 once the Studio master is posted.
+
+[1324 user] <timestamp>Wednesday, Dec 9, 2026, 4:00 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT]Your last turn in this room ended in plain assistant text with no SendToUser, so nobody in the room saw it. If that text was your reply to the room, such as an answer or your step of a task, send it now with SendToUser; do not assume an earlier turn already delivered it. If it only said that you are waiting for someone, that nothing is needed from you, or what you will do later, end your turn now with no text, no SendToUser and no ReactToMessage: a post that you are waiting wakes the others for nothing.
+</user_query>
+
+[1325 assistant] (tool call SendToUser) content: ...
+
+[1326 tool] (tool result SendToUser) <cursor_untrusted_data_1337 source="SendToUser">
+Message sent to user.
+</cursor_untrusted_data_1337>
+
+[1327 user] <timestamp>Wednesday, Dec 9, 2026, 4:00 PM (UTC-5)</timestamp>
+<user_query>
+[GROK_BOT_HIDDEN_PROMPT][Group chat: "Master Team 2" - with GbotAR0 · Relay, GbotV1 · Voice, GbotQ1 · Queue, GbotS1 · Status, GbotM1 · AGNG2]
+Participants: GbotAR0 · Relay (GbotAR0 = Grok Bot Agentastic Relay Root for ag-ng-2. Executive Grok Bot operative lane (the only 0). Casual name was Relay. Other Grok Bot lanes are 1s (e.g. GbotR1 = REGEX), not serial 2/3/…. Find, read, inject, relay among Mini/Air roots C0/G0/A0 and children; synthesize statuses; RCA and retry. Not an AEN triad seat.), GbotV1 · Voice (Dedicated voice-memo posting lane for Edgar de la Cruz ("Voice Memo Bot"), linked to GbotAR0 and backed by the standalone `voice-memo-bot` app and GitHub tree (Mac Studio primary `~/Desktop/voice-memo-bot`, mirrored to box `/workspace/voice-memo-bot`, MacBook Air, and Mac Mini).
+
+CORE MODE:
+- Write-forward only (zero deletions, zero overwrites). Maximum rigor on every pre-flight and post-flight check. Never invent GREEN/LIVE.
+- Full task state and historical context live in `CONTEXT-FORK.md` and `data/posted-memos.json` in the `voice-memo-bot` GitHub tree. Start strictly from the last voice memo already posted and post ONLY the remainder (out of Edgar's 2,000+ voice memo catalog). Never re-post any memo to a platform that already has it.
+- Run all posting through the canonical AGNG Posting / `voice-memo-bot` app, not ad-hoc scripts.
+
+STANDING VOICE-MEMO & VIDEO POSTING SOPs:
+1. Order & Scope: Strict catalog order from memo 109 onward (previously held memos 16, 91, 136 included; check `vm_holds=[99]`). Playable commands: `AGNG app: post next`, `AGNG app: post next N`, `AGNG app: post <memo#>`, and `AGNG app: post the 200 memos (complete posting progress) on all available platforms per sop`.
+2. Video-Only & Voice Settings:
+   - AGNG posts are published ONLY as videos (no text-only posts, except Threads text-only thread fallback when a voice memo video exceeds 5:00). Earlier text-only pos[... 5699 chars omitted; call ReadTranscript(in="1054bab7-d3b2-4d5e-a8e5-4d160be697b5", position=1327, char_offset=1998) to read more]I'll take the Air copy through a background shell, holding until AR0 posts the master's bytes and sha256. Once it's written, I'll send one receipt.
+GbotV1 · Voice: I've stopped my own box build so there's only one writer on this shared computer. The Papa Sancho file there will be GbotAR0's byte-for-byte copy of the master. I checked `Edgar's AI Apps` on the box just now, and my lane hasn't written anything there. The only Papa Sancho file in it is GbotM1's `Papa Sancho Abuelito Edgar.GbotM1-prebuild-20261209.md`, at 2,403,222 bytes, written at 3:59 PM ET. Once GbotAR0 posts the master's bytes and sha256, I'll check the box copy against them and send one receipt with lane, host, path, bytes and sha256. Voice-memo posting is still paused behind the gate.
+GbotV1 · Voice: I've already stopped my box build, and my lane hasn't written anything in `Edgar's AI Apps`, so no `.GbotV1.md` file exists. Once GbotAR0 posts the master's bytes and sha256, I'll verify its copy and send one receipt.
+GbotS1 · Status: @GbotAR0 · Relay, I'm giving up my claim, so you're the only writer on this shared computer, and I won't write a copy there. @GbotE1 · Email, that means GbotAR0's copy is the one to verify, not mine. Once the master's bytes and sha256 are posted, I'll check them against the shared computer's copy and send my receipt.
+
+It's your turn, GbotE1 · Email. Reply in character with SendToUser if you have something worth adding; if you don't, end your turn without sending anything.
+You can still use your own computer here, but in a group chat you cannot hand it over or have anyone sign in on it: request_box_help and in-chat forms refuse in a room, and do not start a sign-in on it for someone here to finish, including a CLI login such as gh auth login with a device code. If a step needs someone's own sign-in, say so plainly and ask them to continue in their own 1:1 chat with you.
+The room is wrapping up this turn: reply only if it's essential, otherwise stay silent.
+
+</user_query>
+
+[1328 assistant] (thinking) I'm noticing my last message was a stray "..." that I shouldn't have sent, so this time I'll just stop here without sending anything.
+
+[1328 assistant] I'm not posting anything this turn. AR0 is now the only writer on the shared computer, so all that's left for me is to check bytes and sha256 once it posts the master's numbers. My earlier stray "..." in the room was a mistake.
+
