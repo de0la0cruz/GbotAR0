@@ -26,3 +26,15 @@ All hashes match the files on the Mac Studio.
 - The audit is marked PRIVATE and must stay out of public repos.
 - Mirroring the master to the Macs was not done.
 - An unsent line, "A on all four, then install it in GbotAR0", sits in the Claude input box on the Studio. It was not submitted and was not treated as Edgar's decision.
+
+## 2026-12-19 ~2:36–3:25 PM ET — Four fleet decisions rollout, remaining items (executor)
+- SOP v1.0.1 confirmed: line 1 reads v1.0.1, §0.0 records Q1=F, Q2=E, Q3=B, Q4=B. 69,170 bytes, 442 lines, SHA-256 4f372c903d0d710a7c6b55651b9068c50d584c2cfc811aa002eb6612d1276a57. v1.0.0 backup intact (SHA-256 ffc00649…).
+- Q3 (Studio ollama-warm stand-down): done by the earlier run; not touched.
+- Q4 box VM: cp -a -n /workspace/edgars-ai-applications -> /home/box/Desktop/Edgar's AI Apps/Edgar's AI Applications. 79,857 files, all SHA-256 identical, 0 mismatches. Original kept.
+- Q4 Studio local: 7 files from ~/Desktop/Edgar's AI Applications into ~/Desktop/Edgar's AI Apps/Edgar's AI Applications (symlink -> Desktop - Edgar's Mac Studio/Edgar's AI Apps). 5 copied new; 2 differing targets backed up first to _pre-q4-backup-20261219/ then updated. All verified identical to source.
+- Q4 Mini + Air: ~/Desktop/Edgar's AI Apps created; local ~/Desktop/Edgar's AI Applications copied in with cp -cRn (4 files each, all identical). Originals kept.
+- Q4 iCloud (via Studio): created iCloud Drive/Edgar's AI Apps/Edgar's AI Applications/. Copied 29 materialized regular files (136 MB). The copy stalled on a local symlink whose target is cloud-only; the stalled cp was stopped. ~402 local symlinks and all dataless stubs were NOT copied and remain intact in iCloud Drive/Edgar's AI Applications/. Manifest: README-Q4-COPYIN-MANIFEST-2026-12-19.md in the destination. Zero deletions.
+- Q2 privacy: box .gitignore ignores SOP-Working-With-Edgar.md (line 102, marked PRIVATE in header) and memory/ (audit). Neither file is tracked, and neither is in origin/main or the auto-sync/{studio,mini,air}-main branches. Studio repo copy has the same ignore rules.
+- Q2 box: started a 5-minute loop at 3:02 PM ET (PID 46263, GBOTAR0_REPO=/workspace/GbotAR0). First live tick started 15:02:27 ET and was still running at 15:14 ET (large tree).
+- Q2 Studio: com.edgar.gbotar0.autocommit5m loaded, last exit 0, ticking (15:22 ET). mastertasklist last exit 0. autocommit.all last exit 0. com.edgar.botrepos.autocommit5m last exit 127: script ~/Desktop/bot-repos/.tools/botrepos-autocommit5m.sh missing.
+- Q2 Mini/Air: com.edgar.autocommit.all loaded (interval 120 s), last-run stamps 15:24 ET, but repo logs last written Dec 14 17:55 ET. Its script path ~/Desktop/GbotAR0/... no longer exists on either host, so no repo ticks. Mini free space fell to 3.1 GiB (100%) by 15:24 ET; Air 30 GiB.
