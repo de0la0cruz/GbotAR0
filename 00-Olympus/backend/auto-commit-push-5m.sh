@@ -177,7 +177,7 @@ filter_index "$BASE"
 # result would delete anything relative to origin/main. Same secret/oversize/blocked-path filters as above.
 main_allowlist() {
 ALLOW="$REPO/00-Olympus/backend/auto-main-allowlist.txt"
-if [ "${MAIN_ALLOWLIST_PUSH:-1}" = "1" ] && [ -f "$ALLOW" ] && [ -n "$(git rev-parse -q --verify "refs/remotes/$REMOTE/main")" ]; then
+if [ "${MAIN_ALLOWLIST_PUSH:-0}" = "1" ] && [ -f "$ALLOW" ] && [ -n "$(git rev-parse -q --verify "refs/remotes/$REMOTE/main")" ]; then
   MB="$(git rev-parse "refs/remotes/$REMOTE/main")"
   export GIT_INDEX_FILE="$TMPIDX.main"; rm -f "$GIT_INDEX_FILE"
   # Stale-host guard: compare against the last main this host synced to (merge-base of HEAD and origin/main).
