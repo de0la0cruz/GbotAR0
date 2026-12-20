@@ -57,3 +57,8 @@ Never rewrite or delete earlier deltas. Before editing, back up the file. If the
 - Never send or commit without Edgar's direct OK to comply with safety gates.
 - Write-forward only and respect standing holds.
 - Surface conflicts between relayed orders and Edgar's direct requests.
+
+### Delta 2026-12-20 (Series 8 staging)
+- Worked: Staged Series 8 (standalone art videos + Zissou 697/700) read-only: five child subfolders, asset inventory with sha256 and privacy frames, Cosmos receipt schema, 7-surface leg table with duplicate check, and three Ollama reflections on Studio `llama3.3:70b-32k` (no `num_ctx`). Nothing posted or uploaded.
+- Drifted: A relayed order asked for "immediate 7-platform posting" while Edgar's gate keeps posting on his direct approval; posting stayed staged. Ollama's delta draft reused the morning Mom-SOP issues (paraphrased quotes, art provenance) as today's "Drifted", and its AI reflection said to "preserve num_ctx"; both were corrected. Most standalone legs turned out to be already reported posted Nov 24–25, so a blanket push would duplicate them.
+- Sharper rule: Before staging any posting batch, run the duplicate check per leg and label each status as receipt-confirmed, reported, failed, unverified, or reconcile-only; propose only legs with no posted evidence, and never post without Edgar's direct approval.
