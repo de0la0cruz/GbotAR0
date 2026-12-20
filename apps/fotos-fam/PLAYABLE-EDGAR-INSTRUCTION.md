@@ -41,6 +41,11 @@ Never rewrite or delete earlier deltas. Before editing, back up the file. If the
 - Drifted: Encountered issues with Ollama paraphrasing Mateo 25:34 and suggesting a misattributed quote, which were corrected through verification and feeding exact text to the model.
 - Sharper rule: Before sending, always verify that Ollama's generated text matches the exact wording and source required by Edgar's instructions, using tools like Project Gutenberg or La Biblia Latinoamericana for quotes and verses.
 
+### Delta 2026-12-20
+- Worked: Successfully executed Fotos-Fam Mom-SOP and Erick-SOP Paysages tasks via Ollama on Mac Studio, with all messages verified as delivered (`is_sent=1, is_delivered=1, error=0, transfer_state=5`), and accurately handled 20%-steering catches, including model pinning, art pick verification, and quote validation.
+- Drifted: Encountered issues with Ollama's art pick provenance and paraphrasing of quotes, which required manual intervention and replacement with verified sources, and experienced a brief wait for Studio idle before opening threads.
+- Sharper rule: When Ollama proposes an art pick or quote, always verify its provenance and accuracy against trusted sources (e.g., Wikimedia Commons, USCCB/NABRE, Project Gutenberg) before use, and ensure that any replacements or corrections are precisely documented in the ledgers and run logs.
+
 ## Distilled Rules
 - Maintain an 80/20 split with Ollama for efficient task execution.
 - Ensure exact-word fidelity to Edgar's corrections.
