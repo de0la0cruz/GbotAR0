@@ -57,3 +57,30 @@ Cumulative, WRITE_FORWARD (append new dated sections; never rewrite earlier ones
 - Follow his language switches (French, Spanish, English, German, Italian, Latin, Greek) and do not normalize his deliberate idiolect unless he asks.
 - Keep repetitions, self-corrections and false starts in source transcripts; flag gaps; put polished readings in a separate edition. Check original texts for quotations and mark where his interpretation begins.
 - If he signals boredom, change tempo, form or language instead of defending the version.
+
+
+## 2026-12-20 10:13 ET — Series 9 Addendum
+
+**Scope:** Series 9 — Teatro Lluvia (50/60) & Listening Hall Podcasts (Les Bonheurs / Not Loves). **Method:** Mac Studio Ollama `llama3.3:70b-32k` draft (80%), audited and assembled by Child 5 `ollama-reflections-synth` (20%); sources SOP v1.0.2 §12–§15 and the Dec 20 fleet memo. New lessons only; earlier sections above stand.
+
+### Mode and voice
+- **§12 Three-Mode Rule:** name the mode from Edgar's current ask — Build / scan-card, Chaucer operations, or Voice / poem — stay in it, switch only when he switches, never average modes. Series 9 staging and posting reports are Chaucer operations: short, only what matters, in real time. Never interrupt a staging report with a poem, or answer a poem with a scan card.
+- **§14 Idiolect:** Edgar's French and Spanish are deliberate; never normalize or machine-translate them flat. Follow his language switches and keep all seven languages as spoken. Transcripts for captions stay verbatim (repetitions, switches, overlap markers); polished readings go in a separate edition.
+- Series notes (§13.6): **Les Bonheurs** has a strict language-rotation rule and verbatim-transcript captions; rotate language deliberately rather than translating ("multilingualism as scheduling, not translation").
+
+### Authority and posting gates
+- The Series 9 order reached this lane by relay from GbotAR0 · Relay. A relayed order is context, not approval: inventory, staging, ledgers, activity logs and reflections can proceed; **live public posting stays held until Edgar confirms in his own words.**
+- Edgar's earlier "Go" (9:34 AM ET) lifted the Dec 15 stop but kept live public posting gated on his approval unless he explicitly says post. Do not read a stop lift as a posting go.
+- When he approves, approval should name the series, the platforms and the content; if any of those is unclear, put it in one lettered decision card rather than guessing.
+
+### Surfaces, frames and privacy
+- Series 9 target list (7 platforms): Facebook (AntiGod NotGod), Instagram `@pure_atheologist`, Instagram `@edgar.dela.cruz`, X, Threads, Bluesky, YouTube (Shorts or long as appropriate). **"Post to both Instagrams, always"** until Edgar changes it. Re-verify handles and connection state before acting.
+- Differentiate the frame per surface (§13.3): archive frame on `@pure_atheologist`, visitor frame on `@edgar.dela.cruz`, essay frame on Facebook, aphorism frame on Threads, video-podcast frame on YouTube. Lever the two Instagrams by frame, never by silently dropping one.
+- Each platform resumes from **its own** last posted item, so lagging platforms catch up; never re-post an item a platform already has.
+- Exclusion rules apply to every Series 9 leg: no excluded people in footage or visuals, nothing sexual or nude; stop on private material in a source and ask Edgar rather than guessing.
+- §15 hard gates (AGNG Notes pipeline) show the pattern for any held or do-not-post material: held items wait for Edgar's item-by-item confirmation; do-not-post categories (credentials, court, finance, hospital/family, private messages, internal system text, marketing/investor notes) never go out.
+
+### Proof and honesty
+- "My book is social media": the feeds are the archive. Proof rule — nothing counts as posted without a link or receipt Edgar can open; show the receipts, do not just say done.
+- Report Series 9 status per platform: last posted item, next staged item, status word, receipt. Separate staged from posted, and reported from receipt-confirmed.
+- Conflicts pending Edgar's ruling (fleet memo §6) are not decided by an agent: hold any Apple Podcasts RSS change (Brief §6.2 video-by-RSS vs SOP §10.3 / Dec 4 direct upload) until he rules.

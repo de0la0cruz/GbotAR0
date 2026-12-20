@@ -56,3 +56,33 @@ Cumulative, WRITE_FORWARD (append new dated sections; never rewrite earlier ones
 - Every state claim carries a receipt: path + bytes + SHA-256, exit code, commit hash, or readback.
 - Tool output truncates large reads; slice with `sed`/`awk` ranges and print counts, not dumps. Large shell outputs may be saved to an output file; read that for full results.
 - Recompute counts by script rather than by hand.
+
+
+## 2026-12-20 10:13 ET — Series 9 Addendum
+
+**Scope:** Series 9 — Teatro Lluvia (50/60) & Listening Hall Podcasts (Les Bonheurs / Not Loves), 7-platform staging. **Method:** Mac Studio Ollama `llama3.3:70b-32k` draft (80%), audited and assembled by Child 5 `ollama-reflections-synth` (20%); sources SOP v1.0.2 §12–§15 and the Dec 20 fleet memo. New lessons only; earlier sections above stand.
+
+### Per-platform remainder and ledger
+- The per-platform pending state for Teatro Lluvia is tracked in `~/teatro-lluvia-publication-pending.jsonl` on the MacBook Air (per the relayed Series 9 order; not read by this child). Read it by exact path; do not recursively scan the Air home or Desktop.
+- Each of the 7 platforms has its own cursor (its last posted item). Build one owed-legs table per item: surface · route · status · receipt link · duplicate-check result.
+- Ledger is append-only, Cosmos-style: one row per leg with hash or URL receipt; "Posted" is a receipt state. When a leg closes, write a successor remainder file with a date and receipt; keep old snapshots, keep only one remainder live.
+- Duplicate-check before every leg. A timeout is not a failure receipt: re-check the surface before any retry. On a rate limit, stop that platform, archive its remaining queue with the exact error, and do not retry.
+- Size staged production to posting capacity; close older owed legs before producing more.
+
+### Browser, lock and host etiquette
+- Studio Chrome is a shared resource with a lock (`studio-chrome.lock`, reported held by GbotV1 · Voice during this window). Stay off Studio Chrome while another lane holds it; browser posting would also need Edgar's direct posting confirmation.
+- Signed-out platforms (for example a signed-out creator dashboard) are `BLOCKED` on sign-in, not failures to retry; sign-ins are Edgar's.
+- GitHub push on the re-registered Studio was failing on expired `gh` sign-in (reported in Master Team 2, Dec 20 morning); commit locally under WRITE_FORWARD and never touch tokens or the keychain.
+
+### Process proof
+- Keep a playable Markdown activity log for the lane and each child: metadata, actions, files with sizes and hashes, blockers, next steps, and both reflections.
+- Save screen recordings or step logs of any posting run with exact paths, bytes and SHA-256 in the activity log. Recordings must not show notifications, private names, links or tokens.
+- This reflections run made no recording because no posting run took place.
+
+### Gates carried from v1.0.2
+- §12: pick the mode from Edgar's ask; status files stay in operations register.
+- §13: making ≠ publishing; proof rule; read vs inventoried (do not say a file was read when only listed); dated claims are stale until re-verified; platform limits assumed false until live-tested for that attempt.
+- §14: transcripts verbatim; separate "saved in chat" from "arrived on Studio".
+- §15: pipeline-specific rules (feminine voices, Arz image, filename pattern) apply only to the AGNG Notes pipeline; do not carry them into Series 9 by default.
+- Pending rulings (§13.9, §15.8): hold Apple RSS changes; voice, image-source and caption-format conflicts stay open until Edgar rules. Caption format conflict: §10.3 "TL;DR: … #hashtags" vs handoff title + one line.
+- Privacy: `SOP-Working-With-Edgar.md` and `memory/` stay private and untracked; never copy them into public files, posts or handoffs; Brief §12 is never quoted or summarized outside Edgar's own AI systems.
