@@ -50,3 +50,14 @@ Same convention as the per-chat trees above: path-scoped tree, no nested `.git`,
 | Tree | Public repo | Link to GbotAR0 | Notes |
 |---|---|---|---|
 | Agents & Backlog | `https://github.com/de0la0cruz/agents-backlog.git` (`main`) | hub branch, URL pointer only (also in `00-Olympus/tools/mesh-links.json`) | Ollama-playable roster (11 bots, 44 helper slots), heartbeat and task-assignment app. Own repo, no history merged, no `.gitmodules`. Not GREEN, not LIVE. Roster context: `apps/agent-roster/`. |
+
+## Update 2026-12-21: workspace archive, public pointer and private bytes
+
+One archive, two repos. No history is merged. No archive bytes are copied into GbotAR0. No `.gitmodules`.
+
+| Tree | Repo | Visibility | Link to GbotAR0 |
+|---|---|---|---|
+| Workspace archive link | `https://github.com/de0la0cruz/edgar-workspace-link.git` (`main`, `91e6251`) | public | URL pointer only, also in `00-Olympus/tools/mesh-links.json`. Checksums and the integrity note. No chunk files. |
+| Workspace archive bytes | `https://github.com/de0la0cruz/edgar-workspace-2026-12-18.git` (`main`) | private | URL pointer only. The name is not written into `mesh-links.json`. A host-local deny line keeps the mesh from routing it into a public repo. |
+
+Local paths on the Studio: public checkout `~/Desktop/edgar-workspace-link`. Private checkout `~/Desktop/Edgar-workspace-2026-12-18`. Joined file, iCloud only: `~/Library/Mobile Documents/com~apple~CloudDocs/Edgar-workspace-2026-12-18/Edgar-workspace.tar.gz`. The joined gzip is truncated because part 03 is short in both source copies. Source part files were not modified.
