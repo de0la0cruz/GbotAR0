@@ -23,7 +23,7 @@ close-day (or existing CLOSE_RECEIPT)
 ### Hop branch (tonight proved)
 1. **Prefer** CopyToBox → `/workspace/mirrors/gbotar0-dayclose-mirror.tgz`
 2. **If CU_FLAPPING / CopyToBox dead:**  
-   `scp edgardelacruz@100.127.206.115:Desktop/GbotAR0-dayclose-mirror.tgz /workspace/mirrors/gbotar0-dayclose-mirror.tgz`  
+   `scp edgardelacruz@MINI_TAILSCALE_IP:Desktop/GbotAR0-dayclose-mirror.tgz /workspace/mirrors/gbotar0-dayclose-mirror.tgz`  
    or `scripts/hop/dayclose-pull-via-ssh.sh`
 3. Verify sha (example tonight: `1e46b0e7…` — always rehash live pack)
 4. Apply · write `state/mirror/DAYCLOSE_PULL_RECEIPT.json` with `via: copytobox | tailscale-scp`

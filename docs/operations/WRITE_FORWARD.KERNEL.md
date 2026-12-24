@@ -62,7 +62,7 @@ Face packet: `docs/operations/WRITE_FORWARD.BOT.PACKET.md`.
 
 ## Remote MCP (Tailscale Funnel — look only)
 
-Live: `https://edgars-mac-mini.tail9ff217.ts.net/mcp`  
+Live: `https://MINI_TAILNET_NAME/mcp`  
 Tools only: `cp_status`, `measure_tree`, `list_ready`, `approve_gate`, `wf_status`.  
 Do not expose `inject` / `write_forward` / `run_shell`.  
 Bearer: `state/wf/mcp.bearer`. Add in Grok Bot as `relay`. SOP: `WRITE_FORWARD.MCP.md`.

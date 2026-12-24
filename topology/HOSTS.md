@@ -7,8 +7,8 @@ Refreshed: 2026-09-01 04:39 PM EDT
 
 | Host | LAN | Tailscale | Role |
 |---|---|---|---|
-| Mini | 192.168.1.119 | 100.127.206.115 | Canonical worktree + live AEN book |
-| Air | 192.168.1.102 | 100.85.12.105 | Mirror workplace / complement pens |
+| Mini | MINI_LAN_IP | MINI_TAILSCALE_IP | Canonical worktree + live AEN book |
+| Air | AIR_LAN_IP | AIR_TAILSCALE_IP | Mirror workplace / complement pens |
 | GbotAR0 computer | (box) | — | Package mirror `/home/box/GbotAR0` |
 
 ## Paths
@@ -17,7 +17,7 @@ Refreshed: 2026-09-01 04:39 PM EDT
 - REGEX SOURCE: `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX SOURCE`
 - GENERATIONS (S12): `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/WORKFLOWS/agng-sector12-regex-astsp-sse-v1.0.0/GENERATIONS`
 - This package: `/Users/edgardelacruz/Desktop/GbotAR0`
-- Relay Funnel: `https://edgars-mac-mini.tail9ff217.ts.net/mcp` · names `fastmcp` / `remote` / `relay`
+- Relay Funnel: `https://MINI_TAILNET_NAME/mcp` · names `fastmcp` / `remote` / `relay`
 
 ## Bridge
 One-way live replica Mini→Air over LAN when Owner greenlights full replica. No mount. No second sqlite writer.

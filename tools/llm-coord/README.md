@@ -17,7 +17,7 @@ Built 2026-12-16 for Edgar (Relay / GbotAR0). Runs on the **Mac Studio** under L
 4. **Summary**: the 70B writes the cycle summary + `FLAGS:` line.
 5. **Keep-alive**: re-warm every Mac model with `keep_alive: -1` (bridge calls reset it). The box worker warms its own model every 4 min.
 
-On start (including after every reboot) it waits up to 15 min for the Studio Ollama and the bridge to answer before cycle 1. The box job server binds the Studio tailnet IP (100.82.160.85:8795) and retries each cycle if Tailscale is late.
+On start (including after every reboot) it waits up to 15 min for the Studio Ollama and the bridge to answer before cycle 1. The box job server binds the Studio tailnet IP (STUDIO_TAILSCALE_IP:8795) and retries each cycle if Tailscale is late.
 
 ## Files (Studio: ~/relay-work/llm-coord/)
 - `bin/llm_coord.py` — daemon (Python 3.9 stdlib, /usr/bin/python3). `config.json` (optional) overrides DEFAULT_CFG.

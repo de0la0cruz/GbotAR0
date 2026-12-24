@@ -1,6 +1,6 @@
 # Relay review of 7B outputs — 2026-12-15 ~8:10 PM ET
 
-Model llama2:7b-chat-q4_K_M on the Studio (100.82.160.85:11434), called with bin/q7. Raw 7B outputs are the 7b-*.md files; latency and token counts in the matching .meta files. Inputs: link-batches = /tmp/edgar-link-batch{,2,3}.log; worktree-repair = /tmp/edgar-link-worktree-repair.log; health = health-20261215-2008.txt; part1 = part1-results.txt.
+Model llama2:7b-chat-q4_K_M on the Studio (STUDIO_TAILSCALE_IP:11434), called with bin/q7. Raw 7B outputs are the 7b-*.md files; latency and token counts in the matching .meta files. Inputs: link-batches = /tmp/edgar-link-batch{,2,3}.log; worktree-repair = /tmp/edgar-link-worktree-repair.log; health = health-20261215-2008.txt; part1 = part1-results.txt.
 
 | Output | Latency | Verdict | Errors Relay found |
 |---|---|---|---|

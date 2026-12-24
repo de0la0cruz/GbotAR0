@@ -13,10 +13,10 @@ Reply with the question number and your answer, e.g. "Q9 yes, core 1.4 GiB first
 |---|---|---|---|---|---|
 | Mac Studio | connected | 789 GiB free | ~/Desktop/GbotAR0/00-Olympus present (13 entries) | :8790 HTTP 200 (local); /grill/ HTTP 404 (not served) | qwen2.5-coder:7b (4.7 GB) installed; qwen3-coder:30b still pulling (`ollama pull` PID 18908 since 6:45 PM ET, not yet in `ollama list`; last reading 37% at 7:54 PM ET) |
 | Mac Mini | connected | 896 MiB free (917,448 KiB) - below 5 GB floor | ~/Desktop/GbotAR0/00-Olympus present (12 entries, no state/) | not a server host | qwen2.5:7b-instruct, embeddinggemma (no new pulls; paused under floor) |
-| MacBook Air | connected | 19 GiB free | ~/Desktop/GbotAR0/00-Olympus present (13 entries) | reached Studio http://100.82.160.85:8790/ over Tailscale: HTTP 200 | qwen2.5-coder:7b, gemma4:12b, qwen3.5:9b |
+| MacBook Air | connected | 19 GiB free | ~/Desktop/GbotAR0/00-Olympus present (13 entries) | reached Studio http://STUDIO_TAILSCALE_IP:8790/ over Tailscale: HTTP 200 | qwen2.5-coder:7b, gemma4:12b, qwen3.5:9b |
 | Linux box (my computer) | local | 36 GiB free on /workspace | /workspace/GbotAR0/00-Olympus present | :8792 HTTP 200 | none (box egress to Ollama storage blocked) |
-| iPhone 12 Pro (Max) | not connected to Grok Bot at 8:00 PM ET; no filesystem/SSH mount | n/a | reads Olympus via Studio Tailscale dashboard http://100.82.160.85:8790/ | client only | n/a |
-| iPhone 16 Pro (Max) | not connected to Grok Bot at 8:00 PM ET; no filesystem/SSH mount | n/a | reads Olympus via Studio Tailscale dashboard http://100.82.160.85:8790/ | client only | n/a |
+| iPhone 12 Pro (Max) | not connected to Grok Bot at 8:00 PM ET; no filesystem/SSH mount | n/a | reads Olympus via Studio Tailscale dashboard http://STUDIO_TAILSCALE_IP:8790/ | client only | n/a |
+| iPhone 16 Pro (Max) | not connected to Grok Bot at 8:00 PM ET; no filesystem/SSH mount | n/a | reads Olympus via Studio Tailscale dashboard http://STUDIO_TAILSCALE_IP:8790/ | client only | n/a |
 
 ## Regex findings (real counts)
 
@@ -355,7 +355,7 @@ Graphify base (dumps/olympus-graph.json): 92 nodes, 1838 edges, from 135,002 fil
 - **Next once approved:** Append changes as dated addenda.
 
 ## Front end and back end of GbotAR0 (every host)
-- Front end: Studio dashboard :8790 (live, Tailscale 100.82.160.85 for both iPhones and Air), box :8792 (live), GitHub `docs/` UI staged, Pages off (Q-PAGES).
+- Front end: Studio dashboard :8790 (live, Tailscale STUDIO_TAILSCALE_IP for both iPhones and Air), box :8792 (live), GitHub `docs/` UI staged, Pages off (Q-PAGES).
 - Back end: `00-Olympus/backend/server.js` (SSE), `apps/master-task-list` (52 tasks), Cosmos proposals, playable Qwen runner. Mini and Air hold mirrors only; iPhones are clients only.
 
 ## Honest gaps

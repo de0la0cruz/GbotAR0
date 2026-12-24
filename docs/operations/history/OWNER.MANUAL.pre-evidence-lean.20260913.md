@@ -1182,7 +1182,7 @@ Also pin `skills/grill_me.md` · `skills/update.md` · latest `skills/saved/gril
 Read the bearer locally (`cat state/wf/mcp.bearer`). Never paste it into chat, maps, or git.
 
 Bind: Grok Bot → Plugins → relay  
-URL: `https://edgars-mac-mini.tail9ff217.ts.net/mcp`  
+URL: `https://MINI_TAILNET_NAME/mcp`  
 Header: `Authorization: Bearer <that file>`  
 FastMCP: `127.0.0.1:8787` behind Funnel.
 

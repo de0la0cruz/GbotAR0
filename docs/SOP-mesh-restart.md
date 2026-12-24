@@ -9,9 +9,9 @@ After any reboot of any mesh host (Mac Studio, Mac Mini, MacBook Air, Relay's bo
 ## 2. Scope
 | Host | Tailnet name | Ollama service (owner) | Key model(s) pinned | Ollama log |
 |---|---|---|---|---|
-| Studio | edgars-mac-studio.tail9ff217.ts.net (100.82.160.85) | launchd `dev.agng.studio.ollama` (agng2 bundled ollama 0.40.13, 127.0.0.1:11434) | llama3.3:70b (coordinator) | ~/Library/Application Support/agng2 Studio/ollama/logs/stderr.log + stdout.log |
-| Mini | edgars-mac-mini.tail9ff217.ts.net (100.127.206.115) | launchd `sh.brew.ollama` (Homebrew 0.33.0, 127.0.0.1:11434; tailnet TCP 11434 via existing tailscale serve) | gemma4:12b | /opt/homebrew/var/log/ollama.log |
-| Air | agng-aen-rpc.tail9ff217.ts.net (100.85.12.105) | Ollama.app login item `com.ollama.ollama` (0.40.22, *:11434 via `com.gbotar0.ollama-host-env` → OLLAMA_HOST=0.0.0.0:11434) | bonsai-2:9b (needs think:false) | ~/.ollama/logs/server.log |
+| Studio | STUDIO_TAILNET_NAME (STUDIO_TAILSCALE_IP) | launchd `dev.agng.studio.ollama` (agng2 bundled ollama 0.40.13, 127.0.0.1:11434) | llama3.3:70b (coordinator) | ~/Library/Application Support/agng2 Studio/ollama/logs/stderr.log + stdout.log |
+| Mini | MINI_TAILNET_NAME (MINI_TAILSCALE_IP) | launchd `sh.brew.ollama` (Homebrew 0.33.0, 127.0.0.1:11434; tailnet TCP 11434 via existing tailscale serve) | gemma4:12b | /opt/homebrew/var/log/ollama.log |
+| Air | AIR_TAILNET_NAME (AIR_TAILSCALE_IP) | Ollama.app login item `com.ollama.ollama` (0.40.22, *:11434 via `com.gbotar0.ollama-host-env` → OLLAMA_HOST=0.0.0.0:11434) | bonsai-2:9b (needs think:false) | ~/.ollama/logs/server.log |
 | Box | (Relay's computer; not a tailnet Ollama endpoint) | ~/.local/ollama/bin/ollama (0.40.19, 127.0.0.1:11434) via ~/.bashrc hooks | qwen2.5-3b-hf:latest | ~/.local/share/ollama/ollama-serve.log |
 
 Out of scope: model installs/removals (llama2:7b-chat-q4_K_M is never installed anywhere), Tailscale identity changes, tailscale serve/funnel edits, `mcp_ctl start`.
@@ -35,7 +35,7 @@ Out of scope: model installs/removals (llama2:7b-chat-q4_K_M is never installed 
 **Mac Mini**
 1. Tailscale (login item) → existing serve config persists (`/` → 127.0.0.1:8787 bridge, TCP 11434, :8443 → 8790, :10000 → 8795).
 2. `sh.brew.ollama` (RunAtLoad, KeepAlive) on 127.0.0.1:11434.
-3. `com.gbotar0.wf-mcp` (RunAtLoad, KeepAlive) — MCP bridge on 127.0.0.1:8787, public https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp.
+3. `com.gbotar0.wf-mcp` (RunAtLoad, KeepAlive) — MCP bridge on 127.0.0.1:8787, public https://MINI_TAILNET_NAME/bridge/mcp.
 4. `com.gbotar0.ollama-warm` pins gemma4:12b. qwen2.5-coder:7b is **not** pinned: the Mini's scheduler evicts it for memory (7.6 GiB predicted vs 4–6 GiB available); it loads on demand.
 5. `com.gbotar0.ollama-logterm` opens Terminal on /opt/homebrew/var/log/ollama.log.
 

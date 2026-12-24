@@ -9,9 +9,9 @@ How Grok (cloud + phone) reaches FastMCP on this Mini. Not how work moves.
 | Field | Value |
 |---|---|
 | Publish | Tailscale Funnel on this Mini |
-| Public URL | `https://edgars-mac-mini.tail9ff217.ts.net/mcp` |
+| Public URL | `https://MINI_TAILNET_NAME/mcp` |
 | Origin | `http://127.0.0.1:8787` (FastMCP) |
-| MagicDNS | `edgars-mac-mini.tail9ff217.ts.net` · tailnet `tail9ff217.ts.net` |
+| MagicDNS | `MINI_TAILNET_NAME` · tailnet `TAILNET_NAME` |
 | Why Funnel | Grok rejects localhost and RFC1918. `100.x` is not a Grok URL. |
 | Auth header | `Authorization: Bearer` + `state/wf/mcp.bearer` |
 | Mini Grok | `~/.grok` `[mcp_servers.relay]` → **loopback** `http://127.0.0.1:8787/mcp` |
@@ -28,6 +28,6 @@ Mini doctor healthy ≠ Bot healthy. Bot `user-relay` needs sessionful GET /mcp 
 3. Funnel persists in Tailscale. The daemon does not. After reboot: `gbotar0 wf mcp start`.
 4. Mac asleep → Bot is blind and the writer is asleep.
 5. `tailscale funnel reset` drops the public HTTPS. Do not do that unless Owner asked.
-6. Do not expose `inject` on this URL. Do not give Grok `100.127.206.115`.
+6. Do not expose `inject` on this URL. Do not give Grok `MINI_TAILSCALE_IP`.
 
 Twin: `FASTMCP.md` — the process Funnel fronts.

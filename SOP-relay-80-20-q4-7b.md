@@ -30,7 +30,7 @@ The 7B drafts; Relay decides. Nothing the 7B writes leaves the box, gets committ
 |---|---|
 | Model tag | `llama2:7b-chat-q4_K_M` (Llama 2 7B chat, Q4_K_M, digest `fe3834f64df5`, 4.1 GB on disk, about 6.3 GB loaded, ctx 4096) |
 | Host | **Mac Studio only** (agng2 Studio Ollama 0.40.13, launchd `dev.agng.studio.ollama`) |
-| Primary endpoint | `http://100.82.160.85:11434` (Studio over Tailscale, DELACRUZ identity) |
+| Primary endpoint | `http://STUDIO_TAILSCALE_IP:11434` (Studio over Tailscale, DELACRUZ identity) |
 | Fallback | `http://127.0.0.1:11434` (on the Studio itself; pin 127.0.0.1, not localhost) |
 | Mac Mini | Does **not** host the 7B (Edgar, 2026-12-15 8:06 PM). Do not pull or load it there. Mini callers use the Studio endpoint. |
 | MacBook Air | Does not host the 7B. Calls the Studio endpoint over Tailscale. (A 4.08 GB partial blob from a stopped pull remains in `~/.ollama/models/blobs`; not deleted.) |
@@ -47,7 +47,7 @@ bin/q7 -f /tmp/some.log "Summarize this log. Problems: line at the end."
 
 Env overrides: `Q7_ENDPOINT`, `Q7_MODEL`, `Q7_CTX` (default 4096), `Q7_TIMEOUT`. Reply goes to stdout; endpoint, model, latency and token counts go to stderr.
 
-Raw API: `curl -s http://100.82.160.85:11434/api/generate -d '{"model":"llama2:7b-chat-q4_K_M","prompt":"...","stream":false}'`
+Raw API: `curl -s http://STUDIO_TAILSCALE_IP:11434/api/generate -d '{"model":"llama2:7b-chat-q4_K_M","prompt":"...","stream":false}'`
 
 ## 6. Review rules (what Relay checks)
 

@@ -26,7 +26,7 @@ HOLDs still bind.
 
 ## Pick (Owner 1:53 PM ET)
 
-One-way live replica Mini → Air over LAN (`192.168.1.119` → `192.168.1.102`). Not a mount. Not Tailscale as the file path. Tailscale stays the hop wire.
+One-way live replica Mini → Air over LAN (`MINI_LAN_IP` → `AIR_LAN_IP`). Not a mount. Not Tailscale as the file path. Tailscale stays the hop wire.
 
 Why: git + two Agentastic writers + sqlite on SMB/sshfs lock and stall. A mount dies if Mini dies, so it is not the backup host. Replica keeps Air on local disk. Mini remains the only write path. Air hops SSH and auto-replies. Mini publishes AEN. Park Air `Codex/2026-07-13` WT and Air Aug-21 sqlite.
 
@@ -37,7 +37,7 @@ Do not start the replica until six-root recanon lands.
 
 Start the replica after six-root recanon lands. Notify Owner when the full replica is live.
 
-- One-way LAN rsync Mini `192.168.1.119` → Air `192.168.1.102`
+- One-way LAN rsync Mini `MINI_LAN_IP` → Air `AIR_LAN_IP`
 - Source: Mini `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2`
 - Dest: Air `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2`
 - Park first: Air `/Users/edgardelacruz/Desktop/Codex/2026-07-13/openai-codex-execution-prompt-ag-ng-2` and Air `~/.aen-mesh/state/aen-continuity.sqlite3`

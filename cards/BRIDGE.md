@@ -10,7 +10,7 @@
 
 ```
 http://127.0.0.1:8787/bridge/mcp
-https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp
+https://MINI_TAILNET_NAME/bridge/mcp
 ```
 
 Funnel `/` already proxies `127.0.0.1:8787`. Do not reset Funnel. Do not hairpin it.  

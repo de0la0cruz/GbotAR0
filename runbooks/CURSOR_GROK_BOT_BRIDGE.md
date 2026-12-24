@@ -24,7 +24,7 @@ MCP tools, only on this socket: `ping_cursor`, `ping_grok`, `bridge_status`, `re
 | Who | URL |
 |---|---|
 | Cursor on this Mini | `http://127.0.0.1:8787/bridge/mcp` |
-| Grok Bot plugin `user-bridge` | `https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp` |
+| Grok Bot plugin `user-bridge` | `https://MINI_TAILNET_NAME/bridge/mcp` |
 
 Cursor can also spawn stdio with no secret. Project file: `.cursor/mcp.json` server `gbotar0-bridge`.
 

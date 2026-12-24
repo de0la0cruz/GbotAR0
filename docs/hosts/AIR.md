@@ -6,8 +6,8 @@ Refreshed: 2026-09-01 04:45 PM EDT
 |---|---|
 | Role | Mirror workplace / complement pens; never second AEN writer |
 | Hostname | Edgars-Air / Tailscale `agng-aen-rpc` |
-| LAN | `192.168.1.102` |
-| Tailscale | `100.85.12.105` |
+| LAN | `AIR_LAN_IP` |
+| Tailscale | `AIR_TAILSCALE_IP` |
 | Dest worktree | `/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2` |
 | Parked July-13 | `/Users/edgardelacruz/Desktop/Codex/2026-07-13/openai-codex-execution-prompt-ag-ng-2` |
 

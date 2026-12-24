@@ -71,7 +71,7 @@ launchd `config/launchd/com.gbotar0.wf-drain.plist` exists. **Do not load** unti
 Remote MCP is up via Tailscale Funnel (look tools only):
 
 ```
-https://edgars-mac-mini.tail9ff217.ts.net/mcp
+https://MINI_TAILNET_NAME/mcp
 ```
 
 Add in Bot chat / Settings → Plugins as `relay` with `Authorization: Bearer` from Owner’s `state/wf/mcp.bearer`. Do not ask Owner to paste the token into this packet. SOP: `WRITE_FORWARD.MCP.md`.

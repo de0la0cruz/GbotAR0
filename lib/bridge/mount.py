@@ -1,6 +1,6 @@
 """Serve the bridge under /bridge on the relay process.
 
-Funnel already proxies https://edgars-mac-mini.tail9ff217.ts.net/ to 127.0.0.1:8787.
+Funnel already proxies https://MINI_TAILNET_NAME/ to 127.0.0.1:8787.
 A new path there does not reset Funnel. The relay tool list stays on /mcp.
 """
 from __future__ import annotations

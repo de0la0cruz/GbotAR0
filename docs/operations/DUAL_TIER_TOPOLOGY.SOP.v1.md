@@ -48,7 +48,7 @@ Logistics hop (when CU_FLAP): Tailscale box↔Mini  (NOT a second SoT writer)
 - Shared truth reaches box via dayclose pack / hop / CopyToBox
 
 ### Hop (tonight)
-- Box `gbotar0-box` `100.118.177.82` ↔ Mini `edgars-mac-mini` `100.127.206.115`
+- Box `gbotar0-box` `BOX_TAILSCALE_IP` ↔ Mini `edgars-mac-mini` `MINI_TAILSCALE_IP`
 - Prefer CopyToBox; fallback Tailscale scp when `FLAP.json` = CU_FLAPPING
 - Split: **mirror-flap** vs **inject-liveness** (SPINE.PLAYABLES gap #6)
 

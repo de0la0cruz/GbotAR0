@@ -3,7 +3,7 @@
 Refreshed: 2026-09-01 04:45 PM EDT
 
 ## Owner pick
-One-way live replica **Mini → Air** over LAN (`192.168.1.119` → `192.168.1.102`). Not a mount. Not Tailscale-as-share.
+One-way live replica **Mini → Air** over LAN (`MINI_LAN_IP` → `AIR_LAN_IP`). Not a mount. Not Tailscale-as-share.
 Tailscale/SSH remain the hop. AEN book stays Mini `~/.aen-mesh` only.
 
 ## Rules

@@ -6,7 +6,7 @@
 Tailscale Funnel. How Grok reaches FastMCP. Not how work moves.
 
 ```
-https://edgars-mac-mini.tail9ff217.ts.net/mcp
+https://MINI_TAILNET_NAME/mcp
 → 127.0.0.1:8787
 ```
 

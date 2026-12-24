@@ -9,8 +9,8 @@ Operating mode: write-forward only, zero deletions. Tailscale: DELACRUZ identity
     Qwen 2.5 3B (qwen2.5-3b-hf)  --MCP-->  com.gbotar0.wf-mcp (launchd)   --HTTP-->  Ollama :11434 on each host
     calls the bridge                       127.0.0.1:8787                            over Tailscale (DELACRUZ identity)
                                            tailscale serve:
-                                           https://edgars-mac-mini.tail9ff217.ts.net/mcp         -> Relay tools (narrow, 20 tools)
-                                           https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp  -> bridge tools incl. model calls
+                                           https://MINI_TAILNET_NAME/mcp         -> Relay tools (narrow, 20 tools)
+                                           https://MINI_TAILNET_NAME/bridge/mcp  -> bridge tools incl. model calls
 
 - The box has no tailnet IP of its own (Grok Bot Tailscale plugin), so the bridge cannot call the box. The box calls the bridge.
 - The model tools live on the **bridge** endpoint (/bridge/mcp, lib/bridge/mcp_http.py), not on the Relay endpoint (/mcp, lib/wf/mcp_http.py). bridge_status flags RELAY_WIDENED if ping/bridge tools appear on /mcp; the Relay connector stays narrow.
@@ -34,8 +34,8 @@ One place for hosts, URLs, Host header, enabled flag and preferred (default) mod
 | Host | URL | Default model (preferred_model) | Other models / role |
 |---|---|---|---|
 | mini | http://127.0.0.1:11434 | gemma4:12b | qwen2.5-coder:7b for coding (coding_model). Bridge host, local. |
-| studio | http://edgars-mac-studio.tail9ff217.ts.net:11434 | llama3.3:70b (coordinator) | llama3.3:70b-32k; papa-sancho-abuelito-edgar:latest, with backup tag papa-sancho-abuelito-edgar:20261209. |
-| air | http://agng-aen-rpc.tail9ff217.ts.net:11434 (100.85.12.105) | bonsai-2:9b | Backup qwen2.5:3b (backup_model). bonsai needs think:false; without it the reply has no response field. Tailnet name is agng-aen-rpc. |
+| studio | http://STUDIO_TAILNET_NAME:11434 | llama3.3:70b (coordinator) | llama3.3:70b-32k; papa-sancho-abuelito-edgar:latest, with backup tag papa-sancho-abuelito-edgar:20261209. |
+| air | http://AIR_TAILNET_NAME:11434 (AIR_TAILSCALE_IP) | bonsai-2:9b | Backup qwen2.5:3b (backup_model). bonsai needs think:false; without it the reply has no response field. Tailnet name is agng-aen-rpc. |
 | box | none from the bridge | qwen2.5-3b-hf:latest | Reference only, enabled=false: the box has no tailnet IP, so it calls the bridge and the bridge cannot call it. All 8 Qwen models (see section 8). |
 
 Final defaults recorded 2026-12-16 8:17 AM ET per parent update. Mesh run 3 (about 8:16 AM ET) passed on all six models and on Mini to Studio and Air to Mini, all with Host: localhost and think:false.
@@ -80,7 +80,7 @@ Do **not** use "gbotar0 bridge reload" or "mcp_ctl start" for bring-up: bridge r
 ## 5. Verify model calls
 
     bin/bridge-up --check
-    # or MCP tools/call on https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp with the bearer:
+    # or MCP tools/call on https://MINI_TAILNET_NAME/bridge/mcp with the bearer:
     #   models_list {}
     #   model_generate {"host": "studio", "prompt": "..."}
 
@@ -106,7 +106,7 @@ Verified 2026-12-16 about 7:56 AM ET through the public bridge URL: mini gemma4:
 
 The Air is enabled (2026-12-16 morning, Ollama listening on *:11434 via LaunchAgent com.gbotar0.ollama-host-env with OLLAMA_HOST=0.0.0.0:11434). If it drops off:
 1. Edgar brings the Air up and it joins the tailnet (DELACRUZ identity).
-2. Check from the Mini: curl -s -H 'Host: localhost' http://agng-aen-rpc.tail9ff217.ts.net:11434/api/tags
+2. Check from the Mini: curl -s -H 'Host: localhost' http://AIR_TAILNET_NAME:11434/api/tags
 3. In config/model-mesh.hosts.json set hosts.air.enabled = true and keep preferred_model = bonsai-2:9b (backup qwen2.5:3b). The registry is read on every call, so no reload is needed.
 4. models_list {"host": "air"} should show ONLINE; model_generate {"host": "air", "prompt": "..."}.
 
@@ -118,7 +118,7 @@ Set up by another worker on the box (its notes: /workspace/model-mesh/SOP-box-ol
 - Check: /home/box/.local/ollama/bin/ollama-autostart.sh status ; curl -s http://127.0.0.1:11434/api/version
 - Models (8): qwen2.5-3b-hf:latest (main), qwen2.5:3b, qwen2.5-coder:7b, qwen2.5-coder:0.5b, qwen2.5:1.5b-instruct, qwen2.5:1.5b-instruct-registry, qwen2.5:0.5b, qwen2.5:0.5b-registry. ollama pull does not work on the box (registry blob host refused); blobs were fetched with curl and registered.
 - Five zero-filled *-partial files (about 8.4 GB) remain in ~/.ollama/models/blobs. Do not delete without Edgar's approval.
-- The box reaches the bridge at https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp with the bearer.
+- The box reaches the bridge at https://MINI_TAILNET_NAME/bridge/mcp with the bearer.
 
 ## 9. Files
 

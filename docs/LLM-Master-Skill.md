@@ -24,10 +24,11 @@ Any AI agent that Edgar asks to operate his local LLM mesh. The agent may be run
 | Term | Meaning |
 |---|---|
 | Host | One machine that runs (or calls) Ollama: Mac Studio, Mac Mini, MacBook Air, or the current cloud agent host. |
-| Tailnet | Edgar's private Tailscale network, tail9ff217.ts.net, signed in under the **DELACRUZ** identity. Hosts reach each other by MagicDNS name. |
+| Tailnet | Edgar's private Tailscale network, TAILNET_NAME, signed in under the **DELACRUZ** identity. Hosts reach each other by MagicDNS name. |
+| Address placeholders | Names such as STUDIO_TAILSCALE_IP or MINI_TAILNET_NAME stand for real addresses. Each machine keeps them in `state/private-addresses.env` in its GbotAR0 folder, which git ignores, or in `~/.gbotar0/private-addresses.env` where it has no GbotAR0 folder. Never commit or post that file. |
 | Coordinator | The Studio model that plans and summarizes the coordination loop: llama3.3:70b. |
 | Worker | A smaller local model that does a piece of the loop's work: Mini gemma4:12b, Mini qwen2.5-coder:7b, Air bonsai-2:9b, box qwen2.5-3b-hf. |
-| Bridge | The Mini MCP bridge (com.gbotar0.wf-mcp), published at https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp. It exposes the model tools models_list and model_generate to callers that cannot reach a host directly. |
+| Bridge | The Mini MCP bridge (com.gbotar0.wf-mcp), published at https://MINI_TAILNET_NAME/bridge/mcp. It exposes the model tools models_list and model_generate to callers that cannot reach a host directly. |
 | Cloud agent host | Whatever VM or workspace the operating agent runs on. Today it is the Grok Bot box ("Relay's computer"). |
 | Pinned | A model loaded with keep_alive -1, so Ollama keeps it resident (expires_at in year 2319). |
 
@@ -100,7 +101,7 @@ Every action here is written as a plain shell command or an HTTP request (curl).
 ### 2.1 Mac Studio — coordinator host
 | Field | Value |
 |---|---|
-| MagicDNS / IP | edgars-mac-studio.tail9ff217.ts.net (100.82.160.85) |
+| MagicDNS / IP | STUDIO_TAILNET_NAME (STUDIO_TAILSCALE_IP) |
 | Role | Coordinator host. Runs the coordinator model, the steering dashboard and the coordination loop. Holds the DELACRUZ Tailscale sign-in. |
 | Ollama | **Ollama.app 0.40.22** (login item com.ollama.ollama, SMAppService), server at /Applications/Ollama.app/Contents/Resources/ollama, 127.0.0.1:11434. Decided by Edgar 2026-12-16 8:52 AM ET. |
 | Retired | launchd dev.agng.studio.ollama (agng2 bundled ollama 0.40.13). Booted out and disabled at about 8:54 AM ET; its plist is kept, with backup ~/Library/LaunchAgents/dev.agng.studio.ollama.plist.bak-20261216-app. |
@@ -116,7 +117,7 @@ Every action here is written as a plain shell command or an HTTP request (curl).
 ### 2.2 Mac Mini — bridge host
 | Field | Value |
 |---|---|
-| MagicDNS / IP | edgars-mac-mini.tail9ff217.ts.net (100.127.206.115 per SOP-mesh-restart) |
+| MagicDNS / IP | MINI_TAILNET_NAME (MINI_TAILSCALE_IP per SOP-mesh-restart) |
 | Role | Bridge host: MCP bridge for model calls; worker host. |
 | Ollama | Homebrew ollama (sh.brew.ollama, 0.33.0 per SOP-mesh-restart and mesh-boot-check), 127.0.0.1:11434; tailnet TCP 11434 through the existing tailscale serve mapping. |
 | Model folder | /Users/edgardelacruz/.ollama/models (launchctl getenv OLLAMA_MODELS on the Mini, about 8:58 AM ET) |
@@ -124,12 +125,12 @@ Every action here is written as a plain shell command or an HTTP request (curl).
 | launchd jobs | sh.brew.ollama, com.gbotar0.wf-mcp (bridge, 127.0.0.1:8787), com.gbotar0.ollama-warm (pins gemma4:12b), com.gbotar0.ollama-logterm. Also present: local.edgar.ollama-tandem (not modified). |
 | Models | gemma4:12b (pinned), qwen2.5-coder:7b (on demand only; evicted for memory if pinned). |
 | Disk floor | 5 GB free (35 GiB free at about 8:58 AM ET) |
-| Verify | \`curl -s -H 'Host: localhost' http://127.0.0.1:11434/api/tags\`; \`curl -s https://edgars-mac-mini.tail9ff217.ts.net/bridge/health\`; \`bin/bridge-up --check\` in the Mini GbotAR0 repo; \`~/relay-work/boot/bin/mesh-boot-check\` |
+| Verify | \`curl -s -H 'Host: localhost' http://127.0.0.1:11434/api/tags\`; \`curl -s https://MINI_TAILNET_NAME/bridge/health\`; \`bin/bridge-up --check\` in the Mini GbotAR0 repo; \`~/relay-work/boot/bin/mesh-boot-check\` |
 
 ### 2.3 MacBook Air — worker host
 | Field | Value |
 |---|---|
-| MagicDNS / IP | agng-aen-rpc.tail9ff217.ts.net (100.85.12.105) |
+| MagicDNS / IP | AIR_TAILNET_NAME (AIR_TAILSCALE_IP) |
 | Role | Worker host. Final model targets: bonsai-2:9b plus qwen2.5:3b. |
 | Ollama | Ollama.app (com.ollama.ollama, 0.40.22), *:11434 through com.gbotar0.ollama-host-env, which runs \`launchctl setenv OLLAMA_HOST 0.0.0.0:11434\` at login. |
 | Model folder | /Users/edgardelacruz/.ollama/models (exists; default location, OLLAMA_MODELS not set) |
@@ -148,7 +149,7 @@ Every action here is written as a plain shell command or an HTTP request (curl).
 |---|---|
 | Provider or agent | Grok Bot box / Claude / Meta / other |
 | OS | |
-| Tailnet access | direct Tailscale / through the Mini bridge https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp / none |
+| Tailnet access | direct Tailscale / through the Mini bridge https://MINI_TAILNET_NAME/bridge/mcp / none |
 | Local Ollama | yes / no (version, binary path, bind address) |
 | Model folder | |
 | Log path | |
@@ -160,7 +161,7 @@ Every action here is written as a plain shell command or an HTTP request (curl).
 |---|---|
 | Provider or agent | Grok Bot box |
 | OS | Linux; PID 1 is tini; no systemd, no cron; no xfce4-session, so XDG autostart is not honored |
-| Tailnet access | No tailscale or ping binaries and no inbound tailnet address. It calls the public Mini bridge URL, calls the Studio by MagicDNS outbound (box worker pulls jobs from edgars-mac-studio.tail9ff217.ts.net:8795), and pushes its proxy state to the Studio dashboard. |
+| Tailnet access | No tailscale or ping binaries and no inbound tailnet address. It calls the public Mini bridge URL, calls the Studio by MagicDNS outbound (box worker pulls jobs from STUDIO_TAILNET_NAME:8795), and pushes its proxy state to the Studio dashboard. |
 | Local Ollama | yes: v0.40.19 at /home/box/.local/ollama/bin/ollama, 127.0.0.1:11434; env ~/.config/ollama/env (OLLAMA_HOST=127.0.0.1:11434, OLLAMA_CONTEXT_LENGTH=32768) |
 | Model folder | /home/box/.ollama/models |
 | Log path | ~/.local/share/ollama/ollama-serve.log |
@@ -249,8 +250,8 @@ Let hosts and the bridge reach each other's Ollama servers safely over the exist
 The rules in §1.5. If Tailscale is down, stop and report to Edgar.
 
 ### 5.3 Endpoints
-- Ollama: http://edgars-mac-studio.tail9ff217.ts.net:11434, http://edgars-mac-mini.tail9ff217.ts.net:11434, http://agng-aen-rpc.tail9ff217.ts.net:11434.
-- Bridge: com.gbotar0.wf-mcp on the Mini, 127.0.0.1:8787, published at https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp. Bearer in state/wf/mcp.bearer (mode 600). **Never print, paste or commit it.** Health: https://edgars-mac-mini.tail9ff217.ts.net/bridge/health. Model tools are on /bridge/mcp only.
+- Ollama: http://STUDIO_TAILNET_NAME:11434, http://MINI_TAILNET_NAME:11434, http://AIR_TAILNET_NAME:11434.
+- Bridge: com.gbotar0.wf-mcp on the Mini, 127.0.0.1:8787, published at https://MINI_TAILNET_NAME/bridge/mcp. Bearer in state/wf/mcp.bearer (mode 600). **Never print, paste or commit it.** Health: https://MINI_TAILNET_NAME/bridge/health. Model tools are on /bridge/mcp only.
 - Bring-up (Mini repo): \`bin/bridge-up --check\` (read-only), \`bin/bridge-up\` (repair), \`bin/bridge-up --reload\`.
 
 ### 5.4 Call rules
@@ -260,19 +261,19 @@ The rules in §1.5. If Tailscale is down, stop and report to Edgar.
 
 Example:
 
-    curl -s -H 'Host: localhost' http://edgars-mac-mini.tail9ff217.ts.net:11434/api/generate \
+    curl -s -H 'Host: localhost' http://MINI_TAILNET_NAME:11434/api/generate \
       -d '{"model":"gemma4:12b","prompt":"Reply OK","stream":false,"think":false}'
 
 ### 5.5 Host matrix
 | Host | How it connects |
 |---|---|
-| Studio | On the tailnet; reaches Mini and Air directly by MagicDNS with Host: localhost. Tailscale also listens on 100.82.160.85:11434 (seen at about 8:55 AM ET), which is why a server binding 0.0.0.0:11434 fails (§12). |
+| Studio | On the tailnet; reaches Mini and Air directly by MagicDNS with Host: localhost. Tailscale also listens on STUDIO_TAILSCALE_IP:11434 (seen at about 8:55 AM ET), which is why a server binding 0.0.0.0:11434 fails (§12). |
 | Mini | On the tailnet; hosts the bridge and its serve mappings. |
 | Air | On the tailnet; serves *:11434. |
 | Cloud agent host (box) | No tailscale binary; uses the public bridge URL and outbound MagicDNS calls. A future cloud VM: see §3.3 (to confirm). |
 
 ### 5.6 Verification
-Macs: \`tailscale status\` (or /Applications/Tailscale.app/Contents/MacOS/Tailscale status) lists peers; empty output means report to Edgar. \`curl -s -H 'Host: localhost' http://<magicdns>:11434/api/version\`. \`curl -s https://edgars-mac-mini.tail9ff217.ts.net/bridge/health\` returns \`"ok":true\`.
+Macs: \`tailscale status\` (or /Applications/Tailscale.app/Contents/MacOS/Tailscale status) lists peers; empty output means report to Edgar. \`curl -s -H 'Host: localhost' http://<magicdns>:11434/api/version\`. \`curl -s https://MINI_TAILNET_NAME/bridge/health\` returns \`"ok":true\`.
 
 ### 5.7 Rollback
 None here: serve/funnel is never changed. Report problems to Edgar.
@@ -354,8 +355,8 @@ One place to observe and control the mesh. **Observe and control only. No chat U
 
 ### 8.2 Components
 - Studio: ~/relay-work/llm-dashboard/ (dashboard.py, index.html, README-for-dashboard.md, logs/dashboard.log, secrets/dash.token mode 600).
-- launchd com.gbotar0.llm-dashboard: RunAtLoad + KeepAlive; LLM_DASH_PORT=8797; LLM_DASH_BINDS=127.0.0.1,100.82.160.85.
-- URL: http://edgars-mac-studio.tail9ff217.ts.net:8797/ (also 127.0.0.1:8797 and 100.82.160.85:8797).
+- launchd com.gbotar0.llm-dashboard: RunAtLoad + KeepAlive; LLM_DASH_PORT=8797; LLM_DASH_BINDS=127.0.0.1,STUDIO_TAILSCALE_IP.
+- URL: http://STUDIO_TAILNET_NAME:8797/ (also 127.0.0.1:8797 and STUDIO_TAILSCALE_IP:8797).
 - Mini bridge routes: GET /bridge/llm/state and POST /bridge/llm/control (dash token).
 - Box logging proxy: ~/.local/llm-dashboard/box_llm_proxy.py on 127.0.0.1:11435, started by ~/.local/ollama/bin/llm-proxy-autostart.sh; logs ~/.local/share/llm-dashboard/llm-calls-YYYYMMDD.jsonl (secrets redacted). It pushes state to POST /api/push/box every 2 s and receives box control commands in the reply.
 - Dashboard endpoints: GET / and /api/state, GET /healthz, POST /api/control (header X-Dash: 1), POST /api/push/box and /api/push/box-results (bearer dash token). Controls: cancel, pause, resume, redirect, unload.
@@ -492,7 +493,7 @@ Until 8:52 AM ET, Ollama.app's login item competed with dev.agng.studio.ollama f
 1. Backed up the service plist as *.bak-20261216-app and recorded its env: OLLAMA_HOST=127.0.0.1:11434, OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_MODELS=agng2 folder, OLLAMA_NO_CLOUD=1, OLLAMA_NOPRUNE=1, OLLAMA_NUM_PARALLEL=1.
 2. Set Ollama.app's model-location setting to the agng2 folder (it was ~/.ollama/models; db backed up as db.sqlite.bak-20261216-app), set the four env variables with launchctl setenv, and installed com.gbotar0.ollama-app-env.
 3. Booted out and disabled dev.agng.studio.ollama; plist kept.
-4. Quit and relaunched Ollama.app. \`osascript\` quit was refused ("User canceled"), so the app was stopped with SIGTERM. The first relaunch failed: the app tried 0.0.0.0:11434 and its log showed "bind: address already in use", because Tailscale listens on 100.82.160.85:11434 and its IPv6 tailnet address. The app's "Expose" setting was on (expose=1). It was turned off (expose=0) in the app's settings database, and the app was relaunched; it then bound 127.0.0.1:11434. Tailscale was not changed.
+4. Quit and relaunched Ollama.app. \`osascript\` quit was refused ("User canceled"), so the app was stopped with SIGTERM. The first relaunch failed: the app tried 0.0.0.0:11434 and its log showed "bind: address already in use", because Tailscale listens on STUDIO_TAILSCALE_IP:11434 and its IPv6 tailnet address. The app's "Expose" setting was on (expose=1). It was turned off (expose=0) in the app's settings database, and the app was relaunched; it then bound 127.0.0.1:11434. Tailscale was not changed.
 5. Verified: port 11434 owned by Ollama.app's server (pid 31203, version 0.40.22); /api/tags lists all four Studio tags; llama3.3:70b loaded and pinned (keep_alive -1); dashboard 8797 returned 200; log terminal moved to ~/.ollama/logs/server.log; mesh-boot-check updated and run (RED=2, both the paused loop).
 - Note: right after the relaunch, llama3.3:70b-32k was briefly loaded by some local client (POST /api/generate at 8:55:28 AM ET, source not identified); the 70B was loaded and pinned again by about 8:55:42 AM ET.
 
@@ -518,7 +519,7 @@ Other agents: per SOP-mesh-restart §9, bootout and move aside as \`.disabled-YY
 2. Identify your hosts: §2 for the Macs, §3 for the cloud agent host.
 3. Run \`mesh-boot-check\` on each reachable host and save the output.
 4. Check \`/api/tags\` and \`/api/ps\` per host (Host: localhost).
-5. Check the bridge: \`curl -s https://edgars-mac-mini.tail9ff217.ts.net/bridge/health\`.
+5. Check the bridge: \`curl -s https://MINI_TAILNET_NAME/bridge/health\`.
 6. Check the dashboard on 8797.
 7. Check the loop: PAUSE file and status.json (§9.3). Do not resume without Edgar's go.
 8. Before any change: confirm Edgar's explicit approval, back up, then change, verify and log.
@@ -527,7 +528,7 @@ Other agents: per SOP-mesh-restart §9, bootout and move aside as \`.disabled-YY
 ## 13. Troubleshooting
 | Symptom | Likely cause | What to do |
 |---|---|---|
-| Port 11434 conflict on the Studio | Two servers want 11434, or a server binds 0.0.0.0 while Tailscale listens on 100.82.160.85:11434 ("bind: address already in use") | \`lsof -nP -iTCP:11434 -sTCP:LISTEN\` and \`netstat -anv -p tcp\`. Ollama.app must bind 127.0.0.1 (Expose off). Never change Tailscale serve. The retired service must stay disabled unless Edgar says otherwise. |
+| Port 11434 conflict on the Studio | Two servers want 11434, or a server binds 0.0.0.0 while Tailscale listens on STUDIO_TAILSCALE_IP:11434 ("bind: address already in use") | \`lsof -nP -iTCP:11434 -sTCP:LISTEN\` and \`netstat -anv -p tcp\`. Ollama.app must bind 127.0.0.1 (Expose off). Never change Tailscale serve. The retired service must stay disabled unless Edgar says otherwise. |
 | Empty replies | A reasoning model spent its output on thinking | Send \`"think": false\` (gemma4, papa-sancho, bonsai-2:9b). |
 | HTTP 403 from Ollama over the tailnet | Host header is the MagicDNS name | Add \`-H 'Host: localhost'\`. |
 | Out of memory, or the coordinator disappears | Studio MAX_LOADED_MODELS=1: loading the 32k or papa-sancho evicts the 70B | Check /api/ps. The warm agent re-pins the 70B within 10 min, or run \`~/relay-work/boot/bin/ollama-warm llama3.3:70b\`. Do not load papa-sancho (held). |

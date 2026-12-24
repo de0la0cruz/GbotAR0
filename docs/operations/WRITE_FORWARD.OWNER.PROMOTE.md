@@ -23,7 +23,7 @@ Highest leverage: **brief once, then starve the Bot of routine work.** A healthy
 
 ```
 name: relay
-url:  https://edgars-mac-mini.tail9ff217.ts.net/mcp
+url:  https://MINI_TAILNET_NAME/mcp
 header: Authorization: Bearer <cat state/wf/mcp.bearer>
 ```
 

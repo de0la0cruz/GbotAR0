@@ -6,7 +6,7 @@ Refer the name. Do not paste this file.
 
 Same kernel. Not a second graph. Not the hot path.
 
-**URL:** `https://edgars-mac-mini.tail9ff217.ts.net/mcp`  
+**URL:** `https://MINI_TAILNET_NAME/mcp`  
 **Bind:** `127.0.0.1:8787/mcp`  
 **Auth:** `Authorization: Bearer` — token file `state/wf/mcp.bearer` (mode 0600)  
 **Tools (16):** look + `approve_gate` + `lane_send` + `lane_receipt` + `lane_wave` + `lane_pulse` + `lane_join` + `triad_status` + `triad_fire` + `receipt_gap` + `state_delta` + `successor_preview` + `resume_check`  
@@ -29,7 +29,7 @@ Grok **Build** (this Mini) is on the socket. Grok **Bot.app** is a different sto
 
 1. Settings → Plugins → add custom MCP server.
 2. Name: `relay`
-3. URL: `https://edgars-mac-mini.tail9ff217.ts.net/mcp`
+3. URL: `https://MINI_TAILNET_NAME/mcp`
 4. Header: `Authorization` = `Bearer ` + contents of `state/wf/mcp.bearer`
 5. Not Cursor `mcp.json`. Plugins are account-wide — keep this tool list.
 

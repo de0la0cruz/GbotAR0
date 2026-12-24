@@ -11,9 +11,9 @@ When CopyToBox / Mini local-exec **CU_FLAPS** (ListMachines green ≠ Shell/Copy
 
 | Host | Hostname | Tailscale IP | Role |
 |---|---|---|---|
-| Box | `gbotar0-box` | `100.118.177.82` | one-way mirror · Face Tier A |
-| Mini | `edgars-mac-mini` | `100.127.206.115` | SoT · Tier B glass |
-| Air | `agng-aen-rpc` | `100.85.12.105` | visible peer (not SoT) |
+| Box | `gbotar0-box` | `BOX_TAILSCALE_IP` | one-way mirror · Face Tier A |
+| Mini | `edgars-mac-mini` | `MINI_TAILSCALE_IP` | SoT · Tier B glass |
+| Air | `agng-aen-rpc` | `AIR_TAILSCALE_IP` | visible peer (not SoT) |
 | Tailnet | — | — | `de0la0cruz@` |
 
 - Tailscale on box: **1.102.4** · `tailscaled` **manual start** (no systemd).
@@ -42,7 +42,7 @@ sudo nohup tailscaled \
 scripts/hop/tailscale-box-status.sh
   → tailscaled up?
   → tailscale status
-  → ping Mini 100.127.206.115
+  → ping Mini MINI_TAILSCALE_IP
   → mode = copytobox | tailscale-scp | blocked
 ```
 
@@ -63,8 +63,8 @@ scripts/hop/dayclose-pull-via-ssh.sh
 
 SSH base (from box):
 ```text
-ssh -o BatchMode=yes -o ConnectTimeout=10 edgardelacruz@100.127.206.115
-scp -o BatchMode=yes … edgardelacruz@100.127.206.115:…
+ssh -o BatchMode=yes -o ConnectTimeout=10 edgardelacruz@MINI_TAILSCALE_IP
+scp -o BatchMode=yes … edgardelacruz@MINI_TAILSCALE_IP:…
 ```
 
 ## Laws
@@ -79,7 +79,7 @@ scp -o BatchMode=yes … edgardelacruz@100.127.206.115:…
 ## Recovery
 1. `pgrep tailscaled` — if missing, restart per install block
 2. `tailscale status` — Mini `active`?
-3. `ssh -o BatchMode=yes edgardelacruz@100.127.206.115 true`
+3. `ssh -o BatchMode=yes edgardelacruz@MINI_TAILSCALE_IP true`
 4. If key rejected: confirm pubkey comment `gbotar0-box@tailscale` on Mini `authorized_keys`
 5. Still blocked → STOP · report · do not invent alternate writer
 

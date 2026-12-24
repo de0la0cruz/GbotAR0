@@ -4,7 +4,7 @@ Allowed: look + approve_gate + lane_send + lane_wave + triad_fire. Relay does no
 Forbidden: inject, write_forward, run_shell, file bodies.
 
 Live path: `mcp_http.py` behind Tailscale Funnel.
-`https://edgars-mac-mini.tail9ff217.ts.net/mcp` — Bearer in `state/wf/mcp.bearer`.
+`https://MINI_TAILNET_NAME/mcp` — Bearer in `state/wf/mcp.bearer`.
 """
 from __future__ import annotations
 

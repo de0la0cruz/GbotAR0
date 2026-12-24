@@ -10,7 +10,7 @@
 | Grok Bot | Plugins `user-relay` (Funnel) | GET `/mcp` first. Reload after bounce. |
 
 ```
-https://edgars-mac-mini.tail9ff217.ts.net/mcp
+https://MINI_TAILNET_NAME/mcp
 127.0.0.1:8787  ← Funnel. Not 100.x. Not localhost to the Bot.
 ```
 

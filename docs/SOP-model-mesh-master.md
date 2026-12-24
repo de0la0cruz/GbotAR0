@@ -62,9 +62,9 @@ Put in one place everything established on 2026-12-16 for the four-host local-LL
 | Host | Address | Ollama | Models kept | Default model |
 |---|---|---|---|---|
 | Relay's computer (box) | local only, 127.0.0.1:11434 | v0.40.19 at /home/box/.local/ollama/bin/ollama | Its 8 Qwen models: qwen2.5-3b-hf:latest, qwen2.5:3b, qwen2.5-coder:7b, qwen2.5-coder:0.5b, qwen2.5:1.5b-instruct, qwen2.5:1.5b-instruct-registry, qwen2.5:0.5b, qwen2.5:0.5b-registry | qwen2.5-3b-hf (warm model) |
-| Mac Studio | edgars-mac-studio.tail9ff217.ts.net (100.82.160.85), :11434 | launchd dev.agng.studio.ollama | llama3.3:70b, llama3.3:70b-32k, papa-sancho-abuelito-edgar:latest, papa-sancho-abuelito-edgar:20261209 | llama3.3:70b (coordinator) |
-| Mac Mini (bridge host) | edgars-mac-mini.tail9ff217.ts.net, :11434 | Homebrew ollama | gemma4:12b, qwen2.5-coder:7b | gemma4:12b |
-| MacBook Air | agng-aen-rpc.tail9ff217.ts.net (100.85.12.105), :11434 | LaunchAgent com.gbotar0.ollama-host-env (OLLAMA_HOST=0.0.0.0:11434) | bonsai-2:9b, qwen2.5:3b (backup) | bonsai-2:9b |
+| Mac Studio | STUDIO_TAILNET_NAME (STUDIO_TAILSCALE_IP), :11434 | launchd dev.agng.studio.ollama | llama3.3:70b, llama3.3:70b-32k, papa-sancho-abuelito-edgar:latest, papa-sancho-abuelito-edgar:20261209 | llama3.3:70b (coordinator) |
+| Mac Mini (bridge host) | MINI_TAILNET_NAME, :11434 | Homebrew ollama | gemma4:12b, qwen2.5-coder:7b | gemma4:12b |
+| MacBook Air | AIR_TAILNET_NAME (AIR_TAILSCALE_IP), :11434 | LaunchAgent com.gbotar0.ollama-host-env (OLLAMA_HOST=0.0.0.0:11434) | bonsai-2:9b, qwen2.5:3b (backup) | bonsai-2:9b |
 
 Read-only check at about 8:31 AM ET 2026-12-16, after the Studio restart: Studio /api/tags listed exactly the four Studio models above, and /api/ps showed llama3.3:70b loaded. Box /api/ps showed qwen2.5-3b-hf:latest and qwen2.5:0.5b loaded. Box Ollama version 0.40.19 confirmed.
 
@@ -76,7 +76,7 @@ Read-only check at about 8:31 AM ET 2026-12-16, after the Studio restart: Studio
 
 Example:
 
-    curl -s -H 'Host: localhost' http://edgars-mac-mini.tail9ff217.ts.net:11434/api/generate \
+    curl -s -H 'Host: localhost' http://MINI_TAILNET_NAME:11434/api/generate \
       -d '{"model":"gemma4:12b","prompt":"Reply OK","stream":false,"think":false}'
 
 ---
@@ -85,15 +85,15 @@ Example:
 
 1. **Bridge process.** Mac Mini launchd job com.gbotar0.wf-mcp runs \`<repo>/lib/wf/.venv/bin/python <repo>/lib/wf/mcp_http.py\` on 127.0.0.1:8787, with RunAtLoad + KeepAlive. Log: ~/.gbotar0-launchd/wf-mcp.log.
 2. **Publication.** Existing tailscale serve mapping on the Mini:
-   - \`https://edgars-mac-mini.tail9ff217.ts.net/mcp\`: Relay tools (narrow).
-   - \`https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp\`: bridge tools, including the model calls.
+   - \`https://MINI_TAILNET_NAME/mcp\`: Relay tools (narrow).
+   - \`https://MINI_TAILNET_NAME/bridge/mcp\`: bridge tools, including the model calls.
 3. **Model tools** \`models_list\` and \`model_generate\` live on **/bridge/mcp only**, never on Relay's /mcp. bridge_status flags RELAY_WIDENED if bridge tools appear on /mcp.
 4. **Auth.** Bearer token in state/wf/mcp.bearer (mode 600). Never print, paste or commit it.
 5. **Registry.** config/model-mesh.hosts.json holds hosts, URLs, Host header, enabled flag and preferred model. Edit the registry, not code. The box is listed with enabled=false (reference only).
 6. **Bring-up (on the Mini, in the repo).**
    - \`bin/bridge-up --check\` (same as \`gbotar0 bridge up --check\`): read-only status.
    - \`bin/bridge-up\`: check and repair. \`bin/bridge-up --reload\`: also restart the launchd job.
-7. **Coordinator and workers.** The Studio llama3.3:70b is the **coordinator**. Qwen, Gemma and Bonsai are **workers**. In the coordination loop (com.gbotar0.llm-coord, Studio), the 70B plans and summarizes; Mini gemma4:12b (anomaly summarizer), Mini qwen2.5-coder:7b (log reviewer), Air bonsai-2:9b (Air status checker) and box qwen2.5-3b-hf (grader/digest) do the work. The box worker pulls jobs from the Studio (100.82.160.85:8795). The loop is read-only: it flags anomalies and never acts on them.
+7. **Coordinator and workers.** The Studio llama3.3:70b is the **coordinator**. Qwen, Gemma and Bonsai are **workers**. In the coordination loop (com.gbotar0.llm-coord, Studio), the 70B plans and summarizes; Mini gemma4:12b (anomaly summarizer), Mini qwen2.5-coder:7b (log reviewer), Air bonsai-2:9b (Air status checker) and box qwen2.5-3b-hf (grader/digest) do the work. The box worker pulls jobs from the Studio (STUDIO_TAILSCALE_IP:8795). The loop is read-only: it flags anomalies and never acts on them.
 8. Verified 2026-12-16 about 7:56 AM ET through the public bridge URL (per SOP-model-mesh-bridge): mini gemma4:12b 1.3 s, air bonsai-2:9b 1.5 s, studio llama3.3:70b 1.8 s warm. Mesh run 3 (about 8:16 AM ET) passed on all six models. Public /bridge/health returned 200 at about 8:31 AM ET.
 
 ---
@@ -235,7 +235,7 @@ See §2.1. DELACRUZ identity only.
 |---|---|---|
 | Box Ollama | \`/home/box/.local/ollama/bin/ollama-autostart.sh status\`; \`curl -s http://127.0.0.1:11434/api/version\` | version 0.40.19 |
 | Studio / Mini / Air Ollama | \`curl -s -H 'Host: localhost' http://<magicdns>:11434/api/tags\` and \`/api/ps\` | models per §2.2; warm models loaded |
-| Bridge | \`curl -s https://edgars-mac-mini.tail9ff217.ts.net/bridge/health\`; on the Mini \`bin/bridge-up --check\` | 200; RESULT OK |
+| Bridge | \`curl -s https://MINI_TAILNET_NAME/bridge/health\`; on the Mini \`bin/bridge-up --check\` | 200; RESULT OK |
 | Model tools | MCP tools/call models_list on /bridge/mcp with the bearer | hosts ONLINE; model tools not on /mcp |
 | Boot | \`mesh-boot-check\` | all GREEN |
 | Coordination loop | ~/relay-work/llm-coord/state/status.json on the Studio | recent \`updated\`, cycles advancing |

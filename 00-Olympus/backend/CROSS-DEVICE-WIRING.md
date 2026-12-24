@@ -8,12 +8,12 @@ and `iCloud Drive/Chaucer/REALTIME/olympus-events.ndjson` (iCloud then carries i
 | Device | Path | Class | Verified |
 |---|---|---|---|
 | Mac Studio | local POST `127.0.0.1:8790/api/event` -> hub -> mirror-bridge (PID 50790) -> Chaucer + iCloud | LIVE, instant (~0.04 s) | yes, 3/3 targets |
-| MacBook Air | `~/.olympus/emit-event.sh` -> `http://100.82.160.85:8790` over Tailscale | LIVE, instant | yes (hub accepted, mirrored) |
+| MacBook Air | `~/.olympus/emit-event.sh` -> `http://STUDIO_TAILSCALE_IP:8790` over Tailscale | LIVE, instant | yes (hub accepted, mirrored) |
 | MacBook Air (read side) | iCloud `olympus-events.ndjson` | iCloud, eventual (~4 s measured) | yes |
 | Mac Mini (read side) | iCloud `olympus-events.ndjson` | iCloud, eventual — measured ~181 s (Mini under load 5.5; iCloud I/O intermittently hangs) | yes |
-| Mac Mini (write side) | `~/.olympus/emit-event.sh` -> `http://100.82.160.85:8790` (Tailscale came up 08:41 ET; was "stopped" earlier) -> else iCloud `inbox-mini/` -> Studio inbox-watcher | LIVE when Tailscale is up (verified, hub accepted + mirrored); iCloud fallback eventual (not exercised) | yes (live path) |
+| Mac Mini (write side) | `~/.olympus/emit-event.sh` -> `http://STUDIO_TAILSCALE_IP:8790` (Tailscale came up 08:41 ET; was "stopped" earlier) -> else iCloud `inbox-mini/` -> Studio inbox-watcher | LIVE when Tailscale is up (verified, hub accepted + mirrored); iCloud fallback eventual (not exercised) | yes (live path) |
 | Box (Linux) | `emit-event.sh` — box is NOT on the tailnet (`gbotar0-box` offline 72 d) and cannot reach Studio | LOCAL-ONLY (spools to `/workspace/.olympus-spool`, flushes when hub reachable) | spool verified, hub unreachable |
-| Muse `100.67.76.37` | tailnet node present, but no pong and nothing listening on :8790 | NOT live-linked | staged recipe only |
+| Muse `MUSE_TAILSCALE_IP` | tailnet node present, but no pong and nothing listening on :8790 | NOT live-linked | staged recipe only |
 | iPhone 12 / 16 | Apple Shortcuts -> HTTP POST to hub (if on tailnet) or JSON file into iCloud `inbox-iphone/` | Shortcut path: instant if Tailscale on; iCloud path: eventual | iCloud inbox simulated; real Shortcut not run |
 
 ## Components on Studio
@@ -38,22 +38,22 @@ and `iCloud Drive/Chaucer/REALTIME/olympus-events.ndjson` (iCloud then carries i
 
 ## Emitter usage (any host with bash+curl+perl)
 ```
-OLYMPUS_DEVICE=air OLYMPUS_HUB=http://100.82.160.85:8790 ~/.olympus/emit-event.sh <type> "<text>" [device]
+OLYMPUS_DEVICE=air OLYMPUS_HUB=http://STUDIO_TAILSCALE_IP:8790 ~/.olympus/emit-event.sh <type> "<text>" [device]
 ```
 Order of attempts: flush spool -> POST hub -> iCloud `inbox-<device>/` file -> local spool.
 
 ## Apple Shortcuts recipe (iPhone 16 / iPhone 12)
 Option A (instant, needs Tailscale VPN on): Shortcut "Olympus Event": `Ask for Input` (or pass Shortcut Input) ->
 `Dictionary` {type: "iphone-action", device: "iphone16" (or "iphone12"), source: "Shortcuts", text: <input>} ->
-`Get Contents of URL` `http://100.82.160.85:8790/api/event`, Method POST, Request Body JSON = the dictionary.
+`Get Contents of URL` `http://STUDIO_TAILSCALE_IP:8790/api/event`, Method POST, Request Body JSON = the dictionary.
 Option B (works without Tailscale, eventual): `Text` = the same JSON -> `Save File` to iCloud Drive/Chaucer/REALTIME/inbox-iphone/
 (name `Current Date` + `.json`, "Ask Where to Save" off). Studio's inbox-watcher ingests it within seconds of the file syncing.
 Add either Shortcut to the Share Sheet / Action Button / Back Tap for one-tap logging.
 
 ## Muse
 When Muse is back and Tailscale is up: either run `emit-event.sh` there (`OLYMPUS_DEVICE=muse`) or POST JSON to
-`http://100.82.160.85:8790/api/event`; fallback: drop a JSON file into iCloud `Chaucer/REALTIME/inbox-muse/`.
+`http://STUDIO_TAILSCALE_IP:8790/api/event`; fallback: drop a JSON file into iCloud `Chaucer/REALTIME/inbox-muse/`.
 
 ## Box
-To make the box live-linked: install Tailscale on the box (`tailscale up`) and set `OLYMPUS_HUB=http://100.82.160.85:8790`;
+To make the box live-linked: install Tailscale on the box (`tailscale up`) and set `OLYMPUS_HUB=http://STUDIO_TAILSCALE_IP:8790`;
 until then `emit-event.sh` only spools locally.

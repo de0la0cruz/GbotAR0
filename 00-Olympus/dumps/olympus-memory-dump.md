@@ -97,12 +97,12 @@ Library Page.
 - **SOP-Olympus.md** — SOP-Olympus (Effective 2026-12-02) (`1d9856afbbde`)
 
 ## Topology
-- **Mac Studio** (Apple M5 Ultra, 96 GiB): CANONICAL + live backend hub (0.0.0.0:8790); Olympus at `~/Desktop/GbotAR0/00-Olympus`; LAN 192.168.1.156; Tailscale 100.82.160.85; Ollama: qwen2.5:1.5b-instruct, qwen2.5:0.5b, gemma4:12b, mistral:latest, embeddinggemma:latest
+- **Mac Studio** (Apple M5 Ultra, 96 GiB): CANONICAL + live backend hub (0.0.0.0:8790); Olympus at `~/Desktop/GbotAR0/00-Olympus`; LAN STUDIO_LAN_IP; Tailscale STUDIO_TAILSCALE_IP; Ollama: qwen2.5:1.5b-instruct, qwen2.5:0.5b, gemma4:12b, mistral:latest, embeddinggemma:latest
 - **Linux box** (8 vCPU, no GPU, 15 GiB): CANONICAL + agent backend (127.0.0.1:8792; 8790/8791 held by other box services); Olympus at `/workspace/GbotAR0/00-Olympus`; LAN -; Tailscale -; Ollama: qwen2.5:1.5b-instruct, qwen2.5:0.5b
-- **MacBook Air** (Apple M1, 8 GiB): MIRROR (full text bundle); Olympus at `~/Desktop/GbotAR0/00-Olympus`; LAN 192.168.1.104; Tailscale 100.85.12.105; Ollama: qwen2.5-coder:7b, gemma4:12b, qwen3.5:9b
-- **Mac Mini** (Apple M4 Pro, 24 GiB): MIRROR (lightweight text only, <10 MB); Olympus at `~/Desktop/GbotAR0/00-Olympus`; LAN -; Tailscale 100.127.206.115; Ollama: qwen2.5:7b-instruct, embeddinggemma:latest
-- **iPhone 12 Pro (Max)**: Safari -> http://192.168.1.156:8790/ (home Wi-Fi) or http://100.82.160.85:8790/ (Tailscale)
-- **iPhone 16 Pro (Max)**: Safari -> http://192.168.1.156:8790/ (home Wi-Fi) or http://100.82.160.85:8790/ (Tailscale)
+- **MacBook Air** (Apple M1, 8 GiB): MIRROR (full text bundle); Olympus at `~/Desktop/GbotAR0/00-Olympus`; LAN AIR_LAN_IP; Tailscale AIR_TAILSCALE_IP; Ollama: qwen2.5-coder:7b, gemma4:12b, qwen3.5:9b
+- **Mac Mini** (Apple M4 Pro, 24 GiB): MIRROR (lightweight text only, <10 MB); Olympus at `~/Desktop/GbotAR0/00-Olympus`; LAN -; Tailscale MINI_TAILSCALE_IP; Ollama: qwen2.5:7b-instruct, embeddinggemma:latest
+- **iPhone 12 Pro (Max)**: Safari -> http://STUDIO_LAN_IP:8790/ (home Wi-Fi) or http://STUDIO_TAILSCALE_IP:8790/ (Tailscale)
+- **iPhone 16 Pro (Max)**: Safari -> http://STUDIO_LAN_IP:8790/ (home Wi-Fi) or http://STUDIO_TAILSCALE_IP:8790/ (Tailscale)
 
 ## Apps in GbotAR0
 - `apps/agng2-maintainer/` — AGNG2 Maintainer (2 files)
@@ -183,5 +183,5 @@ Library Page.
 - Transition: Switch to priority-based allocation across open master-task-list items: P0 50%, P1 30%, P2 15%, P3 5%, split evenly inside a tier among items that have a live worker; never more than 4-6 active workstreams; blocked/held/awaiting-approval items get 0% until unblocked.
 
 ## Backend
-- Studio LAN http://192.168.1.156:8790/ · Tailscale http://100.82.160.85:8790/ · Pages https://de0la0cruz.github.io/GbotAR0/
+- Studio LAN http://STUDIO_LAN_IP:8790/ · Tailscale http://STUDIO_TAILSCALE_IP:8790/ · Pages https://de0la0cruz.github.io/GbotAR0/
 - Endpoints: GET /, GET /api/state, GET /api/events (SSE), POST /api/event, GET /api/context-dump, GET /api/memory-dump, GET /api/sop, GET /api/graph, GET /api/analysis, GET /api/allocation, GET /healthz

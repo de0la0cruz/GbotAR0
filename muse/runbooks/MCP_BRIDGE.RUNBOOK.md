@@ -6,7 +6,7 @@ Local file channel. Not Quartermaster. Not the Grok Bot paste bridge. Not the re
 
 ```
 http://127.0.0.1:8787/muse/mcp
-https://edgars-mac-mini.tail9ff217.ts.net/muse/mcp
+https://MINI_TAILNET_NAME/muse/mcp
 ```
 
 Funnel `/` already proxies `127.0.0.1:8787`. Do not reset Funnel. Do not hairpin it.

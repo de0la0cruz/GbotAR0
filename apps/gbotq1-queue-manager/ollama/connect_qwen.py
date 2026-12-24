@@ -8,7 +8,7 @@ Usage:
   python3 ollama/connect_qwen.py --check                  # detect host, verify, ping
   python3 ollama/connect_qwen.py --check --all-local      # also ping every Qwen tag
   python3 ollama/connect_qwen.py --host mini --prompt "Summarize the queue"
-  python3 ollama/connect_qwen.py --endpoint http://192.168.1.156:11434 --model qwen2.5:7b-instruct --prompt "Reply OK"
+  python3 ollama/connect_qwen.py --endpoint http://STUDIO_LAN_IP:11434 --model qwen2.5:7b-instruct --prompt "Reply OK"
   python3 ollama/connect_qwen.py --chat --prompt "What is the 4-6 cap?"   # /api/chat with GbotQ1 system context
 Exit codes: 0 ok, 1 endpoint unreachable, 2 no Qwen model installed, 3 inference failed.
 """
@@ -90,7 +90,7 @@ def generate(endpoint, model, prompt, chat=False, timeout=180):
 def main():
     ap = argparse.ArgumentParser(description="GbotQ1 Ollama Qwen connector")
     ap.add_argument("--host", choices=["studio", "mini", "air", "box"], help="registry host (default: auto-detect)")
-    ap.add_argument("--endpoint", help="override endpoint, e.g. http://192.168.1.156:11434")
+    ap.add_argument("--endpoint", help="override endpoint, e.g. http://STUDIO_LAN_IP:11434")
     ap.add_argument("--model", help="override Qwen model tag")
     ap.add_argument("--check", action="store_true", help="verify /api/tags and ping the model")
     ap.add_argument("--no-ping", action="store_true", help="with --check: skip the inference ping")
