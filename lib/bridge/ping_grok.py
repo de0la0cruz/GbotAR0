@@ -11,6 +11,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from private_addresses import PLACEHOLDER, expand
+
 HERE = Path(__file__).resolve().parent
 LIST_SWIFT = HERE / "list_windows.swift"
 POST_SWIFT = HERE / "post_ping.swift"
@@ -36,7 +38,7 @@ Cursor → Grok (paste hop): MCP ping_grok(note="…"). PASTE_POSTED ≠ sent.
 Read: gbotar0 read-channel grok|cursor
 
 Plugin URL (no token):
-https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp
+https://MINI_TAILNET_NAME/bridge/mcp
 Auth: state/wf/mcp.bearer — do not paste it.
 Debug: gbotar0 bridge doctor
 """
@@ -147,7 +149,11 @@ def _cooldown_block(force: bool) -> dict | None:
 
 
 def _note(note: str) -> dict | str:
-    text = (note or "").strip() or DEFAULT_NOTE.strip()
+    text = (note or "").strip()
+    if not text:
+        text = expand(DEFAULT_NOTE.strip())
+        if PLACEHOLDER.search(text):
+            return {"ok": False, "code": "ADDRESS_MISSING", "sent": False}
     secret = ""
     path = home() / "state" / "wf" / "mcp.bearer"
     if path.is_file():

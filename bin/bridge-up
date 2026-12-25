@@ -16,7 +16,6 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 TEMPLATE="$ROOT/config/launchd/com.gbotar0.wf-mcp.mini.plist"
 DOMAIN="gui/$(id -u)"
 PORT=8787
-PUBLIC="https://edgars-mac-mini.tail9ff217.ts.net"
 PY="$ROOT/lib/wf/.venv/bin/python"
 REGISTRY="$ROOT/config/model-mesh.hosts.json"
 
@@ -31,6 +30,10 @@ for a in "$@"; do
   esac
 done
 
+source "$ROOT/lib/private-addresses.sh"
+MINI_NAME="$(private_addr MINI_TAILNET_NAME)" || exit 2
+PUBLIC="https://$MINI_NAME"
+
 PROBLEMS=0
 ACTIONS=""
 note() { ACTIONS="$ACTIONS $1"; }
@@ -41,6 +44,7 @@ TS="$(command -v tailscale 2>/dev/null || true)"
 
 plist_ok() {
   [[ -f "$PLIST" ]] || return 1
+  grep -q MINI_TAILNET_NAME "$PLIST" && return 1
   local arg0 arg1 wd home
   arg0="$(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:0' "$PLIST" 2>/dev/null)"
   arg1="$(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:1' "$PLIST" 2>/dev/null)"
@@ -82,7 +86,7 @@ elif [[ -f "$TEMPLATE" ]]; then
     cp -p "$PLIST" "$PLIST.bak-$(date +%Y%m%dT%H%M%S)"
     note "backed up old plist"
   fi
-  cp "$TEMPLATE" "$PLIST"
+  sed "s|MINI_TAILNET_NAME|$MINI_NAME|g" "$TEMPLATE" > "$PLIST"
   TROOT="$(/usr/libexec/PlistBuddy -c 'Print :EnvironmentVariables:GBOTAR0_HOME' "$PLIST")"
   if [[ "$TROOT" != "$ROOT" ]]; then
     /usr/bin/sed -i '' "s|$TROOT|$ROOT|g" "$PLIST"

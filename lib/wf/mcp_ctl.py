@@ -5,6 +5,7 @@ import json
 import os
 import secrets
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -20,15 +21,19 @@ TS = os.environ.get(
     "TAILSCALE",
     "/Applications/Tailscale.app/Contents/MacOS/Tailscale",
 )
-PUBLIC_HOST = os.environ.get("WF_MCP_PUBLIC_HOST", "edgars-mac-mini.tail9ff217.ts.net")
 VENV_PY = HOME / "lib" / "wf" / ".venv" / "bin" / "python"
 SERVE_PY = HOME / "lib" / "wf" / "mcp_http.py"
 PLIST = HOME / "config" / "launchd" / "com.gbotar0.wf-mcp.plist"
 LABEL = "com.gbotar0.wf-mcp"
 
+LIB = str(Path(__file__).resolve().parents[1])
+if LIB not in sys.path:
+    sys.path.append(LIB)
+from private_addresses import public_host  # noqa: E402
+
 
 def public_url() -> str:
-    return f"https://{PUBLIC_HOST}/mcp"
+    return f"https://{public_host()}/mcp"
 
 
 def ensure_token() -> str:
@@ -69,7 +74,7 @@ def load_launchd() -> dict:
     uid = os.getuid()
     dest = Path.home() / "Library" / "LaunchAgents" / f"{LABEL}.plist"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(PLIST.read_bytes())
+    dest.write_bytes(PLIST.read_bytes().replace(b"MINI_TAILNET_NAME", public_host().encode()))
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LABEL}"], capture_output=True)
     r = subprocess.run(
         ["launchctl", "bootstrap", f"gui/{uid}", str(dest)],
@@ -98,7 +103,7 @@ def start_foreground_daemon() -> dict:
             "GBOTAR0_HOME": str(HOME),
             "WF_MCP_HOST": "127.0.0.1",
             "WF_MCP_PORT": str(PORT),
-            "WF_MCP_PUBLIC_HOST": PUBLIC_HOST,
+            "WF_MCP_PUBLIC_HOST": public_host(),
             "WF_MCP_TOKEN_FILE": str(TOKEN_PATH),
             "PYTHONUNBUFFERED": "1",
             "PYTHON_KEYRING_BACKEND": "keyring.backends.null.Keyring",

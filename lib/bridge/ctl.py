@@ -16,9 +16,10 @@ from pathlib import Path
 
 from bridge.ping_file import read_cursor_ping, write_cursor_ping
 from bridge.ping_grok import ping_grok as post_ping
+from private_addresses import PLACEHOLDER, expand
 
 PORT = 8787
-PUBLIC = "https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp"
+PUBLIC = "https://MINI_TAILNET_NAME/bridge/mcp"
 
 
 def home() -> Path:
@@ -82,13 +83,15 @@ def doctor() -> dict:
     card: dict = {
         "name": "bridge",
         "bind": f"http://127.0.0.1:{PORT}/bridge/mcp",
-        "public": PUBLIC,
+        "public": expand(PUBLIC),
         "hairpin": False,
         "funnel_touch": False,
         "token_file": str(path),
         "token_present": bool(secret),
         "sent": False,
     }
+    if PLACEHOLDER.search(card["public"]):
+        looks.append("ADDRESS_MISSING")
     if not secret:
         blocks.append("BEARER_MISSING")
     else:

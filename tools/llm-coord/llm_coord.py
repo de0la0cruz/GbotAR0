@@ -22,12 +22,12 @@ CFG_PATH = os.path.join(HOME, "config.json")
 DEFAULT_CFG = {
     "interval_s": 300,          # start-to-start target (5 min)
     "min_gap_s": 60,            # if a cycle overruns, wait at least this long before the next
-    "bridge_url": "https://edgars-mac-mini.tail9ff217.ts.net/bridge/mcp",
-    "bridge_health": "https://edgars-mac-mini.tail9ff217.ts.net/bridge/health",
+    "bridge_url": "https://MINI_TAILNET_NAME/bridge/mcp",
+    "bridge_health": "https://MINI_TAILNET_NAME/bridge/health",
     "hosts": {
         "studio": "http://127.0.0.1:11434",
-        "mini": "http://edgars-mac-mini.tail9ff217.ts.net:11434",
-        "air": "http://agng-aen-rpc.tail9ff217.ts.net:11434",
+        "mini": "http://MINI_TAILNET_NAME:11434",
+        "air": "http://AIR_TAILNET_NAME:11434",
     },
     "models": {
         "coordinator": {"host": "studio", "model": "llama3.3:70b", "role": "COORDINATOR"},
@@ -38,7 +38,7 @@ DEFAULT_CFG = {
     },
     "primary": {"mini": "gemma4:12b", "air": "bonsai-2:9b", "studio": "llama3.3:70b"},
     "disk_floor_gb": {"studio": 21.47, "box": 1.5},   # Studio floor = 20 GiB
-    "box_server_bind": "100.82.160.85",
+    "box_server_bind": "STUDIO_TAILSCALE_IP",
     "box_server_port": 8795,
     "box_wait_s": 150,
     "box_heartbeat_stale_s": 180,
@@ -53,6 +53,28 @@ DEFAULT_CFG = {
     ],
 }
 
+def private_addr(name):
+    """This machine's private address note holds the real addresses. They are never in the repository."""
+    home = os.path.expanduser("~")
+    for p in (os.environ.get("GBOTAR0_ADDRESSES"), home + "/.gbotar0/private-addresses.env",
+              home + "/Desktop/GbotAR0/state/private-addresses.env"):
+        try:
+            with open(p or "", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith(name + "="):
+                        return line.split("=", 1)[1].split("#", 1)[0].strip()
+        except (OSError, UnicodeDecodeError):
+            pass
+    return ""
+
+def fill_addresses(cfg):
+    text = json.dumps(cfg)
+    for name in ("MINI_TAILNET_NAME", "AIR_TAILNET_NAME", "STUDIO_TAILSCALE_IP"):
+        if name in text:
+            text = text.replace(name, private_addr(name) or sys.exit(
+                "STOP: this machine has no private address note (~/.gbotar0/private-addresses.env). See docs/LLM-Master-Skill.md."))
+    return json.loads(text)
+
 def load_cfg():
     cfg = json.loads(json.dumps(DEFAULT_CFG))
     try:
@@ -62,7 +84,7 @@ def load_cfg():
         pass
     except Exception as e:
         print("config.json unreadable, using defaults:", e, flush=True)
-    return cfg
+    return fill_addresses(cfg)
 
 CFG = load_cfg()
 WORKERS = ["gemma", "coder", "bonsai", "boxqwen"]

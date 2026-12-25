@@ -4,7 +4,22 @@ runs them on the box's local Ollama, posts results + a heartbeat (disk/mem/ps). 
 Keeps qwen2.5-3b-hf loaded with keep_alive -1."""
 import fcntl, json, os, shutil, sys, time, urllib.request
 
-BASE = os.environ.get("COORD_URL", "http://edgars-mac-studio.tail9ff217.ts.net:8795")
+def private_addr(name):
+    """This machine's private address note holds the real addresses. They are never in the repository."""
+    home = os.path.expanduser("~")
+    for p in (os.environ.get("GBOTAR0_ADDRESSES"), home + "/.gbotar0/private-addresses.env",
+              home + "/Desktop/GbotAR0/state/private-addresses.env"):
+        try:
+            with open(p or "", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith(name + "="):
+                        return line.split("=", 1)[1].split("#", 1)[0].strip()
+        except (OSError, UnicodeDecodeError):
+            pass
+    return ""
+
+BASE = os.environ.get("COORD_URL") or "http://%s:8795" % (private_addr("STUDIO_TAILNET_NAME") or sys.exit(
+    "STOP: this machine has no private address note (~/.gbotar0/private-addresses.env). See docs/LLM-Master-Skill.md."))
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKEN = open(os.path.join(HERE, "secrets", "coord.token")).read().strip()
 MODEL = "qwen2.5-3b-hf:latest"

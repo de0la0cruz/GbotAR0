@@ -45,11 +45,11 @@ from router.lane_wave import pulse_wave as _pulse_wave  # noqa: E402
 from router.triad_fire import triad_fire as _triad_fire  # noqa: E402
 from router.triad_fire import triad_status as _triad_status  # noqa: E402
 from loop.engine import envelope, look_fires, mandated_follow  # noqa: E402
+from private_addresses import public_host  # noqa: E402
 
 HOST = os.environ.get("WF_MCP_HOST", "127.0.0.1")
 PORT = int(os.environ.get("WF_MCP_PORT", "8787"))
 TOKEN_PATH = Path(os.environ.get("WF_MCP_TOKEN_FILE", str(HOME / "state" / "wf" / "mcp.bearer")))
-PUBLIC_HOST = os.environ.get("WF_MCP_PUBLIC_HOST", "edgars-mac-mini.tail9ff217.ts.net")
 
 
 def load_token() -> str:
@@ -411,6 +411,7 @@ def build_server() -> FastMCP:
 
 
 def main() -> None:
+    host = public_host()
     mcp = build_server()
     # Sessionful Streamable HTTP. Mini `grok mcp doctor` POSTs only and can look
     # healthy while Bot is blind. Origin guard on loopback+Funnel 403s Grok
@@ -422,7 +423,7 @@ def main() -> None:
         stateless_http=False,
         json_response=False,
         host_origin_protection=False,
-        allowed_hosts=[PUBLIC_HOST, f"{PUBLIC_HOST}:443", "127.0.0.1", "localhost"],
+        allowed_hosts=[host, f"{host}:443", "127.0.0.1", "localhost"],
         event_store=EventStore(ttl=3600),
         retry_interval=3000,
     )

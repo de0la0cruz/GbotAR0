@@ -16,8 +16,8 @@ from starlette.responses import JSONResponse
 from bridge.http import TOOLS, SessionlessGet, health_payload
 from bridge.ping_file import read_cursor_ping, read_from_cursor, write_cursor_ping, write_from_cursor
 from bridge.ping_grok import ping_grok as post_ping
+from private_addresses import public_host
 
-PUBLIC_HOST = os.environ.get("WF_MCP_PUBLIC_HOST", "edgars-mac-mini.tail9ff217.ts.net")
 INSTRUCTIONS = (
     "Two-way open-message channel between Cursor and Grok Bot on this Mini. "
     "Not the relay look socket. Do not inject, write_forward, run_shell, or read arbitrary files. "
@@ -129,6 +129,7 @@ def build_server(*, token: str | None = None, auth: bool = True) -> FastMCP:
 
 
 def bridge_app(token: str):
+    host = public_host()
     mcp = build_server(token=token, auth=True)
     inner = mcp.http_app(
         path="/mcp",
@@ -136,8 +137,8 @@ def bridge_app(token: str):
         json_response=False,
         host_origin_protection=False,
         allowed_hosts=[
-            PUBLIC_HOST,
-            f"{PUBLIC_HOST}:443",
+            host,
+            f"{host}:443",
             "127.0.0.1",
             "127.0.0.1:8787",
             "127.0.0.1:8791",

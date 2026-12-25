@@ -7,7 +7,7 @@ Usage:
   bin/q7 -f /tmp/some.log "Summarize this log:"
 
 Env overrides:
-  Q7_ENDPOINT  first endpoint to try (default http://100.82.160.85:11434, Studio over Tailscale)
+  Q7_ENDPOINT  first endpoint to try (default port 11434 on STUDIO_TAILSCALE_IP, from the private address note)
   Q7_MODEL     model tag (default llama2:7b-chat-q4_K_M)
   Q7_CTX       context window for this request (default 4096)
   Q7_TIMEOUT   seconds per endpoint (default 300)
@@ -17,8 +17,25 @@ Prints the reply on stdout; endpoint, model and latency go to stderr.
 import json, os, sys, time, urllib.request
 
 MODEL = os.environ.get("Q7_MODEL", "llama2:7b-chat-q4_K_M")
+def private_addr(name):
+    """This machine's private address note holds the real addresses. They are never in the repository."""
+    home = os.path.expanduser("~")
+    for p in (os.environ.get("GBOTAR0_ADDRESSES"), home + "/.gbotar0/private-addresses.env",
+              home + "/Desktop/GbotAR0/state/private-addresses.env"):
+        try:
+            with open(p or "", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith(name + "="):
+                        return line.split("=", 1)[1].split("#", 1)[0].strip()
+        except (OSError, UnicodeDecodeError):
+            pass
+    return ""
+
+STUDIO = private_addr("STUDIO_TAILSCALE_IP")
+if not STUDIO and not os.environ.get("Q7_ENDPOINT"):
+    print("[q7] no private address note on this machine, so only the local model is tried", file=sys.stderr)
 ENDPOINTS = []
-for e in (os.environ.get("Q7_ENDPOINT"), "http://100.82.160.85:11434", "http://127.0.0.1:11434"):
+for e in (os.environ.get("Q7_ENDPOINT"), STUDIO and "http://%s:11434" % STUDIO, "http://127.0.0.1:11434"):
     if e and e not in ENDPOINTS:
         ENDPOINTS.append(e.rstrip("/"))
 CTX = int(os.environ.get("Q7_CTX", "4096"))

@@ -6,7 +6,17 @@
 #   On the Mini it also runs the existing "bin/bridge-up --check --no-models" (read-only).
 #   Exit code = number of RED rows. Never prints tokens; never touches tailscale serve/funnel.
 set -u
-TN=tail9ff217.ts.net
+private_addr() { # NAME -> value from this machine's private address note (never in the repository)
+  local f v
+  for f in "${GBOTAR0_ADDRESSES:-}" "$HOME/.gbotar0/private-addresses.env" "$HOME/Desktop/GbotAR0/state/private-addresses.env"; do
+    [ -r "$f" ] || continue
+    v="$(sed -n "s/^$1=\([^[:space:]#]*\).*/\1/p" "$f" 2>/dev/null | head -n 1)"
+    [ -n "$v" ] && { printf '%s\n' "$v"; return 0; }
+  done
+  return 1
+}
+STUDIO_NAME="$(private_addr STUDIO_TAILNET_NAME)" && MINI_NAME="$(private_addr MINI_TAILNET_NAME)" && AIR_NAME="$(private_addr AIR_TAILNET_NAME)" || {
+  echo "STOP: this machine has no private address note (~/.gbotar0/private-addresses.env). See docs/LLM-Master-Skill.md." >&2; exit 2; }
 HOST=""
 [ "${1:-}" = "--host" ] && HOST="${2:-}"
 if [ -z "$HOST" ]; then
@@ -20,8 +30,8 @@ RED=0
 row() { printf '%-6s %-7s %-34s %s\n' "$1" "$2" "$3" "$4"; [ "$2" = RED ] && RED=$((RED+1)); return 0; }
 ollama_url() { # host -> base URL usable from here
   if [ "$1" = "$HOST" ]; then echo "http://127.0.0.1:11434"; return; fi
-  case "$1" in studio) echo "http://edgars-mac-studio.$TN:11434";; mini) echo "http://edgars-mac-mini.$TN:11434";;
-    air) echo "http://agng-aen-rpc.$TN:11434";; box) echo "";; esac
+  case "$1" in studio) echo "http://$STUDIO_NAME:11434";; mini) echo "http://$MINI_NAME:11434";;
+    air) echo "http://$AIR_NAME:11434";; box) echo "";; esac
 }
 models_for() { case "$1" in studio) echo "llama3.3:70b";; mini) echo "gemma4:12b";; # qwen2.5-coder:7b is on-demand (memory)
   air) echo "bonsai-2:9b";; box) echo "qwen2.5-3b-hf:latest";; esac; }
@@ -45,8 +55,8 @@ print(("pinned" if x[0].get("expires_at","")[:4]>"2100" else "loaded until "+x[0
   done
 done
 # bridge + tailscale serve (public tailnet URL)
-bh="$(curl -s -m 6 "https://edgars-mac-mini.$TN/bridge/health" 2>/dev/null)"
-case "$bh" in *'"ok":true'*) row mini GREEN "bridge /bridge/health" "$(printf '%s' "$bh" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(str(d.get("tools_n"))+" tools")' 2>/dev/null)";; *) row mini RED "bridge /bridge/health" "no ok:true from https://edgars-mac-mini.$TN/bridge/health";; esac
+bh="$(curl -s -m 6 "https://$MINI_NAME/bridge/health" 2>/dev/null)"
+case "$bh" in *'"ok":true'*) row mini GREEN "bridge /bridge/health" "$(printf '%s' "$bh" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(str(d.get("tools_n"))+" tools")' 2>/dev/null)";; *) row mini RED "bridge /bridge/health" "no ok:true from https://$MINI_NAME/bridge/health";; esac
 # local-only rows
 term_pat() { case "$1" in studio) echo "tail -n 20 -F /Users/edgardelacruz/.ollama/logs/server.log";;
   mini) echo "tail -n 20 -F /opt/homebrew/var/log/ollama.log";; air) echo "tail -n 20 -F /Users/edgardelacruz/.ollama/logs/server.log";;

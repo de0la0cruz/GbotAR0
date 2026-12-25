@@ -17,6 +17,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from private_addresses import PLACEHOLDER, expand
+
 REGISTRY_REL = Path("config") / "model-mesh.hosts.json"
 HOST_ALIASES = {
     "mac-mini": "mini",
@@ -40,6 +42,7 @@ FIX = {
     "TIMEOUT": "model did not answer in time (cold 70B load can be slow); raise timeout_s or retry once it is warm",
     "OLLAMA_ERROR": "Ollama returned an error; see detail",
     "REGISTRY_MISSING": "config/model-mesh.hosts.json is missing or unreadable",
+    "ADDRESS_MISSING": "that host is not in this machine's private address note, ~/.gbotar0/private-addresses.env",
     "NO_MODELS": "that host's Ollama has no generation model installed",
 }
 
@@ -54,7 +57,7 @@ def registry_path() -> Path:
 
 def load_registry() -> dict:
     path = registry_path()
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(expand(path.read_text(encoding="utf-8")))
     if not isinstance(data, dict) or not isinstance(data.get("hosts"), dict):
         raise ValueError("registry has no hosts")
     data.setdefault("defaults", {})
@@ -139,6 +142,9 @@ def probe_host(name: str, cfg: dict, timeout: float) -> dict:
     }
     if not card["enabled"]:
         card.update({"ok": False, "state": "DISABLED", "code": "HOST_DISABLED"})
+        return card
+    if PLACEHOLDER.search(str(cfg.get("url"))):
+        card.update({"ok": False, "state": "NO_ADDRESS", "code": "ADDRESS_MISSING"})
         return card
     t0 = time.time()
     try:
@@ -237,6 +243,8 @@ def model_generate(
     cfg = hosts[key]
     if not cfg.get("enabled", True):
         return _fail("HOST_DISABLED", host=key)
+    if PLACEHOLDER.search(str(cfg.get("url"))):
+        return _fail("ADDRESS_MISSING", host=key)
     if not isinstance(prompt, str) or not prompt.strip():
         return _fail("BAD_PROMPT", host=key)
     model = (model or "").strip()

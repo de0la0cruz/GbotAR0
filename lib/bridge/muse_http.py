@@ -12,8 +12,8 @@ from starlette.responses import JSONResponse
 
 from bridge.http import SessionlessGet
 from bridge.ping_muse import read_muse, write_muse
+from private_addresses import public_host
 
-PUBLIC_HOST = os.environ.get("WF_MCP_PUBLIC_HOST", "edgars-mac-mini.tail9ff217.ts.net")
 TOOLS = ("ping_from_muse", "read_to_muse", "read_from_muse", "muse_status")
 INSTRUCTIONS = (
     "File channel between Muse and GbotAR0 on this Mini. "
@@ -111,6 +111,7 @@ def build_server(*, token: str | None = None, auth: bool = True) -> FastMCP:
 
 
 def muse_app(token: str):
+    host = public_host()
     mcp = build_server(token=token, auth=True)
     inner = mcp.http_app(
         path="/mcp",
@@ -118,8 +119,8 @@ def muse_app(token: str):
         json_response=False,
         host_origin_protection=False,
         allowed_hosts=[
-            PUBLIC_HOST,
-            f"{PUBLIC_HOST}:443",
+            host,
+            f"{host}:443",
             "127.0.0.1",
             "127.0.0.1:8787",
             "localhost",

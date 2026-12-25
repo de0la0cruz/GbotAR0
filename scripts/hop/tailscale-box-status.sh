@@ -2,7 +2,8 @@
 # Box-side: tailscaled up? status? ping Mini? → hop mode. Owner t2046u.
 # Never invent GREEN. Look-only unless WRITE_HOP=1.
 set -euo pipefail
-MINI_IP="${MINI_IP:-100.127.206.115}"
+source "$(cd "$(dirname "$0")" && pwd)/../../lib/private-addresses.sh"
+MINI_IP="${MINI_IP:-$(private_addr MINI_TAILSCALE_IP)}" || exit 2
 MINI_HOST="${MINI_HOST:-edgardelacruz@${MINI_IP}}"
 SOCK="${TAILSCALED_SOCKET:-/var/run/tailscale/tailscaled.sock}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
